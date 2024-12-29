@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\User\Services\Auth\Types;
 
-use App\Core\General\Contracts\Exceptions\BusinessException;
+use App\Exceptions\BusinessException;
 
 class AuthException extends BusinessException
 {

@@ -2,7 +2,7 @@
 
 namespace App\Core\ShortLink\Services\LinkShortener\Exceptions;
 
-use App\Core\General\Contracts\Exceptions\TechnicalException;
+use App\Exceptions\TechnicalException;
 
 class ShortenerExceptions extends TechnicalException
 {

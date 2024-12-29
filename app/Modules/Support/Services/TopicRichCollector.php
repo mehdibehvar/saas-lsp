@@ -2,14 +2,14 @@
 
 namespace App\Modules\Support\Services;
 
-use App\Core\General\Contracts\Exceptions\ValidateException;
+use App\Core\General\Contracts\RichCollector;
+use App\Core\General\Contracts\RichCollectorDTOs;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Utilities\MediaTransformUtility;
-use App\Exceptions\LSPInvalidData;
-use App\Core\General\Contracts\RichCollector;
-use App\Core\General\Contracts\RichCollectorDTOs;
 use App\Core\User\Entities\User;
+use App\Exceptions\LSPInvalidData;
+use App\Exceptions\ValidateException;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\Support\DTOs\TopicListDto;
 use App\Modules\Support\Entities\Topic;

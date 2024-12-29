@@ -2,7 +2,7 @@
 
 namespace App\Modules\Support\Exceptions;
 
-use App\Core\General\Contracts\Exceptions\BusinessException;
+use App\Exceptions\BusinessException;
 
 class ReplyException extends BusinessException
 {

@@ -3,7 +3,7 @@
 namespace App\Modules\LMS\Product\Exceptions\Business;
 
 
-use App\Core\General\Contracts\Exceptions\BusinessException;
+use App\Exceptions\BusinessException;
 
 class ProductApplicationException extends BusinessException
 {

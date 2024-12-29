@@ -17,8 +17,8 @@ declare(strict_types = 1);
 
 namespace App\Modules\LMS\Enrollment\Http\Controllers;
 
-use App\Core\General\Contracts\Exceptions\ValidateException;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Exceptions\ValidateException;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\Enrollment\Services\ImportEnrollmentService;
 use App\Modules\LMS\Enrollment\Validators\ImportCsvEnrollmentValidator;

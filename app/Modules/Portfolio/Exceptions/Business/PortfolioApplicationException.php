@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\Portfolio\Exceptions\Business;
 
-use App\Core\General\Contracts\Exceptions\BusinessException;
+use App\Exceptions\BusinessException;
 
 class PortfolioApplicationException extends BusinessException
 {
