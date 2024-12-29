@@ -27,7 +27,6 @@ use App\Modules\CMS\Enums\SeriesStatus;
 use App\Modules\CMS\Enums\SeriesType;
 use App\Traits\CacheableModel;
 use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -63,7 +62,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @method static \Illuminate\Database\Eloquent\Builder|Series whereType($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Series whereStatus($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Series whereCreatedBy($value)
- *
  * @method static \Illuminate\Database\Eloquent\Builder|Series newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|Series newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|Series query()
@@ -153,7 +151,7 @@ class Series extends BaseModel implements HasCoreMedia
     public function posts(): BelongsToMany
     {
         return $this->belongsToMany(Post::class, 'cms_posts_series', 'series_id', 'post_id')
-            ->withPivot('order')
+            ->withPivot('id', 'order')
             ->orderBy('cms_posts_series.order')
         ;
     }

@@ -30,7 +30,7 @@
                    data-jsc="modal#action-modal"
                    data-modal='{"action":"{{ safe_route('cms.api.admin.v3.series.delete', $seriesItem) }}","header":"حذف سری", "message":"آیا قصد دارید این سری را حذف کنید؟","btn":"حذف","method":"delete"}'>
                 </a>
-                <a href="{{safe_route('cms.series.list', ['series' => $seriesItem->id])}}"
+                <a href="{{safe_route('cms.series.items', ['series' => $seriesItem])}}"
                    class="row-icon ha-show btn-circle sm si-playlist-plus-r" data-tooltip="مدیریت مقالات">
                 </a>
             </div>

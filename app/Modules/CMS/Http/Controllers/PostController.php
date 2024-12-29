@@ -26,6 +26,7 @@ use App\Modules\CMS\DTOs\CreatePostDTO;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\CMS\Events\Posts\PostCreated;
 use App\Modules\CMS\Events\Posts\PostDeleted;
+use App\Modules\CMS\Http\Filters\PostFilter;
 use App\Modules\CMS\Validators\CreatePostValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -37,12 +38,13 @@ class PostController extends Controller
     public function __construct(
         private TermRepository $termRepository,
         private MediaService $mediaService
-    ) {}
+    ) {
+    }
 
     public function create(Request $request)
     {
         CreatePostValidator::validateOrFail($request->all());
-        $createPostDTO     = CreatePostDTO::fromRequest($request);
+        $createPostDTO = CreatePostDTO::fromRequest($request);
 
         $data = [
             'title'       => $createPostDTO->getTitle(),
@@ -89,5 +91,27 @@ class PostController extends Controller
         event(new PostDeleted($post, Auth::user()));
 
         return JsonResponse::success('پست با موفقیت حذف شد!');
+    }
+
+    /**
+     * Get posts for select input.
+     *
+     * @return JsonResponse
+     *
+     * @throws \Exception
+     */
+    public function getForSelect(Request $request)
+    {
+        $searchKey = $request->get('s');
+
+        $data = (new PostFilter())
+            ->search($searchKey)
+            ->select(['id as key', 'title as value'])
+            ->latest()
+            ->paginate()
+            ->toArray()
+        ;
+
+        return JsonResponse::success('', compact('data'));
     }
 }
