@@ -5,7 +5,7 @@ import { toFaNumber } from '../app/number-formatters.js';
 import { request } from '../app/utilities/httpClient/httpClient';
 import InfiniteScroll from '../app/utils/infinite-scroll';
 import { v3handleError } from '../app/utilities/v3-errorHandler.js';
-import { mountApp } from '../app/vuejs/themes/second-vue-app.js';
+import { mountApp, unmountApp } from '../app/vuejs/themes/second-vue-app.js';
 
 const TOOLTIP_SHOW_TASKS = 'نمایش همه تسک‌ها';
 const TOOLTIP_HIDE_TASKS = 'بستن همه تسک‌ها';
@@ -124,9 +124,9 @@ export const crmTasknitializeHandlers = () => {
     parent
       .find('.tab-contents > .tab-content:eq(' + ($(this).index() - 1) + ')')
       .addClass('active');
-      if($(this).attr('id')==="proforma-invoice-tab"){
-        mountApp(currentTaskMobile)
-      }
+    if ($(this).attr('id') === 'proforma-invoice-tab') {
+      mountApp(currentTaskMobile);
+    }
   });
 
   $(document).on('change', SELECTOR_SHOW_ALL_TASK, function () {
@@ -239,10 +239,15 @@ export const crmTasknitializeHandlers = () => {
       'crm_scope_filter=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
     window.location.href = this.href;
   });
+  $('#task-details').on('click', function (e) {
+    if (e.target.id === 'task-details') {
+      unmountApp();
+    }
+  });
 };
 
 const afterLoadTaskModal = (data) => {
-  currentTaskMobile=data.response.mobile;
+  currentTaskMobile = data.response.mobile;
   const target = data.tag.data('target');
   $(target).html(data.response.html);
   if ($(target).is(':hidden')) {
