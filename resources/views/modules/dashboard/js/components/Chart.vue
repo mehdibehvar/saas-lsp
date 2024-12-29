@@ -51,7 +51,9 @@ export default {
   margin-right: 0 !important;
   margin-left: 10px !important;
 }
-
+.apexcharts-legend-marker{
+  margin-right: 10px!important;
+}
 .apexcharts-tooltip-series-group.apexcharts-active,
 .apexcharts-tooltip-series-group:last-child {
   padding-bottom: 0 !important;
