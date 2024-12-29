@@ -48,6 +48,8 @@ class CRMSearchParams
 
     public ?TaskScopeFilter $scope = null;
 
+    public SearchType $searchType = SearchType::LOCALLY;
+
     public function __construct(
         public readonly User $currentUser
     ) {
