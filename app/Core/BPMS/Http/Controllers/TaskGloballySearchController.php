@@ -21,6 +21,7 @@ use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Http\Requests\TaskGloballySearchRequest;
 use App\Core\BPMS\Mappers\SearchParamMapper;
 use App\Core\BPMS\Services\TaskSearch\SearchService;
+use App\Core\BPMS\Services\TaskSearch\SearchType;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use Illuminate\Support\Facades\Auth;
@@ -32,6 +33,7 @@ class TaskGloballySearchController
         $searchKey         = $request->get('s');
         $type              = $request->get('type');
         $params            = SearchParamMapper::requestMap(Auth::user(), $request);
+        $params->searchType = SearchType::GLOBALLY;
         $tasksSearchResult = $searchService->execute(Task::query(), $params)
             ->withCount(['followups'])
             ->has('workflow')
