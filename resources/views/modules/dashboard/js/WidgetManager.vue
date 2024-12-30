@@ -85,7 +85,6 @@ const getTabData = async (index, tab) => {
   await updateData(props.url + '/' + tab.method, index);
 };
 const filters = async (filters) => {
-  console.log(filters);
 
   let methodsLoaded = options.value
     .filter((d) => d.load === true)
