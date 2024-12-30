@@ -25,7 +25,8 @@ function updateTaskIds(_this) {
 
 function beforeDispatch(response) {
   const form = response.tag;
-
+  if (form.length === 0 || form.find('button[type=submit]').length === 0)
+    return;
   form
     .find('button[type=submit]')
     .addClass('spinner-left success')
@@ -62,14 +63,15 @@ const updateSidebarState = () => {
   }
 
   const checkboxes = table.querySelectorAll('.tr-checkbox');
-  checkboxes.forEach((checkbox) => {
-    checkbox.addEventListener('change', () => {
-      updateSelectedCount(table);
-      updateSelectAllCheckbox(table);
-      showTasksByPeriod(table);
-      checkSelectedRows(table);
+  checkboxes.length > 0 &&
+    checkboxes.forEach((checkbox) => {
+      checkbox.addEventListener('change', () => {
+        updateSelectedCount(table);
+        updateSelectAllCheckbox(table);
+        showTasksByPeriod(table);
+        checkSelectedRows(table);
+      });
     });
-  });
 
   if (showTasksByPeriodButton) {
     showTasksByPeriodButton.addEventListener('click', () => {
@@ -93,14 +95,18 @@ export const initializeManualPage = () => {
 
     $('input[name=tasks]').length > 0 &&
       $(document).on('change', 'input[name=tasks]', function () {
-        let _this = $(this),
-          value = _this.val(),
-          tasksInput = $('input[type=hidden][name=task_ids]'),
-          taskIds = tasksInput.val()?.split(',');
-        taskIds = taskIds.filter((n) => n);
+        const _this = $(this);
+        const value = _this.val();
+        const tasksInput = $('input[type=hidden][name=task_ids]');
+        let taskIds = tasksInput.val()
+          ? tasksInput
+              .val()
+              .split(',')
+              .filter((n) => n)
+          : [];
 
         if (_this.prop('checked')) {
-          taskIds.push(value);
+         value!==undefined && taskIds.push(value);
         } else {
           const index = taskIds.indexOf(value);
           if (index !== -1) {
