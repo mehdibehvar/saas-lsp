@@ -22,6 +22,11 @@
             <directory suffix="Test.php">./app/Core/*/Tests/Feature</directory>
             <directory suffix="Test.php">./app/Core/*/*/Tests/Feature</directory>
         </testsuite>
+
+        <testsuite name="CoreIntegration">
+            <directory suffix="Test.php">./app/Core/*/Tests/Integration</directory>
+            <directory suffix="Test.php">./app/Core/*/*/Tests/Integration</directory>
+        </testsuite>
     </testsuites>
     <coverage processUncoveredFiles="true">
         <include>

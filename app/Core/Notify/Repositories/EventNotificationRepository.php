@@ -19,7 +19,7 @@ namespace App\Core\Notify\Repositories;
 
 use App\Core\Notify\Entities\EventNotification;
 use App\Core\Platform\Event\Entities\Event;
-use App\Models\BaseModel;
+use App\Models\Contracts\BaseModelContract;
 use App\Repositories\BaseRepository;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
@@ -36,7 +36,7 @@ class EventNotificationRepository extends BaseRepository
         return EventNotification::class;
     }
 
-    public function getNotifications(Event $currentEvent, ?BaseModel $eventEntity): Collection
+    public function getNotifications(Event $currentEvent, ?BaseModelContract $eventEntity): Collection
     {
         return $this->model::query()
             ->where('event_id', '=', $currentEvent->id)
