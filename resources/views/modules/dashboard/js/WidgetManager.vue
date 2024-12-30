@@ -53,7 +53,6 @@ const fetchData = async (url) => {
     url = url + '?' + searchParams;
   }
   try {
-    // isLoading.value = true;
     const response = await get(newUrl);
 
     if (response.success === true) {
