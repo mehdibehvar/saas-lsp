@@ -15,7 +15,7 @@
     </div>
     <div class="col-lg-4 col-12">
         <div class="input-group">
-            <input type="text" class="ltr" name="title_en" value="{{ $series->title_en ?? '' }}">
+            <input type="text" class="ltr english-only" name="title_en" value="{{ $series->title_en ?? '' }}">
             <label class="ltr">نام انگلیسی</label>
         </div>
     </div>

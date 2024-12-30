@@ -8,11 +8,13 @@ data-route="{{ safe_route('cms.api.admin.v3.posts-series.update', ['id' => $post
                 <div class="list-col full text-secondary-50">
                     <i class="icon si-arrows-move-2-r fs-28"></i>
                 </div>
-                <div class="list-col flex-grow-1 full">
-                    <div class="title fw-700">
-                        <span class="item-order text-primary p-2 fs-20">{{ $post->pivot->order }}</span>
+                <div class="list-col flex-grow-1">
+                    <div class="fw-700">
                         <span>
-                            <span class="md">{{ $post->title }}</span>
+                            <span class="title md">
+                                <span class="item-order text-primary p-1 fs-20 fw-700">{{ $post->pivot->order }}</span>
+                                {{ $post->title }}
+                            </span>
                             <small class="subtitle">{{ $post->slug }}</small>
                         </span>
                     </div>

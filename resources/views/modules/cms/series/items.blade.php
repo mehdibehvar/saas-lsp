@@ -8,7 +8,8 @@
 @section('content')
     <div class="dash-content">
         <section>
-            <div class="header p-0 card-info sticky-header">
+            <div class="row header p-0 card-info sticky-header">
+                <div class="col-lg-6">
                 <a href="{{ safe_route('cms.series.list', ['module' => request()->get('module')]) }}" class="item active">
                     <i class="icon si-stack-r"></i>
                     <div class="text">
@@ -18,12 +19,13 @@
                         </span>
                     </div>
                 </a>
-                <div class="item py-0 me-auto md w-40">
+                </div>
+                <div class="col-lg-6 p-4 py-0 me-auto md w-fit--sm w-40">
                     <form class="input-group sm" enctype="multipart/form-data" data-after-success="refresh"
                         data-jsc="ajax-form" action="{{ safe_route('cms.api.admin.v3.posts-series.store') }}"
                         method="post">
                         @csrf
-                        <select id="post_id" name="post_id" class="select2-standard md"
+                        <select id="post_id" name="post_id" class="select2-standard "
                             data-placeholder="جستوجو و افزودن مقاله"
                             data-ajax_url="{{ safe_route('cms.post.getForSelect') }}">
                         </select>
