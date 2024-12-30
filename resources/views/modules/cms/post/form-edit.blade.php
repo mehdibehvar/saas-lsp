@@ -250,8 +250,7 @@
                         </div>
                         <div class="list hoverable-list p-xs t-sm scrollable" style="max-height: 250px;">
                             @relativeInclude('partials._categories-item', [
-                                'categories' => $transformer['categories']['parents'],
-                                'allCategories' => $transformer['categories']['data'],
+                                'categories' => $transformer['categories']['data'],
                             ])
                         </div>
                         <div class="padding">
