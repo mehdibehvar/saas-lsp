@@ -17,7 +17,6 @@ declare(strict_types = 1);
 
 namespace App\Core\Term\Providers;
 
-use App\Core\Term\Commands\RemoveDuplicateTermmables;
 use Illuminate\Support\ServiceProvider;
 
 class TermServiceProvider extends ServiceProvider
@@ -26,8 +25,6 @@ class TermServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        $this->commands(
-            RemoveDuplicateTermmables::class,
-        );
+        
     }
 }

@@ -26,7 +26,7 @@ return new class extends Migration {
     public function up(): void
     {
         Schema::table('termmables', static function (Blueprint $table): void {
-            $table->unique(['entity_id', 'entity_type', 'term_id', 'term_type'], 'unique_entity_term');
+            $table->unique(['entity_id', 'entity_type', 'term_id'], 'unique_entity_term');
         });
     }
 
