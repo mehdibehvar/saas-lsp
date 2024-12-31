@@ -20,7 +20,7 @@
                 <span class="d-sm-none">٪</span>
             </label>
             <input type="number" name="faculty_share[]" id="faculty_share" class="text-center ltr" placeholder="سهم"
-                value="{{ $share ?? null }}" autocomplete="off">
+                   max="100" min="0" value="{{ $share ?? null }}" autocomplete="off">
         </div>
     </div>
     <div class="col-sm-4">
