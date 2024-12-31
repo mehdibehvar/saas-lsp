@@ -2,10 +2,12 @@ import { toastErrorMessages } from '../v3-errorHandler';
 import { toastSuccessMessage } from '../v3-successHandler';
 import { axiosInstance } from './http.interceptor';
 const handleResponse = (response, showMessage, successMessage) => {
-  if (successMessage) {
-    toast(successMessage,'success',5000,'',40);
-  } else if (showMessage && response.data.status === true) {
-    toastSuccessMessage(response.data);
+  if (showMessage===true) {
+    if (successMessage) {
+      toast(successMessage,'success',5000,'',40);
+    } else if (response.data.status === true) {
+      toastSuccessMessage(response.data);
+    }
   }
   return response.data;
 };
