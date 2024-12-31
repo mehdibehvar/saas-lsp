@@ -13,9 +13,10 @@ const handleResponse = (response, showMessage, successMessage) => {
 };
 
 const handleError = (error, showMessage, errorMessage) => {
-  if (errorMessage) {
-    toast(errorMessage,'danger',5000,'',40);
-  }else if (showMessage) {
+  if (showMessage===true) {
+    if (errorMessage) {
+      toast(errorMessage,'danger',5000,'',40);
+    }
     toastErrorMessages(error);
   }
   return error;

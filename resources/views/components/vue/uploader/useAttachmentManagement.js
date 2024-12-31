@@ -134,7 +134,7 @@ export default function useAttachmentManagement(
             : 'وضعیت غیر فعال شد.',
         );
       } else {
-        vtoast.error(response.message.text);
+        vtoast.error(response.message);
         currentIdLoading.value = currentIdLoading.value.filter(function (item) {
           return item !== mediaId;
         });
