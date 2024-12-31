@@ -3,7 +3,7 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 
-class RemoveDuplicateTermmables extends Migration
+return new class extends Migration
 {
     /**
      * Run the migrations.
@@ -46,4 +46,4 @@ class RemoveDuplicateTermmables extends Migration
     {
         // This migration is not reversible
     }
-}
+};
