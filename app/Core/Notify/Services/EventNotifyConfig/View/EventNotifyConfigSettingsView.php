@@ -20,7 +20,7 @@ namespace App\Core\Notify\Services\EventNotifyConfig\View;
 use App\Core\General\Services\BusinessEvent\EventVariableUtility;
 use App\Core\General\Services\BusinessEvent\TargetUsers;
 use App\Core\Notify\Enums\NotificationChannel;
-use App\Core\Notify\Http\Transformers\NotificationContentTransformer;
+use App\Core\Notify\Http\Transformers\EventNotifyConfigTransformer;
 use App\Core\Notify\Repositories\EventNotifyConfigRepository;
 use App\Core\Platform\Contracts\CustomSettingResponse;
 use App\Core\Platform\Contracts\CustomSettingView;
@@ -39,9 +39,9 @@ class EventNotifyConfigSettingsView implements CustomSettingView
 
         foreach ($this->getEventNotifyConfigs($notificationNames) as $eventNotifyConfig) {
             $event = $eventNotifyConfig->event;
-            $data  = (array) NotificationContentTransformer::make(
+            $data  = (array) EventNotifyConfigTransformer::make(
                 request(),
-                $eventNotifyConfig->notification
+                $eventNotifyConfig
             );
             $data['event_id']             = $event->id;
             $data['targetUsers']          = TargetUsers::getEventTargetUsers($event);

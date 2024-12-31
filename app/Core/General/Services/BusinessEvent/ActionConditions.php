@@ -58,7 +58,7 @@ class ActionConditions implements ConditionsContract
 
     public static function checkEventConditions(
         BusinessEvent $businessEvent,
-        array $properties
+        ?array $properties
     ): bool {
         if (empty($properties)) {
             return true;

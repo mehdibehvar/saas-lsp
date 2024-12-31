@@ -13,7 +13,7 @@
                 <div class="item active">
                     <i class="icon si-file-plus"></i>
                     <div class="text">
-                        <span class="title">{{ isset($eventNotifyConfig) ? ('ویرایش ' . $eventNotifyConfig->name) : 'افزودن نوتیفیکیشن‌' }}</span>
+                        <span class="title">{{ isset($eventNotifyConfig) ? ('ویرایش ' . $eventNotifyConfig->title) : 'افزودن نوتیفیکیشن‌' }}</span>
                     </div>
                 </div>
             </div>

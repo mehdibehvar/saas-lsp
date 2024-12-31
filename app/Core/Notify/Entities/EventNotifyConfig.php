@@ -38,6 +38,7 @@ use Illuminate\Support\Carbon;
  * @property string $user_id_column
  * @property string $entity_type
  * @property int    $entity_id
+ * @property int    $delay_in_seconds
  * @property array  $condition
  * @property array  $payload
  * @property bool   $is_active
@@ -182,6 +183,15 @@ class EventNotifyConfig extends BaseModel
                     ->first()
                     ->email_subject ?? ''
                     ;
+            },
+        );
+    }
+
+    public function delayInMinutes(): Attribute
+    {
+        return new Attribute(
+            get: function (): int {
+                return (int) floor($this->delay_in_seconds / 60);
             },
         );
     }

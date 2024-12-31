@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -19,20 +19,21 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class() extends Migration {
+return new class() extends Migration{
     public function up(): void
     {
-        Schema::table('event_notification_configs', static function (Blueprint $table): void {
-            $table->string('name', 64)->after('event_id')->nullable();
-            $table->index('name', 'event_notification_configs_name_index');
+        Schema::table('event_notify_configs', function (Blueprint $table) {
+            $table->unsignedBigInteger('delay_in_seconds')
+                ->default(0)
+                ->after('payload')
+            ;
         });
     }
 
     public function down(): void
     {
-        Schema::table('event_notification_configs', static function (Blueprint $table): void {
-            $table->dropIndex('event_notification_configs_name_index');
-            $table->dropColumn('name');
+        Schema::table('event_notify_configs', function (Blueprint $table) {
+            $table->dropColumn('delay_in_seconds');
         });
     }
 };
