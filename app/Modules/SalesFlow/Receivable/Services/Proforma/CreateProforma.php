@@ -27,6 +27,8 @@ use App\Modules\SalesFlow\Cart\DTOs\CouponEntitiesDTO;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\SalesFlow\Cart\Entities\CouponEntity;
+use App\Modules\SalesFlow\Cart\Enums\CartStatus;
+use App\Modules\SalesFlow\Cart\Enums\CartType;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use App\Modules\SalesFlow\Cart\Services\CartService;
 use App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplier;
@@ -58,6 +60,8 @@ class CreateProforma
         $user = $this->getUserByMobile($data->mobile);
         $items = $this->normalizeItems($data->items);
         $this->checkHaveAlreadyEnrolled($user, $items);
+        $this->cancelCartsOfUser($user);
+
         $proforma = ProformaMapper::entityMap(new Cart(), $user, $data);
         $proforma->save();
 
@@ -263,5 +267,14 @@ class CreateProforma
                 throw ProformaException::userHaveAlreadyEnrolled($item['entity']);
             }
         }
+    }
+
+    private function cancelCartsOfUser(User $user): void
+    {
+        $this->cartService->cancel(
+            $user,
+            [CartType::CART],
+            [CartStatus::DRAFT, CartStatus::PENDING]
+        );
     }
 }

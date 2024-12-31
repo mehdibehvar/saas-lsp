@@ -24,7 +24,8 @@ class PaymentService
             throw PaymentException::paymentHasAlreadyPaid();
         }
         $payment = $this->repository->update([
-            'status' => $status ? PaymentStatus::PAID : PaymentStatus::UNPAID
+            'status' => $status ? PaymentStatus::PAID : PaymentStatus::UNPAID,
+            'verified_at' => now()
         ], $payment->id);
 
         $this->cartRepository->update([

@@ -38,6 +38,13 @@ class CartFactory extends Factory
         ];
     }
 
+    public function draft(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'status' => CartStatus::DRAFT,
+        ]);
+    }
+
     public function pending(): static
     {
         return $this->state(fn (array $attributes) => [
@@ -49,6 +56,13 @@ class CartFactory extends Factory
     {
         return $this->state(fn (array $attributes) => [
             'type' => CartType::PROFORMA,
+        ]);
+    }
+
+    public function cart(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'type' => CartType::CART,
         ]);
     }
 }
