@@ -17,12 +17,16 @@ declare(strict_types = 1);
 
 namespace App\Core\User\Http\Controllers\API\V3\Admin;
 
+use App\Core\Access\Enums\RoleLevel;
 use App\Core\User\Http\Requests\API\V3\Admin\UserStoreRequest;
 use App\Core\User\Http\Requests\API\V3\Admin\UserUpdateRequest;
 use App\Core\User\Http\Transformers\V3\Admin\UserTransformer;
 use App\Core\User\Repositories\UserRepository;
+use App\Criteria\HasModulePermission;
 use App\Http\Controllers\BaseAdminAPIController;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Prettus\Repository\Exceptions\RepositoryException;
 
 class UserController extends BaseAdminAPIController
 {
@@ -31,14 +35,21 @@ class UserController extends BaseAdminAPIController
         parent::__construct(resolve(UserRepository::class), resolve(UserTransformer::class));
     }
 
-    /* // in base controller we have index method
-       // If you want to overwrite index method un-comment it:
+
+    /**
+     * @throws RepositoryException
+     */
     public function index(Request $request): JsonResponse
     {
-       // You can get response and work on it by un-comment:
-       // $response = parent::index($request);
+        $module = $request->get('module');
+        $roleLevel = $request->get('role_level');
+
+        if ($module && $roleLevel) {
+            $roleLevelEnum = RoleLevel::from((int) $roleLevel);
+            $this->repository->pushCriteria(new HasModulePermission($module, $roleLevelEnum));
+        }
+        return parent::index($request);
     }
-    */
 
     /* // in base controller we have keyValList method
        // If you want to overwrite keyValList method un-comment it:

@@ -162,5 +162,9 @@ class CoreRouteServiceProvider extends ServiceProvider
              */
             ->withoutMiddleware(SetAPIGuard::class)
             ->group(core_path('User/Routes/api/client/v3.php'));
+
+        Route::prefix('api/admin/v3')
+            ->middleware('api')
+            ->group(core_path('User/Routes/api/admin/v3.php'));
     }
 }
