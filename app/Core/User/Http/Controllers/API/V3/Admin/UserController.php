@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -22,7 +22,7 @@ use App\Core\User\Http\Requests\API\V3\Admin\UserStoreRequest;
 use App\Core\User\Http\Requests\API\V3\Admin\UserUpdateRequest;
 use App\Core\User\Http\Transformers\V3\Admin\UserTransformer;
 use App\Core\User\Repositories\UserRepository;
-use App\Criteria\HasModulePermission;
+use App\Criteria\HasModulePermissionCriteria;
 use App\Http\Controllers\BaseAdminAPIController;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -41,13 +41,13 @@ class UserController extends BaseAdminAPIController
      */
     public function index(Request $request): JsonResponse
     {
-        $module = $request->get('module');
-        $roleLevel = $request->get('role_level');
+        $this->repository->pushCriteria(
+            new HasModulePermissionCriteria(
+                $request->get('module'),
+                RoleLevel::tryFrom((int)$request->get('role_level'))
+            )
+        );
 
-        if ($module && $roleLevel) {
-            $roleLevelEnum = RoleLevel::from((int) $roleLevel);
-            $this->repository->pushCriteria(new HasModulePermission($module, $roleLevelEnum));
-        }
         return parent::index($request);
     }
 
