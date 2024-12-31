@@ -21,8 +21,10 @@ use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Platform\Event\Traits\HasEvent;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
+use App\Modules\Support\Database\Factories\TopicFactory;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -63,6 +65,7 @@ use Illuminate\Support\Carbon;
 class EventNotifyConfig extends BaseModel
 {
     use HasEvent;
+    use HasFactory;
 
     protected $table = 'event_notify_configs';
 
@@ -73,6 +76,11 @@ class EventNotifyConfig extends BaseModel
         'payload'   => 'array',
         'is_active' => 'boolean',
     ];
+
+    protected static function newFactory()
+    {
+        return TopicFactory::new();
+    }
 
     public function notification(): BelongsTo
     {
