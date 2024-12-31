@@ -41,17 +41,26 @@ class TermRepository extends BaseRepository
         return Term::class;
     }
 
+    /**
+     * Sync terms.
+     *
+     * Syncs terms for a given entity.
+     *
+     * @return mixed
+     *
+     * @throws \Exception
+     *
+     * @author Behnam Moradi
+     */
     public function syncTerms(Model $targetModel, array $tags, array $categories, ?int $mainCategory = null)
     {
         $terms = [];
-
-        $categories[] = $mainCategory;
 
         foreach ($categories as $categoryId) {
             $terms[] = [
                 'term_id'   => (int) $categoryId,
                 'term_type' => TermType::Category->value,
-                'is_main'   => $mainCategory === $categoryId,
+                'is_main'   => (int)$mainCategory === (int)$categoryId,
             ];
         }
 
@@ -64,6 +73,19 @@ class TermRepository extends BaseRepository
             }
         }
 
-        return $targetModel->terms()->sync($terms);
+        // Ensure only unique terms
+        $uniqueTerms = array_unique($terms, SORT_REGULAR);
+
+        // Ensure only one main category
+        $mainCategories = array_filter($uniqueTerms, static function ($term) {
+            return $term['is_main'] ?? false;
+        });
+
+        // Throw exception if more than one main category
+        if (\count($mainCategories) > 1) {
+            throw new \Exception('Only one main category is allowed per entity.');
+        }
+
+        return $targetModel->terms()->sync($uniqueTerms);
     }
 }

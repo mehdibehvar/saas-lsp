@@ -43,4 +43,21 @@ class PartialUpdatePostValidator extends EntityValidator
             // TODO meta data
         ];
     }
+
+    public function messages(): array
+    {
+        return [
+            'title.min'                => 'عنوان باید حداقل 2 کاراکتر باشد.',
+            'slug.unique'              => 'عنوان انتخاب شده قبلا انتخاب شده است.',
+            'type.in'                  => 'نوع پست مورد نظر یافت نشد.',
+            'media.mimes'              => 'فایل مدیا باید mp3 یا mp4 باشد.',
+            'media.max'                => 'حجم فایل مدیا باید کمتر از 200 مگابایت باشد.',
+            'media_name.required_with' => 'نام فایل مدیا باید وارد شود.',
+            'tags.exists'              => 'تگ مورد نظر یافت نشد.',
+            'categories.exists'        => 'دسته مورد نظر یافت نشد.',
+            'main_category.exists'     => 'دسته اصلی مورد نظر یافت نشد.',
+            'vocabulary_fa.max'        => 'متن فارسی باید حداکثر 100 کاراکتر باشد.',
+            'vocabulary_en.max'        => 'متن انگلیسی باید حداکثر 100 کاراکتر باشد.',
+        ];
+    }
 }
