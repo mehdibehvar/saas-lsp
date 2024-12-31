@@ -18,11 +18,9 @@ declare(strict_types = 1);
 namespace App\Core\General\Services\BusinessEvent;
 
 use App\Core\General\Contracts\Events\BusinessEvent;
-use App\Core\General\Utilities\TextVariableInjector;
 use App\Core\Platform\Event\Entities\Event;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Log;
 
 class EventUtility
 {
@@ -35,46 +33,49 @@ class EventUtility
         ;
     }
 
-    public static function getEvent($eventClassName): ?Event
+    public static function getEvent(string|BusinessEvent $businessEvent): Event
     {
-        return Event::query()
-            ->where('event', '=', $eventClassName)
+        $businessEventClass = $businessEvent instanceof BusinessEvent
+            ? get_class($businessEvent)
+            : $businessEvent;
+        $event = Event::query()
+            ->where('event', '=', $businessEventClass)
             ->first()
         ;
+
+        if (null === $event) {
+            $eventName = class_basename($businessEventClass);
+            throw new \RuntimeException("The `{$eventName}` does not exists.");
+        }
+
+        return $event;
     }
 
     public static function eventIsValid(?Event $event): bool
     {
-        return $event && class_exists($event->event);
+        return $event
+            && class_exists($event->event)
+            && is_subclass_of($event->event, BusinessEvent::class);
     }
 
-    public static function getEntity(BusinessEvent $businessEvent): ?Model
+    public static function getEntity(BusinessEvent $businessEvent): Model
     {
         $varName = $businessEvent::entityVarName();
+        $model = $businessEvent->{$varName} ?? null;
 
-        return $businessEvent->{$varName} ?? null;
+        if (null === $model) {
+            $eventName = class_basename($businessEvent);
+            throw new \InvalidArgumentException(
+                "The `{$eventName}` event lacks a primary entity variable. \n
+                varName is:{$varName}"
+            );
+        }
+
+        return $model;
     }
 
     public static function getActor(BusinessEvent $businessEvent): ?User
     {
-        return $businessEvent->user;
-    }
-
-    public static function validateEntityVarName(BusinessEvent $event): bool
-    {
-        $eventClass    = class_basename($event);
-        $entityVarName = $event::entityVarName();
-        if (!isset($event->{$entityVarName}) || !$event->{$entityVarName}) {
-            // When the varName is invalid or null.
-            Log::error(
-                "The business events handler tried to handle event but failed because the varName is invalid. \n
-                varName value is:{$entityVarName} on Event {$eventClass}",
-                debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS)
-            );
-
-            return false;
-        }
-
-        return true;
+        return $businessEvent->user ?? null;
     }
 }

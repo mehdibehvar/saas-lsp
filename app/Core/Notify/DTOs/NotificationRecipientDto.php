@@ -29,8 +29,8 @@ class NotificationRecipientDto
     private array $templates = [];
 
     public function __construct(
-        private readonly NotificationContent $content,
-        private readonly array $recipientData,
+        private readonly NotifyContent $content,
+        private readonly array         $recipientData,
     ) {
     }
 
@@ -46,7 +46,7 @@ class NotificationRecipientDto
         return $this->templates[$channel->value] ?? $channel->getDefaultTemplate($this->getContent());
     }
 
-    public function getContent(): NotificationContent
+    public function getContent(): NotifyContent
     {
         return $this->content;
     }

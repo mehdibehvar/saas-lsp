@@ -22,7 +22,7 @@ use App\Core\BPMS\Database\Factories\WorkflowStateFactory;
 use App\Core\BPMS\Enums\DelayedActionType;
 use App\Core\BPMS\Enums\StateOrdinationType;
 use App\Core\BPMS\Enums\StatePosition;
-use App\Core\Notify\Traits\HasEventNotification;
+use App\Core\Notify\Traits\HasEventNotifyConfig;
 use App\Models\BaseModel;
 use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Eloquent\Collection;
@@ -65,7 +65,7 @@ use Illuminate\Support\Carbon;
 class WorkflowState extends BaseModel
 {
     use HasAutoAction;
-    use HasEventNotification;
+    use HasEventNotifyConfig;
     use HasFactory;
     use SoftDeletes;
 

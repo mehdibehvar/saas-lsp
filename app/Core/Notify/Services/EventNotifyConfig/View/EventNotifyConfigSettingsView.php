@@ -15,33 +15,33 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\Notify\Services\EventNotification\View;
+namespace App\Core\Notify\Services\EventNotifyConfig\View;
 
 use App\Core\General\Services\BusinessEvent\EventVariableUtility;
 use App\Core\General\Services\BusinessEvent\TargetUsers;
 use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Notify\Http\Transformers\NotificationContentTransformer;
-use App\Core\Notify\Repositories\EventNotificationRepository;
+use App\Core\Notify\Repositories\EventNotifyConfigRepository;
 use App\Core\Platform\Contracts\CustomSettingResponse;
 use App\Core\Platform\Contracts\CustomSettingView;
 use Illuminate\Database\Eloquent\Collection;
 
-class EventNotificationSettingsView implements CustomSettingView
+class EventNotifyConfigSettingsView implements CustomSettingView
 {
     public function __construct(
-        private readonly EventNotificationRepository $repository
+        private readonly EventNotifyConfigRepository $repository
     ) {
     }
 
     public function handle(array $notificationNames): CustomSettingResponse
     {
-        $result = new EventNotificationSettingsResponse();
+        $result = new EventNotifyConfigSettingsResponse();
 
-        foreach ($this->getEventNotifications($notificationNames) as $eventNotification) {
-            $event = $eventNotification->event;
+        foreach ($this->getEventNotifyConfigs($notificationNames) as $eventNotifyConfig) {
+            $event = $eventNotifyConfig->event;
             $data  = (array) NotificationContentTransformer::make(
                 request(),
-                $eventNotification->notification
+                $eventNotifyConfig->notification
             );
             $data['event_id']             = $event->id;
             $data['targetUsers']          = TargetUsers::getEventTargetUsers($event);
@@ -49,7 +49,7 @@ class EventNotificationSettingsView implements CustomSettingView
             $data['is_active_sms']        = $this->isActiveSms($data['channels']);
             $data['is_active_email']      = $this->isActiveEmail($data['channels']);
 
-            $result->add($eventNotification->name, (object) $data);
+            $result->add($eventNotifyConfig->name, (object) $data);
         }
 
         if ($result->isEmpty()) {
@@ -59,10 +59,10 @@ class EventNotificationSettingsView implements CustomSettingView
         return $result;
     }
 
-    private function getEventNotifications(array $notificationNames): Collection
+    private function getEventNotifyConfigs(array $notifyNames): Collection
     {
         return $this->repository
-            ->whereIn('name', $notificationNames)
+            ->whereIn('name', $notifyNames)
             ->get()
         ;
     }

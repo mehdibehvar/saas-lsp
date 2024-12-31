@@ -15,55 +15,39 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\Notify\Services\EventNotification;
+namespace App\Core\Notify\Services\EventNotifyConfig;
 
 use App\Core\General\Contracts\Events\BusinessEvent;
-use App\Core\Notify\DTOs\NotificationContent;
+use App\Core\Notify\DTOs\NotifyContent;
 use App\Core\Notify\DTOs\NotificationData;
 use App\Core\Notify\DTOs\NotificationRecipientDto;
 use App\Core\Notify\DTOs\NotificationTiming;
-use App\Core\Notify\Entities\EventNotification;
+use App\Core\Notify\Entities\EventNotifyConfig;
 use App\Core\Notify\Entities\Notification;
 use App\Core\Notify\Enums\NotificationType;
 use App\Core\Notify\Enums\TimingType;
-use App\Core\Notify\Jobs\PrepareNotificationJob;
-use App\Core\Notify\Mappers\NotificationContentMapper;
+use App\Core\Notify\Mappers\NotifyContentMapper;
 use App\Core\Notify\Services\Notification\NotificationCreator;
 use App\Core\Notify\Utilities\Recipient;
-use App\Core\User\Entities\User;
-use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 
-class EventNotificationService
+class EventNotifyConfigSender
 {
     public function __construct(
-        private readonly Request $request,
         private readonly NotificationCreator $notificationCreator,
     ) {
     }
 
-    public function storeNotification(NotificationContent $notificationContent): Notification
-    {
-        $notificationData = new NotificationData(
-            content   : $notificationContent,
-            recipients: [],
-            type      : NotificationType::EventBase
-        );
-
-        return $this->notificationCreator->handle($notificationData);
-    }
-
-    public function sendNotifications(
-        EventNotification $eventNotification,
-        BusinessEvent $businessEvent,
-        Collection $targetUsers,
-        int $delayInMinute = 0,
-    ): void {
-        $notificationContent = NotificationContentMapper::DTOMap(
-            $eventNotification->notification,
+    public function dispatch(
+        EventNotifyConfig $eventNotifyConfig,
+        BusinessEvent     $businessEvent,
+        Collection        $targetUsers,
+        int               $delayInMinute = 0,
+    ): Notification {
+        $notificationContent = NotifyContentMapper::fromEventNotifyConfig(
+            $eventNotifyConfig,
             $businessEvent
         );
-
         $recipients       = $this->getRecipients($notificationContent, $targetUsers);
         $notificationData = new NotificationData(
             content   : $notificationContent,
@@ -80,17 +64,15 @@ class EventNotificationService
             );
         }
 
-        foreach ($eventNotification->notification->items as $notificationItem) {
-            PrepareNotificationJob::dispatch(
-                $eventNotification->notification,
-                $notificationItem,
-                $notificationData,
-            );
-        }
+        return resolve(NotificationCreator::class)
+            ->handle($notificationData)
+        ;
     }
 
-    private function getRecipients(NotificationContent $content, Collection $targetUsers): array
-    {
+    private function getRecipients(
+        NotifyContent $content,
+        Collection    $targetUsers
+    ): array {
         if ($targetUsers->isEmpty()) {
             return [];
         }

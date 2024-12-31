@@ -30,7 +30,7 @@ class TargetUsers implements AvailableUsersContract
         try {
             $result = $callback($businessEvent);
 
-            return $result instanceof Collection ? $result : new Collection($result);
+            return $result instanceof Collection ? $result : new Collection([$result]);
         } catch (\Exception $exception){
             Log::error($exception->getMessage(), compact('exception'));
 

@@ -18,7 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\Notify\Services\MassNotification;
 
 use App\Core\Notify\DTOs\MassNotificationData;
-use App\Core\Notify\DTOs\NotificationContent;
+use App\Core\Notify\DTOs\NotifyContent;
 use App\Core\Notify\DTOs\NotificationData;
 use App\Core\Notify\DTOs\NotificationRecipientDto;
 use App\Core\Notify\Entities\MassNotification as MassNotificationModel;
@@ -36,7 +36,7 @@ class MassNotificationService
 {
     public function __construct(
         private readonly MassNotificationData $massData,
-        private readonly NotificationContent $content,
+        private readonly NotifyContent        $content,
     ) {
     }
 

@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Services\SmsCode\Listeners;
 
-use App\Core\Notify\DTOs\NotificationContent;
+use App\Core\Notify\DTOs\NotifyContent;
 use App\Core\Notify\DTOs\NotificationRecipientDto;
 use App\Core\Notify\Entities\ReceivedSms;
 use App\Core\Notify\Entities\SmsCodeConfig;
@@ -122,7 +122,7 @@ class SmsCodeReceivedHandler implements ShouldQueue
         $channels = [NotificationChannel::SMS->value];
         $title    = 'The SMS code does not have an associated product';
         $message  = 'کاربر گرامی در حال حاضر امکان ثبت نام در دوره مورد نظر وجود ندارد.';
-        $content  = (new NotificationContent($channels, $title))
+        $content  = (new NotifyContent($channels, $title))
             ->setSmsContent($message)
         ;
         $notifyData = (new NotificationRecipientDto($content, [

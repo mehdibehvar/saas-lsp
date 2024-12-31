@@ -19,17 +19,18 @@ namespace App\Core\Notify\Mappers;
 
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\General\Services\BusinessEvent\EventVariableUtility;
-use App\Core\Notify\DTOs\NotificationContent;
+use App\Core\Notify\DTOs\NotifyContent;
+use App\Core\Notify\Entities\EventNotifyConfig;
 use App\Core\Notify\Entities\Notification;
 use Illuminate\Http\Request;
 
-class NotificationContentMapper
+class NotifyContentMapper
 {
-    public static function requestMap(array|Request $request): NotificationContent
+    public static function fromRequest(array|Request $request): NotifyContent
     {
         $request = $request instanceof Request ? $request : new Request($request);
 
-        return (new NotificationContent($request->get('channels'), $request->get('title')))
+        return (new NotifyContent($request->get('channels'), $request->get('title')))
             ->setSubject($request->get('payload')['mail_title'] ?? null)
             ->setMailTheme($request->get('payload')['mail_theme'] ?? null)
             ->setMailContent($request->get('content_mail'))
@@ -39,11 +40,27 @@ class NotificationContentMapper
         ;
     }
 
-    public static function DTOMap(
+    public static function fromEventNotifyConfig(
+        EventNotifyConfig $eventNotifyConfig,
+        BusinessEvent $event
+    ): NotifyContent {
+        return (new NotifyContent($eventNotifyConfig->channels_value, $eventNotifyConfig->title))
+            ->setSubject(EventVariableUtility::applyVariables($event, $eventNotifyConfig->mail_title))
+            ->setMailTheme(EventVariableUtility::applyVariables($event, $eventNotifyConfig->mail_theme))
+            ->setMailContent(EventVariableUtility::applyVariables($event, $eventNotifyConfig->email_content))
+            ->setSmsContent(EventVariableUtility::applyVariables($event, $eventNotifyConfig->sms_content))
+            ->setAppContent(EventVariableUtility::applyVariables($event, $eventNotifyConfig->app_content))
+            ->setTelegramContent(
+                EventVariableUtility::applyVariables($event, $eventNotifyConfig->telegram_content)
+            )
+            ;
+    }
+
+    public static function fromNotification(
         Notification $notification,
         BusinessEvent $event
-    ): NotificationContent {
-        return (new NotificationContent($notification->channels, $notification->title))
+    ): NotifyContent {
+        return (new NotifyContent($notification->channels, $notification->title))
             ->setSubject(EventVariableUtility::applyVariables($event, $notification->subject))
             ->setMailTheme(EventVariableUtility::applyVariables($event, $notification->mail_theme))
             ->setMailContent(EventVariableUtility::applyVariables($event, $notification->email_content))
@@ -52,7 +69,6 @@ class NotificationContentMapper
             ->setTelegramContent(
                 EventVariableUtility::applyVariables($event, $notification->telegram_content)
             )
-            ->setNotificationId($notification->id)
         ;
     }
 }

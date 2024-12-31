@@ -15,7 +15,7 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-use App\Core\Notify\Services\EventNotification\View\EventNotificationSettingsView;
+use App\Core\Notify\Services\EventNotifyConfig\View\EventNotifyConfigSettingsView;
 use App\Core\Platform\Enums\SettingType;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
@@ -54,7 +54,7 @@ return new class extends Migration {
     {
         return [
             'customService' => [
-                'className' => EventNotificationSettingsView::class,
+                'className' => EventNotifyConfigSettingsView::class,
                 'params'    => [
                     'answersheet_corrected',
                     'after_user_enrolled',

@@ -18,45 +18,43 @@ declare(strict_types = 1);
 namespace App\Core\Notify\Mappers;
 
 use App\Core\General\Services\BusinessEvent\ActionConditions;
-use App\Core\Notify\DTOs\EventNotificationDTO;
-use App\Core\Notify\Entities\EventNotification;
-use App\Core\Notify\Entities\Notification;
+use App\Core\Notify\DTOs\EventNotifyConfigDTO;
+use App\Core\Notify\Entities\EventNotifyConfig;
 use App\Core\Platform\Event\Entities\Event;
 use App\Core\User\Entities\User;
 use Illuminate\Http\Request;
 
-class EventNotificationMapper
+class EventNotifyConfigMapper
 {
     public static function entityMap(
-        EventNotification $eventNotification,
-        EventNotificationDTO $notificationData
-    ): EventNotification {
-        $eventNotification->creator_id      = $notificationData->creatorId;
-        $eventNotification->event_id        = $notificationData->eventId;
-        $eventNotification->notification_id = $notificationData->notificationId;
-        $eventNotification->entity_type     = $notificationData->entityType;
-        $eventNotification->entity_id       = $notificationData->entityId;
-        $eventNotification->user_id_column  = $notificationData->userIdColumn;
-        $eventNotification->is_active       = $notificationData->isActive;
-        $eventNotification->condition       = $notificationData->conditions;
-        $eventNotification->payload         = $notificationData->payload;
+        EventNotifyConfig    $eventNotifyConfig,
+        EventNotifyConfigDTO $notificationData
+    ): EventNotifyConfig {
+        $eventNotifyConfig->creator_id      = $notificationData->creatorId;
+        $eventNotifyConfig->title           = $notificationData->title;
+        $eventNotifyConfig->event_id        = $notificationData->eventId;
+        $eventNotifyConfig->entity_type     = $notificationData->entityType;
+        $eventNotifyConfig->entity_id       = $notificationData->entityId;
+        $eventNotifyConfig->user_id_column  = $notificationData->userIdColumn;
+        $eventNotifyConfig->is_active       = $notificationData->isActive;
+        $eventNotifyConfig->condition       = $notificationData->conditions;
+        $eventNotifyConfig->payload         = $notificationData->payload;
 
-        return $eventNotification;
+        return $eventNotifyConfig;
     }
 
     public static function requestMap(
         array|Request $request,
         User $creator,
-        Notification $notification,
         Event $event,
         ?string $name = null,
-    ): EventNotificationDTO {
+    ): EventNotifyConfigDTO {
         $request = $request instanceof Request ? $request : new Request($request);
 
-        $data = new EventNotificationDTO(
+        $data = new EventNotifyConfigDTO(
             creatorId:      $creator->id,
+            title:          $request->get('title'),
             eventId:        $event->id,
-            notificationId: $notification->id,
             userIdColumn:   $request->get('user_id_column'),
             isActive:       !empty($request->get('is_active')),
             entityType:     $request->get('entity_type'),

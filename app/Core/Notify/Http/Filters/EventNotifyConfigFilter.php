@@ -3,14 +3,14 @@
 namespace App\Core\Notify\Http\Filters;
 
 use App\Core\General\Contracts\EntityFilter;
-use App\Core\Notify\Entities\EventNotification;
+use App\Core\Notify\Entities\EventNotifyConfig;
 use Illuminate\Database\Eloquent\Builder;
 
-class EventNotificationFilter extends EntityFilter
+class EventNotifyConfigFilter extends EntityFilter
 {
     public function __construct()
     {
-        $this->query = EventNotification::query();
+        $this->query = EventNotifyConfig::query();
     }
 
     public function search(string $searchKey = null): static

@@ -40,8 +40,8 @@ class NotificationData
     private bool $isForAllUsers = false;
 
     public function __construct(
-        private readonly NotificationContent $content,
-        private readonly array $recipients,
+        private readonly NotifyContent    $content,
+        private readonly array            $recipients,
         private readonly NotificationType $type = NotificationType::Custom
     ) {
         $this->lastTryTimeInHour = config('notification.last_try_time_in_hour');
@@ -83,7 +83,7 @@ class NotificationData
         return $this;
     }
 
-    public function getContent(): NotificationContent
+    public function getContent(): NotifyContent
     {
         return $this->content;
     }

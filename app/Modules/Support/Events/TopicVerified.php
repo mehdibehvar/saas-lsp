@@ -52,12 +52,12 @@ final class TopicVerified extends BaseBusinessEvent
                 'role',
                 new ActionCondition(
                     label: 'برای نقش کاربری خاص',
-                    inputType: 'number',
+                    inputType: 'select',
                     callback: static function (self $event, array $conditions) {
                         return in_array($conditions['role'], $event->user->roles);
                     },
                     choices: Role::query()
-                               ->pluck('name_fa', 'name_en')
+                               ->pluck('name_en', 'name_en')
                                ->toArray()
                 )
             )

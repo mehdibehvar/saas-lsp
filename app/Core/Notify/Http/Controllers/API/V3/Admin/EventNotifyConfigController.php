@@ -2,18 +2,18 @@
 
 namespace App\Core\Notify\Http\Controllers\API\V3\Admin;
 
-use App\Core\Notify\Http\Requests\V3\Admin\EventNotificationStoreRequest;
-use App\Core\Notify\Http\Requests\V3\Admin\EventNotificationUpdateRequest;
-use App\Core\Notify\Http\Transformers\V3\Admin\EventNotificationTransformer;
+use App\Core\Notify\Http\Requests\V3\Admin\EventNotifyConfigStoreRequest;
+use App\Core\Notify\Http\Requests\V3\Admin\EventNotifyConfigUpdateRequest;
+use App\Core\Notify\Http\Transformers\V3\Admin\EventNotifyConfigTransformer;
 use App\Core\Notify\Repositories\NotificationMessageRepository;
 use App\Http\Controllers\BaseAdminAPIController;
 use Illuminate\Http\JsonResponse;
 
-class EventNotificationController extends BaseAdminAPIController
+class EventNotifyConfigController extends BaseAdminAPIController
 {
     public function __construct()
     {
-        parent::__construct(resolve(NotificationMessageRepository::class), resolve(EventNotificationTransformer::class));
+        parent::__construct(resolve(NotificationMessageRepository::class), resolve(EventNotifyConfigTransformer::class));
     }
 
     /* // in base controller we have index method
@@ -43,14 +43,14 @@ class EventNotificationController extends BaseAdminAPIController
     }
     */
 
-    public function store(EventNotificationStoreRequest $request): JsonResponse
+    public function store(EventNotifyConfigStoreRequest $request): JsonResponse
     {
         $model = $this->repository->create($request->validated());
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }
 
-    public function update(int $id, EventNotificationUpdateRequest $request): JsonResponse
+    public function update(int $id, EventNotifyConfigUpdateRequest $request): JsonResponse
     {
         $model = $this->repository->update($request->validated(), $id);
 

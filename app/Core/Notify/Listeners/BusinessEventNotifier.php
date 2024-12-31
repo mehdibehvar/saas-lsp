@@ -21,9 +21,9 @@ use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\General\Services\BusinessEvent\ActionConditions;
 use App\Core\General\Services\BusinessEvent\EventUtility;
 use App\Core\General\Services\BusinessEvent\TargetUsers;
-use App\Core\Notify\Entities\EventNotification;
-use App\Core\Notify\Repositories\EventNotificationRepository;
-use App\Core\Notify\Services\EventNotification\EventNotificationService;
+use App\Core\Notify\Entities\EventNotifyConfig;
+use App\Core\Notify\Repositories\EventNotifyConfigRepository;
+use App\Core\Notify\Services\EventNotifyConfig\EventNotifyConfigSender;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -34,36 +34,32 @@ class BusinessEventNotifier implements ShouldQueue
     use Queueable;
 
     public function __construct(
-        private readonly EventNotificationService $manager,
-        private readonly EventNotificationRepository $repository
+        private readonly EventNotifyConfigSender     $eventNotifyConfigSender,
+        private readonly EventNotifyConfigRepository $repository
     ) {
     }
 
     public function handle(BusinessEvent $businessEvent): void
     {
-        $currentEvent = EventUtility::getEvent(\get_class($businessEvent));
-        if (null === $currentEvent || !EventUtility::validateEntityVarName($businessEvent)) {
-            return;
-        }
+        $currentEvent = EventUtility::getEvent($businessEvent);
+        $eventEntity  = EventUtility::getEntity($businessEvent);
+        $eventNotifyConfigs = $this->repository->getNotifications($currentEvent, $eventEntity);
 
-        $eventEntity        = EventUtility::getEntity($businessEvent);
-        $eventNotifications = $this->repository->getNotifications($currentEvent, $eventEntity);
-
-        foreach ($eventNotifications as $eventNotification) {
-            $this->handleEventNotification(
-                businessEvent: $businessEvent,
-                eventNotification: $eventNotification,
+        foreach ($eventNotifyConfigs as $eventNotifyConfig) {
+            $this->handleEventNotifyConfig(
+                businessEvent    : $businessEvent,
+                eventNotifyConfig: $eventNotifyConfig,
             );
         }
     }
 
-    private function handleEventNotification(
-        BusinessEvent $businessEvent,
-        EventNotification $eventNotification,
+    private function handleEventNotifyConfig(
+        BusinessEvent     $businessEvent,
+        EventNotifyConfig $eventNotifyConfig,
     ): void {
         $targetUsers = TargetUsers::resolveTargetUsers(
             $businessEvent,
-            $eventNotification->user_id_column
+            $eventNotifyConfig->user_id_column
         );
 
         if ($targetUsers->isEmpty()) {
@@ -72,13 +68,13 @@ class BusinessEventNotifier implements ShouldQueue
 
         if (! ActionConditions::checkEventConditions(
             $businessEvent,
-            $eventNotification->condition
+            $eventNotifyConfig->condition
         )) {
             return;
         }
 
-        $this->manager->sendNotifications(
-            $eventNotification,
+        $this->eventNotifyConfigSender->dispatch(
+            $eventNotifyConfig,
             $businessEvent,
             $targetUsers
         );

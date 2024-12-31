@@ -26,14 +26,6 @@ class UnitAssignment implements ShouldQueue
     public function handle(BusinessEvent $gamificationEvent): void
     {
         $currentEvent = EventUtility::getEvent(get_class($gamificationEvent));
-        if (!$currentEvent) {
-            return;
-        }
-
-        if (!EventUtility::validateEntityVarName($gamificationEvent)) {
-            return;
-        }
-
         $antiAction = ActionConditions::getEventFallbackAction($gamificationEvent);
         if (null !== $antiAction) {
             $this->retrievingUnitFromTheUser($gamificationEvent);

@@ -21,7 +21,7 @@ use App\Core\Notify\Enums\EmailTheme;
 use App\Core\Notify\Enums\NotificationChannel;
 use Illuminate\Contracts\Support\Arrayable;
 
-class NotificationContent implements Arrayable
+class NotifyContent implements Arrayable
 {
     private ?string $subject;
 
@@ -95,8 +95,10 @@ class NotificationContent implements Arrayable
         return $this;
     }
 
-    public function getChannelMessage(NotificationChannel $channel): string
+    public function getChannelMessage(NotificationChannel|string $channel): string
     {
+        $channel = is_string($channel) ? NotificationChannel::from($channel) : $channel;
+
         return match ($channel) {
             NotificationChannel::EMAIL    => $this->mailContent,
             NotificationChannel::SMS      => $this->smsContent,

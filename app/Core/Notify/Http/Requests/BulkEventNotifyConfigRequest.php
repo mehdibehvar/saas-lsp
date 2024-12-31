@@ -20,7 +20,7 @@ namespace App\Core\Notify\Http\Requests;
 use App\Core\Notify\Utilities\NotificationContentRules;
 use App\Http\Requests\BaseRequest;
 
-class BulkEventNotificationRequest extends BaseRequest
+class BulkEventNotifyConfigRequest extends BaseRequest
 {
     public function rules(): array
     {

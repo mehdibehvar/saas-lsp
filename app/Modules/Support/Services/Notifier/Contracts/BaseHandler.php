@@ -19,7 +19,7 @@ namespace App\Modules\Support\Services\Notifier\Contracts;
 
 use App\Core\General\Utilities\TextVariableInjector;
 use App\Core\General\Utilities\UrlParser;
-use App\Core\Notify\DTOs\NotificationContent;
+use App\Core\Notify\DTOs\NotifyContent;
 use App\Core\Notify\DTOs\NotificationData;
 use App\Core\Notify\DTOs\NotificationRecipientDto;
 use App\Core\Notify\DTOs\NotificationTiming;
@@ -101,7 +101,7 @@ abstract class BaseHandler
             return;
         }
         $channels = $this->options->channels();
-        $content  = (new NotificationContent($channels, $this->getNotificationTitle()))
+        $content  = (new NotifyContent($channels, $this->getNotificationTitle()))
             ->setSubject($this->parseSubject())
             ->setSmsContent($this->getSmsMessage())
             ->setMailContent($this->getEmailMessage())

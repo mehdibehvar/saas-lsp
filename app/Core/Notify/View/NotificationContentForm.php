@@ -3,9 +3,12 @@
 namespace App\Core\Notify\View;
 
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Notify\DTOs\NotifyContent;
+use App\Core\Notify\Entities\EventNotifyConfig;
 use App\Core\Notify\Entities\Notification;
 use App\Core\Notify\Enums\EmailTheme;
 use App\Core\Notify\Enums\NotificationChannel;
+use App\Core\Notify\Http\Transformers\EventNotifyConfigTransformer;
 use App\Core\Notify\Http\Transformers\NotificationContentTransformer;
 use App\Transformers\EnumTransformer;
 use Illuminate\View\Component;
@@ -32,8 +35,11 @@ class NotificationContentForm extends Component
             ->toArray()
         ;
         $notification = $this->notification;
-        if ($notification instanceof Notification) {
-            $notification = NotificationContentTransformer::make($request, $notification);
+        if ($this->notification instanceof Notification) {
+            $notification = NotificationContentTransformer::make($request, $this->notification);
+        }
+        if ($this->notification instanceof EventNotifyConfig) {
+            $notification = EventNotifyConfigTransformer::make($request, $this->notification);
         }
 
         return WebResponse::view(

@@ -18,7 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\Notify\Services\SmsCode\Listeners\Handlers;
 
 use App\Core\General\Utilities\TextVariableInjector;
-use App\Core\Notify\DTOs\NotificationContent;
+use App\Core\Notify\DTOs\NotifyContent;
 use App\Core\Notify\DTOs\NotificationRecipientDto;
 use App\Core\Notify\Entities\ReceivedSms;
 use App\Core\Notify\Entities\SmsCodeConfig;
@@ -98,7 +98,7 @@ class SubmitUserResponseAfterReceivedSmsCode implements SmsCodeHandler
         $channels = [
             NotificationChannel::SMS->value,
         ];
-        $content = (new NotificationContent($channels, $title))
+        $content = (new NotifyContent($channels, $title))
             ->setSmsContent($text)
         ;
         $recipientData = $this->getRecipientData($mobile, $user);

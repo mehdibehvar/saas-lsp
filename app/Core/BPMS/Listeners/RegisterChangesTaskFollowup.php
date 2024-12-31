@@ -52,7 +52,7 @@ class RegisterChangesTaskFollowup
         ];
         $followupDTO->payload->variables = $event->beforeUpdate->workflow
             ->variables()
-            ->pluck('name_fa', 'name_en')
+            ->pluck('name_en', 'name_en')
             ->toArray()
         ;
         $this->createFollowup->execute($followupDTO);

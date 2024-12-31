@@ -15,10 +15,6 @@ class AutoActionListener
     public function handle(BusinessEvent $event)
     {
         $currentEvent = EventUtility::getEvent(get_class($event));
-        if (!$currentEvent) {
-            return;
-        }
-
         $autoActions = AutoAction::query()
             ->where('event_id', '=', $currentEvent->id)
             ->get();

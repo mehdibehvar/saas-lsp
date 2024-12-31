@@ -15,11 +15,11 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\Notify\Services\EventNotification\View;
+namespace App\Core\Notify\Services\EventNotifyConfig\View;
 
 use App\Core\Platform\Contracts\CustomSettingResponse;
 
-class EventNotificationSettingsResponse implements CustomSettingResponse
+class EventNotifyConfigSettingsResponse implements CustomSettingResponse
 {
     private array $data = [];
 

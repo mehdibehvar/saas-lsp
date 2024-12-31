@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\User\Services\OTPService;
 
-use App\Core\Notify\DTOs\NotificationContent;
+use App\Core\Notify\DTOs\NotifyContent;
 use App\Core\Notify\DTOs\NotificationRecipientDto;
 use App\Core\Notify\Services\Notification\AnonymousNotification;
 use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
@@ -88,7 +88,7 @@ class OTPService
         $channel  = $uniqueKey->type->getChannel();
         $tempCode = $this->create($uniqueKey, $user);
         $template = $this->getTemplate($tempCode, $signature);
-        $content  = new NotificationContent(
+        $content  = new NotifyContent(
             [$channel->value],
             'Verification code'
         );

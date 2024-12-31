@@ -17,14 +17,14 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Repositories;
 
-use App\Core\Notify\Entities\EventNotification;
+use App\Core\Notify\Entities\EventNotifyConfig;
 use App\Core\Platform\Event\Entities\Event;
 use App\Models\Contracts\BaseModelContract;
 use App\Repositories\BaseRepository;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 
-class EventNotificationRepository extends BaseRepository
+class EventNotifyConfigRepository extends BaseRepository
 {
     protected $fieldSearchable = [
         'id'   => '=',
@@ -33,7 +33,7 @@ class EventNotificationRepository extends BaseRepository
 
     public function model(): string
     {
-        return EventNotification::class;
+        return EventNotifyConfig::class;
     }
 
     public function getNotifications(Event $currentEvent, ?BaseModelContract $eventEntity): Collection

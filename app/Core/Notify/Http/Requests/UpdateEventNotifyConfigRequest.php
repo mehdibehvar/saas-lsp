@@ -21,7 +21,7 @@ use App\Core\Notify\Utilities\NotificationContentRules;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Http\Requests\BaseRequest;
 
-class UpdateEventNotificationRequest extends BaseRequest
+class UpdateEventNotifyConfigRequest extends BaseRequest
 {
     public function rules(): array
     {
@@ -30,7 +30,7 @@ class UpdateEventNotificationRequest extends BaseRequest
         return array_merge(
             NotificationContentRules::rules($this->get('channels', [])),
             [
-                'entity_type'    => 'nullable|string|in:' . implode(',', EntitiesMap::allTableName()),
+                'entity_type'    => 'nullable|string|tableName',
                 'entity_id'      => "nullable|numeric|exists:{$entityType},id",
                 'event'          => 'required|exists:core_events,id',
                 'user_id_column' => 'required|string|max:128',

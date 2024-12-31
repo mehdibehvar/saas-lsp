@@ -169,7 +169,7 @@ class Notification extends BaseModel implements HasCoreMedia
         return new Attribute(
             get: function () {
                 return $this->items
-                    ->where('channel', '=', NotificationChannel::INAPP)
+                    ->where('channel', '=', NotificationChannel::EMAIL)
                     ->first()
                     ->payload['mail_theme'] ?? ''
                 ;

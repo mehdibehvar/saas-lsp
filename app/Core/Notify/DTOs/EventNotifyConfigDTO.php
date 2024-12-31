@@ -17,14 +17,14 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\DTOs;
 
-class EventNotificationDTO
+class EventNotifyConfigDTO
 {
     public ?string $name = null;
 
     public function __construct(
         public int $creatorId,
+        public string $title,
         public int $eventId,
-        public int $notificationId,
         public string $userIdColumn,
         public bool $isActive = false,
         public ?string $entityType = null,

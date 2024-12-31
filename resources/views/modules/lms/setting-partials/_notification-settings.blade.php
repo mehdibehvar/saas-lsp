@@ -4,17 +4,17 @@
             <div class="header lg"><i class="si-megaphone-r"></i>اطلاع رسانی</div>
             <div class="t-subtitle mt-neg-10">{{ $data->title }}</div>
         </div>
-        <input type="hidden" name="notifications[{{ $eventNotificationName }}][event]" value="{{ $data->event_id }}">
-        <input type="hidden" name="notifications[{{ $eventNotificationName }}][user_id_column]" value="users.id">
-        <input type="hidden" name="notifications[{{ $eventNotificationName }}][title]" value="{{ $data->title }}">
-        <input type="hidden" name="notifications[{{ $eventNotificationName }}][is_active]" value="on">
+        <input type="hidden" name="notifications[{{ $eventNotifyConfigName }}][event]" value="{{ $data->event_id }}">
+        <input type="hidden" name="notifications[{{ $eventNotifyConfigName }}][user_id_column]" value="users.id">
+        <input type="hidden" name="notifications[{{ $eventNotifyConfigName }}][title]" value="{{ $data->title }}">
+        <input type="hidden" name="notifications[{{ $eventNotifyConfigName }}][is_active]" value="on">
 
         <div class="scroll">
             <div onclick="event.stopPropagation()"
                  class="item activable {{ ! $data->is_active_sms ? 'disable' : '' }}">
                 <div class="header">
                     <label>
-                        <input type="checkbox" name="notifications[{{ $eventNotificationName }}][channels][]" class="switch" value="sms"
+                        <input type="checkbox" name="notifications[{{ $eventNotifyConfigName }}][channels][]" class="switch" value="sms"
                             {{ $data->is_active_sms ? 'checked' : '' }}>
                         پیامک
                     </label>
@@ -22,14 +22,14 @@
                         <span class="badge badge-secondary-light sm me-auto">غیرفعال</span>
                     @endif
                 </div>
-                <textarea name="notifications[{{ $eventNotificationName }}][content_sms]" rows="3"
+                <textarea name="notifications[{{ $eventNotifyConfigName }}][content_sms]" rows="3"
                           placeholder="متن پیامک">{{ $data->content_sms }}</textarea>
             </div>
             <div onclick="event.stopPropagation()"
                  class="item activable {{ ! $data->is_active_email ? 'disable' : '' }}">
                 <div class="header">
                     <label>
-                        <input type="checkbox" class="switch" name="notifications[{{ $eventNotificationName }}][channels][]" value="email"
+                        <input type="checkbox" class="switch" name="notifications[{{ $eventNotifyConfigName }}][channels][]" value="email"
                             {{ $data->is_active_email ? 'checked' : '' }}>
                         ایمیل
                     </label>
@@ -37,9 +37,9 @@
                         <span class="badge badge-secondary-light sm me-auto">غیرفعال</span>
                     @endif
                 </div>
-                <input type="text" name="notifications[{{ $eventNotificationName }}][payload][mail_title]" placeholder="عنوان ایمیل"
+                <input type="text" name="notifications[{{ $eventNotifyConfigName }}][payload][mail_title]" placeholder="عنوان ایمیل"
                        value="{{ $data->mail_title }}">
-                <textarea name="notifications[{{ $eventNotificationName }}][content_mail]" placeholder="متن ایمیل"
+                <textarea name="notifications[{{ $eventNotifyConfigName }}][content_mail]" placeholder="متن ایمیل"
                           rows="3">{{ $data->content_mail }}</textarea>
             </div>
         </div>

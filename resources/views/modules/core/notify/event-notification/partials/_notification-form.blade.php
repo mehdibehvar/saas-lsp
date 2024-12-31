@@ -1,9 +1,9 @@
 <form enctype="multipart/form-data" method="post" data-after-success="refresh" class="content"
-      data-jsc="ajax-form" id="notificationConditionForm" action="{{ isset($eventNotification) ?
-                    safe_route('core.eventNotification.update', $eventNotification->id)
-                    : safe_route('core.eventNotification.store') }}">
+      data-jsc="ajax-form" id="notificationConditionForm" action="{{ isset($eventNotifyConfig) ?
+                    safe_route('core.eventNotifyConfig.update', $eventNotifyConfig->id)
+                    : safe_route('core.eventNotifyConfig.store') }}">
     @csrf
-    <input type="hidden" name="backurl" value="{{ safe_route('core.eventNotification.list') }}">
+    <input type="hidden" name="backurl" value="{{ safe_route('core.eventNotifyConfig.list') }}">
 
     <div class="row padding-x pt-lg-5 justify-content-center">
         <div class="col-xl-11 col-lg-8">
@@ -15,12 +15,12 @@
                                 data-after-success="closure"
                                 data-fn="updateNotificationContent"
                                 data-target="#notificationConditionForm"
-                                data-ajax_request='{"route":"{{ safe_route('core.eventNotification.updateForm') }}"}'>
+                                data-ajax_request='{"route":"{{ safe_route('core.eventNotifyConfig.updateForm') }}"}'>
                             <option value="">انتخاب رویداد</option>
                             @foreach($events as $id => $name_fa)
                                 <option
                                     value="{{ $id }}" {{ old('event') == $id ||
-                                                (isset($eventNotification) && $eventNotification->event_id == $id) ||
+                                                (isset($eventNotifyConfig) && $eventNotifyConfig->event_id == $id) ||
                                                 (isset($event) && $event->id == $id) ? 'selected' : '' }}>{{ $name_fa }}</option>
                             @endforeach
                         </select>
@@ -34,7 +34,7 @@
                             @isset($targetUsers)
                                 @foreach($targetUsers as $column => $targetUserItem)
                                     <option
-                                        value="{{ $column }}" {{ isset($eventNotification) && $column == $eventNotification->user_id_column ? 'selected' : '' }}>{{ $targetUserItem->label }}</option>
+                                        value="{{ $column }}" {{ isset($eventNotifyConfig) && $column == $eventNotifyConfig->user_id_column ? 'selected' : '' }}>{{ $targetUserItem->label }}</option>
                                 @endforeach
                             @endisset
                         </select>
@@ -42,24 +42,24 @@
                 </div>
 
                 @if(isset($conditions))
-                    @include('components.event-conditions', ['conditions' => $conditions, 'entity' => $eventNotification ?? null])
+                    @include('components.event-conditions', ['conditions' => $conditions, 'entity' => $eventNotifyConfig ?? null])
                 @endif
 
                 <div class="col-12 mt-4">
                     <div class="input-group">
                         <label>عنوان</label>
-                        <input type="text" name="title" value="{{ $eventNotification->notification->title ?? null }}">
+                        <input type="text" name="title" value="{{ $eventNotifyConfig->title ?? null }}">
                     </div>
                 </div>
 
                 <x-notification-content-form :customVariableKeys="$customVariableKeys ?? null"
-                                             :notification="$eventNotification->notification ?? null">
+                                             :notification="$eventNotifyConfig ?? null">
                 </x-notification-content-form>
 
                 <div class="col-lg-10 col-sm-8 col-12">
                     <label>
                         <input class="switch"
-                               {{ isset($eventNotification) && $eventNotification->is_active ? 'checked' : '' }} type="checkbox"
+                               {{ isset($eventNotifyConfig) && $eventNotifyConfig->is_active ? 'checked' : '' }} type="checkbox"
                                name="is_active">
                         وضعیت فعال
                     </label>

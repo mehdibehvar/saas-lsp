@@ -1,6 +1,6 @@
 <div class="nestable">
     <div class="list-row sm grid">
-        <div class="content {{ $state->eventNotifications->count() > 0 || $state->autoActions->count() > 0 ? 'nestable-collapse-toggle' : '' }}">
+        <div class="content {{ $state->eventNotifyConfigs->count() > 0 || $state->autoActions->count() > 0 ? 'nestable-collapse-toggle' : '' }}">
             <div class="scrollable">
                 <div class="list-col lg">
                     <span class="title fw-700">{{ $state->name_fa }}</span>
@@ -17,7 +17,7 @@
                        data-after-success="refresh" {{ $state->is_active ? 'checked' : '' }}>
                 <span>فعال</span>
             </label>
-            @if($state->eventNotifications->count() > 0 || $state->autoActions->count() > 0)
+            @if($state->eventNotifyConfigs->count() > 0 || $state->autoActions->count() > 0)
                 <button class="row-icon btn-circle sm si-arrow-bottom-circle"></button>
             @endif
             <span data-jsc="footer.action-form" class="row-icon btn-circle sm si-clock-plus"
@@ -39,7 +39,7 @@
         <div class="footer notification-form">
             <div class="mt-3">
                 <h4>اطلاعیه ورود به مرحله</h4>
-                @relativeInclude('_notification-form')
+                @relativeInclude('_notification-form', ['backUrl' => safe_route('bpms.workflow.edit', ['workflow' => $workflow->id, 'tab' => 'states'])])
             </div>
         </div>
 
@@ -52,8 +52,8 @@
 
     </div>
 
-    @if($state->eventNotifications->count() > 0)
-        @foreach($state->eventNotifications as $eventNotification)
+    @if($state->eventNotifyConfigs->count() > 0)
+        @foreach($state->eventNotifyConfigs as $eventNotifyConfig)
             @relativeInclude('_notification-item')
         @endforeach
     @endif

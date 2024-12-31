@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Core\Notify\Http\Requests\V3\Client;
+namespace App\Core\Notify\Http\Requests\V3\Admin;
 
 use App\Http\Requests\BaseRequest;
 
-class EventNotificationStoreRequest extends BaseRequest
+class EventNotifyConfigUpdateRequest extends BaseRequest
 {
     public function rules()
     {

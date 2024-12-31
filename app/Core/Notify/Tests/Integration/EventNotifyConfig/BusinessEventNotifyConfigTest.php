@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Core\Notify\Tests\Integration\EventNotification;
+namespace App\Core\Notify\Tests\Integration\EventNotifyConfig;
 
 use App\Services\EventsMapService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Tests\TestCase;
 
-class BusinessEventNotificationTest extends TestCase
+class BusinessEventNotifyConfigTest extends TestCase
 {
     use DatabaseTransactions;
 

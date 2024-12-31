@@ -73,7 +73,7 @@ final class ReplyCreated extends SupportEvent
                         return $event->user->hasRole($conditions['user_role']);
                     },
                     choices: Role::query()
-                               ->pluck('name_fa', 'name_en')
+                               ->pluck('name_en', 'name_en')
                                ->toArray()
                 )
             )
