@@ -4,6 +4,8 @@ namespace App\Modules\LMS\Product\Validators\Product;
 
 use App\Core\General\Contracts\EntityValidator;
 use App\Core\SuperType\Entities\SuperType;
+use App\Modules\LMS\Faculty\Enums\FacultyLevel;
+use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\Enums\ProductCycleDays;
 use App\Modules\LMS\Product\Enums\ProductStreamService;
 use App\Modules\LMS\Product\DTOs\ProductDTO;
@@ -14,6 +16,9 @@ class UpdateOrCreateProductValidator extends EntityValidator
 {
     public function rules(): array
     {
+        $facultyLevels = implode(',', array_column(FacultyLevel::cases(), 'value'));
+        $facultyTypes = implode(',', array_column(FacultyType::cases(), 'value'));
+
         return [
             'product_id' => 'nullable|numeric|exists:lms_products,id',
             'type' => 'required|numeric',
@@ -49,11 +54,11 @@ class UpdateOrCreateProductValidator extends EntityValidator
             'faculty_id' => 'required|array',
             'faculty_id.*' => 'required|numeric',
             'faculty_type' => 'required|array',
-            'faculty_type.*' => 'required|numeric',
+            'faculty_type.*' => 'required|numeric|in:'.$facultyTypes,
             'faculty_level' => 'required|array',
-            'faculty_level.*' => 'required|numeric',
+            'faculty_level.*' => 'required|numeric|in:'.$facultyLevels,
             'faculty_share' => 'required|array',
-            'faculty_share.*' => 'nullable|numeric',
+            'faculty_share.*' => 'nullable|numeric|min:0|max:100',
             'faculty_is_main' => 'required|array',
             'faculty_is_main.*' => 'required|numeric',
             'community_id' => 'nullable|numeric|exists:support_communities,id',
