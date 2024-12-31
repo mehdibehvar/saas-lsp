@@ -107,7 +107,7 @@
                                 <div class="input-group ms-3">
                                     <label style="min-width: auto">ترتیب</label>
                                     <input type="number" name="order" class="en-number"
-                                        value="{{ $dashboard->order ?? '' }}">
+                                        value="{{ $dashboard->order ?? '' }}" min="1">
                                 </div>
                                 <button type="submit" class="btn-primary px-5 me-auto">
                                     <span>ذخیره</span><i class="si-arrow-left-r"></i>

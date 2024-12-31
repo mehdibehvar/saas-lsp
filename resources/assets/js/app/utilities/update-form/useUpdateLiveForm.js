@@ -36,7 +36,6 @@ import { toastErrorMessages } from '../v3-errorHandler.js';
     );
   }
 
-
   export const handleRequest = async (tag, url, method,json,tagParent,tagCount) => {
     startLoading(tagParent, 'spinner-right');
     $(tag).find('.get-output-btn').prop("disabled",true);
@@ -56,4 +55,3 @@ import { toastErrorMessages } from '../v3-errorHandler.js';
       $(tag).find('.get-output-btn').prop("disabled",false);
     }
   };
-  
