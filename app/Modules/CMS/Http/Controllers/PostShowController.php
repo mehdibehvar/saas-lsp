@@ -151,6 +151,8 @@ class PostShowController
             ->select(['id', 'name_fa', 'type', 'parent_id'])
             ->where('type', TermType::Category->value)
             ->where('module', TermModule::CMS->value)
+            ->where('parent_id', null)
+            ->with('children')
             ->latest()
             ->get()
         ;
@@ -208,7 +210,6 @@ class PostShowController
         ;
 
         $transformer = $transformer->transform();
-        //        dd($transformer);
 
         return WebResponse::view('modules.cms.post.form-edit', compact('transformer'));
     }

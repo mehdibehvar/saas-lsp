@@ -41,6 +41,7 @@ use App\Core\Platform\Quickbar\View\QuickbarLinks;
 use App\Core\Platform\View\CurrentTheme;
 use App\Core\Quiz\Providers\QuizServiceProvider;
 use App\Core\ShortLink\Providers\ShortLinkServiceProvider;
+use App\Core\Term\Providers\TermServiceProvider;
 use App\Core\User\Providers\UserServiceProvider;
 use App\Core\User\Services\UserRichCollector;
 use App\Core\User\Services\UserSlugService;
@@ -75,6 +76,7 @@ class CoreServiceProvider extends ServiceProvider
         $this->app->register(ShortLinkServiceProvider::class);
         $this->app->register(QuizServiceProvider::class);
         $this->app->register(BrandServiceProvider::class);
+        $this->app->register(TermServiceProvider::class);
 
         $this->app->singleton('setting', static function () {
             return new SettingStore(Setting::allCached());
