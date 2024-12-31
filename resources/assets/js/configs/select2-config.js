@@ -49,6 +49,7 @@ export const select2Base = function (selector, templateName = null) {
         templates[
           undefined !== currentTemplate ? currentTemplate : templateName
         ];
+    let element = $(this)
     $(this).select2({
       selectionCssClass: $(this).data('class'),
       placeholder: $(this).data('placeholder'),
@@ -66,7 +67,10 @@ export const select2Base = function (selector, templateName = null) {
           };
         },
         processResults: function (data) {
-          let values = data.data.terms ? data.data.terms : data.data.data.data;
+          const dataPath = element.data('data_path')
+            let values = dataPath
+                ? data[dataPath]
+                : (data.data.terms ? data.data.terms : data.data.data.data);
           if (values == undefined) {
             values = data.data.data;
           }

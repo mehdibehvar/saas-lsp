@@ -23,7 +23,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('user')
     ->name('user.')
-    ->middleware(['auth:api', 'throttle:20'])
+    ->middleware(['auth:api'])
     ->group(static function (): void {
         Route::get('/', [UserController::class, 'index'])->name('index');
 //        Route::get('/key-val-list/{field}', [UserController::class, 'keyValList'])->name('keyValList');
