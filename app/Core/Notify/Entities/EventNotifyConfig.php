@@ -17,11 +17,11 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Entities;
 
+use App\Core\Notify\Database\factories\EventNotifyConfigFactory;
 use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Platform\Event\Traits\HasEvent;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
-use App\Modules\Support\Database\Factories\TopicFactory;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -77,9 +77,9 @@ class EventNotifyConfig extends BaseModel
         'is_active' => 'boolean',
     ];
 
-    protected static function newFactory()
+    protected static function newFactory(): EventNotifyConfigFactory
     {
-        return TopicFactory::new();
+        return EventNotifyConfigFactory::new();
     }
 
     public function notification(): BelongsTo

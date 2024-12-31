@@ -22,7 +22,7 @@ trait CommentCustomVariables
                 return $event->comment->ip;
             },
             '#comment.status#' => function (self $event) {
-                return CommentStatus::tryFrom($event->comment->status)->toPersian();
+                return $event->comment->status->toPersian();
             },
         ];
     }

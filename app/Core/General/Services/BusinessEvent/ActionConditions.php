@@ -99,9 +99,9 @@ class ActionConditions implements ConditionsContract
         return $this;
     }
 
-    public function setFallbackAction(FallbackAction $anyAction): self
+    public function setFallbackAction(FallbackAction $fallbackAction): self
     {
-        $this->fallbackAction = $anyAction;
+        $this->fallbackAction = $fallbackAction;
 
         return $this;
     }

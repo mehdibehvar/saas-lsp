@@ -9,14 +9,14 @@ use Symfony\Component\Finder\Finder;
 
 class FetchBusinessEventService
 {
-    public function handle(): array
+    public function handle(string $basePath): array
     {
-        $autoloader = ComposerJson::make(base_path())->readAutoload();
+        $autoloader = ComposerJson::make($basePath)->readAutoload();
 
         $events = [];
         foreach ($autoloader as $autoload) {
             foreach ($autoload as $baseNamespace => $psr4Path) {
-                $path = base_path($psr4Path);
+                $path = $basePath . '/' . $psr4Path;
                 foreach (Finder::create()->files()->name('*.php')->in($path) as $file) {
                     $namespace = $this->getNamespace($baseNamespace, $file);
                     if ($this->isValidEvent($namespace)) {
@@ -42,6 +42,11 @@ class FetchBusinessEventService
 
     private function isValidEvent(string $namespace): bool
     {
+        if (str_contains($namespace, '\\Routes\\')
+            || str_contains($namespace, '\\Config\\')) {
+            return false;
+        }
+
         return class_exists($namespace)
             && ! in_array($namespace, $this->ignoreList())
             && is_subclass_of($namespace, BusinessEvent::class)

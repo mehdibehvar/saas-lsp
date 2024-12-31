@@ -10,7 +10,7 @@ interface ActionConditions
 {
     public function addActionCondition(string $key, ActionCondition $condition): self;
 
-    public function setFallbackAction(FallbackAction $anyAction): self;
+    public function setFallbackAction(FallbackAction $fallbackAction): self;
 
     public function getActionConditions(): Collection;
 

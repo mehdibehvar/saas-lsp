@@ -17,10 +17,12 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Entities;
 
+use App\Core\Notify\Database\factories\EventNotifyConfigChannelFactory;
 use App\Core\Notify\Enums\EmailTheme;
 use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
@@ -44,6 +46,8 @@ use Illuminate\Support\Carbon;
  */
 class EventNotifyConfigChannel extends BaseModel
 {
+    use HasFactory;
+
     protected $table = 'event_notify_config_channels';
 
     protected $guarded = ['id'];
@@ -53,6 +57,10 @@ class EventNotifyConfigChannel extends BaseModel
         'channel' => NotificationChannel::class,
     ];
 
+    public static function newFactory(): EventNotifyConfigChannelFactory
+    {
+        return EventNotifyConfigChannelFactory::new();
+    }
     public function eventNotifyConfig(): BelongsTo
     {
         return $this->belongsTo(EventNotifyConfig::class, 'event_notify_config_id');
