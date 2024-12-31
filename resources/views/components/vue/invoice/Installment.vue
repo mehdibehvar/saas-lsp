@@ -57,10 +57,10 @@ const adjustInstallments = (changedIndex) => {
         }
     });
 };
-const validateInstallmentCount = () => {
-  if (installmentCount.value > 100) {
-    toast('حداکثر تعداد اقساط 100 است.', 'warning');
-    installmentCount.value = 100;
+const validateInstallmentCount = () => {    
+  if (installmentCount.value > 60) {
+    toast('حداکثر تعداد اقساط 60 است.', 'warning');
+    installmentCount.value = 60;
   } else if (installmentCount.value < 1) {
     toast('حداقل تعداد اقساط 1 است.', 'warning');
     installmentCount.value = 1;
@@ -124,7 +124,7 @@ watch(() => props.expiresAt, (newValue) => {
         <div v-show="paymentMode === '1'">
             <div class="input-group mb-3">
                 <label>تعداد اقساط:</label>
-                <input type="number" v-model.number="installmentCount" min="1" max="100" @input="validateInstallmentCount" />
+                <input type="number"  v-model.number="installmentCount" min="1" max="60" @input="validateInstallmentCount" />
             </div>
 
             <table class="text-center bordered striped  item-padding">
