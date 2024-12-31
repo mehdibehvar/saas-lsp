@@ -39,7 +39,7 @@ import { toastErrorMessages } from '../v3-errorHandler.js';
 
   export const handleRequest = async (tag, url, method,json,tagParent,tagCount) => {
     startLoading(tagParent, 'spinner-right');
-    tag.querySelector('button').disabled = true;
+    $(tag).find('.get-output-btn').prop("disabled",true);
 
     let count = 0;
     const response = await request(method, url, json);
@@ -52,8 +52,8 @@ import { toastErrorMessages } from '../v3-errorHandler.js';
     endLoading(tagParent, 'spinner-right');
     tagCount.style.display = 'inline-block';
     tagCount.textContent = count;
-    if (count > 0) {
-      tag.querySelector('button').disabled = false;
+    if (count > 0) {      
+      $(tag).find('.get-output-btn').prop("disabled",false);
     }
   };
   
