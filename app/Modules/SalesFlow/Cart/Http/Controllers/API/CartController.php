@@ -22,6 +22,7 @@ use App\Http\Controllers\Controller;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
+use App\Modules\SalesFlow\Cart\Enums\CartType;
 use App\Modules\SalesFlow\Cart\Events\CartItemDeleted;
 use App\Modules\SalesFlow\Cart\Http\Filters\CartFilter;
 use App\Modules\SalesFlow\Cart\Http\Resources\API\V1\CartScreenResource;
@@ -47,6 +48,7 @@ class CartController extends Controller
 
         $cart = (new CartFilter(Cart::query()))
             ->where('user_id', '=', Auth::id())
+            ->where('type', '=', CartType::CART)
             ->where('hidden', '=', false)
             ->whereIn('status', [CartStatus::DRAFT, CartStatus::PENDING])
             ->with($cartValidator->getWith())
