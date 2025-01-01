@@ -18,13 +18,12 @@ declare(strict_types=1);
 namespace App\Modules\Support\Events;
 
 use App\Core\Access\Entities\Role;
-use App\Core\General\Contracts\Events\TargetUsers;
-use App\Core\General\Contracts\Events\ActionConditions as ConditionsContract;
-use App\Core\General\Services\BusinessEvent\TargetUserItem;
 use App\Core\General\Services\BusinessEvent\ActionCondition;
+use App\Core\General\Services\BusinessEvent\TargetUserItem;
 use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Reply;
 use App\Modules\Support\Entities\Topic;
+use Illuminate\Support\Collection;
 
 final class ReplyCreated extends SupportEvent
 {
@@ -45,10 +44,10 @@ final class ReplyCreated extends SupportEvent
         return 'reply';
     }
 
-    public static function actionConditions(): ConditionsContract
+    public static function actionConditions(): Collection
     {
         return parent::actionConditions()
-            ->addActionCondition(
+            ->put(
                 'topic_creator_be_rated',
                 new ActionCondition(
                     label: 'به پاسخ های صاحب تاپیک امتیاز داده شود؟',
@@ -64,7 +63,7 @@ final class ReplyCreated extends SupportEvent
                            ]
                 )
             )
-            ->addActionCondition(
+            ->put(
                 'user_role',
                 new ActionCondition(
                     label: 'فقط برای نقش کاربری',
@@ -80,10 +79,10 @@ final class ReplyCreated extends SupportEvent
         ;
     }
 
-    public static function targetUsers(): TargetUsers
+    public static function targetUsers(): Collection
     {
         return parent::targetUsers()
-            ->addTargetUserItem(
+            ->put(
                 'support_replies.replier_id',
                 new TargetUserItem(
                     label: 'ایجاد کننده رپلای',

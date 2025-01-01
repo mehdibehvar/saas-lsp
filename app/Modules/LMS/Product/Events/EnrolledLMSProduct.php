@@ -2,11 +2,11 @@
 
 namespace App\Modules\LMS\Product\Events;
 
-use App\Core\General\Contracts\Events\ActionConditions as ConditionsContract;
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
 use App\Core\General\Services\BusinessEvent\ActionCondition;
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Product\Entities\Product;
+use Illuminate\Support\Collection;
 
 final class EnrolledLMSProduct extends BaseBusinessEvent
 {
@@ -24,10 +24,10 @@ final class EnrolledLMSProduct extends BaseBusinessEvent
         return 'product';
     }
 
-    public static function actionConditions(): ConditionsContract
+    public static function actionConditions(): Collection
     {
         return parent::actionConditions()
-            ->addActionCondition(
+            ->put(
                 'min_price',
                 new ActionCondition(
                     label: 'حداقل قیمت',
@@ -37,7 +37,7 @@ final class EnrolledLMSProduct extends BaseBusinessEvent
                     },
                 )
             )
-            ->addActionCondition(
+            ->put(
                 'max_price',
                 new ActionCondition(
                     label: 'حداکثر قیمت',

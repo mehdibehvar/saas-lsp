@@ -17,10 +17,10 @@ declare(strict_types=1);
 
 namespace App\Modules\Support\Events;
 
-use App\Core\General\Contracts\Events\ActionConditions as ConditionsContract;
 use App\Core\General\Services\BusinessEvent\ActionCondition;
 use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Topic;
+use Illuminate\Support\Collection;
 
 final class TopicLiked extends SupportEvent
 {
@@ -40,10 +40,10 @@ final class TopicLiked extends SupportEvent
         return 'topic';
     }
 
-    public static function actionConditions(): ConditionsContract
+    public static function actionConditions(): Collection
     {
         return parent::actionConditions()
-            ->addActionCondition(
+            ->put(
                 'min_like_count',
                 new ActionCondition(
                     label: 'حداقل تعداد لایک',
@@ -53,7 +53,7 @@ final class TopicLiked extends SupportEvent
                     }
                 )
             )
-            ->addActionCondition(
+            ->put(
                 'reply_creator_be_rated',
                 new ActionCondition(
                     label: 'لایک صاحب تاپیک محاسبه شود؟',

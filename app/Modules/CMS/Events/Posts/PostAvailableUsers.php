@@ -17,16 +17,16 @@ declare(strict_types = 1);
 
 namespace App\Modules\CMS\Events\Posts;
 
-use App\Core\General\Contracts\Events\TargetUsers as AvailableUsersContract;
 use App\Core\General\Services\BusinessEvent\TargetUserItem;
+use Illuminate\Support\Collection;
 
 trait PostAvailableUsers
 {
-    public static function targetUsers(): AvailableUsersContract
+    public static function targetUsers(): Collection
     {
         return parent::targetUsers()
-            ->addTargetUserItem(
-                'cms_posts',
+            ->put(
+                'cms_posts.author_id',
                 new TargetUserItem(
                     'نویسنده پست',
                     static function (self $event) {

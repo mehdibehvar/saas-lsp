@@ -2,17 +2,19 @@
 
 namespace App\Modules\Support\Events;
 
-use App\Core\General\Contracts\Events\TargetUsers;
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
-use App\Core\General\Contracts\Events\ActionConditions as ConditionsContract;
+use App\Core\General\Services\BusinessEvent\ActionCondition;
 use App\Core\General\Services\BusinessEvent\TargetUserItem;
 use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Reply;
+use Illuminate\Support\Collection;
 
 final class ReplyLiked extends BaseBusinessEvent
 {
-    public function __construct(public Reply $reply, public User $user)
-    {
+    public function __construct(
+        public Reply $reply,
+        public User $user
+    ) {
     }
 
     public static function toPersian(): string
@@ -25,12 +27,12 @@ final class ReplyLiked extends BaseBusinessEvent
         return 'reply';
     }
 
-    public static function actionConditions(): ConditionsContract
+    public static function actionConditions(): Collection
     {
-        return (new BusinessEventConditions())
-            ->addCondition(
+        return parent::actionConditions()
+            ->put(
                 'min_price',
-                new BusinessEventCondition(
+                new ActionCondition(
                     label: 'حداقل تعداد لایک',
                     inputType: 'number',
                     callback: static function (self $event, array $conditions) {
@@ -38,9 +40,9 @@ final class ReplyLiked extends BaseBusinessEvent
                     },
                 )
             )
-            ->addCondition(
+            ->put(
                 'min_price',
-                new BusinessEventCondition(
+                new ActionCondition(
                     label: 'لایک صاحب پاسخ محاسبه شود؟',
                     inputType: 'select',
                     callback: static function (self $event, array $conditions) {
@@ -66,10 +68,10 @@ final class ReplyLiked extends BaseBusinessEvent
         ];
     }
 
-    public static function targetUsers(): TargetUsers
+    public static function targetUsers(): Collection
     {
         return parent::targetUsers()
-            ->addTargetUserItem(
+            ->put(
                 'support_replies.replier_id',
                 new TargetUserItem(
                     label: 'ایجاد کننده رپلای',

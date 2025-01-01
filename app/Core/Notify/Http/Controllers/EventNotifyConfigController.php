@@ -32,11 +32,11 @@ use App\Core\Notify\Http\Requests\BulkEventNotifyConfigRequest;
 use App\Core\Notify\Http\Requests\CreateEventNotifyConfigRequest;
 use App\Core\Notify\Http\Requests\UpdateEventNotifyConfigRequest;
 use App\Core\Notify\Http\Transformers\EventNotifyConfigTransformer;
-use App\Core\Notify\Http\Transformers\EventTransformer;
 use App\Core\Notify\Mappers\EventNotifyConfigMapper;
 use App\Core\Notify\Mappers\NotifyContentMapper;
 use App\Core\Notify\Services\EventNotifyConfig\EventNotifyConfigService;
 use App\Core\Platform\Event\Entities\Event;
+use App\Core\Platform\Event\Http\Transformers\EventTransformer;
 use App\Transformers\EnumTransformer;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -172,11 +172,11 @@ class EventNotifyConfigController extends Controller
         return JsonResponse::success('نوتیفیکیشن مورد نظر با موفقیت حذف شد.');
     }
 
-    public function updateForm(Request $request, EventTransformer $eventTransformer)
+    public function updateForm(Request $request)
     {
         try {
             $event               = Event::query()->find((int) $request->get('event'));
-            $eventData           = $eventTransformer->transform($event);
+            $eventData           = (new EventTransformer($request, $event))->transform();
             $eventData['events'] = EventUtility::getEvents(BusinessEvent::class);
             $html                = WebResponse::viewRender(
                 'modules.core.notify.event-notification.partials._notification-form',

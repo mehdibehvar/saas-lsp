@@ -2,15 +2,15 @@
 
 namespace App\Modules\Support\Events;
 
-use App\Core\General\Contracts\Events\TargetUsers;
+use App\Core\General\Contracts\Events\AsAntiAction;
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
-use App\Core\General\Contracts\Events\ActionConditions as ConditionsContract;
-use App\Core\General\Services\BusinessEvent\FallbackAction;
+use App\Core\General\Services\BusinessEvent\AntiAction;
 use App\Core\General\Services\BusinessEvent\TargetUserItem;
 use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Reply;
+use Illuminate\Support\Collection;
 
-final class ReplyDisliked extends BaseBusinessEvent
+final class ReplyDisliked extends BaseBusinessEvent implements AsAntiAction
 {
     public function __construct(public Reply $reply, public User $user)
     {
@@ -26,22 +26,10 @@ final class ReplyDisliked extends BaseBusinessEvent
         return 'reply';
     }
 
-    public static function actionConditions(): ConditionsContract
-    {
-        return parent::actionConditions()
-            ->setFallbackAction(
-                new FallbackAction(
-                    label: 'درصورت دیسلایک واحد های اختصاص داده شده مرتبط حذف خواهد شد.',
-                    event: ReplyLiked::class
-                )
-            )
-        ;
-    }
-
-    public static function targetUsers(): TargetUsers
+    public static function targetUsers(): Collection
     {
         return parent::targetUsers()
-            ->addTargetUserItem(
+            ->put(
                 'support_replies.replier_id',
                 new TargetUserItem(
                     label: 'ایجاد کننده رپلای',
@@ -51,5 +39,13 @@ final class ReplyDisliked extends BaseBusinessEvent
                 )
             )
         ;
+    }
+
+    public static function getAntiAction(): AntiAction
+    {
+        return new AntiAction(
+            label: 'درصورت دیسلایک واحد های اختصاص داده شده مرتبط حذف خواهد شد.',
+            event: ReplyLiked::class
+        );
     }
 }

@@ -3,11 +3,10 @@
 namespace App\Modules\HLMS\Events;
 
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
-use App\Core\General\Contracts\Events\ActionConditions as ConditionsContract;
 use App\Core\General\Services\BusinessEvent\ActionCondition;
-use App\Core\General\Services\BusinessEvent\ActionConditions;
 use App\Core\User\Entities\User;
 use App\Modules\HLMS\Entities\Course;
+use Illuminate\Support\Collection;
 
 class EnrolledHLMSCourse extends BaseBusinessEvent
 {
@@ -29,10 +28,10 @@ class EnrolledHLMSCourse extends BaseBusinessEvent
         return 'course';
     }
 
-    public static function actionConditions(): ConditionsContract
+    public static function actionConditions(): Collection
     {
         return parent::actionConditions()
-            ->addActionCondition(
+            ->put(
                 'min_price',
                 new ActionCondition(
                     label: 'حداقل قیمت',
@@ -42,7 +41,7 @@ class EnrolledHLMSCourse extends BaseBusinessEvent
                     },
                 )
             )
-            ->addActionCondition(
+            ->put(
                 'min_price',
                 new ActionCondition(
                     label: 'حداکثر قیمت',

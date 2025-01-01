@@ -6,10 +6,9 @@
                 <span class="subtitle">{{ $assignmentCondition->event->name_en }}</span>
             </div>
         </div>
-        @php($antiAction = \App\Core\General\Services\BusinessEvent\ActionConditions::getEventFallbackAction($assignmentCondition->event))
-        @if(null !== $antiAction)
+        @if(is_subclass_of($assignmentCondition->event, \App\Core\General\Contracts\Events\AsAntiAction::class))
             <div
-                class="list-col xl">{{ $antiAction->label }}</div>
+                class="list-col xl">{{ $assignmentCondition->event::getAntiAction()->label }}</div>
         @else
             @php($targetUserItem = \App\Core\General\Services\BusinessEvent\TargetUsers::findUserItem($assignmentCondition->event, $assignmentCondition->user_id_column))
             <div

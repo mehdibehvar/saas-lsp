@@ -2,15 +2,15 @@
 
 namespace App\Modules\HLMS\Events;
 
-use App\Core\General\Contracts\Events\TargetUsers as AvailableUsersContract;
 use App\Core\General\Services\BusinessEvent\TargetUserItem;
+use Illuminate\Support\Collection;
 
 trait CourseAvailableUser
 {
-    public static function targetUsers(): AvailableUsersContract
+    public static function targetUsers(): Collection
     {
         return parent::targetUsers()
-            ->addTargetUserItem(
+            ->put(
                 'hlms_courses.created_by',
                 new TargetUserItem(
                     'ایجاد کننده دوره',

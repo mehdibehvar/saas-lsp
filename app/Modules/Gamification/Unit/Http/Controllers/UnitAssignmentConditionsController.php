@@ -78,11 +78,7 @@ class UnitAssignmentConditionsController
         $unitAssignmentCondition->user_id_column = $data['user_id_column'] ?? null;
         $unitAssignmentCondition->count          = $data['count']          ?? null;
         $unitAssignmentCondition->priority       = $data['priority']       ?? null;
-        if ($antiAction = ActionConditions::getEventFallbackAction($event)) {
-            $unitAssignmentCondition->condition = $antiAction;
-        } else {
-            $unitAssignmentCondition->condition = ActionConditions::getEventProperties($event, $request);
-        }
+        $unitAssignmentCondition->condition = ActionConditions::getEventProperties($event, $request);
         $unitAssignmentCondition->save();
 
         return JsonResponse::success('شرایط مورد نظر با موفقیت ذخیره شد.');

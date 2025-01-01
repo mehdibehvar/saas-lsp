@@ -17,24 +17,23 @@ declare(strict_types = 1);
 
 namespace App\Core\General\Contracts\Events;
 
-use App\Core\General\Contracts\Events\ActionConditions as ConditionsContract;
-use App\Core\General\Contracts\Events\TargetUsers as AvailableUsersContract;
 use App\Core\General\Services\BusinessEvent\ActionConditions;
 use App\Core\General\Services\BusinessEvent\EventUtility;
 use App\Core\General\Services\BusinessEvent\TargetUserItem;
 use App\Core\General\Services\BusinessEvent\TargetUsers;
+use Illuminate\Support\Collection;
 
 abstract class BaseBusinessEvent implements BusinessEvent
 {
-    public static function actionConditions(): ConditionsContract
+    public static function actionConditions(): Collection
     {
         return new ActionConditions();
     }
 
-    public static function targetUsers(): AvailableUsersContract
+    public static function targetUsers(): Collection
     {
         return (new TargetUsers())
-            ->addTargetUserItem(
+            ->put(
                 'users.id',
                 new TargetUserItem(
                     'کاربر اقدام کننده',

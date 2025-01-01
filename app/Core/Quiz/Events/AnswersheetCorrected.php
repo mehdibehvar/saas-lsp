@@ -17,11 +17,11 @@ declare(strict_types = 1);
 
 namespace App\Core\Quiz\Events;
 
-use App\Core\General\Contracts\Events\TargetUsers as AvailableUsersContract;
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
 use App\Core\General\Services\BusinessEvent\TargetUserItem;
 use App\Core\Quiz\Entities\Answersheet;
 use App\Core\User\Entities\User;
+use Illuminate\Support\Collection;
 
 class AnswersheetCorrected extends BaseBusinessEvent
 {
@@ -56,10 +56,10 @@ class AnswersheetCorrected extends BaseBusinessEvent
         ];
     }
 
-    public static function targetUsers(): AvailableUsersContract
+    public static function targetUsers(): Collection
     {
         return parent::targetUsers()
-            ->addTargetUserItem(
+            ->put(
                 'quiz_answersheets.corrected_by',
                 new TargetUserItem(
                     'تصحیح کننده',

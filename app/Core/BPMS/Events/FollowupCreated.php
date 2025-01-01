@@ -3,11 +3,11 @@
 namespace App\Core\BPMS\Events;
 
 use App\Core\BPMS\Entities\Followup;
-use App\Core\General\Contracts\Events\TargetUsers as AvailableUsersContract;
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
 use App\Core\General\Contracts\Events\BroadcastEvent;
 use App\Core\General\Enums\EventType;
 use App\Core\General\Services\BusinessEvent\TargetUserItem;
+use Illuminate\Support\Collection;
 
 class FollowupCreated extends BaseBusinessEvent implements BroadcastEvent
 {
@@ -44,10 +44,10 @@ class FollowupCreated extends BaseBusinessEvent implements BroadcastEvent
         ];
     }
 
-    public static function targetUsers(): AvailableUsersContract
+    public static function targetUsers(): Collection
     {
         return static::taskAvailableUsers()
-            ->addTargetUserItem(
+            ->put(
                 'bpms_followups.created_by',
                 new TargetUserItem(
                     'ایجاد کننده پیگیری',

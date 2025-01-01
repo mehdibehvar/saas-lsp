@@ -2,15 +2,15 @@
 
 namespace App\Modules\LMS\Enrollment\Events;
 
-use App\Core\General\Contracts\Events\TargetUsers as AvailableUsersContract;
 use App\Core\General\Services\BusinessEvent\TargetUserItem;
+use Illuminate\Support\Collection;
 
 trait EnrollmentAvailableUsers
 {
-    public static function targetUsers(): AvailableUsersContract
+    public static function targetUsers(): Collection
     {
         return parent::targetUsers()
-            ->addTargetUserItem(
+            ->put(
                 'lms_enrollments.user_id',
                 new TargetUserItem(
                     'کاربر ثبت نام شده',

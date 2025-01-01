@@ -5,7 +5,7 @@ namespace App\Core\General\Services\BusinessEvent;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use Illuminate\Contracts\Support\Arrayable;
 
-class FallbackAction implements Arrayable
+class AntiAction implements Arrayable
 {
     public function __construct(
         public string $label,

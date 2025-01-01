@@ -3,20 +3,12 @@
 namespace App\Core\General\Services\BusinessEvent;
 
 use App\Core\General\Contracts\Events\BusinessEvent;
-use App\Core\General\Contracts\Events\TargetUsers as AvailableUsersContract;
 use App\Core\Platform\Event\Entities\Event;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 
-class TargetUsers implements AvailableUsersContract
+class TargetUsers extends Collection
 {
-    private Collection $targetUsers;
-
-    public function __construct()
-    {
-        $this->targetUsers = new Collection();
-    }
-
     public static function resolveTargetUsers(
         BusinessEvent $businessEvent,
         string $key
@@ -40,30 +32,21 @@ class TargetUsers implements AvailableUsersContract
 
     public static function findUserItem(BusinessEvent $businessEvent, string $key): ?TargetUserItem
     {
-        $targetUsers = $businessEvent->targetUsers()->getTargetUsers();
-
-        return $targetUsers->get($key);
+        return self::getEventTargetUsers($businessEvent)
+            ->get($key)
+        ;
     }
 
     public static function getEventTargetUsers(BusinessEvent|Event|string $event): Collection
     {
         $event = $event instanceof Event ? $event->event : $event;
         if (!method_exists($event, 'targetUsers')) {
-            return [];
+            $eventName = class_basename($event);
+            throw new \RuntimeException(
+                "The `targetUsers` method does not exist for the event `{$eventName}`"
+            );
         }
 
-        return $event::targetUsers()->getTargetUsers();
-    }
-
-    public function addTargetUserItem(string $key, TargetUserItem $availableUser): self
-    {
-        $this->targetUsers->put($key, $availableUser);
-
-        return $this;
-    }
-
-    public function getTargetUsers(): Collection
-    {
-        return $this->targetUsers;
+        return $event::targetUsers();
     }
 }

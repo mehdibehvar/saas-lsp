@@ -17,12 +17,13 @@ declare(strict_types=1);
 
 namespace App\Modules\Support\Events;
 
-use App\Core\General\Contracts\Events\ActionConditions as ConditionsContract;
-use App\Core\General\Services\BusinessEvent\FallbackAction;
+use App\Core\General\Contracts\Events\AsAntiAction;
+use App\Core\General\Services\BusinessEvent\AntiAction;
 use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Topic;
+use Illuminate\Support\Collection;
 
-final class TopicDeleted extends SupportEvent
+final class TopicDeleted extends SupportEvent implements AsAntiAction
 {
     public function __construct(
         public Topic $topic,
@@ -40,15 +41,11 @@ final class TopicDeleted extends SupportEvent
         return 'topic';
     }
 
-    public static function actionConditions(): ConditionsContract
+    public static function getAntiAction(): AntiAction
     {
-        return parent::actionConditions()
-            ->setFallbackAction(
-                new FallbackAction(
-                    label: 'در صورت حذف تاپیک واحدهای اختصاص داده شده مرتبط حذف خواهند شد.',
-                    event: TopicCreated::class
-                )
-            )
-        ;
+        return new AntiAction(
+            label: 'در صورت حذف تاپیک واحدهای اختصاص داده شده مرتبط حذف خواهند شد.',
+            event: TopicCreated::class
+        );
     }
 }

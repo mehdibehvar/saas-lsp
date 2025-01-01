@@ -2,15 +2,17 @@
 
 namespace App\Core\General\Contracts\Events;
 
+use Illuminate\Support\Collection;
+
 interface BusinessEvent
 {
     public static function toPersian(): string;
 
     public static function entityVarName(): string;
 
-    public static function actionConditions(): ActionConditions;
+    public static function actionConditions(): Collection;
 
-    public static function targetUsers(): TargetUsers;
+    public static function targetUsers(): Collection;
 
     public static function customVariables(): array;
 

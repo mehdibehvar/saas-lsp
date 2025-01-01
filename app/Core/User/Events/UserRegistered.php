@@ -2,11 +2,11 @@
 
 namespace App\Core\User\Events;
 
-use App\Core\General\Contracts\Events\TargetUsers as AvailableUsersContract;
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
 use App\Core\General\Services\BusinessEvent\TargetUserItem;
 use App\Core\General\Services\BusinessEvent\TargetUsers;
 use App\Core\User\Entities\User;
+use Illuminate\Support\Collection;
 
 class UserRegistered extends BaseBusinessEvent
 {
@@ -25,10 +25,10 @@ class UserRegistered extends BaseBusinessEvent
         return 'user';
     }
 
-    public static function targetUsers(): AvailableUsersContract
+    public static function targetUsers(): Collection
     {
         return (new TargetUsers())
-            ->addTargetUserItem(
+            ->put(
                 'users.id',
                 new TargetUserItem(
                     'کاربر ثبت نام شده',

@@ -15,29 +15,25 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\Notify\Http\Transformers;
+namespace App\Core\Platform\Event\Http\Transformers;
 
 use App\Core\General\Services\BusinessEvent\ActionConditions;
 use App\Core\General\Services\BusinessEvent\EventVariableUtility;
 use App\Core\General\Services\BusinessEvent\TargetUsers;
-use App\Transformers\BaseTransformer;
+use App\Http\Resources\BaseResourceTransformer;
 
-class EventTransformer extends BaseTransformer
+/**
+ * @property-read \App\Core\Platform\Event\Entities\Event $resource
+ */
+class EventTransformer extends BaseResourceTransformer
 {
-    protected array $additionalFields = [
-        'events',
-        'columns',
-        'conditions',
-        'customVariableKeys',
-    ];
-
-    public function transform($event): array
+    public function transform(): array
     {
         return [
-            'event'              => $event,
-            'targetUsers'        => TargetUsers::getEventTargetUsers($event),
-            'conditions'         => ActionConditions::getEventConditions($event),
-            'customVariableKeys' => EventVariableUtility::getVariableKeys($event),
+            'event'              => $this->resource,
+            'targetUsers'        => TargetUsers::getEventTargetUsers($this->resource),
+            'conditions'         => ActionConditions::getEventConditions($this->resource),
+            'customVariableKeys' => EventVariableUtility::getVariableKeys($this->resource),
         ];
     }
 }

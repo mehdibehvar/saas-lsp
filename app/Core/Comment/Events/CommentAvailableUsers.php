@@ -2,15 +2,15 @@
 
 namespace App\Core\Comment\Events;
 
-use App\Core\General\Contracts\Events\TargetUsers as AvailableUsersContract;
 use App\Core\General\Services\BusinessEvent\TargetUserItem;
+use Illuminate\Support\Collection;
 
 trait CommentAvailableUsers
 {
-    public static function targetUsers(): AvailableUsersContract
+    public static function targetUsers(): Collection
     {
         return parent::targetUsers()
-            ->addTargetUserItem(
+            ->put(
                 'core_comments.author_id',
                 new TargetUserItem(
                     'نویسنده کامنت',

@@ -2,15 +2,15 @@
 
 namespace App\Modules\Support\Events;
 
-use App\Core\General\Contracts\Events\TargetUsers;
+use App\Core\General\Contracts\Events\AsAntiAction;
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
-use App\Core\General\Contracts\Events\ActionConditions as ConditionsContract;
-use App\Core\General\Services\BusinessEvent\FallbackAction;
+use App\Core\General\Services\BusinessEvent\AntiAction;
 use App\Core\General\Services\BusinessEvent\TargetUserItem;
 use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Reply;
+use Illuminate\Support\Collection;
 
-final class ReplyDeleted extends BaseBusinessEvent
+final class ReplyDeleted extends BaseBusinessEvent implements AsAntiAction
 {
     public function __construct(public Reply $reply, public User $user)
     {
@@ -26,22 +26,10 @@ final class ReplyDeleted extends BaseBusinessEvent
         return 'reply';
     }
 
-    public static function actionConditions(): ConditionsContract
-    {
-        return parent::actionConditions()
-            ->setFallbackAction(
-                new FallbackAction(
-                    label: 'در صورت حذف پاسخ تاپیک واحدهای اختصاص داده شده مرتبط حذف خواهند شد.',
-                    event: ReplyCreated::class
-                )
-            )
-        ;
-    }
-
-    public static function targetUsers(): TargetUsers
+    public static function targetUsers(): Collection
     {
         return parent::targetUsers()
-            ->addTargetUserItem(
+            ->put(
                 'support_replies.replier_id',
                 new TargetUserItem(
                     label: 'ایجاد کننده رپلای',
@@ -51,5 +39,13 @@ final class ReplyDeleted extends BaseBusinessEvent
                 )
             )
         ;
+    }
+
+    public static function getAntiAction(): AntiAction
+    {
+        return new AntiAction(
+            label: 'در صورت حذف پاسخ تاپیک واحدهای اختصاص داده شده مرتبط حذف خواهند شد.',
+            event: ReplyCreated::class
+        );
     }
 }

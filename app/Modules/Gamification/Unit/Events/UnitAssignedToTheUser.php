@@ -3,11 +3,11 @@
 namespace App\Modules\Gamification\Unit\Events;
 
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
-use App\Core\General\Contracts\Events\ActionConditions as ConditionsContract;
 use App\Core\General\Services\BusinessEvent\ActionCondition;
 use App\Core\User\Entities\User;
 use App\Modules\Gamification\Unit\Entities\Unit;
 use App\Modules\Gamification\Unit\Entities\UserUnit;
+use Illuminate\Support\Collection;
 
 class UnitAssignedToTheUser extends BaseBusinessEvent
 {
@@ -25,10 +25,10 @@ class UnitAssignedToTheUser extends BaseBusinessEvent
         return 'userUnit';
     }
 
-    public static function actionConditions(): ConditionsContract
+    public static function actionConditions(): Collection
     {
         return parent::actionConditions()
-            ->addActionCondition(
+            ->put(
                 'unit_id',
                 new ActionCondition(
                     label: 'واحد مورد نظر',
@@ -41,7 +41,7 @@ class UnitAssignedToTheUser extends BaseBusinessEvent
                                ->toArray()
                 )
             )
-            ->addActionCondition(
+            ->put(
                 'count_unit',
                 new ActionCondition(
                     label: 'حداقل تعداد واحد کسب شده',

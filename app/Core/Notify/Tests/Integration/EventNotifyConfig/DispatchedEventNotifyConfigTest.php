@@ -15,7 +15,7 @@ use Illuminate\Foundation\Testing\WithFaker;
 use PHPUnit\Framework\ExpectationFailedException;
 use Tests\TestCase;
 
-class BusinessEventNotifyConfigTest extends TestCase
+class DispatchedEventNotifyConfigTest extends TestCase
 {
     use DatabaseTransactions;
     use WithFaker;

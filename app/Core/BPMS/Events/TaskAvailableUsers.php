@@ -2,15 +2,15 @@
 
 namespace App\Core\BPMS\Events;
 
-use App\Core\General\Contracts\Events\TargetUsers as AvailableUsersContract;
 use App\Core\General\Services\BusinessEvent\TargetUserItem;
+use Illuminate\Support\Collection;
 
 trait TaskAvailableUsers
 {
-    public static function targetUsers(): AvailableUsersContract
+    public static function targetUsers(): Collection
     {
         return parent::targetUsers()
-            ->addTargetUserItem(
+            ->put(
                 'bpms_tasks.owner_id',
                 new TargetUserItem(
                     'پیگیری کننده تسک',
@@ -19,7 +19,7 @@ trait TaskAvailableUsers
                     }
                 ),
             )
-            ->addTargetUserItem(
+            ->put(
                 'bpms_tasks.created_by',
                 new TargetUserItem(
                     'ایجاد کننده تسک',
@@ -28,7 +28,7 @@ trait TaskAvailableUsers
                     }
                 ),
             )
-            ->addTargetUserItem(
+            ->put(
                 'bpms_workflows.workflow_manager',
                 new TargetUserItem(
                     'مدیر فرآیند',
@@ -37,7 +37,7 @@ trait TaskAvailableUsers
                     }
                 ),
             )
-            ->addTargetUserItem(
+            ->put(
                 'bpms_workflows.distributionManagers',
                 new TargetUserItem(
                     'مسئولان توزیع فرآیند',
@@ -46,7 +46,7 @@ trait TaskAvailableUsers
                     }
                 ),
             )
-            ->addTargetUserItem(
+            ->put(
                 'bpms_workflows.ownerCandidates',
                 new TargetUserItem(
                     'دریافت کنندگان مجاز تسک‌های فرآیند',

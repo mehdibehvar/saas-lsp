@@ -2,10 +2,10 @@
 
 namespace App\Modules\Support\Events;
 
-use App\Core\General\Contracts\Events\TargetUsers as AvailableUsersContract;
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
 use App\Core\General\Services\BusinessEvent\TargetUserItem;
 use App\Core\General\Utilities\UrlParser;
+use Illuminate\Support\Collection;
 
 abstract class SupportEvent extends BaseBusinessEvent
 {
@@ -24,10 +24,10 @@ abstract class SupportEvent extends BaseBusinessEvent
         ];
     }
 
-    public static function targetUsers(): AvailableUsersContract
+    public static function targetUsers(): Collection
     {
         return parent::targetUsers()
-            ->addTargetUserItem(
+            ->put(
                 'support_topics.creator_id',
                 new TargetUserItem(
                     label: 'ایجاد کننده تایپک',
@@ -36,7 +36,7 @@ abstract class SupportEvent extends BaseBusinessEvent
                     },
                 )
             )
-            ->addTargetUserItem(
+            ->put(
                 'support_topics.resolved_by',
                 new TargetUserItem(
                     label: 'کاربری که تاپیک را حل کرده',
@@ -45,7 +45,7 @@ abstract class SupportEvent extends BaseBusinessEvent
                     },
                 )
             )
-            ->addTargetUserItem(
+            ->put(
                 'support_topics.first_replied_by',
                 new TargetUserItem(
                     label: 'کاربری که اولین پاسخ را داده',
@@ -54,7 +54,7 @@ abstract class SupportEvent extends BaseBusinessEvent
                     },
                 )
             )
-            ->addTargetUserItem(
+            ->put(
                 'support_topics.last_replied_by',
                 new TargetUserItem(
                     label: 'کاربری که آخرین پاسخ را داده',
@@ -63,7 +63,7 @@ abstract class SupportEvent extends BaseBusinessEvent
                     },
                 )
             )
-            ->addTargetUserItem(
+            ->put(
                 'support_topics.deleted_by',
                 new TargetUserItem(
                     label: 'کاربری که تاپیک را حذف کرده',
@@ -72,7 +72,7 @@ abstract class SupportEvent extends BaseBusinessEvent
                     },
                 )
             )
-            ;
+        ;
     }
 
 }

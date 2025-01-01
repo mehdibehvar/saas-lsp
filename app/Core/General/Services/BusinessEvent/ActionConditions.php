@@ -3,30 +3,23 @@
 namespace App\Core\General\Services\BusinessEvent;
 
 use App\Core\General\Contracts\Events\BusinessEvent;
-use App\Core\General\Contracts\Events\ActionConditions as ConditionsContract;
 use App\Core\Platform\Event\Entities\Event;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 
-class ActionConditions implements ConditionsContract
+class ActionConditions extends Collection
 {
-    private readonly Collection $conditions;
-
-    private ?FallbackAction $fallbackAction = null;
-
-    public function __construct()
-    {
-        $this->conditions = new Collection();
-    }
-
     public static function getEventConditions(BusinessEvent|Event|string $event): Collection
     {
         $event = $event instanceof Event ? $event->event : $event;
         if (!method_exists($event, 'actionConditions')) {
-            return [];
+            $eventName = class_basename($event);
+            throw new \RuntimeException(
+                "The `actionConditions` method does not exist for the event `{$eventName}`"
+            );
         }
 
-        return $event::actionConditions()->getActionConditions();
+        return $event::actionConditions();
     }
 
     public static function getEventProperties(
@@ -44,16 +37,6 @@ class ActionConditions implements ConditionsContract
         }
 
         return $properties;
-    }
-
-    public static function getEventFallbackAction(BusinessEvent|Event|string $event): ?FallbackAction
-    {
-        $event = $event instanceof Event ? $event->event : $event;
-        if (!method_exists($event, 'actionConditions')) {
-            return null;
-        }
-
-        return $event::actionConditions()->getFallbackAction();
     }
 
     public static function checkEventConditions(
@@ -90,29 +73,5 @@ class ActionConditions implements ConditionsContract
         }
 
         return false;
-    }
-
-    public function addActionCondition(string $key, ActionCondition $condition): self
-    {
-        $this->conditions->put($key, $condition);
-
-        return $this;
-    }
-
-    public function setFallbackAction(FallbackAction $fallbackAction): self
-    {
-        $this->fallbackAction = $fallbackAction;
-
-        return $this;
-    }
-
-    public function getActionConditions(): Collection
-    {
-        return $this->conditions;
-    }
-
-    public function getFallbackAction(): ?FallbackAction
-    {
-        return $this->fallbackAction;
     }
 }

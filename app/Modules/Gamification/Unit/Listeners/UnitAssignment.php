@@ -2,6 +2,7 @@
 
 namespace App\Modules\Gamification\Unit\Listeners;
 
+use App\Core\General\Contracts\Events\AsAntiAction;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\General\Services\BusinessEvent\ActionConditions;
 use App\Core\General\Services\BusinessEvent\EventUtility;
@@ -26,8 +27,7 @@ class UnitAssignment implements ShouldQueue
     public function handle(BusinessEvent $gamificationEvent): void
     {
         $currentEvent = EventUtility::getEvent(get_class($gamificationEvent));
-        $antiAction = ActionConditions::getEventFallbackAction($gamificationEvent);
-        if (null !== $antiAction) {
+        if ($gamificationEvent instanceof AsAntiAction) {
             $this->retrievingUnitFromTheUser($gamificationEvent);
             return;
         }
@@ -125,19 +125,9 @@ class UnitAssignment implements ShouldQueue
             ->get();
     }
 
-    private function retrievingUnitFromTheUser(BusinessEvent $gamificationEvent): bool
+    private function retrievingUnitFromTheUser(AsAntiAction $gamificationEvent): bool
     {
-        $gamificationEventClass = class_basename($gamificationEvent);
-        $antiAction = ActionConditions::getEventFallbackAction($gamificationEvent);
-        if (null === $antiAction) {
-            Log::error(
-                "UnitAssignment handler tried to retrieving unit but failed because the antiAction is invalid. \n
-                antiAction value is:$antiAction on Event $gamificationEventClass",
-                debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 15)
-            );
-
-            return false;
-        }
+        $antiAction = $gamificationEvent::getAntiAction();
         $antiEvent = EventUtility::getEvent($antiAction->event);
         $entityVarName = $gamificationEvent::entityVarName();
 
