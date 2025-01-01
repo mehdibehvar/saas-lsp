@@ -17,12 +17,11 @@ class EventFactory extends Factory
         $event = Arr::random(EventsMapService::getInstance()->getEvents());
 
         return [
-            'name' => $this->faker->name(),
-            'module' => $this->faker->word(),
-            'interface' => BusinessEvent::class,
             'event' => $event,
             'name_en' => class_basename($event),
             'name_fa' => $this->faker->word(),
+            'module' => $this->faker->word(),
+            'interface' => BusinessEvent::class,
         ];
     }
 }

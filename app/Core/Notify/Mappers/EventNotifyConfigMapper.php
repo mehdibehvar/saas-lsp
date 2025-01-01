@@ -30,7 +30,7 @@ class EventNotifyConfigMapper
         EventNotifyConfig    $eventNotifyConfig,
         EventNotifyConfigDTO $notificationData
     ): EventNotifyConfig {
-        $eventNotifyConfig->creator_id      = $notificationData->creatorId;
+        $eventNotifyConfig->creator_id      ??= $notificationData->creatorId;
         $eventNotifyConfig->title           = $notificationData->title;
         $eventNotifyConfig->event_id        = $notificationData->eventId;
         $eventNotifyConfig->entity_type     = $notificationData->entityType;
@@ -60,7 +60,7 @@ class EventNotifyConfigMapper
             entityType:     $request->get('entity_type'),
             entityId:       $request->get('entity_id'),
             conditions:     ActionConditions::getEventProperties($event, $request),
-            payload:        $request->get('payload'),
+            payload:        $request->get('payload') ?? [],
         );
         $data->name = $name;
 

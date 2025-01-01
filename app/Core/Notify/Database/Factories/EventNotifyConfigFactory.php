@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\Notify\Database\factories;
+namespace App\Core\Notify\Database\Factories;
 
 use App\Core\Notify\Entities\EventNotifyConfig;
 use App\Core\Platform\Event\Entities\Event;

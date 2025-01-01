@@ -15,7 +15,7 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\Notify\Database\factories;
+namespace App\Core\Notify\Database\Factories;
 
 use App\Core\Notify\Entities\Notification;
 use Illuminate\Database\Eloquent\Factories\Factory;

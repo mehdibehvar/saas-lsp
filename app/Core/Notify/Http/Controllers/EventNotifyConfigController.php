@@ -48,7 +48,7 @@ class EventNotifyConfigController extends Controller
     public function list(Request $request)
     {
         $eventNotifyConfigs = (new EventNotifyConfigFilter())
-            ->with(['event', 'notification', 'notification.items'])
+            ->with(['event', 'channels'])
             ->where('entity_type', '=', null)
             ->search($request->get('s'))
             ->latest()

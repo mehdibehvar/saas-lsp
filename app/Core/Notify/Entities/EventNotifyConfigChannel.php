@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Entities;
 
-use App\Core\Notify\Database\factories\EventNotifyConfigChannelFactory;
+use App\Core\Notify\Database\Factories\EventNotifyConfigChannelFactory;
 use App\Core\Notify\Enums\EmailTheme;
 use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\User\Entities\User;
@@ -40,9 +40,8 @@ use Illuminate\Support\Carbon;
  * @property Carbon $updated_at
  *
  * Relations
- * @property Model        $entity
- * @property Notification $notification
- * @property User         $creator
+ * @property EventNotifyConfig $eventNotifyConfig
+ * @property NotificationTemplate $template
  */
 class EventNotifyConfigChannel extends BaseModel
 {

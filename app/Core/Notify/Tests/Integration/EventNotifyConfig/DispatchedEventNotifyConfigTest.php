@@ -8,8 +8,8 @@ use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Notify\Enums\NotificationStatus;
 use App\Core\Notify\Enums\NotificationType;
 use App\Core\Notify\Tests\EventDispatcher;
+use App\Core\Notify\Tests\EventsDataProvider;
 use App\Core\Platform\Event\Entities\Event;
-use App\Services\EventsMapService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Foundation\Testing\WithFaker;
 use PHPUnit\Framework\ExpectationFailedException;
@@ -19,14 +19,7 @@ class DispatchedEventNotifyConfigTest extends TestCase
 {
     use DatabaseTransactions;
     use WithFaker;
-
-    public static function eventsProvider(): array
-    {
-        $eventService = EventsMapService::getInstance(getcwd());
-        $eventService->reset();
-
-        return array_map(fn($event) => [$event], $eventService->getEvents());
-    }
+    use EventsDataProvider;
 
     /**
      * @dataProvider eventsProvider

@@ -17,8 +17,9 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Entities;
 
-use App\Core\Notify\Database\factories\EventNotifyConfigFactory;
+use App\Core\Notify\Database\Factories\EventNotifyConfigFactory;
 use App\Core\Notify\Enums\NotificationChannel;
+use App\Core\Platform\Event\Entities\Event;
 use App\Core\Platform\Event\Traits\HasEvent;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
@@ -57,8 +58,9 @@ use Illuminate\Support\Carbon;
  * @property string $mail_title
  *
  * Relations
+ * @property Event        $event
  * @property Model        $entity
- * @property Collection<EventNotifyConfigChannel> $channels
+ * @property EventNotifyConfigChannel[] $channels
  * @property Notification $notification
  * @property User         $creator
  */
@@ -82,9 +84,9 @@ class EventNotifyConfig extends BaseModel
         return EventNotifyConfigFactory::new();
     }
 
-    public function notification(): BelongsTo
+    public function event(): BelongsTo
     {
-        return $this->belongsTo(Notification::class, 'notification_id');
+        return $this->belongsTo(Event::class, 'event_id');
     }
 
     public function entity(): MorphTo

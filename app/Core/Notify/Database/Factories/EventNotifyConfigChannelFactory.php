@@ -1,13 +1,11 @@
 <?php
 
-namespace App\Core\Notify\Database\factories;
+namespace App\Core\Notify\Database\Factories;
 
 use App\Core\Notify\Entities\EventNotifyConfig;
 use App\Core\Notify\Entities\EventNotifyConfigChannel;
 use App\Core\Notify\Enums\EmailTheme;
 use App\Core\Notify\Enums\NotificationChannel;
-use App\Core\Platform\Event\Entities\Event;
-use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Arr;
 

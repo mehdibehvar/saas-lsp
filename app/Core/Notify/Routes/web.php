@@ -60,6 +60,7 @@ Route::prefix('core/event-notify-config')
             ->can('delete', 'eventNotifyConfig')
             ->name('delete')
         ;
+
         Route::post('bulk-store', [EventNotifyConfigController::class, 'bulkStore'])
             ->name('bulkStore')
         ;

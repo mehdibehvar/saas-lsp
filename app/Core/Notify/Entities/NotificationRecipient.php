@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Entities;
 
-use App\Core\Notify\Database\factories\NotificationUserFactory;
+use App\Core\Notify\Database\Factories\NotificationUserFactory;
 use App\Core\Notify\Enums\NotificationRecipientStatus;
 use App\Core\Notify\Enums\NotificationStatus;
 use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
