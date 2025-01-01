@@ -91,19 +91,17 @@ class CartService
             ->whereIn('type', $types)
             ->whereIn('status', $statuses)
             ->whereHas('items', function ($query) use ($cart) {
-                foreach ($cart->items as $index => $item) {
-                    if ($index === 0) {
-                        $query->where(function ($query) use ($item) {
-                            $query->where('entity_type', $item->entity_type)
-                                ->where('entity_id', $item->entity_id);
-                        });
-                    } else {
-                        $query->orWhere(function ($query) use ($item) {
-                            $query->where('entity_type', $item->entity_type)
-                                ->where('entity_id', $item->entity_id);
-                        });
+                $itemsConditions = $cart->items->map(fn($item) => [
+                    'entity_type' => $item->entity_type,
+                    'entity_id' => $item->entity_id,
+                ])->toArray();
+
+                $query->where(function ($query) use ($itemsConditions) {
+                    foreach ($itemsConditions as $condition) {
+                        $query->orWhere($condition);
                     }
-                }
+                });
+
             })
             ->updateAll([
                 'status' => CartStatus::CANCELED

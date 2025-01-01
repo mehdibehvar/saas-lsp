@@ -239,12 +239,12 @@ final class ProformaStoreAPITest extends ReceivableTestBase
         }
     }
 
-    public function test_create_proforma_cancel_other_cart_draft_and_pending()
+    public function test_creating_proforma_cancels_existing_draft_and_pending_carts()
     {
         // Arrange
         $user = User::factory()->create();
-        $cart = Cart::factory()->for($user)->cart()->draft()->has(CartItem::factory()->count(2), 'items')->create();
-        $proforma = Cart::factory()->for($user)->proforma()->draft()->has(CartItem::factory()->count(2), 'items')->create();
+        $cart = Cart::factory()->for($user)->asCart()->asDraft()->has(CartItem::factory()->count(2), 'items')->create();
+        $proforma = Cart::factory()->for($user)->asProforma()->asDraft()->has(CartItem::factory()->count(2), 'items')->create();
         $products = Product::factory()
             ->state(fn (array $attributes) => [
                 'price' => 500_000,

@@ -8,17 +8,18 @@ use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
+use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use Tests\APITestBase;
 
 final class PaymentUpdateTest extends APITestBase
 {
-    public function test_add_comment_with_payed_status()
+    public function test_payment_update_marks_related_carts_as_canceled()
     {
         // Arrange
         $user = User::factory()->create();
         $products = Product::factory()->count(2)->create();
 
-        $proforma = Cart::factory()->for($user)->proforma()->draft()->create();
+        $proforma = Cart::factory()->for($user)->asProforma()->asDraft()->create();
         CartItem::factory()
             ->count(2)
             ->sequence(
@@ -28,7 +29,7 @@ final class PaymentUpdateTest extends APITestBase
             ->for($proforma)
             ->create();
 
-        $proforma1 = Cart::factory()->for($user)->proforma()->draft()->create();
+        $proforma1 = Cart::factory()->for($user)->asProforma()->asDraft()->create();
         CartItem::factory()
             ->count(2)
             ->sequence(
@@ -38,7 +39,7 @@ final class PaymentUpdateTest extends APITestBase
             ->for($proforma1)
             ->create();
 
-        $cart = Cart::factory()->for($user)->cart()->draft()->create();
+        $cart = Cart::factory()->for($user)->asCart()->asDraft()->create();
         CartItem::factory()
             ->count(2)
             ->sequence(
@@ -48,7 +49,7 @@ final class PaymentUpdateTest extends APITestBase
             ->for($cart)
             ->create();
 
-        $payment = Payment::factory()->for($proforma)->create();
+        $payment = Payment::factory()->for($proforma)->asUnpaid()->create();
 
         $data = [
             'comment' => 'description',
@@ -61,7 +62,10 @@ final class PaymentUpdateTest extends APITestBase
 
         // Assert
         $response->assertOk();
-
+        $this->assertDatabaseHas($payment->getTable(), [
+            'id' => $payment->id,
+            'status' => PaymentStatus::PAID,
+        ]);
         $this->assertDatabaseHas($proforma1->getTable(), [
             'id' => $proforma1->id,
             'status' => CartStatus::CANCELED,
