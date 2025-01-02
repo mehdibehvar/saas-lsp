@@ -2,10 +2,7 @@
 
 namespace App\Core\Notify\Tests\Feature\Web;
 
-use App\Core\Notify\Entities\EventNotifyConfig;
-use App\Core\Notify\Entities\EventNotifyConfigChannel;
-use App\Core\Notify\Enums\EmailTheme;
-use App\Core\Notify\Enums\NotificationChannel;
+use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\Notify\Tests\EventsDataProvider;
 use App\Core\Platform\Event\Entities\Event;
 use Illuminate\Foundation\Testing\WithFaker;
@@ -21,6 +18,7 @@ class EventNotifyConfigUpdateFormTest extends WebTestBase
      */
     public function test_update_form_action(string $event): void
     {
+        /**@var BusinessEvent $event */
         $eventModel = Event::factory()
             ->state(
                 [
@@ -37,14 +35,30 @@ class EventNotifyConfigUpdateFormTest extends WebTestBase
 
         // Asserts
         $response->assertOk();
+        $this->assertTrue(is_subclass_of($event, BusinessEvent::class));
         $this->assertTrue($response->json('success'));
-        $this->assertNotEmpty($response->json('data.html'));
+        $html = $response->json('data.html');
+        $this->assertNotEmpty($html);
         $this->assertTrue(
-            str_contains(
-                $response->json('data.html'),
-                $event::toPersian()
-            )
+            str_contains($html, $event::toPersian())
         );
+        $conditions = $event::actionConditions();
+        if (! $conditions->isEmpty()) {
+            foreach ($conditions as $condition) {
+                $this->assertTrue(
+                    str_contains($html, $condition->label)
+                );
+            }
+        }
+
+        $targetUsers = $event::targetUsers();
+        if (! $targetUsers->isEmpty()) {
+            foreach ($targetUsers as $targetUser) {
+                $this->assertTrue(
+                    str_contains($html, $targetUser->label)
+                );
+            }
+        }
     }
 
     private function getRoute(): string
