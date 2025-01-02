@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/app/Core/Access</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../../_css/bootstrap.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../_css/nv.d3.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../_css/style.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../../index.html">/var/www/app</a></li>
+         <li class="breadcrumb-item"><a href="../index.html">Core</a></li>
+         <li class="breadcrumb-item"><a href="index.html">Access</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="AccessService.php.html#8">App\Core\Access\AccessService</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/InitRolesCommand.php.html#13">App\Core\Access\Commands\InitRolesCommand</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Database/Factories/RoleFactory.php.html#8">App\Core\Access\Database\Factories\RoleFactory</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Database/Seeders/InitRoleSeeder.php.html#10">App\Core\Access\Database\Seeders\InitRoleSeeder</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Database/Seeders/RoleTableSeeder.php.html#6">App\Core\Access\Database\Seeders\RoleTableSeeder</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Permission.php.html#14">App\Core\Access\Entities\Permission</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Exceptions/Business/PermissionApplicationException.php.html#7">App\Core\Access\Exceptions\Business\PermissionApplicationException</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Exceptions/Business/RoleApplicationException.php.html#7">App\Core\Access\Exceptions\Business\RoleApplicationException</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Facades/AccessService.php.html#18">App\Core\Access\Facades\AccessService</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/PermissionController.php.html#12">App\Core\Access\Http\Controllers\API\V3\Admin\PermissionController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/RoleController.php.html#12">App\Core\Access\Http\Controllers\API\V3\Admin\RoleController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/PermissionController.php.html#12">App\Core\Access\Http\Controllers\API\V3\Client\PermissionController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/RoleController.php.html#12">App\Core\Access\Http\Controllers\API\V3\Client\RoleController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/RoleController.php.html#14">App\Core\Access\Http\Controllers\RoleController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/RolesFilter.php.html#23">App\Core\Access\Http\Filters\RolesFilter</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/PermissionStoreRequest.php.html#7">App\Core\Access\Http\Requests\V3\Admin\PermissionStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/PermissionUpdateRequest.php.html#7">App\Core\Access\Http\Requests\V3\Admin\PermissionUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/RoleStoreRequest.php.html#7">App\Core\Access\Http\Requests\V3\Admin\RoleStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/RoleUpdateRequest.php.html#7">App\Core\Access\Http\Requests\V3\Admin\RoleUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/PermissionStoreRequest.php.html#7">App\Core\Access\Http\Requests\V3\Client\PermissionStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/PermissionUpdateRequest.php.html#7">App\Core\Access\Http\Requests\V3\Client\PermissionUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/RoleStoreRequest.php.html#7">App\Core\Access\Http\Requests\V3\Client\RoleStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/RoleUpdateRequest.php.html#7">App\Core\Access\Http\Requests\V3\Client\RoleUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/PermissionRepository.php.html#8">App\Core\Access\Repositories\PermissionRepository</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/RoleRepository.php.html#8">App\Core\Access\Repositories\RoleRepository</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/AccessControl.php.html#22">App\Core\Access\Services\AccessControl</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/MenuService.php.html#8">App\Core\Access\Services\MenuService</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/UpdateRolePermissionValidator.php.html#7">App\Core\Access\Validators\UpdateRolePermissionValidator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/RoleLevel.php.html#5">App\Core\Access\Enums\RoleLevel</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Role.php.html#40">App\Core\Access\Entities\Role</a></td><td class="text-right">9%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Services/MenuService.php.html#8">App\Core\Access\Services\MenuService</a></td><td class="text-right">650</td></tr>
+       <tr><td><a href="Commands/InitRolesCommand.php.html#13">App\Core\Access\Commands\InitRolesCommand</a></td><td class="text-right">462</td></tr>
+       <tr><td><a href="Enums/RoleLevel.php.html#5">App\Core\Access\Enums\RoleLevel</a></td><td class="text-right">110</td></tr>
+       <tr><td><a href="Services/AccessControl.php.html#22">App\Core\Access\Services\AccessControl</a></td><td class="text-right">72</td></tr>
+       <tr><td><a href="Entities/Role.php.html#40">App\Core\Access\Entities\Role</a></td><td class="text-right">43</td></tr>
+       <tr><td><a href="AccessService.php.html#8">App\Core\Access\AccessService</a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="Http/Controllers/RoleController.php.html#14">App\Core\Access\Http\Controllers\RoleController</a></td><td class="text-right">20</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="AccessService.php.html#10"><abbr title="App\Core\Access\AccessService::can">can</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AccessService.php.html#15"><abbr title="App\Core\Access\AccessService::hasRole">hasRole</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AccessService.php.html#20"><abbr title="App\Core\Access\AccessService::redirectToForbiddenPageIfDoesNotHaveTheRole">redirectToForbiddenPageIfDoesNotHaveTheRole</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AccessService.php.html#27"><abbr title="App\Core\Access\AccessService::roles">roles</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AccessService.php.html#34"><abbr title="App\Core\Access\AccessService::permissions">permissions</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/InitRolesCommand.php.html#19"><abbr title="App\Core\Access\Commands\InitRolesCommand::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/InitRolesCommand.php.html#47"><abbr title="App\Core\Access\Commands\InitRolesCommand::insertRolesForModules">insertRolesForModules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/InitRolesCommand.php.html#58"><abbr title="App\Core\Access\Commands\InitRolesCommand::insertModuleMangerRole">insertModuleMangerRole</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/InitRolesCommand.php.html#81"><abbr title="App\Core\Access\Commands\InitRolesCommand::insertModuleSupervisorRole">insertModuleSupervisorRole</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/InitRolesCommand.php.html#103"><abbr title="App\Core\Access\Commands\InitRolesCommand::insertModuleEditorRole">insertModuleEditorRole</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/InitRolesCommand.php.html#124"><abbr title="App\Core\Access\Commands\InitRolesCommand::insertModuleAuthorRole">insertModuleAuthorRole</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/InitRolesCommand.php.html#145"><abbr title="App\Core\Access\Commands\InitRolesCommand::insertModuleReaderRole">insertModuleReaderRole</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/InitRolesCommand.php.html#163"><abbr title="App\Core\Access\Commands\InitRolesCommand::insertRolesForSubModule">insertRolesForSubModule</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/InitRolesCommand.php.html#174"><abbr title="App\Core\Access\Commands\InitRolesCommand::runInline">runInline</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/InitRolesCommand.php.html#197"><abbr title="App\Core\Access\Commands\InitRolesCommand::getArguments">getArguments</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/InitRolesCommand.php.html#208"><abbr title="App\Core\Access\Commands\InitRolesCommand::getOptions">getOptions</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Database/Factories/RoleFactory.php.html#12"><abbr title="App\Core\Access\Database\Factories\RoleFactory::definition">definition</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Database/Seeders/InitRoleSeeder.php.html#12"><abbr title="App\Core\Access\Database\Seeders\InitRoleSeeder::run">run</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Database/Seeders/RoleTableSeeder.php.html#8"><abbr title="App\Core\Access\Database\Seeders\RoleTableSeeder::run">run</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Permission.php.html#23"><abbr title="App\Core\Access\Entities\Permission::getRouteKeyName">getRouteKeyName</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Role.php.html#57"><abbr title="App\Core\Access\Entities\Role::addPermission">addPermission</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Role.php.html#77"><abbr title="App\Core\Access\Entities\Role::scopeSearch">scopeSearch</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Role.php.html#96"><abbr title="App\Core\Access\Entities\Role::newFactory">newFactory</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Exceptions/Business/PermissionApplicationException.php.html#11"><abbr title="App\Core\Access\Exceptions\Business\PermissionApplicationException::permissionDoesNotExist">permissionDoesNotExist</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Exceptions/Business/RoleApplicationException.php.html#11"><abbr title="App\Core\Access\Exceptions\Business\RoleApplicationException::roleDoesNotExist">roleDoesNotExist</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Facades/AccessService.php.html#25"><abbr title="App\Core\Access\Facades\AccessService::getFacadeAccessor">getFacadeAccessor</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/PermissionController.php.html#14"><abbr title="App\Core\Access\Http\Controllers\API\V3\Admin\PermissionController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/PermissionController.php.html#46"><abbr title="App\Core\Access\Http\Controllers\API\V3\Admin\PermissionController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/PermissionController.php.html#53"><abbr title="App\Core\Access\Http\Controllers\API\V3\Admin\PermissionController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/PermissionController.php.html#60"><abbr title="App\Core\Access\Http\Controllers\API\V3\Admin\PermissionController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/RoleController.php.html#14"><abbr title="App\Core\Access\Http\Controllers\API\V3\Admin\RoleController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/RoleController.php.html#46"><abbr title="App\Core\Access\Http\Controllers\API\V3\Admin\RoleController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/RoleController.php.html#53"><abbr title="App\Core\Access\Http\Controllers\API\V3\Admin\RoleController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/RoleController.php.html#60"><abbr title="App\Core\Access\Http\Controllers\API\V3\Admin\RoleController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/PermissionController.php.html#14"><abbr title="App\Core\Access\Http\Controllers\API\V3\Client\PermissionController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/PermissionController.php.html#46"><abbr title="App\Core\Access\Http\Controllers\API\V3\Client\PermissionController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/PermissionController.php.html#53"><abbr title="App\Core\Access\Http\Controllers\API\V3\Client\PermissionController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/PermissionController.php.html#60"><abbr title="App\Core\Access\Http\Controllers\API\V3\Client\PermissionController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/RoleController.php.html#14"><abbr title="App\Core\Access\Http\Controllers\API\V3\Client\RoleController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/RoleController.php.html#46"><abbr title="App\Core\Access\Http\Controllers\API\V3\Client\RoleController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/RoleController.php.html#53"><abbr title="App\Core\Access\Http\Controllers\API\V3\Client\RoleController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/RoleController.php.html#60"><abbr title="App\Core\Access\Http\Controllers\API\V3\Client\RoleController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/RoleController.php.html#16"><abbr title="App\Core\Access\Http\Controllers\RoleController::list">list</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/RoleController.php.html#27"><abbr title="App\Core\Access\Http\Controllers\RoleController::edit">edit</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/RoleController.php.html#34"><abbr title="App\Core\Access\Http\Controllers\RoleController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/RolesFilter.php.html#25"><abbr title="App\Core\Access\Http\Filters\RolesFilter::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/RolesFilter.php.html#30"><abbr title="App\Core\Access\Http\Filters\RolesFilter::search">search</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/PermissionStoreRequest.php.html#9"><abbr title="App\Core\Access\Http\Requests\V3\Admin\PermissionStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/PermissionUpdateRequest.php.html#9"><abbr title="App\Core\Access\Http\Requests\V3\Admin\PermissionUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/RoleStoreRequest.php.html#9"><abbr title="App\Core\Access\Http\Requests\V3\Admin\RoleStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/RoleUpdateRequest.php.html#9"><abbr title="App\Core\Access\Http\Requests\V3\Admin\RoleUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/PermissionStoreRequest.php.html#9"><abbr title="App\Core\Access\Http\Requests\V3\Client\PermissionStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/PermissionUpdateRequest.php.html#9"><abbr title="App\Core\Access\Http\Requests\V3\Client\PermissionUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/RoleStoreRequest.php.html#9"><abbr title="App\Core\Access\Http\Requests\V3\Client\RoleStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/RoleUpdateRequest.php.html#9"><abbr title="App\Core\Access\Http\Requests\V3\Client\RoleUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/PermissionRepository.php.html#15"><abbr title="App\Core\Access\Repositories\PermissionRepository::model">model</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/RoleRepository.php.html#15"><abbr title="App\Core\Access\Repositories\RoleRepository::model">model</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/AccessControl.php.html#24"><abbr title="App\Core\Access\Services\AccessControl::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/AccessControl.php.html#29"><abbr title="App\Core\Access\Services\AccessControl::hasAccess">hasAccess</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/AccessControl.php.html#43"><abbr title="App\Core\Access\Services\AccessControl::getUserPermissions">getUserPermissions</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/AccessControl.php.html#48"><abbr title="App\Core\Access\Services\AccessControl::extractPermissionInfo">extractPermissionInfo</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/AccessControl.php.html#53"><abbr title="App\Core\Access\Services\AccessControl::isPermissionMatch">isPermissionMatch</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/MenuService.php.html#10"><abbr title="App\Core\Access\Services\MenuService::isSubModuleReady">isSubModuleReady</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/MenuService.php.html#31"><abbr title="App\Core\Access\Services\MenuService::activeSubModule">activeSubModule</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/MenuService.php.html#44"><abbr title="App\Core\Access\Services\MenuService::canSeeTheModule">canSeeTheModule</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/MenuService.php.html#49"><abbr title="App\Core\Access\Services\MenuService::canUserSeeThePlatformMenu">canUserSeeThePlatformMenu</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/MenuService.php.html#54"><abbr title="App\Core\Access\Services\MenuService::expandMenu">expandMenu</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/UpdateRolePermissionValidator.php.html#9"><abbr title="App\Core\Access\Validators\UpdateRolePermissionValidator::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/RoleLevel.php.html#13"><abbr title="App\Core\Access\Enums\RoleLevel::getRoleLevelByPermissions">getRoleLevelByPermissions</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/RoleLevel.php.html#23"><abbr title="App\Core\Access\Enums\RoleLevel::permissions">permissions</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/RoleLevel.php.html#35"><abbr title="App\Core\Access\Enums\RoleLevel::getManagerPermissions">getManagerPermissions</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/RoleLevel.php.html#49"><abbr title="App\Core\Access\Enums\RoleLevel::getSupervisorPermissions">getSupervisorPermissions</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/RoleLevel.php.html#62"><abbr title="App\Core\Access\Enums\RoleLevel::getEditorPermissions">getEditorPermissions</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/RoleLevel.php.html#74"><abbr title="App\Core\Access\Enums\RoleLevel::getAuthorPermissions">getAuthorPermissions</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/RoleLevel.php.html#86"><abbr title="App\Core\Access\Enums\RoleLevel::getReaderPermissions">getReaderPermissions</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/RoleLevel.php.html#95"><abbr title="App\Core\Access\Enums\RoleLevel::compareArrays">compareArrays</abbr></a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Services/MenuService.php.html#31"><abbr title="App\Core\Access\Services\MenuService::activeSubModule">activeSubModule</abbr></a></td><td class="text-right">72</td></tr>
+       <tr><td><a href="Services/MenuService.php.html#10"><abbr title="App\Core\Access\Services\MenuService::isSubModuleReady">isSubModuleReady</abbr></a></td><td class="text-right">56</td></tr>
+       <tr><td><a href="Services/MenuService.php.html#54"><abbr title="App\Core\Access\Services\MenuService::expandMenu">expandMenu</abbr></a></td><td class="text-right">56</td></tr>
+       <tr><td><a href="Commands/InitRolesCommand.php.html#19"><abbr title="App\Core\Access\Commands\InitRolesCommand::handle">handle</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Commands/InitRolesCommand.php.html#174"><abbr title="App\Core\Access\Commands\InitRolesCommand::runInline">runInline</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Services/AccessControl.php.html#29"><abbr title="App\Core\Access\Services\AccessControl::hasAccess">hasAccess</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Enums/RoleLevel.php.html#13"><abbr title="App\Core\Access\Enums\RoleLevel::getRoleLevelByPermissions">getRoleLevelByPermissions</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="AccessService.php.html#20"><abbr title="App\Core\Access\AccessService::redirectToForbiddenPageIfDoesNotHaveTheRole">redirectToForbiddenPageIfDoesNotHaveTheRole</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Commands/InitRolesCommand.php.html#47"><abbr title="App\Core\Access\Commands\InitRolesCommand::insertRolesForModules">insertRolesForModules</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Commands/InitRolesCommand.php.html#163"><abbr title="App\Core\Access\Commands\InitRolesCommand::insertRolesForSubModule">insertRolesForSubModule</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Entities/Role.php.html#57"><abbr title="App\Core\Access\Entities\Role::addPermission">addPermission</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Entities/Role.php.html#77"><abbr title="App\Core\Access\Entities\Role::scopeSearch">scopeSearch</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Http/Controllers/RoleController.php.html#34"><abbr title="App\Core\Access\Http\Controllers\RoleController::update">update</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Services/AccessControl.php.html#53"><abbr title="App\Core\Access\Services\AccessControl::isPermissionMatch">isPermissionMatch</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Services/MenuService.php.html#44"><abbr title="App\Core\Access\Services\MenuService::canSeeTheModule">canSeeTheModule</abbr></a></td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 9.2.32</a> using <a href="https://secure.php.net/" target="_top">PHP 8.1.31</a> and <a href="https://phpunit.de/">PHPUnit 9.6.22</a> at Thu Jan 2 18:35:57 +0330 2025.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../../_js/jquery.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../_js/d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../_js/nv.d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([29,1,0,0,0,0,0,0,0,0,0,4], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([76,0,0,0,0,0,0,0,0,0,0,2], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[0,6,"<a href=\"AccessService.php.html#8\">App\\Core\\Access\\AccessService<\/a>"],[0,21,"<a href=\"Commands\/InitRolesCommand.php.html#13\">App\\Core\\Access\\Commands\\InitRolesCommand<\/a>"],[0,1,"<a href=\"Database\/Factories\/RoleFactory.php.html#8\">App\\Core\\Access\\Database\\Factories\\RoleFactory<\/a>"],[0,1,"<a href=\"Database\/Seeders\/InitRoleSeeder.php.html#10\">App\\Core\\Access\\Database\\Seeders\\InitRoleSeeder<\/a>"],[0,1,"<a href=\"Database\/Seeders\/RoleTableSeeder.php.html#6\">App\\Core\\Access\\Database\\Seeders\\RoleTableSeeder<\/a>"],[0,1,"<a href=\"Entities\/Permission.php.html#14\">App\\Core\\Access\\Entities\\Permission<\/a>"],[9.090909090909092,7,"<a href=\"Entities\/Role.php.html#40\">App\\Core\\Access\\Entities\\Role<\/a>"],[0,1,"<a href=\"Exceptions\/Business\/PermissionApplicationException.php.html#7\">App\\Core\\Access\\Exceptions\\Business\\PermissionApplicationException<\/a>"],[0,1,"<a href=\"Exceptions\/Business\/RoleApplicationException.php.html#7\">App\\Core\\Access\\Exceptions\\Business\\RoleApplicationException<\/a>"],[0,1,"<a href=\"Facades\/AccessService.php.html#18\">App\\Core\\Access\\Facades\\AccessService<\/a>"],[0,4,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/PermissionController.php.html#12\">App\\Core\\Access\\Http\\Controllers\\API\\V3\\Admin\\PermissionController<\/a>"],[0,4,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/RoleController.php.html#12\">App\\Core\\Access\\Http\\Controllers\\API\\V3\\Admin\\RoleController<\/a>"],[0,4,"<a href=\"Http\/Controllers\/API\/V3\/Client\/PermissionController.php.html#12\">App\\Core\\Access\\Http\\Controllers\\API\\V3\\Client\\PermissionController<\/a>"],[0,4,"<a href=\"Http\/Controllers\/API\/V3\/Client\/RoleController.php.html#12\">App\\Core\\Access\\Http\\Controllers\\API\\V3\\Client\\RoleController<\/a>"],[0,4,"<a href=\"Http\/Controllers\/RoleController.php.html#14\">App\\Core\\Access\\Http\\Controllers\\RoleController<\/a>"],[0,2,"<a href=\"Http\/Filters\/RolesFilter.php.html#23\">App\\Core\\Access\\Http\\Filters\\RolesFilter<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/PermissionStoreRequest.php.html#7\">App\\Core\\Access\\Http\\Requests\\V3\\Admin\\PermissionStoreRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/PermissionUpdateRequest.php.html#7\">App\\Core\\Access\\Http\\Requests\\V3\\Admin\\PermissionUpdateRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/RoleStoreRequest.php.html#7\">App\\Core\\Access\\Http\\Requests\\V3\\Admin\\RoleStoreRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/RoleUpdateRequest.php.html#7\">App\\Core\\Access\\Http\\Requests\\V3\\Admin\\RoleUpdateRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/PermissionStoreRequest.php.html#7\">App\\Core\\Access\\Http\\Requests\\V3\\Client\\PermissionStoreRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/PermissionUpdateRequest.php.html#7\">App\\Core\\Access\\Http\\Requests\\V3\\Client\\PermissionUpdateRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/RoleStoreRequest.php.html#7\">App\\Core\\Access\\Http\\Requests\\V3\\Client\\RoleStoreRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/RoleUpdateRequest.php.html#7\">App\\Core\\Access\\Http\\Requests\\V3\\Client\\RoleUpdateRequest<\/a>"],[100,0,"<a href=\"Http\/Transformers\/V3\/Admin\/PermissionTransformer.php.html#10\">App\\Core\\Access\\Http\\Transformers\\V3\\Admin\\PermissionTransformer<\/a>"],[100,0,"<a href=\"Http\/Transformers\/V3\/Admin\/RoleTransformer.php.html#10\">App\\Core\\Access\\Http\\Transformers\\V3\\Admin\\RoleTransformer<\/a>"],[100,0,"<a href=\"Http\/Transformers\/V3\/Client\/PermissionTransformer.php.html#10\">App\\Core\\Access\\Http\\Transformers\\V3\\Client\\PermissionTransformer<\/a>"],[100,0,"<a href=\"Http\/Transformers\/V3\/Client\/RoleTransformer.php.html#10\">App\\Core\\Access\\Http\\Transformers\\V3\\Client\\RoleTransformer<\/a>"],[0,1,"<a href=\"Repositories\/PermissionRepository.php.html#8\">App\\Core\\Access\\Repositories\\PermissionRepository<\/a>"],[0,1,"<a href=\"Repositories\/RoleRepository.php.html#8\">App\\Core\\Access\\Repositories\\RoleRepository<\/a>"],[0,8,"<a href=\"Services\/AccessControl.php.html#22\">App\\Core\\Access\\Services\\AccessControl<\/a>"],[0,25,"<a href=\"Services\/MenuService.php.html#8\">App\\Core\\Access\\Services\\MenuService<\/a>"],[0,1,"<a href=\"Validators\/UpdateRolePermissionValidator.php.html#7\">App\\Core\\Access\\Validators\\UpdateRolePermissionValidator<\/a>"],[0,10,"<a href=\"Enums\/RoleLevel.php.html#5\">App\\Core\\Access\\Enums\\RoleLevel<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[0,1,"<a href=\"AccessService.php.html#10\">App\\Core\\Access\\AccessService::can<\/a>"],[0,1,"<a href=\"AccessService.php.html#15\">App\\Core\\Access\\AccessService::hasRole<\/a>"],[0,2,"<a href=\"AccessService.php.html#20\">App\\Core\\Access\\AccessService::redirectToForbiddenPageIfDoesNotHaveTheRole<\/a>"],[0,1,"<a href=\"AccessService.php.html#27\">App\\Core\\Access\\AccessService::roles<\/a>"],[0,1,"<a href=\"AccessService.php.html#34\">App\\Core\\Access\\AccessService::permissions<\/a>"],[0,5,"<a href=\"Commands\/InitRolesCommand.php.html#19\">App\\Core\\Access\\Commands\\InitRolesCommand::handle<\/a>"],[0,2,"<a href=\"Commands\/InitRolesCommand.php.html#47\">App\\Core\\Access\\Commands\\InitRolesCommand::insertRolesForModules<\/a>"],[0,1,"<a href=\"Commands\/InitRolesCommand.php.html#58\">App\\Core\\Access\\Commands\\InitRolesCommand::insertModuleMangerRole<\/a>"],[0,1,"<a href=\"Commands\/InitRolesCommand.php.html#81\">App\\Core\\Access\\Commands\\InitRolesCommand::insertModuleSupervisorRole<\/a>"],[0,1,"<a href=\"Commands\/InitRolesCommand.php.html#103\">App\\Core\\Access\\Commands\\InitRolesCommand::insertModuleEditorRole<\/a>"],[0,1,"<a href=\"Commands\/InitRolesCommand.php.html#124\">App\\Core\\Access\\Commands\\InitRolesCommand::insertModuleAuthorRole<\/a>"],[0,1,"<a href=\"Commands\/InitRolesCommand.php.html#145\">App\\Core\\Access\\Commands\\InitRolesCommand::insertModuleReaderRole<\/a>"],[0,2,"<a href=\"Commands\/InitRolesCommand.php.html#163\">App\\Core\\Access\\Commands\\InitRolesCommand::insertRolesForSubModule<\/a>"],[0,5,"<a href=\"Commands\/InitRolesCommand.php.html#174\">App\\Core\\Access\\Commands\\InitRolesCommand::runInline<\/a>"],[0,1,"<a href=\"Commands\/InitRolesCommand.php.html#197\">App\\Core\\Access\\Commands\\InitRolesCommand::getArguments<\/a>"],[0,1,"<a href=\"Commands\/InitRolesCommand.php.html#208\">App\\Core\\Access\\Commands\\InitRolesCommand::getOptions<\/a>"],[0,1,"<a href=\"Database\/Factories\/RoleFactory.php.html#12\">App\\Core\\Access\\Database\\Factories\\RoleFactory::definition<\/a>"],[0,1,"<a href=\"Database\/Seeders\/InitRoleSeeder.php.html#12\">App\\Core\\Access\\Database\\Seeders\\InitRoleSeeder::run<\/a>"],[0,1,"<a href=\"Database\/Seeders\/RoleTableSeeder.php.html#8\">App\\Core\\Access\\Database\\Seeders\\RoleTableSeeder::run<\/a>"],[0,1,"<a href=\"Entities\/Permission.php.html#23\">App\\Core\\Access\\Entities\\Permission::getRouteKeyName<\/a>"],[0,2,"<a href=\"Entities\/Role.php.html#57\">App\\Core\\Access\\Entities\\Role::addPermission<\/a>"],[100,1,"<a href=\"Entities\/Role.php.html#72\">App\\Core\\Access\\Entities\\Role::getPermissionsAttribute<\/a>"],[0,2,"<a href=\"Entities\/Role.php.html#77\">App\\Core\\Access\\Entities\\Role::scopeSearch<\/a>"],[0,1,"<a href=\"Entities\/Role.php.html#96\">App\\Core\\Access\\Entities\\Role::newFactory<\/a>"],[100,1,"<a href=\"Entities\/Role.php.html#101\">App\\Core\\Access\\Entities\\Role::module<\/a>"],[0,1,"<a href=\"Exceptions\/Business\/PermissionApplicationException.php.html#11\">App\\Core\\Access\\Exceptions\\Business\\PermissionApplicationException::permissionDoesNotExist<\/a>"],[0,1,"<a href=\"Exceptions\/Business\/RoleApplicationException.php.html#11\">App\\Core\\Access\\Exceptions\\Business\\RoleApplicationException::roleDoesNotExist<\/a>"],[0,1,"<a href=\"Facades\/AccessService.php.html#25\">App\\Core\\Access\\Facades\\AccessService::getFacadeAccessor<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/PermissionController.php.html#14\">App\\Core\\Access\\Http\\Controllers\\API\\V3\\Admin\\PermissionController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/PermissionController.php.html#46\">App\\Core\\Access\\Http\\Controllers\\API\\V3\\Admin\\PermissionController::store<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/PermissionController.php.html#53\">App\\Core\\Access\\Http\\Controllers\\API\\V3\\Admin\\PermissionController::update<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/PermissionController.php.html#60\">App\\Core\\Access\\Http\\Controllers\\API\\V3\\Admin\\PermissionController::delete<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/RoleController.php.html#14\">App\\Core\\Access\\Http\\Controllers\\API\\V3\\Admin\\RoleController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/RoleController.php.html#46\">App\\Core\\Access\\Http\\Controllers\\API\\V3\\Admin\\RoleController::store<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/RoleController.php.html#53\">App\\Core\\Access\\Http\\Controllers\\API\\V3\\Admin\\RoleController::update<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/RoleController.php.html#60\">App\\Core\\Access\\Http\\Controllers\\API\\V3\\Admin\\RoleController::delete<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/PermissionController.php.html#14\">App\\Core\\Access\\Http\\Controllers\\API\\V3\\Client\\PermissionController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/PermissionController.php.html#46\">App\\Core\\Access\\Http\\Controllers\\API\\V3\\Client\\PermissionController::store<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/PermissionController.php.html#53\">App\\Core\\Access\\Http\\Controllers\\API\\V3\\Client\\PermissionController::update<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/PermissionController.php.html#60\">App\\Core\\Access\\Http\\Controllers\\API\\V3\\Client\\PermissionController::delete<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/RoleController.php.html#14\">App\\Core\\Access\\Http\\Controllers\\API\\V3\\Client\\RoleController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/RoleController.php.html#46\">App\\Core\\Access\\Http\\Controllers\\API\\V3\\Client\\RoleController::store<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/RoleController.php.html#53\">App\\Core\\Access\\Http\\Controllers\\API\\V3\\Client\\RoleController::update<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/RoleController.php.html#60\">App\\Core\\Access\\Http\\Controllers\\API\\V3\\Client\\RoleController::delete<\/a>"],[0,1,"<a href=\"Http\/Controllers\/RoleController.php.html#16\">App\\Core\\Access\\Http\\Controllers\\RoleController::list<\/a>"],[0,1,"<a href=\"Http\/Controllers\/RoleController.php.html#27\">App\\Core\\Access\\Http\\Controllers\\RoleController::edit<\/a>"],[0,2,"<a href=\"Http\/Controllers\/RoleController.php.html#34\">App\\Core\\Access\\Http\\Controllers\\RoleController::update<\/a>"],[0,1,"<a href=\"Http\/Filters\/RolesFilter.php.html#25\">App\\Core\\Access\\Http\\Filters\\RolesFilter::__construct<\/a>"],[0,1,"<a href=\"Http\/Filters\/RolesFilter.php.html#30\">App\\Core\\Access\\Http\\Filters\\RolesFilter::search<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/PermissionStoreRequest.php.html#9\">App\\Core\\Access\\Http\\Requests\\V3\\Admin\\PermissionStoreRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/PermissionUpdateRequest.php.html#9\">App\\Core\\Access\\Http\\Requests\\V3\\Admin\\PermissionUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/RoleStoreRequest.php.html#9\">App\\Core\\Access\\Http\\Requests\\V3\\Admin\\RoleStoreRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/RoleUpdateRequest.php.html#9\">App\\Core\\Access\\Http\\Requests\\V3\\Admin\\RoleUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/PermissionStoreRequest.php.html#9\">App\\Core\\Access\\Http\\Requests\\V3\\Client\\PermissionStoreRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/PermissionUpdateRequest.php.html#9\">App\\Core\\Access\\Http\\Requests\\V3\\Client\\PermissionUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/RoleStoreRequest.php.html#9\">App\\Core\\Access\\Http\\Requests\\V3\\Client\\RoleStoreRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/RoleUpdateRequest.php.html#9\">App\\Core\\Access\\Http\\Requests\\V3\\Client\\RoleUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Repositories\/PermissionRepository.php.html#15\">App\\Core\\Access\\Repositories\\PermissionRepository::model<\/a>"],[0,1,"<a href=\"Repositories\/RoleRepository.php.html#15\">App\\Core\\Access\\Repositories\\RoleRepository::model<\/a>"],[0,1,"<a href=\"Services\/AccessControl.php.html#24\">App\\Core\\Access\\Services\\AccessControl::__construct<\/a>"],[0,3,"<a href=\"Services\/AccessControl.php.html#29\">App\\Core\\Access\\Services\\AccessControl::hasAccess<\/a>"],[0,1,"<a href=\"Services\/AccessControl.php.html#43\">App\\Core\\Access\\Services\\AccessControl::getUserPermissions<\/a>"],[0,1,"<a href=\"Services\/AccessControl.php.html#48\">App\\Core\\Access\\Services\\AccessControl::extractPermissionInfo<\/a>"],[0,2,"<a href=\"Services\/AccessControl.php.html#53\">App\\Core\\Access\\Services\\AccessControl::isPermissionMatch<\/a>"],[0,7,"<a href=\"Services\/MenuService.php.html#10\">App\\Core\\Access\\Services\\MenuService::isSubModuleReady<\/a>"],[0,8,"<a href=\"Services\/MenuService.php.html#31\">App\\Core\\Access\\Services\\MenuService::activeSubModule<\/a>"],[0,2,"<a href=\"Services\/MenuService.php.html#44\">App\\Core\\Access\\Services\\MenuService::canSeeTheModule<\/a>"],[0,1,"<a href=\"Services\/MenuService.php.html#49\">App\\Core\\Access\\Services\\MenuService::canUserSeeThePlatformMenu<\/a>"],[0,7,"<a href=\"Services\/MenuService.php.html#54\">App\\Core\\Access\\Services\\MenuService::expandMenu<\/a>"],[0,1,"<a href=\"Validators\/UpdateRolePermissionValidator.php.html#9\">App\\Core\\Access\\Validators\\UpdateRolePermissionValidator::rules<\/a>"],[0,3,"<a href=\"Enums\/RoleLevel.php.html#13\">App\\Core\\Access\\Enums\\RoleLevel::getRoleLevelByPermissions<\/a>"],[0,1,"<a href=\"Enums\/RoleLevel.php.html#23\">App\\Core\\Access\\Enums\\RoleLevel::permissions<\/a>"],[0,1,"<a href=\"Enums\/RoleLevel.php.html#35\">App\\Core\\Access\\Enums\\RoleLevel::getManagerPermissions<\/a>"],[0,1,"<a href=\"Enums\/RoleLevel.php.html#49\">App\\Core\\Access\\Enums\\RoleLevel::getSupervisorPermissions<\/a>"],[0,1,"<a href=\"Enums\/RoleLevel.php.html#62\">App\\Core\\Access\\Enums\\RoleLevel::getEditorPermissions<\/a>"],[0,1,"<a href=\"Enums\/RoleLevel.php.html#74\">App\\Core\\Access\\Enums\\RoleLevel::getAuthorPermissions<\/a>"],[0,1,"<a href=\"Enums\/RoleLevel.php.html#86\">App\\Core\\Access\\Enums\\RoleLevel::getReaderPermissions<\/a>"],[0,1,"<a href=\"Enums\/RoleLevel.php.html#95\">App\\Core\\Access\\Enums\\RoleLevel::compareArrays<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>

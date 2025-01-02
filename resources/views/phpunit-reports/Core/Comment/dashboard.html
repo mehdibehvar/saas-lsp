@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/app/Core/Comment</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../../_css/bootstrap.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../_css/nv.d3.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../_css/style.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../../index.html">/var/www/app</a></li>
+         <li class="breadcrumb-item"><a href="../index.html">Core</a></li>
+         <li class="breadcrumb-item"><a href="index.html">Comment</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Commands/UpdateCommentsStarts.php.html#11">App\Core\Comment\Commands\UpdateCommentsStarts</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/CommentDTO.php.html#8">App\Core\Comment\DTOs\CommentDTO</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Database/Factories/CommentFactory.php.html#9">App\Core\Comment\Database\Factories\CommentFactory</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Database/Seeders/CommentTableSeeder.php.html#10">App\Core\Comment\Database\Seeders\CommentTableSeeder</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Comment.php.html#35">App\Core\Comment\Entities\Comment</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Events/CommentApproved.php.html#9">App\Core\Comment\Events\CommentApproved</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Events/CommentCreated.php.html#9">App\Core\Comment\Events\CommentCreated</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Events/CommentDeleted.php.html#9">App\Core\Comment\Events\CommentDeleted</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Events/CommentUpdated.php.html#9">App\Core\Comment\Events\CommentUpdated</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Events/RateIsGiven.php.html#8">App\Core\Comment\Events\RateIsGiven</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/CommentController.php.html#31">App\Core\Comment\Http\Controllers\API\CommentController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/CommentController.php.html#12">App\Core\Comment\Http\Controllers\API\V3\Admin\CommentController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/CommentController.php.html#12">App\Core\Comment\Http\Controllers\API\V3\Client\CommentController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/CommentController.php.html#21">App\Core\Comment\Http\Controllers\CommentController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/CommentFilter.php.html#11">App\Core\Comment\Http\Filters\CommentFilter</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/CommentStoreRequest.php.html#7">App\Core\Comment\Http\Requests\V3\Admin\CommentStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/CommentUpdateRequest.php.html#7">App\Core\Comment\Http\Requests\V3\Admin\CommentUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/CommentStoreRequest.php.html#7">App\Core\Comment\Http\Requests\V3\Client\CommentStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/CommentUpdateRequest.php.html#7">App\Core\Comment\Http\Requests\V3\Client\CommentUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Resources/CommentResource.php.html#11">App\Core\Comment\Http\Resources\CommentResource</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/CommentTransformer.php.html#10">App\Core\Comment\Http\Transformers\V3\Admin\CommentTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/ApplyRateToEntityType.php.html#24">App\Core\Comment\Listeners\ApplyRateToEntityType</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/CommentRepository.php.html#8">App\Core\Comment\Repositories\CommentRepository</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/CommentService.php.html#12">App\Core\Comment\Services\CommentService</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/CreateCommentValidator.php.html#9">App\Core\Comment\Validators\CreateCommentValidator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/PartialUpdateCommentValidator.php.html#9">App\Core\Comment\Validators\PartialUpdateCommentValidator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/CommentStatus.php.html#5">App\Core\Comment\Enums\CommentStatus</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Events/CommentCustomVariables.php.html#7">App\Core\Comment\Events\CommentCustomVariables</a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Http/Filters/CommentFilter.php.html#11">App\Core\Comment\Http\Filters\CommentFilter</a></td><td class="text-right">210</td></tr>
+       <tr><td><a href="Listeners/ApplyRateToEntityType.php.html#24">App\Core\Comment\Listeners\ApplyRateToEntityType</a></td><td class="text-right">72</td></tr>
+       <tr><td><a href="Http/Controllers/CommentController.php.html#21">App\Core\Comment\Http\Controllers\CommentController</a></td><td class="text-right">56</td></tr>
+       <tr><td><a href="Commands/UpdateCommentsStarts.php.html#11">App\Core\Comment\Commands\UpdateCommentsStarts</a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="Http/Controllers/API/CommentController.php.html#31">App\Core\Comment\Http\Controllers\API\CommentController</a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="Http/Resources/CommentResource.php.html#11">App\Core\Comment\Http\Resources\CommentResource</a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Enums/CommentStatus.php.html#5">App\Core\Comment\Enums\CommentStatus</a></td><td class="text-right">12</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Commands/UpdateCommentsStarts.php.html#17"><abbr title="App\Core\Comment\Commands\UpdateCommentsStarts::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/UpdateCommentsStarts.php.html#36"><abbr title="App\Core\Comment\Commands\UpdateCommentsStarts::updateStars">updateStars</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/UpdateCommentsStarts.php.html#51"><abbr title="App\Core\Comment\Commands\UpdateCommentsStarts::updateCommentStar">updateCommentStar</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/CommentDTO.php.html#21"><abbr title="App\Core\Comment\DTOs\CommentDTO::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Database/Factories/CommentFactory.php.html#13"><abbr title="App\Core\Comment\Database\Factories\CommentFactory::definition">definition</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Database/Seeders/CommentTableSeeder.php.html#12"><abbr title="App\Core\Comment\Database\Seeders\CommentTableSeeder::run">run</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Comment.php.html#71"><abbr title="App\Core\Comment\Entities\Comment::profileImage">profileImage</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Comment.php.html#82"><abbr title="App\Core\Comment\Entities\Comment::createdAtInPersian">createdAtInPersian</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Comment.php.html#91"><abbr title="App\Core\Comment\Entities\Comment::rate">rate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Comment.php.html#105"><abbr title="App\Core\Comment\Entities\Comment::commentable">commentable</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Comment.php.html#110"><abbr title="App\Core\Comment\Entities\Comment::user">user</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Comment.php.html#116"><abbr title="App\Core\Comment\Entities\Comment::children">children</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Comment.php.html#122"><abbr title="App\Core\Comment\Entities\Comment::parent">parent</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Comment.php.html#127"><abbr title="App\Core\Comment\Entities\Comment::newFactory">newFactory</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Events/CommentApproved.php.html#13"><abbr title="App\Core\Comment\Events\CommentApproved::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Events/CommentApproved.php.html#17"><abbr title="App\Core\Comment\Events\CommentApproved::toPersian">toPersian</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Events/CommentApproved.php.html#22"><abbr title="App\Core\Comment\Events\CommentApproved::entityVarName">entityVarName</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Events/CommentCreated.php.html#13"><abbr title="App\Core\Comment\Events\CommentCreated::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Events/CommentCreated.php.html#17"><abbr title="App\Core\Comment\Events\CommentCreated::toPersian">toPersian</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Events/CommentCreated.php.html#22"><abbr title="App\Core\Comment\Events\CommentCreated::entityVarName">entityVarName</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Events/CommentDeleted.php.html#13"><abbr title="App\Core\Comment\Events\CommentDeleted::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Events/CommentDeleted.php.html#17"><abbr title="App\Core\Comment\Events\CommentDeleted::toPersian">toPersian</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Events/CommentDeleted.php.html#22"><abbr title="App\Core\Comment\Events\CommentDeleted::entityVarName">entityVarName</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Events/CommentUpdated.php.html#13"><abbr title="App\Core\Comment\Events\CommentUpdated::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Events/CommentUpdated.php.html#17"><abbr title="App\Core\Comment\Events\CommentUpdated::toPersian">toPersian</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Events/CommentUpdated.php.html#22"><abbr title="App\Core\Comment\Events\CommentUpdated::entityVarName">entityVarName</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Events/RateIsGiven.php.html#17"><abbr title="App\Core\Comment\Events\RateIsGiven::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/CommentController.php.html#33"><abbr title="App\Core\Comment\Http\Controllers\API\CommentController::list">list</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/CommentController.php.html#49"><abbr title="App\Core\Comment\Http\Controllers\API\CommentController::find">find</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/CommentController.php.html#53"><abbr title="App\Core\Comment\Http\Controllers\API\CommentController::create">create</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/CommentController.php.html#14"><abbr title="App\Core\Comment\Http\Controllers\API\V3\Admin\CommentController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/CommentController.php.html#46"><abbr title="App\Core\Comment\Http\Controllers\API\V3\Admin\CommentController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/CommentController.php.html#53"><abbr title="App\Core\Comment\Http\Controllers\API\V3\Admin\CommentController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/CommentController.php.html#60"><abbr title="App\Core\Comment\Http\Controllers\API\V3\Admin\CommentController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/CommentController.php.html#14"><abbr title="App\Core\Comment\Http\Controllers\API\V3\Client\CommentController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/CommentController.php.html#46"><abbr title="App\Core\Comment\Http\Controllers\API\V3\Client\CommentController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/CommentController.php.html#53"><abbr title="App\Core\Comment\Http\Controllers\API\V3\Client\CommentController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/CommentController.php.html#60"><abbr title="App\Core\Comment\Http\Controllers\API\V3\Client\CommentController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/CommentController.php.html#23"><abbr title="App\Core\Comment\Http\Controllers\CommentController::list">list</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/CommentController.php.html#50"><abbr title="App\Core\Comment\Http\Controllers\CommentController::create">create</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/CommentController.php.html#65"><abbr title="App\Core\Comment\Http\Controllers\CommentController::partialUpdate">partialUpdate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/CommentController.php.html#77"><abbr title="App\Core\Comment\Http\Controllers\CommentController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/CommentFilter.php.html#13"><abbr title="App\Core\Comment\Http\Filters\CommentFilter::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/CommentFilter.php.html#18"><abbr title="App\Core\Comment\Http\Filters\CommentFilter::search">search</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/CommentFilter.php.html#32"><abbr title="App\Core\Comment\Http\Filters\CommentFilter::byStatus">byStatus</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/CommentFilter.php.html#46"><abbr title="App\Core\Comment\Http\Filters\CommentFilter::byEntityId">byEntityId</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/CommentFilter.php.html#53"><abbr title="App\Core\Comment\Http\Filters\CommentFilter::byEntityType">byEntityType</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/CommentFilter.php.html#60"><abbr title="App\Core\Comment\Http\Filters\CommentFilter::isMine">isMine</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/CommentStoreRequest.php.html#9"><abbr title="App\Core\Comment\Http\Requests\V3\Admin\CommentStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/CommentUpdateRequest.php.html#9"><abbr title="App\Core\Comment\Http\Requests\V3\Admin\CommentUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/CommentStoreRequest.php.html#9"><abbr title="App\Core\Comment\Http\Requests\V3\Client\CommentStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/CommentUpdateRequest.php.html#9"><abbr title="App\Core\Comment\Http\Requests\V3\Client\CommentUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Resources/CommentResource.php.html#19"><abbr title="App\Core\Comment\Http\Resources\CommentResource::toArray">toArray</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Resources/CommentResource.php.html#33"><abbr title="App\Core\Comment\Http\Resources\CommentResource::fromSupport">fromSupport</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/CommentTransformer.php.html#45"><abbr title="App\Core\Comment\Http\Transformers\V3\Admin\CommentTransformer::includeCommentable">includeCommentable</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/CommentTransformer.php.html#52"><abbr title="App\Core\Comment\Http\Transformers\V3\Admin\CommentTransformer::includeUser">includeUser</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/ApplyRateToEntityType.php.html#29"><abbr title="App\Core\Comment\Listeners\ApplyRateToEntityType::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/ApplyRateToEntityType.php.html#33"><abbr title="App\Core\Comment\Listeners\ApplyRateToEntityType::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/ApplyRateToEntityType.php.html#40"><abbr title="App\Core\Comment\Listeners\ApplyRateToEntityType::handleByEntityType">handleByEntityType</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/ApplyRateToEntityType.php.html#48"><abbr title="App\Core\Comment\Listeners\ApplyRateToEntityType::addRateToCmsPosts">addRateToCmsPosts</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/CommentRepository.php.html#22"><abbr title="App\Core\Comment\Repositories\CommentRepository::model">model</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/CommentService.php.html#14"><abbr title="App\Core\Comment\Services\CommentService::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/CommentService.php.html#21"><abbr title="App\Core\Comment\Services\CommentService::create">create</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/CommentService.php.html#37"><abbr title="App\Core\Comment\Services\CommentService::addMedia">addMedia</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/CreateCommentValidator.php.html#11"><abbr title="App\Core\Comment\Validators\CreateCommentValidator::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/PartialUpdateCommentValidator.php.html#11"><abbr title="App\Core\Comment\Validators\PartialUpdateCommentValidator::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/CommentStatus.php.html#12"><abbr title="App\Core\Comment\Enums\CommentStatus::toPersian">toPersian</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/CommentStatus.php.html#22"><abbr title="App\Core\Comment\Enums\CommentStatus::list">list</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Events/CommentCustomVariables.php.html#9"><abbr title="App\Core\Comment\Events\CommentCustomVariables::customVariables">customVariables</abbr></a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Http/Filters/CommentFilter.php.html#32"><abbr title="App\Core\Comment\Http\Filters\CommentFilter::byStatus">byStatus</abbr></a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="Http/Controllers/API/CommentController.php.html#53"><abbr title="App\Core\Comment\Http\Controllers\API\CommentController::create">create</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Listeners/ApplyRateToEntityType.php.html#48"><abbr title="App\Core\Comment\Listeners\ApplyRateToEntityType::addRateToCmsPosts">addRateToCmsPosts</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Commands/UpdateCommentsStarts.php.html#51"><abbr title="App\Core\Comment\Commands\UpdateCommentsStarts::updateCommentStar">updateCommentStar</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Http/Controllers/CommentController.php.html#23"><abbr title="App\Core\Comment\Http\Controllers\CommentController::list">list</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Commands/UpdateCommentsStarts.php.html#36"><abbr title="App\Core\Comment\Commands\UpdateCommentsStarts::updateStars">updateStars</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Http/Controllers/CommentController.php.html#65"><abbr title="App\Core\Comment\Http\Controllers\CommentController::partialUpdate">partialUpdate</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Http/Filters/CommentFilter.php.html#18"><abbr title="App\Core\Comment\Http\Filters\CommentFilter::search">search</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Http/Filters/CommentFilter.php.html#46"><abbr title="App\Core\Comment\Http\Filters\CommentFilter::byEntityId">byEntityId</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Http/Filters/CommentFilter.php.html#53"><abbr title="App\Core\Comment\Http\Filters\CommentFilter::byEntityType">byEntityType</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Http/Resources/CommentResource.php.html#19"><abbr title="App\Core\Comment\Http\Resources\CommentResource::toArray">toArray</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Listeners/ApplyRateToEntityType.php.html#40"><abbr title="App\Core\Comment\Listeners\ApplyRateToEntityType::handleByEntityType">handleByEntityType</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Enums/CommentStatus.php.html#22"><abbr title="App\Core\Comment\Enums\CommentStatus::list">list</abbr></a></td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 9.2.32</a> using <a href="https://secure.php.net/" target="_top">PHP 8.1.31</a> and <a href="https://phpunit.de/">PHPUnit 9.6.22</a> at Thu Jan 2 18:35:57 +0330 2025.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../../_js/jquery.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../_js/d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../_js/nv.d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([28,0,0,0,0,0,0,0,0,0,0,1], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([69,0,0,0,0,0,0,0,0,0,0,0], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[0,6,"<a href=\"Commands\/UpdateCommentsStarts.php.html#11\">App\\Core\\Comment\\Commands\\UpdateCommentsStarts<\/a>"],[0,1,"<a href=\"DTOs\/CommentDTO.php.html#8\">App\\Core\\Comment\\DTOs\\CommentDTO<\/a>"],[0,1,"<a href=\"Database\/Factories\/CommentFactory.php.html#9\">App\\Core\\Comment\\Database\\Factories\\CommentFactory<\/a>"],[0,1,"<a href=\"Database\/Seeders\/CommentTableSeeder.php.html#10\">App\\Core\\Comment\\Database\\Seeders\\CommentTableSeeder<\/a>"],[0,8,"<a href=\"Entities\/Comment.php.html#35\">App\\Core\\Comment\\Entities\\Comment<\/a>"],[0,3,"<a href=\"Events\/CommentApproved.php.html#9\">App\\Core\\Comment\\Events\\CommentApproved<\/a>"],[0,3,"<a href=\"Events\/CommentCreated.php.html#9\">App\\Core\\Comment\\Events\\CommentCreated<\/a>"],[0,3,"<a href=\"Events\/CommentDeleted.php.html#9\">App\\Core\\Comment\\Events\\CommentDeleted<\/a>"],[0,3,"<a href=\"Events\/CommentUpdated.php.html#9\">App\\Core\\Comment\\Events\\CommentUpdated<\/a>"],[0,1,"<a href=\"Events\/RateIsGiven.php.html#8\">App\\Core\\Comment\\Events\\RateIsGiven<\/a>"],[0,6,"<a href=\"Http\/Controllers\/API\/CommentController.php.html#31\">App\\Core\\Comment\\Http\\Controllers\\API\\CommentController<\/a>"],[0,4,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/CommentController.php.html#12\">App\\Core\\Comment\\Http\\Controllers\\API\\V3\\Admin\\CommentController<\/a>"],[0,4,"<a href=\"Http\/Controllers\/API\/V3\/Client\/CommentController.php.html#12\">App\\Core\\Comment\\Http\\Controllers\\API\\V3\\Client\\CommentController<\/a>"],[0,7,"<a href=\"Http\/Controllers\/CommentController.php.html#21\">App\\Core\\Comment\\Http\\Controllers\\CommentController<\/a>"],[0,14,"<a href=\"Http\/Filters\/CommentFilter.php.html#11\">App\\Core\\Comment\\Http\\Filters\\CommentFilter<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/CommentStoreRequest.php.html#7\">App\\Core\\Comment\\Http\\Requests\\V3\\Admin\\CommentStoreRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/CommentUpdateRequest.php.html#7\">App\\Core\\Comment\\Http\\Requests\\V3\\Admin\\CommentUpdateRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/CommentStoreRequest.php.html#7\">App\\Core\\Comment\\Http\\Requests\\V3\\Client\\CommentStoreRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/CommentUpdateRequest.php.html#7\">App\\Core\\Comment\\Http\\Requests\\V3\\Client\\CommentUpdateRequest<\/a>"],[0,3,"<a href=\"Http\/Resources\/CommentResource.php.html#11\">App\\Core\\Comment\\Http\\Resources\\CommentResource<\/a>"],[0,2,"<a href=\"Http\/Transformers\/V3\/Admin\/CommentTransformer.php.html#10\">App\\Core\\Comment\\Http\\Transformers\\V3\\Admin\\CommentTransformer<\/a>"],[100,0,"<a href=\"Http\/Transformers\/V3\/Client\/CommentTransformer.php.html#7\">App\\Core\\Comment\\Http\\Transformers\\V3\\Client\\CommentTransformer<\/a>"],[0,8,"<a href=\"Listeners\/ApplyRateToEntityType.php.html#24\">App\\Core\\Comment\\Listeners\\ApplyRateToEntityType<\/a>"],[0,1,"<a href=\"Repositories\/CommentRepository.php.html#8\">App\\Core\\Comment\\Repositories\\CommentRepository<\/a>"],[0,3,"<a href=\"Services\/CommentService.php.html#12\">App\\Core\\Comment\\Services\\CommentService<\/a>"],[0,1,"<a href=\"Validators\/CreateCommentValidator.php.html#9\">App\\Core\\Comment\\Validators\\CreateCommentValidator<\/a>"],[0,1,"<a href=\"Validators\/PartialUpdateCommentValidator.php.html#9\">App\\Core\\Comment\\Validators\\PartialUpdateCommentValidator<\/a>"],[0,3,"<a href=\"Enums\/CommentStatus.php.html#5\">App\\Core\\Comment\\Enums\\CommentStatus<\/a>"],[0,1,"<a href=\"Events\/CommentCustomVariables.php.html#7\">App\\Core\\Comment\\Events\\CommentCustomVariables<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[0,1,"<a href=\"Commands\/UpdateCommentsStarts.php.html#17\">App\\Core\\Comment\\Commands\\UpdateCommentsStarts::handle<\/a>"],[0,2,"<a href=\"Commands\/UpdateCommentsStarts.php.html#36\">App\\Core\\Comment\\Commands\\UpdateCommentsStarts::updateStars<\/a>"],[0,3,"<a href=\"Commands\/UpdateCommentsStarts.php.html#51\">App\\Core\\Comment\\Commands\\UpdateCommentsStarts::updateCommentStar<\/a>"],[0,1,"<a href=\"DTOs\/CommentDTO.php.html#21\">App\\Core\\Comment\\DTOs\\CommentDTO::__construct<\/a>"],[0,1,"<a href=\"Database\/Factories\/CommentFactory.php.html#13\">App\\Core\\Comment\\Database\\Factories\\CommentFactory::definition<\/a>"],[0,1,"<a href=\"Database\/Seeders\/CommentTableSeeder.php.html#12\">App\\Core\\Comment\\Database\\Seeders\\CommentTableSeeder::run<\/a>"],[0,1,"<a href=\"Entities\/Comment.php.html#71\">App\\Core\\Comment\\Entities\\Comment::profileImage<\/a>"],[0,1,"<a href=\"Entities\/Comment.php.html#82\">App\\Core\\Comment\\Entities\\Comment::createdAtInPersian<\/a>"],[0,1,"<a href=\"Entities\/Comment.php.html#91\">App\\Core\\Comment\\Entities\\Comment::rate<\/a>"],[0,1,"<a href=\"Entities\/Comment.php.html#105\">App\\Core\\Comment\\Entities\\Comment::commentable<\/a>"],[0,1,"<a href=\"Entities\/Comment.php.html#110\">App\\Core\\Comment\\Entities\\Comment::user<\/a>"],[0,1,"<a href=\"Entities\/Comment.php.html#116\">App\\Core\\Comment\\Entities\\Comment::children<\/a>"],[0,1,"<a href=\"Entities\/Comment.php.html#122\">App\\Core\\Comment\\Entities\\Comment::parent<\/a>"],[0,1,"<a href=\"Entities\/Comment.php.html#127\">App\\Core\\Comment\\Entities\\Comment::newFactory<\/a>"],[0,1,"<a href=\"Events\/CommentApproved.php.html#13\">App\\Core\\Comment\\Events\\CommentApproved::__construct<\/a>"],[0,1,"<a href=\"Events\/CommentApproved.php.html#17\">App\\Core\\Comment\\Events\\CommentApproved::toPersian<\/a>"],[0,1,"<a href=\"Events\/CommentApproved.php.html#22\">App\\Core\\Comment\\Events\\CommentApproved::entityVarName<\/a>"],[0,1,"<a href=\"Events\/CommentCreated.php.html#13\">App\\Core\\Comment\\Events\\CommentCreated::__construct<\/a>"],[0,1,"<a href=\"Events\/CommentCreated.php.html#17\">App\\Core\\Comment\\Events\\CommentCreated::toPersian<\/a>"],[0,1,"<a href=\"Events\/CommentCreated.php.html#22\">App\\Core\\Comment\\Events\\CommentCreated::entityVarName<\/a>"],[0,1,"<a href=\"Events\/CommentDeleted.php.html#13\">App\\Core\\Comment\\Events\\CommentDeleted::__construct<\/a>"],[0,1,"<a href=\"Events\/CommentDeleted.php.html#17\">App\\Core\\Comment\\Events\\CommentDeleted::toPersian<\/a>"],[0,1,"<a href=\"Events\/CommentDeleted.php.html#22\">App\\Core\\Comment\\Events\\CommentDeleted::entityVarName<\/a>"],[0,1,"<a href=\"Events\/CommentUpdated.php.html#13\">App\\Core\\Comment\\Events\\CommentUpdated::__construct<\/a>"],[0,1,"<a href=\"Events\/CommentUpdated.php.html#17\">App\\Core\\Comment\\Events\\CommentUpdated::toPersian<\/a>"],[0,1,"<a href=\"Events\/CommentUpdated.php.html#22\">App\\Core\\Comment\\Events\\CommentUpdated::entityVarName<\/a>"],[0,1,"<a href=\"Events\/RateIsGiven.php.html#17\">App\\Core\\Comment\\Events\\RateIsGiven::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/CommentController.php.html#33\">App\\Core\\Comment\\Http\\Controllers\\API\\CommentController::list<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/CommentController.php.html#49\">App\\Core\\Comment\\Http\\Controllers\\API\\CommentController::find<\/a>"],[0,4,"<a href=\"Http\/Controllers\/API\/CommentController.php.html#53\">App\\Core\\Comment\\Http\\Controllers\\API\\CommentController::create<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/CommentController.php.html#14\">App\\Core\\Comment\\Http\\Controllers\\API\\V3\\Admin\\CommentController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/CommentController.php.html#46\">App\\Core\\Comment\\Http\\Controllers\\API\\V3\\Admin\\CommentController::store<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/CommentController.php.html#53\">App\\Core\\Comment\\Http\\Controllers\\API\\V3\\Admin\\CommentController::update<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/CommentController.php.html#60\">App\\Core\\Comment\\Http\\Controllers\\API\\V3\\Admin\\CommentController::delete<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/CommentController.php.html#14\">App\\Core\\Comment\\Http\\Controllers\\API\\V3\\Client\\CommentController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/CommentController.php.html#46\">App\\Core\\Comment\\Http\\Controllers\\API\\V3\\Client\\CommentController::store<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/CommentController.php.html#53\">App\\Core\\Comment\\Http\\Controllers\\API\\V3\\Client\\CommentController::update<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/CommentController.php.html#60\">App\\Core\\Comment\\Http\\Controllers\\API\\V3\\Client\\CommentController::delete<\/a>"],[0,3,"<a href=\"Http\/Controllers\/CommentController.php.html#23\">App\\Core\\Comment\\Http\\Controllers\\CommentController::list<\/a>"],[0,1,"<a href=\"Http\/Controllers\/CommentController.php.html#50\">App\\Core\\Comment\\Http\\Controllers\\CommentController::create<\/a>"],[0,2,"<a href=\"Http\/Controllers\/CommentController.php.html#65\">App\\Core\\Comment\\Http\\Controllers\\CommentController::partialUpdate<\/a>"],[0,1,"<a href=\"Http\/Controllers\/CommentController.php.html#77\">App\\Core\\Comment\\Http\\Controllers\\CommentController::delete<\/a>"],[0,1,"<a href=\"Http\/Filters\/CommentFilter.php.html#13\">App\\Core\\Comment\\Http\\Filters\\CommentFilter::__construct<\/a>"],[0,2,"<a href=\"Http\/Filters\/CommentFilter.php.html#18\">App\\Core\\Comment\\Http\\Filters\\CommentFilter::search<\/a>"],[0,6,"<a href=\"Http\/Filters\/CommentFilter.php.html#32\">App\\Core\\Comment\\Http\\Filters\\CommentFilter::byStatus<\/a>"],[0,2,"<a href=\"Http\/Filters\/CommentFilter.php.html#46\">App\\Core\\Comment\\Http\\Filters\\CommentFilter::byEntityId<\/a>"],[0,2,"<a href=\"Http\/Filters\/CommentFilter.php.html#53\">App\\Core\\Comment\\Http\\Filters\\CommentFilter::byEntityType<\/a>"],[0,1,"<a href=\"Http\/Filters\/CommentFilter.php.html#60\">App\\Core\\Comment\\Http\\Filters\\CommentFilter::isMine<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/CommentStoreRequest.php.html#9\">App\\Core\\Comment\\Http\\Requests\\V3\\Admin\\CommentStoreRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/CommentUpdateRequest.php.html#9\">App\\Core\\Comment\\Http\\Requests\\V3\\Admin\\CommentUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/CommentStoreRequest.php.html#9\">App\\Core\\Comment\\Http\\Requests\\V3\\Client\\CommentStoreRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/CommentUpdateRequest.php.html#9\">App\\Core\\Comment\\Http\\Requests\\V3\\Client\\CommentUpdateRequest::rules<\/a>"],[0,2,"<a href=\"Http\/Resources\/CommentResource.php.html#19\">App\\Core\\Comment\\Http\\Resources\\CommentResource::toArray<\/a>"],[0,1,"<a href=\"Http\/Resources\/CommentResource.php.html#33\">App\\Core\\Comment\\Http\\Resources\\CommentResource::fromSupport<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/CommentTransformer.php.html#45\">App\\Core\\Comment\\Http\\Transformers\\V3\\Admin\\CommentTransformer::includeCommentable<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/CommentTransformer.php.html#52\">App\\Core\\Comment\\Http\\Transformers\\V3\\Admin\\CommentTransformer::includeUser<\/a>"],[0,1,"<a href=\"Listeners\/ApplyRateToEntityType.php.html#29\">App\\Core\\Comment\\Listeners\\ApplyRateToEntityType::__construct<\/a>"],[0,1,"<a href=\"Listeners\/ApplyRateToEntityType.php.html#33\">App\\Core\\Comment\\Listeners\\ApplyRateToEntityType::handle<\/a>"],[0,2,"<a href=\"Listeners\/ApplyRateToEntityType.php.html#40\">App\\Core\\Comment\\Listeners\\ApplyRateToEntityType::handleByEntityType<\/a>"],[0,4,"<a href=\"Listeners\/ApplyRateToEntityType.php.html#48\">App\\Core\\Comment\\Listeners\\ApplyRateToEntityType::addRateToCmsPosts<\/a>"],[0,1,"<a href=\"Repositories\/CommentRepository.php.html#22\">App\\Core\\Comment\\Repositories\\CommentRepository::model<\/a>"],[0,1,"<a href=\"Services\/CommentService.php.html#14\">App\\Core\\Comment\\Services\\CommentService::__construct<\/a>"],[0,1,"<a href=\"Services\/CommentService.php.html#21\">App\\Core\\Comment\\Services\\CommentService::create<\/a>"],[0,1,"<a href=\"Services\/CommentService.php.html#37\">App\\Core\\Comment\\Services\\CommentService::addMedia<\/a>"],[0,1,"<a href=\"Validators\/CreateCommentValidator.php.html#11\">App\\Core\\Comment\\Validators\\CreateCommentValidator::rules<\/a>"],[0,1,"<a href=\"Validators\/PartialUpdateCommentValidator.php.html#11\">App\\Core\\Comment\\Validators\\PartialUpdateCommentValidator::rules<\/a>"],[0,1,"<a href=\"Enums\/CommentStatus.php.html#12\">App\\Core\\Comment\\Enums\\CommentStatus::toPersian<\/a>"],[0,2,"<a href=\"Enums\/CommentStatus.php.html#22\">App\\Core\\Comment\\Enums\\CommentStatus::list<\/a>"],[0,1,"<a href=\"Events\/CommentCustomVariables.php.html#9\">App\\Core\\Comment\\Events\\CommentCustomVariables::customVariables<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>

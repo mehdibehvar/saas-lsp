@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/app/Core/BPMS/Services/TaskSearch</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../../../../_css/bootstrap.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../../_css/nv.d3.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../../_css/style.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../../../../index.html">/var/www/app</a></li>
+         <li class="breadcrumb-item"><a href="../../../index.html">Core</a></li>
+         <li class="breadcrumb-item"><a href="../../index.html">BPMS</a></li>
+         <li class="breadcrumb-item"><a href="../index.html">Services</a></li>
+         <li class="breadcrumb-item"><a href="index.html">TaskSearch</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="CRMSearchParams.php.html#27">App\Core\BPMS\Services\TaskSearch\CRMSearchParams</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Handlers/OnDateRange.php.html#9">App\Core\BPMS\Services\TaskSearch\Handlers\OnDateRange</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Handlers/OnlyCurrentOwnerTasks.php.html#9">App\Core\BPMS\Services\TaskSearch\Handlers\OnlyCurrentOwnerTasks</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Handlers/OnlyFailureReasonTasks.php.html#8">App\Core\BPMS\Services\TaskSearch\Handlers\OnlyFailureReasonTasks</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Handlers/OnlyRelatedEntityTasks.php.html#8">App\Core\BPMS\Services\TaskSearch\Handlers\OnlyRelatedEntityTasks</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Handlers/OnlyWorkflowTypeTasks.php.html#9">App\Core\BPMS\Services\TaskSearch\Handlers\OnlyWorkflowTypeTasks</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Handlers/OwnerTasks.php.html#8">App\Core\BPMS\Services\TaskSearch\Handlers\OwnerTasks</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Handlers/ScopeFilter.php.html#24">App\Core\BPMS\Services\TaskSearch\Handlers\ScopeFilter</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Handlers/SearchText.php.html#9">App\Core\BPMS\Services\TaskSearch\Handlers\SearchText</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SearchFactory.php.html#8">App\Core\BPMS\Services\TaskSearch\SearchFactory</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SearchService.php.html#24">App\Core\BPMS\Services\TaskSearch\SearchService</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HandlerMap.php.html#29">App\Core\BPMS\Services\TaskSearch\HandlerMap</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SearchType.php.html#5">App\Core\BPMS\Services\TaskSearch\SearchType</a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="SearchService.php.html#24">App\Core\BPMS\Services\TaskSearch\SearchService</a></td><td class="text-right">506</td></tr>
+       <tr><td><a href="CRMSearchParams.php.html#27">App\Core\BPMS\Services\TaskSearch\CRMSearchParams</a></td><td class="text-right">156</td></tr>
+       <tr><td><a href="Handlers/ScopeFilter.php.html#24">App\Core\BPMS\Services\TaskSearch\Handlers\ScopeFilter</a></td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="CRMSearchParams.php.html#53"><abbr title="App\Core\BPMS\Services\TaskSearch\CRMSearchParams::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CRMSearchParams.php.html#58"><abbr title="App\Core\BPMS\Services\TaskSearch\CRMSearchParams::existsDataRange">existsDataRange</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CRMSearchParams.php.html#63"><abbr title="App\Core\BPMS\Services\TaskSearch\CRMSearchParams::dateRange">dateRange</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CRMSearchParams.php.html#72"><abbr title="App\Core\BPMS\Services\TaskSearch\CRMSearchParams::relatedEntity">relatedEntity</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CRMSearchParams.php.html#90"><abbr title="App\Core\BPMS\Services\TaskSearch\CRMSearchParams::hasBeenSearched">hasBeenSearched</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Handlers/OnDateRange.php.html#16"><abbr title="App\Core\BPMS\Services\TaskSearch\Handlers\OnDateRange::query">query</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Handlers/OnlyCurrentOwnerTasks.php.html#16"><abbr title="App\Core\BPMS\Services\TaskSearch\Handlers\OnlyCurrentOwnerTasks::query">query</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Handlers/OnlyFailureReasonTasks.php.html#15"><abbr title="App\Core\BPMS\Services\TaskSearch\Handlers\OnlyFailureReasonTasks::query">query</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Handlers/OnlyRelatedEntityTasks.php.html#15"><abbr title="App\Core\BPMS\Services\TaskSearch\Handlers\OnlyRelatedEntityTasks::query">query</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Handlers/OnlyWorkflowTypeTasks.php.html#16"><abbr title="App\Core\BPMS\Services\TaskSearch\Handlers\OnlyWorkflowTypeTasks::query">query</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Handlers/OwnerTasks.php.html#15"><abbr title="App\Core\BPMS\Services\TaskSearch\Handlers\OwnerTasks::query">query</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Handlers/ScopeFilter.php.html#26"><abbr title="App\Core\BPMS\Services\TaskSearch\Handlers\ScopeFilter::query">query</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Handlers/SearchText.php.html#11"><abbr title="App\Core\BPMS\Services\TaskSearch\Handlers\SearchText::query">query</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SearchFactory.php.html#10"><abbr title="App\Core\BPMS\Services\TaskSearch\SearchFactory::createHandler">createHandler</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SearchService.php.html#26"><abbr title="App\Core\BPMS\Services\TaskSearch\SearchService::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SearchService.php.html#31"><abbr title="App\Core\BPMS\Services\TaskSearch\SearchService::execute">execute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SearchService.php.html#47"><abbr title="App\Core\BPMS\Services\TaskSearch\SearchService::handleSearch">handleSearch</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SearchService.php.html#54"><abbr title="App\Core\BPMS\Services\TaskSearch\SearchService::handleDateRange">handleDateRange</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SearchService.php.html#65"><abbr title="App\Core\BPMS\Services\TaskSearch\SearchService::handleAccessLevel">handleAccessLevel</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SearchService.php.html#79"><abbr title="App\Core\BPMS\Services\TaskSearch\SearchService::handleRelatedEntity">handleRelatedEntity</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SearchService.php.html#91"><abbr title="App\Core\BPMS\Services\TaskSearch\SearchService::handleWorkflowType">handleWorkflowType</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SearchService.php.html#102"><abbr title="App\Core\BPMS\Services\TaskSearch\SearchService::handleFailureReason">handleFailureReason</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SearchService.php.html#113"><abbr title="App\Core\BPMS\Services\TaskSearch\SearchService::handleOwner">handleOwner</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SearchService.php.html#127"><abbr title="App\Core\BPMS\Services\TaskSearch\SearchService::handleTaskScope">handleTaskScope</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HandlerMap.php.html#41"><abbr title="App\Core\BPMS\Services\TaskSearch\HandlerMap::getClass">getClass</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SearchType.php.html#10"><abbr title="App\Core\BPMS\Services\TaskSearch\SearchType::toPersian">toPersian</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SearchType.php.html#18"><abbr title="App\Core\BPMS\Services\TaskSearch\SearchType::isGlobally">isGlobally</abbr></a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="CRMSearchParams.php.html#72"><abbr title="App\Core\BPMS\Services\TaskSearch\CRMSearchParams::relatedEntity">relatedEntity</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="SearchService.php.html#65"><abbr title="App\Core\BPMS\Services\TaskSearch\SearchService::handleAccessLevel">handleAccessLevel</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="SearchService.php.html#113"><abbr title="App\Core\BPMS\Services\TaskSearch\SearchService::handleOwner">handleOwner</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="CRMSearchParams.php.html#63"><abbr title="App\Core\BPMS\Services\TaskSearch\CRMSearchParams::dateRange">dateRange</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="CRMSearchParams.php.html#58"><abbr title="App\Core\BPMS\Services\TaskSearch\CRMSearchParams::existsDataRange">existsDataRange</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Handlers/ScopeFilter.php.html#26"><abbr title="App\Core\BPMS\Services\TaskSearch\Handlers\ScopeFilter::query">query</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="SearchService.php.html#31"><abbr title="App\Core\BPMS\Services\TaskSearch\SearchService::execute">execute</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="SearchService.php.html#54"><abbr title="App\Core\BPMS\Services\TaskSearch\SearchService::handleDateRange">handleDateRange</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="SearchService.php.html#79"><abbr title="App\Core\BPMS\Services\TaskSearch\SearchService::handleRelatedEntity">handleRelatedEntity</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="SearchService.php.html#91"><abbr title="App\Core\BPMS\Services\TaskSearch\SearchService::handleWorkflowType">handleWorkflowType</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="SearchService.php.html#102"><abbr title="App\Core\BPMS\Services\TaskSearch\SearchService::handleFailureReason">handleFailureReason</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="SearchService.php.html#127"><abbr title="App\Core\BPMS\Services\TaskSearch\SearchService::handleTaskScope">handleTaskScope</abbr></a></td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 9.2.32</a> using <a href="https://secure.php.net/" target="_top">PHP 8.1.31</a> and <a href="https://phpunit.de/">PHPUnit 9.6.22</a> at Thu Jan 2 18:35:57 +0330 2025.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../../../../_js/jquery.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../../_js/d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../../_js/nv.d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([13,0,0,0,0,0,0,0,0,0,0,0], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([27,0,0,0,0,0,0,0,0,0,0,0], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[0,12,"<a href=\"CRMSearchParams.php.html#27\">App\\Core\\BPMS\\Services\\TaskSearch\\CRMSearchParams<\/a>"],[0,1,"<a href=\"Handlers\/OnDateRange.php.html#9\">App\\Core\\BPMS\\Services\\TaskSearch\\Handlers\\OnDateRange<\/a>"],[0,1,"<a href=\"Handlers\/OnlyCurrentOwnerTasks.php.html#9\">App\\Core\\BPMS\\Services\\TaskSearch\\Handlers\\OnlyCurrentOwnerTasks<\/a>"],[0,1,"<a href=\"Handlers\/OnlyFailureReasonTasks.php.html#8\">App\\Core\\BPMS\\Services\\TaskSearch\\Handlers\\OnlyFailureReasonTasks<\/a>"],[0,1,"<a href=\"Handlers\/OnlyRelatedEntityTasks.php.html#8\">App\\Core\\BPMS\\Services\\TaskSearch\\Handlers\\OnlyRelatedEntityTasks<\/a>"],[0,1,"<a href=\"Handlers\/OnlyWorkflowTypeTasks.php.html#9\">App\\Core\\BPMS\\Services\\TaskSearch\\Handlers\\OnlyWorkflowTypeTasks<\/a>"],[0,1,"<a href=\"Handlers\/OwnerTasks.php.html#8\">App\\Core\\BPMS\\Services\\TaskSearch\\Handlers\\OwnerTasks<\/a>"],[0,2,"<a href=\"Handlers\/ScopeFilter.php.html#24\">App\\Core\\BPMS\\Services\\TaskSearch\\Handlers\\ScopeFilter<\/a>"],[0,1,"<a href=\"Handlers\/SearchText.php.html#9\">App\\Core\\BPMS\\Services\\TaskSearch\\Handlers\\SearchText<\/a>"],[0,1,"<a href=\"SearchFactory.php.html#8\">App\\Core\\BPMS\\Services\\TaskSearch\\SearchFactory<\/a>"],[0,22,"<a href=\"SearchService.php.html#24\">App\\Core\\BPMS\\Services\\TaskSearch\\SearchService<\/a>"],[0,1,"<a href=\"HandlerMap.php.html#29\">App\\Core\\BPMS\\Services\\TaskSearch\\HandlerMap<\/a>"],[0,2,"<a href=\"SearchType.php.html#5\">App\\Core\\BPMS\\Services\\TaskSearch\\SearchType<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[0,1,"<a href=\"CRMSearchParams.php.html#53\">App\\Core\\BPMS\\Services\\TaskSearch\\CRMSearchParams::__construct<\/a>"],[0,2,"<a href=\"CRMSearchParams.php.html#58\">App\\Core\\BPMS\\Services\\TaskSearch\\CRMSearchParams::existsDataRange<\/a>"],[0,3,"<a href=\"CRMSearchParams.php.html#63\">App\\Core\\BPMS\\Services\\TaskSearch\\CRMSearchParams::dateRange<\/a>"],[0,5,"<a href=\"CRMSearchParams.php.html#72\">App\\Core\\BPMS\\Services\\TaskSearch\\CRMSearchParams::relatedEntity<\/a>"],[0,1,"<a href=\"CRMSearchParams.php.html#90\">App\\Core\\BPMS\\Services\\TaskSearch\\CRMSearchParams::hasBeenSearched<\/a>"],[0,1,"<a href=\"Handlers\/OnDateRange.php.html#16\">App\\Core\\BPMS\\Services\\TaskSearch\\Handlers\\OnDateRange::query<\/a>"],[0,1,"<a href=\"Handlers\/OnlyCurrentOwnerTasks.php.html#16\">App\\Core\\BPMS\\Services\\TaskSearch\\Handlers\\OnlyCurrentOwnerTasks::query<\/a>"],[0,1,"<a href=\"Handlers\/OnlyFailureReasonTasks.php.html#15\">App\\Core\\BPMS\\Services\\TaskSearch\\Handlers\\OnlyFailureReasonTasks::query<\/a>"],[0,1,"<a href=\"Handlers\/OnlyRelatedEntityTasks.php.html#15\">App\\Core\\BPMS\\Services\\TaskSearch\\Handlers\\OnlyRelatedEntityTasks::query<\/a>"],[0,1,"<a href=\"Handlers\/OnlyWorkflowTypeTasks.php.html#16\">App\\Core\\BPMS\\Services\\TaskSearch\\Handlers\\OnlyWorkflowTypeTasks::query<\/a>"],[0,1,"<a href=\"Handlers\/OwnerTasks.php.html#15\">App\\Core\\BPMS\\Services\\TaskSearch\\Handlers\\OwnerTasks::query<\/a>"],[0,2,"<a href=\"Handlers\/ScopeFilter.php.html#26\">App\\Core\\BPMS\\Services\\TaskSearch\\Handlers\\ScopeFilter::query<\/a>"],[0,1,"<a href=\"Handlers\/SearchText.php.html#11\">App\\Core\\BPMS\\Services\\TaskSearch\\Handlers\\SearchText::query<\/a>"],[0,1,"<a href=\"SearchFactory.php.html#10\">App\\Core\\BPMS\\Services\\TaskSearch\\SearchFactory::createHandler<\/a>"],[0,1,"<a href=\"SearchService.php.html#26\">App\\Core\\BPMS\\Services\\TaskSearch\\SearchService::__construct<\/a>"],[0,2,"<a href=\"SearchService.php.html#31\">App\\Core\\BPMS\\Services\\TaskSearch\\SearchService::execute<\/a>"],[0,1,"<a href=\"SearchService.php.html#47\">App\\Core\\BPMS\\Services\\TaskSearch\\SearchService::handleSearch<\/a>"],[0,2,"<a href=\"SearchService.php.html#54\">App\\Core\\BPMS\\Services\\TaskSearch\\SearchService::handleDateRange<\/a>"],[0,4,"<a href=\"SearchService.php.html#65\">App\\Core\\BPMS\\Services\\TaskSearch\\SearchService::handleAccessLevel<\/a>"],[0,2,"<a href=\"SearchService.php.html#79\">App\\Core\\BPMS\\Services\\TaskSearch\\SearchService::handleRelatedEntity<\/a>"],[0,2,"<a href=\"SearchService.php.html#91\">App\\Core\\BPMS\\Services\\TaskSearch\\SearchService::handleWorkflowType<\/a>"],[0,2,"<a href=\"SearchService.php.html#102\">App\\Core\\BPMS\\Services\\TaskSearch\\SearchService::handleFailureReason<\/a>"],[0,4,"<a href=\"SearchService.php.html#113\">App\\Core\\BPMS\\Services\\TaskSearch\\SearchService::handleOwner<\/a>"],[0,2,"<a href=\"SearchService.php.html#127\">App\\Core\\BPMS\\Services\\TaskSearch\\SearchService::handleTaskScope<\/a>"],[0,1,"<a href=\"HandlerMap.php.html#41\">App\\Core\\BPMS\\Services\\TaskSearch\\HandlerMap::getClass<\/a>"],[0,1,"<a href=\"SearchType.php.html#10\">App\\Core\\BPMS\\Services\\TaskSearch\\SearchType::toPersian<\/a>"],[0,1,"<a href=\"SearchType.php.html#18\">App\\Core\\BPMS\\Services\\TaskSearch\\SearchType::isGlobally<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>

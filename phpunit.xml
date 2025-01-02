@@ -27,6 +27,9 @@
         <include>
             <directory suffix=".php">./app</directory>
         </include>
+<!--        <report>-->
+<!--            <html outputDirectory="resources/views/phpunit-reports"/>-->
+<!--        </report>-->
     </coverage>
     <php>
         <env name="APP_ENV" value="testing"/>

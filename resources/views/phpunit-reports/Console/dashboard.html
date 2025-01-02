@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/app/Console</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../_css/bootstrap.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../_css/nv.d3.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../_css/style.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../index.html">/var/www/app</a></li>
+         <li class="breadcrumb-item"><a href="index.html">Console</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Commands/ClearModelCacheCommand.php.html#9">App\Console\Commands\ClearModelCacheCommand</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ChurnChecker.php.html#25">App\Console\Commands\CodeCheckers\ChurnChecker</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ClassComplexityChecker.php.html#25">App\Console\Commands\CodeCheckers\ClassComplexityChecker</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/CodeCleanAndMetric.php.html#25">App\Console\Commands\CodeCheckers\CodeCleanAndMetric</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Formatter.php.html#24">App\Console\Commands\CodeCheckers\Formatter</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Linter.php.html#24">App\Console\Commands\CodeCheckers\Linter</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ModelMethodsChecker.php.html#12">App\Console\Commands\CodeCheckers\ModelMethodsChecker</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/PhpMetrics.php.html#11">App\Console\Commands\CodeCheckers\PhpMetrics</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CreateMysqlDatabase.php.html#9">App\Console\Commands\CreateMysqlDatabase</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/DeployFront.php.html#7">App\Console\Commands\DeployFront</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#19">App\Console\Commands\FakeProtectedData</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/FetchEntitiesMap.php.html#12">App\Console\Commands\FetchEntitiesMap</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/InitProjectCommand.php.html#22">App\Console\Commands\InitProjectCommand</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/PublicRoutes.php.html#9">App\Console\Commands\PublicRoutes</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/SendEmailFrom.php.html#9">App\Console\Commands\SendEmailFrom</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/SendEmployeeResults.php.html#9">App\Console\Commands\SendEmployeeResults</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/UpdateMediaPathCommand.php.html#10">App\Console\Commands\UpdateMediaPathCommand</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Kernel.php.html#50">App\Console\Kernel</a></td><td class="text-right">8%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#19">App\Console\Commands\FakeProtectedData</a></td><td class="text-right">10506</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/CodeCleanAndMetric.php.html#25">App\Console\Commands\CodeCheckers\CodeCleanAndMetric</a></td><td class="text-right">1190</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ModelMethodsChecker.php.html#12">App\Console\Commands\CodeCheckers\ModelMethodsChecker</a></td><td class="text-right">702</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Formatter.php.html#24">App\Console\Commands\CodeCheckers\Formatter</a></td><td class="text-right">650</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Linter.php.html#24">App\Console\Commands\CodeCheckers\Linter</a></td><td class="text-right">420</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/PhpMetrics.php.html#11">App\Console\Commands\CodeCheckers\PhpMetrics</a></td><td class="text-right">342</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ChurnChecker.php.html#25">App\Console\Commands\CodeCheckers\ChurnChecker</a></td><td class="text-right">132</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ClassComplexityChecker.php.html#25">App\Console\Commands\CodeCheckers\ClassComplexityChecker</a></td><td class="text-right">132</td></tr>
+       <tr><td><a href="Commands/PublicRoutes.php.html#9">App\Console\Commands\PublicRoutes</a></td><td class="text-right">110</td></tr>
+       <tr><td><a href="Commands/SendEmailFrom.php.html#9">App\Console\Commands\SendEmailFrom</a></td><td class="text-right">90</td></tr>
+       <tr><td><a href="Commands/SendEmployeeResults.php.html#9">App\Console\Commands\SendEmployeeResults</a></td><td class="text-right">90</td></tr>
+       <tr><td><a href="Commands/ClearModelCacheCommand.php.html#9">App\Console\Commands\ClearModelCacheCommand</a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Commands/CreateMysqlDatabase.php.html#9">App\Console\Commands\CreateMysqlDatabase</a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Kernel.php.html#50">App\Console\Kernel</a></td><td class="text-right">16</td></tr>
+       <tr><td><a href="Commands/DeployFront.php.html#7">App\Console\Commands\DeployFront</a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Commands/FetchEntitiesMap.php.html#12">App\Console\Commands\FetchEntitiesMap</a></td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Commands/ClearModelCacheCommand.php.html#15"><abbr title="App\Console\Commands\ClearModelCacheCommand::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ChurnChecker.php.html#30"><abbr title="App\Console\Commands\CodeCheckers\ChurnChecker::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ChurnChecker.php.html#35"><abbr title="App\Console\Commands\CodeCheckers\ChurnChecker::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ChurnChecker.php.html#57"><abbr title="App\Console\Commands\CodeCheckers\ChurnChecker::getDirectoriesToCheck">getDirectoriesToCheck</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ChurnChecker.php.html#68"><abbr title="App\Console\Commands\CodeCheckers\ChurnChecker::shouldSkipDirectory">shouldSkipDirectory</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ChurnChecker.php.html#73"><abbr title="App\Console\Commands\CodeCheckers\ChurnChecker::runChurnChecker">runChurnChecker</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ChurnChecker.php.html#87"><abbr title="App\Console\Commands\CodeCheckers\ChurnChecker::handleProcessOutput">handleProcessOutput</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ClassComplexityChecker.php.html#30"><abbr title="App\Console\Commands\CodeCheckers\ClassComplexityChecker::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ClassComplexityChecker.php.html#38"><abbr title="App\Console\Commands\CodeCheckers\ClassComplexityChecker::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ClassComplexityChecker.php.html#63"><abbr title="App\Console\Commands\CodeCheckers\ClassComplexityChecker::shouldSkipDirectory">shouldSkipDirectory</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ClassComplexityChecker.php.html#68"><abbr title="App\Console\Commands\CodeCheckers\ClassComplexityChecker::getPhpFilesInDirectory">getPhpFilesInDirectory</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ClassComplexityChecker.php.html#76"><abbr title="App\Console\Commands\CodeCheckers\ClassComplexityChecker::checkClassComplexity">checkClassComplexity</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ClassComplexityChecker.php.html#94"><abbr title="App\Console\Commands\CodeCheckers\ClassComplexityChecker::extractComplexityFromOutput">extractComplexityFromOutput</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/CodeCleanAndMetric.php.html#31"><abbr title="App\Console\Commands\CodeCheckers\CodeCleanAndMetric::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/CodeCleanAndMetric.php.html#36"><abbr title="App\Console\Commands\CodeCheckers\CodeCleanAndMetric::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/CodeCleanAndMetric.php.html#56"><abbr title="App\Console\Commands\CodeCheckers\CodeCleanAndMetric::getFilesToCheck">getFilesToCheck</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/CodeCleanAndMetric.php.html#80"><abbr title="App\Console\Commands\CodeCheckers\CodeCleanAndMetric::getDiffFiles">getDiffFiles</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/CodeCleanAndMetric.php.html#92"><abbr title="App\Console\Commands\CodeCheckers\CodeCleanAndMetric::getFilesFromPath">getFilesFromPath</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/CodeCleanAndMetric.php.html#113"><abbr title="App\Console\Commands\CodeCheckers\CodeCleanAndMetric::getCommitOrMergeCount">getCommitOrMergeCount</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/CodeCleanAndMetric.php.html#120"><abbr title="App\Console\Commands\CodeCheckers\CodeCleanAndMetric::getFilesFromCommitDiff">getFilesFromCommitDiff</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/CodeCleanAndMetric.php.html#128"><abbr title="App\Console\Commands\CodeCheckers\CodeCleanAndMetric::getFilesFromMergeDiff">getFilesFromMergeDiff</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/CodeCleanAndMetric.php.html#139"><abbr title="App\Console\Commands\CodeCheckers\CodeCleanAndMetric::filterValidPhpFiles">filterValidPhpFiles</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/CodeCleanAndMetric.php.html#158"><abbr title="App\Console\Commands\CodeCheckers\CodeCleanAndMetric::runLinters">runLinters</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/CodeCleanAndMetric.php.html#168"><abbr title="App\Console\Commands\CodeCheckers\CodeCleanAndMetric::runModelMethodChecker">runModelMethodChecker</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/CodeCleanAndMetric.php.html#177"><abbr title="App\Console\Commands\CodeCheckers\CodeCleanAndMetric::checkImports">checkImports</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/CodeCleanAndMetric.php.html#184"><abbr title="App\Console\Commands\CodeCheckers\CodeCleanAndMetric::runFormatters">runFormatters</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/CodeCleanAndMetric.php.html#194"><abbr title="App\Console\Commands\CodeCheckers\CodeCleanAndMetric::runChurnChecker">runChurnChecker</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/CodeCleanAndMetric.php.html#200"><abbr title="App\Console\Commands\CodeCheckers\CodeCleanAndMetric::handleCommandStatus">handleCommandStatus</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Formatter.php.html#38"><abbr title="App\Console\Commands\CodeCheckers\Formatter::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Formatter.php.html#43"><abbr title="App\Console\Commands\CodeCheckers\Formatter::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Formatter.php.html#56"><abbr title="App\Console\Commands\CodeCheckers\Formatter::getDirectoriesToCheck">getDirectoriesToCheck</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Formatter.php.html#67"><abbr title="App\Console\Commands\CodeCheckers\Formatter::runFormatterOnDirectories">runFormatterOnDirectories</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Formatter.php.html#87"><abbr title="App\Console\Commands\CodeCheckers\Formatter::prepareFormatterCommandTemplate">prepareFormatterCommandTemplate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Formatter.php.html#96"><abbr title="App\Console\Commands\CodeCheckers\Formatter::runFormatter">runFormatter</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Formatter.php.html#117"><abbr title="App\Console\Commands\CodeCheckers\Formatter::createProcessCommand">createProcessCommand</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Formatter.php.html#124"><abbr title="App\Console\Commands\CodeCheckers\Formatter::handleFailedProcess">handleFailedProcess</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Formatter.php.html#138"><abbr title="App\Console\Commands\CodeCheckers\Formatter::shouldRetryProcess">shouldRetryProcess</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Formatter.php.html#146"><abbr title="App\Console\Commands\CodeCheckers\Formatter::isRetryable">isRetryable</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Formatter.php.html#153"><abbr title="App\Console\Commands\CodeCheckers\Formatter::retryProcess">retryProcess</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Formatter.php.html#164"><abbr title="App\Console\Commands\CodeCheckers\Formatter::handleErrors">handleErrors</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Linter.php.html#34"><abbr title="App\Console\Commands\CodeCheckers\Linter::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Linter.php.html#52"><abbr title="App\Console\Commands\CodeCheckers\Linter::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Linter.php.html#66"><abbr title="App\Console\Commands\CodeCheckers\Linter::getDirectoriesToLint">getDirectoriesToLint</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Linter.php.html#77"><abbr title="App\Console\Commands\CodeCheckers\Linter::getFixAction">getFixAction</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Linter.php.html#82"><abbr title="App\Console\Commands\CodeCheckers\Linter::runLinterOnDirectories">runLinterOnDirectories</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Linter.php.html#106"><abbr title="App\Console\Commands\CodeCheckers\Linter::shouldSkipDirectory">shouldSkipDirectory</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Linter.php.html#111"><abbr title="App\Console\Commands\CodeCheckers\Linter::runLinter">runLinter</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Linter.php.html#127"><abbr title="App\Console\Commands\CodeCheckers\Linter::prepareLinterCommand">prepareLinterCommand</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Linter.php.html#133"><abbr title="App\Console\Commands\CodeCheckers\Linter::handleFailedProcess">handleFailedProcess</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Linter.php.html#149"><abbr title="App\Console\Commands\CodeCheckers\Linter::handleErrors">handleErrors</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ModelMethodsChecker.php.html#18"><abbr title="App\Console\Commands\CodeCheckers\ModelMethodsChecker::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ModelMethodsChecker.php.html#34"><abbr title="App\Console\Commands\CodeCheckers\ModelMethodsChecker::getDirectories">getDirectories</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ModelMethodsChecker.php.html#45"><abbr title="App\Console\Commands\CodeCheckers\ModelMethodsChecker::checkModelsInDirectories">checkModelsInDirectories</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ModelMethodsChecker.php.html#60"><abbr title="App\Console\Commands\CodeCheckers\ModelMethodsChecker::checkModel">checkModel</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ModelMethodsChecker.php.html#73"><abbr title="App\Console\Commands\CodeCheckers\ModelMethodsChecker::isModelInDirectory">isModelInDirectory</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ModelMethodsChecker.php.html#78"><abbr title="App\Console\Commands\CodeCheckers\ModelMethodsChecker::checkModelMethods">checkModelMethods</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ModelMethodsChecker.php.html#95"><abbr title="App\Console\Commands\CodeCheckers\ModelMethodsChecker::shouldSkipMethod">shouldSkipMethod</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ModelMethodsChecker.php.html#104"><abbr title="App\Console\Commands\CodeCheckers\ModelMethodsChecker::validateMethodReturnType">validateMethodReturnType</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ModelMethodsChecker.php.html#135"><abbr title="App\Console\Commands\CodeCheckers\ModelMethodsChecker::isRelationOrAttribute">isRelationOrAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ModelMethodsChecker.php.html#142"><abbr title="App\Console\Commands\CodeCheckers\ModelMethodsChecker::isAttributeType">isAttributeType</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ModelMethodsChecker.php.html#148"><abbr title="App\Console\Commands\CodeCheckers\ModelMethodsChecker::formatErrorMessage">formatErrorMessage</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ModelMethodsChecker.php.html#153"><abbr title="App\Console\Commands\CodeCheckers\ModelMethodsChecker::displayErrors">displayErrors</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/PhpMetrics.php.html#25"><abbr title="App\Console\Commands\CodeCheckers\PhpMetrics::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/PhpMetrics.php.html#30"><abbr title="App\Console\Commands\CodeCheckers\PhpMetrics::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/PhpMetrics.php.html#41"><abbr title="App\Console\Commands\CodeCheckers\PhpMetrics::setIniConfigurations">setIniConfigurations</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/PhpMetrics.php.html#47"><abbr title="App\Console\Commands\CodeCheckers\PhpMetrics::initializeMetricsReport">initializeMetricsReport</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/PhpMetrics.php.html#58"><abbr title="App\Console\Commands\CodeCheckers\PhpMetrics::processDirectory">processDirectory</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/PhpMetrics.php.html#69"><abbr title="App\Console\Commands\CodeCheckers\PhpMetrics::createDirectories">createDirectories</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/PhpMetrics.php.html#75"><abbr title="App\Console\Commands\CodeCheckers\PhpMetrics::runPhpMetrics">runPhpMetrics</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/PhpMetrics.php.html#81"><abbr title="App\Console\Commands\CodeCheckers\PhpMetrics::updateIndexFile">updateIndexFile</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/PhpMetrics.php.html#87"><abbr title="App\Console\Commands\CodeCheckers\PhpMetrics::executeProcess">executeProcess</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/PhpMetrics.php.html#103"><abbr title="App\Console\Commands\CodeCheckers\PhpMetrics::getAllSubDirectories">getAllSubDirectories</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/CreateMysqlDatabase.php.html#15"><abbr title="App\Console\Commands\CreateMysqlDatabase::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/DeployFront.php.html#28"><abbr title="App\Console\Commands\DeployFront::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#72"><abbr title="App\Console\Commands\FakeProtectedData::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#89"><abbr title="App\Console\Commands\FakeProtectedData::processEntity">processEntity</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#112"><abbr title="App\Console\Commands\FakeProtectedData::processModelEntities">processModelEntities</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#129"><abbr title="App\Console\Commands\FakeProtectedData::fakeFieldData">fakeFieldData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#159"><abbr title="App\Console\Commands\FakeProtectedData::fakeArrayData">fakeArrayData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#176"><abbr title="App\Console\Commands\FakeProtectedData::generateFakeData">generateFakeData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#211"><abbr title="App\Console\Commands\FakeProtectedData::determineFakerMethod">determineFakerMethod</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#216"><abbr title="App\Console\Commands\FakeProtectedData::inferFakerMethodFromField">inferFakerMethodFromField</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#237"><abbr title="App\Console\Commands\FakeProtectedData::fallbackFakeData">fallbackFakeData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#253"><abbr title="App\Console\Commands\FakeProtectedData::mapFieldsByTable">mapFieldsByTable</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#265"><abbr title="App\Console\Commands\FakeProtectedData::mergeProtectedAndDangerousFields">mergeProtectedAndDangerousFields</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#278"><abbr title="App\Console\Commands\FakeProtectedData::fetchUniqueFields">fetchUniqueFields</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#291"><abbr title="App\Console\Commands\FakeProtectedData::fakerHasMethod">fakerHasMethod</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#306"><abbr title="App\Console\Commands\FakeProtectedData::getDangerousFields">getDangerousFields</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#313"><abbr title="App\Console\Commands\FakeProtectedData::getUniqueFields">getUniqueFields</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#322"><abbr title="App\Console\Commands\FakeProtectedData::getDangerousFieldsQuery">getDangerousFieldsQuery</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#348"><abbr title="App\Console\Commands\FakeProtectedData::getUniqueFieldsQuery">getUniqueFieldsQuery</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#363"><abbr title="App\Console\Commands\FakeProtectedData::getTableSchema">getTableSchema</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#368"><abbr title="App\Console\Commands\FakeProtectedData::getUniqueData">getUniqueData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#400"><abbr title="App\Console\Commands\FakeProtectedData::fakeEntities">fakeEntities</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#427"><abbr title="App\Console\Commands\FakeProtectedData::fakeEntity">fakeEntity</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#458"><abbr title="App\Console\Commands\FakeProtectedData::bulkUpdate">bulkUpdate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#493"><abbr title="App\Console\Commands\FakeProtectedData::isIdOrUrlField">isIdOrUrlField</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#499"><abbr title="App\Console\Commands\FakeProtectedData::isShortString">isShortString</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#508"><abbr title="App\Console\Commands\FakeProtectedData::isUrl">isUrl</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#514"><abbr title="App\Console\Commands\FakeProtectedData::isImage">isImage</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#524"><abbr title="App\Console\Commands\FakeProtectedData::isEmail">isEmail</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#533"><abbr title="App\Console\Commands\FakeProtectedData::isToken">isToken</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#540"><abbr title="App\Console\Commands\FakeProtectedData::isDateTime">isDateTime</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#545"><abbr title="App\Console\Commands\FakeProtectedData::isMobile">isMobile</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#553"><abbr title="App\Console\Commands\FakeProtectedData::isName">isName</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#562"><abbr title="App\Console\Commands\FakeProtectedData::normalizeValue">normalizeValue</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/FetchEntitiesMap.php.html#18"><abbr title="App\Console\Commands\FetchEntitiesMap::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/InitProjectCommand.php.html#43"><abbr title="App\Console\Commands\InitProjectCommand::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/PublicRoutes.php.html#30"><abbr title="App\Console\Commands\PublicRoutes::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/PublicRoutes.php.html#69"><abbr title="App\Console\Commands\PublicRoutes::request">request</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/SendEmailFrom.php.html#30"><abbr title="App\Console\Commands\SendEmailFrom::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/SendEmployeeResults.php.html#30"><abbr title="App\Console\Commands\SendEmployeeResults::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/UpdateMediaPathCommand.php.html#12"><abbr title="App\Console\Commands\UpdateMediaPathCommand::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/UpdateMediaPathCommand.php.html#39"><abbr title="App\Console\Commands\UpdateMediaPathCommand::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Kernel.php.html#83"><abbr title="App\Console\Kernel::schedule">schedule</abbr></a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Commands/SendEmailFrom.php.html#30"><abbr title="App\Console\Commands\SendEmailFrom::handle">handle</abbr></a></td><td class="text-right">90</td></tr>
+       <tr><td><a href="Commands/SendEmployeeResults.php.html#30"><abbr title="App\Console\Commands\SendEmployeeResults::handle">handle</abbr></a></td><td class="text-right">90</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#176"><abbr title="App\Console\Commands\FakeProtectedData::generateFakeData">generateFakeData</abbr></a></td><td class="text-right">72</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/CodeCleanAndMetric.php.html#139"><abbr title="App\Console\Commands\CodeCheckers\CodeCleanAndMetric::filterValidPhpFiles">filterValidPhpFiles</abbr></a></td><td class="text-right">56</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/PhpMetrics.php.html#103"><abbr title="App\Console\Commands\CodeCheckers\PhpMetrics::getAllSubDirectories">getAllSubDirectories</abbr></a></td><td class="text-right">56</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#562"><abbr title="App\Console\Commands\FakeProtectedData::normalizeValue">normalizeValue</abbr></a></td><td class="text-right">56</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/CodeCleanAndMetric.php.html#92"><abbr title="App\Console\Commands\CodeCheckers\CodeCleanAndMetric::getFilesFromPath">getFilesFromPath</abbr></a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#129"><abbr title="App\Console\Commands\FakeProtectedData::fakeFieldData">fakeFieldData</abbr></a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#368"><abbr title="App\Console\Commands\FakeProtectedData::getUniqueData">getUniqueData</abbr></a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#458"><abbr title="App\Console\Commands\FakeProtectedData::bulkUpdate">bulkUpdate</abbr></a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#514"><abbr title="App\Console\Commands\FakeProtectedData::isImage">isImage</abbr></a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/CodeCleanAndMetric.php.html#56"><abbr title="App\Console\Commands\CodeCheckers\CodeCleanAndMetric::getFilesToCheck">getFilesToCheck</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#400"><abbr title="App\Console\Commands\FakeProtectedData::fakeEntities">fakeEntities</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#499"><abbr title="App\Console\Commands\FakeProtectedData::isShortString">isShortString</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#524"><abbr title="App\Console\Commands\FakeProtectedData::isEmail">isEmail</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Commands/PublicRoutes.php.html#30"><abbr title="App\Console\Commands\PublicRoutes::handle">handle</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Commands/PublicRoutes.php.html#69"><abbr title="App\Console\Commands\PublicRoutes::request">request</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Commands/ClearModelCacheCommand.php.html#15"><abbr title="App\Console\Commands\ClearModelCacheCommand::handle">handle</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ClassComplexityChecker.php.html#38"><abbr title="App\Console\Commands\CodeCheckers\ClassComplexityChecker::handle">handle</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Linter.php.html#82"><abbr title="App\Console\Commands\CodeCheckers\Linter::runLinterOnDirectories">runLinterOnDirectories</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ModelMethodsChecker.php.html#78"><abbr title="App\Console\Commands\CodeCheckers\ModelMethodsChecker::checkModelMethods">checkModelMethods</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ModelMethodsChecker.php.html#104"><abbr title="App\Console\Commands\CodeCheckers\ModelMethodsChecker::validateMethodReturnType">validateMethodReturnType</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Commands/CreateMysqlDatabase.php.html#15"><abbr title="App\Console\Commands\CreateMysqlDatabase::handle">handle</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#237"><abbr title="App\Console\Commands\FakeProtectedData::fallbackFakeData">fallbackFakeData</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#427"><abbr title="App\Console\Commands\FakeProtectedData::fakeEntity">fakeEntity</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#545"><abbr title="App\Console\Commands\FakeProtectedData::isMobile">isMobile</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#553"><abbr title="App\Console\Commands\FakeProtectedData::isName">isName</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ChurnChecker.php.html#35"><abbr title="App\Console\Commands\CodeCheckers\ChurnChecker::handle">handle</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ClassComplexityChecker.php.html#76"><abbr title="App\Console\Commands\CodeCheckers\ClassComplexityChecker::checkClassComplexity">checkClassComplexity</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/CodeCleanAndMetric.php.html#200"><abbr title="App\Console\Commands\CodeCheckers\CodeCleanAndMetric::handleCommandStatus">handleCommandStatus</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Formatter.php.html#43"><abbr title="App\Console\Commands\CodeCheckers\Formatter::handle">handle</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Formatter.php.html#67"><abbr title="App\Console\Commands\CodeCheckers\Formatter::runFormatterOnDirectories">runFormatterOnDirectories</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Formatter.php.html#164"><abbr title="App\Console\Commands\CodeCheckers\Formatter::handleErrors">handleErrors</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Linter.php.html#149"><abbr title="App\Console\Commands\CodeCheckers\Linter::handleErrors">handleErrors</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ModelMethodsChecker.php.html#45"><abbr title="App\Console\Commands\CodeCheckers\ModelMethodsChecker::checkModelsInDirectories">checkModelsInDirectories</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ModelMethodsChecker.php.html#95"><abbr title="App\Console\Commands\CodeCheckers\ModelMethodsChecker::shouldSkipMethod">shouldSkipMethod</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#253"><abbr title="App\Console\Commands\FakeProtectedData::mapFieldsByTable">mapFieldsByTable</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#291"><abbr title="App\Console\Commands\FakeProtectedData::fakerHasMethod">fakerHasMethod</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#533"><abbr title="App\Console\Commands\FakeProtectedData::isToken">isToken</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Kernel.php.html#83"><abbr title="App\Console\Kernel::schedule">schedule</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ChurnChecker.php.html#57"><abbr title="App\Console\Commands\CodeCheckers\ChurnChecker::getDirectoriesToCheck">getDirectoriesToCheck</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ChurnChecker.php.html#73"><abbr title="App\Console\Commands\CodeCheckers\ChurnChecker::runChurnChecker">runChurnChecker</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ChurnChecker.php.html#87"><abbr title="App\Console\Commands\CodeCheckers\ChurnChecker::handleProcessOutput">handleProcessOutput</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/CodeCleanAndMetric.php.html#36"><abbr title="App\Console\Commands\CodeCheckers\CodeCleanAndMetric::handle">handle</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/CodeCleanAndMetric.php.html#80"><abbr title="App\Console\Commands\CodeCheckers\CodeCleanAndMetric::getDiffFiles">getDiffFiles</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Formatter.php.html#56"><abbr title="App\Console\Commands\CodeCheckers\Formatter::getDirectoriesToCheck">getDirectoriesToCheck</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Formatter.php.html#87"><abbr title="App\Console\Commands\CodeCheckers\Formatter::prepareFormatterCommandTemplate">prepareFormatterCommandTemplate</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Formatter.php.html#96"><abbr title="App\Console\Commands\CodeCheckers\Formatter::runFormatter">runFormatter</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Formatter.php.html#124"><abbr title="App\Console\Commands\CodeCheckers\Formatter::handleFailedProcess">handleFailedProcess</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Formatter.php.html#138"><abbr title="App\Console\Commands\CodeCheckers\Formatter::shouldRetryProcess">shouldRetryProcess</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Formatter.php.html#146"><abbr title="App\Console\Commands\CodeCheckers\Formatter::isRetryable">isRetryable</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Formatter.php.html#153"><abbr title="App\Console\Commands\CodeCheckers\Formatter::retryProcess">retryProcess</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Linter.php.html#52"><abbr title="App\Console\Commands\CodeCheckers\Linter::handle">handle</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Linter.php.html#66"><abbr title="App\Console\Commands\CodeCheckers\Linter::getDirectoriesToLint">getDirectoriesToLint</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Linter.php.html#77"><abbr title="App\Console\Commands\CodeCheckers\Linter::getFixAction">getFixAction</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Linter.php.html#111"><abbr title="App\Console\Commands\CodeCheckers\Linter::runLinter">runLinter</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/Linter.php.html#133"><abbr title="App\Console\Commands\CodeCheckers\Linter::handleFailedProcess">handleFailedProcess</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ModelMethodsChecker.php.html#18"><abbr title="App\Console\Commands\CodeCheckers\ModelMethodsChecker::handle">handle</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ModelMethodsChecker.php.html#34"><abbr title="App\Console\Commands\CodeCheckers\ModelMethodsChecker::getDirectories">getDirectories</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ModelMethodsChecker.php.html#60"><abbr title="App\Console\Commands\CodeCheckers\ModelMethodsChecker::checkModel">checkModel</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/ModelMethodsChecker.php.html#135"><abbr title="App\Console\Commands\CodeCheckers\ModelMethodsChecker::isRelationOrAttribute">isRelationOrAttribute</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/PhpMetrics.php.html#30"><abbr title="App\Console\Commands\CodeCheckers\PhpMetrics::handle">handle</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Commands/CodeCheckers/PhpMetrics.php.html#87"><abbr title="App\Console\Commands\CodeCheckers\PhpMetrics::executeProcess">executeProcess</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Commands/DeployFront.php.html#28"><abbr title="App\Console\Commands\DeployFront::handle">handle</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#72"><abbr title="App\Console\Commands\FakeProtectedData::handle">handle</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#89"><abbr title="App\Console\Commands\FakeProtectedData::processEntity">processEntity</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#159"><abbr title="App\Console\Commands\FakeProtectedData::fakeArrayData">fakeArrayData</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#216"><abbr title="App\Console\Commands\FakeProtectedData::inferFakerMethodFromField">inferFakerMethodFromField</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#313"><abbr title="App\Console\Commands\FakeProtectedData::getUniqueFields">getUniqueFields</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#493"><abbr title="App\Console\Commands\FakeProtectedData::isIdOrUrlField">isIdOrUrlField</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Commands/FakeProtectedData.php.html#508"><abbr title="App\Console\Commands\FakeProtectedData::isUrl">isUrl</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Commands/FetchEntitiesMap.php.html#18"><abbr title="App\Console\Commands\FetchEntitiesMap::handle">handle</abbr></a></td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 9.2.32</a> using <a href="https://secure.php.net/" target="_top">PHP 8.1.31</a> and <a href="https://phpunit.de/">PHPUnit 9.6.22</a> at Thu Jan 2 18:35:57 +0330 2025.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../_js/jquery.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../_js/d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../_js/nv.d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([17,1,0,0,0,0,0,0,0,0,0,0], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([115,0,0,0,0,0,0,0,0,0,0,1], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[0,4,"<a href=\"Commands\/ClearModelCacheCommand.php.html#9\">App\\Console\\Commands\\ClearModelCacheCommand<\/a>"],[0,11,"<a href=\"Commands\/CodeCheckers\/ChurnChecker.php.html#25\">App\\Console\\Commands\\CodeCheckers\\ChurnChecker<\/a>"],[0,11,"<a href=\"Commands\/CodeCheckers\/ClassComplexityChecker.php.html#25\">App\\Console\\Commands\\CodeCheckers\\ClassComplexityChecker<\/a>"],[0,34,"<a href=\"Commands\/CodeCheckers\/CodeCleanAndMetric.php.html#25\">App\\Console\\Commands\\CodeCheckers\\CodeCleanAndMetric<\/a>"],[0,25,"<a href=\"Commands\/CodeCheckers\/Formatter.php.html#24\">App\\Console\\Commands\\CodeCheckers\\Formatter<\/a>"],[0,20,"<a href=\"Commands\/CodeCheckers\/Linter.php.html#24\">App\\Console\\Commands\\CodeCheckers\\Linter<\/a>"],[0,26,"<a href=\"Commands\/CodeCheckers\/ModelMethodsChecker.php.html#12\">App\\Console\\Commands\\CodeCheckers\\ModelMethodsChecker<\/a>"],[0,18,"<a href=\"Commands\/CodeCheckers\/PhpMetrics.php.html#11\">App\\Console\\Commands\\CodeCheckers\\PhpMetrics<\/a>"],[0,4,"<a href=\"Commands\/CreateMysqlDatabase.php.html#9\">App\\Console\\Commands\\CreateMysqlDatabase<\/a>"],[0,2,"<a href=\"Commands\/DeployFront.php.html#7\">App\\Console\\Commands\\DeployFront<\/a>"],[0,102,"<a href=\"Commands\/FakeProtectedData.php.html#19\">App\\Console\\Commands\\FakeProtectedData<\/a>"],[0,2,"<a href=\"Commands\/FetchEntitiesMap.php.html#12\">App\\Console\\Commands\\FetchEntitiesMap<\/a>"],[0,1,"<a href=\"Commands\/InitProjectCommand.php.html#22\">App\\Console\\Commands\\InitProjectCommand<\/a>"],[0,10,"<a href=\"Commands\/PublicRoutes.php.html#9\">App\\Console\\Commands\\PublicRoutes<\/a>"],[0,9,"<a href=\"Commands\/SendEmailFrom.php.html#9\">App\\Console\\Commands\\SendEmailFrom<\/a>"],[0,9,"<a href=\"Commands\/SendEmployeeResults.php.html#9\">App\\Console\\Commands\\SendEmployeeResults<\/a>"],[0,2,"<a href=\"Commands\/UpdateMediaPathCommand.php.html#10\">App\\Console\\Commands\\UpdateMediaPathCommand<\/a>"],[8.333333333333332,4,"<a href=\"Kernel.php.html#50\">App\\Console\\Kernel<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[0,4,"<a href=\"Commands\/ClearModelCacheCommand.php.html#15\">App\\Console\\Commands\\ClearModelCacheCommand::handle<\/a>"],[0,1,"<a href=\"Commands\/CodeCheckers\/ChurnChecker.php.html#30\">App\\Console\\Commands\\CodeCheckers\\ChurnChecker::__construct<\/a>"],[0,3,"<a href=\"Commands\/CodeCheckers\/ChurnChecker.php.html#35\">App\\Console\\Commands\\CodeCheckers\\ChurnChecker::handle<\/a>"],[0,2,"<a href=\"Commands\/CodeCheckers\/ChurnChecker.php.html#57\">App\\Console\\Commands\\CodeCheckers\\ChurnChecker::getDirectoriesToCheck<\/a>"],[0,1,"<a href=\"Commands\/CodeCheckers\/ChurnChecker.php.html#68\">App\\Console\\Commands\\CodeCheckers\\ChurnChecker::shouldSkipDirectory<\/a>"],[0,2,"<a href=\"Commands\/CodeCheckers\/ChurnChecker.php.html#73\">App\\Console\\Commands\\CodeCheckers\\ChurnChecker::runChurnChecker<\/a>"],[0,2,"<a href=\"Commands\/CodeCheckers\/ChurnChecker.php.html#87\">App\\Console\\Commands\\CodeCheckers\\ChurnChecker::handleProcessOutput<\/a>"],[0,1,"<a href=\"Commands\/CodeCheckers\/ClassComplexityChecker.php.html#30\">App\\Console\\Commands\\CodeCheckers\\ClassComplexityChecker::__construct<\/a>"],[0,4,"<a href=\"Commands\/CodeCheckers\/ClassComplexityChecker.php.html#38\">App\\Console\\Commands\\CodeCheckers\\ClassComplexityChecker::handle<\/a>"],[0,1,"<a href=\"Commands\/CodeCheckers\/ClassComplexityChecker.php.html#63\">App\\Console\\Commands\\CodeCheckers\\ClassComplexityChecker::shouldSkipDirectory<\/a>"],[0,1,"<a href=\"Commands\/CodeCheckers\/ClassComplexityChecker.php.html#68\">App\\Console\\Commands\\CodeCheckers\\ClassComplexityChecker::getPhpFilesInDirectory<\/a>"],[0,3,"<a href=\"Commands\/CodeCheckers\/ClassComplexityChecker.php.html#76\">App\\Console\\Commands\\CodeCheckers\\ClassComplexityChecker::checkClassComplexity<\/a>"],[0,1,"<a href=\"Commands\/CodeCheckers\/ClassComplexityChecker.php.html#94\">App\\Console\\Commands\\CodeCheckers\\ClassComplexityChecker::extractComplexityFromOutput<\/a>"],[0,1,"<a href=\"Commands\/CodeCheckers\/CodeCleanAndMetric.php.html#31\">App\\Console\\Commands\\CodeCheckers\\CodeCleanAndMetric::__construct<\/a>"],[0,2,"<a href=\"Commands\/CodeCheckers\/CodeCleanAndMetric.php.html#36\">App\\Console\\Commands\\CodeCheckers\\CodeCleanAndMetric::handle<\/a>"],[0,5,"<a href=\"Commands\/CodeCheckers\/CodeCleanAndMetric.php.html#56\">App\\Console\\Commands\\CodeCheckers\\CodeCleanAndMetric::getFilesToCheck<\/a>"],[0,2,"<a href=\"Commands\/CodeCheckers\/CodeCleanAndMetric.php.html#80\">App\\Console\\Commands\\CodeCheckers\\CodeCleanAndMetric::getDiffFiles<\/a>"],[0,6,"<a href=\"Commands\/CodeCheckers\/CodeCleanAndMetric.php.html#92\">App\\Console\\Commands\\CodeCheckers\\CodeCleanAndMetric::getFilesFromPath<\/a>"],[0,1,"<a href=\"Commands\/CodeCheckers\/CodeCleanAndMetric.php.html#113\">App\\Console\\Commands\\CodeCheckers\\CodeCleanAndMetric::getCommitOrMergeCount<\/a>"],[0,1,"<a href=\"Commands\/CodeCheckers\/CodeCleanAndMetric.php.html#120\">App\\Console\\Commands\\CodeCheckers\\CodeCleanAndMetric::getFilesFromCommitDiff<\/a>"],[0,1,"<a href=\"Commands\/CodeCheckers\/CodeCleanAndMetric.php.html#128\">App\\Console\\Commands\\CodeCheckers\\CodeCleanAndMetric::getFilesFromMergeDiff<\/a>"],[0,7,"<a href=\"Commands\/CodeCheckers\/CodeCleanAndMetric.php.html#139\">App\\Console\\Commands\\CodeCheckers\\CodeCleanAndMetric::filterValidPhpFiles<\/a>"],[0,1,"<a href=\"Commands\/CodeCheckers\/CodeCleanAndMetric.php.html#158\">App\\Console\\Commands\\CodeCheckers\\CodeCleanAndMetric::runLinters<\/a>"],[0,1,"<a href=\"Commands\/CodeCheckers\/CodeCleanAndMetric.php.html#168\">App\\Console\\Commands\\CodeCheckers\\CodeCleanAndMetric::runModelMethodChecker<\/a>"],[0,1,"<a href=\"Commands\/CodeCheckers\/CodeCleanAndMetric.php.html#177\">App\\Console\\Commands\\CodeCheckers\\CodeCleanAndMetric::checkImports<\/a>"],[0,1,"<a href=\"Commands\/CodeCheckers\/CodeCleanAndMetric.php.html#184\">App\\Console\\Commands\\CodeCheckers\\CodeCleanAndMetric::runFormatters<\/a>"],[0,1,"<a href=\"Commands\/CodeCheckers\/CodeCleanAndMetric.php.html#194\">App\\Console\\Commands\\CodeCheckers\\CodeCleanAndMetric::runChurnChecker<\/a>"],[0,3,"<a href=\"Commands\/CodeCheckers\/CodeCleanAndMetric.php.html#200\">App\\Console\\Commands\\CodeCheckers\\CodeCleanAndMetric::handleCommandStatus<\/a>"],[0,1,"<a href=\"Commands\/CodeCheckers\/Formatter.php.html#38\">App\\Console\\Commands\\CodeCheckers\\Formatter::__construct<\/a>"],[0,3,"<a href=\"Commands\/CodeCheckers\/Formatter.php.html#43\">App\\Console\\Commands\\CodeCheckers\\Formatter::handle<\/a>"],[0,2,"<a href=\"Commands\/CodeCheckers\/Formatter.php.html#56\">App\\Console\\Commands\\CodeCheckers\\Formatter::getDirectoriesToCheck<\/a>"],[0,3,"<a href=\"Commands\/CodeCheckers\/Formatter.php.html#67\">App\\Console\\Commands\\CodeCheckers\\Formatter::runFormatterOnDirectories<\/a>"],[0,2,"<a href=\"Commands\/CodeCheckers\/Formatter.php.html#87\">App\\Console\\Commands\\CodeCheckers\\Formatter::prepareFormatterCommandTemplate<\/a>"],[0,2,"<a href=\"Commands\/CodeCheckers\/Formatter.php.html#96\">App\\Console\\Commands\\CodeCheckers\\Formatter::runFormatter<\/a>"],[0,1,"<a href=\"Commands\/CodeCheckers\/Formatter.php.html#117\">App\\Console\\Commands\\CodeCheckers\\Formatter::createProcessCommand<\/a>"],[0,2,"<a href=\"Commands\/CodeCheckers\/Formatter.php.html#124\">App\\Console\\Commands\\CodeCheckers\\Formatter::handleFailedProcess<\/a>"],[0,2,"<a href=\"Commands\/CodeCheckers\/Formatter.php.html#138\">App\\Console\\Commands\\CodeCheckers\\Formatter::shouldRetryProcess<\/a>"],[0,2,"<a href=\"Commands\/CodeCheckers\/Formatter.php.html#146\">App\\Console\\Commands\\CodeCheckers\\Formatter::isRetryable<\/a>"],[0,2,"<a href=\"Commands\/CodeCheckers\/Formatter.php.html#153\">App\\Console\\Commands\\CodeCheckers\\Formatter::retryProcess<\/a>"],[0,3,"<a href=\"Commands\/CodeCheckers\/Formatter.php.html#164\">App\\Console\\Commands\\CodeCheckers\\Formatter::handleErrors<\/a>"],[0,1,"<a href=\"Commands\/CodeCheckers\/Linter.php.html#34\">App\\Console\\Commands\\CodeCheckers\\Linter::__construct<\/a>"],[0,2,"<a href=\"Commands\/CodeCheckers\/Linter.php.html#52\">App\\Console\\Commands\\CodeCheckers\\Linter::handle<\/a>"],[0,2,"<a href=\"Commands\/CodeCheckers\/Linter.php.html#66\">App\\Console\\Commands\\CodeCheckers\\Linter::getDirectoriesToLint<\/a>"],[0,2,"<a href=\"Commands\/CodeCheckers\/Linter.php.html#77\">App\\Console\\Commands\\CodeCheckers\\Linter::getFixAction<\/a>"],[0,4,"<a href=\"Commands\/CodeCheckers\/Linter.php.html#82\">App\\Console\\Commands\\CodeCheckers\\Linter::runLinterOnDirectories<\/a>"],[0,1,"<a href=\"Commands\/CodeCheckers\/Linter.php.html#106\">App\\Console\\Commands\\CodeCheckers\\Linter::shouldSkipDirectory<\/a>"],[0,2,"<a href=\"Commands\/CodeCheckers\/Linter.php.html#111\">App\\Console\\Commands\\CodeCheckers\\Linter::runLinter<\/a>"],[0,1,"<a href=\"Commands\/CodeCheckers\/Linter.php.html#127\">App\\Console\\Commands\\CodeCheckers\\Linter::prepareLinterCommand<\/a>"],[0,2,"<a href=\"Commands\/CodeCheckers\/Linter.php.html#133\">App\\Console\\Commands\\CodeCheckers\\Linter::handleFailedProcess<\/a>"],[0,3,"<a href=\"Commands\/CodeCheckers\/Linter.php.html#149\">App\\Console\\Commands\\CodeCheckers\\Linter::handleErrors<\/a>"],[0,2,"<a href=\"Commands\/CodeCheckers\/ModelMethodsChecker.php.html#18\">App\\Console\\Commands\\CodeCheckers\\ModelMethodsChecker::handle<\/a>"],[0,2,"<a href=\"Commands\/CodeCheckers\/ModelMethodsChecker.php.html#34\">App\\Console\\Commands\\CodeCheckers\\ModelMethodsChecker::getDirectories<\/a>"],[0,3,"<a href=\"Commands\/CodeCheckers\/ModelMethodsChecker.php.html#45\">App\\Console\\Commands\\CodeCheckers\\ModelMethodsChecker::checkModelsInDirectories<\/a>"],[0,2,"<a href=\"Commands\/CodeCheckers\/ModelMethodsChecker.php.html#60\">App\\Console\\Commands\\CodeCheckers\\ModelMethodsChecker::checkModel<\/a>"],[0,1,"<a href=\"Commands\/CodeCheckers\/ModelMethodsChecker.php.html#73\">App\\Console\\Commands\\CodeCheckers\\ModelMethodsChecker::isModelInDirectory<\/a>"],[0,4,"<a href=\"Commands\/CodeCheckers\/ModelMethodsChecker.php.html#78\">App\\Console\\Commands\\CodeCheckers\\ModelMethodsChecker::checkModelMethods<\/a>"],[0,3,"<a href=\"Commands\/CodeCheckers\/ModelMethodsChecker.php.html#95\">App\\Console\\Commands\\CodeCheckers\\ModelMethodsChecker::shouldSkipMethod<\/a>"],[0,4,"<a href=\"Commands\/CodeCheckers\/ModelMethodsChecker.php.html#104\">App\\Console\\Commands\\CodeCheckers\\ModelMethodsChecker::validateMethodReturnType<\/a>"],[0,2,"<a href=\"Commands\/CodeCheckers\/ModelMethodsChecker.php.html#135\">App\\Console\\Commands\\CodeCheckers\\ModelMethodsChecker::isRelationOrAttribute<\/a>"],[0,1,"<a href=\"Commands\/CodeCheckers\/ModelMethodsChecker.php.html#142\">App\\Console\\Commands\\CodeCheckers\\ModelMethodsChecker::isAttributeType<\/a>"],[0,1,"<a href=\"Commands\/CodeCheckers\/ModelMethodsChecker.php.html#148\">App\\Console\\Commands\\CodeCheckers\\ModelMethodsChecker::formatErrorMessage<\/a>"],[0,1,"<a href=\"Commands\/CodeCheckers\/ModelMethodsChecker.php.html#153\">App\\Console\\Commands\\CodeCheckers\\ModelMethodsChecker::displayErrors<\/a>"],[0,1,"<a href=\"Commands\/CodeCheckers\/PhpMetrics.php.html#25\">App\\Console\\Commands\\CodeCheckers\\PhpMetrics::__construct<\/a>"],[0,2,"<a href=\"Commands\/CodeCheckers\/PhpMetrics.php.html#30\">App\\Console\\Commands\\CodeCheckers\\PhpMetrics::handle<\/a>"],[0,1,"<a href=\"Commands\/CodeCheckers\/PhpMetrics.php.html#41\">App\\Console\\Commands\\CodeCheckers\\PhpMetrics::setIniConfigurations<\/a>"],[0,1,"<a href=\"Commands\/CodeCheckers\/PhpMetrics.php.html#47\">App\\Console\\Commands\\CodeCheckers\\PhpMetrics::initializeMetricsReport<\/a>"],[0,1,"<a href=\"Commands\/CodeCheckers\/PhpMetrics.php.html#58\">App\\Console\\Commands\\CodeCheckers\\PhpMetrics::processDirectory<\/a>"],[0,1,"<a href=\"Commands\/CodeCheckers\/PhpMetrics.php.html#69\">App\\Console\\Commands\\CodeCheckers\\PhpMetrics::createDirectories<\/a>"],[0,1,"<a href=\"Commands\/CodeCheckers\/PhpMetrics.php.html#75\">App\\Console\\Commands\\CodeCheckers\\PhpMetrics::runPhpMetrics<\/a>"],[0,1,"<a href=\"Commands\/CodeCheckers\/PhpMetrics.php.html#81\">App\\Console\\Commands\\CodeCheckers\\PhpMetrics::updateIndexFile<\/a>"],[0,2,"<a href=\"Commands\/CodeCheckers\/PhpMetrics.php.html#87\">App\\Console\\Commands\\CodeCheckers\\PhpMetrics::executeProcess<\/a>"],[0,7,"<a href=\"Commands\/CodeCheckers\/PhpMetrics.php.html#103\">App\\Console\\Commands\\CodeCheckers\\PhpMetrics::getAllSubDirectories<\/a>"],[0,4,"<a href=\"Commands\/CreateMysqlDatabase.php.html#15\">App\\Console\\Commands\\CreateMysqlDatabase::handle<\/a>"],[0,2,"<a href=\"Commands\/DeployFront.php.html#28\">App\\Console\\Commands\\DeployFront::handle<\/a>"],[0,2,"<a href=\"Commands\/FakeProtectedData.php.html#72\">App\\Console\\Commands\\FakeProtectedData::handle<\/a>"],[0,2,"<a href=\"Commands\/FakeProtectedData.php.html#89\">App\\Console\\Commands\\FakeProtectedData::processEntity<\/a>"],[0,1,"<a href=\"Commands\/FakeProtectedData.php.html#112\">App\\Console\\Commands\\FakeProtectedData::processModelEntities<\/a>"],[0,6,"<a href=\"Commands\/FakeProtectedData.php.html#129\">App\\Console\\Commands\\FakeProtectedData::fakeFieldData<\/a>"],[0,2,"<a href=\"Commands\/FakeProtectedData.php.html#159\">App\\Console\\Commands\\FakeProtectedData::fakeArrayData<\/a>"],[0,8,"<a href=\"Commands\/FakeProtectedData.php.html#176\">App\\Console\\Commands\\FakeProtectedData::generateFakeData<\/a>"],[0,1,"<a href=\"Commands\/FakeProtectedData.php.html#211\">App\\Console\\Commands\\FakeProtectedData::determineFakerMethod<\/a>"],[0,2,"<a href=\"Commands\/FakeProtectedData.php.html#216\">App\\Console\\Commands\\FakeProtectedData::inferFakerMethodFromField<\/a>"],[0,4,"<a href=\"Commands\/FakeProtectedData.php.html#237\">App\\Console\\Commands\\FakeProtectedData::fallbackFakeData<\/a>"],[0,3,"<a href=\"Commands\/FakeProtectedData.php.html#253\">App\\Console\\Commands\\FakeProtectedData::mapFieldsByTable<\/a>"],[0,1,"<a href=\"Commands\/FakeProtectedData.php.html#265\">App\\Console\\Commands\\FakeProtectedData::mergeProtectedAndDangerousFields<\/a>"],[0,1,"<a href=\"Commands\/FakeProtectedData.php.html#278\">App\\Console\\Commands\\FakeProtectedData::fetchUniqueFields<\/a>"],[0,3,"<a href=\"Commands\/FakeProtectedData.php.html#291\">App\\Console\\Commands\\FakeProtectedData::fakerHasMethod<\/a>"],[0,1,"<a href=\"Commands\/FakeProtectedData.php.html#306\">App\\Console\\Commands\\FakeProtectedData::getDangerousFields<\/a>"],[0,2,"<a href=\"Commands\/FakeProtectedData.php.html#313\">App\\Console\\Commands\\FakeProtectedData::getUniqueFields<\/a>"],[0,1,"<a href=\"Commands\/FakeProtectedData.php.html#322\">App\\Console\\Commands\\FakeProtectedData::getDangerousFieldsQuery<\/a>"],[0,1,"<a href=\"Commands\/FakeProtectedData.php.html#348\">App\\Console\\Commands\\FakeProtectedData::getUniqueFieldsQuery<\/a>"],[0,1,"<a href=\"Commands\/FakeProtectedData.php.html#363\">App\\Console\\Commands\\FakeProtectedData::getTableSchema<\/a>"],[0,6,"<a href=\"Commands\/FakeProtectedData.php.html#368\">App\\Console\\Commands\\FakeProtectedData::getUniqueData<\/a>"],[0,5,"<a href=\"Commands\/FakeProtectedData.php.html#400\">App\\Console\\Commands\\FakeProtectedData::fakeEntities<\/a>"],[0,4,"<a href=\"Commands\/FakeProtectedData.php.html#427\">App\\Console\\Commands\\FakeProtectedData::fakeEntity<\/a>"],[0,6,"<a href=\"Commands\/FakeProtectedData.php.html#458\">App\\Console\\Commands\\FakeProtectedData::bulkUpdate<\/a>"],[0,2,"<a href=\"Commands\/FakeProtectedData.php.html#493\">App\\Console\\Commands\\FakeProtectedData::isIdOrUrlField<\/a>"],[0,5,"<a href=\"Commands\/FakeProtectedData.php.html#499\">App\\Console\\Commands\\FakeProtectedData::isShortString<\/a>"],[0,2,"<a href=\"Commands\/FakeProtectedData.php.html#508\">App\\Console\\Commands\\FakeProtectedData::isUrl<\/a>"],[0,6,"<a href=\"Commands\/FakeProtectedData.php.html#514\">App\\Console\\Commands\\FakeProtectedData::isImage<\/a>"],[0,5,"<a href=\"Commands\/FakeProtectedData.php.html#524\">App\\Console\\Commands\\FakeProtectedData::isEmail<\/a>"],[0,3,"<a href=\"Commands\/FakeProtectedData.php.html#533\">App\\Console\\Commands\\FakeProtectedData::isToken<\/a>"],[0,1,"<a href=\"Commands\/FakeProtectedData.php.html#540\">App\\Console\\Commands\\FakeProtectedData::isDateTime<\/a>"],[0,4,"<a href=\"Commands\/FakeProtectedData.php.html#545\">App\\Console\\Commands\\FakeProtectedData::isMobile<\/a>"],[0,4,"<a href=\"Commands\/FakeProtectedData.php.html#553\">App\\Console\\Commands\\FakeProtectedData::isName<\/a>"],[0,7,"<a href=\"Commands\/FakeProtectedData.php.html#562\">App\\Console\\Commands\\FakeProtectedData::normalizeValue<\/a>"],[0,2,"<a href=\"Commands\/FetchEntitiesMap.php.html#18\">App\\Console\\Commands\\FetchEntitiesMap::handle<\/a>"],[0,1,"<a href=\"Commands\/InitProjectCommand.php.html#43\">App\\Console\\Commands\\InitProjectCommand::handle<\/a>"],[0,5,"<a href=\"Commands\/PublicRoutes.php.html#30\">App\\Console\\Commands\\PublicRoutes::handle<\/a>"],[0,5,"<a href=\"Commands\/PublicRoutes.php.html#69\">App\\Console\\Commands\\PublicRoutes::request<\/a>"],[0,9,"<a href=\"Commands\/SendEmailFrom.php.html#30\">App\\Console\\Commands\\SendEmailFrom::handle<\/a>"],[0,9,"<a href=\"Commands\/SendEmployeeResults.php.html#30\">App\\Console\\Commands\\SendEmployeeResults::handle<\/a>"],[0,1,"<a href=\"Commands\/UpdateMediaPathCommand.php.html#12\">App\\Console\\Commands\\UpdateMediaPathCommand::__construct<\/a>"],[0,1,"<a href=\"Commands\/UpdateMediaPathCommand.php.html#39\">App\\Console\\Commands\\UpdateMediaPathCommand::handle<\/a>"],[0,3,"<a href=\"Kernel.php.html#83\">App\\Console\\Kernel::schedule<\/a>"],[100,1,"<a href=\"Kernel.php.html#116\">App\\Console\\Kernel::commands<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>

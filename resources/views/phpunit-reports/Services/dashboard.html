@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/app/Services</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../_css/bootstrap.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../_css/nv.d3.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../_css/style.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../index.html">/var/www/app</a></li>
+         <li class="breadcrumb-item"><a href="index.html">Services</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="AccessVerifier/Verifiers/OnboardingDenieder.php.html#29">App\Services\AccessVerifier\Verifiers\OnboardingDenieder</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/Panel/GloballyRouteAccessor.php.html#24">App\Services\AccessVerifier\Verifiers\Panel\GloballyRouteAccessor</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/Panel/OfficialAccessVerifier.php.html#27">App\Services\AccessVerifier\Verifiers\Panel\OfficialAccessVerifier</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/Panel/UserAccessVerifier.php.html#25">App\Services\AccessVerifier\Verifiers\Panel\UserAccessVerifier</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/UnverifiedEmailDenieder.php.html#25">App\Services\AccessVerifier\Verifiers\UnverifiedEmailDenieder</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/UnverifiedMobileDenieder.php.html#25">App\Services\AccessVerifier\Verifiers\UnverifiedMobileDenieder</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Cache/CacheUpdater.php.html#22">App\Services\Cache\CacheUpdater</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Cache/CacheValueUpdater.php.html#23">App\Services\Cache\CacheValueUpdater</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Crypto/CryptoManager.php.html#8">App\Services\Crypto\CryptoManager</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DatabaseActivator.php.html#28">App\Services\DatabaseActivator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FetchBusinessEventService.php.html#10">App\Services\FetchBusinessEventService</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FetchEntitiesMapService.php.html#11">App\Services\FetchEntitiesMapService</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SafeExecution/LockManager.php.html#7">App\Services\SafeExecution\LockManager</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SafeExecution/SafeCommand.php.html#9">App\Services\SafeExecution\SafeCommand</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SafeExecution/SafeExecutionService.php.html#8">App\Services\SafeExecution\SafeExecutionService</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Stats/StatService.php.html#10">App\Services\Stats\StatService</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Tax.php.html#20">App\Services\Tax</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Cache/CollectCacheModel.php.html#25">App\Services\Cache\CollectCacheModel</a></td><td class="text-right">5%</td></tr>
+       <tr><td><a href="EventsMapService.php.html#9">App\Services\EventsMapService</a></td><td class="text-right">8%</td></tr>
+       <tr><td><a href="EntitiesMapService.php.html#9">App\Services\EntitiesMapService</a></td><td class="text-right">13%</td></tr>
+       <tr><td><a href="Cache/CacheKeyProcessor.php.html#7">App\Services\Cache\CacheKeyProcessor</a></td><td class="text-right">20%</td></tr>
+       <tr><td><a href="AccessVerifier/AccessManager.php.html#31">App\Services\AccessVerifier\AccessManager</a></td><td class="text-right">47%</td></tr>
+       <tr><td><a href="HashId/HashIdAdapter.php.html#8">App\Services\HashId\HashIdAdapter</a></td><td class="text-right">50%</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/Api/GloballyRouteAccessor.php.html#24">App\Services\AccessVerifier\Verifiers\Api\GloballyRouteAccessor</a></td><td class="text-right">66%</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/GuestUserDenieder.php.html#25">App\Services\AccessVerifier\Verifiers\GuestUserDenieder</a></td><td class="text-right">75%</td></tr>
+       <tr><td><a href="Cache/RelatedEntitiesProcessor.php.html#7">App\Services\Cache\RelatedEntitiesProcessor</a></td><td class="text-right">75%</td></tr>
+       <tr><td><a href="Cache/EloquentEventCacheManager.php.html#23">App\Services\Cache\EloquentEventCacheManager</a></td><td class="text-right">77%</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/Api/ShieldManagementRoutes.php.html#26">App\Services\AccessVerifier\Verifiers\Api\ShieldManagementRoutes</a></td><td class="text-right">83%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Cache/CollectCacheModel.php.html#25">App\Services\Cache\CollectCacheModel</a></td><td class="text-right">1531</td></tr>
+       <tr><td><a href="EntitiesMapService.php.html#9">App\Services\EntitiesMapService</a></td><td class="text-right">503</td></tr>
+       <tr><td><a href="FetchEntitiesMapService.php.html#11">App\Services\FetchEntitiesMapService</a></td><td class="text-right">240</td></tr>
+       <tr><td><a href="EventsMapService.php.html#9">App\Services\EventsMapService</a></td><td class="text-right">237</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/OnboardingDenieder.php.html#29">App\Services\AccessVerifier\Verifiers\OnboardingDenieder</a></td><td class="text-right">182</td></tr>
+       <tr><td><a href="DatabaseActivator.php.html#28">App\Services\DatabaseActivator</a></td><td class="text-right">182</td></tr>
+       <tr><td><a href="FetchBusinessEventService.php.html#10">App\Services\FetchBusinessEventService</a></td><td class="text-right">132</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/Panel/OfficialAccessVerifier.php.html#27">App\Services\AccessVerifier\Verifiers\Panel\OfficialAccessVerifier</a></td><td class="text-right">56</td></tr>
+       <tr><td><a href="Cache/CacheUpdater.php.html#22">App\Services\Cache\CacheUpdater</a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="Stats/StatService.php.html#10">App\Services\Stats\StatService</a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/Panel/UserAccessVerifier.php.html#25">App\Services\AccessVerifier\Verifiers\Panel\UserAccessVerifier</a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="SafeExecution/SafeExecutionService.php.html#8">App\Services\SafeExecution\SafeExecutionService</a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Cache/CacheKeyProcessor.php.html#7">App\Services\Cache\CacheKeyProcessor</a></td><td class="text-right">24</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/UnverifiedEmailDenieder.php.html#25">App\Services\AccessVerifier\Verifiers\UnverifiedEmailDenieder</a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/UnverifiedMobileDenieder.php.html#25">App\Services\AccessVerifier\Verifiers\UnverifiedMobileDenieder</a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Cache/CacheValueUpdater.php.html#23">App\Services\Cache\CacheValueUpdater</a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/Panel/GloballyRouteAccessor.php.html#24">App\Services\AccessVerifier\Verifiers\Panel\GloballyRouteAccessor</a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="AccessVerifier/AccessManager.php.html#31">App\Services\AccessVerifier\AccessManager</a></td><td class="text-right">11</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/Api/ShieldManagementRoutes.php.html#26">App\Services\AccessVerifier\Verifiers\Api\ShieldManagementRoutes</a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Cache/RelatedEntitiesProcessor.php.html#7">App\Services\Cache\RelatedEntitiesProcessor</a></td><td class="text-right">5</td></tr>
+       <tr><td><a href="Cache/EloquentEventCacheManager.php.html#23">App\Services\Cache\EloquentEventCacheManager</a></td><td class="text-right">5</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/GuestUserDenieder.php.html#25">App\Services\AccessVerifier\Verifiers\GuestUserDenieder</a></td><td class="text-right">3</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/Api/GloballyRouteAccessor.php.html#24">App\Services\AccessVerifier\Verifiers\Api\GloballyRouteAccessor</a></td><td class="text-right">2</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="AccessVerifier/AccessManager.php.html#42"><abbr title="App\Services\AccessVerifier\AccessManager::webVerifier">webVerifier</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/OnboardingDenieder.php.html#31"><abbr title="App\Services\AccessVerifier\Verifiers\OnboardingDenieder::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/OnboardingDenieder.php.html#36"><abbr title="App\Services\AccessVerifier\Verifiers\OnboardingDenieder::verify">verify</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/OnboardingDenieder.php.html#74"><abbr title="App\Services\AccessVerifier\Verifiers\OnboardingDenieder::needsMobileVerification">needsMobileVerification</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/OnboardingDenieder.php.html#80"><abbr title="App\Services\AccessVerifier\Verifiers\OnboardingDenieder::needsEmailVerification">needsEmailVerification</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/Panel/GloballyRouteAccessor.php.html#57"><abbr title="App\Services\AccessVerifier\Verifiers\Panel\GloballyRouteAccessor::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/Panel/GloballyRouteAccessor.php.html#64"><abbr title="App\Services\AccessVerifier\Verifiers\Panel\GloballyRouteAccessor::verify">verify</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/Panel/OfficialAccessVerifier.php.html#29"><abbr title="App\Services\AccessVerifier\Verifiers\Panel\OfficialAccessVerifier::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/Panel/OfficialAccessVerifier.php.html#34"><abbr title="App\Services\AccessVerifier\Verifiers\Panel\OfficialAccessVerifier::verify">verify</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/Panel/OfficialAccessVerifier.php.html#45"><abbr title="App\Services\AccessVerifier\Verifiers\Panel\OfficialAccessVerifier::isUserAnOfficialUser">isUserAnOfficialUser</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/Panel/UserAccessVerifier.php.html#68"><abbr title="App\Services\AccessVerifier\Verifiers\Panel\UserAccessVerifier::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/Panel/UserAccessVerifier.php.html#73"><abbr title="App\Services\AccessVerifier\Verifiers\Panel\UserAccessVerifier::verify">verify</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/UnverifiedEmailDenieder.php.html#27"><abbr title="App\Services\AccessVerifier\Verifiers\UnverifiedEmailDenieder::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/UnverifiedEmailDenieder.php.html#32"><abbr title="App\Services\AccessVerifier\Verifiers\UnverifiedEmailDenieder::verify">verify</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/UnverifiedMobileDenieder.php.html#27"><abbr title="App\Services\AccessVerifier\Verifiers\UnverifiedMobileDenieder::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/UnverifiedMobileDenieder.php.html#32"><abbr title="App\Services\AccessVerifier\Verifiers\UnverifiedMobileDenieder::verify">verify</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Cache/CacheHandlerBuilder.php.html#64"><abbr title="App\Services\Cache\CacheHandlerBuilder::getHostModelID">getHostModelID</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Cache/CacheKeyProcessor.php.html#14"><abbr title="App\Services\Cache\CacheKeyProcessor::process">process</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Cache/CacheUpdater.php.html#24"><abbr title="App\Services\Cache\CacheUpdater::updateCaches">updateCaches</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Cache/CacheUpdater.php.html#36"><abbr title="App\Services\Cache\CacheUpdater::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Cache/CacheUpdater.php.html#52"><abbr title="App\Services\Cache\CacheUpdater::sanitizeData">sanitizeData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Cache/CacheValueUpdater.php.html#25"><abbr title="App\Services\Cache\CacheValueUpdater::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Cache/CollectCacheModel.php.html#31"><abbr title="App\Services\Cache\CollectCacheModel::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Cache/CollectCacheModel.php.html#45"><abbr title="App\Services\Cache\CollectCacheModel::getAllModelListen">getAllModelListen</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Cache/CollectCacheModel.php.html#59"><abbr title="App\Services\Cache\CollectCacheModel::getCacheKey">getCacheKey</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Cache/CollectCacheModel.php.html#68"><abbr title="App\Services\Cache\CollectCacheModel::initializeEventMaps">initializeEventMaps</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Cache/CollectCacheModel.php.html#83"><abbr title="App\Services\Cache\CollectCacheModel::loadFromCache">loadFromCache</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Cache/CollectCacheModel.php.html#101"><abbr title="App\Services\Cache\CollectCacheModel::buildAndCacheEventMaps">buildAndCacheEventMaps</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Cache/CollectCacheModel.php.html#126"><abbr title="App\Services\Cache\CollectCacheModel::processEntity">processEntity</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Cache/CollectCacheModel.php.html#140"><abbr title="App\Services\Cache\CollectCacheModel::isValidCacheableEntity">isValidCacheableEntity</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Cache/CollectCacheModel.php.html#155"><abbr title="App\Services\Cache\CollectCacheModel::getEntityClass">getEntityClass</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Cache/CollectCacheModel.php.html#168"><abbr title="App\Services\Cache\CollectCacheModel::validateCacheKey">validateCacheKey</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Cache/CollectCacheModel.php.html#179"><abbr title="App\Services\Cache\CollectCacheModel::updateEventMap">updateEventMap</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Cache/CollectCacheModel.php.html#192"><abbr title="App\Services\Cache\CollectCacheModel::cacheEventMaps">cacheEventMaps</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Crypto/CryptoManager.php.html#13"><abbr title="App\Services\Crypto\CryptoManager::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Crypto/CryptoManager.php.html#22"><abbr title="App\Services\Crypto\CryptoManager::encrypt">encrypt</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Crypto/CryptoManager.php.html#33"><abbr title="App\Services\Crypto\CryptoManager::decrypt">decrypt</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Crypto/CryptoManager.php.html#44"><abbr title="App\Services\Crypto\CryptoManager::getAESMethodKeyIv">getAESMethodKeyIv</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DatabaseActivator.php.html#40"><abbr title="App\Services\DatabaseActivator::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DatabaseActivator.php.html#49"><abbr title="App\Services\DatabaseActivator::reset">reset</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DatabaseActivator.php.html#59"><abbr title="App\Services\DatabaseActivator::enable">enable</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DatabaseActivator.php.html#64"><abbr title="App\Services\DatabaseActivator::disable">disable</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DatabaseActivator.php.html#69"><abbr title="App\Services\DatabaseActivator::hasStatus">hasStatus</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DatabaseActivator.php.html#76"><abbr title="App\Services\DatabaseActivator::setActive">setActive</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DatabaseActivator.php.html#81"><abbr title="App\Services\DatabaseActivator::setActiveByName">setActiveByName</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DatabaseActivator.php.html#93"><abbr title="App\Services\DatabaseActivator::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DatabaseActivator.php.html#102"><abbr title="App\Services\DatabaseActivator::config">config</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DatabaseActivator.php.html#107"><abbr title="App\Services\DatabaseActivator::flushCache">flushCache</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DatabaseActivator.php.html#115"><abbr title="App\Services\DatabaseActivator::getModuleStatuses">getModuleStatuses</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EntitiesMapService.php.html#15"><abbr title="App\Services\EntitiesMapService::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EntitiesMapService.php.html#24"><abbr title="App\Services\EntitiesMapService::__clone">__clone</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EntitiesMapService.php.html#28"><abbr title="App\Services\EntitiesMapService::__wakeup">__wakeup</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EntitiesMapService.php.html#56"><abbr title="App\Services\EntitiesMapService::allTableName">allTableName</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EntitiesMapService.php.html#63"><abbr title="App\Services\EntitiesMapService::getNamespaceModel">getNamespaceModel</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EntitiesMapService.php.html#77"><abbr title="App\Services\EntitiesMapService::getEntity">getEntity</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EntitiesMapService.php.html#96"><abbr title="App\Services\EntitiesMapService::setMap">setMap</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EntitiesMapService.php.html#121"><abbr title="App\Services\EntitiesMapService::removeCached">removeCached</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EntitiesMapService.php.html#131"><abbr title="App\Services\EntitiesMapService::reset">reset</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EntitiesMapService.php.html#142"><abbr title="App\Services\EntitiesMapService::getCachedMapPath">getCachedMapPath</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EventsMapService.php.html#15"><abbr title="App\Services\EventsMapService::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EventsMapService.php.html#25"><abbr title="App\Services\EventsMapService::__clone">__clone</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EventsMapService.php.html#29"><abbr title="App\Services\EventsMapService::__wakeup">__wakeup</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EventsMapService.php.html#53"><abbr title="App\Services\EventsMapService::setMap">setMap</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EventsMapService.php.html#75"><abbr title="App\Services\EventsMapService::removeCached">removeCached</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EventsMapService.php.html#85"><abbr title="App\Services\EventsMapService::reset">reset</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EventsMapService.php.html#96"><abbr title="App\Services\EventsMapService::getCachedMapPath">getCachedMapPath</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FetchBusinessEventService.php.html#12"><abbr title="App\Services\FetchBusinessEventService::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FetchBusinessEventService.php.html#32"><abbr title="App\Services\FetchBusinessEventService::getNamespace">getNamespace</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FetchBusinessEventService.php.html#43"><abbr title="App\Services\FetchBusinessEventService::isValidEvent">isValidEvent</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FetchBusinessEventService.php.html#51"><abbr title="App\Services\FetchBusinessEventService::ignoreList">ignoreList</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FetchEntitiesMapService.php.html#13"><abbr title="App\Services\FetchEntitiesMapService::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FetchEntitiesMapService.php.html#34"><abbr title="App\Services\FetchEntitiesMapService::isInvalidModel">isInvalidModel</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FetchEntitiesMapService.php.html#48"><abbr title="App\Services\FetchEntitiesMapService::ignoreList">ignoreList</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FetchEntitiesMapService.php.html#56"><abbr title="App\Services\FetchEntitiesMapService::getNamespace">getNamespace</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FetchEntitiesMapService.php.html#67"><abbr title="App\Services\FetchEntitiesMapService::getInfoEntity">getInfoEntity</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashId/HashIdAdapter.php.html#22"><abbr title="App\Services\HashId\HashIdAdapter::decode">decode</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HashId/HashIdAdapter.php.html#27"><abbr title="App\Services\HashId\HashIdAdapter::singleDecode">singleDecode</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SafeExecution/LockManager.php.html#9"><abbr title="App\Services\SafeExecution\LockManager::acquireLock">acquireLock</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SafeExecution/LockManager.php.html#14"><abbr title="App\Services\SafeExecution\LockManager::releaseLock">releaseLock</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SafeExecution/SafeCommand.php.html#11"><abbr title="App\Services\SafeExecution\SafeCommand::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SafeExecution/SafeCommand.php.html#17"><abbr title="App\Services\SafeExecution\SafeCommand::execute">execute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SafeExecution/SafeCommand.php.html#27"><abbr title="App\Services\SafeExecution\SafeCommand::run">run</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SafeExecution/SafeExecutionService.php.html#10"><abbr title="App\Services\SafeExecution\SafeExecutionService::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SafeExecution/SafeExecutionService.php.html#15"><abbr title="App\Services\SafeExecution\SafeExecutionService::execute">execute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SafeExecution/SafeExecutionService.php.html#33"><abbr title="App\Services\SafeExecution\SafeExecutionService::getTaskName">getTaskName</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Stats/StatService.php.html#12"><abbr title="App\Services\Stats\StatService::getStats">getStats</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Stats/StatService.php.html#29"><abbr title="App\Services\Stats\StatService::loadModules">loadModules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Stats/StatService.php.html#44"><abbr title="App\Services\Stats\StatService::getStatsData">getStatsData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Tax.php.html#22"><abbr title="App\Services\Tax::getTaxRate">getTaxRate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Tax.php.html#27"><abbr title="App\Services\Tax::getVat">getVat</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Tax.php.html#32"><abbr title="App\Services\Tax::getAmountVat">getAmountVat</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EventsMapService.php.html#34"><abbr title="App\Services\EventsMapService::getInstance">getInstance</abbr></a></td><td class="text-right">28%</td></tr>
+       <tr><td><a href="EntitiesMapService.php.html#33"><abbr title="App\Services\EntitiesMapService::getInstance">getInstance</abbr></a></td><td class="text-right">50%</td></tr>
+       <tr><td><a href="AccessVerifier/AccessManager.php.html#33"><abbr title="App\Services\AccessVerifier\AccessManager::verify">verify</abbr></a></td><td class="text-right">66%</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/Api/GloballyRouteAccessor.php.html#64"><abbr title="App\Services\AccessVerifier\Verifiers\Api\GloballyRouteAccessor::verify">verify</abbr></a></td><td class="text-right">66%</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/GuestUserDenieder.php.html#32"><abbr title="App\Services\AccessVerifier\Verifiers\GuestUserDenieder::verify">verify</abbr></a></td><td class="text-right">66%</td></tr>
+       <tr><td><a href="Cache/CollectCacheModel.php.html#36"><abbr title="App\Services\Cache\CollectCacheModel::getInstance">getInstance</abbr></a></td><td class="text-right">66%</td></tr>
+       <tr><td><a href="Cache/CollectCacheModel.php.html#50"><abbr title="App\Services\Cache\CollectCacheModel::getModelListen">getModelListen</abbr></a></td><td class="text-right">66%</td></tr>
+       <tr><td><a href="Cache/EloquentEventCacheManager.php.html#32"><abbr title="App\Services\Cache\EloquentEventCacheManager::handle">handle</abbr></a></td><td class="text-right">71%</td></tr>
+       <tr><td><a href="Cache/RelatedEntitiesProcessor.php.html#14"><abbr title="App\Services\Cache\RelatedEntitiesProcessor::process">process</abbr></a></td><td class="text-right">71%</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/Api/ShieldManagementRoutes.php.html#33"><abbr title="App\Services\AccessVerifier\Verifiers\Api\ShieldManagementRoutes::verify">verify</abbr></a></td><td class="text-right">75%</td></tr>
+       <tr><td><a href="EntitiesMapService.php.html#44"><abbr title="App\Services\EntitiesMapService::enforceMorphMap">enforceMorphMap</abbr></a></td><td class="text-right">80%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="AccessVerifier/Verifiers/OnboardingDenieder.php.html#36"><abbr title="App\Services\AccessVerifier\Verifiers\OnboardingDenieder::verify">verify</abbr></a></td><td class="text-right">72</td></tr>
+       <tr><td><a href="FetchEntitiesMapService.php.html#34"><abbr title="App\Services\FetchEntitiesMapService::isInvalidModel">isInvalidModel</abbr></a></td><td class="text-right">56</td></tr>
+       <tr><td><a href="Cache/CollectCacheModel.php.html#101"><abbr title="App\Services\Cache\CollectCacheModel::buildAndCacheEventMaps">buildAndCacheEventMaps</abbr></a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="Cache/CacheKeyProcessor.php.html#14"><abbr title="App\Services\Cache\CacheKeyProcessor::process">process</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Cache/CollectCacheModel.php.html#140"><abbr title="App\Services\Cache\CollectCacheModel::isValidCacheableEntity">isValidCacheableEntity</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="FetchBusinessEventService.php.html#12"><abbr title="App\Services\FetchBusinessEventService::handle">handle</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="FetchEntitiesMapService.php.html#13"><abbr title="App\Services\FetchEntitiesMapService::handle">handle</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/Panel/UserAccessVerifier.php.html#73"><abbr title="App\Services\AccessVerifier\Verifiers\Panel\UserAccessVerifier::verify">verify</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Cache/CacheValueUpdater.php.html#25"><abbr title="App\Services\Cache\CacheValueUpdater::update">update</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Cache/CollectCacheModel.php.html#68"><abbr title="App\Services\Cache\CollectCacheModel::initializeEventMaps">initializeEventMaps</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Cache/CollectCacheModel.php.html#155"><abbr title="App\Services\Cache\CollectCacheModel::getEntityClass">getEntityClass</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Cache/CollectCacheModel.php.html#168"><abbr title="App\Services\Cache\CollectCacheModel::validateCacheKey">validateCacheKey</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="EntitiesMapService.php.html#77"><abbr title="App\Services\EntitiesMapService::getEntity">getEntity</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="EntitiesMapService.php.html#96"><abbr title="App\Services\EntitiesMapService::setMap">setMap</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="EventsMapService.php.html#53"><abbr title="App\Services\EventsMapService::setMap">setMap</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="FetchBusinessEventService.php.html#43"><abbr title="App\Services\FetchBusinessEventService::isValidEvent">isValidEvent</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/Panel/OfficialAccessVerifier.php.html#34"><abbr title="App\Services\AccessVerifier\Verifiers\Panel\OfficialAccessVerifier::verify">verify</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/Panel/OfficialAccessVerifier.php.html#45"><abbr title="App\Services\AccessVerifier\Verifiers\Panel\OfficialAccessVerifier::isUserAnOfficialUser">isUserAnOfficialUser</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/UnverifiedEmailDenieder.php.html#32"><abbr title="App\Services\AccessVerifier\Verifiers\UnverifiedEmailDenieder::verify">verify</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/UnverifiedMobileDenieder.php.html#32"><abbr title="App\Services\AccessVerifier\Verifiers\UnverifiedMobileDenieder::verify">verify</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Cache/CacheUpdater.php.html#24"><abbr title="App\Services\Cache\CacheUpdater::updateCaches">updateCaches</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Cache/CollectCacheModel.php.html#83"><abbr title="App\Services\Cache\CollectCacheModel::loadFromCache">loadFromCache</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Cache/CollectCacheModel.php.html#126"><abbr title="App\Services\Cache\CollectCacheModel::processEntity">processEntity</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Cache/CollectCacheModel.php.html#179"><abbr title="App\Services\Cache\CollectCacheModel::updateEventMap">updateEventMap</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="EntitiesMapService.php.html#63"><abbr title="App\Services\EntitiesMapService::getNamespaceModel">getNamespaceModel</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="EventsMapService.php.html#34"><abbr title="App\Services\EventsMapService::getInstance">getInstance</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/OnboardingDenieder.php.html#74"><abbr title="App\Services\AccessVerifier\Verifiers\OnboardingDenieder::needsMobileVerification">needsMobileVerification</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/OnboardingDenieder.php.html#80"><abbr title="App\Services\AccessVerifier\Verifiers\OnboardingDenieder::needsEmailVerification">needsEmailVerification</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/Panel/GloballyRouteAccessor.php.html#64"><abbr title="App\Services\AccessVerifier\Verifiers\Panel\GloballyRouteAccessor::verify">verify</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Cache/CacheUpdater.php.html#36"><abbr title="App\Services\Cache\CacheUpdater::update">update</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Cache/CollectCacheModel.php.html#59"><abbr title="App\Services\Cache\CollectCacheModel::getCacheKey">getCacheKey</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Cache/CollectCacheModel.php.html#192"><abbr title="App\Services\Cache\CollectCacheModel::cacheEventMaps">cacheEventMaps</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="DatabaseActivator.php.html#69"><abbr title="App\Services\DatabaseActivator::hasStatus">hasStatus</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="DatabaseActivator.php.html#115"><abbr title="App\Services\DatabaseActivator::getModuleStatuses">getModuleStatuses</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="EntitiesMapService.php.html#15"><abbr title="App\Services\EntitiesMapService::__construct">__construct</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="EntitiesMapService.php.html#121"><abbr title="App\Services\EntitiesMapService::removeCached">removeCached</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="EntitiesMapService.php.html#131"><abbr title="App\Services\EntitiesMapService::reset">reset</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="EventsMapService.php.html#15"><abbr title="App\Services\EventsMapService::__construct">__construct</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="EventsMapService.php.html#75"><abbr title="App\Services\EventsMapService::removeCached">removeCached</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="EventsMapService.php.html#85"><abbr title="App\Services\EventsMapService::reset">reset</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="SafeExecution/SafeExecutionService.php.html#15"><abbr title="App\Services\SafeExecution\SafeExecutionService::execute">execute</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="SafeExecution/SafeExecutionService.php.html#33"><abbr title="App\Services\SafeExecution\SafeExecutionService::getTaskName">getTaskName</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Stats/StatService.php.html#12"><abbr title="App\Services\Stats\StatService::getStats">getStats</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Stats/StatService.php.html#29"><abbr title="App\Services\Stats\StatService::loadModules">loadModules</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Stats/StatService.php.html#44"><abbr title="App\Services\Stats\StatService::getStatsData">getStatsData</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Cache/RelatedEntitiesProcessor.php.html#14"><abbr title="App\Services\Cache\RelatedEntitiesProcessor::process">process</abbr></a></td><td class="text-right">4</td></tr>
+       <tr><td><a href="EntitiesMapService.php.html#33"><abbr title="App\Services\EntitiesMapService::getInstance">getInstance</abbr></a></td><td class="text-right">4</td></tr>
+       <tr><td><a href="Cache/EloquentEventCacheManager.php.html#32"><abbr title="App\Services\Cache\EloquentEventCacheManager::handle">handle</abbr></a></td><td class="text-right">3</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/Api/ShieldManagementRoutes.php.html#33"><abbr title="App\Services\AccessVerifier\Verifiers\Api\ShieldManagementRoutes::verify">verify</abbr></a></td><td class="text-right">3</td></tr>
+       <tr><td><a href="AccessVerifier/AccessManager.php.html#33"><abbr title="App\Services\AccessVerifier\AccessManager::verify">verify</abbr></a></td><td class="text-right">2</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/Api/GloballyRouteAccessor.php.html#64"><abbr title="App\Services\AccessVerifier\Verifiers\Api\GloballyRouteAccessor::verify">verify</abbr></a></td><td class="text-right">2</td></tr>
+       <tr><td><a href="AccessVerifier/Verifiers/GuestUserDenieder.php.html#32"><abbr title="App\Services\AccessVerifier\Verifiers\GuestUserDenieder::verify">verify</abbr></a></td><td class="text-right">2</td></tr>
+       <tr><td><a href="Cache/CollectCacheModel.php.html#36"><abbr title="App\Services\Cache\CollectCacheModel::getInstance">getInstance</abbr></a></td><td class="text-right">2</td></tr>
+       <tr><td><a href="Cache/CollectCacheModel.php.html#50"><abbr title="App\Services\Cache\CollectCacheModel::getModelListen">getModelListen</abbr></a></td><td class="text-right">2</td></tr>
+       <tr><td><a href="EntitiesMapService.php.html#44"><abbr title="App\Services\EntitiesMapService::enforceMorphMap">enforceMorphMap</abbr></a></td><td class="text-right">2</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 9.2.32</a> using <a href="https://secure.php.net/" target="_top">PHP 8.1.31</a> and <a href="https://phpunit.de/">PHPUnit 9.6.22</a> at Thu Jan 2 18:35:57 +0330 2025.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../_js/jquery.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../_js/d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../_js/nv.d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([17,2,1,1,0,1,1,1,3,1,2,4], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([91,0,0,1,0,0,1,5,3,1,1,24], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[91.66666666666666,3,"<a href=\"APIRoutesRateLimiter.php.html#10\">App\\Services\\APIRoutesRateLimiter<\/a>"],[47.61904761904761,6,"<a href=\"AccessVerifier\/AccessManager.php.html#31\">App\\Services\\AccessVerifier\\AccessManager<\/a>"],[100,5,"<a href=\"AccessVerifier\/Contracts\/BaseVerifier.php.html#23\">App\\Services\\AccessVerifier\\Contracts\\BaseVerifier<\/a>"],[66.66666666666666,2,"<a href=\"AccessVerifier\/Verifiers\/Api\/GloballyRouteAccessor.php.html#24\">App\\Services\\AccessVerifier\\Verifiers\\Api\\GloballyRouteAccessor<\/a>"],[83.33333333333334,6,"<a href=\"AccessVerifier\/Verifiers\/Api\/ShieldManagementRoutes.php.html#26\">App\\Services\\AccessVerifier\\Verifiers\\Api\\ShieldManagementRoutes<\/a>"],[75,3,"<a href=\"AccessVerifier\/Verifiers\/GuestUserDenieder.php.html#25\">App\\Services\\AccessVerifier\\Verifiers\\GuestUserDenieder<\/a>"],[0,13,"<a href=\"AccessVerifier\/Verifiers\/OnboardingDenieder.php.html#29\">App\\Services\\AccessVerifier\\Verifiers\\OnboardingDenieder<\/a>"],[0,3,"<a href=\"AccessVerifier\/Verifiers\/Panel\/GloballyRouteAccessor.php.html#24\">App\\Services\\AccessVerifier\\Verifiers\\Panel\\GloballyRouteAccessor<\/a>"],[0,7,"<a href=\"AccessVerifier\/Verifiers\/Panel\/OfficialAccessVerifier.php.html#27\">App\\Services\\AccessVerifier\\Verifiers\\Panel\\OfficialAccessVerifier<\/a>"],[0,5,"<a href=\"AccessVerifier\/Verifiers\/Panel\/UserAccessVerifier.php.html#25\">App\\Services\\AccessVerifier\\Verifiers\\Panel\\UserAccessVerifier<\/a>"],[100,3,"<a href=\"AccessVerifier\/Verifiers\/RequestMethodAccessor.php.html#24\">App\\Services\\AccessVerifier\\Verifiers\\RequestMethodAccessor<\/a>"],[0,4,"<a href=\"AccessVerifier\/Verifiers\/UnverifiedEmailDenieder.php.html#25\">App\\Services\\AccessVerifier\\Verifiers\\UnverifiedEmailDenieder<\/a>"],[0,4,"<a href=\"AccessVerifier\/Verifiers\/UnverifiedMobileDenieder.php.html#25\">App\\Services\\AccessVerifier\\Verifiers\\UnverifiedMobileDenieder<\/a>"],[94.73684210526315,5,"<a href=\"Cache\/CacheHandlerBuilder.php.html#22\">App\\Services\\Cache\\CacheHandlerBuilder<\/a>"],[20,6,"<a href=\"Cache\/CacheKeyProcessor.php.html#7\">App\\Services\\Cache\\CacheKeyProcessor<\/a>"],[0,6,"<a href=\"Cache\/CacheUpdater.php.html#22\">App\\Services\\Cache\\CacheUpdater<\/a>"],[0,4,"<a href=\"Cache\/CacheValueUpdater.php.html#23\">App\\Services\\Cache\\CacheValueUpdater<\/a>"],[5.47945205479452,42,"<a href=\"Cache\/CollectCacheModel.php.html#25\">App\\Services\\Cache\\CollectCacheModel<\/a>"],[77.77777777777779,5,"<a href=\"Cache\/EloquentEventCacheManager.php.html#23\">App\\Services\\Cache\\EloquentEventCacheManager<\/a>"],[75,5,"<a href=\"Cache\/RelatedEntitiesProcessor.php.html#7\">App\\Services\\Cache\\RelatedEntitiesProcessor<\/a>"],[0,4,"<a href=\"Crypto\/CryptoManager.php.html#8\">App\\Services\\Crypto\\CryptoManager<\/a>"],[100,1,"<a href=\"Crypto\/CryptoServiceProvider.php.html#8\">App\\Services\\Crypto\\CryptoServiceProvider<\/a>"],[0,13,"<a href=\"DatabaseActivator.php.html#28\">App\\Services\\DatabaseActivator<\/a>"],[13.20754716981132,27,"<a href=\"EntitiesMapService.php.html#9\">App\\Services\\EntitiesMapService<\/a>"],[8.571428571428571,17,"<a href=\"EventsMapService.php.html#9\">App\\Services\\EventsMapService<\/a>"],[0,11,"<a href=\"FetchBusinessEventService.php.html#10\">App\\Services\\FetchBusinessEventService<\/a>"],[0,15,"<a href=\"FetchEntitiesMapService.php.html#11\">App\\Services\\FetchEntitiesMapService<\/a>"],[50,4,"<a href=\"HashId\/HashIdAdapter.php.html#8\">App\\Services\\HashId\\HashIdAdapter<\/a>"],[100,1,"<a href=\"HashId\/HashIdServiceProvider.php.html#8\">App\\Services\\HashId\\HashIdServiceProvider<\/a>"],[0,2,"<a href=\"SafeExecution\/LockManager.php.html#7\">App\\Services\\SafeExecution\\LockManager<\/a>"],[0,3,"<a href=\"SafeExecution\/SafeCommand.php.html#9\">App\\Services\\SafeExecution\\SafeCommand<\/a>"],[0,5,"<a href=\"SafeExecution\/SafeExecutionService.php.html#8\">App\\Services\\SafeExecution\\SafeExecutionService<\/a>"],[0,6,"<a href=\"Stats\/StatService.php.html#10\">App\\Services\\Stats\\StatService<\/a>"],[0,3,"<a href=\"Tax.php.html#20\">App\\Services\\Tax<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[91.66666666666666,3,"<a href=\"APIRoutesRateLimiter.php.html#12\">App\\Services\\APIRoutesRateLimiter::configure<\/a>"],[66.66666666666666,2,"<a href=\"AccessVerifier\/AccessManager.php.html#33\">App\\Services\\AccessVerifier\\AccessManager::verify<\/a>"],[0,1,"<a href=\"AccessVerifier\/AccessManager.php.html#42\">App\\Services\\AccessVerifier\\AccessManager::webVerifier<\/a>"],[100,1,"<a href=\"AccessVerifier\/AccessManager.php.html#57\">App\\Services\\AccessVerifier\\AccessManager::apiVerifier<\/a>"],[100,2,"<a href=\"AccessVerifier\/AccessManager.php.html#69\">App\\Services\\AccessVerifier\\AccessManager::isRequestFromApi<\/a>"],[100,1,"<a href=\"AccessVerifier\/Contracts\/BaseVerifier.php.html#27\">App\\Services\\AccessVerifier\\Contracts\\BaseVerifier::setNext<\/a>"],[100,2,"<a href=\"AccessVerifier\/Contracts\/BaseVerifier.php.html#34\">App\\Services\\AccessVerifier\\Contracts\\BaseVerifier::next<\/a>"],[100,2,"<a href=\"AccessVerifier\/Contracts\/BaseVerifier.php.html#43\">App\\Services\\AccessVerifier\\Contracts\\BaseVerifier::isRequestIn<\/a>"],[66.66666666666666,2,"<a href=\"AccessVerifier\/Verifiers\/Api\/GloballyRouteAccessor.php.html#64\">App\\Services\\AccessVerifier\\Verifiers\\Api\\GloballyRouteAccessor::verify<\/a>"],[100,1,"<a href=\"AccessVerifier\/Verifiers\/Api\/ShieldManagementRoutes.php.html#28\">App\\Services\\AccessVerifier\\Verifiers\\Api\\ShieldManagementRoutes::__construct<\/a>"],[75,3,"<a href=\"AccessVerifier\/Verifiers\/Api\/ShieldManagementRoutes.php.html#33\">App\\Services\\AccessVerifier\\Verifiers\\Api\\ShieldManagementRoutes::verify<\/a>"],[100,2,"<a href=\"AccessVerifier\/Verifiers\/Api\/ShieldManagementRoutes.php.html#45\">App\\Services\\AccessVerifier\\Verifiers\\Api\\ShieldManagementRoutes::isManagementRoute<\/a>"],[100,1,"<a href=\"AccessVerifier\/Verifiers\/GuestUserDenieder.php.html#27\">App\\Services\\AccessVerifier\\Verifiers\\GuestUserDenieder::__construct<\/a>"],[66.66666666666666,2,"<a href=\"AccessVerifier\/Verifiers\/GuestUserDenieder.php.html#32\">App\\Services\\AccessVerifier\\Verifiers\\GuestUserDenieder::verify<\/a>"],[0,1,"<a href=\"AccessVerifier\/Verifiers\/OnboardingDenieder.php.html#31\">App\\Services\\AccessVerifier\\Verifiers\\OnboardingDenieder::__construct<\/a>"],[0,8,"<a href=\"AccessVerifier\/Verifiers\/OnboardingDenieder.php.html#36\">App\\Services\\AccessVerifier\\Verifiers\\OnboardingDenieder::verify<\/a>"],[0,2,"<a href=\"AccessVerifier\/Verifiers\/OnboardingDenieder.php.html#74\">App\\Services\\AccessVerifier\\Verifiers\\OnboardingDenieder::needsMobileVerification<\/a>"],[0,2,"<a href=\"AccessVerifier\/Verifiers\/OnboardingDenieder.php.html#80\">App\\Services\\AccessVerifier\\Verifiers\\OnboardingDenieder::needsEmailVerification<\/a>"],[0,1,"<a href=\"AccessVerifier\/Verifiers\/Panel\/GloballyRouteAccessor.php.html#57\">App\\Services\\AccessVerifier\\Verifiers\\Panel\\GloballyRouteAccessor::__construct<\/a>"],[0,2,"<a href=\"AccessVerifier\/Verifiers\/Panel\/GloballyRouteAccessor.php.html#64\">App\\Services\\AccessVerifier\\Verifiers\\Panel\\GloballyRouteAccessor::verify<\/a>"],[0,1,"<a href=\"AccessVerifier\/Verifiers\/Panel\/OfficialAccessVerifier.php.html#29\">App\\Services\\AccessVerifier\\Verifiers\\Panel\\OfficialAccessVerifier::__construct<\/a>"],[0,3,"<a href=\"AccessVerifier\/Verifiers\/Panel\/OfficialAccessVerifier.php.html#34\">App\\Services\\AccessVerifier\\Verifiers\\Panel\\OfficialAccessVerifier::verify<\/a>"],[0,3,"<a href=\"AccessVerifier\/Verifiers\/Panel\/OfficialAccessVerifier.php.html#45\">App\\Services\\AccessVerifier\\Verifiers\\Panel\\OfficialAccessVerifier::isUserAnOfficialUser<\/a>"],[0,1,"<a href=\"AccessVerifier\/Verifiers\/Panel\/UserAccessVerifier.php.html#68\">App\\Services\\AccessVerifier\\Verifiers\\Panel\\UserAccessVerifier::__construct<\/a>"],[0,4,"<a href=\"AccessVerifier\/Verifiers\/Panel\/UserAccessVerifier.php.html#73\">App\\Services\\AccessVerifier\\Verifiers\\Panel\\UserAccessVerifier::verify<\/a>"],[100,1,"<a href=\"AccessVerifier\/Verifiers\/RequestMethodAccessor.php.html#26\">App\\Services\\AccessVerifier\\Verifiers\\RequestMethodAccessor::__construct<\/a>"],[100,2,"<a href=\"AccessVerifier\/Verifiers\/RequestMethodAccessor.php.html#31\">App\\Services\\AccessVerifier\\Verifiers\\RequestMethodAccessor::verify<\/a>"],[0,1,"<a href=\"AccessVerifier\/Verifiers\/UnverifiedEmailDenieder.php.html#27\">App\\Services\\AccessVerifier\\Verifiers\\UnverifiedEmailDenieder::__construct<\/a>"],[0,3,"<a href=\"AccessVerifier\/Verifiers\/UnverifiedEmailDenieder.php.html#32\">App\\Services\\AccessVerifier\\Verifiers\\UnverifiedEmailDenieder::verify<\/a>"],[0,1,"<a href=\"AccessVerifier\/Verifiers\/UnverifiedMobileDenieder.php.html#27\">App\\Services\\AccessVerifier\\Verifiers\\UnverifiedMobileDenieder::__construct<\/a>"],[0,3,"<a href=\"AccessVerifier\/Verifiers\/UnverifiedMobileDenieder.php.html#32\">App\\Services\\AccessVerifier\\Verifiers\\UnverifiedMobileDenieder::verify<\/a>"],[100,1,"<a href=\"Cache\/CacheHandlerBuilder.php.html#30\">App\\Services\\Cache\\CacheHandlerBuilder::makeHandler<\/a>"],[100,1,"<a href=\"Cache\/CacheHandlerBuilder.php.html#50\">App\\Services\\Cache\\CacheHandlerBuilder::call<\/a>"],[100,1,"<a href=\"Cache\/CacheHandlerBuilder.php.html#57\">App\\Services\\Cache\\CacheHandlerBuilder::cast<\/a>"],[0,1,"<a href=\"Cache\/CacheHandlerBuilder.php.html#64\">App\\Services\\Cache\\CacheHandlerBuilder::getHostModelID<\/a>"],[100,1,"<a href=\"Cache\/CacheHandlerBuilder.php.html#69\">App\\Services\\Cache\\CacheHandlerBuilder::getValue<\/a>"],[100,1,"<a href=\"Cache\/CacheKeyProcessor.php.html#9\">App\\Services\\Cache\\CacheKeyProcessor::__construct<\/a>"],[0,5,"<a href=\"Cache\/CacheKeyProcessor.php.html#14\">App\\Services\\Cache\\CacheKeyProcessor::process<\/a>"],[0,3,"<a href=\"Cache\/CacheUpdater.php.html#24\">App\\Services\\Cache\\CacheUpdater::updateCaches<\/a>"],[0,2,"<a href=\"Cache\/CacheUpdater.php.html#36\">App\\Services\\Cache\\CacheUpdater::update<\/a>"],[0,1,"<a href=\"Cache\/CacheUpdater.php.html#52\">App\\Services\\Cache\\CacheUpdater::sanitizeData<\/a>"],[0,4,"<a href=\"Cache\/CacheValueUpdater.php.html#25\">App\\Services\\Cache\\CacheValueUpdater::update<\/a>"],[0,1,"<a href=\"Cache\/CollectCacheModel.php.html#31\">App\\Services\\Cache\\CollectCacheModel::__construct<\/a>"],[66.66666666666666,2,"<a href=\"Cache\/CollectCacheModel.php.html#36\">App\\Services\\Cache\\CollectCacheModel::getInstance<\/a>"],[0,1,"<a href=\"Cache\/CollectCacheModel.php.html#45\">App\\Services\\Cache\\CollectCacheModel::getAllModelListen<\/a>"],[66.66666666666666,2,"<a href=\"Cache\/CollectCacheModel.php.html#50\">App\\Services\\Cache\\CollectCacheModel::getModelListen<\/a>"],[0,2,"<a href=\"Cache\/CollectCacheModel.php.html#59\">App\\Services\\Cache\\CollectCacheModel::getCacheKey<\/a>"],[0,4,"<a href=\"Cache\/CollectCacheModel.php.html#68\">App\\Services\\Cache\\CollectCacheModel::initializeEventMaps<\/a>"],[0,3,"<a href=\"Cache\/CollectCacheModel.php.html#83\">App\\Services\\Cache\\CollectCacheModel::loadFromCache<\/a>"],[0,6,"<a href=\"Cache\/CollectCacheModel.php.html#101\">App\\Services\\Cache\\CollectCacheModel::buildAndCacheEventMaps<\/a>"],[0,3,"<a href=\"Cache\/CollectCacheModel.php.html#126\">App\\Services\\Cache\\CollectCacheModel::processEntity<\/a>"],[0,5,"<a href=\"Cache\/CollectCacheModel.php.html#140\">App\\Services\\Cache\\CollectCacheModel::isValidCacheableEntity<\/a>"],[0,4,"<a href=\"Cache\/CollectCacheModel.php.html#155\">App\\Services\\Cache\\CollectCacheModel::getEntityClass<\/a>"],[0,4,"<a href=\"Cache\/CollectCacheModel.php.html#168\">App\\Services\\Cache\\CollectCacheModel::validateCacheKey<\/a>"],[0,3,"<a href=\"Cache\/CollectCacheModel.php.html#179\">App\\Services\\Cache\\CollectCacheModel::updateEventMap<\/a>"],[0,2,"<a href=\"Cache\/CollectCacheModel.php.html#192\">App\\Services\\Cache\\CollectCacheModel::cacheEventMaps<\/a>"],[100,1,"<a href=\"Cache\/EloquentEventCacheManager.php.html#25\">App\\Services\\Cache\\EloquentEventCacheManager::__construct<\/a>"],[71.42857142857143,3,"<a href=\"Cache\/EloquentEventCacheManager.php.html#32\">App\\Services\\Cache\\EloquentEventCacheManager::handle<\/a>"],[100,1,"<a href=\"Cache\/EloquentEventCacheManager.php.html#48\">App\\Services\\Cache\\EloquentEventCacheManager::extractEventName<\/a>"],[100,1,"<a href=\"Cache\/RelatedEntitiesProcessor.php.html#9\">App\\Services\\Cache\\RelatedEntitiesProcessor::__construct<\/a>"],[71.42857142857143,4,"<a href=\"Cache\/RelatedEntitiesProcessor.php.html#14\">App\\Services\\Cache\\RelatedEntitiesProcessor::process<\/a>"],[0,1,"<a href=\"Crypto\/CryptoManager.php.html#13\">App\\Services\\Crypto\\CryptoManager::__construct<\/a>"],[0,1,"<a href=\"Crypto\/CryptoManager.php.html#22\">App\\Services\\Crypto\\CryptoManager::encrypt<\/a>"],[0,1,"<a href=\"Crypto\/CryptoManager.php.html#33\">App\\Services\\Crypto\\CryptoManager::decrypt<\/a>"],[0,1,"<a href=\"Crypto\/CryptoManager.php.html#44\">App\\Services\\Crypto\\CryptoManager::getAESMethodKeyIv<\/a>"],[100,1,"<a href=\"Crypto\/CryptoServiceProvider.php.html#10\">App\\Services\\Crypto\\CryptoServiceProvider::register<\/a>"],[0,1,"<a href=\"DatabaseActivator.php.html#40\">App\\Services\\DatabaseActivator::__construct<\/a>"],[0,1,"<a href=\"DatabaseActivator.php.html#49\">App\\Services\\DatabaseActivator::reset<\/a>"],[0,1,"<a href=\"DatabaseActivator.php.html#59\">App\\Services\\DatabaseActivator::enable<\/a>"],[0,1,"<a href=\"DatabaseActivator.php.html#64\">App\\Services\\DatabaseActivator::disable<\/a>"],[0,2,"<a href=\"DatabaseActivator.php.html#69\">App\\Services\\DatabaseActivator::hasStatus<\/a>"],[0,1,"<a href=\"DatabaseActivator.php.html#76\">App\\Services\\DatabaseActivator::setActive<\/a>"],[0,1,"<a href=\"DatabaseActivator.php.html#81\">App\\Services\\DatabaseActivator::setActiveByName<\/a>"],[0,1,"<a href=\"DatabaseActivator.php.html#93\">App\\Services\\DatabaseActivator::delete<\/a>"],[0,1,"<a href=\"DatabaseActivator.php.html#102\">App\\Services\\DatabaseActivator::config<\/a>"],[0,1,"<a href=\"DatabaseActivator.php.html#107\">App\\Services\\DatabaseActivator::flushCache<\/a>"],[0,2,"<a href=\"DatabaseActivator.php.html#115\">App\\Services\\DatabaseActivator::getModuleStatuses<\/a>"],[0,2,"<a href=\"EntitiesMapService.php.html#15\">App\\Services\\EntitiesMapService::__construct<\/a>"],[0,1,"<a href=\"EntitiesMapService.php.html#24\">App\\Services\\EntitiesMapService::__clone<\/a>"],[0,1,"<a href=\"EntitiesMapService.php.html#28\">App\\Services\\EntitiesMapService::__wakeup<\/a>"],[50,3,"<a href=\"EntitiesMapService.php.html#33\">App\\Services\\EntitiesMapService::getInstance<\/a>"],[80,2,"<a href=\"EntitiesMapService.php.html#44\">App\\Services\\EntitiesMapService::enforceMorphMap<\/a>"],[0,1,"<a href=\"EntitiesMapService.php.html#56\">App\\Services\\EntitiesMapService::allTableName<\/a>"],[0,3,"<a href=\"EntitiesMapService.php.html#63\">App\\Services\\EntitiesMapService::getNamespaceModel<\/a>"],[0,4,"<a href=\"EntitiesMapService.php.html#77\">App\\Services\\EntitiesMapService::getEntity<\/a>"],[100,1,"<a href=\"EntitiesMapService.php.html#91\">App\\Services\\EntitiesMapService::getMap<\/a>"],[0,4,"<a href=\"EntitiesMapService.php.html#96\">App\\Services\\EntitiesMapService::setMap<\/a>"],[0,2,"<a href=\"EntitiesMapService.php.html#121\">App\\Services\\EntitiesMapService::removeCached<\/a>"],[0,2,"<a href=\"EntitiesMapService.php.html#131\">App\\Services\\EntitiesMapService::reset<\/a>"],[0,1,"<a href=\"EntitiesMapService.php.html#142\">App\\Services\\EntitiesMapService::getCachedMapPath<\/a>"],[0,2,"<a href=\"EventsMapService.php.html#15\">App\\Services\\EventsMapService::__construct<\/a>"],[0,1,"<a href=\"EventsMapService.php.html#25\">App\\Services\\EventsMapService::__clone<\/a>"],[0,1,"<a href=\"EventsMapService.php.html#29\">App\\Services\\EventsMapService::__wakeup<\/a>"],[28.57142857142857,3,"<a href=\"EventsMapService.php.html#34\">App\\Services\\EventsMapService::getInstance<\/a>"],[100,1,"<a href=\"EventsMapService.php.html#48\">App\\Services\\EventsMapService::getEvents<\/a>"],[0,4,"<a href=\"EventsMapService.php.html#53\">App\\Services\\EventsMapService::setMap<\/a>"],[0,2,"<a href=\"EventsMapService.php.html#75\">App\\Services\\EventsMapService::removeCached<\/a>"],[0,2,"<a href=\"EventsMapService.php.html#85\">App\\Services\\EventsMapService::reset<\/a>"],[0,1,"<a href=\"EventsMapService.php.html#96\">App\\Services\\EventsMapService::getCachedMapPath<\/a>"],[0,5,"<a href=\"FetchBusinessEventService.php.html#12\">App\\Services\\FetchBusinessEventService::handle<\/a>"],[0,1,"<a href=\"FetchBusinessEventService.php.html#32\">App\\Services\\FetchBusinessEventService::getNamespace<\/a>"],[0,4,"<a href=\"FetchBusinessEventService.php.html#43\">App\\Services\\FetchBusinessEventService::isValidEvent<\/a>"],[0,1,"<a href=\"FetchBusinessEventService.php.html#51\">App\\Services\\FetchBusinessEventService::ignoreList<\/a>"],[0,5,"<a href=\"FetchEntitiesMapService.php.html#13\">App\\Services\\FetchEntitiesMapService::handle<\/a>"],[0,7,"<a href=\"FetchEntitiesMapService.php.html#34\">App\\Services\\FetchEntitiesMapService::isInvalidModel<\/a>"],[0,1,"<a href=\"FetchEntitiesMapService.php.html#48\">App\\Services\\FetchEntitiesMapService::ignoreList<\/a>"],[0,1,"<a href=\"FetchEntitiesMapService.php.html#56\">App\\Services\\FetchEntitiesMapService::getNamespace<\/a>"],[0,1,"<a href=\"FetchEntitiesMapService.php.html#67\">App\\Services\\FetchEntitiesMapService::getInfoEntity<\/a>"],[100,1,"<a href=\"HashId\/HashIdAdapter.php.html#12\">App\\Services\\HashId\\HashIdAdapter::__construct<\/a>"],[100,1,"<a href=\"HashId\/HashIdAdapter.php.html#17\">App\\Services\\HashId\\HashIdAdapter::encode<\/a>"],[0,1,"<a href=\"HashId\/HashIdAdapter.php.html#22\">App\\Services\\HashId\\HashIdAdapter::decode<\/a>"],[0,1,"<a href=\"HashId\/HashIdAdapter.php.html#27\">App\\Services\\HashId\\HashIdAdapter::singleDecode<\/a>"],[100,1,"<a href=\"HashId\/HashIdServiceProvider.php.html#10\">App\\Services\\HashId\\HashIdServiceProvider::register<\/a>"],[0,1,"<a href=\"SafeExecution\/LockManager.php.html#9\">App\\Services\\SafeExecution\\LockManager::acquireLock<\/a>"],[0,1,"<a href=\"SafeExecution\/LockManager.php.html#14\">App\\Services\\SafeExecution\\LockManager::releaseLock<\/a>"],[0,1,"<a href=\"SafeExecution\/SafeCommand.php.html#11\">App\\Services\\SafeExecution\\SafeCommand::__construct<\/a>"],[0,1,"<a href=\"SafeExecution\/SafeCommand.php.html#17\">App\\Services\\SafeExecution\\SafeCommand::execute<\/a>"],[0,1,"<a href=\"SafeExecution\/SafeCommand.php.html#27\">App\\Services\\SafeExecution\\SafeCommand::run<\/a>"],[0,1,"<a href=\"SafeExecution\/SafeExecutionService.php.html#10\">App\\Services\\SafeExecution\\SafeExecutionService::__construct<\/a>"],[0,2,"<a href=\"SafeExecution\/SafeExecutionService.php.html#15\">App\\Services\\SafeExecution\\SafeExecutionService::execute<\/a>"],[0,2,"<a href=\"SafeExecution\/SafeExecutionService.php.html#33\">App\\Services\\SafeExecution\\SafeExecutionService::getTaskName<\/a>"],[0,2,"<a href=\"Stats\/StatService.php.html#12\">App\\Services\\Stats\\StatService::getStats<\/a>"],[0,2,"<a href=\"Stats\/StatService.php.html#29\">App\\Services\\Stats\\StatService::loadModules<\/a>"],[0,2,"<a href=\"Stats\/StatService.php.html#44\">App\\Services\\Stats\\StatService::getStatsData<\/a>"],[0,1,"<a href=\"Tax.php.html#22\">App\\Services\\Tax::getTaxRate<\/a>"],[0,1,"<a href=\"Tax.php.html#27\">App\\Services\\Tax::getVat<\/a>"],[0,1,"<a href=\"Tax.php.html#32\">App\\Services\\Tax::getAmountVat<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/app/Core/General/Utilities</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../../../_css/bootstrap.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/nv.d3.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/style.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../../../index.html">/var/www/app</a></li>
+         <li class="breadcrumb-item"><a href="../../index.html">Core</a></li>
+         <li class="breadcrumb-item"><a href="../index.html">General</a></li>
+         <li class="breadcrumb-item"><a href="index.html">Utilities</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="ClientCacheCleaner.php.html#9">App\Core\General\Utilities\ClientCacheCleaner</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CookieDomainProvider.php.html#20">App\Core\General\Utilities\CookieDomainProvider</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CustomValidator.php.html#20">App\Core\General\Utilities\CustomValidator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DateTime.php.html#8">App\Core\General\Utilities\DateTime</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DotEnvEditor.php.html#10">App\Core\General\Utilities\DotEnvEditor</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Faker.php.html#20">App\Core\General\Utilities\Faker</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Ip.php.html#5">App\Core\General\Utilities\Ip</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Json.php.html#5">App\Core\General\Utilities\Json</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Lang.php.html#20">App\Core\General\Utilities\Lang</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module.php.html#5">App\Core\General\Utilities\Module</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="NationalCodeValidator.php.html#20">App\Core\General\Utilities\NationalCodeValidator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="OrNull.php.html#20">App\Core\General\Utilities\OrNull</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Paginator.php.html#7">App\Core\General\Utilities\Paginator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PercentageCalculation.php.html#5">App\Core\General\Utilities\PercentageCalculation</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="RemoteFile.php.html#7">App\Core\General\Utilities\RemoteFile</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ResponseFactory.php.html#7">App\Core\General\Utilities\ResponseFactory</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="StringConversion.php.html#5">App\Core\General\Utilities\StringConversion</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="StringUtility.php.html#20">App\Core\General\Utilities\StringUtility</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TextVariableInjector.php.html#20">App\Core\General\Utilities\TextVariableInjector</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="URLTools.php.html#5">App\Core\General\Utilities\URLTools</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UrlParser.php.html#8">App\Core\General\Utilities\UrlParser</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DatesInFa.php.html#5">App\Core\General\Utilities\DatesInFa</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DBUtilities.php.html#28">App\Core\General\Utilities\DBUtilities</a></td><td class="text-right">35%</td></tr>
+       <tr><td><a href="CustomRequestValidator.php.html#23">App\Core\General\Utilities\CustomRequestValidator</a></td><td class="text-right">66%</td></tr>
+       <tr><td><a href="PriceFormatter.php.html#20">App\Core\General\Utilities\PriceFormatter</a></td><td class="text-right">80%</td></tr>
+       <tr><td><a href="ByteConverter.php.html#22">App\Core\General\Utilities\ByteConverter</a></td><td class="text-right">83%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="DotEnvEditor.php.html#10">App\Core\General\Utilities\DotEnvEditor</a></td><td class="text-right">342</td></tr>
+       <tr><td><a href="StringUtility.php.html#20">App\Core\General\Utilities\StringUtility</a></td><td class="text-right">240</td></tr>
+       <tr><td><a href="NationalCodeValidator.php.html#20">App\Core\General\Utilities\NationalCodeValidator</a></td><td class="text-right">182</td></tr>
+       <tr><td><a href="CookieDomainProvider.php.html#20">App\Core\General\Utilities\CookieDomainProvider</a></td><td class="text-right">110</td></tr>
+       <tr><td><a href="PercentageCalculation.php.html#5">App\Core\General\Utilities\PercentageCalculation</a></td><td class="text-right">72</td></tr>
+       <tr><td><a href="URLTools.php.html#5">App\Core\General\Utilities\URLTools</a></td><td class="text-right">72</td></tr>
+       <tr><td><a href="CustomValidator.php.html#20">App\Core\General\Utilities\CustomValidator</a></td><td class="text-right">56</td></tr>
+       <tr><td><a href="DBUtilities.php.html#28">App\Core\General\Utilities\DBUtilities</a></td><td class="text-right">51</td></tr>
+       <tr><td><a href="UrlParser.php.html#8">App\Core\General\Utilities\UrlParser</a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="ClientCacheCleaner.php.html#9">App\Core\General\Utilities\ClientCacheCleaner</a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Ip.php.html#5">App\Core\General\Utilities\Ip</a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="OrNull.php.html#20">App\Core\General\Utilities\OrNull</a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="TextVariableInjector.php.html#20">App\Core\General\Utilities\TextVariableInjector</a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="PriceFormatter.php.html#20">App\Core\General\Utilities\PriceFormatter</a></td><td class="text-right">11</td></tr>
+       <tr><td><a href="CustomRequestValidator.php.html#23">App\Core\General\Utilities\CustomRequestValidator</a></td><td class="text-right">5</td></tr>
+       <tr><td><a href="ByteConverter.php.html#22">App\Core\General\Utilities\ByteConverter</a></td><td class="text-right">5</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="ClientCacheCleaner.php.html#13"><abbr title="App\Core\General\Utilities\ClientCacheCleaner::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ClientCacheCleaner.php.html#18"><abbr title="App\Core\General\Utilities\ClientCacheCleaner::clean">clean</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CookieDomainProvider.php.html#22"><abbr title="App\Core\General\Utilities\CookieDomainProvider::provide">provide</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CookieDomainProvider.php.html#41"><abbr title="App\Core\General\Utilities\CookieDomainProvider::getCurrentHostUrl">getCurrentHostUrl</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CookieDomainProvider.php.html#46"><abbr title="App\Core\General\Utilities\CookieDomainProvider::getForeignHostUrl">getForeignHostUrl</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CookieDomainProvider.php.html#59"><abbr title="App\Core\General\Utilities\CookieDomainProvider::validateDistinctNonEmpty">validateDistinctNonEmpty</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CookieDomainProvider.php.html#64"><abbr title="App\Core\General\Utilities\CookieDomainProvider::getDomainParts">getDomainParts</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CustomValidator.php.html#26"><abbr title="App\Core\General\Utilities\CustomValidator::isMobileValid">isMobileValid</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CustomValidator.php.html#35"><abbr title="App\Core\General\Utilities\CustomValidator::isFullNameValid">isFullNameValid</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CustomValidator.php.html#40"><abbr title="App\Core\General\Utilities\CustomValidator::isEmailValid">isEmailValid</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CustomValidator.php.html#49"><abbr title="App\Core\General\Utilities\CustomValidator::isJalaliDateValid">isJalaliDateValid</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DBUtilities.php.html#61"><abbr title="App\Core\General\Utilities\DBUtilities::isEntitiesMapped">isEntitiesMapped</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DateTime.php.html#10"><abbr title="App\Core\General\Utilities\DateTime::toPersianDate">toPersianDate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DateTime.php.html#15"><abbr title="App\Core\General\Utilities\DateTime::toJalaliWithPersianNumber">toJalaliWithPersianNumber</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DateTime.php.html#25"><abbr title="App\Core\General\Utilities\DateTime::jalaliToGregorian">jalaliToGregorian</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DotEnvEditor.php.html#20"><abbr title="App\Core\General\Utilities\DotEnvEditor::load">load</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DotEnvEditor.php.html#52"><abbr title="App\Core\General\Utilities\DotEnvEditor::write">write</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DotEnvEditor.php.html#78"><abbr title="App\Core\General\Utilities\DotEnvEditor::formatValue">formatValue</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DotEnvEditor.php.html#91"><abbr title="App\Core\General\Utilities\DotEnvEditor::escapeSpecialCharacters">escapeSpecialCharacters</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Faker.php.html#22"><abbr title="App\Core\General\Utilities\Faker::rialPrice">rialPrice</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Ip.php.html#7"><abbr title="App\Core\General\Utilities\Ip::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Ip.php.html#14"><abbr title="App\Core\General\Utilities\Ip::__toString">__toString</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Ip.php.html#19"><abbr title="App\Core\General\Utilities\Ip::fromString">fromString</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Json.php.html#7"><abbr title="App\Core\General\Utilities\Json::toArray">toArray</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Lang.php.html#22"><abbr title="App\Core\General\Utilities\Lang::toPersian">toPersian</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Lang.php.html#30"><abbr title="App\Core\General\Utilities\Lang::toEnglish">toEnglish</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Lang.php.html#38"><abbr title="App\Core\General\Utilities\Lang::toPersianPrice">toPersianPrice</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module.php.html#7"><abbr title="App\Core\General\Utilities\Module::entity">entity</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="NationalCodeValidator.php.html#22"><abbr title="App\Core\General\Utilities\NationalCodeValidator::isValid">isValid</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="NationalCodeValidator.php.html#53"><abbr title="App\Core\General\Utilities\NationalCodeValidator::isValidFormat">isValidFormat</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="NationalCodeValidator.php.html#58"><abbr title="App\Core\General\Utilities\NationalCodeValidator::hasRepeatedDigits">hasRepeatedDigits</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="NationalCodeValidator.php.html#63"><abbr title="App\Core\General\Utilities\NationalCodeValidator::calculateSum">calculateSum</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="NationalCodeValidator.php.html#73"><abbr title="App\Core\General\Utilities\NationalCodeValidator::checkParity">checkParity</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="OrNull.php.html#22"><abbr title="App\Core\General\Utilities\OrNull::intOrNull">intOrNull</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="OrNull.php.html#31"><abbr title="App\Core\General\Utilities\OrNull::stringOrNull">stringOrNull</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Paginator.php.html#9"><abbr title="App\Core\General\Utilities\Paginator::paginate">paginate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PercentageCalculation.php.html#10"><abbr title="App\Core\General\Utilities\PercentageCalculation::part">part</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PercentageCalculation.php.html#18"><abbr title="App\Core\General\Utilities\PercentageCalculation::whole">whole</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PercentageCalculation.php.html#25"><abbr title="App\Core\General\Utilities\PercentageCalculation::calculate">calculate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="RemoteFile.php.html#9"><abbr title="App\Core\General\Utilities\RemoteFile::exists">exists</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ResponseFactory.php.html#9"><abbr title="App\Core\General\Utilities\ResponseFactory::json">json</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ResponseFactory.php.html#18"><abbr title="App\Core\General\Utilities\ResponseFactory::theme">theme</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="StringConversion.php.html#7"><abbr title="App\Core\General\Utilities\StringConversion::persianToEnglish">persianToEnglish</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="StringUtility.php.html#22"><abbr title="App\Core\General\Utilities\StringUtility::wordCount">wordCount</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="StringUtility.php.html#27"><abbr title="App\Core\General\Utilities\StringUtility::randomString">randomString</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="StringUtility.php.html#39"><abbr title="App\Core\General\Utilities\StringUtility::checkValidNumeric">checkValidNumeric</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="StringUtility.php.html#57"><abbr title="App\Core\General\Utilities\StringUtility::transformMobile">transformMobile</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="StringUtility.php.html#71"><abbr title="App\Core\General\Utilities\StringUtility::normalizeSearchKey">normalizeSearchKey</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TextVariableInjector.php.html#26"><abbr title="App\Core\General\Utilities\TextVariableInjector::inject">inject</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="URLTools.php.html#7"><abbr title="App\Core\General\Utilities\URLTools::addQueryParams">addQueryParams</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="URLTools.php.html#18"><abbr title="App\Core\General\Utilities\URLTools::getQueryParams">getQueryParams</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="URLTools.php.html#29"><abbr title="App\Core\General\Utilities\URLTools::checkQueryParamExists">checkQueryParamExists</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="URLTools.php.html#34"><abbr title="App\Core\General\Utilities\URLTools::isClientUrl">isClientUrl</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="URLTools.php.html#42"><abbr title="App\Core\General\Utilities\URLTools::isExternal">isExternal</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="URLTools.php.html#54"><abbr title="App\Core\General\Utilities\URLTools::isUrl">isUrl</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UrlParser.php.html#10"><abbr title="App\Core\General\Utilities\UrlParser::parse">parse</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DatesInFa.php.html#7"><abbr title="App\Core\General\Utilities\DatesInFa::getCreatedAtFaAttribute">getCreatedAtFaAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DatesInFa.php.html#12"><abbr title="App\Core\General\Utilities\DatesInFa::getUpdatedAtFaAttribute">getUpdatedAtFaAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DatesInFa.php.html#17"><abbr title="App\Core\General\Utilities\DatesInFa::getDeletedAtFaAttribute">getDeletedAtFaAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DBUtilities.php.html#84"><abbr title="App\Core\General\Utilities\DBUtilities::checkTable">checkTable</abbr></a></td><td class="text-right">42%</td></tr>
+       <tr><td><a href="DBUtilities.php.html#30"><abbr title="App\Core\General\Utilities\DBUtilities::isPlatformLoaded">isPlatformLoaded</abbr></a></td><td class="text-right">58%</td></tr>
+       <tr><td><a href="CustomRequestValidator.php.html#25"><abbr title="App\Core\General\Utilities\CustomRequestValidator::registerFullNameValidation">registerFullNameValidation</abbr></a></td><td class="text-right">60%</td></tr>
+       <tr><td><a href="CustomRequestValidator.php.html#42"><abbr title="App\Core\General\Utilities\CustomRequestValidator::registerMobileValidation">registerMobileValidation</abbr></a></td><td class="text-right">60%</td></tr>
+       <tr><td><a href="PriceFormatter.php.html#50"><abbr title="App\Core\General\Utilities\PriceFormatter::normal">normal</abbr></a></td><td class="text-right">66%</td></tr>
+       <tr><td><a href="PriceFormatter.php.html#59"><abbr title="App\Core\General\Utilities\PriceFormatter::summary">summary</abbr></a></td><td class="text-right">66%</td></tr>
+       <tr><td><a href="PriceFormatter.php.html#68"><abbr title="App\Core\General\Utilities\PriceFormatter::format">format</abbr></a></td><td class="text-right">66%</td></tr>
+       <tr><td><a href="ByteConverter.php.html#31"><abbr title="App\Core\General\Utilities\ByteConverter::calculator">calculator</abbr></a></td><td class="text-right">80%</td></tr>
+       <tr><td><a href="CustomRequestValidator.php.html#59"><abbr title="App\Core\General\Utilities\CustomRequestValidator::registerTableNameValidator">registerTableNameValidator</abbr></a></td><td class="text-right">85%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="DotEnvEditor.php.html#20"><abbr title="App\Core\General\Utilities\DotEnvEditor::load">load</abbr></a></td><td class="text-right">56</td></tr>
+       <tr><td><a href="DotEnvEditor.php.html#78"><abbr title="App\Core\General\Utilities\DotEnvEditor::formatValue">formatValue</abbr></a></td><td class="text-right">56</td></tr>
+       <tr><td><a href="PercentageCalculation.php.html#25"><abbr title="App\Core\General\Utilities\PercentageCalculation::calculate">calculate</abbr></a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="StringUtility.php.html#39"><abbr title="App\Core\General\Utilities\StringUtility::checkValidNumeric">checkValidNumeric</abbr></a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="NationalCodeValidator.php.html#22"><abbr title="App\Core\General\Utilities\NationalCodeValidator::isValid">isValid</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="UrlParser.php.html#10"><abbr title="App\Core\General\Utilities\UrlParser::parse">parse</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="DBUtilities.php.html#61"><abbr title="App\Core\General\Utilities\DBUtilities::isEntitiesMapped">isEntitiesMapped</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="NationalCodeValidator.php.html#73"><abbr title="App\Core\General\Utilities\NationalCodeValidator::checkParity">checkParity</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="ClientCacheCleaner.php.html#18"><abbr title="App\Core\General\Utilities\ClientCacheCleaner::clean">clean</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="CookieDomainProvider.php.html#22"><abbr title="App\Core\General\Utilities\CookieDomainProvider::provide">provide</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="CookieDomainProvider.php.html#59"><abbr title="App\Core\General\Utilities\CookieDomainProvider::validateDistinctNonEmpty">validateDistinctNonEmpty</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="DotEnvEditor.php.html#52"><abbr title="App\Core\General\Utilities\DotEnvEditor::write">write</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="StringUtility.php.html#57"><abbr title="App\Core\General\Utilities\StringUtility::transformMobile">transformMobile</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="StringUtility.php.html#71"><abbr title="App\Core\General\Utilities\StringUtility::normalizeSearchKey">normalizeSearchKey</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="TextVariableInjector.php.html#26"><abbr title="App\Core\General\Utilities\TextVariableInjector::inject">inject</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="DBUtilities.php.html#30"><abbr title="App\Core\General\Utilities\DBUtilities::isPlatformLoaded">isPlatformLoaded</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="CookieDomainProvider.php.html#46"><abbr title="App\Core\General\Utilities\CookieDomainProvider::getForeignHostUrl">getForeignHostUrl</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="CustomValidator.php.html#26"><abbr title="App\Core\General\Utilities\CustomValidator::isMobileValid">isMobileValid</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="CustomValidator.php.html#35"><abbr title="App\Core\General\Utilities\CustomValidator::isFullNameValid">isFullNameValid</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="CustomValidator.php.html#40"><abbr title="App\Core\General\Utilities\CustomValidator::isEmailValid">isEmailValid</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Ip.php.html#7"><abbr title="App\Core\General\Utilities\Ip::__construct">__construct</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="NationalCodeValidator.php.html#63"><abbr title="App\Core\General\Utilities\NationalCodeValidator::calculateSum">calculateSum</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="OrNull.php.html#22"><abbr title="App\Core\General\Utilities\OrNull::intOrNull">intOrNull</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="OrNull.php.html#31"><abbr title="App\Core\General\Utilities\OrNull::stringOrNull">stringOrNull</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="StringUtility.php.html#27"><abbr title="App\Core\General\Utilities\StringUtility::randomString">randomString</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="URLTools.php.html#18"><abbr title="App\Core\General\Utilities\URLTools::getQueryParams">getQueryParams</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="URLTools.php.html#42"><abbr title="App\Core\General\Utilities\URLTools::isExternal">isExternal</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="DBUtilities.php.html#84"><abbr title="App\Core\General\Utilities\DBUtilities::checkTable">checkTable</abbr></a></td><td class="text-right">4</td></tr>
+       <tr><td><a href="PriceFormatter.php.html#68"><abbr title="App\Core\General\Utilities\PriceFormatter::format">format</abbr></a></td><td class="text-right">4</td></tr>
+       <tr><td><a href="ByteConverter.php.html#31"><abbr title="App\Core\General\Utilities\ByteConverter::calculator">calculator</abbr></a></td><td class="text-right">4</td></tr>
+       <tr><td><a href="CustomRequestValidator.php.html#25"><abbr title="App\Core\General\Utilities\CustomRequestValidator::registerFullNameValidation">registerFullNameValidation</abbr></a></td><td class="text-right">2</td></tr>
+       <tr><td><a href="CustomRequestValidator.php.html#42"><abbr title="App\Core\General\Utilities\CustomRequestValidator::registerMobileValidation">registerMobileValidation</abbr></a></td><td class="text-right">2</td></tr>
+       <tr><td><a href="PriceFormatter.php.html#50"><abbr title="App\Core\General\Utilities\PriceFormatter::normal">normal</abbr></a></td><td class="text-right">2</td></tr>
+       <tr><td><a href="PriceFormatter.php.html#59"><abbr title="App\Core\General\Utilities\PriceFormatter::summary">summary</abbr></a></td><td class="text-right">2</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 9.2.32</a> using <a href="https://secure.php.net/" target="_top">PHP 8.1.31</a> and <a href="https://phpunit.de/">PHPUnit 9.6.22</a> at Thu Jan 2 18:35:57 +0330 2025.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../../../_js/jquery.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../_js/d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../_js/nv.d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([22,0,0,0,1,0,0,1,0,2,0,0], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([59,0,0,0,0,1,1,5,0,2,0,2], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[83.33333333333334,5,"<a href=\"ByteConverter.php.html#22\">App\\Core\\General\\Utilities\\ByteConverter<\/a>"],[0,4,"<a href=\"ClientCacheCleaner.php.html#9\">App\\Core\\General\\Utilities\\ClientCacheCleaner<\/a>"],[0,10,"<a href=\"CookieDomainProvider.php.html#20\">App\\Core\\General\\Utilities\\CookieDomainProvider<\/a>"],[66.66666666666666,5,"<a href=\"CustomRequestValidator.php.html#23\">App\\Core\\General\\Utilities\\CustomRequestValidator<\/a>"],[0,7,"<a href=\"CustomValidator.php.html#20\">App\\Core\\General\\Utilities\\CustomValidator<\/a>"],[35.13513513513514,12,"<a href=\"DBUtilities.php.html#28\">App\\Core\\General\\Utilities\\DBUtilities<\/a>"],[0,3,"<a href=\"DateTime.php.html#8\">App\\Core\\General\\Utilities\\DateTime<\/a>"],[0,18,"<a href=\"DotEnvEditor.php.html#10\">App\\Core\\General\\Utilities\\DotEnvEditor<\/a>"],[0,1,"<a href=\"Faker.php.html#20\">App\\Core\\General\\Utilities\\Faker<\/a>"],[0,4,"<a href=\"Ip.php.html#5\">App\\Core\\General\\Utilities\\Ip<\/a>"],[0,1,"<a href=\"Json.php.html#5\">App\\Core\\General\\Utilities\\Json<\/a>"],[0,3,"<a href=\"Lang.php.html#20\">App\\Core\\General\\Utilities\\Lang<\/a>"],[0,1,"<a href=\"Module.php.html#5\">App\\Core\\General\\Utilities\\Module<\/a>"],[0,13,"<a href=\"NationalCodeValidator.php.html#20\">App\\Core\\General\\Utilities\\NationalCodeValidator<\/a>"],[0,4,"<a href=\"OrNull.php.html#20\">App\\Core\\General\\Utilities\\OrNull<\/a>"],[0,1,"<a href=\"Paginator.php.html#7\">App\\Core\\General\\Utilities\\Paginator<\/a>"],[0,8,"<a href=\"PercentageCalculation.php.html#5\">App\\Core\\General\\Utilities\\PercentageCalculation<\/a>"],[80.95238095238095,11,"<a href=\"PriceFormatter.php.html#20\">App\\Core\\General\\Utilities\\PriceFormatter<\/a>"],[0,1,"<a href=\"RemoteFile.php.html#7\">App\\Core\\General\\Utilities\\RemoteFile<\/a>"],[0,2,"<a href=\"ResponseFactory.php.html#7\">App\\Core\\General\\Utilities\\ResponseFactory<\/a>"],[0,1,"<a href=\"StringConversion.php.html#5\">App\\Core\\General\\Utilities\\StringConversion<\/a>"],[0,15,"<a href=\"StringUtility.php.html#20\">App\\Core\\General\\Utilities\\StringUtility<\/a>"],[0,3,"<a href=\"TextVariableInjector.php.html#20\">App\\Core\\General\\Utilities\\TextVariableInjector<\/a>"],[0,8,"<a href=\"URLTools.php.html#5\">App\\Core\\General\\Utilities\\URLTools<\/a>"],[0,5,"<a href=\"UrlParser.php.html#8\">App\\Core\\General\\Utilities\\UrlParser<\/a>"],[0,3,"<a href=\"DatesInFa.php.html#5\">App\\Core\\General\\Utilities\\DatesInFa<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[100,1,"<a href=\"ByteConverter.php.html#24\">App\\Core\\General\\Utilities\\ByteConverter::toReadable<\/a>"],[80,4,"<a href=\"ByteConverter.php.html#31\">App\\Core\\General\\Utilities\\ByteConverter::calculator<\/a>"],[0,1,"<a href=\"ClientCacheCleaner.php.html#13\">App\\Core\\General\\Utilities\\ClientCacheCleaner::__construct<\/a>"],[0,3,"<a href=\"ClientCacheCleaner.php.html#18\">App\\Core\\General\\Utilities\\ClientCacheCleaner::clean<\/a>"],[0,3,"<a href=\"CookieDomainProvider.php.html#22\">App\\Core\\General\\Utilities\\CookieDomainProvider::provide<\/a>"],[0,1,"<a href=\"CookieDomainProvider.php.html#41\">App\\Core\\General\\Utilities\\CookieDomainProvider::getCurrentHostUrl<\/a>"],[0,2,"<a href=\"CookieDomainProvider.php.html#46\">App\\Core\\General\\Utilities\\CookieDomainProvider::getForeignHostUrl<\/a>"],[0,3,"<a href=\"CookieDomainProvider.php.html#59\">App\\Core\\General\\Utilities\\CookieDomainProvider::validateDistinctNonEmpty<\/a>"],[0,1,"<a href=\"CookieDomainProvider.php.html#64\">App\\Core\\General\\Utilities\\CookieDomainProvider::getDomainParts<\/a>"],[60,2,"<a href=\"CustomRequestValidator.php.html#25\">App\\Core\\General\\Utilities\\CustomRequestValidator::registerFullNameValidation<\/a>"],[60,2,"<a href=\"CustomRequestValidator.php.html#42\">App\\Core\\General\\Utilities\\CustomRequestValidator::registerMobileValidation<\/a>"],[85.71428571428571,1,"<a href=\"CustomRequestValidator.php.html#59\">App\\Core\\General\\Utilities\\CustomRequestValidator::registerTableNameValidator<\/a>"],[0,2,"<a href=\"CustomValidator.php.html#26\">App\\Core\\General\\Utilities\\CustomValidator::isMobileValid<\/a>"],[0,2,"<a href=\"CustomValidator.php.html#35\">App\\Core\\General\\Utilities\\CustomValidator::isFullNameValid<\/a>"],[0,2,"<a href=\"CustomValidator.php.html#40\">App\\Core\\General\\Utilities\\CustomValidator::isEmailValid<\/a>"],[0,1,"<a href=\"CustomValidator.php.html#49\">App\\Core\\General\\Utilities\\CustomValidator::isJalaliDateValid<\/a>"],[58.82352941176471,5,"<a href=\"DBUtilities.php.html#30\">App\\Core\\General\\Utilities\\DBUtilities::isPlatformLoaded<\/a>"],[0,4,"<a href=\"DBUtilities.php.html#61\">App\\Core\\General\\Utilities\\DBUtilities::isEntitiesMapped<\/a>"],[42.857142857142854,3,"<a href=\"DBUtilities.php.html#84\">App\\Core\\General\\Utilities\\DBUtilities::checkTable<\/a>"],[0,1,"<a href=\"DateTime.php.html#10\">App\\Core\\General\\Utilities\\DateTime::toPersianDate<\/a>"],[0,1,"<a href=\"DateTime.php.html#15\">App\\Core\\General\\Utilities\\DateTime::toJalaliWithPersianNumber<\/a>"],[0,1,"<a href=\"DateTime.php.html#25\">App\\Core\\General\\Utilities\\DateTime::jalaliToGregorian<\/a>"],[0,7,"<a href=\"DotEnvEditor.php.html#20\">App\\Core\\General\\Utilities\\DotEnvEditor::load<\/a>"],[0,3,"<a href=\"DotEnvEditor.php.html#52\">App\\Core\\General\\Utilities\\DotEnvEditor::write<\/a>"],[0,7,"<a href=\"DotEnvEditor.php.html#78\">App\\Core\\General\\Utilities\\DotEnvEditor::formatValue<\/a>"],[0,1,"<a href=\"DotEnvEditor.php.html#91\">App\\Core\\General\\Utilities\\DotEnvEditor::escapeSpecialCharacters<\/a>"],[0,1,"<a href=\"Faker.php.html#22\">App\\Core\\General\\Utilities\\Faker::rialPrice<\/a>"],[0,2,"<a href=\"Ip.php.html#7\">App\\Core\\General\\Utilities\\Ip::__construct<\/a>"],[0,1,"<a href=\"Ip.php.html#14\">App\\Core\\General\\Utilities\\Ip::__toString<\/a>"],[0,1,"<a href=\"Ip.php.html#19\">App\\Core\\General\\Utilities\\Ip::fromString<\/a>"],[0,1,"<a href=\"Json.php.html#7\">App\\Core\\General\\Utilities\\Json::toArray<\/a>"],[0,1,"<a href=\"Lang.php.html#22\">App\\Core\\General\\Utilities\\Lang::toPersian<\/a>"],[0,1,"<a href=\"Lang.php.html#30\">App\\Core\\General\\Utilities\\Lang::toEnglish<\/a>"],[0,1,"<a href=\"Lang.php.html#38\">App\\Core\\General\\Utilities\\Lang::toPersianPrice<\/a>"],[0,1,"<a href=\"Module.php.html#7\">App\\Core\\General\\Utilities\\Module::entity<\/a>"],[0,5,"<a href=\"NationalCodeValidator.php.html#22\">App\\Core\\General\\Utilities\\NationalCodeValidator::isValid<\/a>"],[0,1,"<a href=\"NationalCodeValidator.php.html#53\">App\\Core\\General\\Utilities\\NationalCodeValidator::isValidFormat<\/a>"],[0,1,"<a href=\"NationalCodeValidator.php.html#58\">App\\Core\\General\\Utilities\\NationalCodeValidator::hasRepeatedDigits<\/a>"],[0,2,"<a href=\"NationalCodeValidator.php.html#63\">App\\Core\\General\\Utilities\\NationalCodeValidator::calculateSum<\/a>"],[0,4,"<a href=\"NationalCodeValidator.php.html#73\">App\\Core\\General\\Utilities\\NationalCodeValidator::checkParity<\/a>"],[0,2,"<a href=\"OrNull.php.html#22\">App\\Core\\General\\Utilities\\OrNull::intOrNull<\/a>"],[0,2,"<a href=\"OrNull.php.html#31\">App\\Core\\General\\Utilities\\OrNull::stringOrNull<\/a>"],[0,1,"<a href=\"Paginator.php.html#9\">App\\Core\\General\\Utilities\\Paginator::paginate<\/a>"],[0,1,"<a href=\"PercentageCalculation.php.html#10\">App\\Core\\General\\Utilities\\PercentageCalculation::part<\/a>"],[0,1,"<a href=\"PercentageCalculation.php.html#18\">App\\Core\\General\\Utilities\\PercentageCalculation::whole<\/a>"],[0,6,"<a href=\"PercentageCalculation.php.html#25\">App\\Core\\General\\Utilities\\PercentageCalculation::calculate<\/a>"],[66.66666666666666,2,"<a href=\"PriceFormatter.php.html#50\">App\\Core\\General\\Utilities\\PriceFormatter::normal<\/a>"],[66.66666666666666,2,"<a href=\"PriceFormatter.php.html#59\">App\\Core\\General\\Utilities\\PriceFormatter::summary<\/a>"],[66.66666666666666,4,"<a href=\"PriceFormatter.php.html#68\">App\\Core\\General\\Utilities\\PriceFormatter::format<\/a>"],[100,3,"<a href=\"PriceFormatter.php.html#82\">App\\Core\\General\\Utilities\\PriceFormatter::getDigitAndLabel<\/a>"],[0,1,"<a href=\"RemoteFile.php.html#9\">App\\Core\\General\\Utilities\\RemoteFile::exists<\/a>"],[0,1,"<a href=\"ResponseFactory.php.html#9\">App\\Core\\General\\Utilities\\ResponseFactory::json<\/a>"],[0,1,"<a href=\"ResponseFactory.php.html#18\">App\\Core\\General\\Utilities\\ResponseFactory::theme<\/a>"],[0,1,"<a href=\"StringConversion.php.html#7\">App\\Core\\General\\Utilities\\StringConversion::persianToEnglish<\/a>"],[0,1,"<a href=\"StringUtility.php.html#22\">App\\Core\\General\\Utilities\\StringUtility::wordCount<\/a>"],[0,2,"<a href=\"StringUtility.php.html#27\">App\\Core\\General\\Utilities\\StringUtility::randomString<\/a>"],[0,6,"<a href=\"StringUtility.php.html#39\">App\\Core\\General\\Utilities\\StringUtility::checkValidNumeric<\/a>"],[0,3,"<a href=\"StringUtility.php.html#57\">App\\Core\\General\\Utilities\\StringUtility::transformMobile<\/a>"],[0,3,"<a href=\"StringUtility.php.html#71\">App\\Core\\General\\Utilities\\StringUtility::normalizeSearchKey<\/a>"],[0,3,"<a href=\"TextVariableInjector.php.html#26\">App\\Core\\General\\Utilities\\TextVariableInjector::inject<\/a>"],[0,1,"<a href=\"URLTools.php.html#7\">App\\Core\\General\\Utilities\\URLTools::addQueryParams<\/a>"],[0,2,"<a href=\"URLTools.php.html#18\">App\\Core\\General\\Utilities\\URLTools::getQueryParams<\/a>"],[0,1,"<a href=\"URLTools.php.html#29\">App\\Core\\General\\Utilities\\URLTools::checkQueryParamExists<\/a>"],[0,1,"<a href=\"URLTools.php.html#34\">App\\Core\\General\\Utilities\\URLTools::isClientUrl<\/a>"],[0,2,"<a href=\"URLTools.php.html#42\">App\\Core\\General\\Utilities\\URLTools::isExternal<\/a>"],[0,1,"<a href=\"URLTools.php.html#54\">App\\Core\\General\\Utilities\\URLTools::isUrl<\/a>"],[0,5,"<a href=\"UrlParser.php.html#10\">App\\Core\\General\\Utilities\\UrlParser::parse<\/a>"],[0,1,"<a href=\"DatesInFa.php.html#7\">App\\Core\\General\\Utilities\\DatesInFa::getCreatedAtFaAttribute<\/a>"],[0,1,"<a href=\"DatesInFa.php.html#12\">App\\Core\\General\\Utilities\\DatesInFa::getUpdatedAtFaAttribute<\/a>"],[0,1,"<a href=\"DatesInFa.php.html#17\">App\\Core\\General\\Utilities\\DatesInFa::getDeletedAtFaAttribute<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>

@@ -47,8 +47,8 @@ RUN docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp --with-x
     && docker-php-ext-install mbstring zip exif pcntl gd gmp bcmath
 
 # Install PECL extensions
-RUN pecl install imagick \
-    && docker-php-ext-enable imagick
+RUN pecl install imagick xdebug \
+    && docker-php-ext-enable imagick xdebug
 
 # Install Composer
 RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
@@ -57,6 +57,9 @@ RUN apt-get clean \
     && rm -rf /var/lib/apt-get/lists/*
 
 RUN mkdir -p /.composer
+
+# Add Xdebug configuration
+COPY ./docker/php/xdebug.ini /usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini
 
 # Start php-fpm server
 CMD ["php-fpm"]

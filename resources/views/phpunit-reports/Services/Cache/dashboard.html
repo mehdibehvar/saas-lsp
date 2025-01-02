@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/app/Services/Cache</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../../_css/bootstrap.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../_css/nv.d3.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../_css/style.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../../index.html">/var/www/app</a></li>
+         <li class="breadcrumb-item"><a href="../index.html">Services</a></li>
+         <li class="breadcrumb-item"><a href="index.html">Cache</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="CacheUpdater.php.html#22">App\Services\Cache\CacheUpdater</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CacheValueUpdater.php.html#23">App\Services\Cache\CacheValueUpdater</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CollectCacheModel.php.html#25">App\Services\Cache\CollectCacheModel</a></td><td class="text-right">5%</td></tr>
+       <tr><td><a href="CacheKeyProcessor.php.html#7">App\Services\Cache\CacheKeyProcessor</a></td><td class="text-right">20%</td></tr>
+       <tr><td><a href="RelatedEntitiesProcessor.php.html#7">App\Services\Cache\RelatedEntitiesProcessor</a></td><td class="text-right">75%</td></tr>
+       <tr><td><a href="EloquentEventCacheManager.php.html#23">App\Services\Cache\EloquentEventCacheManager</a></td><td class="text-right">77%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="CollectCacheModel.php.html#25">App\Services\Cache\CollectCacheModel</a></td><td class="text-right">1531</td></tr>
+       <tr><td><a href="CacheUpdater.php.html#22">App\Services\Cache\CacheUpdater</a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="CacheKeyProcessor.php.html#7">App\Services\Cache\CacheKeyProcessor</a></td><td class="text-right">24</td></tr>
+       <tr><td><a href="CacheValueUpdater.php.html#23">App\Services\Cache\CacheValueUpdater</a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="RelatedEntitiesProcessor.php.html#7">App\Services\Cache\RelatedEntitiesProcessor</a></td><td class="text-right">5</td></tr>
+       <tr><td><a href="EloquentEventCacheManager.php.html#23">App\Services\Cache\EloquentEventCacheManager</a></td><td class="text-right">5</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="CacheHandlerBuilder.php.html#64"><abbr title="App\Services\Cache\CacheHandlerBuilder::getHostModelID">getHostModelID</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CacheKeyProcessor.php.html#14"><abbr title="App\Services\Cache\CacheKeyProcessor::process">process</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CacheUpdater.php.html#24"><abbr title="App\Services\Cache\CacheUpdater::updateCaches">updateCaches</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CacheUpdater.php.html#36"><abbr title="App\Services\Cache\CacheUpdater::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CacheUpdater.php.html#52"><abbr title="App\Services\Cache\CacheUpdater::sanitizeData">sanitizeData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CacheValueUpdater.php.html#25"><abbr title="App\Services\Cache\CacheValueUpdater::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CollectCacheModel.php.html#31"><abbr title="App\Services\Cache\CollectCacheModel::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CollectCacheModel.php.html#45"><abbr title="App\Services\Cache\CollectCacheModel::getAllModelListen">getAllModelListen</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CollectCacheModel.php.html#59"><abbr title="App\Services\Cache\CollectCacheModel::getCacheKey">getCacheKey</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CollectCacheModel.php.html#68"><abbr title="App\Services\Cache\CollectCacheModel::initializeEventMaps">initializeEventMaps</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CollectCacheModel.php.html#83"><abbr title="App\Services\Cache\CollectCacheModel::loadFromCache">loadFromCache</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CollectCacheModel.php.html#101"><abbr title="App\Services\Cache\CollectCacheModel::buildAndCacheEventMaps">buildAndCacheEventMaps</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CollectCacheModel.php.html#126"><abbr title="App\Services\Cache\CollectCacheModel::processEntity">processEntity</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CollectCacheModel.php.html#140"><abbr title="App\Services\Cache\CollectCacheModel::isValidCacheableEntity">isValidCacheableEntity</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CollectCacheModel.php.html#155"><abbr title="App\Services\Cache\CollectCacheModel::getEntityClass">getEntityClass</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CollectCacheModel.php.html#168"><abbr title="App\Services\Cache\CollectCacheModel::validateCacheKey">validateCacheKey</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CollectCacheModel.php.html#179"><abbr title="App\Services\Cache\CollectCacheModel::updateEventMap">updateEventMap</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CollectCacheModel.php.html#192"><abbr title="App\Services\Cache\CollectCacheModel::cacheEventMaps">cacheEventMaps</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CollectCacheModel.php.html#36"><abbr title="App\Services\Cache\CollectCacheModel::getInstance">getInstance</abbr></a></td><td class="text-right">66%</td></tr>
+       <tr><td><a href="CollectCacheModel.php.html#50"><abbr title="App\Services\Cache\CollectCacheModel::getModelListen">getModelListen</abbr></a></td><td class="text-right">66%</td></tr>
+       <tr><td><a href="EloquentEventCacheManager.php.html#32"><abbr title="App\Services\Cache\EloquentEventCacheManager::handle">handle</abbr></a></td><td class="text-right">71%</td></tr>
+       <tr><td><a href="RelatedEntitiesProcessor.php.html#14"><abbr title="App\Services\Cache\RelatedEntitiesProcessor::process">process</abbr></a></td><td class="text-right">71%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="CollectCacheModel.php.html#101"><abbr title="App\Services\Cache\CollectCacheModel::buildAndCacheEventMaps">buildAndCacheEventMaps</abbr></a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="CacheKeyProcessor.php.html#14"><abbr title="App\Services\Cache\CacheKeyProcessor::process">process</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="CollectCacheModel.php.html#140"><abbr title="App\Services\Cache\CollectCacheModel::isValidCacheableEntity">isValidCacheableEntity</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="CacheValueUpdater.php.html#25"><abbr title="App\Services\Cache\CacheValueUpdater::update">update</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="CollectCacheModel.php.html#68"><abbr title="App\Services\Cache\CollectCacheModel::initializeEventMaps">initializeEventMaps</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="CollectCacheModel.php.html#155"><abbr title="App\Services\Cache\CollectCacheModel::getEntityClass">getEntityClass</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="CollectCacheModel.php.html#168"><abbr title="App\Services\Cache\CollectCacheModel::validateCacheKey">validateCacheKey</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="CacheUpdater.php.html#24"><abbr title="App\Services\Cache\CacheUpdater::updateCaches">updateCaches</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="CollectCacheModel.php.html#83"><abbr title="App\Services\Cache\CollectCacheModel::loadFromCache">loadFromCache</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="CollectCacheModel.php.html#126"><abbr title="App\Services\Cache\CollectCacheModel::processEntity">processEntity</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="CollectCacheModel.php.html#179"><abbr title="App\Services\Cache\CollectCacheModel::updateEventMap">updateEventMap</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="CacheUpdater.php.html#36"><abbr title="App\Services\Cache\CacheUpdater::update">update</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="CollectCacheModel.php.html#59"><abbr title="App\Services\Cache\CollectCacheModel::getCacheKey">getCacheKey</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="CollectCacheModel.php.html#192"><abbr title="App\Services\Cache\CollectCacheModel::cacheEventMaps">cacheEventMaps</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="RelatedEntitiesProcessor.php.html#14"><abbr title="App\Services\Cache\RelatedEntitiesProcessor::process">process</abbr></a></td><td class="text-right">4</td></tr>
+       <tr><td><a href="EloquentEventCacheManager.php.html#32"><abbr title="App\Services\Cache\EloquentEventCacheManager::handle">handle</abbr></a></td><td class="text-right">3</td></tr>
+       <tr><td><a href="CollectCacheModel.php.html#36"><abbr title="App\Services\Cache\CollectCacheModel::getInstance">getInstance</abbr></a></td><td class="text-right">2</td></tr>
+       <tr><td><a href="CollectCacheModel.php.html#50"><abbr title="App\Services\Cache\CollectCacheModel::getModelListen">getModelListen</abbr></a></td><td class="text-right">2</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 9.2.32</a> using <a href="https://secure.php.net/" target="_top">PHP 8.1.31</a> and <a href="https://phpunit.de/">PHPUnit 9.6.22</a> at Thu Jan 2 18:35:57 +0330 2025.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../../_js/jquery.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../_js/d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../_js/nv.d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([2,1,0,1,0,0,0,0,2,0,1,0], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([18,0,0,0,0,0,0,2,2,0,0,8], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[94.73684210526315,5,"<a href=\"CacheHandlerBuilder.php.html#22\">App\\Services\\Cache\\CacheHandlerBuilder<\/a>"],[20,6,"<a href=\"CacheKeyProcessor.php.html#7\">App\\Services\\Cache\\CacheKeyProcessor<\/a>"],[0,6,"<a href=\"CacheUpdater.php.html#22\">App\\Services\\Cache\\CacheUpdater<\/a>"],[0,4,"<a href=\"CacheValueUpdater.php.html#23\">App\\Services\\Cache\\CacheValueUpdater<\/a>"],[5.47945205479452,42,"<a href=\"CollectCacheModel.php.html#25\">App\\Services\\Cache\\CollectCacheModel<\/a>"],[77.77777777777779,5,"<a href=\"EloquentEventCacheManager.php.html#23\">App\\Services\\Cache\\EloquentEventCacheManager<\/a>"],[75,5,"<a href=\"RelatedEntitiesProcessor.php.html#7\">App\\Services\\Cache\\RelatedEntitiesProcessor<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[100,1,"<a href=\"CacheHandlerBuilder.php.html#30\">App\\Services\\Cache\\CacheHandlerBuilder::makeHandler<\/a>"],[100,1,"<a href=\"CacheHandlerBuilder.php.html#50\">App\\Services\\Cache\\CacheHandlerBuilder::call<\/a>"],[100,1,"<a href=\"CacheHandlerBuilder.php.html#57\">App\\Services\\Cache\\CacheHandlerBuilder::cast<\/a>"],[0,1,"<a href=\"CacheHandlerBuilder.php.html#64\">App\\Services\\Cache\\CacheHandlerBuilder::getHostModelID<\/a>"],[100,1,"<a href=\"CacheHandlerBuilder.php.html#69\">App\\Services\\Cache\\CacheHandlerBuilder::getValue<\/a>"],[100,1,"<a href=\"CacheKeyProcessor.php.html#9\">App\\Services\\Cache\\CacheKeyProcessor::__construct<\/a>"],[0,5,"<a href=\"CacheKeyProcessor.php.html#14\">App\\Services\\Cache\\CacheKeyProcessor::process<\/a>"],[0,3,"<a href=\"CacheUpdater.php.html#24\">App\\Services\\Cache\\CacheUpdater::updateCaches<\/a>"],[0,2,"<a href=\"CacheUpdater.php.html#36\">App\\Services\\Cache\\CacheUpdater::update<\/a>"],[0,1,"<a href=\"CacheUpdater.php.html#52\">App\\Services\\Cache\\CacheUpdater::sanitizeData<\/a>"],[0,4,"<a href=\"CacheValueUpdater.php.html#25\">App\\Services\\Cache\\CacheValueUpdater::update<\/a>"],[0,1,"<a href=\"CollectCacheModel.php.html#31\">App\\Services\\Cache\\CollectCacheModel::__construct<\/a>"],[66.66666666666666,2,"<a href=\"CollectCacheModel.php.html#36\">App\\Services\\Cache\\CollectCacheModel::getInstance<\/a>"],[0,1,"<a href=\"CollectCacheModel.php.html#45\">App\\Services\\Cache\\CollectCacheModel::getAllModelListen<\/a>"],[66.66666666666666,2,"<a href=\"CollectCacheModel.php.html#50\">App\\Services\\Cache\\CollectCacheModel::getModelListen<\/a>"],[0,2,"<a href=\"CollectCacheModel.php.html#59\">App\\Services\\Cache\\CollectCacheModel::getCacheKey<\/a>"],[0,4,"<a href=\"CollectCacheModel.php.html#68\">App\\Services\\Cache\\CollectCacheModel::initializeEventMaps<\/a>"],[0,3,"<a href=\"CollectCacheModel.php.html#83\">App\\Services\\Cache\\CollectCacheModel::loadFromCache<\/a>"],[0,6,"<a href=\"CollectCacheModel.php.html#101\">App\\Services\\Cache\\CollectCacheModel::buildAndCacheEventMaps<\/a>"],[0,3,"<a href=\"CollectCacheModel.php.html#126\">App\\Services\\Cache\\CollectCacheModel::processEntity<\/a>"],[0,5,"<a href=\"CollectCacheModel.php.html#140\">App\\Services\\Cache\\CollectCacheModel::isValidCacheableEntity<\/a>"],[0,4,"<a href=\"CollectCacheModel.php.html#155\">App\\Services\\Cache\\CollectCacheModel::getEntityClass<\/a>"],[0,4,"<a href=\"CollectCacheModel.php.html#168\">App\\Services\\Cache\\CollectCacheModel::validateCacheKey<\/a>"],[0,3,"<a href=\"CollectCacheModel.php.html#179\">App\\Services\\Cache\\CollectCacheModel::updateEventMap<\/a>"],[0,2,"<a href=\"CollectCacheModel.php.html#192\">App\\Services\\Cache\\CollectCacheModel::cacheEventMaps<\/a>"],[100,1,"<a href=\"EloquentEventCacheManager.php.html#25\">App\\Services\\Cache\\EloquentEventCacheManager::__construct<\/a>"],[71.42857142857143,3,"<a href=\"EloquentEventCacheManager.php.html#32\">App\\Services\\Cache\\EloquentEventCacheManager::handle<\/a>"],[100,1,"<a href=\"EloquentEventCacheManager.php.html#48\">App\\Services\\Cache\\EloquentEventCacheManager::extractEventName<\/a>"],[100,1,"<a href=\"RelatedEntitiesProcessor.php.html#9\">App\\Services\\Cache\\RelatedEntitiesProcessor::__construct<\/a>"],[71.42857142857143,4,"<a href=\"RelatedEntitiesProcessor.php.html#14\">App\\Services\\Cache\\RelatedEntitiesProcessor::process<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/app/Modules/Shop/Http</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../../../_css/bootstrap.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/nv.d3.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/style.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../../../index.html">/var/www/app</a></li>
+         <li class="breadcrumb-item"><a href="../../index.html">Modules</a></li>
+         <li class="breadcrumb-item"><a href="../index.html">Shop</a></li>
+         <li class="breadcrumb-item"><a href="index.html">Http</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Controllers/API/OrderController.php.html#31">App\Modules\Shop\Http\Controllers\API\OrderController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/ProductController.php.html#32">App\Modules\Shop\Http\Controllers\API\ProductController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/SentCalendarController.php.html#25">App\Modules\Shop\Http\Controllers\API\SentCalendarController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/ProductController.php.html#24">App\Modules\Shop\Http\Controllers\API\V3\Admin\ProductController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/OrderController.php.html#30">App\Modules\Shop\Http\Controllers\API\V3\Client\OrderController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/ProductController.php.html#34">App\Modules\Shop\Http\Controllers\API\V3\Client\ProductController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/SentCalendarController.php.html#27">App\Modules\Shop\Http\Controllers\API\V3\Client\SentCalendarController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OrderController.php.html#33">App\Modules\Shop\Http\Controllers\OrderController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/ProductController.php.html#35">App\Modules\Shop\Http\Controllers\ProductController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/OrderFilter.php.html#25">App\Modules\Shop\Http\Filters\OrderFilter</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/ProductFilter.php.html#26">App\Modules\Shop\Http\Filters\ProductFilter</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V3/Client/StoreOrderRequest.php.html#22">App\Modules\Shop\Http\Requests\API\V3\Client\StoreOrderRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Api/V1/FilterResource.php.html#25">App\Modules\Shop\Http\Resources\Api\V1\FilterResource</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Api/V1/OrderResource.php.html#25">App\Modules\Shop\Http\Resources\Api\V1\OrderResource</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Api/V1/ProductResource.php.html#25">App\Modules\Shop\Http\Resources\Api\V1\ProductResource</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Api/V1/ProductSearchResource.php.html#22">App\Modules\Shop\Http\Resources\Api\V1\ProductSearchResource</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Api/V1/VariantResource.php.html#25">App\Modules\Shop\Http\Resources\Api\V1\VariantResource</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/OrderLogResourceTransformer.php.html#23">App\Modules\Shop\Http\Resources\OrderLogResourceTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/OrderResourceTransformer.php.html#24">App\Modules\Shop\Http\Resources\OrderResourceTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/ProductTransformer.php.html#32">App\Modules\Shop\Http\Transformers\V3\Admin\ProductTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/OrderTransformer.php.html#29">App\Modules\Shop\Http\Transformers\V3\Client\OrderTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/ProductTransformer.php.html#31">App\Modules\Shop\Http\Transformers\V3\Client\ProductTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/VariantTransformer.php.html#26">App\Modules\Shop\Http\Transformers\V3\Client\VariantTransformer</a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Filters/ProductFilter.php.html#26">App\Modules\Shop\Http\Filters\ProductFilter</a></td><td class="text-right">462</td></tr>
+       <tr><td><a href="Controllers/ProductController.php.html#35">App\Modules\Shop\Http\Controllers\ProductController</a></td><td class="text-right">132</td></tr>
+       <tr><td><a href="Filters/OrderFilter.php.html#25">App\Modules\Shop\Http\Filters\OrderFilter</a></td><td class="text-right">110</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/ProductTransformer.php.html#32">App\Modules\Shop\Http\Transformers\V3\Admin\ProductTransformer</a></td><td class="text-right">72</td></tr>
+       <tr><td><a href="Controllers/API/OrderController.php.html#31">App\Modules\Shop\Http\Controllers\API\OrderController</a></td><td class="text-right">56</td></tr>
+       <tr><td><a href="Controllers/OrderController.php.html#33">App\Modules\Shop\Http\Controllers\OrderController</a></td><td class="text-right">56</td></tr>
+       <tr><td><a href="Transformers/V3/Client/ProductTransformer.php.html#31">App\Modules\Shop\Http\Transformers\V3\Client\ProductTransformer</a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="Controllers/API/ProductController.php.html#32">App\Modules\Shop\Http\Controllers\API\ProductController</a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/ProductController.php.html#34">App\Modules\Shop\Http\Controllers\API\V3\Client\ProductController</a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Resources/Api/V1/FilterResource.php.html#25">App\Modules\Shop\Http\Resources\Api\V1\FilterResource</a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Resources/OrderResourceTransformer.php.html#24">App\Modules\Shop\Http\Resources\OrderResourceTransformer</a></td><td class="text-right">12</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Controllers/API/OrderController.php.html#33"><abbr title="App\Modules\Shop\Http\Controllers\API\OrderController::list">list</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/OrderController.php.html#46"><abbr title="App\Modules\Shop\Http\Controllers\API\OrderController::find">find</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/OrderController.php.html#66"><abbr title="App\Modules\Shop\Http\Controllers\API\OrderController::create">create</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/ProductController.php.html#34"><abbr title="App\Modules\Shop\Http\Controllers\API\ProductController::list">list</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/ProductController.php.html#57"><abbr title="App\Modules\Shop\Http\Controllers\API\ProductController::filter">filter</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/ProductController.php.html#86"><abbr title="App\Modules\Shop\Http\Controllers\API\ProductController::find">find</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/SentCalendarController.php.html#38"><abbr title="App\Modules\Shop\Http\Controllers\API\SentCalendarController::list">list</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/ProductController.php.html#26"><abbr title="App\Modules\Shop\Http\Controllers\API\V3\Admin\ProductController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/OrderController.php.html#32"><abbr title="App\Modules\Shop\Http\Controllers\API\V3\Client\OrderController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/OrderController.php.html#37"><abbr title="App\Modules\Shop\Http\Controllers\API\V3\Client\OrderController::index">index</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/OrderController.php.html#44"><abbr title="App\Modules\Shop\Http\Controllers\API\V3\Client\OrderController::show">show</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/OrderController.php.html#51"><abbr title="App\Modules\Shop\Http\Controllers\API\V3\Client\OrderController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/ProductController.php.html#36"><abbr title="App\Modules\Shop\Http\Controllers\API\V3\Client\ProductController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/ProductController.php.html#47"><abbr title="App\Modules\Shop\Http\Controllers\API\V3\Client\ProductController::filter">filter</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/SentCalendarController.php.html#29"><abbr title="App\Modules\Shop\Http\Controllers\API\V3\Client\SentCalendarController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/SentCalendarController.php.html#41"><abbr title="App\Modules\Shop\Http\Controllers\API\V3\Client\SentCalendarController::index">index</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OrderController.php.html#36"><abbr title="App\Modules\Shop\Http\Controllers\OrderController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OrderController.php.html#39"><abbr title="App\Modules\Shop\Http\Controllers\OrderController::list">list</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OrderController.php.html#65"><abbr title="App\Modules\Shop\Http\Controllers\OrderController::show">show</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OrderController.php.html#73"><abbr title="App\Modules\Shop\Http\Controllers\OrderController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OrderController.php.html#93"><abbr title="App\Modules\Shop\Http\Controllers\OrderController::updateTrackingCode">updateTrackingCode</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OrderController.php.html#101"><abbr title="App\Modules\Shop\Http\Controllers\OrderController::storeLog">storeLog</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/ProductController.php.html#37"><abbr title="App\Modules\Shop\Http\Controllers\ProductController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/ProductController.php.html#43"><abbr title="App\Modules\Shop\Http\Controllers\ProductController::list">list</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/ProductController.php.html#64"><abbr title="App\Modules\Shop\Http\Controllers\ProductController::add">add</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/ProductController.php.html#72"><abbr title="App\Modules\Shop\Http\Controllers\ProductController::save">save</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/ProductController.php.html#100"><abbr title="App\Modules\Shop\Http\Controllers\ProductController::edit">edit</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/ProductController.php.html#106"><abbr title="App\Modules\Shop\Http\Controllers\ProductController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/ProductController.php.html#113"><abbr title="App\Modules\Shop\Http\Controllers\ProductController::getForSelect">getForSelect</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/OrderFilter.php.html#27"><abbr title="App\Modules\Shop\Http\Filters\OrderFilter::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/OrderFilter.php.html#32"><abbr title="App\Modules\Shop\Http\Filters\OrderFilter::search">search</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/OrderFilter.php.html#51"><abbr title="App\Modules\Shop\Http\Filters\OrderFilter::byPaymentStatus">byPaymentStatus</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/OrderFilter.php.html#60"><abbr title="App\Modules\Shop\Http\Filters\OrderFilter::byCustomStatus">byCustomStatus</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/OrderFilter.php.html#76"><abbr title="App\Modules\Shop\Http\Filters\OrderFilter::byProductIds">byProductIds</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/ProductFilter.php.html#28"><abbr title="App\Modules\Shop\Http\Filters\ProductFilter::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/ProductFilter.php.html#33"><abbr title="App\Modules\Shop\Http\Filters\ProductFilter::search">search</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/ProductFilter.php.html#40"><abbr title="App\Modules\Shop\Http\Filters\ProductFilter::byStatus">byStatus</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/ProductFilter.php.html#49"><abbr title="App\Modules\Shop\Http\Filters\ProductFilter::byAttributes">byAttributes</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/ProductFilter.php.html#72"><abbr title="App\Modules\Shop\Http\Filters\ProductFilter::byCategory">byCategory</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/ProductFilter.php.html#86"><abbr title="App\Modules\Shop\Http\Filters\ProductFilter::byHasInventory">byHasInventory</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/ProductFilter.php.html#100"><abbr title="App\Modules\Shop\Http\Filters\ProductFilter::byPrices">byPrices</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/ProductFilter.php.html#122"><abbr title="App\Modules\Shop\Http\Filters\ProductFilter::bySort">bySort</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/ProductFilter.php.html#139"><abbr title="App\Modules\Shop\Http\Filters\ProductFilter::sortByPrice">sortByPrice</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V3/Client/StoreOrderRequest.php.html#29"><abbr title="App\Modules\Shop\Http\Requests\API\V3\Client\StoreOrderRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Api/V1/FilterResource.php.html#34"><abbr title="App\Modules\Shop\Http\Resources\Api\V1\FilterResource::toArray">toArray</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Api/V1/OrderResource.php.html#34"><abbr title="App\Modules\Shop\Http\Resources\Api\V1\OrderResource::toArray">toArray</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Api/V1/ProductResource.php.html#34"><abbr title="App\Modules\Shop\Http\Resources\Api\V1\ProductResource::toArray">toArray</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Api/V1/ProductSearchResource.php.html#24"><abbr title="App\Modules\Shop\Http\Resources\Api\V1\ProductSearchResource::toArray">toArray</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Api/V1/ProductSearchResource.php.html#32"><abbr title="App\Modules\Shop\Http\Resources\Api\V1\ProductSearchResource::with">with</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Api/V1/VariantResource.php.html#34"><abbr title="App\Modules\Shop\Http\Resources\Api\V1\VariantResource::toArray">toArray</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/OrderLogResourceTransformer.php.html#25"><abbr title="App\Modules\Shop\Http\Resources\OrderLogResourceTransformer::transform">transform</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/OrderResourceTransformer.php.html#26"><abbr title="App\Modules\Shop\Http\Resources\OrderResourceTransformer::transform">transform</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/ProductTransformer.php.html#50"><abbr title="App\Modules\Shop\Http\Transformers\V3\Admin\ProductTransformer::includeCategory">includeCategory</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/ProductTransformer.php.html#55"><abbr title="App\Modules\Shop\Http\Transformers\V3\Admin\ProductTransformer::includeBrand">includeBrand</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/ProductTransformer.php.html#63"><abbr title="App\Modules\Shop\Http\Transformers\V3\Admin\ProductTransformer::includeAttributes">includeAttributes</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/ProductTransformer.php.html#70"><abbr title="App\Modules\Shop\Http\Transformers\V3\Admin\ProductTransformer::includeAdditives">includeAdditives</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/ProductTransformer.php.html#77"><abbr title="App\Modules\Shop\Http\Transformers\V3\Admin\ProductTransformer::includeVariants">includeVariants</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/ProductTransformer.php.html#84"><abbr title="App\Modules\Shop\Http\Transformers\V3\Admin\ProductTransformer::includeMedia">includeMedia</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/ProductTransformer.php.html#91"><abbr title="App\Modules\Shop\Http\Transformers\V3\Admin\ProductTransformer::includeRecommendedProducts">includeRecommendedProducts</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/OrderTransformer.php.html#45"><abbr title="App\Modules\Shop\Http\Transformers\V3\Client\OrderTransformer::includePayment">includePayment</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/OrderTransformer.php.html#50"><abbr title="App\Modules\Shop\Http\Transformers\V3\Client\OrderTransformer::includeCart">includeCart</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/OrderTransformer.php.html#55"><abbr title="App\Modules\Shop\Http\Transformers\V3\Client\OrderTransformer::includeUser">includeUser</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/OrderTransformer.php.html#60"><abbr title="App\Modules\Shop\Http\Transformers\V3\Client\OrderTransformer::includeStatus">includeStatus</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/ProductTransformer.php.html#47"><abbr title="App\Modules\Shop\Http\Transformers\V3\Client\ProductTransformer::includeCategory">includeCategory</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/ProductTransformer.php.html#52"><abbr title="App\Modules\Shop\Http\Transformers\V3\Client\ProductTransformer::includeBrand">includeBrand</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/ProductTransformer.php.html#60"><abbr title="App\Modules\Shop\Http\Transformers\V3\Client\ProductTransformer::includeAttributes">includeAttributes</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/ProductTransformer.php.html#67"><abbr title="App\Modules\Shop\Http\Transformers\V3\Client\ProductTransformer::includeVariants">includeVariants</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/ProductTransformer.php.html#74"><abbr title="App\Modules\Shop\Http\Transformers\V3\Client\ProductTransformer::includeGalleryImages">includeGalleryImages</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/VariantTransformer.php.html#37"><abbr title="App\Modules\Shop\Http\Transformers\V3\Client\VariantTransformer::includeProduct">includeProduct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/VariantTransformer.php.html#42"><abbr title="App\Modules\Shop\Http\Transformers\V3\Client\VariantTransformer::includeAttribute">includeAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/VariantTransformer.php.html#47"><abbr title="App\Modules\Shop\Http\Transformers\V3\Client\VariantTransformer::includeValue">includeValue</abbr></a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Controllers/API/OrderController.php.html#66"><abbr title="App\Modules\Shop\Http\Controllers\API\OrderController::create">create</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/ProductController.php.html#47"><abbr title="App\Modules\Shop\Http\Controllers\API\V3\Client\ProductController::filter">filter</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Controllers/ProductController.php.html#72"><abbr title="App\Modules\Shop\Http\Controllers\ProductController::save">save</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Filters/ProductFilter.php.html#49"><abbr title="App\Modules\Shop\Http\Filters\ProductFilter::byAttributes">byAttributes</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Filters/ProductFilter.php.html#100"><abbr title="App\Modules\Shop\Http\Filters\ProductFilter::byPrices">byPrices</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Filters/OrderFilter.php.html#60"><abbr title="App\Modules\Shop\Http\Filters\OrderFilter::byCustomStatus">byCustomStatus</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Filters/OrderFilter.php.html#76"><abbr title="App\Modules\Shop\Http\Filters\OrderFilter::byProductIds">byProductIds</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Filters/ProductFilter.php.html#86"><abbr title="App\Modules\Shop\Http\Filters\ProductFilter::byHasInventory">byHasInventory</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Filters/ProductFilter.php.html#122"><abbr title="App\Modules\Shop\Http\Filters\ProductFilter::bySort">bySort</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Resources/Api/V1/FilterResource.php.html#34"><abbr title="App\Modules\Shop\Http\Resources\Api\V1\FilterResource::toArray">toArray</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Resources/OrderResourceTransformer.php.html#26"><abbr title="App\Modules\Shop\Http\Resources\OrderResourceTransformer::transform">transform</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Controllers/API/OrderController.php.html#46"><abbr title="App\Modules\Shop\Http\Controllers\API\OrderController::find">find</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/API/ProductController.php.html#57"><abbr title="App\Modules\Shop\Http\Controllers\API\ProductController::filter">filter</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/API/ProductController.php.html#86"><abbr title="App\Modules\Shop\Http\Controllers\API\ProductController::find">find</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/OrderController.php.html#73"><abbr title="App\Modules\Shop\Http\Controllers\OrderController::update">update</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/ProductController.php.html#43"><abbr title="App\Modules\Shop\Http\Controllers\ProductController::list">list</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Filters/OrderFilter.php.html#51"><abbr title="App\Modules\Shop\Http\Filters\OrderFilter::byPaymentStatus">byPaymentStatus</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Filters/ProductFilter.php.html#40"><abbr title="App\Modules\Shop\Http\Filters\ProductFilter::byStatus">byStatus</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Filters/ProductFilter.php.html#72"><abbr title="App\Modules\Shop\Http\Filters\ProductFilter::byCategory">byCategory</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/ProductTransformer.php.html#55"><abbr title="App\Modules\Shop\Http\Transformers\V3\Admin\ProductTransformer::includeBrand">includeBrand</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Transformers/V3/Client/ProductTransformer.php.html#52"><abbr title="App\Modules\Shop\Http\Transformers\V3\Client\ProductTransformer::includeBrand">includeBrand</abbr></a></td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 9.2.32</a> using <a href="https://secure.php.net/" target="_top">PHP 8.1.31</a> and <a href="https://phpunit.de/">PHPUnit 9.6.22</a> at Thu Jan 2 18:35:57 +0330 2025.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../../../_js/jquery.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../_js/d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../_js/nv.d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([23,0,0,0,0,0,0,0,0,0,0,1], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([71,0,0,0,0,0,0,0,0,0,0,0], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[0,7,"<a href=\"Controllers\/API\/OrderController.php.html#31\">App\\Modules\\Shop\\Http\\Controllers\\API\\OrderController<\/a>"],[0,5,"<a href=\"Controllers\/API\/ProductController.php.html#32\">App\\Modules\\Shop\\Http\\Controllers\\API\\ProductController<\/a>"],[0,1,"<a href=\"Controllers\/API\/SentCalendarController.php.html#25\">App\\Modules\\Shop\\Http\\Controllers\\API\\SentCalendarController<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/ProductController.php.html#24\">App\\Modules\\Shop\\Http\\Controllers\\API\\V3\\Admin\\ProductController<\/a>"],[0,4,"<a href=\"Controllers\/API\/V3\/Client\/OrderController.php.html#30\">App\\Modules\\Shop\\Http\\Controllers\\API\\V3\\Client\\OrderController<\/a>"],[0,5,"<a href=\"Controllers\/API\/V3\/Client\/ProductController.php.html#34\">App\\Modules\\Shop\\Http\\Controllers\\API\\V3\\Client\\ProductController<\/a>"],[0,2,"<a href=\"Controllers\/API\/V3\/Client\/SentCalendarController.php.html#27\">App\\Modules\\Shop\\Http\\Controllers\\API\\V3\\Client\\SentCalendarController<\/a>"],[0,7,"<a href=\"Controllers\/OrderController.php.html#33\">App\\Modules\\Shop\\Http\\Controllers\\OrderController<\/a>"],[0,11,"<a href=\"Controllers\/ProductController.php.html#35\">App\\Modules\\Shop\\Http\\Controllers\\ProductController<\/a>"],[0,10,"<a href=\"Filters\/OrderFilter.php.html#25\">App\\Modules\\Shop\\Http\\Filters\\OrderFilter<\/a>"],[0,21,"<a href=\"Filters\/ProductFilter.php.html#26\">App\\Modules\\Shop\\Http\\Filters\\ProductFilter<\/a>"],[0,1,"<a href=\"Requests\/API\/V3\/Client\/StoreOrderRequest.php.html#22\">App\\Modules\\Shop\\Http\\Requests\\API\\V3\\Client\\StoreOrderRequest<\/a>"],[0,3,"<a href=\"Resources\/Api\/V1\/FilterResource.php.html#25\">App\\Modules\\Shop\\Http\\Resources\\Api\\V1\\FilterResource<\/a>"],[0,1,"<a href=\"Resources\/Api\/V1\/OrderResource.php.html#25\">App\\Modules\\Shop\\Http\\Resources\\Api\\V1\\OrderResource<\/a>"],[0,1,"<a href=\"Resources\/Api\/V1\/ProductResource.php.html#25\">App\\Modules\\Shop\\Http\\Resources\\Api\\V1\\ProductResource<\/a>"],[0,2,"<a href=\"Resources\/Api\/V1\/ProductSearchResource.php.html#22\">App\\Modules\\Shop\\Http\\Resources\\Api\\V1\\ProductSearchResource<\/a>"],[0,1,"<a href=\"Resources\/Api\/V1\/VariantResource.php.html#25\">App\\Modules\\Shop\\Http\\Resources\\Api\\V1\\VariantResource<\/a>"],[0,1,"<a href=\"Resources\/OrderLogResourceTransformer.php.html#23\">App\\Modules\\Shop\\Http\\Resources\\OrderLogResourceTransformer<\/a>"],[0,3,"<a href=\"Resources\/OrderResourceTransformer.php.html#24\">App\\Modules\\Shop\\Http\\Resources\\OrderResourceTransformer<\/a>"],[0,8,"<a href=\"Transformers\/V3\/Admin\/ProductTransformer.php.html#32\">App\\Modules\\Shop\\Http\\Transformers\\V3\\Admin\\ProductTransformer<\/a>"],[0,4,"<a href=\"Transformers\/V3\/Client\/OrderTransformer.php.html#29\">App\\Modules\\Shop\\Http\\Transformers\\V3\\Client\\OrderTransformer<\/a>"],[100,0,"<a href=\"Transformers\/V3\/Client\/ProductFilterTransformer.php.html#22\">App\\Modules\\Shop\\Http\\Transformers\\V3\\Client\\ProductFilterTransformer<\/a>"],[0,6,"<a href=\"Transformers\/V3\/Client\/ProductTransformer.php.html#31\">App\\Modules\\Shop\\Http\\Transformers\\V3\\Client\\ProductTransformer<\/a>"],[0,3,"<a href=\"Transformers\/V3\/Client\/VariantTransformer.php.html#26\">App\\Modules\\Shop\\Http\\Transformers\\V3\\Client\\VariantTransformer<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[0,1,"<a href=\"Controllers\/API\/OrderController.php.html#33\">App\\Modules\\Shop\\Http\\Controllers\\API\\OrderController::list<\/a>"],[0,2,"<a href=\"Controllers\/API\/OrderController.php.html#46\">App\\Modules\\Shop\\Http\\Controllers\\API\\OrderController::find<\/a>"],[0,4,"<a href=\"Controllers\/API\/OrderController.php.html#66\">App\\Modules\\Shop\\Http\\Controllers\\API\\OrderController::create<\/a>"],[0,1,"<a href=\"Controllers\/API\/ProductController.php.html#34\">App\\Modules\\Shop\\Http\\Controllers\\API\\ProductController::list<\/a>"],[0,2,"<a href=\"Controllers\/API\/ProductController.php.html#57\">App\\Modules\\Shop\\Http\\Controllers\\API\\ProductController::filter<\/a>"],[0,2,"<a href=\"Controllers\/API\/ProductController.php.html#86\">App\\Modules\\Shop\\Http\\Controllers\\API\\ProductController::find<\/a>"],[0,1,"<a href=\"Controllers\/API\/SentCalendarController.php.html#38\">App\\Modules\\Shop\\Http\\Controllers\\API\\SentCalendarController::list<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/ProductController.php.html#26\">App\\Modules\\Shop\\Http\\Controllers\\API\\V3\\Admin\\ProductController::__construct<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/OrderController.php.html#32\">App\\Modules\\Shop\\Http\\Controllers\\API\\V3\\Client\\OrderController::__construct<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/OrderController.php.html#37\">App\\Modules\\Shop\\Http\\Controllers\\API\\V3\\Client\\OrderController::index<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/OrderController.php.html#44\">App\\Modules\\Shop\\Http\\Controllers\\API\\V3\\Client\\OrderController::show<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/OrderController.php.html#51\">App\\Modules\\Shop\\Http\\Controllers\\API\\V3\\Client\\OrderController::store<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/ProductController.php.html#36\">App\\Modules\\Shop\\Http\\Controllers\\API\\V3\\Client\\ProductController::__construct<\/a>"],[0,4,"<a href=\"Controllers\/API\/V3\/Client\/ProductController.php.html#47\">App\\Modules\\Shop\\Http\\Controllers\\API\\V3\\Client\\ProductController::filter<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/SentCalendarController.php.html#29\">App\\Modules\\Shop\\Http\\Controllers\\API\\V3\\Client\\SentCalendarController::__construct<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/SentCalendarController.php.html#41\">App\\Modules\\Shop\\Http\\Controllers\\API\\V3\\Client\\SentCalendarController::index<\/a>"],[0,1,"<a href=\"Controllers\/OrderController.php.html#36\">App\\Modules\\Shop\\Http\\Controllers\\OrderController::__construct<\/a>"],[0,1,"<a href=\"Controllers\/OrderController.php.html#39\">App\\Modules\\Shop\\Http\\Controllers\\OrderController::list<\/a>"],[0,1,"<a href=\"Controllers\/OrderController.php.html#65\">App\\Modules\\Shop\\Http\\Controllers\\OrderController::show<\/a>"],[0,2,"<a href=\"Controllers\/OrderController.php.html#73\">App\\Modules\\Shop\\Http\\Controllers\\OrderController::update<\/a>"],[0,1,"<a href=\"Controllers\/OrderController.php.html#93\">App\\Modules\\Shop\\Http\\Controllers\\OrderController::updateTrackingCode<\/a>"],[0,1,"<a href=\"Controllers\/OrderController.php.html#101\">App\\Modules\\Shop\\Http\\Controllers\\OrderController::storeLog<\/a>"],[0,1,"<a href=\"Controllers\/ProductController.php.html#37\">App\\Modules\\Shop\\Http\\Controllers\\ProductController::__construct<\/a>"],[0,2,"<a href=\"Controllers\/ProductController.php.html#43\">App\\Modules\\Shop\\Http\\Controllers\\ProductController::list<\/a>"],[0,1,"<a href=\"Controllers\/ProductController.php.html#64\">App\\Modules\\Shop\\Http\\Controllers\\ProductController::add<\/a>"],[0,4,"<a href=\"Controllers\/ProductController.php.html#72\">App\\Modules\\Shop\\Http\\Controllers\\ProductController::save<\/a>"],[0,1,"<a href=\"Controllers\/ProductController.php.html#100\">App\\Modules\\Shop\\Http\\Controllers\\ProductController::edit<\/a>"],[0,1,"<a href=\"Controllers\/ProductController.php.html#106\">App\\Modules\\Shop\\Http\\Controllers\\ProductController::delete<\/a>"],[0,1,"<a href=\"Controllers\/ProductController.php.html#113\">App\\Modules\\Shop\\Http\\Controllers\\ProductController::getForSelect<\/a>"],[0,1,"<a href=\"Filters\/OrderFilter.php.html#27\">App\\Modules\\Shop\\Http\\Filters\\OrderFilter::__construct<\/a>"],[0,1,"<a href=\"Filters\/OrderFilter.php.html#32\">App\\Modules\\Shop\\Http\\Filters\\OrderFilter::search<\/a>"],[0,2,"<a href=\"Filters\/OrderFilter.php.html#51\">App\\Modules\\Shop\\Http\\Filters\\OrderFilter::byPaymentStatus<\/a>"],[0,3,"<a href=\"Filters\/OrderFilter.php.html#60\">App\\Modules\\Shop\\Http\\Filters\\OrderFilter::byCustomStatus<\/a>"],[0,3,"<a href=\"Filters\/OrderFilter.php.html#76\">App\\Modules\\Shop\\Http\\Filters\\OrderFilter::byProductIds<\/a>"],[0,1,"<a href=\"Filters\/ProductFilter.php.html#28\">App\\Modules\\Shop\\Http\\Filters\\ProductFilter::__construct<\/a>"],[0,1,"<a href=\"Filters\/ProductFilter.php.html#33\">App\\Modules\\Shop\\Http\\Filters\\ProductFilter::search<\/a>"],[0,2,"<a href=\"Filters\/ProductFilter.php.html#40\">App\\Modules\\Shop\\Http\\Filters\\ProductFilter::byStatus<\/a>"],[0,4,"<a href=\"Filters\/ProductFilter.php.html#49\">App\\Modules\\Shop\\Http\\Filters\\ProductFilter::byAttributes<\/a>"],[0,2,"<a href=\"Filters\/ProductFilter.php.html#72\">App\\Modules\\Shop\\Http\\Filters\\ProductFilter::byCategory<\/a>"],[0,3,"<a href=\"Filters\/ProductFilter.php.html#86\">App\\Modules\\Shop\\Http\\Filters\\ProductFilter::byHasInventory<\/a>"],[0,4,"<a href=\"Filters\/ProductFilter.php.html#100\">App\\Modules\\Shop\\Http\\Filters\\ProductFilter::byPrices<\/a>"],[0,3,"<a href=\"Filters\/ProductFilter.php.html#122\">App\\Modules\\Shop\\Http\\Filters\\ProductFilter::bySort<\/a>"],[0,1,"<a href=\"Filters\/ProductFilter.php.html#139\">App\\Modules\\Shop\\Http\\Filters\\ProductFilter::sortByPrice<\/a>"],[0,1,"<a href=\"Requests\/API\/V3\/Client\/StoreOrderRequest.php.html#29\">App\\Modules\\Shop\\Http\\Requests\\API\\V3\\Client\\StoreOrderRequest::rules<\/a>"],[0,3,"<a href=\"Resources\/Api\/V1\/FilterResource.php.html#34\">App\\Modules\\Shop\\Http\\Resources\\Api\\V1\\FilterResource::toArray<\/a>"],[0,1,"<a href=\"Resources\/Api\/V1\/OrderResource.php.html#34\">App\\Modules\\Shop\\Http\\Resources\\Api\\V1\\OrderResource::toArray<\/a>"],[0,1,"<a href=\"Resources\/Api\/V1\/ProductResource.php.html#34\">App\\Modules\\Shop\\Http\\Resources\\Api\\V1\\ProductResource::toArray<\/a>"],[0,1,"<a href=\"Resources\/Api\/V1\/ProductSearchResource.php.html#24\">App\\Modules\\Shop\\Http\\Resources\\Api\\V1\\ProductSearchResource::toArray<\/a>"],[0,1,"<a href=\"Resources\/Api\/V1\/ProductSearchResource.php.html#32\">App\\Modules\\Shop\\Http\\Resources\\Api\\V1\\ProductSearchResource::with<\/a>"],[0,1,"<a href=\"Resources\/Api\/V1\/VariantResource.php.html#34\">App\\Modules\\Shop\\Http\\Resources\\Api\\V1\\VariantResource::toArray<\/a>"],[0,1,"<a href=\"Resources\/OrderLogResourceTransformer.php.html#25\">App\\Modules\\Shop\\Http\\Resources\\OrderLogResourceTransformer::transform<\/a>"],[0,3,"<a href=\"Resources\/OrderResourceTransformer.php.html#26\">App\\Modules\\Shop\\Http\\Resources\\OrderResourceTransformer::transform<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/ProductTransformer.php.html#50\">App\\Modules\\Shop\\Http\\Transformers\\V3\\Admin\\ProductTransformer::includeCategory<\/a>"],[0,2,"<a href=\"Transformers\/V3\/Admin\/ProductTransformer.php.html#55\">App\\Modules\\Shop\\Http\\Transformers\\V3\\Admin\\ProductTransformer::includeBrand<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/ProductTransformer.php.html#63\">App\\Modules\\Shop\\Http\\Transformers\\V3\\Admin\\ProductTransformer::includeAttributes<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/ProductTransformer.php.html#70\">App\\Modules\\Shop\\Http\\Transformers\\V3\\Admin\\ProductTransformer::includeAdditives<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/ProductTransformer.php.html#77\">App\\Modules\\Shop\\Http\\Transformers\\V3\\Admin\\ProductTransformer::includeVariants<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/ProductTransformer.php.html#84\">App\\Modules\\Shop\\Http\\Transformers\\V3\\Admin\\ProductTransformer::includeMedia<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/ProductTransformer.php.html#91\">App\\Modules\\Shop\\Http\\Transformers\\V3\\Admin\\ProductTransformer::includeRecommendedProducts<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/OrderTransformer.php.html#45\">App\\Modules\\Shop\\Http\\Transformers\\V3\\Client\\OrderTransformer::includePayment<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/OrderTransformer.php.html#50\">App\\Modules\\Shop\\Http\\Transformers\\V3\\Client\\OrderTransformer::includeCart<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/OrderTransformer.php.html#55\">App\\Modules\\Shop\\Http\\Transformers\\V3\\Client\\OrderTransformer::includeUser<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/OrderTransformer.php.html#60\">App\\Modules\\Shop\\Http\\Transformers\\V3\\Client\\OrderTransformer::includeStatus<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/ProductTransformer.php.html#47\">App\\Modules\\Shop\\Http\\Transformers\\V3\\Client\\ProductTransformer::includeCategory<\/a>"],[0,2,"<a href=\"Transformers\/V3\/Client\/ProductTransformer.php.html#52\">App\\Modules\\Shop\\Http\\Transformers\\V3\\Client\\ProductTransformer::includeBrand<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/ProductTransformer.php.html#60\">App\\Modules\\Shop\\Http\\Transformers\\V3\\Client\\ProductTransformer::includeAttributes<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/ProductTransformer.php.html#67\">App\\Modules\\Shop\\Http\\Transformers\\V3\\Client\\ProductTransformer::includeVariants<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/ProductTransformer.php.html#74\">App\\Modules\\Shop\\Http\\Transformers\\V3\\Client\\ProductTransformer::includeGalleryImages<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/VariantTransformer.php.html#37\">App\\Modules\\Shop\\Http\\Transformers\\V3\\Client\\VariantTransformer::includeProduct<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/VariantTransformer.php.html#42\">App\\Modules\\Shop\\Http\\Transformers\\V3\\Client\\VariantTransformer::includeAttribute<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/VariantTransformer.php.html#47\">App\\Modules\\Shop\\Http\\Transformers\\V3\\Client\\VariantTransformer::includeValue<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>

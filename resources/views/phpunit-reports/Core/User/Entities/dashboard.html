@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/app/Core/User/Entities</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../../../_css/bootstrap.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/nv.d3.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/style.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../../../index.html">/var/www/app</a></li>
+         <li class="breadcrumb-item"><a href="../../index.html">Core</a></li>
+         <li class="breadcrumb-item"><a href="../index.html">User</a></li>
+         <li class="breadcrumb-item"><a href="index.html">Entities</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Accessors.php.html#10">App\Core\User\Entities\Accessors</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Casts/PersonaMatch.php.html#24">App\Core\User\Entities\Casts\PersonaMatch</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Casts/UserAnswers.php.html#24">App\Core\User\Entities\Casts\UserAnswers</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resume.php.html#61">App\Core\User\Entities\Resume</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TemporaryCode.php.html#38">App\Core\User\Entities\TemporaryCode</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserLastActivityLog.php.html#34">App\Core\User\Entities\UserLastActivityLog</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserRequest.php.html#49">App\Core\User\Entities\UserRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserSetting.php.html#34">App\Core\User\Entities\UserSetting</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ValueObjects/PersonaMatch.php.html#5">App\Core\User\Entities\ValueObjects\PersonaMatch</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ValueObjects/UserAnswers.php.html#21">App\Core\User\Entities\ValueObjects\UserAnswers</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#128">App\Core\User\Entities\User</a></td><td class="text-right">4%</td></tr>
+       <tr><td><a href="PersonalAccessToken.php.html#46">App\Core\User\Entities\PersonalAccessToken</a></td><td class="text-right">64%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="User.php.html#128">App\Core\User\Entities\User</a></td><td class="text-right">9752</td></tr>
+       <tr><td><a href="Accessors.php.html#10">App\Core\User\Entities\Accessors</a></td><td class="text-right">600</td></tr>
+       <tr><td><a href="UserRequest.php.html#49">App\Core\User\Entities\UserRequest</a></td><td class="text-right">272</td></tr>
+       <tr><td><a href="Casts/PersonaMatch.php.html#24">App\Core\User\Entities\Casts\PersonaMatch</a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Casts/UserAnswers.php.html#24">App\Core\User\Entities\Casts\UserAnswers</a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="PersonalAccessToken.php.html#46">App\Core\User\Entities\PersonalAccessToken</a></td><td class="text-right">7</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Accessors.php.html#12"><abbr title="App\Core\User\Entities\Accessors::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Accessors.php.html#16"><abbr title="App\Core\User\Entities\Accessors::setOtpAttribute">setOtpAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Accessors.php.html#21"><abbr title="App\Core\User\Entities\Accessors::setOTPExpiresAtAttribute">setOTPExpiresAtAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Accessors.php.html#26"><abbr title="App\Core\User\Entities\Accessors::setMobileVerifiedAttribute">setMobileVerifiedAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Accessors.php.html#31"><abbr title="App\Core\User\Entities\Accessors::setRoles">setRoles</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Accessors.php.html#48"><abbr title="App\Core\User\Entities\Accessors::getResumeUrlAttribute">getResumeUrlAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Accessors.php.html#60"><abbr title="App\Core\User\Entities\Accessors::getOTPAttribute">getOTPAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Accessors.php.html#65"><abbr title="App\Core\User\Entities\Accessors::getOTPExpiresAtAttribute">getOTPExpiresAtAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Accessors.php.html#72"><abbr title="App\Core\User\Entities\Accessors::getTotalSpentAttribute">getTotalSpentAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Accessors.php.html#77"><abbr title="App\Core\User\Entities\Accessors::getFirstNameAttribute">getFirstNameAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Accessors.php.html#82"><abbr title="App\Core\User\Entities\Accessors::getLastNameAttribute">getLastNameAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Accessors.php.html#87"><abbr title="App\Core\User\Entities\Accessors::getAffIdAttribute">getAffIdAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Accessors.php.html#92"><abbr title="App\Core\User\Entities\Accessors::getRolesNamesAttribute">getRolesNamesAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Accessors.php.html#102"><abbr title="App\Core\User\Entities\Accessors::getRolesAttribute">getRolesAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Accessors.php.html#107"><abbr title="App\Core\User\Entities\Accessors::getRolesInStringAttribute">getRolesInStringAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Accessors.php.html#112"><abbr title="App\Core\User\Entities\Accessors::getPermissionsAttribute">getPermissionsAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Accessors.php.html#124"><abbr title="App\Core\User\Entities\Accessors::getCreatedAtInPersianAttribute">getCreatedAtInPersianAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Casts/PersonaMatch.php.html#26"><abbr title="App\Core\User\Entities\Casts\PersonaMatch::get">get</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Casts/PersonaMatch.php.html#38"><abbr title="App\Core\User\Entities\Casts\PersonaMatch::set">set</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Casts/UserAnswers.php.html#26"><abbr title="App\Core\User\Entities\Casts\UserAnswers::get">get</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Casts/UserAnswers.php.html#42"><abbr title="App\Core\User\Entities\Casts\UserAnswers::set">set</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PersonalAccessToken.php.html#81"><abbr title="App\Core\User\Entities\PersonalAccessToken::newFactory">newFactory</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resume.php.html#97"><abbr title="App\Core\User\Entities\Resume::getAppendToArray">getAppendToArray</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resume.php.html#105"><abbr title="App\Core\User\Entities\Resume::findByUserId">findByUserId</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resume.php.html#110"><abbr title="App\Core\User\Entities\Resume::user">user</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resume.php.html#115"><abbr title="App\Core\User\Entities\Resume::mobile">mobile</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resume.php.html#124"><abbr title="App\Core\User\Entities\Resume::landlineNumber">landlineNumber</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resume.php.html#133"><abbr title="App\Core\User\Entities\Resume::email">email</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resume.php.html#142"><abbr title="App\Core\User\Entities\Resume::address">address</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resume.php.html#151"><abbr title="App\Core\User\Entities\Resume::whatsapp">whatsapp</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resume.php.html#160"><abbr title="App\Core\User\Entities\Resume::telegram">telegram</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resume.php.html#169"><abbr title="App\Core\User\Entities\Resume::github">github</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resume.php.html#178"><abbr title="App\Core\User\Entities\Resume::dribble">dribble</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resume.php.html#187"><abbr title="App\Core\User\Entities\Resume::gitlab">gitlab</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resume.php.html#196"><abbr title="App\Core\User\Entities\Resume::linkedin">linkedin</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resume.php.html#205"><abbr title="App\Core\User\Entities\Resume::x">x</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resume.php.html#214"><abbr title="App\Core\User\Entities\Resume::instagram">instagram</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resume.php.html#223"><abbr title="App\Core\User\Entities\Resume::website">website</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resume.php.html#232"><abbr title="App\Core\User\Entities\Resume::getAvatarAttribute">getAvatarAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resume.php.html#237"><abbr title="App\Core\User\Entities\Resume::getBannerAttribute">getBannerAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TemporaryCode.php.html#57"><abbr title="App\Core\User\Entities\TemporaryCode::newFactory">newFactory</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TemporaryCode.php.html#62"><abbr title="App\Core\User\Entities\TemporaryCode::user">user</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#184"><abbr title="App\Core\User\Entities\User::new">new</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#200"><abbr title="App\Core\User\Entities\User::findByEmail">findByEmail</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#205"><abbr title="App\Core\User\Entities\User::findByMobile">findByMobile</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#210"><abbr title="App\Core\User\Entities\User::findByCode">findByCode</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#215"><abbr title="App\Core\User\Entities\User::findByRole">findByRole</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#220"><abbr title="App\Core\User\Entities\User::findByPosition">findByPosition</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#239"><abbr title="App\Core\User\Entities\User::getTeachers">getTeachers</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#244"><abbr title="App\Core\User\Entities\User::system">system</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#249"><abbr title="App\Core\User\Entities\User::getCrmUsers">getCrmUsers</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#257"><abbr title="App\Core\User\Entities\User::generateRandomPassword">generateRandomPassword</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#262"><abbr title="App\Core\User\Entities\User::getForSelect">getForSelect</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#271"><abbr title="App\Core\User\Entities\User::generateCodeWithId">generateCodeWithId</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#281"><abbr title="App\Core\User\Entities\User::hasMobile">hasMobile</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#286"><abbr title="App\Core\User\Entities\User::hasEmail">hasEmail</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#291"><abbr title="App\Core\User\Entities\User::generateCode">generateCode</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#296"><abbr title="App\Core\User\Entities\User::getDefaultUsername">getDefaultUsername</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#301"><abbr title="App\Core\User\Entities\User::getDefaultDisplayName">getDefaultDisplayName</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#306"><abbr title="App\Core\User\Entities\User::assignDefaultPosition">assignDefaultPosition</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#342"><abbr title="App\Core\User\Entities\User::updateDescription">updateDescription</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#350"><abbr title="App\Core\User\Entities\User::scopeAdmins">scopeAdmins</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#355"><abbr title="App\Core\User\Entities\User::scopeSearch">scopeSearch</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#379"><abbr title="App\Core\User\Entities\User::productFaculty">productFaculty</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#392"><abbr title="App\Core\User\Entities\User::products">products</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#397"><abbr title="App\Core\User\Entities\User::cards">cards</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#402"><abbr title="App\Core\User\Entities\User::enrollments">enrollments</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#407"><abbr title="App\Core\User\Entities\User::notes">notes</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#412"><abbr title="App\Core\User\Entities\User::posts">posts</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#417"><abbr title="App\Core\User\Entities\User::addresses">addresses</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#422"><abbr title="App\Core\User\Entities\User::occasions">occasions</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#427"><abbr title="App\Core\User\Entities\User::resume">resume</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#432"><abbr title="App\Core\User\Entities\User::bankAccounts">bankAccounts</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#437"><abbr title="App\Core\User\Entities\User::shopOrders">shopOrders</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#443"><abbr title="App\Core\User\Entities\User::cityModel">cityModel</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#448"><abbr title="App\Core\User\Entities\User::conversations">conversations</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#464"><abbr title="App\Core\User\Entities\User::messages">messages</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#470"><abbr title="App\Core\User\Entities\User::regeneratePermissions">regeneratePermissions</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#474"><abbr title="App\Core\User\Entities\User::hasAccess">hasAccess</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#479"><abbr title="App\Core\User\Entities\User::isAManager">isAManager</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#484"><abbr title="App\Core\User\Entities\User::updatePassword">updatePassword</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#490"><abbr title="App\Core\User\Entities\User::updateEmail">updateEmail</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#496"><abbr title="App\Core\User\Entities\User::hasRole">hasRole</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#517"><abbr title="App\Core\User\Entities\User::verifyEmail">verifyEmail</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#524"><abbr title="App\Core\User\Entities\User::unVerifyEmail">unVerifyEmail</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#531"><abbr title="App\Core\User\Entities\User::verifyMobile">verifyMobile</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#538"><abbr title="App\Core\User\Entities\User::unVerifyMobile">unVerifyMobile</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#545"><abbr title="App\Core\User\Entities\User::daysFromRegisterDate">daysFromRegisterDate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#550"><abbr title="App\Core\User\Entities\User::otpExpired">otpExpired</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#557"><abbr title="App\Core\User\Entities\User::canResetPassword">canResetPassword</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#564"><abbr title="App\Core\User\Entities\User::allowToPasswordReset">allowToPasswordReset</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#571"><abbr title="App\Core\User\Entities\User::disallowToPasswordReset">disallowToPasswordReset</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#578"><abbr title="App\Core\User\Entities\User::addResumeBanner">addResumeBanner</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#586"><abbr title="App\Core\User\Entities\User::getPositionAttribute">getPositionAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#596"><abbr title="App\Core\User\Entities\User::getAvatarUrlAttribute">getAvatarUrlAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#614"><abbr title="App\Core\User\Entities\User::setOtpAttribute">setOtpAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#619"><abbr title="App\Core\User\Entities\User::setOtpExpiresAtAttribute">setOtpExpiresAtAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#624"><abbr title="App\Core\User\Entities\User::setRoles">setRoles</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#641"><abbr title="App\Core\User\Entities\User::getResumeUrlAttribute">getResumeUrlAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#653"><abbr title="App\Core\User\Entities\User::getOtpAttribute">getOtpAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#658"><abbr title="App\Core\User\Entities\User::getOtpExpiresAtAttribute">getOtpExpiresAtAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#663"><abbr title="App\Core\User\Entities\User::getTotalSpentAttribute">getTotalSpentAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#668"><abbr title="App\Core\User\Entities\User::firstName">firstName</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#677"><abbr title="App\Core\User\Entities\User::getRolesAttribute">getRolesAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#682"><abbr title="App\Core\User\Entities\User::getRolesInStringAttribute">getRolesInStringAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#687"><abbr title="App\Core\User\Entities\User::getCreatedAtInPersianAttribute">getCreatedAtInPersianAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#697"><abbr title="App\Core\User\Entities\User::addMeta">addMeta</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#706"><abbr title="App\Core\User\Entities\User::unsetMeta">unsetMeta</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#716"><abbr title="App\Core\User\Entities\User::userSettings">userSettings</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#721"><abbr title="App\Core\User\Entities\User::storeSetting">storeSetting</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#736"><abbr title="App\Core\User\Entities\User::dropSetting">dropSetting</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#745"><abbr title="App\Core\User\Entities\User::getSetting">getSetting</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#756"><abbr title="App\Core\User\Entities\User::replies">replies</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#781"><abbr title="App\Core\User\Entities\User::getAvatarImageAttribute">getAvatarImageAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#786"><abbr title="App\Core\User\Entities\User::getAvatarImageUrlAttribute">getAvatarImageUrlAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#791"><abbr title="App\Core\User\Entities\User::getMediaDefaultReplacements">getMediaDefaultReplacements</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserLastActivityLog.php.html#44"><abbr title="App\Core\User\Entities\UserLastActivityLog::user">user</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserRequest.php.html#60"><abbr title="App\Core\User\Entities\UserRequest::getPendingRequests">getPendingRequests</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserRequest.php.html#65"><abbr title="App\Core\User\Entities\UserRequest::getNotPendingRequests">getNotPendingRequests</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserRequest.php.html#70"><abbr title="App\Core\User\Entities\UserRequest::user">user</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserRequest.php.html#75"><abbr title="App\Core\User\Entities\UserRequest::responder">responder</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserRequest.php.html#80"><abbr title="App\Core\User\Entities\UserRequest::product">product</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserRequest.php.html#85"><abbr title="App\Core\User\Entities\UserRequest::paymentPlan">paymentPlan</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserRequest.php.html#90"><abbr title="App\Core\User\Entities\UserRequest::new">new</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserRequest.php.html#102"><abbr title="App\Core\User\Entities\UserRequest::setProduct">setProduct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserRequest.php.html#109"><abbr title="App\Core\User\Entities\UserRequest::setPaymentPlan">setPaymentPlan</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserRequest.php.html#117"><abbr title="App\Core\User\Entities\UserRequest::markAsAccepted">markAsAccepted</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserRequest.php.html#128"><abbr title="App\Core\User\Entities\UserRequest::markAsRejected">markAsRejected</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserRequest.php.html#141"><abbr title="App\Core\User\Entities\UserRequest::isPending">isPending</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserRequest.php.html#146"><abbr title="App\Core\User\Entities\UserRequest::isRejected">isRejected</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserRequest.php.html#151"><abbr title="App\Core\User\Entities\UserRequest::isAccepted">isAccepted</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserRequest.php.html#156"><abbr title="App\Core\User\Entities\UserRequest::newFactory">newFactory</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserSetting.php.html#47"><abbr title="App\Core\User\Entities\UserSetting::newQuery">newQuery</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserSetting.php.html#54"><abbr title="App\Core\User\Entities\UserSetting::user">user</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ValueObjects/PersonaMatch.php.html#7"><abbr title="App\Core\User\Entities\ValueObjects\PersonaMatch::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ValueObjects/PersonaMatch.php.html#16"><abbr title="App\Core\User\Entities\ValueObjects\PersonaMatch::getEmptyObject">getEmptyObject</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ValueObjects/UserAnswers.php.html#23"><abbr title="App\Core\User\Entities\ValueObjects\UserAnswers::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ValueObjects/UserAnswers.php.html#35"><abbr title="App\Core\User\Entities\ValueObjects\UserAnswers::getEmptyObject">getEmptyObject</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="User.php.html#329"><abbr title="App\Core\User\Entities\User::hasPosition">hasPosition</abbr></a></td><td class="text-right">60%</td></tr>
+       <tr><td><a href="PersonalAccessToken.php.html#55"><abbr title="App\Core\User\Entities\PersonalAccessToken::findToken">findToken</abbr></a></td><td class="text-right">68%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="User.php.html#596"><abbr title="App\Core\User\Entities\User::getAvatarUrlAttribute">getAvatarUrlAttribute</abbr></a></td><td class="text-right">56</td></tr>
+       <tr><td><a href="User.php.html#496"><abbr title="App\Core\User\Entities\User::hasRole">hasRole</abbr></a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="Accessors.php.html#31"><abbr title="App\Core\User\Entities\Accessors::setRoles">setRoles</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="User.php.html#624"><abbr title="App\Core\User\Entities\User::setRoles">setRoles</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Accessors.php.html#48"><abbr title="App\Core\User\Entities\Accessors::getResumeUrlAttribute">getResumeUrlAttribute</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="User.php.html#220"><abbr title="App\Core\User\Entities\User::findByPosition">findByPosition</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="User.php.html#641"><abbr title="App\Core\User\Entities\User::getResumeUrlAttribute">getResumeUrlAttribute</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Accessors.php.html#65"><abbr title="App\Core\User\Entities\Accessors::getOTPExpiresAtAttribute">getOTPExpiresAtAttribute</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Accessors.php.html#112"><abbr title="App\Core\User\Entities\Accessors::getPermissionsAttribute">getPermissionsAttribute</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Casts/PersonaMatch.php.html#38"><abbr title="App\Core\User\Entities\Casts\PersonaMatch::set">set</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Casts/UserAnswers.php.html#42"><abbr title="App\Core\User\Entities\Casts\UserAnswers::set">set</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="User.php.html#184"><abbr title="App\Core\User\Entities\User::new">new</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="User.php.html#271"><abbr title="App\Core\User\Entities\User::generateCodeWithId">generateCodeWithId</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="User.php.html#355"><abbr title="App\Core\User\Entities\User::scopeSearch">scopeSearch</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="User.php.html#550"><abbr title="App\Core\User\Entities\User::otpExpired">otpExpired</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="User.php.html#557"><abbr title="App\Core\User\Entities\User::canResetPassword">canResetPassword</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="User.php.html#658"><abbr title="App\Core\User\Entities\User::getOtpExpiresAtAttribute">getOtpExpiresAtAttribute</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="User.php.html#706"><abbr title="App\Core\User\Entities\User::unsetMeta">unsetMeta</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="UserRequest.php.html#128"><abbr title="App\Core\User\Entities\UserRequest::markAsRejected">markAsRejected</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="PersonalAccessToken.php.html#55"><abbr title="App\Core\User\Entities\PersonalAccessToken::findToken">findToken</abbr></a></td><td class="text-right">5</td></tr>
+       <tr><td><a href="User.php.html#329"><abbr title="App\Core\User\Entities\User::hasPosition">hasPosition</abbr></a></td><td class="text-right">2</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 9.2.32</a> using <a href="https://secure.php.net/" target="_top">PHP 8.1.31</a> and <a href="https://phpunit.de/">PHPUnit 9.6.22</a> at Thu Jan 2 18:35:57 +0330 2025.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../../../_js/jquery.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../_js/d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../_js/nv.d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([10,1,0,0,0,0,0,1,0,0,0,3], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([138,0,0,0,0,0,0,2,0,0,0,5], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[0,24,"<a href=\"Accessors.php.html#10\">App\\Core\\User\\Entities\\Accessors<\/a>"],[100,0,"<a href=\"Badge.php.html#5\">App\\Core\\User\\Entities\\Badge<\/a>"],[0,3,"<a href=\"Casts\/PersonaMatch.php.html#24\">App\\Core\\User\\Entities\\Casts\\PersonaMatch<\/a>"],[0,3,"<a href=\"Casts\/UserAnswers.php.html#24\">App\\Core\\User\\Entities\\Casts\\UserAnswers<\/a>"],[100,0,"<a href=\"FunnelMeta.php.html#5\">App\\Core\\User\\Entities\\FunnelMeta<\/a>"],[100,0,"<a href=\"PersonaAnswer.php.html#5\">App\\Core\\User\\Entities\\PersonaAnswer<\/a>"],[64.70588235294117,6,"<a href=\"PersonalAccessToken.php.html#46\">App\\Core\\User\\Entities\\PersonalAccessToken<\/a>"],[0,18,"<a href=\"Resume.php.html#61\">App\\Core\\User\\Entities\\Resume<\/a>"],[0,2,"<a href=\"TemporaryCode.php.html#38\">App\\Core\\User\\Entities\\TemporaryCode<\/a>"],[4.958677685950414,106,"<a href=\"User.php.html#128\">App\\Core\\User\\Entities\\User<\/a>"],[0,1,"<a href=\"UserLastActivityLog.php.html#34\">App\\Core\\User\\Entities\\UserLastActivityLog<\/a>"],[0,16,"<a href=\"UserRequest.php.html#49\">App\\Core\\User\\Entities\\UserRequest<\/a>"],[0,2,"<a href=\"UserSetting.php.html#34\">App\\Core\\User\\Entities\\UserSetting<\/a>"],[0,2,"<a href=\"ValueObjects\/PersonaMatch.php.html#5\">App\\Core\\User\\Entities\\ValueObjects\\PersonaMatch<\/a>"],[0,2,"<a href=\"ValueObjects\/UserAnswers.php.html#21\">App\\Core\\User\\Entities\\ValueObjects\\UserAnswers<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[0,1,"<a href=\"Accessors.php.html#12\">App\\Core\\User\\Entities\\Accessors::__construct<\/a>"],[0,1,"<a href=\"Accessors.php.html#16\">App\\Core\\User\\Entities\\Accessors::setOtpAttribute<\/a>"],[0,1,"<a href=\"Accessors.php.html#21\">App\\Core\\User\\Entities\\Accessors::setOTPExpiresAtAttribute<\/a>"],[0,1,"<a href=\"Accessors.php.html#26\">App\\Core\\User\\Entities\\Accessors::setMobileVerifiedAttribute<\/a>"],[0,4,"<a href=\"Accessors.php.html#31\">App\\Core\\User\\Entities\\Accessors::setRoles<\/a>"],[0,3,"<a href=\"Accessors.php.html#48\">App\\Core\\User\\Entities\\Accessors::getResumeUrlAttribute<\/a>"],[0,1,"<a href=\"Accessors.php.html#60\">App\\Core\\User\\Entities\\Accessors::getOTPAttribute<\/a>"],[0,2,"<a href=\"Accessors.php.html#65\">App\\Core\\User\\Entities\\Accessors::getOTPExpiresAtAttribute<\/a>"],[0,1,"<a href=\"Accessors.php.html#72\">App\\Core\\User\\Entities\\Accessors::getTotalSpentAttribute<\/a>"],[0,1,"<a href=\"Accessors.php.html#77\">App\\Core\\User\\Entities\\Accessors::getFirstNameAttribute<\/a>"],[0,1,"<a href=\"Accessors.php.html#82\">App\\Core\\User\\Entities\\Accessors::getLastNameAttribute<\/a>"],[0,1,"<a href=\"Accessors.php.html#87\">App\\Core\\User\\Entities\\Accessors::getAffIdAttribute<\/a>"],[0,1,"<a href=\"Accessors.php.html#92\">App\\Core\\User\\Entities\\Accessors::getRolesNamesAttribute<\/a>"],[0,1,"<a href=\"Accessors.php.html#102\">App\\Core\\User\\Entities\\Accessors::getRolesAttribute<\/a>"],[0,1,"<a href=\"Accessors.php.html#107\">App\\Core\\User\\Entities\\Accessors::getRolesInStringAttribute<\/a>"],[0,2,"<a href=\"Accessors.php.html#112\">App\\Core\\User\\Entities\\Accessors::getPermissionsAttribute<\/a>"],[0,1,"<a href=\"Accessors.php.html#124\">App\\Core\\User\\Entities\\Accessors::getCreatedAtInPersianAttribute<\/a>"],[0,1,"<a href=\"Casts\/PersonaMatch.php.html#26\">App\\Core\\User\\Entities\\Casts\\PersonaMatch::get<\/a>"],[0,2,"<a href=\"Casts\/PersonaMatch.php.html#38\">App\\Core\\User\\Entities\\Casts\\PersonaMatch::set<\/a>"],[0,1,"<a href=\"Casts\/UserAnswers.php.html#26\">App\\Core\\User\\Entities\\Casts\\UserAnswers::get<\/a>"],[0,2,"<a href=\"Casts\/UserAnswers.php.html#42\">App\\Core\\User\\Entities\\Casts\\UserAnswers::set<\/a>"],[68.75,5,"<a href=\"PersonalAccessToken.php.html#55\">App\\Core\\User\\Entities\\PersonalAccessToken::findToken<\/a>"],[0,1,"<a href=\"PersonalAccessToken.php.html#81\">App\\Core\\User\\Entities\\PersonalAccessToken::newFactory<\/a>"],[0,1,"<a href=\"Resume.php.html#97\">App\\Core\\User\\Entities\\Resume::getAppendToArray<\/a>"],[0,1,"<a href=\"Resume.php.html#105\">App\\Core\\User\\Entities\\Resume::findByUserId<\/a>"],[0,1,"<a href=\"Resume.php.html#110\">App\\Core\\User\\Entities\\Resume::user<\/a>"],[0,1,"<a href=\"Resume.php.html#115\">App\\Core\\User\\Entities\\Resume::mobile<\/a>"],[0,1,"<a href=\"Resume.php.html#124\">App\\Core\\User\\Entities\\Resume::landlineNumber<\/a>"],[0,1,"<a href=\"Resume.php.html#133\">App\\Core\\User\\Entities\\Resume::email<\/a>"],[0,1,"<a href=\"Resume.php.html#142\">App\\Core\\User\\Entities\\Resume::address<\/a>"],[0,1,"<a href=\"Resume.php.html#151\">App\\Core\\User\\Entities\\Resume::whatsapp<\/a>"],[0,1,"<a href=\"Resume.php.html#160\">App\\Core\\User\\Entities\\Resume::telegram<\/a>"],[0,1,"<a href=\"Resume.php.html#169\">App\\Core\\User\\Entities\\Resume::github<\/a>"],[0,1,"<a href=\"Resume.php.html#178\">App\\Core\\User\\Entities\\Resume::dribble<\/a>"],[0,1,"<a href=\"Resume.php.html#187\">App\\Core\\User\\Entities\\Resume::gitlab<\/a>"],[0,1,"<a href=\"Resume.php.html#196\">App\\Core\\User\\Entities\\Resume::linkedin<\/a>"],[0,1,"<a href=\"Resume.php.html#205\">App\\Core\\User\\Entities\\Resume::x<\/a>"],[0,1,"<a href=\"Resume.php.html#214\">App\\Core\\User\\Entities\\Resume::instagram<\/a>"],[0,1,"<a href=\"Resume.php.html#223\">App\\Core\\User\\Entities\\Resume::website<\/a>"],[0,1,"<a href=\"Resume.php.html#232\">App\\Core\\User\\Entities\\Resume::getAvatarAttribute<\/a>"],[0,1,"<a href=\"Resume.php.html#237\">App\\Core\\User\\Entities\\Resume::getBannerAttribute<\/a>"],[0,1,"<a href=\"TemporaryCode.php.html#57\">App\\Core\\User\\Entities\\TemporaryCode::newFactory<\/a>"],[0,1,"<a href=\"TemporaryCode.php.html#62\">App\\Core\\User\\Entities\\TemporaryCode::user<\/a>"],[0,2,"<a href=\"User.php.html#184\">App\\Core\\User\\Entities\\User::new<\/a>"],[0,1,"<a href=\"User.php.html#200\">App\\Core\\User\\Entities\\User::findByEmail<\/a>"],[0,1,"<a href=\"User.php.html#205\">App\\Core\\User\\Entities\\User::findByMobile<\/a>"],[0,1,"<a href=\"User.php.html#210\">App\\Core\\User\\Entities\\User::findByCode<\/a>"],[0,1,"<a href=\"User.php.html#215\">App\\Core\\User\\Entities\\User::findByRole<\/a>"],[0,3,"<a href=\"User.php.html#220\">App\\Core\\User\\Entities\\User::findByPosition<\/a>"],[0,1,"<a href=\"User.php.html#239\">App\\Core\\User\\Entities\\User::getTeachers<\/a>"],[0,1,"<a href=\"User.php.html#244\">App\\Core\\User\\Entities\\User::system<\/a>"],[0,1,"<a href=\"User.php.html#249\">App\\Core\\User\\Entities\\User::getCrmUsers<\/a>"],[0,1,"<a href=\"User.php.html#257\">App\\Core\\User\\Entities\\User::generateRandomPassword<\/a>"],[0,1,"<a href=\"User.php.html#262\">App\\Core\\User\\Entities\\User::getForSelect<\/a>"],[0,2,"<a href=\"User.php.html#271\">App\\Core\\User\\Entities\\User::generateCodeWithId<\/a>"],[0,1,"<a href=\"User.php.html#281\">App\\Core\\User\\Entities\\User::hasMobile<\/a>"],[0,1,"<a href=\"User.php.html#286\">App\\Core\\User\\Entities\\User::hasEmail<\/a>"],[0,1,"<a href=\"User.php.html#291\">App\\Core\\User\\Entities\\User::generateCode<\/a>"],[0,1,"<a href=\"User.php.html#296\">App\\Core\\User\\Entities\\User::getDefaultUsername<\/a>"],[0,1,"<a href=\"User.php.html#301\">App\\Core\\User\\Entities\\User::getDefaultDisplayName<\/a>"],[0,1,"<a href=\"User.php.html#306\">App\\Core\\User\\Entities\\User::assignDefaultPosition<\/a>"],[60,2,"<a href=\"User.php.html#329\">App\\Core\\User\\Entities\\User::hasPosition<\/a>"],[0,1,"<a href=\"User.php.html#342\">App\\Core\\User\\Entities\\User::updateDescription<\/a>"],[0,1,"<a href=\"User.php.html#350\">App\\Core\\User\\Entities\\User::scopeAdmins<\/a>"],[0,2,"<a href=\"User.php.html#355\">App\\Core\\User\\Entities\\User::scopeSearch<\/a>"],[0,1,"<a href=\"User.php.html#379\">App\\Core\\User\\Entities\\User::productFaculty<\/a>"],[100,1,"<a href=\"User.php.html#387\">App\\Core\\User\\Entities\\User::employee<\/a>"],[0,1,"<a href=\"User.php.html#392\">App\\Core\\User\\Entities\\User::products<\/a>"],[0,1,"<a href=\"User.php.html#397\">App\\Core\\User\\Entities\\User::cards<\/a>"],[0,1,"<a href=\"User.php.html#402\">App\\Core\\User\\Entities\\User::enrollments<\/a>"],[0,1,"<a href=\"User.php.html#407\">App\\Core\\User\\Entities\\User::notes<\/a>"],[0,1,"<a href=\"User.php.html#412\">App\\Core\\User\\Entities\\User::posts<\/a>"],[0,1,"<a href=\"User.php.html#417\">App\\Core\\User\\Entities\\User::addresses<\/a>"],[0,1,"<a href=\"User.php.html#422\">App\\Core\\User\\Entities\\User::occasions<\/a>"],[0,1,"<a href=\"User.php.html#427\">App\\Core\\User\\Entities\\User::resume<\/a>"],[0,1,"<a href=\"User.php.html#432\">App\\Core\\User\\Entities\\User::bankAccounts<\/a>"],[0,1,"<a href=\"User.php.html#437\">App\\Core\\User\\Entities\\User::shopOrders<\/a>"],[0,1,"<a href=\"User.php.html#443\">App\\Core\\User\\Entities\\User::cityModel<\/a>"],[0,1,"<a href=\"User.php.html#448\">App\\Core\\User\\Entities\\User::conversations<\/a>"],[0,1,"<a href=\"User.php.html#464\">App\\Core\\User\\Entities\\User::messages<\/a>"],[0,1,"<a href=\"User.php.html#470\">App\\Core\\User\\Entities\\User::regeneratePermissions<\/a>"],[0,1,"<a href=\"User.php.html#474\">App\\Core\\User\\Entities\\User::hasAccess<\/a>"],[0,1,"<a href=\"User.php.html#479\">App\\Core\\User\\Entities\\User::isAManager<\/a>"],[0,1,"<a href=\"User.php.html#484\">App\\Core\\User\\Entities\\User::updatePassword<\/a>"],[0,1,"<a href=\"User.php.html#490\">App\\Core\\User\\Entities\\User::updateEmail<\/a>"],[0,6,"<a href=\"User.php.html#496\">App\\Core\\User\\Entities\\User::hasRole<\/a>"],[0,1,"<a href=\"User.php.html#517\">App\\Core\\User\\Entities\\User::verifyEmail<\/a>"],[0,1,"<a href=\"User.php.html#524\">App\\Core\\User\\Entities\\User::unVerifyEmail<\/a>"],[0,1,"<a href=\"User.php.html#531\">App\\Core\\User\\Entities\\User::verifyMobile<\/a>"],[0,1,"<a href=\"User.php.html#538\">App\\Core\\User\\Entities\\User::unVerifyMobile<\/a>"],[0,1,"<a href=\"User.php.html#545\">App\\Core\\User\\Entities\\User::daysFromRegisterDate<\/a>"],[0,2,"<a href=\"User.php.html#550\">App\\Core\\User\\Entities\\User::otpExpired<\/a>"],[0,2,"<a href=\"User.php.html#557\">App\\Core\\User\\Entities\\User::canResetPassword<\/a>"],[0,1,"<a href=\"User.php.html#564\">App\\Core\\User\\Entities\\User::allowToPasswordReset<\/a>"],[0,1,"<a href=\"User.php.html#571\">App\\Core\\User\\Entities\\User::disallowToPasswordReset<\/a>"],[0,1,"<a href=\"User.php.html#578\">App\\Core\\User\\Entities\\User::addResumeBanner<\/a>"],[0,1,"<a href=\"User.php.html#586\">App\\Core\\User\\Entities\\User::getPositionAttribute<\/a>"],[100,1,"<a href=\"User.php.html#591\">App\\Core\\User\\Entities\\User::getFullNameAttribute<\/a>"],[0,7,"<a href=\"User.php.html#596\">App\\Core\\User\\Entities\\User::getAvatarUrlAttribute<\/a>"],[0,1,"<a href=\"User.php.html#614\">App\\Core\\User\\Entities\\User::setOtpAttribute<\/a>"],[0,1,"<a href=\"User.php.html#619\">App\\Core\\User\\Entities\\User::setOtpExpiresAtAttribute<\/a>"],[0,4,"<a href=\"User.php.html#624\">App\\Core\\User\\Entities\\User::setRoles<\/a>"],[0,3,"<a href=\"User.php.html#641\">App\\Core\\User\\Entities\\User::getResumeUrlAttribute<\/a>"],[0,1,"<a href=\"User.php.html#653\">App\\Core\\User\\Entities\\User::getOtpAttribute<\/a>"],[0,2,"<a href=\"User.php.html#658\">App\\Core\\User\\Entities\\User::getOtpExpiresAtAttribute<\/a>"],[0,1,"<a href=\"User.php.html#663\">App\\Core\\User\\Entities\\User::getTotalSpentAttribute<\/a>"],[0,1,"<a href=\"User.php.html#668\">App\\Core\\User\\Entities\\User::firstName<\/a>"],[0,1,"<a href=\"User.php.html#677\">App\\Core\\User\\Entities\\User::getRolesAttribute<\/a>"],[0,1,"<a href=\"User.php.html#682\">App\\Core\\User\\Entities\\User::getRolesInStringAttribute<\/a>"],[0,1,"<a href=\"User.php.html#687\">App\\Core\\User\\Entities\\User::getCreatedAtInPersianAttribute<\/a>"],[0,1,"<a href=\"User.php.html#697\">App\\Core\\User\\Entities\\User::addMeta<\/a>"],[0,2,"<a href=\"User.php.html#706\">App\\Core\\User\\Entities\\User::unsetMeta<\/a>"],[0,1,"<a href=\"User.php.html#716\">App\\Core\\User\\Entities\\User::userSettings<\/a>"],[0,1,"<a href=\"User.php.html#721\">App\\Core\\User\\Entities\\User::storeSetting<\/a>"],[0,1,"<a href=\"User.php.html#736\">App\\Core\\User\\Entities\\User::dropSetting<\/a>"],[0,1,"<a href=\"User.php.html#745\">App\\Core\\User\\Entities\\User::getSetting<\/a>"],[0,1,"<a href=\"User.php.html#756\">App\\Core\\User\\Entities\\User::replies<\/a>"],[100,1,"<a href=\"User.php.html#764\">App\\Core\\User\\Entities\\User::mobileVerified<\/a>"],[100,1,"<a href=\"User.php.html#774\">App\\Core\\User\\Entities\\User::emailVerified<\/a>"],[0,1,"<a href=\"User.php.html#781\">App\\Core\\User\\Entities\\User::getAvatarImageAttribute<\/a>"],[0,1,"<a href=\"User.php.html#786\">App\\Core\\User\\Entities\\User::getAvatarImageUrlAttribute<\/a>"],[0,1,"<a href=\"User.php.html#791\">App\\Core\\User\\Entities\\User::getMediaDefaultReplacements<\/a>"],[100,1,"<a href=\"User.php.html#799\">App\\Core\\User\\Entities\\User::newFactory<\/a>"],[0,1,"<a href=\"UserLastActivityLog.php.html#44\">App\\Core\\User\\Entities\\UserLastActivityLog::user<\/a>"],[0,1,"<a href=\"UserRequest.php.html#60\">App\\Core\\User\\Entities\\UserRequest::getPendingRequests<\/a>"],[0,1,"<a href=\"UserRequest.php.html#65\">App\\Core\\User\\Entities\\UserRequest::getNotPendingRequests<\/a>"],[0,1,"<a href=\"UserRequest.php.html#70\">App\\Core\\User\\Entities\\UserRequest::user<\/a>"],[0,1,"<a href=\"UserRequest.php.html#75\">App\\Core\\User\\Entities\\UserRequest::responder<\/a>"],[0,1,"<a href=\"UserRequest.php.html#80\">App\\Core\\User\\Entities\\UserRequest::product<\/a>"],[0,1,"<a href=\"UserRequest.php.html#85\">App\\Core\\User\\Entities\\UserRequest::paymentPlan<\/a>"],[0,1,"<a href=\"UserRequest.php.html#90\">App\\Core\\User\\Entities\\UserRequest::new<\/a>"],[0,1,"<a href=\"UserRequest.php.html#102\">App\\Core\\User\\Entities\\UserRequest::setProduct<\/a>"],[0,1,"<a href=\"UserRequest.php.html#109\">App\\Core\\User\\Entities\\UserRequest::setPaymentPlan<\/a>"],[0,1,"<a href=\"UserRequest.php.html#117\">App\\Core\\User\\Entities\\UserRequest::markAsAccepted<\/a>"],[0,2,"<a href=\"UserRequest.php.html#128\">App\\Core\\User\\Entities\\UserRequest::markAsRejected<\/a>"],[0,1,"<a href=\"UserRequest.php.html#141\">App\\Core\\User\\Entities\\UserRequest::isPending<\/a>"],[0,1,"<a href=\"UserRequest.php.html#146\">App\\Core\\User\\Entities\\UserRequest::isRejected<\/a>"],[0,1,"<a href=\"UserRequest.php.html#151\">App\\Core\\User\\Entities\\UserRequest::isAccepted<\/a>"],[0,1,"<a href=\"UserRequest.php.html#156\">App\\Core\\User\\Entities\\UserRequest::newFactory<\/a>"],[0,1,"<a href=\"UserSetting.php.html#47\">App\\Core\\User\\Entities\\UserSetting::newQuery<\/a>"],[0,1,"<a href=\"UserSetting.php.html#54\">App\\Core\\User\\Entities\\UserSetting::user<\/a>"],[0,1,"<a href=\"ValueObjects\/PersonaMatch.php.html#7\">App\\Core\\User\\Entities\\ValueObjects\\PersonaMatch::__construct<\/a>"],[0,1,"<a href=\"ValueObjects\/PersonaMatch.php.html#16\">App\\Core\\User\\Entities\\ValueObjects\\PersonaMatch::getEmptyObject<\/a>"],[0,1,"<a href=\"ValueObjects\/UserAnswers.php.html#23\">App\\Core\\User\\Entities\\ValueObjects\\UserAnswers::__construct<\/a>"],[0,1,"<a href=\"ValueObjects\/UserAnswers.php.html#35\">App\\Core\\User\\Entities\\ValueObjects\\UserAnswers::getEmptyObject<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>

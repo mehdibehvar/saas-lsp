@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/app/Core/BPMS/Services/OwnerConflictResolution</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../../../../_css/bootstrap.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../../_css/nv.d3.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../../_css/style.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../../../../index.html">/var/www/app</a></li>
+         <li class="breadcrumb-item"><a href="../../../index.html">Core</a></li>
+         <li class="breadcrumb-item"><a href="../../index.html">BPMS</a></li>
+         <li class="breadcrumb-item"><a href="../index.html">Services</a></li>
+         <li class="breadcrumb-item"><a href="index.html">OwnerConflictResolution</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Exceptions/AssignmentGuardException.php.html#22">App\Core\BPMS\Services\OwnerConflictResolution\Exceptions\AssignmentGuardException</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Exceptions/CallConflictException.php.html#22">App\Core\BPMS\Services\OwnerConflictResolution\Exceptions\CallConflictException</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FixCallConflict.php.html#35">App\Core\BPMS\Services\OwnerConflictResolution\FixCallConflict</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FixCallConflictRepo.php.html#7">App\Core\BPMS\Services\OwnerConflictResolution\FixCallConflictRepo</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskAssignmentGuard.php.html#32">App\Core\BPMS\Services\OwnerConflictResolution\TaskAssignmentGuard</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskAssignmentResponse.php.html#20">App\Core\BPMS\Services\OwnerConflictResolution\TaskAssignmentResponse</a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="TaskAssignmentGuard.php.html#32">App\Core\BPMS\Services\OwnerConflictResolution\TaskAssignmentGuard</a></td><td class="text-right">1056</td></tr>
+       <tr><td><a href="FixCallConflict.php.html#35">App\Core\BPMS\Services\OwnerConflictResolution\FixCallConflict</a></td><td class="text-right">870</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Exceptions/AssignmentGuardException.php.html#24"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\Exceptions\AssignmentGuardException::ownerNotFound">ownerNotFound</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Exceptions/CallConflictException.php.html#24"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\Exceptions\CallConflictException::progressBarException">progressBarException</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Exceptions/CallConflictException.php.html#29"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\Exceptions\CallConflictException::invalidData">invalidData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FixCallConflict.php.html#43"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\FixCallConflict::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FixCallConflict.php.html#55"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\FixCallConflict::fix">fix</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FixCallConflict.php.html#76"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\FixCallConflict::inCliMode">inCliMode</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FixCallConflict.php.html#87"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\FixCallConflict::startProgressBar">startProgressBar</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FixCallConflict.php.html#100"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\FixCallConflict::processChunk">processChunk</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FixCallConflict.php.html#113"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\FixCallConflict::getInitialData">getInitialData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FixCallConflict.php.html#122"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\FixCallConflict::processData">processData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FixCallConflict.php.html#141"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\FixCallConflict::processTasks">processTasks</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FixCallConflict.php.html#156"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\FixCallConflict::getFollowupDescription">getFollowupDescription</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FixCallConflict.php.html#169"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\FixCallConflict::hasMultipleOwner">hasMultipleOwner</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FixCallConflict.php.html#180"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\FixCallConflict::updateTaskOwner">updateTaskOwner</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FixCallConflict.php.html#195"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\FixCallConflict::getTasks">getTasks</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FixCallConflict.php.html#211"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\FixCallConflict::findPrimaryOwner">findPrimaryOwner</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FixCallConflict.php.html#221"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\FixCallConflict::handleTaskOwner">handleTaskOwner</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FixCallConflict.php.html#236"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\FixCallConflict::advanceProgress">advanceProgress</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FixCallConflictRepo.php.html#9"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\FixCallConflictRepo::getChunkedData">getChunkedData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FixCallConflictRepo.php.html#17"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\FixCallConflictRepo::getTotalCount">getTotalCount</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FixCallConflictRepo.php.html#27"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\FixCallConflictRepo::getQueries">getQueries</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FixCallConflictRepo.php.html#99"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\FixCallConflictRepo::getConcatQueries">getConcatQueries</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskAssignmentGuard.php.html#34"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\TaskAssignmentGuard::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskAssignmentGuard.php.html#43"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\TaskAssignmentGuard::validate">validate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskAssignmentGuard.php.html#64"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\TaskAssignmentGuard::hasCallConflict">hasCallConflict</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskAssignmentGuard.php.html#77"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\TaskAssignmentGuard::resolveCallConflict">resolveCallConflict</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskAssignmentGuard.php.html#92"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\TaskAssignmentGuard::existsTopOwnerConflict">existsTopOwnerConflict</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskAssignmentGuard.php.html#104"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\TaskAssignmentGuard::existsFirstOwnerConflict">existsFirstOwnerConflict</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskAssignmentGuard.php.html#119"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\TaskAssignmentGuard::getOwnerWithId">getOwnerWithId</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskAssignmentGuard.php.html#137"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\TaskAssignmentGuard::topOwnerConflict">topOwnerConflict</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskAssignmentGuard.php.html#155"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\TaskAssignmentGuard::firstOwnerConflict">firstOwnerConflict</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskAssignmentGuard.php.html#170"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\TaskAssignmentGuard::activeFixCallConflict">activeFixCallConflict</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskAssignmentGuard.php.html#175"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\TaskAssignmentGuard::canSkipCallConflict">canSkipCallConflict</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskAssignmentGuard.php.html#182"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\TaskAssignmentGuard::getOwnerFinderResponse">getOwnerFinderResponse</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskAssignmentGuard.php.html#191"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\TaskAssignmentGuard::isPinned">isPinned</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskAssignmentGuard.php.html#196"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\TaskAssignmentGuard::mismatchedOwnerResponse">mismatchedOwnerResponse</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskAssignmentGuard.php.html#211"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\TaskAssignmentGuard::hasDedicatedOwnersConflict">hasDedicatedOwnersConflict</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskAssignmentResponse.php.html#22"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\TaskAssignmentResponse::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="FixCallConflict.php.html#55"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\FixCallConflict::fix">fix</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="TaskAssignmentGuard.php.html#43"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\TaskAssignmentGuard::validate">validate</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="FixCallConflict.php.html#87"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\FixCallConflict::startProgressBar">startProgressBar</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="FixCallConflict.php.html#122"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\FixCallConflict::processData">processData</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="FixCallConflict.php.html#141"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\FixCallConflict::processTasks">processTasks</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="FixCallConflict.php.html#236"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\FixCallConflict::advanceProgress">advanceProgress</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="TaskAssignmentGuard.php.html#64"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\TaskAssignmentGuard::hasCallConflict">hasCallConflict</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="TaskAssignmentGuard.php.html#77"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\TaskAssignmentGuard::resolveCallConflict">resolveCallConflict</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="TaskAssignmentGuard.php.html#92"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\TaskAssignmentGuard::existsTopOwnerConflict">existsTopOwnerConflict</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="TaskAssignmentGuard.php.html#104"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\TaskAssignmentGuard::existsFirstOwnerConflict">existsFirstOwnerConflict</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="TaskAssignmentGuard.php.html#175"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\TaskAssignmentGuard::canSkipCallConflict">canSkipCallConflict</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="FixCallConflict.php.html#100"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\FixCallConflict::processChunk">processChunk</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="FixCallConflict.php.html#169"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\FixCallConflict::hasMultipleOwner">hasMultipleOwner</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="FixCallConflict.php.html#221"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\FixCallConflict::handleTaskOwner">handleTaskOwner</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="TaskAssignmentGuard.php.html#119"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\TaskAssignmentGuard::getOwnerWithId">getOwnerWithId</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="TaskAssignmentGuard.php.html#137"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\TaskAssignmentGuard::topOwnerConflict">topOwnerConflict</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="TaskAssignmentGuard.php.html#155"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\TaskAssignmentGuard::firstOwnerConflict">firstOwnerConflict</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="TaskAssignmentGuard.php.html#211"><abbr title="App\Core\BPMS\Services\OwnerConflictResolution\TaskAssignmentGuard::hasDedicatedOwnersConflict">hasDedicatedOwnersConflict</abbr></a></td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 9.2.32</a> using <a href="https://secure.php.net/" target="_top">PHP 8.1.31</a> and <a href="https://phpunit.de/">PHPUnit 9.6.22</a> at Thu Jan 2 18:35:57 +0330 2025.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../../../../_js/jquery.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../../_js/d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../../_js/nv.d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([6,0,0,0,0,0,0,0,0,0,0,0], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([38,0,0,0,0,0,0,0,0,0,0,0], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[0,1,"<a href=\"Exceptions\/AssignmentGuardException.php.html#22\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\Exceptions\\AssignmentGuardException<\/a>"],[0,2,"<a href=\"Exceptions\/CallConflictException.php.html#22\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\Exceptions\\CallConflictException<\/a>"],[0,29,"<a href=\"FixCallConflict.php.html#35\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\FixCallConflict<\/a>"],[0,4,"<a href=\"FixCallConflictRepo.php.html#7\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\FixCallConflictRepo<\/a>"],[0,32,"<a href=\"TaskAssignmentGuard.php.html#32\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\TaskAssignmentGuard<\/a>"],[0,1,"<a href=\"TaskAssignmentResponse.php.html#20\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\TaskAssignmentResponse<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[0,1,"<a href=\"Exceptions\/AssignmentGuardException.php.html#24\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\Exceptions\\AssignmentGuardException::ownerNotFound<\/a>"],[0,1,"<a href=\"Exceptions\/CallConflictException.php.html#24\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\Exceptions\\CallConflictException::progressBarException<\/a>"],[0,1,"<a href=\"Exceptions\/CallConflictException.php.html#29\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\Exceptions\\CallConflictException::invalidData<\/a>"],[0,1,"<a href=\"FixCallConflict.php.html#43\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\FixCallConflict::__construct<\/a>"],[0,4,"<a href=\"FixCallConflict.php.html#55\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\FixCallConflict::fix<\/a>"],[0,1,"<a href=\"FixCallConflict.php.html#76\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\FixCallConflict::inCliMode<\/a>"],[0,3,"<a href=\"FixCallConflict.php.html#87\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\FixCallConflict::startProgressBar<\/a>"],[0,2,"<a href=\"FixCallConflict.php.html#100\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\FixCallConflict::processChunk<\/a>"],[0,1,"<a href=\"FixCallConflict.php.html#113\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\FixCallConflict::getInitialData<\/a>"],[0,3,"<a href=\"FixCallConflict.php.html#122\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\FixCallConflict::processData<\/a>"],[0,3,"<a href=\"FixCallConflict.php.html#141\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\FixCallConflict::processTasks<\/a>"],[0,1,"<a href=\"FixCallConflict.php.html#156\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\FixCallConflict::getFollowupDescription<\/a>"],[0,2,"<a href=\"FixCallConflict.php.html#169\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\FixCallConflict::hasMultipleOwner<\/a>"],[0,1,"<a href=\"FixCallConflict.php.html#180\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\FixCallConflict::updateTaskOwner<\/a>"],[0,1,"<a href=\"FixCallConflict.php.html#195\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\FixCallConflict::getTasks<\/a>"],[0,1,"<a href=\"FixCallConflict.php.html#211\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\FixCallConflict::findPrimaryOwner<\/a>"],[0,2,"<a href=\"FixCallConflict.php.html#221\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\FixCallConflict::handleTaskOwner<\/a>"],[0,3,"<a href=\"FixCallConflict.php.html#236\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\FixCallConflict::advanceProgress<\/a>"],[0,1,"<a href=\"FixCallConflictRepo.php.html#9\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\FixCallConflictRepo::getChunkedData<\/a>"],[0,1,"<a href=\"FixCallConflictRepo.php.html#17\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\FixCallConflictRepo::getTotalCount<\/a>"],[0,1,"<a href=\"FixCallConflictRepo.php.html#27\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\FixCallConflictRepo::getQueries<\/a>"],[0,1,"<a href=\"FixCallConflictRepo.php.html#99\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\FixCallConflictRepo::getConcatQueries<\/a>"],[0,1,"<a href=\"TaskAssignmentGuard.php.html#34\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\TaskAssignmentGuard::__construct<\/a>"],[0,4,"<a href=\"TaskAssignmentGuard.php.html#43\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\TaskAssignmentGuard::validate<\/a>"],[0,3,"<a href=\"TaskAssignmentGuard.php.html#64\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\TaskAssignmentGuard::hasCallConflict<\/a>"],[0,3,"<a href=\"TaskAssignmentGuard.php.html#77\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\TaskAssignmentGuard::resolveCallConflict<\/a>"],[0,3,"<a href=\"TaskAssignmentGuard.php.html#92\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\TaskAssignmentGuard::existsTopOwnerConflict<\/a>"],[0,3,"<a href=\"TaskAssignmentGuard.php.html#104\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\TaskAssignmentGuard::existsFirstOwnerConflict<\/a>"],[0,2,"<a href=\"TaskAssignmentGuard.php.html#119\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\TaskAssignmentGuard::getOwnerWithId<\/a>"],[0,2,"<a href=\"TaskAssignmentGuard.php.html#137\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\TaskAssignmentGuard::topOwnerConflict<\/a>"],[0,2,"<a href=\"TaskAssignmentGuard.php.html#155\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\TaskAssignmentGuard::firstOwnerConflict<\/a>"],[0,1,"<a href=\"TaskAssignmentGuard.php.html#170\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\TaskAssignmentGuard::activeFixCallConflict<\/a>"],[0,3,"<a href=\"TaskAssignmentGuard.php.html#175\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\TaskAssignmentGuard::canSkipCallConflict<\/a>"],[0,1,"<a href=\"TaskAssignmentGuard.php.html#182\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\TaskAssignmentGuard::getOwnerFinderResponse<\/a>"],[0,1,"<a href=\"TaskAssignmentGuard.php.html#191\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\TaskAssignmentGuard::isPinned<\/a>"],[0,1,"<a href=\"TaskAssignmentGuard.php.html#196\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\TaskAssignmentGuard::mismatchedOwnerResponse<\/a>"],[0,2,"<a href=\"TaskAssignmentGuard.php.html#211\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\TaskAssignmentGuard::hasDedicatedOwnersConflict<\/a>"],[0,1,"<a href=\"TaskAssignmentResponse.php.html#22\">App\\Core\\BPMS\\Services\\OwnerConflictResolution\\TaskAssignmentResponse::__construct<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>

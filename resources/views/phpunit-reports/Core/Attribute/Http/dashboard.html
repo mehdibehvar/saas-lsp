@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/app/Core/Attribute/Http</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../../../_css/bootstrap.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/nv.d3.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/style.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../../../index.html">/var/www/app</a></li>
+         <li class="breadcrumb-item"><a href="../../index.html">Core</a></li>
+         <li class="breadcrumb-item"><a href="../index.html">Attribute</a></li>
+         <li class="breadcrumb-item"><a href="index.html">Http</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Controllers/API/V3/Admin/AttributeController.php.html#36">App\Core\Attribute\Http\Controllers\API\V3\Admin\AttributeController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/AttributeValueController.php.html#12">App\Core\Attribute\Http\Controllers\API\V3\Admin\AttributeValueController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/AttributeController.php.html#12">App\Core\Attribute\Http\Controllers\API\V3\Client\AttributeController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/AttributeValueController.php.html#12">App\Core\Attribute\Http\Controllers\API\V3\Client\AttributeValueController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/AttributeController.php.html#30">App\Core\Attribute\Http\Controllers\AttributeController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/AttributeValueController.php.html#11">App\Core\Attribute\Http\Controllers\AttributeValueController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/AttributeFilter.php.html#24">App\Core\Attribute\Http\Filters\AttributeFilter</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Admin/AttributeForTermRequest.php.html#24">App\Core\Attribute\Http\Requests\V3\Admin\AttributeForTermRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Admin/AttributeStoreRequest.php.html#26">App\Core\Attribute\Http\Requests\V3\Admin\AttributeStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Admin/AttributeUpdateRequest.php.html#26">App\Core\Attribute\Http\Requests\V3\Admin\AttributeUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Admin/AttributeValueStoreRequest.php.html#7">App\Core\Attribute\Http\Requests\V3\Admin\AttributeValueStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Admin/AttributeValueUpdateRequest.php.html#7">App\Core\Attribute\Http\Requests\V3\Admin\AttributeValueUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Client/AttributeStoreRequest.php.html#7">App\Core\Attribute\Http\Requests\V3\Client\AttributeStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Client/AttributeUpdateRequest.php.html#7">App\Core\Attribute\Http\Requests\V3\Client\AttributeUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Client/AttributeValueStoreRequest.php.html#7">App\Core\Attribute\Http\Requests\V3\Client\AttributeValueStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Client/AttributeValueUpdateRequest.php.html#7">App\Core\Attribute\Http\Requests\V3\Client\AttributeValueUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/Web/ListRequest.php.html#23">App\Core\Attribute\Http\Requests\Web\ListRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Api/V1/AttributeResource.php.html#8">App\Core\Attribute\Http\Resources\Api\V1\AttributeResource</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Api/V1/AttributeValueResource.php.html#8">App\Core\Attribute\Http\Resources\Api\V1\AttributeValueResource</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Api/V1/ProductPropertyAttribute.php.html#9">App\Core\Attribute\Http\Resources\Api\V1\ProductPropertyAttribute</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/AttributeListResourceTransformer.php.html#26">App\Core\Attribute\Http\Resources\Web\AttributeListResourceTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/AttributeTransformer.php.html#12">App\Core\Attribute\Http\Transformers\V3\Admin\AttributeTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/AttributeValueTransformer.php.html#11">App\Core\Attribute\Http\Transformers\V3\Admin\AttributeValueTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/AttributeTransformer.php.html#12">App\Core\Attribute\Http\Transformers\V3\Client\AttributeTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/AttributeValueTransformer.php.html#11">App\Core\Attribute\Http\Transformers\V3\Client\AttributeValueTransformer</a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Filters/AttributeFilter.php.html#24">App\Core\Attribute\Http\Filters\AttributeFilter</a></td><td class="text-right">72</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/AttributeController.php.html#36">App\Core\Attribute\Http\Controllers\API\V3\Admin\AttributeController</a></td><td class="text-right">56</td></tr>
+       <tr><td><a href="Resources/Web/AttributeListResourceTransformer.php.html#26">App\Core\Attribute\Http\Resources\Web\AttributeListResourceTransformer</a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Controllers/AttributeValueController.php.html#11">App\Core\Attribute\Http\Controllers\AttributeValueController</a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Controllers/AttributeController.php.html#30">App\Core\Attribute\Http\Controllers\AttributeController</a></td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Controllers/API/V3/Admin/AttributeController.php.html#38"><abbr title="App\Core\Attribute\Http\Controllers\API\V3\Admin\AttributeController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/AttributeController.php.html#74"><abbr title="App\Core\Attribute\Http\Controllers\API\V3\Admin\AttributeController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/AttributeController.php.html#88"><abbr title="App\Core\Attribute\Http\Controllers\API\V3\Admin\AttributeController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/AttributeController.php.html#103"><abbr title="App\Core\Attribute\Http\Controllers\API\V3\Admin\AttributeController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/AttributeController.php.html#110"><abbr title="App\Core\Attribute\Http\Controllers\API\V3\Admin\AttributeController::getAllAttributesForEntity">getAllAttributesForEntity</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/AttributeValueController.php.html#14"><abbr title="App\Core\Attribute\Http\Controllers\API\V3\Admin\AttributeValueController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/AttributeValueController.php.html#46"><abbr title="App\Core\Attribute\Http\Controllers\API\V3\Admin\AttributeValueController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/AttributeValueController.php.html#53"><abbr title="App\Core\Attribute\Http\Controllers\API\V3\Admin\AttributeValueController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/AttributeValueController.php.html#60"><abbr title="App\Core\Attribute\Http\Controllers\API\V3\Admin\AttributeValueController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/AttributeController.php.html#14"><abbr title="App\Core\Attribute\Http\Controllers\API\V3\Client\AttributeController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/AttributeController.php.html#46"><abbr title="App\Core\Attribute\Http\Controllers\API\V3\Client\AttributeController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/AttributeController.php.html#53"><abbr title="App\Core\Attribute\Http\Controllers\API\V3\Client\AttributeController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/AttributeController.php.html#60"><abbr title="App\Core\Attribute\Http\Controllers\API\V3\Client\AttributeController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/AttributeValueController.php.html#14"><abbr title="App\Core\Attribute\Http\Controllers\API\V3\Client\AttributeValueController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/AttributeValueController.php.html#46"><abbr title="App\Core\Attribute\Http\Controllers\API\V3\Client\AttributeValueController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/AttributeValueController.php.html#53"><abbr title="App\Core\Attribute\Http\Controllers\API\V3\Client\AttributeValueController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/AttributeValueController.php.html#60"><abbr title="App\Core\Attribute\Http\Controllers\API\V3\Client\AttributeValueController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/AttributeController.php.html#32"><abbr title="App\Core\Attribute\Http\Controllers\AttributeController::list">list</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/AttributeValueController.php.html#14"><abbr title="App\Core\Attribute\Http\Controllers\AttributeValueController::save">save</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/AttributeValueController.php.html#27"><abbr title="App\Core\Attribute\Http\Controllers\AttributeValueController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/AttributeFilter.php.html#26"><abbr title="App\Core\Attribute\Http\Filters\AttributeFilter::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/AttributeFilter.php.html#31"><abbr title="App\Core\Attribute\Http\Filters\AttributeFilter::search">search</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/AttributeFilter.php.html#42"><abbr title="App\Core\Attribute\Http\Filters\AttributeFilter::byEntity">byEntity</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/AttributeFilter.php.html#55"><abbr title="App\Core\Attribute\Http\Filters\AttributeFilter::byCategoryId">byCategoryId</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/AttributeFilter.php.html#66"><abbr title="App\Core\Attribute\Http\Filters\AttributeFilter::byTemplate">byTemplate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/AttributeFilter.php.html#75"><abbr title="App\Core\Attribute\Http\Filters\AttributeFilter::isVerified">isVerified</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Admin/AttributeForTermRequest.php.html#26"><abbr title="App\Core\Attribute\Http\Requests\V3\Admin\AttributeForTermRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Admin/AttributeStoreRequest.php.html#28"><abbr title="App\Core\Attribute\Http\Requests\V3\Admin\AttributeStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Admin/AttributeUpdateRequest.php.html#28"><abbr title="App\Core\Attribute\Http\Requests\V3\Admin\AttributeUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Admin/AttributeValueStoreRequest.php.html#9"><abbr title="App\Core\Attribute\Http\Requests\V3\Admin\AttributeValueStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Admin/AttributeValueUpdateRequest.php.html#9"><abbr title="App\Core\Attribute\Http\Requests\V3\Admin\AttributeValueUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Client/AttributeStoreRequest.php.html#9"><abbr title="App\Core\Attribute\Http\Requests\V3\Client\AttributeStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Client/AttributeUpdateRequest.php.html#9"><abbr title="App\Core\Attribute\Http\Requests\V3\Client\AttributeUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Client/AttributeValueStoreRequest.php.html#9"><abbr title="App\Core\Attribute\Http\Requests\V3\Client\AttributeValueStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Client/AttributeValueUpdateRequest.php.html#9"><abbr title="App\Core\Attribute\Http\Requests\V3\Client\AttributeValueUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/Web/ListRequest.php.html#30"><abbr title="App\Core\Attribute\Http\Requests\Web\ListRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Api/V1/AttributeResource.php.html#16"><abbr title="App\Core\Attribute\Http\Resources\Api\V1\AttributeResource::toArray">toArray</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Api/V1/AttributeValueResource.php.html#16"><abbr title="App\Core\Attribute\Http\Resources\Api\V1\AttributeValueResource::toArray">toArray</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Api/V1/ProductPropertyAttribute.php.html#17"><abbr title="App\Core\Attribute\Http\Resources\Api\V1\ProductPropertyAttribute::toArray">toArray</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/AttributeListResourceTransformer.php.html#30"><abbr title="App\Core\Attribute\Http\Resources\Web\AttributeListResourceTransformer::transform">transform</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/AttributeListResourceTransformer.php.html#54"><abbr title="App\Core\Attribute\Http\Resources\Web\AttributeListResourceTransformer::getCategories">getCategories</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/AttributeListResourceTransformer.php.html#59"><abbr title="App\Core\Attribute\Http\Resources\Web\AttributeListResourceTransformer::setCategories">setCategories</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/AttributeListResourceTransformer.php.html#66"><abbr title="App\Core\Attribute\Http\Resources\Web\AttributeListResourceTransformer::pageTitle">pageTitle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/AttributeTransformer.php.html#51"><abbr title="App\Core\Attribute\Http\Transformers\V3\Admin\AttributeTransformer::includeValues">includeValues</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/AttributeTransformer.php.html#58"><abbr title="App\Core\Attribute\Http\Transformers\V3\Admin\AttributeTransformer::includeCategories">includeCategories</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/AttributeTransformer.php.html#65"><abbr title="App\Core\Attribute\Http\Transformers\V3\Admin\AttributeTransformer::includeValue">includeValue</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/AttributeValueTransformer.php.html#38"><abbr title="App\Core\Attribute\Http\Transformers\V3\Admin\AttributeValueTransformer::includeFilter">includeFilter</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/AttributeTransformer.php.html#50"><abbr title="App\Core\Attribute\Http\Transformers\V3\Client\AttributeTransformer::includeValues">includeValues</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/AttributeTransformer.php.html#57"><abbr title="App\Core\Attribute\Http\Transformers\V3\Client\AttributeTransformer::includeCategories">includeCategories</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/AttributeTransformer.php.html#64"><abbr title="App\Core\Attribute\Http\Transformers\V3\Client\AttributeTransformer::includeValue">includeValue</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/AttributeValueTransformer.php.html#38"><abbr title="App\Core\Attribute\Http\Transformers\V3\Client\AttributeValueTransformer::includeFilter">includeFilter</abbr></a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Controllers/API/V3/Admin/AttributeController.php.html#74"><abbr title="App\Core\Attribute\Http\Controllers\API\V3\Admin\AttributeController::store">store</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/AttributeController.php.html#88"><abbr title="App\Core\Attribute\Http\Controllers\API\V3\Admin\AttributeController::update">update</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/AttributeController.php.html#32"><abbr title="App\Core\Attribute\Http\Controllers\AttributeController::list">list</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/AttributeValueController.php.html#14"><abbr title="App\Core\Attribute\Http\Controllers\AttributeValueController::save">save</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Filters/AttributeFilter.php.html#55"><abbr title="App\Core\Attribute\Http\Filters\AttributeFilter::byCategoryId">byCategoryId</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Filters/AttributeFilter.php.html#66"><abbr title="App\Core\Attribute\Http\Filters\AttributeFilter::byTemplate">byTemplate</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Resources/Web/AttributeListResourceTransformer.php.html#66"><abbr title="App\Core\Attribute\Http\Resources\Web\AttributeListResourceTransformer::pageTitle">pageTitle</abbr></a></td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 9.2.32</a> using <a href="https://secure.php.net/" target="_top">PHP 8.1.31</a> and <a href="https://phpunit.de/">PHPUnit 9.6.22</a> at Thu Jan 2 18:35:57 +0330 2025.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../../../_js/jquery.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../_js/d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../_js/nv.d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([25,0,0,0,0,0,0,0,0,0,0,0], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([51,0,0,0,0,0,0,0,0,0,0,0], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[0,7,"<a href=\"Controllers\/API\/V3\/Admin\/AttributeController.php.html#36\">App\\Core\\Attribute\\Http\\Controllers\\API\\V3\\Admin\\AttributeController<\/a>"],[0,4,"<a href=\"Controllers\/API\/V3\/Admin\/AttributeValueController.php.html#12\">App\\Core\\Attribute\\Http\\Controllers\\API\\V3\\Admin\\AttributeValueController<\/a>"],[0,4,"<a href=\"Controllers\/API\/V3\/Client\/AttributeController.php.html#12\">App\\Core\\Attribute\\Http\\Controllers\\API\\V3\\Client\\AttributeController<\/a>"],[0,4,"<a href=\"Controllers\/API\/V3\/Client\/AttributeValueController.php.html#12\">App\\Core\\Attribute\\Http\\Controllers\\API\\V3\\Client\\AttributeValueController<\/a>"],[0,2,"<a href=\"Controllers\/AttributeController.php.html#30\">App\\Core\\Attribute\\Http\\Controllers\\AttributeController<\/a>"],[0,3,"<a href=\"Controllers\/AttributeValueController.php.html#11\">App\\Core\\Attribute\\Http\\Controllers\\AttributeValueController<\/a>"],[0,8,"<a href=\"Filters\/AttributeFilter.php.html#24\">App\\Core\\Attribute\\Http\\Filters\\AttributeFilter<\/a>"],[0,1,"<a href=\"Requests\/V3\/Admin\/AttributeForTermRequest.php.html#24\">App\\Core\\Attribute\\Http\\Requests\\V3\\Admin\\AttributeForTermRequest<\/a>"],[0,1,"<a href=\"Requests\/V3\/Admin\/AttributeStoreRequest.php.html#26\">App\\Core\\Attribute\\Http\\Requests\\V3\\Admin\\AttributeStoreRequest<\/a>"],[0,1,"<a href=\"Requests\/V3\/Admin\/AttributeUpdateRequest.php.html#26\">App\\Core\\Attribute\\Http\\Requests\\V3\\Admin\\AttributeUpdateRequest<\/a>"],[0,1,"<a href=\"Requests\/V3\/Admin\/AttributeValueStoreRequest.php.html#7\">App\\Core\\Attribute\\Http\\Requests\\V3\\Admin\\AttributeValueStoreRequest<\/a>"],[0,1,"<a href=\"Requests\/V3\/Admin\/AttributeValueUpdateRequest.php.html#7\">App\\Core\\Attribute\\Http\\Requests\\V3\\Admin\\AttributeValueUpdateRequest<\/a>"],[0,1,"<a href=\"Requests\/V3\/Client\/AttributeStoreRequest.php.html#7\">App\\Core\\Attribute\\Http\\Requests\\V3\\Client\\AttributeStoreRequest<\/a>"],[0,1,"<a href=\"Requests\/V3\/Client\/AttributeUpdateRequest.php.html#7\">App\\Core\\Attribute\\Http\\Requests\\V3\\Client\\AttributeUpdateRequest<\/a>"],[0,1,"<a href=\"Requests\/V3\/Client\/AttributeValueStoreRequest.php.html#7\">App\\Core\\Attribute\\Http\\Requests\\V3\\Client\\AttributeValueStoreRequest<\/a>"],[0,1,"<a href=\"Requests\/V3\/Client\/AttributeValueUpdateRequest.php.html#7\">App\\Core\\Attribute\\Http\\Requests\\V3\\Client\\AttributeValueUpdateRequest<\/a>"],[0,1,"<a href=\"Requests\/Web\/ListRequest.php.html#23\">App\\Core\\Attribute\\Http\\Requests\\Web\\ListRequest<\/a>"],[0,1,"<a href=\"Resources\/Api\/V1\/AttributeResource.php.html#8\">App\\Core\\Attribute\\Http\\Resources\\Api\\V1\\AttributeResource<\/a>"],[0,1,"<a href=\"Resources\/Api\/V1\/AttributeValueResource.php.html#8\">App\\Core\\Attribute\\Http\\Resources\\Api\\V1\\AttributeValueResource<\/a>"],[0,1,"<a href=\"Resources\/Api\/V1\/ProductPropertyAttribute.php.html#9\">App\\Core\\Attribute\\Http\\Resources\\Api\\V1\\ProductPropertyAttribute<\/a>"],[0,5,"<a href=\"Resources\/Web\/AttributeListResourceTransformer.php.html#26\">App\\Core\\Attribute\\Http\\Resources\\Web\\AttributeListResourceTransformer<\/a>"],[0,3,"<a href=\"Transformers\/V3\/Admin\/AttributeTransformer.php.html#12\">App\\Core\\Attribute\\Http\\Transformers\\V3\\Admin\\AttributeTransformer<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/AttributeValueTransformer.php.html#11\">App\\Core\\Attribute\\Http\\Transformers\\V3\\Admin\\AttributeValueTransformer<\/a>"],[0,3,"<a href=\"Transformers\/V3\/Client\/AttributeTransformer.php.html#12\">App\\Core\\Attribute\\Http\\Transformers\\V3\\Client\\AttributeTransformer<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/AttributeValueTransformer.php.html#11\">App\\Core\\Attribute\\Http\\Transformers\\V3\\Client\\AttributeValueTransformer<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/AttributeController.php.html#38\">App\\Core\\Attribute\\Http\\Controllers\\API\\V3\\Admin\\AttributeController::__construct<\/a>"],[0,2,"<a href=\"Controllers\/API\/V3\/Admin\/AttributeController.php.html#74\">App\\Core\\Attribute\\Http\\Controllers\\API\\V3\\Admin\\AttributeController::store<\/a>"],[0,2,"<a href=\"Controllers\/API\/V3\/Admin\/AttributeController.php.html#88\">App\\Core\\Attribute\\Http\\Controllers\\API\\V3\\Admin\\AttributeController::update<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/AttributeController.php.html#103\">App\\Core\\Attribute\\Http\\Controllers\\API\\V3\\Admin\\AttributeController::delete<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/AttributeController.php.html#110\">App\\Core\\Attribute\\Http\\Controllers\\API\\V3\\Admin\\AttributeController::getAllAttributesForEntity<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/AttributeValueController.php.html#14\">App\\Core\\Attribute\\Http\\Controllers\\API\\V3\\Admin\\AttributeValueController::__construct<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/AttributeValueController.php.html#46\">App\\Core\\Attribute\\Http\\Controllers\\API\\V3\\Admin\\AttributeValueController::store<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/AttributeValueController.php.html#53\">App\\Core\\Attribute\\Http\\Controllers\\API\\V3\\Admin\\AttributeValueController::update<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/AttributeValueController.php.html#60\">App\\Core\\Attribute\\Http\\Controllers\\API\\V3\\Admin\\AttributeValueController::delete<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/AttributeController.php.html#14\">App\\Core\\Attribute\\Http\\Controllers\\API\\V3\\Client\\AttributeController::__construct<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/AttributeController.php.html#46\">App\\Core\\Attribute\\Http\\Controllers\\API\\V3\\Client\\AttributeController::store<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/AttributeController.php.html#53\">App\\Core\\Attribute\\Http\\Controllers\\API\\V3\\Client\\AttributeController::update<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/AttributeController.php.html#60\">App\\Core\\Attribute\\Http\\Controllers\\API\\V3\\Client\\AttributeController::delete<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/AttributeValueController.php.html#14\">App\\Core\\Attribute\\Http\\Controllers\\API\\V3\\Client\\AttributeValueController::__construct<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/AttributeValueController.php.html#46\">App\\Core\\Attribute\\Http\\Controllers\\API\\V3\\Client\\AttributeValueController::store<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/AttributeValueController.php.html#53\">App\\Core\\Attribute\\Http\\Controllers\\API\\V3\\Client\\AttributeValueController::update<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/AttributeValueController.php.html#60\">App\\Core\\Attribute\\Http\\Controllers\\API\\V3\\Client\\AttributeValueController::delete<\/a>"],[0,2,"<a href=\"Controllers\/AttributeController.php.html#32\">App\\Core\\Attribute\\Http\\Controllers\\AttributeController::list<\/a>"],[0,2,"<a href=\"Controllers\/AttributeValueController.php.html#14\">App\\Core\\Attribute\\Http\\Controllers\\AttributeValueController::save<\/a>"],[0,1,"<a href=\"Controllers\/AttributeValueController.php.html#27\">App\\Core\\Attribute\\Http\\Controllers\\AttributeValueController::delete<\/a>"],[0,1,"<a href=\"Filters\/AttributeFilter.php.html#26\">App\\Core\\Attribute\\Http\\Filters\\AttributeFilter::__construct<\/a>"],[0,1,"<a href=\"Filters\/AttributeFilter.php.html#31\">App\\Core\\Attribute\\Http\\Filters\\AttributeFilter::search<\/a>"],[0,1,"<a href=\"Filters\/AttributeFilter.php.html#42\">App\\Core\\Attribute\\Http\\Filters\\AttributeFilter::byEntity<\/a>"],[0,2,"<a href=\"Filters\/AttributeFilter.php.html#55\">App\\Core\\Attribute\\Http\\Filters\\AttributeFilter::byCategoryId<\/a>"],[0,2,"<a href=\"Filters\/AttributeFilter.php.html#66\">App\\Core\\Attribute\\Http\\Filters\\AttributeFilter::byTemplate<\/a>"],[0,1,"<a href=\"Filters\/AttributeFilter.php.html#75\">App\\Core\\Attribute\\Http\\Filters\\AttributeFilter::isVerified<\/a>"],[0,1,"<a href=\"Requests\/V3\/Admin\/AttributeForTermRequest.php.html#26\">App\\Core\\Attribute\\Http\\Requests\\V3\\Admin\\AttributeForTermRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/V3\/Admin\/AttributeStoreRequest.php.html#28\">App\\Core\\Attribute\\Http\\Requests\\V3\\Admin\\AttributeStoreRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/V3\/Admin\/AttributeUpdateRequest.php.html#28\">App\\Core\\Attribute\\Http\\Requests\\V3\\Admin\\AttributeUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/V3\/Admin\/AttributeValueStoreRequest.php.html#9\">App\\Core\\Attribute\\Http\\Requests\\V3\\Admin\\AttributeValueStoreRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/V3\/Admin\/AttributeValueUpdateRequest.php.html#9\">App\\Core\\Attribute\\Http\\Requests\\V3\\Admin\\AttributeValueUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/V3\/Client\/AttributeStoreRequest.php.html#9\">App\\Core\\Attribute\\Http\\Requests\\V3\\Client\\AttributeStoreRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/V3\/Client\/AttributeUpdateRequest.php.html#9\">App\\Core\\Attribute\\Http\\Requests\\V3\\Client\\AttributeUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/V3\/Client\/AttributeValueStoreRequest.php.html#9\">App\\Core\\Attribute\\Http\\Requests\\V3\\Client\\AttributeValueStoreRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/V3\/Client\/AttributeValueUpdateRequest.php.html#9\">App\\Core\\Attribute\\Http\\Requests\\V3\\Client\\AttributeValueUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/Web\/ListRequest.php.html#30\">App\\Core\\Attribute\\Http\\Requests\\Web\\ListRequest::rules<\/a>"],[0,1,"<a href=\"Resources\/Api\/V1\/AttributeResource.php.html#16\">App\\Core\\Attribute\\Http\\Resources\\Api\\V1\\AttributeResource::toArray<\/a>"],[0,1,"<a href=\"Resources\/Api\/V1\/AttributeValueResource.php.html#16\">App\\Core\\Attribute\\Http\\Resources\\Api\\V1\\AttributeValueResource::toArray<\/a>"],[0,1,"<a href=\"Resources\/Api\/V1\/ProductPropertyAttribute.php.html#17\">App\\Core\\Attribute\\Http\\Resources\\Api\\V1\\ProductPropertyAttribute::toArray<\/a>"],[0,1,"<a href=\"Resources\/Web\/AttributeListResourceTransformer.php.html#30\">App\\Core\\Attribute\\Http\\Resources\\Web\\AttributeListResourceTransformer::transform<\/a>"],[0,1,"<a href=\"Resources\/Web\/AttributeListResourceTransformer.php.html#54\">App\\Core\\Attribute\\Http\\Resources\\Web\\AttributeListResourceTransformer::getCategories<\/a>"],[0,1,"<a href=\"Resources\/Web\/AttributeListResourceTransformer.php.html#59\">App\\Core\\Attribute\\Http\\Resources\\Web\\AttributeListResourceTransformer::setCategories<\/a>"],[0,2,"<a href=\"Resources\/Web\/AttributeListResourceTransformer.php.html#66\">App\\Core\\Attribute\\Http\\Resources\\Web\\AttributeListResourceTransformer::pageTitle<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/AttributeTransformer.php.html#51\">App\\Core\\Attribute\\Http\\Transformers\\V3\\Admin\\AttributeTransformer::includeValues<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/AttributeTransformer.php.html#58\">App\\Core\\Attribute\\Http\\Transformers\\V3\\Admin\\AttributeTransformer::includeCategories<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/AttributeTransformer.php.html#65\">App\\Core\\Attribute\\Http\\Transformers\\V3\\Admin\\AttributeTransformer::includeValue<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/AttributeValueTransformer.php.html#38\">App\\Core\\Attribute\\Http\\Transformers\\V3\\Admin\\AttributeValueTransformer::includeFilter<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/AttributeTransformer.php.html#50\">App\\Core\\Attribute\\Http\\Transformers\\V3\\Client\\AttributeTransformer::includeValues<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/AttributeTransformer.php.html#57\">App\\Core\\Attribute\\Http\\Transformers\\V3\\Client\\AttributeTransformer::includeCategories<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/AttributeTransformer.php.html#64\">App\\Core\\Attribute\\Http\\Transformers\\V3\\Client\\AttributeTransformer::includeValue<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/AttributeValueTransformer.php.html#38\">App\\Core\\Attribute\\Http\\Transformers\\V3\\Client\\AttributeValueTransformer::includeFilter<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>
