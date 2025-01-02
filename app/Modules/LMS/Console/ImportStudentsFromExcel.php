@@ -22,12 +22,12 @@ use App\Core\General\Utilities\StringUtility;
 use App\Core\Location\Entities\City;
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
-use Illuminate\Console\Command;
-use Illuminate\Support\Collection;
-use PhpOffice\PhpSpreadsheet\IOFactory;
-use Illuminate\Support\Str;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
 use App\Modules\LMS\Enrollment\Utilities\EnrollmentHashGenerator;
+use Illuminate\Console\Command;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
+use PhpOffice\PhpSpreadsheet\IOFactory;
 
 class ImportStudentsFromExcel extends Command
 {
@@ -88,18 +88,18 @@ class ImportStudentsFromExcel extends Command
         'contact_number' => 'شماره تماس',
     ];
 
-    private array $columnKeyMap = [];
-    private array $columnKeys   = [];
-    private string $mainBrandName   = 'رهبری تکنولوژی برای معلمین';
+    private array $columnKeyMap   = [];
+    private array $columnKeys     = [];
+    private string $mainBrandName = 'رهبری تکنولوژی برای معلمین';
 
     public function handle(): void
     {
         $filePath = $this->argument('file');
 
-        if($this->argument('main_brand_name') != null) {
+        if ($this->argument('main_brand_name') != null) {
             $this->mainBrandName = $this->argument('main_brand_name');
         }
-        
+
         // Create brand
         $brand = $this->createBrand($this->mainBrandName);
 
@@ -199,11 +199,15 @@ class ImportStudentsFromExcel extends Command
     {
         try {
             $nationalCode = $row[$this->getColumnIndex('national_code')];
-            if ($nationalCode == null || strlen(trim((string) $nationalCode)) != 10) {
+            if ($nationalCode == null) {
                 return null;
             }
 
-            $nationalCode = number_to_en(trim($nationalCode));
+            $nationalCode = trim((string) $nationalCode);
+            if(strlen($nationalCode) > 7) {
+                $nationalCode = sprintf("%010d", $nationalCode);
+            }
+            $nationalCode = number_to_en($nationalCode);
             $gender       = trim((string) $row[$this->getColumnIndex('gender')]);
 
             $metaInfo = [];
@@ -211,17 +215,20 @@ class ImportStudentsFromExcel extends Command
                 $metaInfo[$this->columnKeys[$key]] = $value ? trim($value) : null;
             }
 
-            $cityName = trim($row[$this->getColumnIndex('city_name')]);
-            $city     = City::query()->where('name', 'Like', "%$cityName%")->first();
+            $cityName = trim($row[$this->getColumnIndex('city_name')] ?? '');
+            $city     = null;
+            if (strlen($cityName) > 2) {
+                $city = City::query()->where('name', 'Like', "%$cityName%")->first();
+            }
 
             return [
                 'national_code' => $nationalCode,
                 'real_name'     => trim($row[$this->getColumnIndex('real_name')]),
                 'gender'        => $gender == 'آقا' ? 'm' : ($gender == 'خانم' ? 'f' : null),
                 'city'          => $city?->id ?? null,
-                'mobile'        => StringUtility::transformMobile(
-                    trim($row[$this->getColumnIndex('contact_number')])
-                ),
+                'mobile'        => (isset($row[$this->getColumnIndex('contact_number')]) ? StringUtility::transformMobile(
+                    trim($row[$this->getColumnIndex('contact_number')] ?? '')
+                ) : null),
                 'meta'          => [
                     'info'            => $metaInfo,
                     'mobile_verified' => true,
@@ -249,6 +256,7 @@ class ImportStudentsFromExcel extends Command
                 [
                     'real_name' => $userData['real_name'],
                     'gender'    => $userData['gender'],
+                    'mobile'    => $userData['mobile'],
                     'city'      => $userData['city'],
                     'meta'      => $userData['meta'],
                     'password'  => $userData['national_code'],
