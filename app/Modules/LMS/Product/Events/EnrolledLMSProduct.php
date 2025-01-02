@@ -4,9 +4,9 @@ namespace App\Modules\LMS\Product\Events;
 
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
 use App\Core\General\Services\BusinessEvent\ActionCondition;
+use App\Core\General\Services\BusinessEvent\ActionConditions;
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Product\Entities\Product;
-use Illuminate\Support\Collection;
 
 final class EnrolledLMSProduct extends BaseBusinessEvent
 {
@@ -24,7 +24,7 @@ final class EnrolledLMSProduct extends BaseBusinessEvent
         return 'product';
     }
 
-    public static function actionConditions(): Collection
+    public static function actionConditions(): ActionConditions
     {
         return parent::actionConditions()
             ->put(

@@ -18,9 +18,9 @@ declare(strict_types=1);
 namespace App\Modules\Support\Events;
 
 use App\Core\General\Services\BusinessEvent\ActionCondition;
+use App\Core\General\Services\BusinessEvent\ActionConditions;
 use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Topic;
-use Illuminate\Support\Collection;
 
 final class TopicLiked extends SupportEvent
 {
@@ -40,7 +40,7 @@ final class TopicLiked extends SupportEvent
         return 'topic';
     }
 
-    public static function actionConditions(): Collection
+    public static function actionConditions(): ActionConditions
     {
         return parent::actionConditions()
             ->put(

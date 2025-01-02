@@ -19,11 +19,12 @@ namespace App\Modules\Support\Events;
 
 use App\Core\Access\Entities\Role;
 use App\Core\General\Services\BusinessEvent\ActionCondition;
+use App\Core\General\Services\BusinessEvent\ActionConditions;
 use App\Core\General\Services\BusinessEvent\TargetUserItem;
+use App\Core\General\Services\BusinessEvent\TargetUsers;
 use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Reply;
 use App\Modules\Support\Entities\Topic;
-use Illuminate\Support\Collection;
 
 final class ReplyCreated extends SupportEvent
 {
@@ -44,7 +45,7 @@ final class ReplyCreated extends SupportEvent
         return 'reply';
     }
 
-    public static function actionConditions(): Collection
+    public static function actionConditions(): ActionConditions
     {
         return parent::actionConditions()
             ->put(
@@ -79,7 +80,7 @@ final class ReplyCreated extends SupportEvent
         ;
     }
 
-    public static function targetUsers(): Collection
+    public static function targetUsers(): TargetUsers
     {
         return parent::targetUsers()
             ->put(

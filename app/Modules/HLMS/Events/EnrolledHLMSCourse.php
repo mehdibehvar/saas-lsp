@@ -4,9 +4,9 @@ namespace App\Modules\HLMS\Events;
 
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
 use App\Core\General\Services\BusinessEvent\ActionCondition;
+use App\Core\General\Services\BusinessEvent\ActionConditions;
 use App\Core\User\Entities\User;
 use App\Modules\HLMS\Entities\Course;
-use Illuminate\Support\Collection;
 
 class EnrolledHLMSCourse extends BaseBusinessEvent
 {
@@ -28,7 +28,7 @@ class EnrolledHLMSCourse extends BaseBusinessEvent
         return 'course';
     }
 
-    public static function actionConditions(): Collection
+    public static function actionConditions(): ActionConditions
     {
         return parent::actionConditions()
             ->put(

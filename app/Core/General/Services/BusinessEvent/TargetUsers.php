@@ -2,12 +2,13 @@
 
 namespace App\Core\General\Services\BusinessEvent;
 
+use App\Contracts\BaseCustomCollection;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\Platform\Event\Entities\Event;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 
-class TargetUsers extends Collection
+class TargetUsers extends BaseCustomCollection
 {
     public static function resolveTargetUsers(
         BusinessEvent $businessEvent,
@@ -48,5 +49,10 @@ class TargetUsers extends Collection
         }
 
         return $event::targetUsers();
+    }
+
+    protected function setExpectedClass(): void
+    {
+        $this->expectedClass = TargetUserItem::class;
     }
 }

@@ -18,11 +18,11 @@ declare(strict_types = 1);
 namespace App\Modules\CMS\Events\Posts;
 
 use App\Core\General\Services\BusinessEvent\TargetUserItem;
-use Illuminate\Support\Collection;
+use App\Core\General\Services\BusinessEvent\TargetUsers;
 
 trait PostAvailableUsers
 {
-    public static function targetUsers(): Collection
+    public static function targetUsers(): TargetUsers
     {
         return parent::targetUsers()
             ->put(

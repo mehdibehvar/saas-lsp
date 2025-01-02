@@ -3,11 +3,11 @@
 namespace App\Modules\LMS\Enrollment\Events;
 
 use App\Core\General\Services\BusinessEvent\TargetUserItem;
-use Illuminate\Support\Collection;
+use App\Core\General\Services\BusinessEvent\TargetUsers;
 
 trait EnrollmentAvailableUsers
 {
-    public static function targetUsers(): Collection
+    public static function targetUsers(): TargetUsers
     {
         return parent::targetUsers()
             ->put(

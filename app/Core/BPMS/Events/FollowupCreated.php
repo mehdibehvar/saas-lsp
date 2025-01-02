@@ -7,7 +7,7 @@ use App\Core\General\Contracts\Events\BaseBusinessEvent;
 use App\Core\General\Contracts\Events\BroadcastEvent;
 use App\Core\General\Enums\EventType;
 use App\Core\General\Services\BusinessEvent\TargetUserItem;
-use Illuminate\Support\Collection;
+use App\Core\General\Services\BusinessEvent\TargetUsers;
 
 class FollowupCreated extends BaseBusinessEvent implements BroadcastEvent
 {
@@ -44,7 +44,7 @@ class FollowupCreated extends BaseBusinessEvent implements BroadcastEvent
         ];
     }
 
-    public static function targetUsers(): Collection
+    public static function targetUsers(): TargetUsers
     {
         return static::taskAvailableUsers()
             ->put(

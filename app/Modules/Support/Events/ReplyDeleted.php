@@ -6,9 +6,9 @@ use App\Core\General\Contracts\Events\AsAntiAction;
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
 use App\Core\General\Services\BusinessEvent\AntiAction;
 use App\Core\General\Services\BusinessEvent\TargetUserItem;
+use App\Core\General\Services\BusinessEvent\TargetUsers;
 use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Reply;
-use Illuminate\Support\Collection;
 
 final class ReplyDeleted extends BaseBusinessEvent implements AsAntiAction
 {
@@ -26,7 +26,7 @@ final class ReplyDeleted extends BaseBusinessEvent implements AsAntiAction
         return 'reply';
     }
 
-    public static function targetUsers(): Collection
+    public static function targetUsers(): TargetUsers
     {
         return parent::targetUsers()
             ->put(

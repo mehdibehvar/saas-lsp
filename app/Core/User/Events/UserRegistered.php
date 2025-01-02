@@ -6,7 +6,6 @@ use App\Core\General\Contracts\Events\BaseBusinessEvent;
 use App\Core\General\Services\BusinessEvent\TargetUserItem;
 use App\Core\General\Services\BusinessEvent\TargetUsers;
 use App\Core\User\Entities\User;
-use Illuminate\Support\Collection;
 
 class UserRegistered extends BaseBusinessEvent
 {
@@ -25,7 +24,7 @@ class UserRegistered extends BaseBusinessEvent
         return 'user';
     }
 
-    public static function targetUsers(): Collection
+    public static function targetUsers(): TargetUsers
     {
         return (new TargetUsers())
             ->put(

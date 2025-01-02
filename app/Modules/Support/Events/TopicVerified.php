@@ -5,12 +5,13 @@ namespace App\Modules\Support\Events;
 use App\Core\Access\Entities\Role;
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
 use App\Core\General\Services\BusinessEvent\ActionCondition;
+use App\Core\General\Services\BusinessEvent\ActionConditions;
 use App\Core\General\Services\BusinessEvent\TargetUserItem;
+use App\Core\General\Services\BusinessEvent\TargetUsers;
 use App\Core\General\Utilities\UrlParser;
 use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Reply;
 use App\Modules\Support\Entities\Topic;
-use Illuminate\Support\Collection;
 
 final class TopicVerified extends BaseBusinessEvent
 {
@@ -31,7 +32,7 @@ final class TopicVerified extends BaseBusinessEvent
         return 'reply';
     }
 
-    public static function actionConditions(): Collection
+    public static function actionConditions(): ActionConditions
     {
         return parent::actionConditions()
             ->put(
@@ -81,7 +82,7 @@ final class TopicVerified extends BaseBusinessEvent
         ];
     }
 
-    public static function targetUsers(): Collection
+    public static function targetUsers(): TargetUsers
     {
         return parent::targetUsers()
             ->put(

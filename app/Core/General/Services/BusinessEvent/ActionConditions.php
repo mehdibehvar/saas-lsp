@@ -2,14 +2,14 @@
 
 namespace App\Core\General\Services\BusinessEvent;
 
+use App\Contracts\BaseCustomCollection;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\Platform\Event\Entities\Event;
 use Illuminate\Http\Request;
-use Illuminate\Support\Collection;
 
-class ActionConditions extends Collection
+class ActionConditions extends BaseCustomCollection
 {
-    public static function getEventConditions(BusinessEvent|Event|string $event): Collection
+    public static function getEventConditions(BusinessEvent|Event|string $event): ActionConditions
     {
         $event = $event instanceof Event ? $event->event : $event;
         if (!method_exists($event, 'actionConditions')) {
@@ -73,5 +73,10 @@ class ActionConditions extends Collection
         }
 
         return false;
+    }
+
+    protected function setExpectedClass(): void
+    {
+        $this->expectedClass = ActionCondition::class;
     }
 }

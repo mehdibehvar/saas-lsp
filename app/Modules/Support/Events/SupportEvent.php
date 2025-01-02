@@ -4,8 +4,8 @@ namespace App\Modules\Support\Events;
 
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
 use App\Core\General\Services\BusinessEvent\TargetUserItem;
+use App\Core\General\Services\BusinessEvent\TargetUsers;
 use App\Core\General\Utilities\UrlParser;
-use Illuminate\Support\Collection;
 
 abstract class SupportEvent extends BaseBusinessEvent
 {
@@ -24,7 +24,7 @@ abstract class SupportEvent extends BaseBusinessEvent
         ];
     }
 
-    public static function targetUsers(): Collection
+    public static function targetUsers(): TargetUsers
     {
         return parent::targetUsers()
             ->put(

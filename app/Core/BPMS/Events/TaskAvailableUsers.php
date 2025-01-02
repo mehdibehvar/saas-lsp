@@ -3,11 +3,11 @@
 namespace App\Core\BPMS\Events;
 
 use App\Core\General\Services\BusinessEvent\TargetUserItem;
-use Illuminate\Support\Collection;
+use App\Core\General\Services\BusinessEvent\TargetUsers;
 
 trait TaskAvailableUsers
 {
-    public static function targetUsers(): Collection
+    public static function targetUsers(): TargetUsers
     {
         return parent::targetUsers()
             ->put(

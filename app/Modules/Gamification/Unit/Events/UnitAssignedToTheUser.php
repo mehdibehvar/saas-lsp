@@ -4,10 +4,10 @@ namespace App\Modules\Gamification\Unit\Events;
 
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
 use App\Core\General\Services\BusinessEvent\ActionCondition;
+use App\Core\General\Services\BusinessEvent\ActionConditions;
 use App\Core\User\Entities\User;
 use App\Modules\Gamification\Unit\Entities\Unit;
 use App\Modules\Gamification\Unit\Entities\UserUnit;
-use Illuminate\Support\Collection;
 
 class UnitAssignedToTheUser extends BaseBusinessEvent
 {
@@ -25,7 +25,7 @@ class UnitAssignedToTheUser extends BaseBusinessEvent
         return 'userUnit';
     }
 
-    public static function actionConditions(): Collection
+    public static function actionConditions(): ActionConditions
     {
         return parent::actionConditions()
             ->put(
