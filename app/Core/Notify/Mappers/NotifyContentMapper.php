@@ -18,7 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\Notify\Mappers;
 
 use App\Core\General\Contracts\Events\BusinessEvent;
-use App\Core\General\Services\BusinessEvent\EventVariableUtility;
+use App\Core\General\Services\BusinessEvent\MessageVariableInjector;
 use App\Core\Notify\DTOs\NotifyContent;
 use App\Core\Notify\Entities\EventNotifyConfig;
 use App\Core\Notify\Entities\Notification;
@@ -45,13 +45,13 @@ class NotifyContentMapper
         BusinessEvent $event
     ): NotifyContent {
         return (new NotifyContent($eventNotifyConfig->channels_value, $eventNotifyConfig->title))
-            ->setSubject(EventVariableUtility::applyVariables($event, $eventNotifyConfig->mail_title))
-            ->setMailTheme(EventVariableUtility::applyVariables($event, $eventNotifyConfig->mail_theme))
-            ->setMailContent(EventVariableUtility::applyVariables($event, $eventNotifyConfig->email_content))
-            ->setSmsContent(EventVariableUtility::applyVariables($event, $eventNotifyConfig->sms_content))
-            ->setAppContent(EventVariableUtility::applyVariables($event, $eventNotifyConfig->app_content))
+            ->setSubject(MessageVariableInjector::injectVariables($event, $eventNotifyConfig->mail_title))
+            ->setMailTheme(MessageVariableInjector::injectVariables($event, $eventNotifyConfig->mail_theme))
+            ->setMailContent(MessageVariableInjector::injectVariables($event, $eventNotifyConfig->email_content))
+            ->setSmsContent(MessageVariableInjector::injectVariables($event, $eventNotifyConfig->sms_content))
+            ->setAppContent(MessageVariableInjector::injectVariables($event, $eventNotifyConfig->app_content))
             ->setTelegramContent(
-                EventVariableUtility::applyVariables($event, $eventNotifyConfig->telegram_content)
+                MessageVariableInjector::injectVariables($event, $eventNotifyConfig->telegram_content)
             )
             ;
     }
@@ -61,13 +61,13 @@ class NotifyContentMapper
         BusinessEvent $event
     ): NotifyContent {
         return (new NotifyContent($notification->channels, $notification->title))
-            ->setSubject(EventVariableUtility::applyVariables($event, $notification->subject))
-            ->setMailTheme(EventVariableUtility::applyVariables($event, $notification->mail_theme))
-            ->setMailContent(EventVariableUtility::applyVariables($event, $notification->email_content))
-            ->setSmsContent(EventVariableUtility::applyVariables($event, $notification->sms_content))
-            ->setAppContent(EventVariableUtility::applyVariables($event, $notification->app_content))
+            ->setSubject(MessageVariableInjector::injectVariables($event, $notification->subject))
+            ->setMailTheme(MessageVariableInjector::injectVariables($event, $notification->mail_theme))
+            ->setMailContent(MessageVariableInjector::injectVariables($event, $notification->email_content))
+            ->setSmsContent(MessageVariableInjector::injectVariables($event, $notification->sms_content))
+            ->setAppContent(MessageVariableInjector::injectVariables($event, $notification->app_content))
             ->setTelegramContent(
-                EventVariableUtility::applyVariables($event, $notification->telegram_content)
+                MessageVariableInjector::injectVariables($event, $notification->telegram_content)
             )
         ;
     }

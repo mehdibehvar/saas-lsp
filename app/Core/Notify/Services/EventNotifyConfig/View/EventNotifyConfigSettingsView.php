@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Services\EventNotifyConfig\View;
 
-use App\Core\General\Services\BusinessEvent\EventVariableUtility;
+use App\Core\General\Services\BusinessEvent\EventVariableExtractor;
 use App\Core\General\Services\BusinessEvent\TargetUsers;
 use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Notify\Http\Transformers\EventNotifyConfigTransformer;
@@ -45,7 +45,7 @@ class EventNotifyConfigSettingsView implements CustomSettingView
             );
             $data['event_id']             = $event->id;
             $data['targetUsers']          = TargetUsers::getEventTargetUsers($event);
-            $data['custom_variable_keys'] = EventVariableUtility::getVariableKeys($event);
+            $data['custom_variable_keys'] = EventVariableExtractor::extractKeys($event);
             $data['is_active_sms']        = $this->isActiveSms($data['channels']);
             $data['is_active_email']      = $this->isActiveEmail($data['channels']);
 

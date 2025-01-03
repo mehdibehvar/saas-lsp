@@ -16,10 +16,19 @@ abstract class BaseCustomCollection extends Collection
         );
     }
 
+    public static function empty(): self
+    {
+        return new static();
+    }
+
     abstract protected function setExpectedClass(): void;
 
     protected function validateItems(array $items): array
     {
+        if (empty($items)) {
+            return [];
+        }
+
         return array_map([$this, 'validateItem'], $items);
     }
 

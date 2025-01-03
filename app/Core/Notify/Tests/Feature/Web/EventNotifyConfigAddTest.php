@@ -2,7 +2,6 @@
 
 namespace App\Core\Notify\Tests\Feature\Web;
 
-use App\Core\Notify\Entities\EventNotifyConfig;
 use App\Core\Platform\Event\Entities\Event;
 use App\Modules\CMS\Events\Posts\PostPublished;
 use App\Modules\LMS\Product\Events\ProductCreated;

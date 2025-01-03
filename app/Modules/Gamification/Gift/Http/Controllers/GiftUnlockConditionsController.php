@@ -19,7 +19,7 @@ namespace App\Modules\Gamification\Gift\Http\Controllers;
 
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\General\Services\BusinessEvent\ActionConditions;
-use App\Core\General\Services\BusinessEvent\EventUtility;
+use App\Core\General\Services\BusinessEvent\EventFetcher;
 use App\Core\General\Services\BusinessEvent\TargetUsers;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
@@ -39,7 +39,7 @@ class GiftUnlockConditionsController
             ->orderByDesc('created_at')
             ->paginate($request->get('p', config('pagination.default_per_page')))
         ;
-        $events = EventUtility::getEvents(BusinessEvent::class);
+        $events = EventFetcher::fetchByInterface(BusinessEvent::class);
 
         return WebResponse::view(
             'modules.gamification.gift.unlock-conditions',
@@ -49,9 +49,9 @@ class GiftUnlockConditionsController
 
     public function edit(Gift $gift, GiftUnlockCondition $giftUnlockCondition)
     {
-        $events = EventUtility::getEvents(BusinessEvent::class);
+        $events = EventFetcher::fetchByInterface(BusinessEvent::class);
         $event  = $giftUnlockCondition->event;
-        if (!EventUtility::eventIsValid($event)) {
+        if (!EventFetcher::isValid($event)) {
             return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
         }
         $conditions = ActionConditions::getEventConditions($event);
@@ -69,7 +69,7 @@ class GiftUnlockConditionsController
         $data      = $validator->only(['event', 'title', 'user_id_column', 'priority', 'expired_at', 'conditions']);
 
         $event = Event::query()->find($data['event']);
-        if (!EventUtility::eventIsValid($event)) {
+        if (!EventFetcher::isValid($event)) {
             return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
         }
 
@@ -95,10 +95,10 @@ class GiftUnlockConditionsController
     // TODO: refactor method updateForm.
     public function updateForm(Gift $gift, Request $request)
     {
-        $events = EventUtility::getEvents(BusinessEvent::class);
+        $events = EventFetcher::fetchByInterface(BusinessEvent::class);
 
         $event = Event::query()->find($request->get('event'));
-        if (!EventUtility::eventIsValid($event)) {
+        if (!EventFetcher::isValid($event)) {
             return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
         }
 

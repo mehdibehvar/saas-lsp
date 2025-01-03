@@ -19,8 +19,8 @@ namespace App\Core\Notify\Http\Controllers;
 
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\General\Services\BusinessEvent\ActionConditions;
-use App\Core\General\Services\BusinessEvent\EventUtility;
-use App\Core\General\Services\BusinessEvent\EventVariableUtility;
+use App\Core\General\Services\BusinessEvent\EventFetcher;
+use App\Core\General\Services\BusinessEvent\EventVariableExtractor;
 use App\Core\General\Services\BusinessEvent\TargetUsers;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
@@ -64,7 +64,7 @@ class EventNotifyConfigController extends Controller
 
     public function add()
     {
-        $events = EventUtility::getEvents(BusinessEvent::class);
+        $events = EventFetcher::fetchByInterface(BusinessEvent::class);
 
         return WebResponse::view(
             'modules.core.notify.event-notification.form',
@@ -74,14 +74,14 @@ class EventNotifyConfigController extends Controller
 
     public function edit(EventNotifyConfig $eventNotifyConfig, Request $request)
     {
-        $events = EventUtility::getEvents(BusinessEvent::class);
+        $events = EventFetcher::fetchByInterface(BusinessEvent::class);
         $event  = $eventNotifyConfig->event;
-        if (!EventUtility::eventIsValid($event)) {
+        if (!EventFetcher::isValid($event)) {
             return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
         }
         $targetUsers          =  TargetUsers::getEventTargetUsers($event);
         $conditions           = ActionConditions::getEventConditions($event);
-        $customVariableKeys   = EventVariableUtility::getVariableKeys($event);
+        $customVariableKeys   = EventVariableExtractor::extractKeys($event);
         $notificationChannels = (new EnumTransformer($request))
             ->transformMany(NotificationChannel::activeChannels())
             ->toArray()
@@ -112,7 +112,7 @@ class EventNotifyConfigController extends Controller
     ) {
         /** @var Event $event */
         $event = Event::query()->find($request->get('event'));
-        if (!EventUtility::eventIsValid($event)) {
+        if (!EventFetcher::isValid($event)) {
             return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
         }
 
@@ -140,7 +140,7 @@ class EventNotifyConfigController extends Controller
     ) {
         /** @var Event $event */
         $event = Event::query()->find($request->get('event'));
-        if (!EventUtility::eventIsValid($event)) {
+        if (!EventFetcher::isValid($event)) {
             return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
         }
 
@@ -177,7 +177,7 @@ class EventNotifyConfigController extends Controller
         try {
             $event               = Event::query()->find((int) $request->get('event'));
             $eventData           = (new EventTransformer($request, $event))->transform();
-            $eventData['events'] = EventUtility::getEvents(BusinessEvent::class);
+            $eventData['events'] = EventFetcher::fetchByInterface(BusinessEvent::class);
             $html                = WebResponse::viewRender(
                 'modules.core.notify.event-notification.partials._notification-form',
                 $eventData
@@ -197,7 +197,7 @@ class EventNotifyConfigController extends Controller
         foreach ($allData as $eventNotifyName => $data) {
             /** @var Event $event */
             $event = Event::query()->find($data['event']);
-            if (!EventUtility::eventIsValid($event)) {
+            if (!EventFetcher::isValid($event)) {
                 continue;
             }
 

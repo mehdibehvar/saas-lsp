@@ -6,18 +6,22 @@ use App\Contracts\BaseCustomCollection;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\Platform\Event\Entities\Event;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class ActionConditions extends BaseCustomCollection
 {
     public static function getEventConditions(BusinessEvent|Event|string $event): ActionConditions
     {
-        $event = $event instanceof Event ? $event->event : $event;
-        if (!method_exists($event, 'actionConditions')) {
-            $eventName = class_basename($event);
-            throw new \RuntimeException(
-                "The `actionConditions` method does not exist for the event `{$eventName}`"
+        if (! EventFetcher::isValid($event)) {
+            Log::error(
+                "Invalid event class: `{$event}`",
+                debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS)
             );
+
+            return self::empty();
         }
+
+        $event = $event instanceof Event ? $event->event : $event;
 
         return $event::actionConditions();
     }
@@ -62,7 +66,7 @@ class ActionConditions extends BaseCustomCollection
         ActionCondition $condition,
         array           $properties
     ): bool {
-        $callback = $condition->callback;
+        $callback = $condition->getCallback();
         // if not exists condition or invalid condition
         if (!isset($properties[$key]) || !\is_callable($callback)) {
             return true;

@@ -18,9 +18,9 @@ declare(strict_types = 1);
 namespace App\Core\General\Contracts\Events;
 
 use App\Core\General\Services\BusinessEvent\ActionConditions;
-use App\Core\General\Services\BusinessEvent\EventUtility;
 use App\Core\General\Services\BusinessEvent\TargetUserItem;
 use App\Core\General\Services\BusinessEvent\TargetUsers;
+use App\Core\General\Services\BusinessEvent\EventActorExtractor;
 
 abstract class BaseBusinessEvent implements BusinessEvent
 {
@@ -53,16 +53,16 @@ abstract class BaseBusinessEvent implements BusinessEvent
     {
         return [
             '#actor.id#' => static function (self $event) {
-                return EventUtility::getActor($event)?->id;
+                return EventActorExtractor::getActor($event)?->id;
             },
             '#actor.display_name#' => static function (self $event) {
-                return EventUtility::getActor($event)?->full_name;
+                return EventActorExtractor::getActor($event)?->full_name;
             },
             '#actor.email#' => static function (self $event) {
-                return EventUtility::getActor($event)?->email;
+                return EventActorExtractor::getActor($event)?->email;
             },
             '#actor.mobile#' => static function (self $event) {
-                return EventUtility::getActor($event)?->mobile;
+                return EventActorExtractor::getActor($event)?->mobile;
             },
         ];
     }

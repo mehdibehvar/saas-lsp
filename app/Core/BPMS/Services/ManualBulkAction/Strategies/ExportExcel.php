@@ -19,8 +19,8 @@ namespace App\Core\BPMS\Services\ManualBulkAction\Strategies;
 
 use App\Core\BPMS\Services\ManualBulkAction\Strategies\Actions\ActionInterface;
 use App\Core\BPMS\Services\ManualBulkAction\Strategies\Actions\ExportExcelAction;
-use App\Core\BPMS\Services\ManualBulkAction\Strategies\Mappers\MapperContract;
 use App\Core\BPMS\Services\ManualBulkAction\Strategies\Mappers\ExportExcelMapper;
+use App\Core\BPMS\Services\ManualBulkAction\Strategies\Mappers\MapperContract;
 use App\Core\BPMS\Services\ManualBulkAction\Strategies\Validations\AbstractValidation;
 use App\Core\BPMS\Services\ManualBulkAction\Strategies\Validations\ExportExcelValidation;
 

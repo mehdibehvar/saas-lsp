@@ -19,11 +19,12 @@ namespace App\Core\Notify\Listeners;
 
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\General\Services\BusinessEvent\ActionConditions;
-use App\Core\General\Services\BusinessEvent\EventUtility;
+use App\Core\General\Services\BusinessEvent\EventFetcher;
 use App\Core\General\Services\BusinessEvent\TargetUsers;
 use App\Core\Notify\Entities\EventNotifyConfig;
 use App\Core\Notify\Repositories\EventNotifyConfigRepository;
 use App\Core\Notify\Services\EventNotifyConfig\EventNotifyConfigSender;
+use App\Core\General\Services\BusinessEvent\EventEntityExtractor;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -41,8 +42,8 @@ class BusinessEventNotifier implements ShouldQueue
 
     public function handle(BusinessEvent $businessEvent): void
     {
-        $currentEvent = EventUtility::getEvent($businessEvent);
-        $eventEntity  = EventUtility::getEntity($businessEvent);
+        $currentEvent = EventFetcher::fetchByClass($businessEvent);
+        $eventEntity  = EventEntityExtractor::getEntity($businessEvent);
         $eventNotifyConfigs = $this->repository->getNotifications($currentEvent, $eventEntity);
 
         foreach ($eventNotifyConfigs as $eventNotifyConfig) {

@@ -5,7 +5,7 @@ namespace App\Modules\Gamification\Unit\Listeners;
 use App\Core\General\Contracts\Events\AsAntiAction;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\General\Services\BusinessEvent\ActionConditions;
-use App\Core\General\Services\BusinessEvent\EventUtility;
+use App\Core\General\Services\BusinessEvent\EventFetcher;
 use App\Core\General\Services\BusinessEvent\TargetUsers;
 use App\Core\Platform\Event\Entities\Event;
 use App\Core\User\Entities\User;
@@ -13,6 +13,7 @@ use App\Modules\Gamification\Unit\Entities\UnitAssignmentCondition;
 use App\Modules\Gamification\Unit\Entities\UserUnit;
 use App\Modules\Gamification\Unit\Enums\UserUnitType;
 use App\Modules\Gamification\Unit\Events\UnitAssignedToTheUser;
+use App\Core\General\Services\BusinessEvent\EventActorExtractor;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Database\Eloquent\Builder;
@@ -26,7 +27,7 @@ class UnitAssignment implements ShouldQueue
 
     public function handle(BusinessEvent $gamificationEvent): void
     {
-        $currentEvent = EventUtility::getEvent(get_class($gamificationEvent));
+        $currentEvent = EventFetcher::fetchByClass(get_class($gamificationEvent));
         if ($gamificationEvent instanceof AsAntiAction) {
             $this->retrievingUnitFromTheUser($gamificationEvent);
             return;
@@ -75,7 +76,7 @@ class UnitAssignment implements ShouldQueue
         User                    $targetUser
     ): bool {
         $entityVarName = $gamificationEvent::entityVarName();
-        $user = EventUtility::getActor($gamificationEvent);
+        $user = EventActorExtractor::getActor($gamificationEvent);
 
         return UserUnit::query()
             ->where('event_id', '=', $currentEvent->id)
@@ -94,7 +95,7 @@ class UnitAssignment implements ShouldQueue
         User                    $targetUser
     ): void {
         $entityVarName = $gamificationEvent::entityVarName();
-        $user = EventUtility::getActor($gamificationEvent);
+        $user = EventActorExtractor::getActor($gamificationEvent);
 
         $userUnit = new UserUnit;
         $userUnit->event_id = $currentEvent->id;
@@ -128,7 +129,7 @@ class UnitAssignment implements ShouldQueue
     private function retrievingUnitFromTheUser(AsAntiAction $gamificationEvent): bool
     {
         $antiAction = $gamificationEvent::getAntiAction();
-        $antiEvent = EventUtility::getEvent($antiAction->event);
+        $antiEvent = EventFetcher::fetchByClass($antiAction->event);
         $entityVarName = $gamificationEvent::entityVarName();
 
         return (bool)UserUnit::query()

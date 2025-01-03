@@ -56,13 +56,13 @@ class EventNotifyConfigMapper
             title:          $request->get('title'),
             eventId:        $event->id,
             userIdColumn:   $request->get('user_id_column'),
-            isActive:       !empty($request->get('is_active')),
-            entityType:     $request->get('entity_type'),
-            entityId:       $request->get('entity_id'),
-            conditions:     ActionConditions::getEventProperties($event, $request),
-            payload:        $request->get('payload') ?? [],
         );
         $data->name = $name;
+        $data->entityType = $request->get('entity_type');
+        $data->entityId = $request->get('entity_id');
+        $data->isActive = !empty($request->get('is_active'));
+        $data->conditions = ActionConditions::getEventProperties($event, $request);
+        $data->payload = $request->get('payload') ?? [];
 
         return $data;
     }

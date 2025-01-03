@@ -20,10 +20,8 @@ namespace App\Core\Notify\Entities;
 use App\Core\Notify\Database\Factories\EventNotifyConfigChannelFactory;
 use App\Core\Notify\Enums\EmailTheme;
 use App\Core\Notify\Enums\NotificationChannel;
-use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
 

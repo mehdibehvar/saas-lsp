@@ -4,10 +4,6 @@ namespace App\Core\Notify\Tests\Feature\Web;
 
 use App\Core\Notify\Entities\EventNotifyConfig;
 use App\Core\Notify\Enums\NotificationChannel;
-use App\Core\Platform\Event\Entities\Event;
-use App\Modules\CMS\Events\Posts\PostPublished;
-use App\Modules\LMS\Product\Events\ProductCreated;
-use App\Modules\Support\Events\TopicCreated;
 use Tests\WebTestBase;
 
 class EventNotifyConfigEditTest extends WebTestBase

@@ -27,7 +27,7 @@ use App\Core\BPMS\Validators\CreateStateRequest;
 use App\Core\BPMS\Validators\UpdateStateRequest;
 use App\Core\Comment\Events\CommentCreated;
 use App\Core\General\Services\BusinessEvent\ActionConditions;
-use App\Core\General\Services\BusinessEvent\EventUtility;
+use App\Core\General\Services\BusinessEvent\EventFetcher;
 use App\Core\General\Services\BusinessEvent\TargetUsers;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
@@ -90,7 +90,7 @@ class WorkflowStateController
         ;
 
         $event = Event::query()->find($request->get('event'));
-        if (!EventUtility::eventIsValid($event)) {
+        if (!EventFetcher::isValid($event)) {
             return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
         }
 

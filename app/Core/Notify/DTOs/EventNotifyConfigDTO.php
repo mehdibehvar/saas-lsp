@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -21,16 +21,21 @@ class EventNotifyConfigDTO
 {
     public ?string $name = null;
 
+    public ?string $entityType = null;
+
+    public ?string $entityId = null;
+
+    public bool $isActive = false;
+
+    public array $conditions = [];
+
+    public array $payload = [];
+
     public function __construct(
-        public int $creatorId,
+        public int    $creatorId,
         public string $title,
-        public int $eventId,
-        public string $userIdColumn,
-        public bool $isActive = false,
-        public ?string $entityType = null,
-        public ?string $entityId = null,
-        public array $conditions = [],
-        public array $payload = [],
+        public int    $eventId,
+        public string $userIdColumn
     ) {
     }
 }

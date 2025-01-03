@@ -18,7 +18,6 @@ declare(strict_types = 1);
 namespace App\Core\Notify\Http\Requests;
 
 use App\Core\Notify\Utilities\NotificationContentRules;
-use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Http\Requests\BaseRequest;
 
 class CreateEventNotifyConfigRequest extends BaseRequest

@@ -3,7 +3,6 @@
 namespace App\Core\Notify\View;
 
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\Notify\DTOs\NotifyContent;
 use App\Core\Notify\Entities\EventNotifyConfig;
 use App\Core\Notify\Entities\Notification;
 use App\Core\Notify\Enums\EmailTheme;

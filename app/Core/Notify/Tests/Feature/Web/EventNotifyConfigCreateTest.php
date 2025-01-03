@@ -6,7 +6,6 @@ use App\Core\Notify\Entities\EventNotifyConfig;
 use App\Core\Notify\Entities\EventNotifyConfigChannel;
 use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Platform\Event\Entities\Event;
-use App\Core\User\Entities\User;
 use Illuminate\Foundation\Testing\WithFaker;
 use Tests\WebTestBase;
 

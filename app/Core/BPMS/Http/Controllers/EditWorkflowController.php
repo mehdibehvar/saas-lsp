@@ -27,8 +27,8 @@ use App\Core\BPMS\Services\DistributionTask\DatetimeSelector\DatetimeSelectorMap
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\OwnerSelectorMap;
 use App\Core\Comment\Events\CommentCreated;
 use App\Core\General\Services\BusinessEvent\ActionConditions;
-use App\Core\General\Services\BusinessEvent\EventUtility;
-use App\Core\General\Services\BusinessEvent\EventVariableUtility;
+use App\Core\General\Services\BusinessEvent\EventFetcher;
+use App\Core\General\Services\BusinessEvent\EventVariableExtractor;
 use App\Core\General\Services\BusinessEvent\TargetUsers;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Platform\Event\Entities\Event;
@@ -59,9 +59,9 @@ class EditWorkflowController
         $datetimeSelectors   = DatetimeSelectorMap::cases();
         $variableTypes       = WorkflowVariablesType::cases();
         $delayedActionTypes  = DelayedActionType::cases();
-        $event               = EventUtility::getEvent(ChangedTaskWorkflowState::class);
+        $event               = EventFetcher::fetchByClass(ChangedTaskWorkflowState::class);
         $conditions          = ActionConditions::getEventConditions(ChangedTaskWorkflowState::class);
-        $customVariableKeys  = EventVariableUtility::getVariableKeys(ChangedTaskWorkflowState::class);
+        $customVariableKeys  = EventVariableExtractor::extractKeys(ChangedTaskWorkflowState::class);
         $targetUsers         = TargetUsers::getEventTargetUsers($event);
         $workflowStateEvents = Event::query()
             ->whereIn('event', [

@@ -3,11 +3,13 @@
 namespace App\Core\BPMS\Events;
 
 use App\Core\BPMS\Entities\Followup;
+use App\Core\BPMS\Entities\Task;
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
 use App\Core\General\Contracts\Events\BroadcastEvent;
 use App\Core\General\Enums\EventType;
 use App\Core\General\Services\BusinessEvent\TargetUserItem;
 use App\Core\General\Services\BusinessEvent\TargetUsers;
+use App\Core\User\Entities\User;
 
 class FollowupCreated extends BaseBusinessEvent implements BroadcastEvent
 {

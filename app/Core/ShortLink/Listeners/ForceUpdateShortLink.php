@@ -18,7 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\ShortLink\Listeners;
 
 use App\Core\General\Contracts\Events\BusinessEvent;
-use App\Core\General\Services\BusinessEvent\EventUtility;
+use App\Core\General\Services\BusinessEvent\EventFetcher;
 use App\Core\ShortLink\Entities\AddShortLinkToEntity;
 use App\Core\ShortLink\Entities\ShortLink;
 use App\Core\ShortLink\Services\LinkShortener\DTOs\LinkData;
@@ -33,6 +33,7 @@ use App\Modules\CMS\Events\Hooks\HookUpdated;
 use App\Modules\CMS\Events\Posts\PostUpdated;
 use App\Modules\HLMS\Events\CourseUpdated;
 use App\Modules\LMS\Product\Events\ProductUpdated;
+use App\Core\General\Services\BusinessEvent\EventEntityExtractor;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Log;
@@ -55,7 +56,7 @@ class ForceUpdateShortLink implements ShouldQueue
             throw new LSPInvalidData('The Event is invalid!');
         }
 
-        $entity    = EventUtility::getEntity($event);
+        $entity    = EventEntityExtractor::getEntity($event);
         $shortLink = EntitiesUtility::findShortLink($entity);
         $shortLink = !is_null($shortLink) && $this->isShortLinkHookDownloadFile($entity, $shortLink) ? null : $shortLink;
         $url       = EventsUtility::getUrl($entity);

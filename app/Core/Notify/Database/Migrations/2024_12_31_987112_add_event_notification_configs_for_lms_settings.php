@@ -16,7 +16,6 @@ declare(strict_types = 1);
  */
 
 use App\Core\Notify\Enums\NotificationChannel;
-use App\Core\Notify\Enums\NotificationStatus;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
@@ -33,7 +32,10 @@ return new class() extends Migration {
     private function processEventConfigData(): void
     {
         $creatorId = DB::table('users')
-            ->whereIn('mobile', ['09129619077', '09125029564', '09338505002'])
+            ->join('hr_employees', 'users.id', '=', 'hr_employees.user_id')
+            ->join('hr_positions', 'hr_employees.position_id', '=', 'hr_positions.id')
+            ->where('hr_positions.name_en', 'platform_owner')
+            ->select('users.id')
             ->first()
             ?->id
         ;
@@ -133,7 +135,7 @@ return new class() extends Migration {
                 'creator_id' => $creatorId,
                 'event_id'   => $event->id,
                 'user_id_column' => 'users.id',
-                'conditions' => json_encode([]),
+                'condition' => json_encode([]),
                 'is_active'      => 1,
             ],
             'event_notify_config_channels' => $eventNotifyConfigChannels,

@@ -8,7 +8,7 @@ class TargetUserItem implements Arrayable
 {
     public function __construct(
         public readonly string $label,
-        public readonly \Closure $callback,
+        private readonly \Closure $callback,
     ) {
     }
 
@@ -18,5 +18,10 @@ class TargetUserItem implements Arrayable
             'label' => $this->label,
             'callback' => $this->callback,
         ];
+    }
+
+    public function getCallback(): \Closure
+    {
+        return $this->callback;
     }
 }

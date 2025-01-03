@@ -18,7 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\Platform\Event\Http\Transformers;
 
 use App\Core\General\Services\BusinessEvent\ActionConditions;
-use App\Core\General\Services\BusinessEvent\EventVariableUtility;
+use App\Core\General\Services\BusinessEvent\EventVariableExtractor;
 use App\Core\General\Services\BusinessEvent\TargetUsers;
 use App\Http\Resources\BaseResourceTransformer;
 
@@ -33,7 +33,7 @@ class EventTransformer extends BaseResourceTransformer
             'event'              => $this->resource,
             'targetUsers'        => TargetUsers::getEventTargetUsers($this->resource),
             'conditions'         => ActionConditions::getEventConditions($this->resource),
-            'customVariableKeys' => EventVariableUtility::getVariableKeys($this->resource),
+            'customVariableKeys' => EventVariableExtractor::extractKeys($this->resource),
         ];
     }
 }

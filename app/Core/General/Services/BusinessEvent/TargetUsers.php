@@ -16,37 +16,57 @@ class TargetUsers extends BaseCustomCollection
     ): Collection {
         $targetUserItem = self::findUserItem($businessEvent, $key);
         if (null === $targetUserItem) {
+            $eventName = get_class($businessEvent);
+            Log::error("Target user not found for the {$eventName} event.", [
+                'key' => $key,
+                'event' => $eventName,
+            ]);
+
             return new Collection();
         }
-        $callback = $targetUserItem->callback;
+        $callback = $targetUserItem->getCallback();
 
         try {
             $result = $callback($businessEvent);
 
             return $result instanceof Collection ? $result : new Collection([$result]);
         } catch (\Exception $exception){
-            Log::error($exception->getMessage(), compact('exception'));
+            Log::error('Error resolving target users', [
+                'key' => $key,
+                'event' => get_class($businessEvent),
+                'exception' => $exception,
+                'trace' => $exception->getTraceAsString()
+            ]);
 
             return new Collection();
         }
     }
 
-    public static function findUserItem(BusinessEvent $businessEvent, string $key): ?TargetUserItem
-    {
+    public static function findUserItem(
+        BusinessEvent $businessEvent,
+        string        $key
+    ): ?TargetUserItem {
+        if (empty($key)) {
+            return null;
+        }
+
         return self::getEventTargetUsers($businessEvent)
             ->get($key)
         ;
     }
 
-    public static function getEventTargetUsers(BusinessEvent|Event|string $event): Collection
+    public static function getEventTargetUsers(BusinessEvent|Event|string $event): self
     {
-        $event = $event instanceof Event ? $event->event : $event;
-        if (!method_exists($event, 'targetUsers')) {
-            $eventName = class_basename($event);
-            throw new \RuntimeException(
-                "The `targetUsers` method does not exist for the event `{$eventName}`"
+        if (! EventFetcher::isValid($event)) {
+            Log::error(
+                "Invalid event class: `{$event}`",
+                debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS)
             );
+
+            return self::empty();
         }
+
+        $event = $event instanceof Event ? $event->event : $event;
 
         return $event::targetUsers();
     }

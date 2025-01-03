@@ -5,7 +5,7 @@ namespace App\Core\AutoAction\Http\Controllers;
 use App\Core\AutoAction\Entities\AutoAction;
 use App\Core\AutoAction\Validators\AutoActionValidator;
 use App\Core\General\Services\BusinessEvent\ActionConditions;
-use App\Core\General\Services\BusinessEvent\EventUtility;
+use App\Core\General\Services\BusinessEvent\EventFetcher;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\Platform\Event\Entities\Event;
 use Illuminate\Http\Request;
@@ -19,7 +19,7 @@ class AutoActionController
         $data = $validator->only(['entity_type', 'entity_id', 'event', 'target_actions']);
 
         $event = Event::query()->find($data['event']);
-        if (!EventUtility::eventIsValid($event)) {
+        if (!EventFetcher::isValid($event)) {
             return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
         }
 

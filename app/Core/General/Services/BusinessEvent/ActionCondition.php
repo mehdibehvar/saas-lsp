@@ -9,7 +9,7 @@ class ActionCondition implements Arrayable
     public function __construct(
         public readonly string $label,
         public readonly string $inputType,
-        public readonly \Closure $callback,
+        private readonly \Closure $callback,
         public readonly array $choices = [],
     ) {
     }
@@ -22,5 +22,10 @@ class ActionCondition implements Arrayable
             'callback' => $this->callback,
             'choices' => $this->choices,
         ];
+    }
+
+    public function getCallback(): \Closure
+    {
+        return $this->callback;
     }
 }
