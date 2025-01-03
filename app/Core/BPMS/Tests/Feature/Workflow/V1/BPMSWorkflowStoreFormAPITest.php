@@ -43,7 +43,7 @@ final class BPMSWorkflowStoreFormAPITest extends APITestBase implements APITestI
         $taskCount            = Task::query()->count();
         $lmsProduct           = Product::factory()->create();
         $clientVariablesCount = 2;
-        $workflow             = $this->workflowProvider($clientVariablesCount);
+        $workflow             = $this->provideWorkflow(0, 0, $clientVariablesCount);
         $userRequestData      = [
             'full_name'   => $this->faker->name,
             'mobile'      => $this->faker('fa_IR')->mobileNumber,

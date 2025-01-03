@@ -124,20 +124,20 @@ class TaskTimelineGenerator
     {
         $title = '';
         $description = '';
-        if ($task->source->title === 'فرم فرایند در سایت') {
+        if ($task->source?->title === 'فرم فرایند در سایت') {
             $title = 'تسک جدید از سایت';
             $user = $task->user?->full_name ?? 'کاربر';
             $description = sprintf("با تکمیل فرم از طریق سایت یک تسک جدید توسط %s ایجاد شد.", $user);
         }
 
-        if ($task->source->title === 'لندینگ دوره') {
+        if ($task->source?->title === 'لندینگ دوره') {
             $title = 'تسک جدید از سایت';
             $user = $task->user?->full_name ?? 'کاربر';
             $entity = $task->entity->title_short;
             $description = sprintf("%s از طریق سایت درخواست خود را برای دوره %s ارسال کرد.", $user, $entity);
         }
 
-        if ($task->source->title === 'کد پیامکی') {
+        if ($task->source?->title === 'کد پیامکی') {
             $title = 'تسک جدید از کد پیامکی';
             $smsConfig = $task->sourceEntities->where('entity_type', 'notify_sms_code_configs')->first();
             $code = $smsConfig->entity->code ?? '';
@@ -145,7 +145,7 @@ class TaskTimelineGenerator
             $description = sprintf("با ارسال کد پیامکی %s تسک جدیدی برای %s ساخته شد.", $code,$user);
         }
 
-        if ($task->source->title === 'ثبت دستی') {
+        if ($task->source?->title === 'ثبت دستی') {
             $title = 'تسک جدید دستی';
             $callCenter = $task->creator?->full_name ?? 'کالسنتر';
             $description = sprintf("%s به صورت دستی تسک جدیدی ایجاد کرد.", $callCenter);

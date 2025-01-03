@@ -19,6 +19,7 @@ namespace App\Core\BPMS\Tests\Feature\CRM\Web;
 
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\WorkflowType;
+use App\Core\BPMS\Tests\WorkflowProvider;
 use Tests\WebTestBase;
 
 /**
@@ -28,14 +29,14 @@ use Tests\WebTestBase;
  */
 final class BPMSCRMToScreenWebTest extends WebTestBase
 {
+    use WorkflowProvider;
+
     public function testRedirectToCrmPageSuccessfully(): void
     {
         // Arrange
         $type            = WorkflowType::Sale;
         $menu            = 'crm';
-        $defaultWorkflow = $this->workflowProvider($type, true);
-        $this->workflowProvider($type);
-        $this->workflowProvider(WorkflowType::Task, true);
+        $defaultWorkflow = $this->provideData($type);
 
         // Act
         $response = $this->actingAsAdmin()
@@ -45,22 +46,6 @@ final class BPMSCRMToScreenWebTest extends WebTestBase
         // Assert
         $response->assertStatus(302);
         $response->assertRedirect($this->getRedirectedRoute($defaultWorkflow, $menu));
-    }
-
-    private function workflowProvider(
-        WorkflowType $type,
-        bool $isDefault = false
-    ): Workflow {
-        return Workflow::factory()
-            ->state(
-                [
-                    'type'       => $type,
-                    'is_default' => $isDefault,
-                ]
-            )
-            ->forCreator()
-            ->create()
-        ;
     }
 
     private function getRoute(
@@ -87,5 +72,29 @@ final class BPMSCRMToScreenWebTest extends WebTestBase
                 'menu'     => $menu,
             ]
         );
+    }
+
+    private function provideData(WorkflowType $type): Workflow
+    {
+        $defaultWorkflow = $this->provideWorkflow(
+            0,
+            0,
+            0,
+            ['type' => $type, 'is_default' => true]
+        );
+        $this->provideWorkflow(
+            0,
+            0,
+            0,
+            ['type' => $type]
+        );
+        $this->provideWorkflow(
+            0,
+            0,
+            0,
+            ['type' => WorkflowType::Task, 'is_default' => true]
+        );
+
+        return $defaultWorkflow;
     }
 }
