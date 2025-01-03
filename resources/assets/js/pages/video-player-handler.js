@@ -1,4 +1,8 @@
-document.addEventListener('DOMContentLoaded', function () {
+export const initVideoPlayerHandler = () => {
+  const videoScreen = $('.video-screen');
+  if (videoScreen.length === 0) {
+    return;
+  }
   window.initializePlayerHandler = function (videoScreenSelector) {
     let videoScreen = document.querySelector(videoScreenSelector);
     if (!videoScreen) {
@@ -69,4 +73,4 @@ document.addEventListener('DOMContentLoaded', function () {
       return response.json();
     }
   };
-});
+};

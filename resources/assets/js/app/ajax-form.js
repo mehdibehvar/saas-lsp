@@ -87,16 +87,7 @@ $(function () {
   );
 
   $(document).on('change', '[data-jsc=ajax-form-onChange]', function (e) {
-    e.preventDefault();
+    e.preventDefault();   
     $(this).trigger('submit');
-  });
-  const onchangeFormCheckBox = $('[data-jsc=ajax-form-onChange]').find(
-    'input[type="checkbox"]',
-  );
-  onchangeFormCheckBox.on('change', function () {
-    const hiddenInputVal = this.checked == true ? 1 : 0;
-    $(this)
-      .prev('input[type="hidden"]:not([name="_token"]')
-      .val(hiddenInputVal);
   });
 });

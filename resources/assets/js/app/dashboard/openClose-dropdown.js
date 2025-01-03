@@ -1,6 +1,6 @@
 
 export const initializeListRowDropdown = () => {
-    $(function ($) {
+    $(function () {
         // Open/close dropdown in list row
         $('.list-row .scrollable .dropdown').on('click', function () {
           $('.list-row .scrollable .dropdown').not(this).removeClass('show');
