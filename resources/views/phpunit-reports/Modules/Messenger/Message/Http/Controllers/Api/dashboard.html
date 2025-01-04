@@ -2,7 +2,7 @@
 <html lang="en">
  <head>
   <meta charset="UTF-8">
-  <title>Dashboard for /var/www/app/Modules/Messenger/Message/Http/Controllers/Api</title>
+  <title>Dashboard for /var/www/app/Modules/Messenger/Message/Http/Controllers/API</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link href="../../../../../../_css/bootstrap.min.css?v=9.2.32" rel="stylesheet" type="text/css">
   <link href="../../../../../../_css/nv.d3.min.css?v=9.2.32" rel="stylesheet" type="text/css">
@@ -22,7 +22,7 @@
          <li class="breadcrumb-item"><a href="../../../index.html">Message</a></li>
          <li class="breadcrumb-item"><a href="../../index.html">Http</a></li>
          <li class="breadcrumb-item"><a href="../index.html">Controllers</a></li>
-         <li class="breadcrumb-item"><a href="index.html">Api</a></li>
+         <li class="breadcrumb-item"><a href="index.html">API</a></li>
          <li class="breadcrumb-item active">(Dashboard)</li>
 
        </ol>
@@ -63,7 +63,8 @@
         </tr>
        </thead>
        <tbody>
-       <tr><td><a href="V1/MessageController.php.html#18">App\Modules\Messenger\Message\Http\Controllers\Api\V1\MessageController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="V3/Admin/MessageController.php.html#12">App\Modules\Messenger\Message\Http\Controllers\API\V3\Admin\MessageController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="V3/Client/MessageController.php.html#12">App\Modules\Messenger\Message\Http\Controllers\API\V3\Client\MessageController</a></td><td class="text-right">0%</td></tr>
 
        </tbody>
       </table>
@@ -80,7 +81,6 @@
         </tr>
        </thead>
        <tbody>
-       <tr><td><a href="V1/MessageController.php.html#18">App\Modules\Messenger\Message\Http\Controllers\Api\V1\MessageController</a></td><td class="text-right">90</td></tr>
 
        </tbody>
       </table>
@@ -118,11 +118,14 @@
         </tr>
        </thead>
        <tbody>
-       <tr><td><a href="V1/MessageController.php.html#20"><abbr title="App\Modules\Messenger\Message\Http\Controllers\Api\V1\MessageController::show">show</abbr></a></td><td class="text-right">0%</td></tr>
-       <tr><td><a href="V1/MessageController.php.html#43"><abbr title="App\Modules\Messenger\Message\Http\Controllers\Api\V1\MessageController::comments">comments</abbr></a></td><td class="text-right">0%</td></tr>
-       <tr><td><a href="V1/MessageController.php.html#69"><abbr title="App\Modules\Messenger\Message\Http\Controllers\Api\V1\MessageController::searchByText">searchByText</abbr></a></td><td class="text-right">0%</td></tr>
-       <tr><td><a href="V1/MessageController.php.html#87"><abbr title="App\Modules\Messenger\Message\Http\Controllers\Api\V1\MessageController::searchById">searchById</abbr></a></td><td class="text-right">0%</td></tr>
-       <tr><td><a href="V1/MessageController.php.html#112"><abbr title="App\Modules\Messenger\Message\Http\Controllers\Api\V1\MessageController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="V3/Admin/MessageController.php.html#14"><abbr title="App\Modules\Messenger\Message\Http\Controllers\API\V3\Admin\MessageController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="V3/Admin/MessageController.php.html#46"><abbr title="App\Modules\Messenger\Message\Http\Controllers\API\V3\Admin\MessageController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="V3/Admin/MessageController.php.html#53"><abbr title="App\Modules\Messenger\Message\Http\Controllers\API\V3\Admin\MessageController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="V3/Admin/MessageController.php.html#60"><abbr title="App\Modules\Messenger\Message\Http\Controllers\API\V3\Admin\MessageController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="V3/Client/MessageController.php.html#14"><abbr title="App\Modules\Messenger\Message\Http\Controllers\API\V3\Client\MessageController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="V3/Client/MessageController.php.html#46"><abbr title="App\Modules\Messenger\Message\Http\Controllers\API\V3\Client\MessageController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="V3/Client/MessageController.php.html#53"><abbr title="App\Modules\Messenger\Message\Http\Controllers\API\V3\Client\MessageController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="V3/Client/MessageController.php.html#60"><abbr title="App\Modules\Messenger\Message\Http\Controllers\API\V3\Client\MessageController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
 
        </tbody>
       </table>
@@ -139,8 +142,6 @@
         </tr>
        </thead>
        <tbody>
-       <tr><td><a href="V1/MessageController.php.html#112"><abbr title="App\Modules\Messenger\Message\Http\Controllers\Api\V1\MessageController::store">store</abbr></a></td><td class="text-right">20</td></tr>
-       <tr><td><a href="V1/MessageController.php.html#69"><abbr title="App\Modules\Messenger\Message\Http\Controllers\Api\V1\MessageController::searchByText">searchByText</abbr></a></td><td class="text-right">6</td></tr>
 
        </tbody>
       </table>
@@ -169,7 +170,7 @@ $(document).ready(function() {
       .yAxis.tickFormat(d3.format('d'));
 
     d3.select('#classCoverageDistribution svg')
-      .datum(getCoverageDistributionData([1,0,0,0,0,0,0,0,0,0,0,0], "Class Coverage"))
+      .datum(getCoverageDistributionData([2,0,0,0,0,0,0,0,0,0,0,0], "Class Coverage"))
       .transition().duration(500).call(chart);
 
     nv.utils.windowResize(chart.update);
@@ -187,7 +188,7 @@ $(document).ready(function() {
       .yAxis.tickFormat(d3.format('d'));
 
     d3.select('#methodCoverageDistribution svg')
-      .datum(getCoverageDistributionData([5,0,0,0,0,0,0,0,0,0,0,0], "Method Coverage"))
+      .datum(getCoverageDistributionData([8,0,0,0,0,0,0,0,0,0,0,0], "Method Coverage"))
       .transition().duration(500).call(chart);
 
     nv.utils.windowResize(chart.update);
@@ -237,7 +238,7 @@ $(document).ready(function() {
     chart.yAxis.axisLabel('Cyclomatic Complexity');
 
     d3.select('#classComplexity svg')
-      .datum(getComplexityData([[0,9,"<a href=\"V1\/MessageController.php.html#18\">App\\Modules\\Messenger\\Message\\Http\\Controllers\\Api\\V1\\MessageController<\/a>"]], 'Class Complexity'))
+      .datum(getComplexityData([[0,4,"<a href=\"V3\/Admin\/MessageController.php.html#12\">App\\Modules\\Messenger\\Message\\Http\\Controllers\\API\\V3\\Admin\\MessageController<\/a>"],[0,4,"<a href=\"V3\/Client\/MessageController.php.html#12\">App\\Modules\\Messenger\\Message\\Http\\Controllers\\API\\V3\\Client\\MessageController<\/a>"]], 'Class Complexity'))
       .transition()
       .duration(500)
       .call(chart);
@@ -261,7 +262,7 @@ $(document).ready(function() {
     chart.yAxis.axisLabel('Method Complexity');
 
     d3.select('#methodComplexity svg')
-      .datum(getComplexityData([[0,1,"<a href=\"V1\/MessageController.php.html#20\">App\\Modules\\Messenger\\Message\\Http\\Controllers\\Api\\V1\\MessageController::show<\/a>"],[0,1,"<a href=\"V1\/MessageController.php.html#43\">App\\Modules\\Messenger\\Message\\Http\\Controllers\\Api\\V1\\MessageController::comments<\/a>"],[0,2,"<a href=\"V1\/MessageController.php.html#69\">App\\Modules\\Messenger\\Message\\Http\\Controllers\\Api\\V1\\MessageController::searchByText<\/a>"],[0,1,"<a href=\"V1\/MessageController.php.html#87\">App\\Modules\\Messenger\\Message\\Http\\Controllers\\Api\\V1\\MessageController::searchById<\/a>"],[0,4,"<a href=\"V1\/MessageController.php.html#112\">App\\Modules\\Messenger\\Message\\Http\\Controllers\\Api\\V1\\MessageController::store<\/a>"]], 'Method Complexity'))
+      .datum(getComplexityData([[0,1,"<a href=\"V3\/Admin\/MessageController.php.html#14\">App\\Modules\\Messenger\\Message\\Http\\Controllers\\API\\V3\\Admin\\MessageController::__construct<\/a>"],[0,1,"<a href=\"V3\/Admin\/MessageController.php.html#46\">App\\Modules\\Messenger\\Message\\Http\\Controllers\\API\\V3\\Admin\\MessageController::store<\/a>"],[0,1,"<a href=\"V3\/Admin\/MessageController.php.html#53\">App\\Modules\\Messenger\\Message\\Http\\Controllers\\API\\V3\\Admin\\MessageController::update<\/a>"],[0,1,"<a href=\"V3\/Admin\/MessageController.php.html#60\">App\\Modules\\Messenger\\Message\\Http\\Controllers\\API\\V3\\Admin\\MessageController::delete<\/a>"],[0,1,"<a href=\"V3\/Client\/MessageController.php.html#14\">App\\Modules\\Messenger\\Message\\Http\\Controllers\\API\\V3\\Client\\MessageController::__construct<\/a>"],[0,1,"<a href=\"V3\/Client\/MessageController.php.html#46\">App\\Modules\\Messenger\\Message\\Http\\Controllers\\API\\V3\\Client\\MessageController::store<\/a>"],[0,1,"<a href=\"V3\/Client\/MessageController.php.html#53\">App\\Modules\\Messenger\\Message\\Http\\Controllers\\API\\V3\\Client\\MessageController::update<\/a>"],[0,1,"<a href=\"V3\/Client\/MessageController.php.html#60\">App\\Modules\\Messenger\\Message\\Http\\Controllers\\API\\V3\\Client\\MessageController::delete<\/a>"]], 'Method Complexity'))
       .transition()
       .duration(500)
       .call(chart);
