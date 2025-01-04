@@ -190,7 +190,7 @@ class ProductItemTransformer extends BaseTransformer
 
     public function addVideosDuration($model): null|array|Collection
     {
-        return $model->duration === 0 ? null : (new DurationTransformer($this->request))->transform($model->duration);
+        return (new DurationTransformer($this->request))->transform($model->duration);
     }
 
     public function addVideosFeedbacksEmojis($model): array

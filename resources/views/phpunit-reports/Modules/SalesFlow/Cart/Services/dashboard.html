@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/app/Modules/SalesFlow/Cart/Services</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../../../../_css/bootstrap.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../../_css/nv.d3.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../../_css/style.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../../../../index.html">/var/www/app</a></li>
+         <li class="breadcrumb-item"><a href="../../../index.html">Modules</a></li>
+         <li class="breadcrumb-item"><a href="../../index.html">SalesFlow</a></li>
+         <li class="breadcrumb-item"><a href="../index.html">Cart</a></li>
+         <li class="breadcrumb-item"><a href="index.html">Services</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="ApplyCouponConditions/CheckApplyCoupon.php.html#33">App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\CheckApplyCoupon</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCampaignCoupon.php.html#29">App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCampaignCoupon</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCartBelongsToUser.php.html#26">App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCartBelongsToUser</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCouponApplicable.php.html#35">App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCouponApplicable</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCouponAvailable.php.html#26">App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCouponAvailable</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCouponEntitiesApplicable.php.html#28">App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCouponEntitiesApplicable</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCouponNotExpired.php.html#26">App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCouponNotExpired</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCouponUserLimit.php.html#26">App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCouponUserLimit</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckMinCartPrice.php.html#27">App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckMinCartPrice</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Contracts/ApplyChecker.php.html#25">App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Contracts\ApplyChecker</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CartBuilder/CartBuilder.php.html#40">App\Modules\SalesFlow\Cart\Services\CartBuilder\CartBuilder</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CartBuilder/CartBuilderResponse.php.html#8">App\Modules\SalesFlow\Cart\Services\CartBuilder\CartBuilderResponse</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CartBuilder/CartData.php.html#23">App\Modules\SalesFlow\Cart\Services\CartBuilder\CartData</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CartBuilder/Exceptions/CartBuilderExceptions.php.html#7">App\Modules\SalesFlow\Cart\Services\CartBuilder\Exceptions\CartBuilderExceptions</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CartService.php.html#16">App\Modules\SalesFlow\Cart\Services\CartService</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CouponApplier/CouponApplier.php.html#26">App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplier</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CouponApplier/CouponApplierException.php.html#7">App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplierException</a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="CartBuilder/CartBuilder.php.html#40">App\Modules\SalesFlow\Cart\Services\CartBuilder\CartBuilder</a></td><td class="text-right">552</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCouponApplicable.php.html#35">App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCouponApplicable</a></td><td class="text-right">156</td></tr>
+       <tr><td><a href="CouponApplier/CouponApplier.php.html#26">App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplier</a></td><td class="text-right">90</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCouponEntitiesApplicable.php.html#28">App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCouponEntitiesApplicable</a></td><td class="text-right">72</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCampaignCoupon.php.html#29">App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCampaignCoupon</a></td><td class="text-right">56</td></tr>
+       <tr><td><a href="CartService.php.html#16">App\Modules\SalesFlow\Cart\Services\CartService</a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCouponNotExpired.php.html#26">App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCouponNotExpired</a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCouponAvailable.php.html#26">App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCouponAvailable</a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Contracts/ApplyChecker.php.html#25">App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Contracts\ApplyChecker</a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCartBelongsToUser.php.html#26">App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCartBelongsToUser</a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCouponUserLimit.php.html#26">App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCouponUserLimit</a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckMinCartPrice.php.html#27">App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckMinCartPrice</a></td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="ApplyCouponConditions/CheckApplyCoupon.php.html#35"><abbr title="App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\CheckApplyCoupon::check">check</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCampaignCoupon.php.html#33"><abbr title="App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCampaignCoupon::check">check</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCampaignCoupon.php.html#46"><abbr title="App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCampaignCoupon::isCampaignCoupon">isCampaignCoupon</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCampaignCoupon.php.html#51"><abbr title="App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCampaignCoupon::isMarketingModuleActive">isMarketingModuleActive</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCampaignCoupon.php.html#61"><abbr title="App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCampaignCoupon::isCampaignActive">isCampaignActive</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCartBelongsToUser.php.html#30"><abbr title="App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCartBelongsToUser::check">check</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCouponApplicable.php.html#39"><abbr title="App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCouponApplicable::check">check</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCouponApplicable.php.html#48"><abbr title="App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCouponApplicable::isCouponApplicable">isCouponApplicable</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCouponApplicable.php.html#53"><abbr title="App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCouponApplicable::mustHaveEntities">mustHaveEntities</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCouponApplicable.php.html#79"><abbr title="App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCouponApplicable::existsActiveEnrollment">existsActiveEnrollment</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCouponApplicable.php.html#90"><abbr title="App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCouponApplicable::existsOrderPaid">existsOrderPaid</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCouponApplicable.php.html#109"><abbr title="App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCouponApplicable::existsCartPaid">existsCartPaid</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCouponAvailable.php.html#30"><abbr title="App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCouponAvailable::check">check</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCouponAvailable.php.html#39"><abbr title="App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCouponAvailable::isAvailable">isAvailable</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCouponEntitiesApplicable.php.html#32"><abbr title="App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCouponEntitiesApplicable::check">check</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCouponEntitiesApplicable.php.html#43"><abbr title="App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCouponEntitiesApplicable::isCouponApplicableToEntities">isCouponApplicableToEntities</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCouponEntitiesApplicable.php.html#64"><abbr title="App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCouponEntitiesApplicable::existsCartItem">existsCartItem</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCouponNotExpired.php.html#30"><abbr title="App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCouponNotExpired::check">check</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCouponNotExpired.php.html#39"><abbr title="App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCouponNotExpired::isExpired">isExpired</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCouponUserLimit.php.html#30"><abbr title="App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCouponUserLimit::check">check</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckMinCartPrice.php.html#31"><abbr title="App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckMinCartPrice::check">check</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Contracts/ApplyChecker.php.html#29"><abbr title="App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Contracts\ApplyChecker::setNext">setNext</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Contracts/ApplyChecker.php.html#36"><abbr title="App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Contracts\ApplyChecker::check">check</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CartBuilder/CartBuilder.php.html#42"><abbr title="App\Modules\SalesFlow\Cart\Services\CartBuilder\CartBuilder::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CartBuilder/CartBuilder.php.html#54"><abbr title="App\Modules\SalesFlow\Cart\Services\CartBuilder\CartBuilder::build">build</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CartBuilder/CartBuilder.php.html#69"><abbr title="App\Modules\SalesFlow\Cart\Services\CartBuilder\CartBuilder::findOrCreateCart">findOrCreateCart</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CartBuilder/CartBuilder.php.html#91"><abbr title="App\Modules\SalesFlow\Cart\Services\CartBuilder\CartBuilder::findCart">findCart</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CartBuilder/CartBuilder.php.html#101"><abbr title="App\Modules\SalesFlow\Cart\Services\CartBuilder\CartBuilder::createCart">createCart</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CartBuilder/CartBuilder.php.html#114"><abbr title="App\Modules\SalesFlow\Cart\Services\CartBuilder\CartBuilder::findOrCreateCartItem">findOrCreateCartItem</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CartBuilder/CartBuilder.php.html#124"><abbr title="App\Modules\SalesFlow\Cart\Services\CartBuilder\CartBuilder::findCartItem">findCartItem</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CartBuilder/CartBuilder.php.html#144"><abbr title="App\Modules\SalesFlow\Cart\Services\CartBuilder\CartBuilder::createCartItem">createCartItem</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CartBuilder/CartBuilder.php.html#168"><abbr title="App\Modules\SalesFlow\Cart\Services\CartBuilder\CartBuilder::getPrice">getPrice</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CartBuilder/CartBuilder.php.html#176"><abbr title="App\Modules\SalesFlow\Cart\Services\CartBuilder\CartBuilder::storeAdditive">storeAdditive</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CartBuilder/CartBuilder.php.html#193"><abbr title="App\Modules\SalesFlow\Cart\Services\CartBuilder\CartBuilder::applyCouponIfExists">applyCouponIfExists</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CartBuilder/CartBuilder.php.html#203"><abbr title="App\Modules\SalesFlow\Cart\Services\CartBuilder\CartBuilder::applyCartPolicy">applyCartPolicy</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CartBuilder/CartBuilderResponse.php.html#10"><abbr title="App\Modules\SalesFlow\Cart\Services\CartBuilder\CartBuilderResponse::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CartBuilder/CartBuilderResponse.php.html#16"><abbr title="App\Modules\SalesFlow\Cart\Services\CartBuilder\CartBuilderResponse::getCartItem">getCartItem</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CartBuilder/CartBuilderResponse.php.html#21"><abbr title="App\Modules\SalesFlow\Cart\Services\CartBuilder\CartBuilderResponse::getCart">getCart</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CartBuilder/CartData.php.html#35"><abbr title="App\Modules\SalesFlow\Cart\Services\CartBuilder\CartData::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CartBuilder/CartData.php.html#42"><abbr title="App\Modules\SalesFlow\Cart\Services\CartBuilder\CartData::isHidden">isHidden</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CartBuilder/CartData.php.html#47"><abbr title="App\Modules\SalesFlow\Cart\Services\CartBuilder\CartData::setHidden">setHidden</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CartBuilder/CartData.php.html#54"><abbr title="App\Modules\SalesFlow\Cart\Services\CartBuilder\CartData::setCouponLabel">setCouponLabel</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CartBuilder/CartData.php.html#61"><abbr title="App\Modules\SalesFlow\Cart\Services\CartBuilder\CartData::setVariant">setVariant</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CartBuilder/CartData.php.html#68"><abbr title="App\Modules\SalesFlow\Cart\Services\CartBuilder\CartData::setQuantity">setQuantity</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CartBuilder/CartData.php.html#75"><abbr title="App\Modules\SalesFlow\Cart\Services\CartBuilder\CartData::setAdditive">setAdditive</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CartBuilder/CartData.php.html#82"><abbr title="App\Modules\SalesFlow\Cart\Services\CartBuilder\CartData::getEntity">getEntity</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CartBuilder/CartData.php.html#87"><abbr title="App\Modules\SalesFlow\Cart\Services\CartBuilder\CartData::getUser">getUser</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CartBuilder/CartData.php.html#92"><abbr title="App\Modules\SalesFlow\Cart\Services\CartBuilder\CartData::getUserIp">getUserIp</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CartBuilder/CartData.php.html#97"><abbr title="App\Modules\SalesFlow\Cart\Services\CartBuilder\CartData::getVariant">getVariant</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CartBuilder/CartData.php.html#102"><abbr title="App\Modules\SalesFlow\Cart\Services\CartBuilder\CartData::getQuantity">getQuantity</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CartBuilder/CartData.php.html#107"><abbr title="App\Modules\SalesFlow\Cart\Services\CartBuilder\CartData::getAdditive">getAdditive</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CartBuilder/CartData.php.html#112"><abbr title="App\Modules\SalesFlow\Cart\Services\CartBuilder\CartData::getCouponLabel">getCouponLabel</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CartBuilder/Exceptions/CartBuilderExceptions.php.html#9"><abbr title="App\Modules\SalesFlow\Cart\Services\CartBuilder\Exceptions\CartBuilderExceptions::policyException">policyException</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CartService.php.html#18"><abbr title="App\Modules\SalesFlow\Cart\Services\CartService::strategy">strategy</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CartService.php.html#25"><abbr title="App\Modules\SalesFlow\Cart\Services\CartService::mapper">mapper</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CartService.php.html#32"><abbr title="App\Modules\SalesFlow\Cart\Services\CartService::create">create</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CartService.php.html#56"><abbr title="App\Modules\SalesFlow\Cart\Services\CartService::addItem">addItem</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CouponApplier/CouponApplier.php.html#28"><abbr title="App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplier::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CouponApplier/CouponApplier.php.html#38"><abbr title="App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplier::apply">apply</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CouponApplier/CouponApplier.php.html#93"><abbr title="App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplier::resetCart">resetCart</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CouponApplier/CouponApplierException.php.html#11"><abbr title="App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplierException::customMessage">customMessage</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CouponApplier/CouponApplierException.php.html#16"><abbr title="App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplierException::couponDoesNotExist">couponDoesNotExist</abbr></a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="CouponApplier/CouponApplier.php.html#38"><abbr title="App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplier::apply">apply</abbr></a></td><td class="text-right">56</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCouponApplicable.php.html#53"><abbr title="App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCouponApplicable::mustHaveEntities">mustHaveEntities</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCampaignCoupon.php.html#33"><abbr title="App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCampaignCoupon::check">check</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCouponEntitiesApplicable.php.html#43"><abbr title="App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCouponEntitiesApplicable::isCouponApplicableToEntities">isCouponApplicableToEntities</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="CartBuilder/CartBuilder.php.html#69"><abbr title="App\Modules\SalesFlow\Cart\Services\CartBuilder\CartBuilder::findOrCreateCart">findOrCreateCart</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCouponEntitiesApplicable.php.html#32"><abbr title="App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCouponEntitiesApplicable::check">check</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="CartBuilder/CartBuilder.php.html#144"><abbr title="App\Modules\SalesFlow\Cart\Services\CartBuilder\CartBuilder::createCartItem">createCartItem</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCartBelongsToUser.php.html#30"><abbr title="App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCartBelongsToUser::check">check</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCouponApplicable.php.html#39"><abbr title="App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCouponApplicable::check">check</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCouponApplicable.php.html#48"><abbr title="App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCouponApplicable::isCouponApplicable">isCouponApplicable</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCouponAvailable.php.html#30"><abbr title="App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCouponAvailable::check">check</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCouponNotExpired.php.html#30"><abbr title="App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCouponNotExpired::check">check</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCouponNotExpired.php.html#39"><abbr title="App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCouponNotExpired::isExpired">isExpired</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckCouponUserLimit.php.html#30"><abbr title="App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCouponUserLimit::check">check</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Checkers/CheckMinCartPrice.php.html#31"><abbr title="App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckMinCartPrice::check">check</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="ApplyCouponConditions/Contracts/ApplyChecker.php.html#36"><abbr title="App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Contracts\ApplyChecker::check">check</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="CartBuilder/CartBuilder.php.html#101"><abbr title="App\Modules\SalesFlow\Cart\Services\CartBuilder\CartBuilder::createCart">createCart</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="CartBuilder/CartBuilder.php.html#114"><abbr title="App\Modules\SalesFlow\Cart\Services\CartBuilder\CartBuilder::findOrCreateCartItem">findOrCreateCartItem</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="CartBuilder/CartBuilder.php.html#124"><abbr title="App\Modules\SalesFlow\Cart\Services\CartBuilder\CartBuilder::findCartItem">findCartItem</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="CartBuilder/CartBuilder.php.html#176"><abbr title="App\Modules\SalesFlow\Cart\Services\CartBuilder\CartBuilder::storeAdditive">storeAdditive</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="CartBuilder/CartBuilder.php.html#193"><abbr title="App\Modules\SalesFlow\Cart\Services\CartBuilder\CartBuilder::applyCouponIfExists">applyCouponIfExists</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="CartBuilder/CartBuilder.php.html#203"><abbr title="App\Modules\SalesFlow\Cart\Services\CartBuilder\CartBuilder::applyCartPolicy">applyCartPolicy</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="CartService.php.html#32"><abbr title="App\Modules\SalesFlow\Cart\Services\CartService::create">create</abbr></a></td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 9.2.32</a> using <a href="https://secure.php.net/" target="_top">PHP 8.1.31</a> and <a href="https://phpunit.de/">PHPUnit 9.6.22</a> at Thu Jan 2 18:35:57 +0330 2025.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../../../../_js/jquery.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../../_js/d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../../_js/nv.d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([17,0,0,0,0,0,0,0,0,0,0,0], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([62,0,0,0,0,0,0,0,0,0,0,0], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[0,1,"<a href=\"ApplyCouponConditions\/CheckApplyCoupon.php.html#33\">App\\Modules\\SalesFlow\\Cart\\Services\\ApplyCouponConditions\\CheckApplyCoupon<\/a>"],[0,7,"<a href=\"ApplyCouponConditions\/Checkers\/CheckCampaignCoupon.php.html#29\">App\\Modules\\SalesFlow\\Cart\\Services\\ApplyCouponConditions\\Checkers\\CheckCampaignCoupon<\/a>"],[0,2,"<a href=\"ApplyCouponConditions\/Checkers\/CheckCartBelongsToUser.php.html#26\">App\\Modules\\SalesFlow\\Cart\\Services\\ApplyCouponConditions\\Checkers\\CheckCartBelongsToUser<\/a>"],[0,12,"<a href=\"ApplyCouponConditions\/Checkers\/CheckCouponApplicable.php.html#35\">App\\Modules\\SalesFlow\\Cart\\Services\\ApplyCouponConditions\\Checkers\\CheckCouponApplicable<\/a>"],[0,3,"<a href=\"ApplyCouponConditions\/Checkers\/CheckCouponAvailable.php.html#26\">App\\Modules\\SalesFlow\\Cart\\Services\\ApplyCouponConditions\\Checkers\\CheckCouponAvailable<\/a>"],[0,8,"<a href=\"ApplyCouponConditions\/Checkers\/CheckCouponEntitiesApplicable.php.html#28\">App\\Modules\\SalesFlow\\Cart\\Services\\ApplyCouponConditions\\Checkers\\CheckCouponEntitiesApplicable<\/a>"],[0,4,"<a href=\"ApplyCouponConditions\/Checkers\/CheckCouponNotExpired.php.html#26\">App\\Modules\\SalesFlow\\Cart\\Services\\ApplyCouponConditions\\Checkers\\CheckCouponNotExpired<\/a>"],[0,2,"<a href=\"ApplyCouponConditions\/Checkers\/CheckCouponUserLimit.php.html#26\">App\\Modules\\SalesFlow\\Cart\\Services\\ApplyCouponConditions\\Checkers\\CheckCouponUserLimit<\/a>"],[0,2,"<a href=\"ApplyCouponConditions\/Checkers\/CheckMinCartPrice.php.html#27\">App\\Modules\\SalesFlow\\Cart\\Services\\ApplyCouponConditions\\Checkers\\CheckMinCartPrice<\/a>"],[0,3,"<a href=\"ApplyCouponConditions\/Contracts\/ApplyChecker.php.html#25\">App\\Modules\\SalesFlow\\Cart\\Services\\ApplyCouponConditions\\Contracts\\ApplyChecker<\/a>"],[0,23,"<a href=\"CartBuilder\/CartBuilder.php.html#40\">App\\Modules\\SalesFlow\\Cart\\Services\\CartBuilder\\CartBuilder<\/a>"],[0,3,"<a href=\"CartBuilder\/CartBuilderResponse.php.html#8\">App\\Modules\\SalesFlow\\Cart\\Services\\CartBuilder\\CartBuilderResponse<\/a>"],[0,14,"<a href=\"CartBuilder\/CartData.php.html#23\">App\\Modules\\SalesFlow\\Cart\\Services\\CartBuilder\\CartData<\/a>"],[0,1,"<a href=\"CartBuilder\/Exceptions\/CartBuilderExceptions.php.html#7\">App\\Modules\\SalesFlow\\Cart\\Services\\CartBuilder\\Exceptions\\CartBuilderExceptions<\/a>"],[0,5,"<a href=\"CartService.php.html#16\">App\\Modules\\SalesFlow\\Cart\\Services\\CartService<\/a>"],[0,9,"<a href=\"CouponApplier\/CouponApplier.php.html#26\">App\\Modules\\SalesFlow\\Cart\\Services\\CouponApplier\\CouponApplier<\/a>"],[0,2,"<a href=\"CouponApplier\/CouponApplierException.php.html#7\">App\\Modules\\SalesFlow\\Cart\\Services\\CouponApplier\\CouponApplierException<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[0,1,"<a href=\"ApplyCouponConditions\/CheckApplyCoupon.php.html#35\">App\\Modules\\SalesFlow\\Cart\\Services\\ApplyCouponConditions\\CheckApplyCoupon::check<\/a>"],[0,4,"<a href=\"ApplyCouponConditions\/Checkers\/CheckCampaignCoupon.php.html#33\">App\\Modules\\SalesFlow\\Cart\\Services\\ApplyCouponConditions\\Checkers\\CheckCampaignCoupon::check<\/a>"],[0,1,"<a href=\"ApplyCouponConditions\/Checkers\/CheckCampaignCoupon.php.html#46\">App\\Modules\\SalesFlow\\Cart\\Services\\ApplyCouponConditions\\Checkers\\CheckCampaignCoupon::isCampaignCoupon<\/a>"],[0,1,"<a href=\"ApplyCouponConditions\/Checkers\/CheckCampaignCoupon.php.html#51\">App\\Modules\\SalesFlow\\Cart\\Services\\ApplyCouponConditions\\Checkers\\CheckCampaignCoupon::isMarketingModuleActive<\/a>"],[0,1,"<a href=\"ApplyCouponConditions\/Checkers\/CheckCampaignCoupon.php.html#61\">App\\Modules\\SalesFlow\\Cart\\Services\\ApplyCouponConditions\\Checkers\\CheckCampaignCoupon::isCampaignActive<\/a>"],[0,2,"<a href=\"ApplyCouponConditions\/Checkers\/CheckCartBelongsToUser.php.html#30\">App\\Modules\\SalesFlow\\Cart\\Services\\ApplyCouponConditions\\Checkers\\CheckCartBelongsToUser::check<\/a>"],[0,2,"<a href=\"ApplyCouponConditions\/Checkers\/CheckCouponApplicable.php.html#39\">App\\Modules\\SalesFlow\\Cart\\Services\\ApplyCouponConditions\\Checkers\\CheckCouponApplicable::check<\/a>"],[0,2,"<a href=\"ApplyCouponConditions\/Checkers\/CheckCouponApplicable.php.html#48\">App\\Modules\\SalesFlow\\Cart\\Services\\ApplyCouponConditions\\Checkers\\CheckCouponApplicable::isCouponApplicable<\/a>"],[0,5,"<a href=\"ApplyCouponConditions\/Checkers\/CheckCouponApplicable.php.html#53\">App\\Modules\\SalesFlow\\Cart\\Services\\ApplyCouponConditions\\Checkers\\CheckCouponApplicable::mustHaveEntities<\/a>"],[0,1,"<a href=\"ApplyCouponConditions\/Checkers\/CheckCouponApplicable.php.html#79\">App\\Modules\\SalesFlow\\Cart\\Services\\ApplyCouponConditions\\Checkers\\CheckCouponApplicable::existsActiveEnrollment<\/a>"],[0,1,"<a href=\"ApplyCouponConditions\/Checkers\/CheckCouponApplicable.php.html#90\">App\\Modules\\SalesFlow\\Cart\\Services\\ApplyCouponConditions\\Checkers\\CheckCouponApplicable::existsOrderPaid<\/a>"],[0,1,"<a href=\"ApplyCouponConditions\/Checkers\/CheckCouponApplicable.php.html#109\">App\\Modules\\SalesFlow\\Cart\\Services\\ApplyCouponConditions\\Checkers\\CheckCouponApplicable::existsCartPaid<\/a>"],[0,2,"<a href=\"ApplyCouponConditions\/Checkers\/CheckCouponAvailable.php.html#30\">App\\Modules\\SalesFlow\\Cart\\Services\\ApplyCouponConditions\\Checkers\\CheckCouponAvailable::check<\/a>"],[0,1,"<a href=\"ApplyCouponConditions\/Checkers\/CheckCouponAvailable.php.html#39\">App\\Modules\\SalesFlow\\Cart\\Services\\ApplyCouponConditions\\Checkers\\CheckCouponAvailable::isAvailable<\/a>"],[0,3,"<a href=\"ApplyCouponConditions\/Checkers\/CheckCouponEntitiesApplicable.php.html#32\">App\\Modules\\SalesFlow\\Cart\\Services\\ApplyCouponConditions\\Checkers\\CheckCouponEntitiesApplicable::check<\/a>"],[0,4,"<a href=\"ApplyCouponConditions\/Checkers\/CheckCouponEntitiesApplicable.php.html#43\">App\\Modules\\SalesFlow\\Cart\\Services\\ApplyCouponConditions\\Checkers\\CheckCouponEntitiesApplicable::isCouponApplicableToEntities<\/a>"],[0,1,"<a href=\"ApplyCouponConditions\/Checkers\/CheckCouponEntitiesApplicable.php.html#64\">App\\Modules\\SalesFlow\\Cart\\Services\\ApplyCouponConditions\\Checkers\\CheckCouponEntitiesApplicable::existsCartItem<\/a>"],[0,2,"<a href=\"ApplyCouponConditions\/Checkers\/CheckCouponNotExpired.php.html#30\">App\\Modules\\SalesFlow\\Cart\\Services\\ApplyCouponConditions\\Checkers\\CheckCouponNotExpired::check<\/a>"],[0,2,"<a href=\"ApplyCouponConditions\/Checkers\/CheckCouponNotExpired.php.html#39\">App\\Modules\\SalesFlow\\Cart\\Services\\ApplyCouponConditions\\Checkers\\CheckCouponNotExpired::isExpired<\/a>"],[0,2,"<a href=\"ApplyCouponConditions\/Checkers\/CheckCouponUserLimit.php.html#30\">App\\Modules\\SalesFlow\\Cart\\Services\\ApplyCouponConditions\\Checkers\\CheckCouponUserLimit::check<\/a>"],[0,2,"<a href=\"ApplyCouponConditions\/Checkers\/CheckMinCartPrice.php.html#31\">App\\Modules\\SalesFlow\\Cart\\Services\\ApplyCouponConditions\\Checkers\\CheckMinCartPrice::check<\/a>"],[0,1,"<a href=\"ApplyCouponConditions\/Contracts\/ApplyChecker.php.html#29\">App\\Modules\\SalesFlow\\Cart\\Services\\ApplyCouponConditions\\Contracts\\ApplyChecker::setNext<\/a>"],[0,2,"<a href=\"ApplyCouponConditions\/Contracts\/ApplyChecker.php.html#36\">App\\Modules\\SalesFlow\\Cart\\Services\\ApplyCouponConditions\\Contracts\\ApplyChecker::check<\/a>"],[0,1,"<a href=\"CartBuilder\/CartBuilder.php.html#42\">App\\Modules\\SalesFlow\\Cart\\Services\\CartBuilder\\CartBuilder::__construct<\/a>"],[0,1,"<a href=\"CartBuilder\/CartBuilder.php.html#54\">App\\Modules\\SalesFlow\\Cart\\Services\\CartBuilder\\CartBuilder::build<\/a>"],[0,4,"<a href=\"CartBuilder\/CartBuilder.php.html#69\">App\\Modules\\SalesFlow\\Cart\\Services\\CartBuilder\\CartBuilder::findOrCreateCart<\/a>"],[0,1,"<a href=\"CartBuilder\/CartBuilder.php.html#91\">App\\Modules\\SalesFlow\\Cart\\Services\\CartBuilder\\CartBuilder::findCart<\/a>"],[0,2,"<a href=\"CartBuilder\/CartBuilder.php.html#101\">App\\Modules\\SalesFlow\\Cart\\Services\\CartBuilder\\CartBuilder::createCart<\/a>"],[0,2,"<a href=\"CartBuilder\/CartBuilder.php.html#114\">App\\Modules\\SalesFlow\\Cart\\Services\\CartBuilder\\CartBuilder::findOrCreateCartItem<\/a>"],[0,2,"<a href=\"CartBuilder\/CartBuilder.php.html#124\">App\\Modules\\SalesFlow\\Cart\\Services\\CartBuilder\\CartBuilder::findCartItem<\/a>"],[0,3,"<a href=\"CartBuilder\/CartBuilder.php.html#144\">App\\Modules\\SalesFlow\\Cart\\Services\\CartBuilder\\CartBuilder::createCartItem<\/a>"],[0,1,"<a href=\"CartBuilder\/CartBuilder.php.html#168\">App\\Modules\\SalesFlow\\Cart\\Services\\CartBuilder\\CartBuilder::getPrice<\/a>"],[0,2,"<a href=\"CartBuilder\/CartBuilder.php.html#176\">App\\Modules\\SalesFlow\\Cart\\Services\\CartBuilder\\CartBuilder::storeAdditive<\/a>"],[0,2,"<a href=\"CartBuilder\/CartBuilder.php.html#193\">App\\Modules\\SalesFlow\\Cart\\Services\\CartBuilder\\CartBuilder::applyCouponIfExists<\/a>"],[0,2,"<a href=\"CartBuilder\/CartBuilder.php.html#203\">App\\Modules\\SalesFlow\\Cart\\Services\\CartBuilder\\CartBuilder::applyCartPolicy<\/a>"],[0,1,"<a href=\"CartBuilder\/CartBuilderResponse.php.html#10\">App\\Modules\\SalesFlow\\Cart\\Services\\CartBuilder\\CartBuilderResponse::__construct<\/a>"],[0,1,"<a href=\"CartBuilder\/CartBuilderResponse.php.html#16\">App\\Modules\\SalesFlow\\Cart\\Services\\CartBuilder\\CartBuilderResponse::getCartItem<\/a>"],[0,1,"<a href=\"CartBuilder\/CartBuilderResponse.php.html#21\">App\\Modules\\SalesFlow\\Cart\\Services\\CartBuilder\\CartBuilderResponse::getCart<\/a>"],[0,1,"<a href=\"CartBuilder\/CartData.php.html#35\">App\\Modules\\SalesFlow\\Cart\\Services\\CartBuilder\\CartData::__construct<\/a>"],[0,1,"<a href=\"CartBuilder\/CartData.php.html#42\">App\\Modules\\SalesFlow\\Cart\\Services\\CartBuilder\\CartData::isHidden<\/a>"],[0,1,"<a href=\"CartBuilder\/CartData.php.html#47\">App\\Modules\\SalesFlow\\Cart\\Services\\CartBuilder\\CartData::setHidden<\/a>"],[0,1,"<a href=\"CartBuilder\/CartData.php.html#54\">App\\Modules\\SalesFlow\\Cart\\Services\\CartBuilder\\CartData::setCouponLabel<\/a>"],[0,1,"<a href=\"CartBuilder\/CartData.php.html#61\">App\\Modules\\SalesFlow\\Cart\\Services\\CartBuilder\\CartData::setVariant<\/a>"],[0,1,"<a href=\"CartBuilder\/CartData.php.html#68\">App\\Modules\\SalesFlow\\Cart\\Services\\CartBuilder\\CartData::setQuantity<\/a>"],[0,1,"<a href=\"CartBuilder\/CartData.php.html#75\">App\\Modules\\SalesFlow\\Cart\\Services\\CartBuilder\\CartData::setAdditive<\/a>"],[0,1,"<a href=\"CartBuilder\/CartData.php.html#82\">App\\Modules\\SalesFlow\\Cart\\Services\\CartBuilder\\CartData::getEntity<\/a>"],[0,1,"<a href=\"CartBuilder\/CartData.php.html#87\">App\\Modules\\SalesFlow\\Cart\\Services\\CartBuilder\\CartData::getUser<\/a>"],[0,1,"<a href=\"CartBuilder\/CartData.php.html#92\">App\\Modules\\SalesFlow\\Cart\\Services\\CartBuilder\\CartData::getUserIp<\/a>"],[0,1,"<a href=\"CartBuilder\/CartData.php.html#97\">App\\Modules\\SalesFlow\\Cart\\Services\\CartBuilder\\CartData::getVariant<\/a>"],[0,1,"<a href=\"CartBuilder\/CartData.php.html#102\">App\\Modules\\SalesFlow\\Cart\\Services\\CartBuilder\\CartData::getQuantity<\/a>"],[0,1,"<a href=\"CartBuilder\/CartData.php.html#107\">App\\Modules\\SalesFlow\\Cart\\Services\\CartBuilder\\CartData::getAdditive<\/a>"],[0,1,"<a href=\"CartBuilder\/CartData.php.html#112\">App\\Modules\\SalesFlow\\Cart\\Services\\CartBuilder\\CartData::getCouponLabel<\/a>"],[0,1,"<a href=\"CartBuilder\/Exceptions\/CartBuilderExceptions.php.html#9\">App\\Modules\\SalesFlow\\Cart\\Services\\CartBuilder\\Exceptions\\CartBuilderExceptions::policyException<\/a>"],[0,1,"<a href=\"CartService.php.html#18\">App\\Modules\\SalesFlow\\Cart\\Services\\CartService::strategy<\/a>"],[0,1,"<a href=\"CartService.php.html#25\">App\\Modules\\SalesFlow\\Cart\\Services\\CartService::mapper<\/a>"],[0,2,"<a href=\"CartService.php.html#32\">App\\Modules\\SalesFlow\\Cart\\Services\\CartService::create<\/a>"],[0,1,"<a href=\"CartService.php.html#56\">App\\Modules\\SalesFlow\\Cart\\Services\\CartService::addItem<\/a>"],[0,1,"<a href=\"CouponApplier\/CouponApplier.php.html#28\">App\\Modules\\SalesFlow\\Cart\\Services\\CouponApplier\\CouponApplier::__construct<\/a>"],[0,7,"<a href=\"CouponApplier\/CouponApplier.php.html#38\">App\\Modules\\SalesFlow\\Cart\\Services\\CouponApplier\\CouponApplier::apply<\/a>"],[0,1,"<a href=\"CouponApplier\/CouponApplier.php.html#93\">App\\Modules\\SalesFlow\\Cart\\Services\\CouponApplier\\CouponApplier::resetCart<\/a>"],[0,1,"<a href=\"CouponApplier\/CouponApplierException.php.html#11\">App\\Modules\\SalesFlow\\Cart\\Services\\CouponApplier\\CouponApplierException::customMessage<\/a>"],[0,1,"<a href=\"CouponApplier\/CouponApplierException.php.html#16\">App\\Modules\\SalesFlow\\Cart\\Services\\CouponApplier\\CouponApplierException::couponDoesNotExist<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>

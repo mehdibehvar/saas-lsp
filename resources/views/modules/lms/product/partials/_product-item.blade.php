@@ -2,7 +2,6 @@
     <div class="list-row sm grid">
     <div class="content">
         <div class="scrollable">
-{{--            <img src="{{ !empty($product->icon_multi_color) ? $product->icon_multi_color : Vite::asset('resources/assets/img/product-icon.svg') }}"--}}
             <img src="{{ $product->icon_multi_color['url'] ?? '' }}"
                  alt="{{ $product->title }}" data-tooltip="آیدی: {{ to_persian($product->id) }}"
                  class="avatar lg border-radius-0">
@@ -33,8 +32,6 @@
             </div>
         </div>
         <span class="title text-success d-none d-md-inline-flex">{{ $product->status->toPersian() }}</span>
-        {{--        '<span class="title text-secondary-70 d-none d-md-inline-flex">در حال آماده سازی</span>' --}}
-
         <a target="_blank" href="" class="row-icon btn-circle sm si-eye"></a>
         <span class="dropdown left rtl border-radius-50 d-block">
             <button class="row-icon btn-circle sm si-file-download-r"></button>

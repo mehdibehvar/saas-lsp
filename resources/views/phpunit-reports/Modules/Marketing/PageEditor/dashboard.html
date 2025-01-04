@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/app/Modules/Marketing/PageEditor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../../../_css/bootstrap.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/nv.d3.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/style.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../../../index.html">/var/www/app</a></li>
+         <li class="breadcrumb-item"><a href="../../index.html">Modules</a></li>
+         <li class="breadcrumb-item"><a href="../index.html">Marketing</a></li>
+         <li class="breadcrumb-item"><a href="index.html">PageEditor</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Database/Factories/PageMetaFactory.php.html#8">App\Modules\Marketing\PageEditor\Database\Factories\PageMetaFactory</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Database/Seeders/PageMetaTableSeeder.php.html#7">App\Modules\Marketing\PageEditor\Database\Seeders\PageMetaTableSeeder</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/PageMeta.php.html#34">App\Modules\Marketing\PageEditor\Entities\PageMeta</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/PageMetaHistory.php.html#27">App\Modules\Marketing\PageEditor\Entities\PageMetaHistory</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/PageMetaController.php.html#16">App\Modules\Marketing\PageEditor\Http\Controllers\API\PageMetaController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/PageMetaController.php.html#12">App\Modules\Marketing\PageEditor\Http\Controllers\API\V3\Admin\PageMetaController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/PageMetaHistoryController.php.html#12">App\Modules\Marketing\PageEditor\Http\Controllers\API\V3\Admin\PageMetaHistoryController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/PageMetaController.php.html#12">App\Modules\Marketing\PageEditor\Http\Controllers\API\V3\Client\PageMetaController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/PageMetaHistoryController.php.html#12">App\Modules\Marketing\PageEditor\Http\Controllers\API\V3\Client\PageMetaHistoryController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/PageMetaFilter.php.html#9">App\Modules\Marketing\PageEditor\Http\Filters\PageMetaFilter</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/PageMetaHistoryStoreRequest.php.html#7">App\Modules\Marketing\PageEditor\Http\Requests\V3\Admin\PageMetaHistoryStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/PageMetaHistoryUpdateRequest.php.html#7">App\Modules\Marketing\PageEditor\Http\Requests\V3\Admin\PageMetaHistoryUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/PageMetaStoreRequest.php.html#7">App\Modules\Marketing\PageEditor\Http\Requests\V3\Admin\PageMetaStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/PageMetaUpdateRequest.php.html#7">App\Modules\Marketing\PageEditor\Http\Requests\V3\Admin\PageMetaUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/PageMetaHistoryStoreRequest.php.html#7">App\Modules\Marketing\PageEditor\Http\Requests\V3\Client\PageMetaHistoryStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/PageMetaHistoryUpdateRequest.php.html#7">App\Modules\Marketing\PageEditor\Http\Requests\V3\Client\PageMetaHistoryUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/PageMetaStoreRequest.php.html#7">App\Modules\Marketing\PageEditor\Http\Requests\V3\Client\PageMetaStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/PageMetaUpdateRequest.php.html#7">App\Modules\Marketing\PageEditor\Http\Requests\V3\Client\PageMetaUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/PageMetaHistoryTransformer.php.html#25">App\Modules\Marketing\PageEditor\Http\Transformers\V3\Admin\PageMetaHistoryTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/PageMetaTransformer.php.html#12">App\Modules\Marketing\PageEditor\Http\Transformers\V3\Admin\PageMetaTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/PageMetaHistoryTransformer.php.html#25">App\Modules\Marketing\PageEditor\Http\Transformers\V3\Client\PageMetaHistoryTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/PageMetaTransformer.php.html#12">App\Modules\Marketing\PageEditor\Http\Transformers\V3\Client\PageMetaTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/PageMetaPolicy.php.html#10">App\Modules\Marketing\PageEditor\Policies\PageMetaPolicy</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/PageMetaHistoryRepository.php.html#8">App\Modules\Marketing\PageEditor\Repositories\PageMetaHistoryRepository</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/PageMetaRepository.php.html#8">App\Modules\Marketing\PageEditor\Repositories\PageMetaRepository</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/FormMetaValidator.php.html#8">App\Modules\Marketing\PageEditor\Validators\FormMetaValidator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/PageMetaValidator.php.html#8">App\Modules\Marketing\PageEditor\Validators\PageMetaValidator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/MetaType.php.html#5">App\Modules\Marketing\PageEditor\Enums\MetaType</a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Http/Controllers/API/PageMetaController.php.html#16">App\Modules\Marketing\PageEditor\Http\Controllers\API\PageMetaController</a></td><td class="text-right">132</td></tr>
+       <tr><td><a href="Entities/PageMetaHistory.php.html#27">App\Modules\Marketing\PageEditor\Entities\PageMetaHistory</a></td><td class="text-right">12</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Database/Factories/PageMetaFactory.php.html#12"><abbr title="App\Modules\Marketing\PageEditor\Database\Factories\PageMetaFactory::definition">definition</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Database/Seeders/PageMetaTableSeeder.php.html#9"><abbr title="App\Modules\Marketing\PageEditor\Database\Seeders\PageMetaTableSeeder::run">run</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/PageMeta.php.html#47"><abbr title="App\Modules\Marketing\PageEditor\Entities\PageMeta::newFactory">newFactory</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/PageMeta.php.html#52"><abbr title="App\Modules\Marketing\PageEditor\Entities\PageMeta::creator">creator</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/PageMeta.php.html#57"><abbr title="App\Modules\Marketing\PageEditor\Entities\PageMeta::updater">updater</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/PageMetaHistory.php.html#38"><abbr title="App\Modules\Marketing\PageEditor\Entities\PageMetaHistory::creator">creator</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/PageMetaHistory.php.html#43"><abbr title="App\Modules\Marketing\PageEditor\Entities\PageMetaHistory::recordHistory">recordHistory</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/PageMetaController.php.html#18"><abbr title="App\Modules\Marketing\PageEditor\Http\Controllers\API\PageMetaController::getMetadata">getMetadata</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/PageMetaController.php.html#30"><abbr title="App\Modules\Marketing\PageEditor\Http\Controllers\API\PageMetaController::updateForm">updateForm</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/PageMetaController.php.html#57"><abbr title="App\Modules\Marketing\PageEditor\Http\Controllers\API\PageMetaController::createOrUpdate">createOrUpdate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/PageMetaController.php.html#80"><abbr title="App\Modules\Marketing\PageEditor\Http\Controllers\API\PageMetaController::normalizeMetaValue">normalizeMetaValue</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/PageMetaController.php.html#14"><abbr title="App\Modules\Marketing\PageEditor\Http\Controllers\API\V3\Admin\PageMetaController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/PageMetaController.php.html#46"><abbr title="App\Modules\Marketing\PageEditor\Http\Controllers\API\V3\Admin\PageMetaController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/PageMetaController.php.html#53"><abbr title="App\Modules\Marketing\PageEditor\Http\Controllers\API\V3\Admin\PageMetaController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/PageMetaController.php.html#60"><abbr title="App\Modules\Marketing\PageEditor\Http\Controllers\API\V3\Admin\PageMetaController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/PageMetaHistoryController.php.html#14"><abbr title="App\Modules\Marketing\PageEditor\Http\Controllers\API\V3\Admin\PageMetaHistoryController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/PageMetaHistoryController.php.html#46"><abbr title="App\Modules\Marketing\PageEditor\Http\Controllers\API\V3\Admin\PageMetaHistoryController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/PageMetaHistoryController.php.html#53"><abbr title="App\Modules\Marketing\PageEditor\Http\Controllers\API\V3\Admin\PageMetaHistoryController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/PageMetaHistoryController.php.html#60"><abbr title="App\Modules\Marketing\PageEditor\Http\Controllers\API\V3\Admin\PageMetaHistoryController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/PageMetaController.php.html#14"><abbr title="App\Modules\Marketing\PageEditor\Http\Controllers\API\V3\Client\PageMetaController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/PageMetaController.php.html#46"><abbr title="App\Modules\Marketing\PageEditor\Http\Controllers\API\V3\Client\PageMetaController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/PageMetaController.php.html#53"><abbr title="App\Modules\Marketing\PageEditor\Http\Controllers\API\V3\Client\PageMetaController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/PageMetaController.php.html#60"><abbr title="App\Modules\Marketing\PageEditor\Http\Controllers\API\V3\Client\PageMetaController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/PageMetaHistoryController.php.html#14"><abbr title="App\Modules\Marketing\PageEditor\Http\Controllers\API\V3\Client\PageMetaHistoryController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/PageMetaHistoryController.php.html#46"><abbr title="App\Modules\Marketing\PageEditor\Http\Controllers\API\V3\Client\PageMetaHistoryController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/PageMetaHistoryController.php.html#53"><abbr title="App\Modules\Marketing\PageEditor\Http\Controllers\API\V3\Client\PageMetaHistoryController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/PageMetaHistoryController.php.html#60"><abbr title="App\Modules\Marketing\PageEditor\Http\Controllers\API\V3\Client\PageMetaHistoryController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/PageMetaFilter.php.html#11"><abbr title="App\Modules\Marketing\PageEditor\Http\Filters\PageMetaFilter::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/PageMetaFilter.php.html#16"><abbr title="App\Modules\Marketing\PageEditor\Http\Filters\PageMetaFilter::search">search</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/PageMetaHistoryStoreRequest.php.html#9"><abbr title="App\Modules\Marketing\PageEditor\Http\Requests\V3\Admin\PageMetaHistoryStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/PageMetaHistoryUpdateRequest.php.html#9"><abbr title="App\Modules\Marketing\PageEditor\Http\Requests\V3\Admin\PageMetaHistoryUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/PageMetaStoreRequest.php.html#9"><abbr title="App\Modules\Marketing\PageEditor\Http\Requests\V3\Admin\PageMetaStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/PageMetaUpdateRequest.php.html#9"><abbr title="App\Modules\Marketing\PageEditor\Http\Requests\V3\Admin\PageMetaUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/PageMetaHistoryStoreRequest.php.html#9"><abbr title="App\Modules\Marketing\PageEditor\Http\Requests\V3\Client\PageMetaHistoryStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/PageMetaHistoryUpdateRequest.php.html#9"><abbr title="App\Modules\Marketing\PageEditor\Http\Requests\V3\Client\PageMetaHistoryUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/PageMetaStoreRequest.php.html#9"><abbr title="App\Modules\Marketing\PageEditor\Http\Requests\V3\Client\PageMetaStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/PageMetaUpdateRequest.php.html#9"><abbr title="App\Modules\Marketing\PageEditor\Http\Requests\V3\Client\PageMetaUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/PageMetaHistoryTransformer.php.html#42"><abbr title="App\Modules\Marketing\PageEditor\Http\Transformers\V3\Admin\PageMetaHistoryTransformer::includeCreator">includeCreator</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/PageMetaTransformer.php.html#50"><abbr title="App\Modules\Marketing\PageEditor\Http\Transformers\V3\Admin\PageMetaTransformer::includeCreator">includeCreator</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/PageMetaTransformer.php.html#57"><abbr title="App\Modules\Marketing\PageEditor\Http\Transformers\V3\Admin\PageMetaTransformer::includeUpdater">includeUpdater</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/PageMetaTransformer.php.html#64"><abbr title="App\Modules\Marketing\PageEditor\Http\Transformers\V3\Admin\PageMetaTransformer::includeMedia">includeMedia</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/PageMetaHistoryTransformer.php.html#42"><abbr title="App\Modules\Marketing\PageEditor\Http\Transformers\V3\Client\PageMetaHistoryTransformer::includeCreator">includeCreator</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/PageMetaTransformer.php.html#50"><abbr title="App\Modules\Marketing\PageEditor\Http\Transformers\V3\Client\PageMetaTransformer::includeCreator">includeCreator</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/PageMetaTransformer.php.html#57"><abbr title="App\Modules\Marketing\PageEditor\Http\Transformers\V3\Client\PageMetaTransformer::includeUpdater">includeUpdater</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/PageMetaTransformer.php.html#64"><abbr title="App\Modules\Marketing\PageEditor\Http\Transformers\V3\Client\PageMetaTransformer::includeMedia">includeMedia</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/PageMetaPolicy.php.html#12"><abbr title="App\Modules\Marketing\PageEditor\Policies\PageMetaPolicy::updateForm">updateForm</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/PageMetaPolicy.php.html#17"><abbr title="App\Modules\Marketing\PageEditor\Policies\PageMetaPolicy::create">create</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/PageMetaPolicy.php.html#22"><abbr title="App\Modules\Marketing\PageEditor\Policies\PageMetaPolicy::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/PageMetaHistoryRepository.php.html#19"><abbr title="App\Modules\Marketing\PageEditor\Repositories\PageMetaHistoryRepository::model">model</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/PageMetaRepository.php.html#19"><abbr title="App\Modules\Marketing\PageEditor\Repositories\PageMetaRepository::model">model</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/FormMetaValidator.php.html#10"><abbr title="App\Modules\Marketing\PageEditor\Validators\FormMetaValidator::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/PageMetaValidator.php.html#10"><abbr title="App\Modules\Marketing\PageEditor\Validators\PageMetaValidator::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/MetaType.php.html#14"><abbr title="App\Modules\Marketing\PageEditor\Enums\MetaType::toPersian">toPersian</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/MetaType.php.html#26"><abbr title="App\Modules\Marketing\PageEditor\Enums\MetaType::keys">keys</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/MetaType.php.html#36"><abbr title="App\Modules\Marketing\PageEditor\Enums\MetaType::isTextarea">isTextarea</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/MetaType.php.html#41"><abbr title="App\Modules\Marketing\PageEditor\Enums\MetaType::isHtml">isHtml</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/MetaType.php.html#46"><abbr title="App\Modules\Marketing\PageEditor\Enums\MetaType::isRichedit">isRichedit</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/MetaType.php.html#51"><abbr title="App\Modules\Marketing\PageEditor\Enums\MetaType::isImage">isImage</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/MetaType.php.html#56"><abbr title="App\Modules\Marketing\PageEditor\Enums\MetaType::isVideo">isVideo</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/MetaType.php.html#61"><abbr title="App\Modules\Marketing\PageEditor\Enums\MetaType::isJson">isJson</abbr></a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Http/Controllers/API/PageMetaController.php.html#57"><abbr title="App\Modules\Marketing\PageEditor\Http\Controllers\API\PageMetaController::createOrUpdate">createOrUpdate</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Http/Controllers/API/PageMetaController.php.html#30"><abbr title="App\Modules\Marketing\PageEditor\Http\Controllers\API\PageMetaController::updateForm">updateForm</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Http/Controllers/API/PageMetaController.php.html#80"><abbr title="App\Modules\Marketing\PageEditor\Http\Controllers\API\PageMetaController::normalizeMetaValue">normalizeMetaValue</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Entities/PageMetaHistory.php.html#43"><abbr title="App\Modules\Marketing\PageEditor\Entities\PageMetaHistory::recordHistory">recordHistory</abbr></a></td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 9.2.32</a> using <a href="https://secure.php.net/" target="_top">PHP 8.1.31</a> and <a href="https://phpunit.de/">PHPUnit 9.6.22</a> at Thu Jan 2 18:35:57 +0330 2025.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../../../_js/jquery.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../_js/d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../_js/nv.d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([28,0,0,0,0,0,0,0,0,0,0,0], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([60,0,0,0,0,0,0,0,0,0,0,0], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[0,1,"<a href=\"Database\/Factories\/PageMetaFactory.php.html#8\">App\\Modules\\Marketing\\PageEditor\\Database\\Factories\\PageMetaFactory<\/a>"],[0,1,"<a href=\"Database\/Seeders\/PageMetaTableSeeder.php.html#7\">App\\Modules\\Marketing\\PageEditor\\Database\\Seeders\\PageMetaTableSeeder<\/a>"],[0,3,"<a href=\"Entities\/PageMeta.php.html#34\">App\\Modules\\Marketing\\PageEditor\\Entities\\PageMeta<\/a>"],[0,3,"<a href=\"Entities\/PageMetaHistory.php.html#27\">App\\Modules\\Marketing\\PageEditor\\Entities\\PageMetaHistory<\/a>"],[0,11,"<a href=\"Http\/Controllers\/API\/PageMetaController.php.html#16\">App\\Modules\\Marketing\\PageEditor\\Http\\Controllers\\API\\PageMetaController<\/a>"],[0,4,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/PageMetaController.php.html#12\">App\\Modules\\Marketing\\PageEditor\\Http\\Controllers\\API\\V3\\Admin\\PageMetaController<\/a>"],[0,4,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/PageMetaHistoryController.php.html#12\">App\\Modules\\Marketing\\PageEditor\\Http\\Controllers\\API\\V3\\Admin\\PageMetaHistoryController<\/a>"],[0,4,"<a href=\"Http\/Controllers\/API\/V3\/Client\/PageMetaController.php.html#12\">App\\Modules\\Marketing\\PageEditor\\Http\\Controllers\\API\\V3\\Client\\PageMetaController<\/a>"],[0,4,"<a href=\"Http\/Controllers\/API\/V3\/Client\/PageMetaHistoryController.php.html#12\">App\\Modules\\Marketing\\PageEditor\\Http\\Controllers\\API\\V3\\Client\\PageMetaHistoryController<\/a>"],[0,2,"<a href=\"Http\/Filters\/PageMetaFilter.php.html#9\">App\\Modules\\Marketing\\PageEditor\\Http\\Filters\\PageMetaFilter<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/PageMetaHistoryStoreRequest.php.html#7\">App\\Modules\\Marketing\\PageEditor\\Http\\Requests\\V3\\Admin\\PageMetaHistoryStoreRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/PageMetaHistoryUpdateRequest.php.html#7\">App\\Modules\\Marketing\\PageEditor\\Http\\Requests\\V3\\Admin\\PageMetaHistoryUpdateRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/PageMetaStoreRequest.php.html#7\">App\\Modules\\Marketing\\PageEditor\\Http\\Requests\\V3\\Admin\\PageMetaStoreRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/PageMetaUpdateRequest.php.html#7\">App\\Modules\\Marketing\\PageEditor\\Http\\Requests\\V3\\Admin\\PageMetaUpdateRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/PageMetaHistoryStoreRequest.php.html#7\">App\\Modules\\Marketing\\PageEditor\\Http\\Requests\\V3\\Client\\PageMetaHistoryStoreRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/PageMetaHistoryUpdateRequest.php.html#7\">App\\Modules\\Marketing\\PageEditor\\Http\\Requests\\V3\\Client\\PageMetaHistoryUpdateRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/PageMetaStoreRequest.php.html#7\">App\\Modules\\Marketing\\PageEditor\\Http\\Requests\\V3\\Client\\PageMetaStoreRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/PageMetaUpdateRequest.php.html#7\">App\\Modules\\Marketing\\PageEditor\\Http\\Requests\\V3\\Client\\PageMetaUpdateRequest<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/PageMetaHistoryTransformer.php.html#25\">App\\Modules\\Marketing\\PageEditor\\Http\\Transformers\\V3\\Admin\\PageMetaHistoryTransformer<\/a>"],[0,3,"<a href=\"Http\/Transformers\/V3\/Admin\/PageMetaTransformer.php.html#12\">App\\Modules\\Marketing\\PageEditor\\Http\\Transformers\\V3\\Admin\\PageMetaTransformer<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/PageMetaHistoryTransformer.php.html#25\">App\\Modules\\Marketing\\PageEditor\\Http\\Transformers\\V3\\Client\\PageMetaHistoryTransformer<\/a>"],[0,3,"<a href=\"Http\/Transformers\/V3\/Client\/PageMetaTransformer.php.html#12\">App\\Modules\\Marketing\\PageEditor\\Http\\Transformers\\V3\\Client\\PageMetaTransformer<\/a>"],[0,3,"<a href=\"Policies\/PageMetaPolicy.php.html#10\">App\\Modules\\Marketing\\PageEditor\\Policies\\PageMetaPolicy<\/a>"],[0,1,"<a href=\"Repositories\/PageMetaHistoryRepository.php.html#8\">App\\Modules\\Marketing\\PageEditor\\Repositories\\PageMetaHistoryRepository<\/a>"],[0,1,"<a href=\"Repositories\/PageMetaRepository.php.html#8\">App\\Modules\\Marketing\\PageEditor\\Repositories\\PageMetaRepository<\/a>"],[0,1,"<a href=\"Validators\/FormMetaValidator.php.html#8\">App\\Modules\\Marketing\\PageEditor\\Validators\\FormMetaValidator<\/a>"],[0,1,"<a href=\"Validators\/PageMetaValidator.php.html#8\">App\\Modules\\Marketing\\PageEditor\\Validators\\PageMetaValidator<\/a>"],[0,8,"<a href=\"Enums\/MetaType.php.html#5\">App\\Modules\\Marketing\\PageEditor\\Enums\\MetaType<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[0,1,"<a href=\"Database\/Factories\/PageMetaFactory.php.html#12\">App\\Modules\\Marketing\\PageEditor\\Database\\Factories\\PageMetaFactory::definition<\/a>"],[0,1,"<a href=\"Database\/Seeders\/PageMetaTableSeeder.php.html#9\">App\\Modules\\Marketing\\PageEditor\\Database\\Seeders\\PageMetaTableSeeder::run<\/a>"],[0,1,"<a href=\"Entities\/PageMeta.php.html#47\">App\\Modules\\Marketing\\PageEditor\\Entities\\PageMeta::newFactory<\/a>"],[0,1,"<a href=\"Entities\/PageMeta.php.html#52\">App\\Modules\\Marketing\\PageEditor\\Entities\\PageMeta::creator<\/a>"],[0,1,"<a href=\"Entities\/PageMeta.php.html#57\">App\\Modules\\Marketing\\PageEditor\\Entities\\PageMeta::updater<\/a>"],[0,1,"<a href=\"Entities\/PageMetaHistory.php.html#38\">App\\Modules\\Marketing\\PageEditor\\Entities\\PageMetaHistory::creator<\/a>"],[0,2,"<a href=\"Entities\/PageMetaHistory.php.html#43\">App\\Modules\\Marketing\\PageEditor\\Entities\\PageMetaHistory::recordHistory<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/PageMetaController.php.html#18\">App\\Modules\\Marketing\\PageEditor\\Http\\Controllers\\API\\PageMetaController::getMetadata<\/a>"],[0,3,"<a href=\"Http\/Controllers\/API\/PageMetaController.php.html#30\">App\\Modules\\Marketing\\PageEditor\\Http\\Controllers\\API\\PageMetaController::updateForm<\/a>"],[0,4,"<a href=\"Http\/Controllers\/API\/PageMetaController.php.html#57\">App\\Modules\\Marketing\\PageEditor\\Http\\Controllers\\API\\PageMetaController::createOrUpdate<\/a>"],[0,3,"<a href=\"Http\/Controllers\/API\/PageMetaController.php.html#80\">App\\Modules\\Marketing\\PageEditor\\Http\\Controllers\\API\\PageMetaController::normalizeMetaValue<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/PageMetaController.php.html#14\">App\\Modules\\Marketing\\PageEditor\\Http\\Controllers\\API\\V3\\Admin\\PageMetaController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/PageMetaController.php.html#46\">App\\Modules\\Marketing\\PageEditor\\Http\\Controllers\\API\\V3\\Admin\\PageMetaController::store<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/PageMetaController.php.html#53\">App\\Modules\\Marketing\\PageEditor\\Http\\Controllers\\API\\V3\\Admin\\PageMetaController::update<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/PageMetaController.php.html#60\">App\\Modules\\Marketing\\PageEditor\\Http\\Controllers\\API\\V3\\Admin\\PageMetaController::delete<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/PageMetaHistoryController.php.html#14\">App\\Modules\\Marketing\\PageEditor\\Http\\Controllers\\API\\V3\\Admin\\PageMetaHistoryController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/PageMetaHistoryController.php.html#46\">App\\Modules\\Marketing\\PageEditor\\Http\\Controllers\\API\\V3\\Admin\\PageMetaHistoryController::store<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/PageMetaHistoryController.php.html#53\">App\\Modules\\Marketing\\PageEditor\\Http\\Controllers\\API\\V3\\Admin\\PageMetaHistoryController::update<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/PageMetaHistoryController.php.html#60\">App\\Modules\\Marketing\\PageEditor\\Http\\Controllers\\API\\V3\\Admin\\PageMetaHistoryController::delete<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/PageMetaController.php.html#14\">App\\Modules\\Marketing\\PageEditor\\Http\\Controllers\\API\\V3\\Client\\PageMetaController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/PageMetaController.php.html#46\">App\\Modules\\Marketing\\PageEditor\\Http\\Controllers\\API\\V3\\Client\\PageMetaController::store<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/PageMetaController.php.html#53\">App\\Modules\\Marketing\\PageEditor\\Http\\Controllers\\API\\V3\\Client\\PageMetaController::update<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/PageMetaController.php.html#60\">App\\Modules\\Marketing\\PageEditor\\Http\\Controllers\\API\\V3\\Client\\PageMetaController::delete<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/PageMetaHistoryController.php.html#14\">App\\Modules\\Marketing\\PageEditor\\Http\\Controllers\\API\\V3\\Client\\PageMetaHistoryController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/PageMetaHistoryController.php.html#46\">App\\Modules\\Marketing\\PageEditor\\Http\\Controllers\\API\\V3\\Client\\PageMetaHistoryController::store<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/PageMetaHistoryController.php.html#53\">App\\Modules\\Marketing\\PageEditor\\Http\\Controllers\\API\\V3\\Client\\PageMetaHistoryController::update<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/PageMetaHistoryController.php.html#60\">App\\Modules\\Marketing\\PageEditor\\Http\\Controllers\\API\\V3\\Client\\PageMetaHistoryController::delete<\/a>"],[0,1,"<a href=\"Http\/Filters\/PageMetaFilter.php.html#11\">App\\Modules\\Marketing\\PageEditor\\Http\\Filters\\PageMetaFilter::__construct<\/a>"],[0,1,"<a href=\"Http\/Filters\/PageMetaFilter.php.html#16\">App\\Modules\\Marketing\\PageEditor\\Http\\Filters\\PageMetaFilter::search<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/PageMetaHistoryStoreRequest.php.html#9\">App\\Modules\\Marketing\\PageEditor\\Http\\Requests\\V3\\Admin\\PageMetaHistoryStoreRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/PageMetaHistoryUpdateRequest.php.html#9\">App\\Modules\\Marketing\\PageEditor\\Http\\Requests\\V3\\Admin\\PageMetaHistoryUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/PageMetaStoreRequest.php.html#9\">App\\Modules\\Marketing\\PageEditor\\Http\\Requests\\V3\\Admin\\PageMetaStoreRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/PageMetaUpdateRequest.php.html#9\">App\\Modules\\Marketing\\PageEditor\\Http\\Requests\\V3\\Admin\\PageMetaUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/PageMetaHistoryStoreRequest.php.html#9\">App\\Modules\\Marketing\\PageEditor\\Http\\Requests\\V3\\Client\\PageMetaHistoryStoreRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/PageMetaHistoryUpdateRequest.php.html#9\">App\\Modules\\Marketing\\PageEditor\\Http\\Requests\\V3\\Client\\PageMetaHistoryUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/PageMetaStoreRequest.php.html#9\">App\\Modules\\Marketing\\PageEditor\\Http\\Requests\\V3\\Client\\PageMetaStoreRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/PageMetaUpdateRequest.php.html#9\">App\\Modules\\Marketing\\PageEditor\\Http\\Requests\\V3\\Client\\PageMetaUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/PageMetaHistoryTransformer.php.html#42\">App\\Modules\\Marketing\\PageEditor\\Http\\Transformers\\V3\\Admin\\PageMetaHistoryTransformer::includeCreator<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/PageMetaTransformer.php.html#50\">App\\Modules\\Marketing\\PageEditor\\Http\\Transformers\\V3\\Admin\\PageMetaTransformer::includeCreator<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/PageMetaTransformer.php.html#57\">App\\Modules\\Marketing\\PageEditor\\Http\\Transformers\\V3\\Admin\\PageMetaTransformer::includeUpdater<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/PageMetaTransformer.php.html#64\">App\\Modules\\Marketing\\PageEditor\\Http\\Transformers\\V3\\Admin\\PageMetaTransformer::includeMedia<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/PageMetaHistoryTransformer.php.html#42\">App\\Modules\\Marketing\\PageEditor\\Http\\Transformers\\V3\\Client\\PageMetaHistoryTransformer::includeCreator<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/PageMetaTransformer.php.html#50\">App\\Modules\\Marketing\\PageEditor\\Http\\Transformers\\V3\\Client\\PageMetaTransformer::includeCreator<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/PageMetaTransformer.php.html#57\">App\\Modules\\Marketing\\PageEditor\\Http\\Transformers\\V3\\Client\\PageMetaTransformer::includeUpdater<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/PageMetaTransformer.php.html#64\">App\\Modules\\Marketing\\PageEditor\\Http\\Transformers\\V3\\Client\\PageMetaTransformer::includeMedia<\/a>"],[0,1,"<a href=\"Policies\/PageMetaPolicy.php.html#12\">App\\Modules\\Marketing\\PageEditor\\Policies\\PageMetaPolicy::updateForm<\/a>"],[0,1,"<a href=\"Policies\/PageMetaPolicy.php.html#17\">App\\Modules\\Marketing\\PageEditor\\Policies\\PageMetaPolicy::create<\/a>"],[0,1,"<a href=\"Policies\/PageMetaPolicy.php.html#22\">App\\Modules\\Marketing\\PageEditor\\Policies\\PageMetaPolicy::update<\/a>"],[0,1,"<a href=\"Repositories\/PageMetaHistoryRepository.php.html#19\">App\\Modules\\Marketing\\PageEditor\\Repositories\\PageMetaHistoryRepository::model<\/a>"],[0,1,"<a href=\"Repositories\/PageMetaRepository.php.html#19\">App\\Modules\\Marketing\\PageEditor\\Repositories\\PageMetaRepository::model<\/a>"],[0,1,"<a href=\"Validators\/FormMetaValidator.php.html#10\">App\\Modules\\Marketing\\PageEditor\\Validators\\FormMetaValidator::rules<\/a>"],[0,1,"<a href=\"Validators\/PageMetaValidator.php.html#10\">App\\Modules\\Marketing\\PageEditor\\Validators\\PageMetaValidator::rules<\/a>"],[0,1,"<a href=\"Enums\/MetaType.php.html#14\">App\\Modules\\Marketing\\PageEditor\\Enums\\MetaType::toPersian<\/a>"],[0,1,"<a href=\"Enums\/MetaType.php.html#26\">App\\Modules\\Marketing\\PageEditor\\Enums\\MetaType::keys<\/a>"],[0,1,"<a href=\"Enums\/MetaType.php.html#36\">App\\Modules\\Marketing\\PageEditor\\Enums\\MetaType::isTextarea<\/a>"],[0,1,"<a href=\"Enums\/MetaType.php.html#41\">App\\Modules\\Marketing\\PageEditor\\Enums\\MetaType::isHtml<\/a>"],[0,1,"<a href=\"Enums\/MetaType.php.html#46\">App\\Modules\\Marketing\\PageEditor\\Enums\\MetaType::isRichedit<\/a>"],[0,1,"<a href=\"Enums\/MetaType.php.html#51\">App\\Modules\\Marketing\\PageEditor\\Enums\\MetaType::isImage<\/a>"],[0,1,"<a href=\"Enums\/MetaType.php.html#56\">App\\Modules\\Marketing\\PageEditor\\Enums\\MetaType::isVideo<\/a>"],[0,1,"<a href=\"Enums\/MetaType.php.html#61\">App\\Modules\\Marketing\\PageEditor\\Enums\\MetaType::isJson<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>

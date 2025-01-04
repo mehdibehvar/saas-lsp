@@ -5,7 +5,6 @@ const updateTasksNumber = async (tag, url, method) => {
   const tagCount = tag.querySelector('.tasks-number');
   const tagParent = tagCount.parentElement;
   const json = formDataToJson(tag);
-  tag.querySelector('button').disabled = false;
   tagCount.style.display = 'none';
   await  handleRequest(tag, url, method,json,tagParent,tagCount);
 };
@@ -29,7 +28,7 @@ const observeGDateChange = (element) => {
 };
 
 export const initUpdateLiveForm = () => {
-  $('.update-live-form button').prop('disabled', true);
+  $('.update-live-form .get-output-btn').prop('disabled', true);
   $(
     '.update-live-form input:not([exclude="true"]), .update-live-form select:not([exclude="true"])',
   ).on('change', function (event) {

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/app/Core/Media/Utilities</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../../../_css/bootstrap.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/nv.d3.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/style.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../../../index.html">/var/www/app</a></li>
+         <li class="breadcrumb-item"><a href="../../index.html">Core</a></li>
+         <li class="breadcrumb-item"><a href="../index.html">Media</a></li>
+         <li class="breadcrumb-item"><a href="index.html">Utilities</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="MediaFile.php.html#23">App\Core\Media\Utilities\MediaFile</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MediaParser.php.html#11">App\Core\Media\Utilities\MediaParser</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MediaTimeLogger.php.html#8">App\Core\Media\Utilities\MediaTimeLogger</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MimeTypeManager.php.html#28">App\Core\Media\Utilities\MimeTypeManager</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="RandomStringGenerator.php.html#5">App\Core\Media\Utilities\RandomStringGenerator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MediaTransformUtility.php.html#12">App\Core\Media\Utilities\MediaTransformUtility</a></td><td class="text-right">50%</td></tr>
+       <tr><td><a href="MediaObjectGenerator.php.html#14">App\Core\Media\Utilities\MediaObjectGenerator</a></td><td class="text-right">75%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="MediaFile.php.html#23">App\Core\Media\Utilities\MediaFile</a></td><td class="text-right">1980</td></tr>
+       <tr><td><a href="MediaTimeLogger.php.html#8">App\Core\Media\Utilities\MediaTimeLogger</a></td><td class="text-right">272</td></tr>
+       <tr><td><a href="MimeTypeManager.php.html#28">App\Core\Media\Utilities\MimeTypeManager</a></td><td class="text-right">240</td></tr>
+       <tr><td><a href="MediaParser.php.html#11">App\Core\Media\Utilities\MediaParser</a></td><td class="text-right">90</td></tr>
+       <tr><td><a href="RandomStringGenerator.php.html#5">App\Core\Media\Utilities\RandomStringGenerator</a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="MediaTransformUtility.php.html#12">App\Core\Media\Utilities\MediaTransformUtility</a></td><td class="text-right">26</td></tr>
+       <tr><td><a href="MediaObjectGenerator.php.html#14">App\Core\Media\Utilities\MediaObjectGenerator</a></td><td class="text-right">16</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="MediaFile.php.html#25"><abbr title="App\Core\Media\Utilities\MediaFile::getMetaData">getMetaData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MediaFile.php.html#49"><abbr title="App\Core\Media\Utilities\MediaFile::getFileMetaDataByGetId3">getFileMetaDataByGetId3</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MediaFile.php.html#118"><abbr title="App\Core\Media\Utilities\MediaFile::getFileMetaDataFromUrl">getFileMetaDataFromUrl</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MediaFile.php.html#164"><abbr title="App\Core\Media\Utilities\MediaFile::getImageDimensionsFromUrl">getImageDimensionsFromUrl</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MediaFile.php.html#186"><abbr title="App\Core\Media\Utilities\MediaFile::getVideoMetaDataFromUrlUsingFFPROBE">getVideoMetaDataFromUrlUsingFFPROBE</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MediaFile.php.html#222"><abbr title="App\Core\Media\Utilities\MediaFile::getAudioMetaDataFromUrlUsingFFPROBE">getAudioMetaDataFromUrlUsingFFPROBE</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MediaFile.php.html#249"><abbr title="App\Core\Media\Utilities\MediaFile::getMediaOriginalNameFromUrl">getMediaOriginalNameFromUrl</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MediaFile.php.html#254"><abbr title="App\Core\Media\Utilities\MediaFile::sanitizeFileName">sanitizeFileName</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MediaFile.php.html#288"><abbr title="App\Core\Media\Utilities\MediaFile::getImageSizeFromXML">getImageSizeFromXML</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MediaObjectGenerator.php.html#39"><abbr title="App\Core\Media\Utilities\MediaObjectGenerator::handleMediaCollection">handleMediaCollection</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MediaParser.php.html#13"><abbr title="App\Core\Media\Utilities\MediaParser::getMediaUrl">getMediaUrl</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MediaParser.php.html#31"><abbr title="App\Core\Media\Utilities\MediaParser::getMediaTitle">getMediaTitle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MediaParser.php.html#36"><abbr title="App\Core\Media\Utilities\MediaParser::isValidMedia">isValidMedia</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MediaTimeLogger.php.html#16"><abbr title="App\Core\Media\Utilities\MediaTimeLogger::getInstance">getInstance</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MediaTimeLogger.php.html#27"><abbr title="App\Core\Media\Utilities\MediaTimeLogger::start">start</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MediaTimeLogger.php.html#39"><abbr title="App\Core\Media\Utilities\MediaTimeLogger::finish">finish</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MediaTimeLogger.php.html#49"><abbr title="App\Core\Media\Utilities\MediaTimeLogger::addLog">addLog</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MediaTimeLogger.php.html#54"><abbr title="App\Core\Media\Utilities\MediaTimeLogger::log">log</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MediaTimeLogger.php.html#82"><abbr title="App\Core\Media\Utilities\MediaTimeLogger::__destruct">__destruct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MediaTransformUtility.php.html#38"><abbr title="App\Core\Media\Utilities\MediaTransformUtility::handleMany">handleMany</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MediaTransformUtility.php.html#59"><abbr title="App\Core\Media\Utilities\MediaTransformUtility::getTransformer">getTransformer</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MimeTypeManager.php.html#30"><abbr title="App\Core\Media\Utilities\MimeTypeManager::getMediaType">getMediaType</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MimeTypeManager.php.html#44"><abbr title="App\Core\Media\Utilities\MimeTypeManager::getMimeType">getMimeType</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MimeTypeManager.php.html#51"><abbr title="App\Core\Media\Utilities\MimeTypeManager::getDefaultMediaCollection">getDefaultMediaCollection</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MimeTypeManager.php.html#64"><abbr title="App\Core\Media\Utilities\MimeTypeManager::getMediaCollectionMimeTypes">getMediaCollectionMimeTypes</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MimeTypeManager.php.html#77"><abbr title="App\Core\Media\Utilities\MimeTypeManager::getMediaCollectionFileSize">getMediaCollectionFileSize</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MimeTypeManager.php.html#83"><abbr title="App\Core\Media\Utilities\MimeTypeManager::getAllMediaCollectionMimeTypes">getAllMediaCollectionMimeTypes</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MimeTypeManager.php.html#93"><abbr title="App\Core\Media\Utilities\MimeTypeManager::getAllMediaCollectionFileSizes">getAllMediaCollectionFileSizes</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MimeTypeManager.php.html#103"><abbr title="App\Core\Media\Utilities\MimeTypeManager::getMediaPositionMimeTypes">getMediaPositionMimeTypes</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="RandomStringGenerator.php.html#10"><abbr title="App\Core\Media\Utilities\RandomStringGenerator::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="RandomStringGenerator.php.html#15"><abbr title="App\Core\Media\Utilities\RandomStringGenerator::getInstance">getInstance</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="RandomStringGenerator.php.html#23"><abbr title="App\Core\Media\Utilities\RandomStringGenerator::generateRandomString">generateRandomString</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="RandomStringGenerator.php.html#28"><abbr title="App\Core\Media\Utilities\RandomStringGenerator::getRandomString">getRandomString</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MediaObjectGenerator.php.html#108"><abbr title="App\Core\Media\Utilities\MediaObjectGenerator::getMediumThumbnail">getMediumThumbnail</abbr></a></td><td class="text-right">28%</td></tr>
+       <tr><td><a href="MediaObjectGenerator.php.html#121"><abbr title="App\Core\Media\Utilities\MediaObjectGenerator::getSmallThumbnail">getSmallThumbnail</abbr></a></td><td class="text-right">28%</td></tr>
+       <tr><td><a href="MediaObjectGenerator.php.html#87"><abbr title="App\Core\Media\Utilities\MediaObjectGenerator::getUser">getUser</abbr></a></td><td class="text-right">33%</td></tr>
+       <tr><td><a href="MediaTransformUtility.php.html#14"><abbr title="App\Core\Media\Utilities\MediaTransformUtility::handle">handle</abbr></a></td><td class="text-right">70%</td></tr>
+       <tr><td><a href="MediaObjectGenerator.php.html#49"><abbr title="App\Core\Media\Utilities\MediaObjectGenerator::handleMediaWithDefault">handleMediaWithDefault</abbr></a></td><td class="text-right">80%</td></tr>
+       <tr><td><a href="MediaDefaultReplacement.php.html#13"><abbr title="App\Core\Media\Utilities\MediaDefaultReplacement::handleDefaultMedia">handleDefaultMedia</abbr></a></td><td class="text-right">85%</td></tr>
+       <tr><td><a href="MediaDefaultReplacement.php.html#74"><abbr title="App\Core\Media\Utilities\MediaDefaultReplacement::getConversionPath">getConversionPath</abbr></a></td><td class="text-right">85%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="MediaFile.php.html#49"><abbr title="App\Core\Media\Utilities\MediaFile::getFileMetaDataByGetId3">getFileMetaDataByGetId3</abbr></a></td><td class="text-right">132</td></tr>
+       <tr><td><a href="MediaFile.php.html#186"><abbr title="App\Core\Media\Utilities\MediaFile::getVideoMetaDataFromUrlUsingFFPROBE">getVideoMetaDataFromUrlUsingFFPROBE</abbr></a></td><td class="text-right">90</td></tr>
+       <tr><td><a href="MediaTimeLogger.php.html#54"><abbr title="App\Core\Media\Utilities\MediaTimeLogger::log">log</abbr></a></td><td class="text-right">56</td></tr>
+       <tr><td><a href="MediaFile.php.html#25"><abbr title="App\Core\Media\Utilities\MediaFile::getMetaData">getMetaData</abbr></a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="MediaFile.php.html#222"><abbr title="App\Core\Media\Utilities\MediaFile::getAudioMetaDataFromUrlUsingFFPROBE">getAudioMetaDataFromUrlUsingFFPROBE</abbr></a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="MimeTypeManager.php.html#103"><abbr title="App\Core\Media\Utilities\MimeTypeManager::getMediaPositionMimeTypes">getMediaPositionMimeTypes</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="MediaFile.php.html#118"><abbr title="App\Core\Media\Utilities\MediaFile::getFileMetaDataFromUrl">getFileMetaDataFromUrl</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="MediaParser.php.html#13"><abbr title="App\Core\Media\Utilities\MediaParser::getMediaUrl">getMediaUrl</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="MediaParser.php.html#36"><abbr title="App\Core\Media\Utilities\MediaParser::isValidMedia">isValidMedia</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="MediaTransformUtility.php.html#38"><abbr title="App\Core\Media\Utilities\MediaTransformUtility::handleMany">handleMany</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="MediaFile.php.html#288"><abbr title="App\Core\Media\Utilities\MediaFile::getImageSizeFromXML">getImageSizeFromXML</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="MediaTimeLogger.php.html#39"><abbr title="App\Core\Media\Utilities\MediaTimeLogger::finish">finish</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="MediaFile.php.html#164"><abbr title="App\Core\Media\Utilities\MediaFile::getImageDimensionsFromUrl">getImageDimensionsFromUrl</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="MediaFile.php.html#254"><abbr title="App\Core\Media\Utilities\MediaFile::sanitizeFileName">sanitizeFileName</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="MediaTimeLogger.php.html#16"><abbr title="App\Core\Media\Utilities\MediaTimeLogger::getInstance">getInstance</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="MediaTimeLogger.php.html#27"><abbr title="App\Core\Media\Utilities\MediaTimeLogger::start">start</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="MimeTypeManager.php.html#30"><abbr title="App\Core\Media\Utilities\MimeTypeManager::getMediaType">getMediaType</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="MimeTypeManager.php.html#64"><abbr title="App\Core\Media\Utilities\MimeTypeManager::getMediaCollectionMimeTypes">getMediaCollectionMimeTypes</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="MimeTypeManager.php.html#77"><abbr title="App\Core\Media\Utilities\MimeTypeManager::getMediaCollectionFileSize">getMediaCollectionFileSize</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="RandomStringGenerator.php.html#15"><abbr title="App\Core\Media\Utilities\RandomStringGenerator::getInstance">getInstance</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="MediaTransformUtility.php.html#14"><abbr title="App\Core\Media\Utilities\MediaTransformUtility::handle">handle</abbr></a></td><td class="text-right">5</td></tr>
+       <tr><td><a href="MediaObjectGenerator.php.html#108"><abbr title="App\Core\Media\Utilities\MediaObjectGenerator::getMediumThumbnail">getMediumThumbnail</abbr></a></td><td class="text-right">3</td></tr>
+       <tr><td><a href="MediaObjectGenerator.php.html#121"><abbr title="App\Core\Media\Utilities\MediaObjectGenerator::getSmallThumbnail">getSmallThumbnail</abbr></a></td><td class="text-right">3</td></tr>
+       <tr><td><a href="MediaObjectGenerator.php.html#87"><abbr title="App\Core\Media\Utilities\MediaObjectGenerator::getUser">getUser</abbr></a></td><td class="text-right">3</td></tr>
+       <tr><td><a href="MediaObjectGenerator.php.html#49"><abbr title="App\Core\Media\Utilities\MediaObjectGenerator::handleMediaWithDefault">handleMediaWithDefault</abbr></a></td><td class="text-right">3</td></tr>
+       <tr><td><a href="MediaDefaultReplacement.php.html#13"><abbr title="App\Core\Media\Utilities\MediaDefaultReplacement::handleDefaultMedia">handleDefaultMedia</abbr></a></td><td class="text-right">2</td></tr>
+       <tr><td><a href="MediaDefaultReplacement.php.html#74"><abbr title="App\Core\Media\Utilities\MediaDefaultReplacement::getConversionPath">getConversionPath</abbr></a></td><td class="text-right">2</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 9.2.32</a> using <a href="https://secure.php.net/" target="_top">PHP 8.1.31</a> and <a href="https://phpunit.de/">PHPUnit 9.6.22</a> at Thu Jan 2 18:35:57 +0330 2025.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../../../_js/jquery.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../_js/d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../_js/nv.d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([5,0,0,0,0,0,1,0,1,0,1,0], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([33,0,0,2,1,0,0,0,1,3,0,8], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[93.87755102040816,7,"<a href=\"MediaDefaultReplacement.php.html#11\">App\\Core\\Media\\Utilities\\MediaDefaultReplacement<\/a>"],[0,44,"<a href=\"MediaFile.php.html#23\">App\\Core\\Media\\Utilities\\MediaFile<\/a>"],[75.30864197530865,14,"<a href=\"MediaObjectGenerator.php.html#14\">App\\Core\\Media\\Utilities\\MediaObjectGenerator<\/a>"],[0,9,"<a href=\"MediaParser.php.html#11\">App\\Core\\Media\\Utilities\\MediaParser<\/a>"],[0,16,"<a href=\"MediaTimeLogger.php.html#8\">App\\Core\\Media\\Utilities\\MediaTimeLogger<\/a>"],[50,11,"<a href=\"MediaTransformUtility.php.html#12\">App\\Core\\Media\\Utilities\\MediaTransformUtility<\/a>"],[0,15,"<a href=\"MimeTypeManager.php.html#28\">App\\Core\\Media\\Utilities\\MimeTypeManager<\/a>"],[0,5,"<a href=\"RandomStringGenerator.php.html#5\">App\\Core\\Media\\Utilities\\RandomStringGenerator<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[85.71428571428571,2,"<a href=\"MediaDefaultReplacement.php.html#13\">App\\Core\\Media\\Utilities\\MediaDefaultReplacement::handleDefaultMedia<\/a>"],[100,1,"<a href=\"MediaDefaultReplacement.php.html#34\">App\\Core\\Media\\Utilities\\MediaDefaultReplacement::fileExistsInResourcesAssets<\/a>"],[100,1,"<a href=\"MediaDefaultReplacement.php.html#39\">App\\Core\\Media\\Utilities\\MediaDefaultReplacement::getFileDetails<\/a>"],[100,1,"<a href=\"MediaDefaultReplacement.php.html#63\">App\\Core\\Media\\Utilities\\MediaDefaultReplacement::getConversion<\/a>"],[85.71428571428571,2,"<a href=\"MediaDefaultReplacement.php.html#74\">App\\Core\\Media\\Utilities\\MediaDefaultReplacement::getConversionPath<\/a>"],[0,6,"<a href=\"MediaFile.php.html#25\">App\\Core\\Media\\Utilities\\MediaFile::getMetaData<\/a>"],[0,11,"<a href=\"MediaFile.php.html#49\">App\\Core\\Media\\Utilities\\MediaFile::getFileMetaDataByGetId3<\/a>"],[0,4,"<a href=\"MediaFile.php.html#118\">App\\Core\\Media\\Utilities\\MediaFile::getFileMetaDataFromUrl<\/a>"],[0,2,"<a href=\"MediaFile.php.html#164\">App\\Core\\Media\\Utilities\\MediaFile::getImageDimensionsFromUrl<\/a>"],[0,9,"<a href=\"MediaFile.php.html#186\">App\\Core\\Media\\Utilities\\MediaFile::getVideoMetaDataFromUrlUsingFFPROBE<\/a>"],[0,6,"<a href=\"MediaFile.php.html#222\">App\\Core\\Media\\Utilities\\MediaFile::getAudioMetaDataFromUrlUsingFFPROBE<\/a>"],[0,1,"<a href=\"MediaFile.php.html#249\">App\\Core\\Media\\Utilities\\MediaFile::getMediaOriginalNameFromUrl<\/a>"],[0,2,"<a href=\"MediaFile.php.html#254\">App\\Core\\Media\\Utilities\\MediaFile::sanitizeFileName<\/a>"],[0,3,"<a href=\"MediaFile.php.html#288\">App\\Core\\Media\\Utilities\\MediaFile::getImageSizeFromXML<\/a>"],[100,1,"<a href=\"MediaObjectGenerator.php.html#16\">App\\Core\\Media\\Utilities\\MediaObjectGenerator::handleMedia<\/a>"],[0,1,"<a href=\"MediaObjectGenerator.php.html#39\">App\\Core\\Media\\Utilities\\MediaObjectGenerator::handleMediaCollection<\/a>"],[80,3,"<a href=\"MediaObjectGenerator.php.html#49\">App\\Core\\Media\\Utilities\\MediaObjectGenerator::handleMediaWithDefault<\/a>"],[100,1,"<a href=\"MediaObjectGenerator.php.html#60\">App\\Core\\Media\\Utilities\\MediaObjectGenerator::getDefaultMedia<\/a>"],[33.33333333333333,2,"<a href=\"MediaObjectGenerator.php.html#87\">App\\Core\\Media\\Utilities\\MediaObjectGenerator::getUser<\/a>"],[100,1,"<a href=\"MediaObjectGenerator.php.html#99\">App\\Core\\Media\\Utilities\\MediaObjectGenerator::getMetaData<\/a>"],[28.57142857142857,2,"<a href=\"MediaObjectGenerator.php.html#108\">App\\Core\\Media\\Utilities\\MediaObjectGenerator::getMediumThumbnail<\/a>"],[28.57142857142857,2,"<a href=\"MediaObjectGenerator.php.html#121\">App\\Core\\Media\\Utilities\\MediaObjectGenerator::getSmallThumbnail<\/a>"],[100,1,"<a href=\"MediaObjectGenerator.php.html#134\">App\\Core\\Media\\Utilities\\MediaObjectGenerator::getDefaultConversionThumbnail<\/a>"],[0,4,"<a href=\"MediaParser.php.html#13\">App\\Core\\Media\\Utilities\\MediaParser::getMediaUrl<\/a>"],[0,1,"<a href=\"MediaParser.php.html#31\">App\\Core\\Media\\Utilities\\MediaParser::getMediaTitle<\/a>"],[0,4,"<a href=\"MediaParser.php.html#36\">App\\Core\\Media\\Utilities\\MediaParser::isValidMedia<\/a>"],[0,2,"<a href=\"MediaTimeLogger.php.html#16\">App\\Core\\Media\\Utilities\\MediaTimeLogger::getInstance<\/a>"],[0,2,"<a href=\"MediaTimeLogger.php.html#27\">App\\Core\\Media\\Utilities\\MediaTimeLogger::start<\/a>"],[0,3,"<a href=\"MediaTimeLogger.php.html#39\">App\\Core\\Media\\Utilities\\MediaTimeLogger::finish<\/a>"],[0,1,"<a href=\"MediaTimeLogger.php.html#49\">App\\Core\\Media\\Utilities\\MediaTimeLogger::addLog<\/a>"],[0,7,"<a href=\"MediaTimeLogger.php.html#54\">App\\Core\\Media\\Utilities\\MediaTimeLogger::log<\/a>"],[0,1,"<a href=\"MediaTimeLogger.php.html#82\">App\\Core\\Media\\Utilities\\MediaTimeLogger::__destruct<\/a>"],[70,5,"<a href=\"MediaTransformUtility.php.html#14\">App\\Core\\Media\\Utilities\\MediaTransformUtility::handle<\/a>"],[0,4,"<a href=\"MediaTransformUtility.php.html#38\">App\\Core\\Media\\Utilities\\MediaTransformUtility::handleMany<\/a>"],[0,1,"<a href=\"MediaTransformUtility.php.html#59\">App\\Core\\Media\\Utilities\\MediaTransformUtility::getTransformer<\/a>"],[100,1,"<a href=\"MediaTransformUtility.php.html#68\">App\\Core\\Media\\Utilities\\MediaTransformUtility::transformImageWithDefault<\/a>"],[0,2,"<a href=\"MimeTypeManager.php.html#30\">App\\Core\\Media\\Utilities\\MimeTypeManager::getMediaType<\/a>"],[0,1,"<a href=\"MimeTypeManager.php.html#44\">App\\Core\\Media\\Utilities\\MimeTypeManager::getMimeType<\/a>"],[0,1,"<a href=\"MimeTypeManager.php.html#51\">App\\Core\\Media\\Utilities\\MimeTypeManager::getDefaultMediaCollection<\/a>"],[0,2,"<a href=\"MimeTypeManager.php.html#64\">App\\Core\\Media\\Utilities\\MimeTypeManager::getMediaCollectionMimeTypes<\/a>"],[0,2,"<a href=\"MimeTypeManager.php.html#77\">App\\Core\\Media\\Utilities\\MimeTypeManager::getMediaCollectionFileSize<\/a>"],[0,1,"<a href=\"MimeTypeManager.php.html#83\">App\\Core\\Media\\Utilities\\MimeTypeManager::getAllMediaCollectionMimeTypes<\/a>"],[0,1,"<a href=\"MimeTypeManager.php.html#93\">App\\Core\\Media\\Utilities\\MimeTypeManager::getAllMediaCollectionFileSizes<\/a>"],[0,5,"<a href=\"MimeTypeManager.php.html#103\">App\\Core\\Media\\Utilities\\MimeTypeManager::getMediaPositionMimeTypes<\/a>"],[0,1,"<a href=\"RandomStringGenerator.php.html#10\">App\\Core\\Media\\Utilities\\RandomStringGenerator::__construct<\/a>"],[0,2,"<a href=\"RandomStringGenerator.php.html#15\">App\\Core\\Media\\Utilities\\RandomStringGenerator::getInstance<\/a>"],[0,1,"<a href=\"RandomStringGenerator.php.html#23\">App\\Core\\Media\\Utilities\\RandomStringGenerator::generateRandomString<\/a>"],[0,1,"<a href=\"RandomStringGenerator.php.html#28\">App\\Core\\Media\\Utilities\\RandomStringGenerator::getRandomString<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>

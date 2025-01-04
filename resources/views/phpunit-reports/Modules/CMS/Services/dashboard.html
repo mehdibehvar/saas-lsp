@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/app/Modules/CMS/Services</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../../../_css/bootstrap.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/nv.d3.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/style.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../../../index.html">/var/www/app</a></li>
+         <li class="breadcrumb-item"><a href="../../index.html">Modules</a></li>
+         <li class="breadcrumb-item"><a href="../index.html">CMS</a></li>
+         <li class="breadcrumb-item"><a href="index.html">Services</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="CreateSeries.php.html#27">App\Modules\CMS\Services\CreateSeries</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookFileCacheManager.php.html#27">App\Modules\CMS\Services\HookFileCacheManager</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookFileHashMakerService.php.html#24">App\Modules\CMS\Services\HookFileHashMakerService</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookService.php.html#30">App\Modules\CMS\Services\HookService</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookSparkChartGeneratorService.php.html#27">App\Modules\CMS\Services\HookSparkChartGeneratorService</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="OrderAdjustmentService.php.html#29">App\Modules\CMS\Services\OrderAdjustmentService</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostCommentService.php.html#10">App\Modules\CMS\Services\PostCommentService</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostPartialUpdateService.php.html#30">App\Modules\CMS\Services\PostPartialUpdateService</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostRichCollector.php.html#16">App\Modules\CMS\Services\PostRichCollector</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostSearchService.php.html#9">App\Modules\CMS\Services\PostSearchService</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SendHookFileService.php.html#26">App\Modules\CMS\Services\SendHookFileService</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CacheHandlers/SeriesCacheHandler.php.html#35">App\Modules\CMS\Services\CacheHandlers\SeriesCacheHandler</a></td><td class="text-right">50%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="PostPartialUpdateService.php.html#30">App\Modules\CMS\Services\PostPartialUpdateService</a></td><td class="text-right">306</td></tr>
+       <tr><td><a href="HookFileCacheManager.php.html#27">App\Modules\CMS\Services\HookFileCacheManager</a></td><td class="text-right">240</td></tr>
+       <tr><td><a href="SendHookFileService.php.html#26">App\Modules\CMS\Services\SendHookFileService</a></td><td class="text-right">132</td></tr>
+       <tr><td><a href="PostRichCollector.php.html#16">App\Modules\CMS\Services\PostRichCollector</a></td><td class="text-right">90</td></tr>
+       <tr><td><a href="HookService.php.html#30">App\Modules\CMS\Services\HookService</a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="CreateSeries.php.html#27">App\Modules\CMS\Services\CreateSeries</a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="HookSparkChartGeneratorService.php.html#27">App\Modules\CMS\Services\HookSparkChartGeneratorService</a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="OrderAdjustmentService.php.html#29">App\Modules\CMS\Services\OrderAdjustmentService</a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="CacheHandlers/SeriesCacheHandler.php.html#35">App\Modules\CMS\Services\CacheHandlers\SeriesCacheHandler</a></td><td class="text-right">4</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="CacheHandlers/SeriesCacheHandler.php.html#47"><abbr title="App\Modules\CMS\Services\CacheHandlers\SeriesCacheHandler::getHostModelID">getHostModelID</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CreateSeries.php.html#31"><abbr title="App\Modules\CMS\Services\CreateSeries::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CreateSeries.php.html#37"><abbr title="App\Modules\CMS\Services\CreateSeries::addEventHandler">addEventHandler</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CreateSeries.php.html#42"><abbr title="App\Modules\CMS\Services\CreateSeries::execute">execute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookFileCacheManager.php.html#33"><abbr title="App\Modules\CMS\Services\HookFileCacheManager::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookFileCacheManager.php.html#40"><abbr title="App\Modules\CMS\Services\HookFileCacheManager::create">create</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookFileCacheManager.php.html#51"><abbr title="App\Modules\CMS\Services\HookFileCacheManager::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookFileCacheManager.php.html#62"><abbr title="App\Modules\CMS\Services\HookFileCacheManager::cacheDownloadFileExists">cacheDownloadFileExists</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookFileCacheManager.php.html#67"><abbr title="App\Modules\CMS\Services\HookFileCacheManager::removeCacheDownloadFile">removeCacheDownloadFile</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookFileCacheManager.php.html#80"><abbr title="App\Modules\CMS\Services\HookFileCacheManager::fullPath">fullPath</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookFileCacheManager.php.html#86"><abbr title="App\Modules\CMS\Services\HookFileCacheManager::createCacheDownloadFile">createCacheDownloadFile</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookFileCacheManager.php.html#104"><abbr title="App\Modules\CMS\Services\HookFileCacheManager::makeCacheDirectory">makeCacheDirectory</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookFileCacheManager.php.html#113"><abbr title="App\Modules\CMS\Services\HookFileCacheManager::cacheFileKey">cacheFileKey</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookFileHashMakerService.php.html#30"><abbr title="App\Modules\CMS\Services\HookFileHashMakerService::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookFileHashMakerService.php.html#37"><abbr title="App\Modules\CMS\Services\HookFileHashMakerService::makeUrl">makeUrl</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookFileHashMakerService.php.html#45"><abbr title="App\Modules\CMS\Services\HookFileHashMakerService::decode">decode</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookService.php.html#34"><abbr title="App\Modules\CMS\Services\HookService::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookService.php.html#41"><abbr title="App\Modules\CMS\Services\HookService::save">save</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookService.php.html#50"><abbr title="App\Modules\CMS\Services\HookService::createHook">createHook</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookService.php.html#86"><abbr title="App\Modules\CMS\Services\HookService::updateHook">updateHook</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookService.php.html#159"><abbr title="App\Modules\CMS\Services\HookService::prepareData">prepareData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookSparkChartGeneratorService.php.html#35"><abbr title="App\Modules\CMS\Services\HookSparkChartGeneratorService::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookSparkChartGeneratorService.php.html#43"><abbr title="App\Modules\CMS\Services\HookSparkChartGeneratorService::generate">generate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookSparkChartGeneratorService.php.html#50"><abbr title="App\Modules\CMS\Services\HookSparkChartGeneratorService::getData">getData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookSparkChartGeneratorService.php.html#65"><abbr title="App\Modules\CMS\Services\HookSparkChartGeneratorService::generateSparklineChart">generateSparklineChart</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="OrderAdjustmentService.php.html#36"><abbr title="App\Modules\CMS\Services\OrderAdjustmentService::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="OrderAdjustmentService.php.html#47"><abbr title="App\Modules\CMS\Services\OrderAdjustmentService::adjustOrder">adjustOrder</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostCommentService.php.html#12"><abbr title="App\Modules\CMS\Services\PostCommentService::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostCommentService.php.html#17"><abbr title="App\Modules\CMS\Services\PostCommentService::comments">comments</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostCommentService.php.html#24"><abbr title="App\Modules\CMS\Services\PostCommentService::findAllRelatedComments">findAllRelatedComments</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostPartialUpdateService.php.html#32"><abbr title="App\Modules\CMS\Services\PostPartialUpdateService::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostPartialUpdateService.php.html#39"><abbr title="App\Modules\CMS\Services\PostPartialUpdateService::updateInfo">updateInfo</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostPartialUpdateService.php.html#62"><abbr title="App\Modules\CMS\Services\PostPartialUpdateService::updateStatus">updateStatus</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostPartialUpdateService.php.html#71"><abbr title="App\Modules\CMS\Services\PostPartialUpdateService::updateThumbnail">updateThumbnail</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostPartialUpdateService.php.html#87"><abbr title="App\Modules\CMS\Services\PostPartialUpdateService::validateUser">validateUser</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostPartialUpdateService.php.html#94"><abbr title="App\Modules\CMS\Services\PostPartialUpdateService::updatePostStatus">updatePostStatus</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostPartialUpdateService.php.html#108"><abbr title="App\Modules\CMS\Services\PostPartialUpdateService::handlePostPublishingEvent">handlePostPublishingEvent</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostPartialUpdateService.php.html#115"><abbr title="App\Modules\CMS\Services\PostPartialUpdateService::updateTerms">updateTerms</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostRichCollector.php.html#18"><abbr title="App\Modules\CMS\Services\PostRichCollector::param">param</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostRichCollector.php.html#53"><abbr title="App\Modules\CMS\Services\PostRichCollector::list">list</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostRichCollector.php.html#71"><abbr title="App\Modules\CMS\Services\PostRichCollector::categories">categories</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostRichCollector.php.html#93"><abbr title="App\Modules\CMS\Services\PostRichCollector::getDtoOfMethod">getDtoOfMethod</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostSearchService.php.html#11"><abbr title="App\Modules\CMS\Services\PostSearchService::search">search</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SendHookFileService.php.html#28"><abbr title="App\Modules\CMS\Services\SendHookFileService::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SendHookFileService.php.html#35"><abbr title="App\Modules\CMS\Services\SendHookFileService::sendFileLink">sendFileLink</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SendHookFileService.php.html#58"><abbr title="App\Modules\CMS\Services\SendHookFileService::getFileLink">getFileLink</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SendHookFileService.php.html#72"><abbr title="App\Modules\CMS\Services\SendHookFileService::findHookDownloadFile">findHookDownloadFile</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SendHookFileService.php.html#92"><abbr title="App\Modules\CMS\Services\SendHookFileService::updateHookDownloadReferrer">updateHookDownloadReferrer</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SendHookFileService.php.html#102"><abbr title="App\Modules\CMS\Services\SendHookFileService::createNewHookDownloadFile">createNewHookDownloadFile</abbr></a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="PostRichCollector.php.html#18"><abbr title="App\Modules\CMS\Services\PostRichCollector::param">param</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="SendHookFileService.php.html#72"><abbr title="App\Modules\CMS\Services\SendHookFileService::findHookDownloadFile">findHookDownloadFile</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="CreateSeries.php.html#42"><abbr title="App\Modules\CMS\Services\CreateSeries::execute">execute</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="OrderAdjustmentService.php.html#47"><abbr title="App\Modules\CMS\Services\OrderAdjustmentService::adjustOrder">adjustOrder</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="PostPartialUpdateService.php.html#94"><abbr title="App\Modules\CMS\Services\PostPartialUpdateService::updatePostStatus">updatePostStatus</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="PostPartialUpdateService.php.html#108"><abbr title="App\Modules\CMS\Services\PostPartialUpdateService::handlePostPublishingEvent">handlePostPublishingEvent</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="PostPartialUpdateService.php.html#115"><abbr title="App\Modules\CMS\Services\PostPartialUpdateService::updateTerms">updateTerms</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="CacheHandlers/SeriesCacheHandler.php.html#47"><abbr title="App\Modules\CMS\Services\CacheHandlers\SeriesCacheHandler::getHostModelID">getHostModelID</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="HookFileCacheManager.php.html#40"><abbr title="App\Modules\CMS\Services\HookFileCacheManager::create">create</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="HookFileCacheManager.php.html#51"><abbr title="App\Modules\CMS\Services\HookFileCacheManager::update">update</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="HookFileCacheManager.php.html#62"><abbr title="App\Modules\CMS\Services\HookFileCacheManager::cacheDownloadFileExists">cacheDownloadFileExists</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="HookFileCacheManager.php.html#67"><abbr title="App\Modules\CMS\Services\HookFileCacheManager::removeCacheDownloadFile">removeCacheDownloadFile</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="HookFileCacheManager.php.html#86"><abbr title="App\Modules\CMS\Services\HookFileCacheManager::createCacheDownloadFile">createCacheDownloadFile</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="HookFileCacheManager.php.html#104"><abbr title="App\Modules\CMS\Services\HookFileCacheManager::makeCacheDirectory">makeCacheDirectory</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="HookService.php.html#41"><abbr title="App\Modules\CMS\Services\HookService::save">save</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="HookSparkChartGeneratorService.php.html#65"><abbr title="App\Modules\CMS\Services\HookSparkChartGeneratorService::generateSparklineChart">generateSparklineChart</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="PostPartialUpdateService.php.html#39"><abbr title="App\Modules\CMS\Services\PostPartialUpdateService::updateInfo">updateInfo</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="PostPartialUpdateService.php.html#71"><abbr title="App\Modules\CMS\Services\PostPartialUpdateService::updateThumbnail">updateThumbnail</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="PostPartialUpdateService.php.html#87"><abbr title="App\Modules\CMS\Services\PostPartialUpdateService::validateUser">validateUser</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="PostRichCollector.php.html#71"><abbr title="App\Modules\CMS\Services\PostRichCollector::categories">categories</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="SendHookFileService.php.html#35"><abbr title="App\Modules\CMS\Services\SendHookFileService::sendFileLink">sendFileLink</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="SendHookFileService.php.html#58"><abbr title="App\Modules\CMS\Services\SendHookFileService::getFileLink">getFileLink</abbr></a></td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 9.2.32</a> using <a href="https://secure.php.net/" target="_top">PHP 8.1.31</a> and <a href="https://phpunit.de/">PHPUnit 9.6.22</a> at Thu Jan 2 18:35:57 +0330 2025.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../../../_js/jquery.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../_js/d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../_js/nv.d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([11,0,0,0,0,0,1,0,0,0,0,0], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([49,0,0,0,0,0,0,0,0,0,0,1], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[50,3,"<a href=\"CacheHandlers\/SeriesCacheHandler.php.html#35\">App\\Modules\\CMS\\Services\\CacheHandlers\\SeriesCacheHandler<\/a>"],[0,5,"<a href=\"CreateSeries.php.html#27\">App\\Modules\\CMS\\Services\\CreateSeries<\/a>"],[0,15,"<a href=\"HookFileCacheManager.php.html#27\">App\\Modules\\CMS\\Services\\HookFileCacheManager<\/a>"],[0,3,"<a href=\"HookFileHashMakerService.php.html#24\">App\\Modules\\CMS\\Services\\HookFileHashMakerService<\/a>"],[0,6,"<a href=\"HookService.php.html#30\">App\\Modules\\CMS\\Services\\HookService<\/a>"],[0,5,"<a href=\"HookSparkChartGeneratorService.php.html#27\">App\\Modules\\CMS\\Services\\HookSparkChartGeneratorService<\/a>"],[0,4,"<a href=\"OrderAdjustmentService.php.html#29\">App\\Modules\\CMS\\Services\\OrderAdjustmentService<\/a>"],[0,3,"<a href=\"PostCommentService.php.html#10\">App\\Modules\\CMS\\Services\\PostCommentService<\/a>"],[0,17,"<a href=\"PostPartialUpdateService.php.html#30\">App\\Modules\\CMS\\Services\\PostPartialUpdateService<\/a>"],[0,9,"<a href=\"PostRichCollector.php.html#16\">App\\Modules\\CMS\\Services\\PostRichCollector<\/a>"],[0,1,"<a href=\"PostSearchService.php.html#9\">App\\Modules\\CMS\\Services\\PostSearchService<\/a>"],[0,11,"<a href=\"SendHookFileService.php.html#26\">App\\Modules\\CMS\\Services\\SendHookFileService<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[0,2,"<a href=\"CacheHandlers\/SeriesCacheHandler.php.html#47\">App\\Modules\\CMS\\Services\\CacheHandlers\\SeriesCacheHandler::getHostModelID<\/a>"],[100,1,"<a href=\"CacheHandlers\/SeriesCacheHandler.php.html#70\">App\\Modules\\CMS\\Services\\CacheHandlers\\SeriesCacheHandler::thumbnail<\/a>"],[0,1,"<a href=\"CreateSeries.php.html#31\">App\\Modules\\CMS\\Services\\CreateSeries::__construct<\/a>"],[0,1,"<a href=\"CreateSeries.php.html#37\">App\\Modules\\CMS\\Services\\CreateSeries::addEventHandler<\/a>"],[0,3,"<a href=\"CreateSeries.php.html#42\">App\\Modules\\CMS\\Services\\CreateSeries::execute<\/a>"],[0,1,"<a href=\"HookFileCacheManager.php.html#33\">App\\Modules\\CMS\\Services\\HookFileCacheManager::__construct<\/a>"],[0,2,"<a href=\"HookFileCacheManager.php.html#40\">App\\Modules\\CMS\\Services\\HookFileCacheManager::create<\/a>"],[0,2,"<a href=\"HookFileCacheManager.php.html#51\">App\\Modules\\CMS\\Services\\HookFileCacheManager::update<\/a>"],[0,2,"<a href=\"HookFileCacheManager.php.html#62\">App\\Modules\\CMS\\Services\\HookFileCacheManager::cacheDownloadFileExists<\/a>"],[0,2,"<a href=\"HookFileCacheManager.php.html#67\">App\\Modules\\CMS\\Services\\HookFileCacheManager::removeCacheDownloadFile<\/a>"],[0,1,"<a href=\"HookFileCacheManager.php.html#80\">App\\Modules\\CMS\\Services\\HookFileCacheManager::fullPath<\/a>"],[0,2,"<a href=\"HookFileCacheManager.php.html#86\">App\\Modules\\CMS\\Services\\HookFileCacheManager::createCacheDownloadFile<\/a>"],[0,2,"<a href=\"HookFileCacheManager.php.html#104\">App\\Modules\\CMS\\Services\\HookFileCacheManager::makeCacheDirectory<\/a>"],[0,1,"<a href=\"HookFileCacheManager.php.html#113\">App\\Modules\\CMS\\Services\\HookFileCacheManager::cacheFileKey<\/a>"],[0,1,"<a href=\"HookFileHashMakerService.php.html#30\">App\\Modules\\CMS\\Services\\HookFileHashMakerService::__construct<\/a>"],[0,1,"<a href=\"HookFileHashMakerService.php.html#37\">App\\Modules\\CMS\\Services\\HookFileHashMakerService::makeUrl<\/a>"],[0,1,"<a href=\"HookFileHashMakerService.php.html#45\">App\\Modules\\CMS\\Services\\HookFileHashMakerService::decode<\/a>"],[0,1,"<a href=\"HookService.php.html#34\">App\\Modules\\CMS\\Services\\HookService::__construct<\/a>"],[0,2,"<a href=\"HookService.php.html#41\">App\\Modules\\CMS\\Services\\HookService::save<\/a>"],[0,1,"<a href=\"HookService.php.html#50\">App\\Modules\\CMS\\Services\\HookService::createHook<\/a>"],[0,1,"<a href=\"HookService.php.html#86\">App\\Modules\\CMS\\Services\\HookService::updateHook<\/a>"],[0,1,"<a href=\"HookService.php.html#159\">App\\Modules\\CMS\\Services\\HookService::prepareData<\/a>"],[0,1,"<a href=\"HookSparkChartGeneratorService.php.html#35\">App\\Modules\\CMS\\Services\\HookSparkChartGeneratorService::__construct<\/a>"],[0,1,"<a href=\"HookSparkChartGeneratorService.php.html#43\">App\\Modules\\CMS\\Services\\HookSparkChartGeneratorService::generate<\/a>"],[0,1,"<a href=\"HookSparkChartGeneratorService.php.html#50\">App\\Modules\\CMS\\Services\\HookSparkChartGeneratorService::getData<\/a>"],[0,2,"<a href=\"HookSparkChartGeneratorService.php.html#65\">App\\Modules\\CMS\\Services\\HookSparkChartGeneratorService::generateSparklineChart<\/a>"],[0,1,"<a href=\"OrderAdjustmentService.php.html#36\">App\\Modules\\CMS\\Services\\OrderAdjustmentService::__construct<\/a>"],[0,3,"<a href=\"OrderAdjustmentService.php.html#47\">App\\Modules\\CMS\\Services\\OrderAdjustmentService::adjustOrder<\/a>"],[0,1,"<a href=\"PostCommentService.php.html#12\">App\\Modules\\CMS\\Services\\PostCommentService::__construct<\/a>"],[0,1,"<a href=\"PostCommentService.php.html#17\">App\\Modules\\CMS\\Services\\PostCommentService::comments<\/a>"],[0,1,"<a href=\"PostCommentService.php.html#24\">App\\Modules\\CMS\\Services\\PostCommentService::findAllRelatedComments<\/a>"],[0,1,"<a href=\"PostPartialUpdateService.php.html#32\">App\\Modules\\CMS\\Services\\PostPartialUpdateService::__construct<\/a>"],[0,2,"<a href=\"PostPartialUpdateService.php.html#39\">App\\Modules\\CMS\\Services\\PostPartialUpdateService::updateInfo<\/a>"],[0,1,"<a href=\"PostPartialUpdateService.php.html#62\">App\\Modules\\CMS\\Services\\PostPartialUpdateService::updateStatus<\/a>"],[0,2,"<a href=\"PostPartialUpdateService.php.html#71\">App\\Modules\\CMS\\Services\\PostPartialUpdateService::updateThumbnail<\/a>"],[0,2,"<a href=\"PostPartialUpdateService.php.html#87\">App\\Modules\\CMS\\Services\\PostPartialUpdateService::validateUser<\/a>"],[0,3,"<a href=\"PostPartialUpdateService.php.html#94\">App\\Modules\\CMS\\Services\\PostPartialUpdateService::updatePostStatus<\/a>"],[0,3,"<a href=\"PostPartialUpdateService.php.html#108\">App\\Modules\\CMS\\Services\\PostPartialUpdateService::handlePostPublishingEvent<\/a>"],[0,3,"<a href=\"PostPartialUpdateService.php.html#115\">App\\Modules\\CMS\\Services\\PostPartialUpdateService::updateTerms<\/a>"],[0,5,"<a href=\"PostRichCollector.php.html#18\">App\\Modules\\CMS\\Services\\PostRichCollector::param<\/a>"],[0,1,"<a href=\"PostRichCollector.php.html#53\">App\\Modules\\CMS\\Services\\PostRichCollector::list<\/a>"],[0,2,"<a href=\"PostRichCollector.php.html#71\">App\\Modules\\CMS\\Services\\PostRichCollector::categories<\/a>"],[0,1,"<a href=\"PostRichCollector.php.html#93\">App\\Modules\\CMS\\Services\\PostRichCollector::getDtoOfMethod<\/a>"],[0,1,"<a href=\"PostSearchService.php.html#11\">App\\Modules\\CMS\\Services\\PostSearchService::search<\/a>"],[0,1,"<a href=\"SendHookFileService.php.html#28\">App\\Modules\\CMS\\Services\\SendHookFileService::__construct<\/a>"],[0,2,"<a href=\"SendHookFileService.php.html#35\">App\\Modules\\CMS\\Services\\SendHookFileService::sendFileLink<\/a>"],[0,2,"<a href=\"SendHookFileService.php.html#58\">App\\Modules\\CMS\\Services\\SendHookFileService::getFileLink<\/a>"],[0,4,"<a href=\"SendHookFileService.php.html#72\">App\\Modules\\CMS\\Services\\SendHookFileService::findHookDownloadFile<\/a>"],[0,1,"<a href=\"SendHookFileService.php.html#92\">App\\Modules\\CMS\\Services\\SendHookFileService::updateHookDownloadReferrer<\/a>"],[0,1,"<a href=\"SendHookFileService.php.html#102\">App\\Modules\\CMS\\Services\\SendHookFileService::createNewHookDownloadFile<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>

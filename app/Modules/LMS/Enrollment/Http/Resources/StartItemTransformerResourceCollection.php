@@ -40,7 +40,7 @@ class StartItemTransformerResourceCollection extends BaseResourceTransformer
             'nextItem' => $this->nextItem,
             'prevItem' => $this->prevItem,
             'topics' => $this->topics,
-            'reviews' => $this->reviews,
+            'reviews' => $this->getRelation('reviews'),
             'reviewsCount' => $this->reviews_count,
             'separatedReviewsCount' => $this->getReviewsCount(),
             'user' => $this->user,

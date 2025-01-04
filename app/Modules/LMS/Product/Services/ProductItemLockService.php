@@ -28,7 +28,7 @@ class ProductItemLockService
 
         $nthItems = ($items->count() * $enrollment->access_percent) / 100;
 
-        $this->lastAccessOrder = $items->slice($nthItems - 1)->first()->order;
+        $this->lastAccessOrder = $nthItems > 0 ? $items->slice($nthItems - 1)->first()->order : 0;
     }
 
     public function isLock(ProductItem $productItem): bool

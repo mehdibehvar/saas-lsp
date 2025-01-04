@@ -29,21 +29,28 @@ class TermFactory extends Factory
 
     public function definition()
     {
-        $faker_fa = \Faker\Factory::create('fa_IR');
-        $name_en  = $this->faker->unique()->name;
-        $name_fa  = $faker_fa->name;
+        $fakerFa = \Faker\Factory::create('fa_IR');
+        $nameEn  = $this->faker->unique()->name;
+        $nameFa  = $fakerFa->name;
 
         return [
             'type'             => $this->faker->randomElement(TermType::cases())->value,
-            'slug'             => Str::slug($name_en),
-            'name_en'          => $name_en,
-            'name_fa'          => $name_fa,
+            'slug'             => Str::slug($nameEn),
+            'name_en'          => $nameEn,
+            'name_fa'          => $nameFa,
             'related_keywords' => null,
-            'content'          => $faker_fa->realText(random_int(50, 200)),
+            'content'          => $fakerFa->realText(random_int(50, 200)),
             'is_featured'      => false,
             'parent_id'        => null,
             'module'           => $this->faker->randomElement(TermModule::cases())->value,
             'related'          => null,
         ];
+    }
+
+    public function asCategory(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'type' => TermType::Category,
+        ]);
     }
 }

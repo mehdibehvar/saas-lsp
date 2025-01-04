@@ -8,14 +8,10 @@ class PaymentUpdateRequest extends BaseRequest
 {
     public function rules()
     {
-        return [];
-        /*return [
-		'id' => 'required',
-		'cart_id' => 'required',
-		'gateway_id' => 'required',
-		'amount' => 'required',
-		'source_device' => 'required',
-		'ip' => 'required',
-	];*/
+        return [
+            'status' => ['nullable', 'in:1'],
+            'comment' => ['required', 'string'],
+            'unique_id' => ['nullable']
+        ];
     }
 }

@@ -61,7 +61,7 @@ return [
 
     'cleaners' => [
         'random-pixel' => [
-            'enable' => env('MEDIA_CLEANER_RANDOM_PIXEL_ENABLE', true),
+            'enable' => env('MEDIA_CLEANER_RANDOM_PIXEL_ENABLE', false),
         ],
         'exif-data' => [
             'enable' => env('MEDIA_CLEANER_EXIF_DATA_ENABLE', true),

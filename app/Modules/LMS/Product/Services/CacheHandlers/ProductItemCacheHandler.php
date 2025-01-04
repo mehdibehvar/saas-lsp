@@ -71,16 +71,18 @@ class ProductItemCacheHandler implements CacheHandler
 
     public function duration(int $productItemId, string $eventName): float
     {
+        $morphClass = (new ProductItem())->getMorphClass();
+
         $productItem = ProductItem::withoutEvents(fn () => ProductItem::query()->find($productItemId));
         $query = MediaLibrary::query();
         if ($productItem->type === ProductItemType::Chapter) {
             $query->whereHasMorph(
                 'model',
-                ['lms_product_items'],
+                [$morphClass],
                 static fn ($query) => $query->where('parent_id', $productItemId)
             );
         } else {
-            $query->where('model_type', (new ProductItem())->getMorphClass())
+            $query->where('model_type', $morphClass)
                 ->where('model_id', $productItemId);
         }
 

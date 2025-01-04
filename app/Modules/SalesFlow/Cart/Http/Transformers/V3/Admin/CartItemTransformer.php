@@ -2,8 +2,10 @@
 
 namespace App\Modules\SalesFlow\Cart\Http\Transformers\V3\Admin;
 
+use App\Modules\LMS\Product\Http\Transformers\V3\Admin\ProductTransformer;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Transformers\BaseTransformer;
+use App\Transformers\PriceTransformer;
 use League\Fractal\Resource\Item;
 
 class CartItemTransformer extends BaseTransformer
@@ -16,45 +18,20 @@ class CartItemTransformer extends BaseTransformer
 		'additive',
 	];
 
-    /** You can un-comment fields that want never present:
-     protected array $hiddenFieldsInTransformMany = [
-		'id',
-		'cart_id',
-		'price',
-		'final_price',
-		'quantity',
-	];*/
+    protected array $fieldsTransformer = [
+        'final_price' => PriceTransformer::class,
+        'price' => PriceTransformer::class,
+    ];
 
-    /** You can un-comment fields that want never present:
-    protected array $hiddenFieldsInTransformOne = [
-		'id',
-		'cart_id',
-		'price',
-		'final_price',
-		'quantity',
-	];*/
-
-    /** You can un-comment fields that want never present:
-    protected array $blackListFields = [
-		'id',
-		'cart_id',
-		'price',
-		'final_price',
-		'quantity',
-	];*/
+    protected array $additionalFields = [
+        'entity_title',
+    ];
 
     public function includeEntity(CartItem $cartItem): Item
     {
         $entity = $cartItem->entity;
 
-        return $this->item($entity, new CartItemTransformer($this->request), 'entity');
-    }
-
-    public function includeVariant(CartItem $cartItem): Item
-    {
-        $variant = $cartItem->variant;
-
-        return $this->item($variant, new CartItemTransformer($this->request), 'variant');
+        return $this->item($entity, new ProductTransformer($this->request), 'entity');
     }
 
     public function includeCart(CartItem $cartItem): Item
@@ -78,4 +55,8 @@ class CartItemTransformer extends BaseTransformer
         return $this->item($additive, new AdditiveTransformer($this->request), 'additive');
     }
 
+    public function addEntityTitle($model): ?string
+    {
+        return $model->entity_title;
+    }
 }

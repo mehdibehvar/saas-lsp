@@ -77,7 +77,7 @@ class ProductController extends Controller
             ->applyRequestFilters($request)
             ->search($request->get('s'))
             ->orderByDesc('created_at')
-            ->paginate($request->query->get('page_size') ?? 100);
+            ->paginate(40);
 
         $productTypeCounts = $this->productRepository
             ->select('type', DB::raw('count(*) as count'))

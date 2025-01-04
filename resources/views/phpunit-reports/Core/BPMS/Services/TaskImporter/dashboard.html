@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/app/Core/BPMS/Services/TaskImporter</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../../../../_css/bootstrap.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../../_css/nv.d3.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../../_css/style.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../../../../index.html">/var/www/app</a></li>
+         <li class="breadcrumb-item"><a href="../../../index.html">Core</a></li>
+         <li class="breadcrumb-item"><a href="../../index.html">BPMS</a></li>
+         <li class="breadcrumb-item"><a href="../index.html">Services</a></li>
+         <li class="breadcrumb-item"><a href="index.html">TaskImporter</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Exceptions/InvalidRecordException.php.html#20">App\Core\BPMS\Services\TaskImporter\Exceptions\InvalidRecordException</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="RecordMapper.php.html#23">App\Core\BPMS\Services\TaskImporter\RecordMapper</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="RecordNormalizer.php.html#24">App\Core\BPMS\Services\TaskImporter\RecordNormalizer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="RecordValidator.php.html#28">App\Core\BPMS\Services\TaskImporter\RecordValidator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskCreator.php.html#33">App\Core\BPMS\Services\TaskImporter\TaskCreator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskImporter.php.html#35">App\Core\BPMS\Services\TaskImporter\TaskImporter</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskImporterDTO.php.html#23">App\Core\BPMS\Services\TaskImporter\TaskImporterDTO</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskImporterResponse.php.html#22">App\Core\BPMS\Services\TaskImporter\TaskImporterResponse</a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="TaskImporter.php.html#35">App\Core\BPMS\Services\TaskImporter\TaskImporter</a></td><td class="text-right">552</td></tr>
+       <tr><td><a href="RecordNormalizer.php.html#24">App\Core\BPMS\Services\TaskImporter\RecordNormalizer</a></td><td class="text-right">506</td></tr>
+       <tr><td><a href="TaskImporterResponse.php.html#22">App\Core\BPMS\Services\TaskImporter\TaskImporterResponse</a></td><td class="text-right">210</td></tr>
+       <tr><td><a href="TaskCreator.php.html#33">App\Core\BPMS\Services\TaskImporter\TaskCreator</a></td><td class="text-right">156</td></tr>
+       <tr><td><a href="RecordValidator.php.html#28">App\Core\BPMS\Services\TaskImporter\RecordValidator</a></td><td class="text-right">42</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Exceptions/InvalidRecordException.php.html#22"><abbr title="App\Core\BPMS\Services\TaskImporter\Exceptions\InvalidRecordException::invalid">invalid</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="RecordMapper.php.html#25"><abbr title="App\Core\BPMS\Services\TaskImporter\RecordMapper::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="RecordMapper.php.html#30"><abbr title="App\Core\BPMS\Services\TaskImporter\RecordMapper::mapTaskData">mapTaskData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="RecordMapper.php.html#47"><abbr title="App\Core\BPMS\Services\TaskImporter\RecordMapper::setFromRecord">setFromRecord</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="RecordMapper.php.html#66"><abbr title="App\Core\BPMS\Services\TaskImporter\RecordMapper::setPayload">setPayload</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="RecordMapper.php.html#74"><abbr title="App\Core\BPMS\Services\TaskImporter\RecordMapper::setEntity">setEntity</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="RecordNormalizer.php.html#26"><abbr title="App\Core\BPMS\Services\TaskImporter\RecordNormalizer::normalize">normalize</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="RecordNormalizer.php.html#37"><abbr title="App\Core\BPMS\Services\TaskImporter\RecordNormalizer::normalizeEmptyValues">normalizeEmptyValues</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="RecordNormalizer.php.html#48"><abbr title="App\Core\BPMS\Services\TaskImporter\RecordNormalizer::normalizeNumerics">normalizeNumerics</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="RecordNormalizer.php.html#59"><abbr title="App\Core\BPMS\Services\TaskImporter\RecordNormalizer::normalizePayload">normalizePayload</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="RecordNormalizer.php.html#72"><abbr title="App\Core\BPMS\Services\TaskImporter\RecordNormalizer::normalizeMobile">normalizeMobile</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="RecordNormalizer.php.html#85"><abbr title="App\Core\BPMS\Services\TaskImporter\RecordNormalizer::normalizeDates">normalizeDates</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="RecordNormalizer.php.html#110"><abbr title="App\Core\BPMS\Services\TaskImporter\RecordNormalizer::normalizeJson">normalizeJson</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="RecordValidator.php.html#30"><abbr title="App\Core\BPMS\Services\TaskImporter\RecordValidator::validate">validate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="RecordValidator.php.html#49"><abbr title="App\Core\BPMS\Services\TaskImporter\RecordValidator::isRecordInvalid">isRecordInvalid</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="RecordValidator.php.html#62"><abbr title="App\Core\BPMS\Services\TaskImporter\RecordValidator::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskCreator.php.html#35"><abbr title="App\Core\BPMS\Services\TaskImporter\TaskCreator::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskCreator.php.html#42"><abbr title="App\Core\BPMS\Services\TaskImporter\TaskCreator::create">create</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskCreator.php.html#74"><abbr title="App\Core\BPMS\Services\TaskImporter\TaskCreator::getFirstFollowupDescription">getFirstFollowupDescription</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskCreator.php.html#86"><abbr title="App\Core\BPMS\Services\TaskImporter\TaskCreator::getCreator">getCreator</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskCreator.php.html#102"><abbr title="App\Core\BPMS\Services\TaskImporter\TaskCreator::getPriority">getPriority</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskCreator.php.html#115"><abbr title="App\Core\BPMS\Services\TaskImporter\TaskCreator::findUser">findUser</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskCreator.php.html#124"><abbr title="App\Core\BPMS\Services\TaskImporter\TaskCreator::getDescription">getDescription</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskImporter.php.html#37"><abbr title="App\Core\BPMS\Services\TaskImporter\TaskImporter::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskImporter.php.html#49"><abbr title="App\Core\BPMS\Services\TaskImporter\TaskImporter::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskImporter.php.html#119"><abbr title="App\Core\BPMS\Services\TaskImporter\TaskImporter::preventRegisterUtmLogs">preventRegisterUtmLogs</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskImporter.php.html#124"><abbr title="App\Core\BPMS\Services\TaskImporter\TaskImporter::getDurationInMinute">getDurationInMinute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskImporter.php.html#133"><abbr title="App\Core\BPMS\Services\TaskImporter\TaskImporter::handleInvalidTask">handleInvalidTask</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskImporter.php.html#140"><abbr title="App\Core\BPMS\Services\TaskImporter\TaskImporter::handleDuplicateException">handleDuplicateException</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskImporter.php.html#148"><abbr title="App\Core\BPMS\Services\TaskImporter\TaskImporter::handleFailedCreateTask">handleFailedCreateTask</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskImporter.php.html#156"><abbr title="App\Core\BPMS\Services\TaskImporter\TaskImporter::findUserId">findUserId</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskImporter.php.html#181"><abbr title="App\Core\BPMS\Services\TaskImporter\TaskImporter::findFullName">findFullName</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskImporter.php.html#192"><abbr title="App\Core\BPMS\Services\TaskImporter\TaskImporter::findFullNameByUserId">findFullNameByUserId</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskImporter.php.html#204"><abbr title="App\Core\BPMS\Services\TaskImporter\TaskImporter::findFullNameByMobile">findFullNameByMobile</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskImporter.php.html#217"><abbr title="App\Core\BPMS\Services\TaskImporter\TaskImporter::findFullNameByEmail">findFullNameByEmail</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskImporterDTO.php.html#25"><abbr title="App\Core\BPMS\Services\TaskImporter\TaskImporterDTO::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskImporterResponse.php.html#48"><abbr title="App\Core\BPMS\Services\TaskImporter\TaskImporterResponse::addDuplicatedRecord">addDuplicatedRecord</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskImporterResponse.php.html#53"><abbr title="App\Core\BPMS\Services\TaskImporter\TaskImporterResponse::addFailedRecord">addFailedRecord</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskImporterResponse.php.html#58"><abbr title="App\Core\BPMS\Services\TaskImporter\TaskImporterResponse::addInvalidRecord">addInvalidRecord</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskImporterResponse.php.html#63"><abbr title="App\Core\BPMS\Services\TaskImporter\TaskImporterResponse::incrementStoredCount">incrementStoredCount</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskImporterResponse.php.html#68"><abbr title="App\Core\BPMS\Services\TaskImporter\TaskImporterResponse::incrementDuplicatedCount">incrementDuplicatedCount</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskImporterResponse.php.html#73"><abbr title="App\Core\BPMS\Services\TaskImporter\TaskImporterResponse::incrementInvalidCount">incrementInvalidCount</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskImporterResponse.php.html#78"><abbr title="App\Core\BPMS\Services\TaskImporter\TaskImporterResponse::incrementFailedCount">incrementFailedCount</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskImporterResponse.php.html#83"><abbr title="App\Core\BPMS\Services\TaskImporter\TaskImporterResponse::implodedDuplicatedRecordsKey">implodedDuplicatedRecordsKey</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskImporterResponse.php.html#88"><abbr title="App\Core\BPMS\Services\TaskImporter\TaskImporterResponse::implodedInvalidRecordsKey">implodedInvalidRecordsKey</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskImporterResponse.php.html#93"><abbr title="App\Core\BPMS\Services\TaskImporter\TaskImporterResponse::implodedFailedRecordsKey">implodedFailedRecordsKey</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TaskImporterResponse.php.html#98"><abbr title="App\Core\BPMS\Services\TaskImporter\TaskImporterResponse::getMessages">getMessages</abbr></a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="RecordNormalizer.php.html#59"><abbr title="App\Core\BPMS\Services\TaskImporter\RecordNormalizer::normalizePayload">normalizePayload</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="TaskImporter.php.html#49"><abbr title="App\Core\BPMS\Services\TaskImporter\TaskImporter::handle">handle</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="RecordNormalizer.php.html#37"><abbr title="App\Core\BPMS\Services\TaskImporter\RecordNormalizer::normalizeEmptyValues">normalizeEmptyValues</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="RecordNormalizer.php.html#85"><abbr title="App\Core\BPMS\Services\TaskImporter\RecordNormalizer::normalizeDates">normalizeDates</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="TaskImporter.php.html#156"><abbr title="App\Core\BPMS\Services\TaskImporter\TaskImporter::findUserId">findUserId</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="TaskImporterResponse.php.html#98"><abbr title="App\Core\BPMS\Services\TaskImporter\TaskImporterResponse::getMessages">getMessages</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="RecordNormalizer.php.html#48"><abbr title="App\Core\BPMS\Services\TaskImporter\RecordNormalizer::normalizeNumerics">normalizeNumerics</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="RecordNormalizer.php.html#110"><abbr title="App\Core\BPMS\Services\TaskImporter\RecordNormalizer::normalizeJson">normalizeJson</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="RecordValidator.php.html#49"><abbr title="App\Core\BPMS\Services\TaskImporter\RecordValidator::isRecordInvalid">isRecordInvalid</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="TaskCreator.php.html#86"><abbr title="App\Core\BPMS\Services\TaskImporter\TaskCreator::getCreator">getCreator</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="TaskCreator.php.html#102"><abbr title="App\Core\BPMS\Services\TaskImporter\TaskCreator::getPriority">getPriority</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="RecordNormalizer.php.html#72"><abbr title="App\Core\BPMS\Services\TaskImporter\RecordNormalizer::normalizeMobile">normalizeMobile</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="RecordValidator.php.html#30"><abbr title="App\Core\BPMS\Services\TaskImporter\RecordValidator::validate">validate</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="TaskCreator.php.html#124"><abbr title="App\Core\BPMS\Services\TaskImporter\TaskCreator::getDescription">getDescription</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="TaskImporter.php.html#181"><abbr title="App\Core\BPMS\Services\TaskImporter\TaskImporter::findFullName">findFullName</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="TaskImporter.php.html#192"><abbr title="App\Core\BPMS\Services\TaskImporter\TaskImporter::findFullNameByUserId">findFullNameByUserId</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="TaskImporter.php.html#204"><abbr title="App\Core\BPMS\Services\TaskImporter\TaskImporter::findFullNameByMobile">findFullNameByMobile</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="TaskImporter.php.html#217"><abbr title="App\Core\BPMS\Services\TaskImporter\TaskImporter::findFullNameByEmail">findFullNameByEmail</abbr></a></td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 9.2.32</a> using <a href="https://secure.php.net/" target="_top">PHP 8.1.31</a> and <a href="https://phpunit.de/">PHPUnit 9.6.22</a> at Thu Jan 2 18:35:57 +0330 2025.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../../../../_js/jquery.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../../_js/d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../../_js/nv.d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([8,0,0,0,0,0,0,0,0,0,0,0], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([47,0,0,0,0,0,0,0,0,0,0,0], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[0,1,"<a href=\"Exceptions\/InvalidRecordException.php.html#20\">App\\Core\\BPMS\\Services\\TaskImporter\\Exceptions\\InvalidRecordException<\/a>"],[0,5,"<a href=\"RecordMapper.php.html#23\">App\\Core\\BPMS\\Services\\TaskImporter\\RecordMapper<\/a>"],[0,22,"<a href=\"RecordNormalizer.php.html#24\">App\\Core\\BPMS\\Services\\TaskImporter\\RecordNormalizer<\/a>"],[0,6,"<a href=\"RecordValidator.php.html#28\">App\\Core\\BPMS\\Services\\TaskImporter\\RecordValidator<\/a>"],[0,12,"<a href=\"TaskCreator.php.html#33\">App\\Core\\BPMS\\Services\\TaskImporter\\TaskCreator<\/a>"],[0,23,"<a href=\"TaskImporter.php.html#35\">App\\Core\\BPMS\\Services\\TaskImporter\\TaskImporter<\/a>"],[0,1,"<a href=\"TaskImporterDTO.php.html#23\">App\\Core\\BPMS\\Services\\TaskImporter\\TaskImporterDTO<\/a>"],[0,14,"<a href=\"TaskImporterResponse.php.html#22\">App\\Core\\BPMS\\Services\\TaskImporter\\TaskImporterResponse<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[0,1,"<a href=\"Exceptions\/InvalidRecordException.php.html#22\">App\\Core\\BPMS\\Services\\TaskImporter\\Exceptions\\InvalidRecordException::invalid<\/a>"],[0,1,"<a href=\"RecordMapper.php.html#25\">App\\Core\\BPMS\\Services\\TaskImporter\\RecordMapper::__construct<\/a>"],[0,1,"<a href=\"RecordMapper.php.html#30\">App\\Core\\BPMS\\Services\\TaskImporter\\RecordMapper::mapTaskData<\/a>"],[0,1,"<a href=\"RecordMapper.php.html#47\">App\\Core\\BPMS\\Services\\TaskImporter\\RecordMapper::setFromRecord<\/a>"],[0,1,"<a href=\"RecordMapper.php.html#66\">App\\Core\\BPMS\\Services\\TaskImporter\\RecordMapper::setPayload<\/a>"],[0,1,"<a href=\"RecordMapper.php.html#74\">App\\Core\\BPMS\\Services\\TaskImporter\\RecordMapper::setEntity<\/a>"],[0,1,"<a href=\"RecordNormalizer.php.html#26\">App\\Core\\BPMS\\Services\\TaskImporter\\RecordNormalizer::normalize<\/a>"],[0,4,"<a href=\"RecordNormalizer.php.html#37\">App\\Core\\BPMS\\Services\\TaskImporter\\RecordNormalizer::normalizeEmptyValues<\/a>"],[0,3,"<a href=\"RecordNormalizer.php.html#48\">App\\Core\\BPMS\\Services\\TaskImporter\\RecordNormalizer::normalizeNumerics<\/a>"],[0,5,"<a href=\"RecordNormalizer.php.html#59\">App\\Core\\BPMS\\Services\\TaskImporter\\RecordNormalizer::normalizePayload<\/a>"],[0,2,"<a href=\"RecordNormalizer.php.html#72\">App\\Core\\BPMS\\Services\\TaskImporter\\RecordNormalizer::normalizeMobile<\/a>"],[0,4,"<a href=\"RecordNormalizer.php.html#85\">App\\Core\\BPMS\\Services\\TaskImporter\\RecordNormalizer::normalizeDates<\/a>"],[0,3,"<a href=\"RecordNormalizer.php.html#110\">App\\Core\\BPMS\\Services\\TaskImporter\\RecordNormalizer::normalizeJson<\/a>"],[0,2,"<a href=\"RecordValidator.php.html#30\">App\\Core\\BPMS\\Services\\TaskImporter\\RecordValidator::validate<\/a>"],[0,3,"<a href=\"RecordValidator.php.html#49\">App\\Core\\BPMS\\Services\\TaskImporter\\RecordValidator::isRecordInvalid<\/a>"],[0,1,"<a href=\"RecordValidator.php.html#62\">App\\Core\\BPMS\\Services\\TaskImporter\\RecordValidator::rules<\/a>"],[0,1,"<a href=\"TaskCreator.php.html#35\">App\\Core\\BPMS\\Services\\TaskImporter\\TaskCreator::__construct<\/a>"],[0,1,"<a href=\"TaskCreator.php.html#42\">App\\Core\\BPMS\\Services\\TaskImporter\\TaskCreator::create<\/a>"],[0,1,"<a href=\"TaskCreator.php.html#74\">App\\Core\\BPMS\\Services\\TaskImporter\\TaskCreator::getFirstFollowupDescription<\/a>"],[0,3,"<a href=\"TaskCreator.php.html#86\">App\\Core\\BPMS\\Services\\TaskImporter\\TaskCreator::getCreator<\/a>"],[0,3,"<a href=\"TaskCreator.php.html#102\">App\\Core\\BPMS\\Services\\TaskImporter\\TaskCreator::getPriority<\/a>"],[0,1,"<a href=\"TaskCreator.php.html#115\">App\\Core\\BPMS\\Services\\TaskImporter\\TaskCreator::findUser<\/a>"],[0,2,"<a href=\"TaskCreator.php.html#124\">App\\Core\\BPMS\\Services\\TaskImporter\\TaskCreator::getDescription<\/a>"],[0,1,"<a href=\"TaskImporter.php.html#37\">App\\Core\\BPMS\\Services\\TaskImporter\\TaskImporter::__construct<\/a>"],[0,5,"<a href=\"TaskImporter.php.html#49\">App\\Core\\BPMS\\Services\\TaskImporter\\TaskImporter::handle<\/a>"],[0,1,"<a href=\"TaskImporter.php.html#119\">App\\Core\\BPMS\\Services\\TaskImporter\\TaskImporter::preventRegisterUtmLogs<\/a>"],[0,1,"<a href=\"TaskImporter.php.html#124\">App\\Core\\BPMS\\Services\\TaskImporter\\TaskImporter::getDurationInMinute<\/a>"],[0,1,"<a href=\"TaskImporter.php.html#133\">App\\Core\\BPMS\\Services\\TaskImporter\\TaskImporter::handleInvalidTask<\/a>"],[0,1,"<a href=\"TaskImporter.php.html#140\">App\\Core\\BPMS\\Services\\TaskImporter\\TaskImporter::handleDuplicateException<\/a>"],[0,1,"<a href=\"TaskImporter.php.html#148\">App\\Core\\BPMS\\Services\\TaskImporter\\TaskImporter::handleFailedCreateTask<\/a>"],[0,4,"<a href=\"TaskImporter.php.html#156\">App\\Core\\BPMS\\Services\\TaskImporter\\TaskImporter::findUserId<\/a>"],[0,2,"<a href=\"TaskImporter.php.html#181\">App\\Core\\BPMS\\Services\\TaskImporter\\TaskImporter::findFullName<\/a>"],[0,2,"<a href=\"TaskImporter.php.html#192\">App\\Core\\BPMS\\Services\\TaskImporter\\TaskImporter::findFullNameByUserId<\/a>"],[0,2,"<a href=\"TaskImporter.php.html#204\">App\\Core\\BPMS\\Services\\TaskImporter\\TaskImporter::findFullNameByMobile<\/a>"],[0,2,"<a href=\"TaskImporter.php.html#217\">App\\Core\\BPMS\\Services\\TaskImporter\\TaskImporter::findFullNameByEmail<\/a>"],[0,1,"<a href=\"TaskImporterDTO.php.html#25\">App\\Core\\BPMS\\Services\\TaskImporter\\TaskImporterDTO::__construct<\/a>"],[0,1,"<a href=\"TaskImporterResponse.php.html#48\">App\\Core\\BPMS\\Services\\TaskImporter\\TaskImporterResponse::addDuplicatedRecord<\/a>"],[0,1,"<a href=\"TaskImporterResponse.php.html#53\">App\\Core\\BPMS\\Services\\TaskImporter\\TaskImporterResponse::addFailedRecord<\/a>"],[0,1,"<a href=\"TaskImporterResponse.php.html#58\">App\\Core\\BPMS\\Services\\TaskImporter\\TaskImporterResponse::addInvalidRecord<\/a>"],[0,1,"<a href=\"TaskImporterResponse.php.html#63\">App\\Core\\BPMS\\Services\\TaskImporter\\TaskImporterResponse::incrementStoredCount<\/a>"],[0,1,"<a href=\"TaskImporterResponse.php.html#68\">App\\Core\\BPMS\\Services\\TaskImporter\\TaskImporterResponse::incrementDuplicatedCount<\/a>"],[0,1,"<a href=\"TaskImporterResponse.php.html#73\">App\\Core\\BPMS\\Services\\TaskImporter\\TaskImporterResponse::incrementInvalidCount<\/a>"],[0,1,"<a href=\"TaskImporterResponse.php.html#78\">App\\Core\\BPMS\\Services\\TaskImporter\\TaskImporterResponse::incrementFailedCount<\/a>"],[0,1,"<a href=\"TaskImporterResponse.php.html#83\">App\\Core\\BPMS\\Services\\TaskImporter\\TaskImporterResponse::implodedDuplicatedRecordsKey<\/a>"],[0,1,"<a href=\"TaskImporterResponse.php.html#88\">App\\Core\\BPMS\\Services\\TaskImporter\\TaskImporterResponse::implodedInvalidRecordsKey<\/a>"],[0,1,"<a href=\"TaskImporterResponse.php.html#93\">App\\Core\\BPMS\\Services\\TaskImporter\\TaskImporterResponse::implodedFailedRecordsKey<\/a>"],[0,4,"<a href=\"TaskImporterResponse.php.html#98\">App\\Core\\BPMS\\Services\\TaskImporter\\TaskImporterResponse::getMessages<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>

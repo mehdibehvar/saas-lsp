@@ -1,11 +1,4 @@
 $(function () {
-  var pointValue = $('.point-value');
-  var output = pointValue.find('.output');
-  var pointSlider = pointValue.next('.point-slider');
-  pointSlider.on('input', function (e) {
-    output.text(e.target.value);
-  });
-
   function getId(name) {
     return name
       .replace('payload[options][', '')

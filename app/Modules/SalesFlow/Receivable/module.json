@@ -1,0 +1,1 @@
+{"type":"sub_module","name":"Receivable","alias":"receivable","slug":"receivable","name_en":"Receivable","name_fa":"","namespace":"App\\Modules\\SalesFlow\\Receivable","icon_class":"","route_name":"","is_active":1,"entities":{"TaskCartsPivot":{"name_en":"TaskCartsPivot","name_fa":"","icon_class":"","route_name":"","is_active":1,"alternative_names":[],"description":""}}}

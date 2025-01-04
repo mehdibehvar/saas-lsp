@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/app/Modules/Marketing/Campaign</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../../../_css/bootstrap.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/nv.d3.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/style.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../../../index.html">/var/www/app</a></li>
+         <li class="breadcrumb-item"><a href="../../index.html">Modules</a></li>
+         <li class="breadcrumb-item"><a href="../index.html">Marketing</a></li>
+         <li class="breadcrumb-item"><a href="index.html">Campaign</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="DTOs/CampaignData.php.html#22">App\Modules\Marketing\Campaign\DTOs\CampaignData</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Events/CampaignUpdated.php.html#9">App\Modules\Marketing\Campaign\Events\CampaignUpdated</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/CampaignController.php.html#23">App\Modules\Marketing\Campaign\Http\Controllers\API\CampaignController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/CampaignController.php.html#13">App\Modules\Marketing\Campaign\Http\Controllers\API\V3\Admin\CampaignController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/CampaignController.php.html#12">App\Modules\Marketing\Campaign\Http\Controllers\API\V3\Client\CampaignController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/CampaignController.php.html#37">App\Modules\Marketing\Campaign\Http\Controllers\CampaignController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/CampaignShortLinkController.php.html#18">App\Modules\Marketing\Campaign\Http\Controllers\CampaignShortLinkController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/CampaginFilter.php.html#9">App\Modules\Marketing\Campaign\Http\Filters\CampaginFilter</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/CreateCampaignRequest.php.html#7">App\Modules\Marketing\Campaign\Http\Requests\CreateCampaignRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/UpdateCampaignRequest.php.html#7">App\Modules\Marketing\Campaign\Http\Requests\UpdateCampaignRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/CampaignStoreRequest.php.html#7">App\Modules\Marketing\Campaign\Http\Requests\V3\Admin\CampaignStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/CampaignUpdateRequest.php.html#7">App\Modules\Marketing\Campaign\Http\Requests\V3\Admin\CampaignUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/CampaignStoreRequest.php.html#7">App\Modules\Marketing\Campaign\Http\Requests\V3\Client\CampaignStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/CampaignUpdateRequest.php.html#7">App\Modules\Marketing\Campaign\Http\Requests\V3\Client\CampaignUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/CampaignTransformer.php.html#28">App\Modules\Marketing\Campaign\Http\Transformers\V3\Admin\CampaignTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/CampaignTransformer.php.html#27">App\Modules\Marketing\Campaign\Http\Transformers\V3\Client\CampaignTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/UpdateCampaignShortLinks.php.html#12">App\Modules\Marketing\Campaign\Listeners\UpdateCampaignShortLinks</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Mappers/CampaignMapper.php.html#25">App\Modules\Marketing\Campaign\Mappers\CampaignMapper</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/CampaignRepository.php.html#11">App\Modules\Marketing\Campaign\Repositories\CampaignRepository</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/CampaignShortLinkUpdateValidator.php.html#8">App\Modules\Marketing\Campaign\Validators\CampaignShortLinkUpdateValidator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/CampaignShortLinkValidator.php.html#8">App\Modules\Marketing\Campaign\Validators\CampaignShortLinkValidator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/CampaignValidator.php.html#7">App\Modules\Marketing\Campaign\Validators\CampaignValidator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Campaign.php.html#53">App\Modules\Marketing\Campaign\Entities\Campaign</a></td><td class="text-right">10%</td></tr>
+       <tr><td><a href="Services/CampaignService.php.html#28">App\Modules\Marketing\Campaign\Services\CampaignService</a></td><td class="text-right">83%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Http/Controllers/CampaignShortLinkController.php.html#18">App\Modules\Marketing\Campaign\Http\Controllers\CampaignShortLinkController</a></td><td class="text-right">72</td></tr>
+       <tr><td><a href="Entities/Campaign.php.html#53">App\Modules\Marketing\Campaign\Entities\Campaign</a></td><td class="text-right">32</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/CampaignTransformer.php.html#28">App\Modules\Marketing\Campaign\Http\Transformers\V3\Admin\CampaignTransformer</a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Listeners/UpdateCampaignShortLinks.php.html#12">App\Modules\Marketing\Campaign\Listeners\UpdateCampaignShortLinks</a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Http/Filters/CampaginFilter.php.html#9">App\Modules\Marketing\Campaign\Http\Filters\CampaginFilter</a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Services/CampaignService.php.html#28">App\Modules\Marketing\Campaign\Services\CampaignService</a></td><td class="text-right">10</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="DTOs/CampaignData.php.html#28"><abbr title="App\Modules\Marketing\Campaign\DTOs\CampaignData::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Campaign.php.html#69"><abbr title="App\Modules\Marketing\Campaign\Entities\Campaign::isActivate">isActivate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Campaign.php.html#81"><abbr title="App\Modules\Marketing\Campaign\Entities\Campaign::findPrimaryCoupon">findPrimaryCoupon</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Campaign.php.html#89"><abbr title="App\Modules\Marketing\Campaign\Entities\Campaign::shortLinks">shortLinks</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Campaign.php.html#94"><abbr title="App\Modules\Marketing\Campaign\Entities\Campaign::utmLogs">utmLogs</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Events/CampaignUpdated.php.html#11"><abbr title="App\Modules\Marketing\Campaign\Events\CampaignUpdated::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Events/CampaignUpdated.php.html#15"><abbr title="App\Modules\Marketing\Campaign\Events\CampaignUpdated::toPersian">toPersian</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Events/CampaignUpdated.php.html#20"><abbr title="App\Modules\Marketing\Campaign\Events\CampaignUpdated::entityVarName">entityVarName</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/CampaignController.php.html#25"><abbr title="App\Modules\Marketing\Campaign\Http\Controllers\API\CampaignController::primaryCampaign">primaryCampaign</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/CampaignController.php.html#15"><abbr title="App\Modules\Marketing\Campaign\Http\Controllers\API\V3\Admin\CampaignController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/CampaignController.php.html#52"><abbr title="App\Modules\Marketing\Campaign\Http\Controllers\API\V3\Admin\CampaignController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/CampaignController.php.html#59"><abbr title="App\Modules\Marketing\Campaign\Http\Controllers\API\V3\Admin\CampaignController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/CampaignController.php.html#66"><abbr title="App\Modules\Marketing\Campaign\Http\Controllers\API\V3\Admin\CampaignController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/CampaignController.php.html#73"><abbr title="App\Modules\Marketing\Campaign\Http\Controllers\API\V3\Admin\CampaignController::shortLinks">shortLinks</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/CampaignController.php.html#14"><abbr title="App\Modules\Marketing\Campaign\Http\Controllers\API\V3\Client\CampaignController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/CampaignController.php.html#46"><abbr title="App\Modules\Marketing\Campaign\Http\Controllers\API\V3\Client\CampaignController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/CampaignController.php.html#53"><abbr title="App\Modules\Marketing\Campaign\Http\Controllers\API\V3\Client\CampaignController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/CampaignController.php.html#60"><abbr title="App\Modules\Marketing\Campaign\Http\Controllers\API\V3\Client\CampaignController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/CampaignController.php.html#39"><abbr title="App\Modules\Marketing\Campaign\Http\Controllers\CampaignController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/CampaignController.php.html#46"><abbr title="App\Modules\Marketing\Campaign\Http\Controllers\CampaignController::list">list</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/CampaignController.php.html#61"><abbr title="App\Modules\Marketing\Campaign\Http\Controllers\CampaignController::add">add</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/CampaignController.php.html#71"><abbr title="App\Modules\Marketing\Campaign\Http\Controllers\CampaignController::edit">edit</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/CampaignController.php.html#90"><abbr title="App\Modules\Marketing\Campaign\Http\Controllers\CampaignController::create">create</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/CampaignController.php.html#104"><abbr title="App\Modules\Marketing\Campaign\Http\Controllers\CampaignController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/CampaignController.php.html#121"><abbr title="App\Modules\Marketing\Campaign\Http\Controllers\CampaignController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/CampaignController.php.html#130"><abbr title="App\Modules\Marketing\Campaign\Http\Controllers\CampaignController::toggleActive">toggleActive</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/CampaignShortLinkController.php.html#20"><abbr title="App\Modules\Marketing\Campaign\Http\Controllers\CampaignShortLinkController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/CampaignShortLinkController.php.html#24"><abbr title="App\Modules\Marketing\Campaign\Http\Controllers\CampaignShortLinkController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/CampaignShortLinkController.php.html#58"><abbr title="App\Modules\Marketing\Campaign\Http\Controllers\CampaignShortLinkController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/CampaginFilter.php.html#11"><abbr title="App\Modules\Marketing\Campaign\Http\Filters\CampaginFilter::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/CampaginFilter.php.html#16"><abbr title="App\Modules\Marketing\Campaign\Http\Filters\CampaginFilter::search">search</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/CreateCampaignRequest.php.html#9"><abbr title="App\Modules\Marketing\Campaign\Http\Requests\CreateCampaignRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/UpdateCampaignRequest.php.html#9"><abbr title="App\Modules\Marketing\Campaign\Http\Requests\UpdateCampaignRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/CampaignStoreRequest.php.html#9"><abbr title="App\Modules\Marketing\Campaign\Http\Requests\V3\Admin\CampaignStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/CampaignUpdateRequest.php.html#9"><abbr title="App\Modules\Marketing\Campaign\Http\Requests\V3\Admin\CampaignUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/CampaignStoreRequest.php.html#9"><abbr title="App\Modules\Marketing\Campaign\Http\Requests\V3\Client\CampaignStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/CampaignUpdateRequest.php.html#9"><abbr title="App\Modules\Marketing\Campaign\Http\Requests\V3\Client\CampaignUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/CampaignTransformer.php.html#44"><abbr title="App\Modules\Marketing\Campaign\Http\Transformers\V3\Admin\CampaignTransformer::includeCoupons">includeCoupons</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/CampaignTransformer.php.html#51"><abbr title="App\Modules\Marketing\Campaign\Http\Transformers\V3\Admin\CampaignTransformer::includeShortLinks">includeShortLinks</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/CampaignTransformer.php.html#58"><abbr title="App\Modules\Marketing\Campaign\Http\Transformers\V3\Admin\CampaignTransformer::includeUtmLogs">includeUtmLogs</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/CampaignTransformer.php.html#65"><abbr title="App\Modules\Marketing\Campaign\Http\Transformers\V3\Admin\CampaignTransformer::addDiscountAmount">addDiscountAmount</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/CampaignTransformer.php.html#46"><abbr title="App\Modules\Marketing\Campaign\Http\Transformers\V3\Client\CampaignTransformer::includeCoupons">includeCoupons</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/CampaignTransformer.php.html#53"><abbr title="App\Modules\Marketing\Campaign\Http\Transformers\V3\Client\CampaignTransformer::includeShortLinks">includeShortLinks</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/CampaignTransformer.php.html#60"><abbr title="App\Modules\Marketing\Campaign\Http\Transformers\V3\Client\CampaignTransformer::includeUtmLogs">includeUtmLogs</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/UpdateCampaignShortLinks.php.html#14"><abbr title="App\Modules\Marketing\Campaign\Listeners\UpdateCampaignShortLinks::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/UpdateCampaignShortLinks.php.html#18"><abbr title="App\Modules\Marketing\Campaign\Listeners\UpdateCampaignShortLinks::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Mappers/CampaignMapper.php.html#27"><abbr title="App\Modules\Marketing\Campaign\Mappers\CampaignMapper::entityMap">entityMap</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Mappers/CampaignMapper.php.html#41"><abbr title="App\Modules\Marketing\Campaign\Mappers\CampaignMapper::requestMap">requestMap</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/CampaignRepository.php.html#23"><abbr title="App\Modules\Marketing\Campaign\Repositories\CampaignRepository::model">model</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/CampaignRepository.php.html#28"><abbr title="App\Modules\Marketing\Campaign\Repositories\CampaignRepository::getShortLinks">getShortLinks</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/CampaignRepository.php.html#58"><abbr title="App\Modules\Marketing\Campaign\Repositories\CampaignRepository::prepareShortLink">prepareShortLink</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/CampaignService.php.html#57"><abbr title="App\Modules\Marketing\Campaign\Services\CampaignService::getCampaignBanner">getCampaignBanner</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/CampaignService.php.html#122"><abbr title="App\Modules\Marketing\Campaign\Services\CampaignService::getPrimaryCampaignForBanner">getPrimaryCampaignForBanner</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/CampaignShortLinkUpdateValidator.php.html#10"><abbr title="App\Modules\Marketing\Campaign\Validators\CampaignShortLinkUpdateValidator::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/CampaignShortLinkValidator.php.html#10"><abbr title="App\Modules\Marketing\Campaign\Validators\CampaignShortLinkValidator::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/CampaignValidator.php.html#9"><abbr title="App\Modules\Marketing\Campaign\Validators\CampaignValidator::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/CampaignService.php.html#30"><abbr title="App\Modules\Marketing\Campaign\Services\CampaignService::lazyLoadCampaign">lazyLoadCampaign</abbr></a></td><td class="text-right">86%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Http/Controllers/CampaignShortLinkController.php.html#24"><abbr title="App\Modules\Marketing\Campaign\Http\Controllers\CampaignShortLinkController::store">store</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Listeners/UpdateCampaignShortLinks.php.html#18"><abbr title="App\Modules\Marketing\Campaign\Listeners\UpdateCampaignShortLinks::handle">handle</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Http/Controllers/CampaignShortLinkController.php.html#58"><abbr title="App\Modules\Marketing\Campaign\Http\Controllers\CampaignShortLinkController::update">update</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Entities/Campaign.php.html#69"><abbr title="App\Modules\Marketing\Campaign\Entities\Campaign::isActivate">isActivate</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Http/Filters/CampaginFilter.php.html#16"><abbr title="App\Modules\Marketing\Campaign\Http\Filters\CampaginFilter::search">search</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/CampaignTransformer.php.html#65"><abbr title="App\Modules\Marketing\Campaign\Http\Transformers\V3\Admin\CampaignTransformer::addDiscountAmount">addDiscountAmount</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Services/CampaignService.php.html#122"><abbr title="App\Modules\Marketing\Campaign\Services\CampaignService::getPrimaryCampaignForBanner">getPrimaryCampaignForBanner</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Services/CampaignService.php.html#30"><abbr title="App\Modules\Marketing\Campaign\Services\CampaignService::lazyLoadCampaign">lazyLoadCampaign</abbr></a></td><td class="text-right">4</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 9.2.32</a> using <a href="https://secure.php.net/" target="_top">PHP 8.1.31</a> and <a href="https://phpunit.de/">PHPUnit 9.6.22</a> at Thu Jan 2 18:35:57 +0330 2025.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../../../_js/jquery.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../_js/d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../_js/nv.d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([22,0,1,0,0,0,0,0,0,1,0,1], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([56,0,0,0,0,0,0,0,0,1,0,4], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[0,1,"<a href=\"DTOs\/CampaignData.php.html#22\">App\\Modules\\Marketing\\Campaign\\DTOs\\CampaignData<\/a>"],[10,6,"<a href=\"Entities\/Campaign.php.html#53\">App\\Modules\\Marketing\\Campaign\\Entities\\Campaign<\/a>"],[0,3,"<a href=\"Events\/CampaignUpdated.php.html#9\">App\\Modules\\Marketing\\Campaign\\Events\\CampaignUpdated<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/CampaignController.php.html#23\">App\\Modules\\Marketing\\Campaign\\Http\\Controllers\\API\\CampaignController<\/a>"],[0,5,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/CampaignController.php.html#13\">App\\Modules\\Marketing\\Campaign\\Http\\Controllers\\API\\V3\\Admin\\CampaignController<\/a>"],[0,4,"<a href=\"Http\/Controllers\/API\/V3\/Client\/CampaignController.php.html#12\">App\\Modules\\Marketing\\Campaign\\Http\\Controllers\\API\\V3\\Client\\CampaignController<\/a>"],[0,8,"<a href=\"Http\/Controllers\/CampaignController.php.html#37\">App\\Modules\\Marketing\\Campaign\\Http\\Controllers\\CampaignController<\/a>"],[0,8,"<a href=\"Http\/Controllers\/CampaignShortLinkController.php.html#18\">App\\Modules\\Marketing\\Campaign\\Http\\Controllers\\CampaignShortLinkController<\/a>"],[0,3,"<a href=\"Http\/Filters\/CampaginFilter.php.html#9\">App\\Modules\\Marketing\\Campaign\\Http\\Filters\\CampaginFilter<\/a>"],[0,1,"<a href=\"Http\/Requests\/CreateCampaignRequest.php.html#7\">App\\Modules\\Marketing\\Campaign\\Http\\Requests\\CreateCampaignRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/UpdateCampaignRequest.php.html#7\">App\\Modules\\Marketing\\Campaign\\Http\\Requests\\UpdateCampaignRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/CampaignStoreRequest.php.html#7\">App\\Modules\\Marketing\\Campaign\\Http\\Requests\\V3\\Admin\\CampaignStoreRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/CampaignUpdateRequest.php.html#7\">App\\Modules\\Marketing\\Campaign\\Http\\Requests\\V3\\Admin\\CampaignUpdateRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/CampaignStoreRequest.php.html#7\">App\\Modules\\Marketing\\Campaign\\Http\\Requests\\V3\\Client\\CampaignStoreRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/CampaignUpdateRequest.php.html#7\">App\\Modules\\Marketing\\Campaign\\Http\\Requests\\V3\\Client\\CampaignUpdateRequest<\/a>"],[0,5,"<a href=\"Http\/Transformers\/V3\/Admin\/CampaignTransformer.php.html#28\">App\\Modules\\Marketing\\Campaign\\Http\\Transformers\\V3\\Admin\\CampaignTransformer<\/a>"],[0,3,"<a href=\"Http\/Transformers\/V3\/Client\/CampaignTransformer.php.html#27\">App\\Modules\\Marketing\\Campaign\\Http\\Transformers\\V3\\Client\\CampaignTransformer<\/a>"],[0,5,"<a href=\"Listeners\/UpdateCampaignShortLinks.php.html#12\">App\\Modules\\Marketing\\Campaign\\Listeners\\UpdateCampaignShortLinks<\/a>"],[0,2,"<a href=\"Mappers\/CampaignMapper.php.html#25\">App\\Modules\\Marketing\\Campaign\\Mappers\\CampaignMapper<\/a>"],[100,0,"<a href=\"Policies\/CampaignPolicy.php.html#7\">App\\Modules\\Marketing\\Campaign\\Policies\\CampaignPolicy<\/a>"],[0,3,"<a href=\"Repositories\/CampaignRepository.php.html#11\">App\\Modules\\Marketing\\Campaign\\Repositories\\CampaignRepository<\/a>"],[83.09859154929578,10,"<a href=\"Services\/CampaignService.php.html#28\">App\\Modules\\Marketing\\Campaign\\Services\\CampaignService<\/a>"],[0,1,"<a href=\"Validators\/CampaignShortLinkUpdateValidator.php.html#8\">App\\Modules\\Marketing\\Campaign\\Validators\\CampaignShortLinkUpdateValidator<\/a>"],[0,1,"<a href=\"Validators\/CampaignShortLinkValidator.php.html#8\">App\\Modules\\Marketing\\Campaign\\Validators\\CampaignShortLinkValidator<\/a>"],[0,1,"<a href=\"Validators\/CampaignValidator.php.html#7\">App\\Modules\\Marketing\\Campaign\\Validators\\CampaignValidator<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[0,1,"<a href=\"DTOs\/CampaignData.php.html#28\">App\\Modules\\Marketing\\Campaign\\DTOs\\CampaignData::__construct<\/a>"],[0,2,"<a href=\"Entities\/Campaign.php.html#69\">App\\Modules\\Marketing\\Campaign\\Entities\\Campaign::isActivate<\/a>"],[100,1,"<a href=\"Entities\/Campaign.php.html#76\">App\\Modules\\Marketing\\Campaign\\Entities\\Campaign::coupons<\/a>"],[0,1,"<a href=\"Entities\/Campaign.php.html#81\">App\\Modules\\Marketing\\Campaign\\Entities\\Campaign::findPrimaryCoupon<\/a>"],[0,1,"<a href=\"Entities\/Campaign.php.html#89\">App\\Modules\\Marketing\\Campaign\\Entities\\Campaign::shortLinks<\/a>"],[0,1,"<a href=\"Entities\/Campaign.php.html#94\">App\\Modules\\Marketing\\Campaign\\Entities\\Campaign::utmLogs<\/a>"],[0,1,"<a href=\"Events\/CampaignUpdated.php.html#11\">App\\Modules\\Marketing\\Campaign\\Events\\CampaignUpdated::__construct<\/a>"],[0,1,"<a href=\"Events\/CampaignUpdated.php.html#15\">App\\Modules\\Marketing\\Campaign\\Events\\CampaignUpdated::toPersian<\/a>"],[0,1,"<a href=\"Events\/CampaignUpdated.php.html#20\">App\\Modules\\Marketing\\Campaign\\Events\\CampaignUpdated::entityVarName<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/CampaignController.php.html#25\">App\\Modules\\Marketing\\Campaign\\Http\\Controllers\\API\\CampaignController::primaryCampaign<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/CampaignController.php.html#15\">App\\Modules\\Marketing\\Campaign\\Http\\Controllers\\API\\V3\\Admin\\CampaignController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/CampaignController.php.html#52\">App\\Modules\\Marketing\\Campaign\\Http\\Controllers\\API\\V3\\Admin\\CampaignController::store<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/CampaignController.php.html#59\">App\\Modules\\Marketing\\Campaign\\Http\\Controllers\\API\\V3\\Admin\\CampaignController::update<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/CampaignController.php.html#66\">App\\Modules\\Marketing\\Campaign\\Http\\Controllers\\API\\V3\\Admin\\CampaignController::delete<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/CampaignController.php.html#73\">App\\Modules\\Marketing\\Campaign\\Http\\Controllers\\API\\V3\\Admin\\CampaignController::shortLinks<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/CampaignController.php.html#14\">App\\Modules\\Marketing\\Campaign\\Http\\Controllers\\API\\V3\\Client\\CampaignController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/CampaignController.php.html#46\">App\\Modules\\Marketing\\Campaign\\Http\\Controllers\\API\\V3\\Client\\CampaignController::store<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/CampaignController.php.html#53\">App\\Modules\\Marketing\\Campaign\\Http\\Controllers\\API\\V3\\Client\\CampaignController::update<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/CampaignController.php.html#60\">App\\Modules\\Marketing\\Campaign\\Http\\Controllers\\API\\V3\\Client\\CampaignController::delete<\/a>"],[0,1,"<a href=\"Http\/Controllers\/CampaignController.php.html#39\">App\\Modules\\Marketing\\Campaign\\Http\\Controllers\\CampaignController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/CampaignController.php.html#46\">App\\Modules\\Marketing\\Campaign\\Http\\Controllers\\CampaignController::list<\/a>"],[0,1,"<a href=\"Http\/Controllers\/CampaignController.php.html#61\">App\\Modules\\Marketing\\Campaign\\Http\\Controllers\\CampaignController::add<\/a>"],[0,1,"<a href=\"Http\/Controllers\/CampaignController.php.html#71\">App\\Modules\\Marketing\\Campaign\\Http\\Controllers\\CampaignController::edit<\/a>"],[0,1,"<a href=\"Http\/Controllers\/CampaignController.php.html#90\">App\\Modules\\Marketing\\Campaign\\Http\\Controllers\\CampaignController::create<\/a>"],[0,1,"<a href=\"Http\/Controllers\/CampaignController.php.html#104\">App\\Modules\\Marketing\\Campaign\\Http\\Controllers\\CampaignController::update<\/a>"],[0,1,"<a href=\"Http\/Controllers\/CampaignController.php.html#121\">App\\Modules\\Marketing\\Campaign\\Http\\Controllers\\CampaignController::delete<\/a>"],[0,1,"<a href=\"Http\/Controllers\/CampaignController.php.html#130\">App\\Modules\\Marketing\\Campaign\\Http\\Controllers\\CampaignController::toggleActive<\/a>"],[0,1,"<a href=\"Http\/Controllers\/CampaignShortLinkController.php.html#20\">App\\Modules\\Marketing\\Campaign\\Http\\Controllers\\CampaignShortLinkController::__construct<\/a>"],[0,4,"<a href=\"Http\/Controllers\/CampaignShortLinkController.php.html#24\">App\\Modules\\Marketing\\Campaign\\Http\\Controllers\\CampaignShortLinkController::store<\/a>"],[0,3,"<a href=\"Http\/Controllers\/CampaignShortLinkController.php.html#58\">App\\Modules\\Marketing\\Campaign\\Http\\Controllers\\CampaignShortLinkController::update<\/a>"],[0,1,"<a href=\"Http\/Filters\/CampaginFilter.php.html#11\">App\\Modules\\Marketing\\Campaign\\Http\\Filters\\CampaginFilter::__construct<\/a>"],[0,2,"<a href=\"Http\/Filters\/CampaginFilter.php.html#16\">App\\Modules\\Marketing\\Campaign\\Http\\Filters\\CampaginFilter::search<\/a>"],[0,1,"<a href=\"Http\/Requests\/CreateCampaignRequest.php.html#9\">App\\Modules\\Marketing\\Campaign\\Http\\Requests\\CreateCampaignRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/UpdateCampaignRequest.php.html#9\">App\\Modules\\Marketing\\Campaign\\Http\\Requests\\UpdateCampaignRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/CampaignStoreRequest.php.html#9\">App\\Modules\\Marketing\\Campaign\\Http\\Requests\\V3\\Admin\\CampaignStoreRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/CampaignUpdateRequest.php.html#9\">App\\Modules\\Marketing\\Campaign\\Http\\Requests\\V3\\Admin\\CampaignUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/CampaignStoreRequest.php.html#9\">App\\Modules\\Marketing\\Campaign\\Http\\Requests\\V3\\Client\\CampaignStoreRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/CampaignUpdateRequest.php.html#9\">App\\Modules\\Marketing\\Campaign\\Http\\Requests\\V3\\Client\\CampaignUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/CampaignTransformer.php.html#44\">App\\Modules\\Marketing\\Campaign\\Http\\Transformers\\V3\\Admin\\CampaignTransformer::includeCoupons<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/CampaignTransformer.php.html#51\">App\\Modules\\Marketing\\Campaign\\Http\\Transformers\\V3\\Admin\\CampaignTransformer::includeShortLinks<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/CampaignTransformer.php.html#58\">App\\Modules\\Marketing\\Campaign\\Http\\Transformers\\V3\\Admin\\CampaignTransformer::includeUtmLogs<\/a>"],[0,2,"<a href=\"Http\/Transformers\/V3\/Admin\/CampaignTransformer.php.html#65\">App\\Modules\\Marketing\\Campaign\\Http\\Transformers\\V3\\Admin\\CampaignTransformer::addDiscountAmount<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/CampaignTransformer.php.html#46\">App\\Modules\\Marketing\\Campaign\\Http\\Transformers\\V3\\Client\\CampaignTransformer::includeCoupons<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/CampaignTransformer.php.html#53\">App\\Modules\\Marketing\\Campaign\\Http\\Transformers\\V3\\Client\\CampaignTransformer::includeShortLinks<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/CampaignTransformer.php.html#60\">App\\Modules\\Marketing\\Campaign\\Http\\Transformers\\V3\\Client\\CampaignTransformer::includeUtmLogs<\/a>"],[0,1,"<a href=\"Listeners\/UpdateCampaignShortLinks.php.html#14\">App\\Modules\\Marketing\\Campaign\\Listeners\\UpdateCampaignShortLinks::__construct<\/a>"],[0,4,"<a href=\"Listeners\/UpdateCampaignShortLinks.php.html#18\">App\\Modules\\Marketing\\Campaign\\Listeners\\UpdateCampaignShortLinks::handle<\/a>"],[0,1,"<a href=\"Mappers\/CampaignMapper.php.html#27\">App\\Modules\\Marketing\\Campaign\\Mappers\\CampaignMapper::entityMap<\/a>"],[0,1,"<a href=\"Mappers\/CampaignMapper.php.html#41\">App\\Modules\\Marketing\\Campaign\\Mappers\\CampaignMapper::requestMap<\/a>"],[0,1,"<a href=\"Repositories\/CampaignRepository.php.html#23\">App\\Modules\\Marketing\\Campaign\\Repositories\\CampaignRepository::model<\/a>"],[0,1,"<a href=\"Repositories\/CampaignRepository.php.html#28\">App\\Modules\\Marketing\\Campaign\\Repositories\\CampaignRepository::getShortLinks<\/a>"],[0,1,"<a href=\"Repositories\/CampaignRepository.php.html#58\">App\\Modules\\Marketing\\Campaign\\Repositories\\CampaignRepository::prepareShortLink<\/a>"],[86.66666666666667,4,"<a href=\"Services\/CampaignService.php.html#30\">App\\Modules\\Marketing\\Campaign\\Services\\CampaignService::lazyLoadCampaign<\/a>"],[0,1,"<a href=\"Services\/CampaignService.php.html#57\">App\\Modules\\Marketing\\Campaign\\Services\\CampaignService::getCampaignBanner<\/a>"],[100,1,"<a href=\"Services\/CampaignService.php.html#62\">App\\Modules\\Marketing\\Campaign\\Services\\CampaignService::getCommonCampaignQuery<\/a>"],[100,1,"<a href=\"Services\/CampaignService.php.html#98\">App\\Modules\\Marketing\\Campaign\\Services\\CampaignService::getPrimaryCampaignForEntities<\/a>"],[100,1,"<a href=\"Services\/CampaignService.php.html#114\">App\\Modules\\Marketing\\Campaign\\Services\\CampaignService::getGlobalPrimaryCampaigns<\/a>"],[0,2,"<a href=\"Services\/CampaignService.php.html#122\">App\\Modules\\Marketing\\Campaign\\Services\\CampaignService::getPrimaryCampaignForBanner<\/a>"],[0,1,"<a href=\"Validators\/CampaignShortLinkUpdateValidator.php.html#10\">App\\Modules\\Marketing\\Campaign\\Validators\\CampaignShortLinkUpdateValidator::rules<\/a>"],[0,1,"<a href=\"Validators\/CampaignShortLinkValidator.php.html#10\">App\\Modules\\Marketing\\Campaign\\Validators\\CampaignShortLinkValidator::rules<\/a>"],[0,1,"<a href=\"Validators\/CampaignValidator.php.html#9\">App\\Modules\\Marketing\\Campaign\\Validators\\CampaignValidator::rules<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>

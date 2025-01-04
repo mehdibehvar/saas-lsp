@@ -1,4 +1,6 @@
 import JustValidate from 'just-validate';
+import { createApp } from 'vue';
+
 
 $(function () {
   let forms = $('form[data-jsc=ajax-form]');
@@ -59,3 +61,21 @@ $(function () {
     }
   });
 });
+$(function(){
+  let mountedFlag = false;
+  const mountApp = (id) => {
+    const vueAppContainer = document.getElementById('second-app');
+    const secondApp = createApp(Invoice,{id:id});
+   console.log(mountedFlag);
+   
+    if(mountedFlag===false){
+      console.log(vueAppContainer);
+      secondApp.mount(vueAppContainer);
+      mountedFlag = true;
+    }
+  };
+  const invoicetab = $('#invoice-tab');
+  const invoicetabcontent = $('#invoice-tab-content');
+  invoicetab.on('click',()=> mountApp("123"));
+})
+

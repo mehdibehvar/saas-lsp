@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/app/Core/RelatedEntity</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../../_css/bootstrap.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../_css/nv.d3.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../_css/style.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../../index.html">/var/www/app</a></li>
+         <li class="breadcrumb-item"><a href="../index.html">Core</a></li>
+         <li class="breadcrumb-item"><a href="index.html">RelatedEntity</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Entities/RelatedEntity.php.html#18">App\Core\RelatedEntity\Entities\RelatedEntity</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Exceptions/Business/RelatedEntityApplicationException.php.html#7">App\Core\RelatedEntity\Exceptions\Business\RelatedEntityApplicationException</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/RelatedEntityController.php.html#10">App\Core\RelatedEntity\Http\Controllers\API\RelatedEntityController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/RelatedEntityController.php.html#12">App\Core\RelatedEntity\Http\Controllers\API\V3\Admin\RelatedEntityController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/RelatedEntityController.php.html#12">App\Core\RelatedEntity\Http\Controllers\API\V3\Client\RelatedEntityController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/RelatedEntityStoreRequest.php.html#7">App\Core\RelatedEntity\Http\Requests\V3\Admin\RelatedEntityStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/RelatedEntityUpdateRequest.php.html#7">App\Core\RelatedEntity\Http\Requests\V3\Admin\RelatedEntityUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/RelatedEntityStoreRequest.php.html#7">App\Core\RelatedEntity\Http\Requests\V3\Client\RelatedEntityStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/RelatedEntityUpdateRequest.php.html#7">App\Core\RelatedEntity\Http\Requests\V3\Client\RelatedEntityUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Jobs/FindPostRelatedEntitiesJob.php.html#14">App\Core\RelatedEntity\Jobs\FindPostRelatedEntitiesJob</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/RelatedEntityRepository.php.html#8">App\Core\RelatedEntity\Repositories\RelatedEntityRepository</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/RelatedEntitiesService.php.html#13">App\Core\RelatedEntity\Services\RelatedEntitiesService</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/API/CreateRelatedEntityValidator.php.html#7">App\Core\RelatedEntity\Validators\API\CreateRelatedEntityValidator</a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Entities/RelatedEntity.php.html#18">App\Core\RelatedEntity\Entities\RelatedEntity</a></td><td class="text-right">72</td></tr>
+       <tr><td><a href="Http/Controllers/API/RelatedEntityController.php.html#10">App\Core\RelatedEntity\Http\Controllers\API\RelatedEntityController</a></td><td class="text-right">72</td></tr>
+       <tr><td><a href="Services/RelatedEntitiesService.php.html#13">App\Core\RelatedEntity\Services\RelatedEntitiesService</a></td><td class="text-right">72</td></tr>
+       <tr><td><a href="Jobs/FindPostRelatedEntitiesJob.php.html#14">App\Core\RelatedEntity\Jobs\FindPostRelatedEntitiesJob</a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Validators/API/CreateRelatedEntityValidator.php.html#7">App\Core\RelatedEntity\Validators\API\CreateRelatedEntityValidator</a></td><td class="text-right">12</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Entities/RelatedEntity.php.html#28"><abbr title="App\Core\RelatedEntity\Entities\RelatedEntity::new">new</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/RelatedEntity.php.html#57"><abbr title="App\Core\RelatedEntity\Entities\RelatedEntity::findByEntityTypeAndEntityId">findByEntityTypeAndEntityId</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/RelatedEntity.php.html#62"><abbr title="App\Core\RelatedEntity\Entities\RelatedEntity::updateRelatedEntity">updateRelatedEntity</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/RelatedEntity.php.html#77"><abbr title="App\Core\RelatedEntity\Entities\RelatedEntity::getRelatedEntitiesObjectsAttribute">getRelatedEntitiesObjectsAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Exceptions/Business/RelatedEntityApplicationException.php.html#11"><abbr title="App\Core\RelatedEntity\Exceptions\Business\RelatedEntityApplicationException::entityTypeDoesNotExists">entityTypeDoesNotExists</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/RelatedEntityController.php.html#12"><abbr title="App\Core\RelatedEntity\Http\Controllers\API\RelatedEntityController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/RelatedEntityController.php.html#34"><abbr title="App\Core\RelatedEntity\Http\Controllers\API\RelatedEntityController::find">find</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/RelatedEntityController.php.html#14"><abbr title="App\Core\RelatedEntity\Http\Controllers\API\V3\Admin\RelatedEntityController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/RelatedEntityController.php.html#46"><abbr title="App\Core\RelatedEntity\Http\Controllers\API\V3\Admin\RelatedEntityController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/RelatedEntityController.php.html#53"><abbr title="App\Core\RelatedEntity\Http\Controllers\API\V3\Admin\RelatedEntityController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/RelatedEntityController.php.html#60"><abbr title="App\Core\RelatedEntity\Http\Controllers\API\V3\Admin\RelatedEntityController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/RelatedEntityController.php.html#14"><abbr title="App\Core\RelatedEntity\Http\Controllers\API\V3\Client\RelatedEntityController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/RelatedEntityController.php.html#46"><abbr title="App\Core\RelatedEntity\Http\Controllers\API\V3\Client\RelatedEntityController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/RelatedEntityController.php.html#53"><abbr title="App\Core\RelatedEntity\Http\Controllers\API\V3\Client\RelatedEntityController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/RelatedEntityController.php.html#60"><abbr title="App\Core\RelatedEntity\Http\Controllers\API\V3\Client\RelatedEntityController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/RelatedEntityStoreRequest.php.html#9"><abbr title="App\Core\RelatedEntity\Http\Requests\V3\Admin\RelatedEntityStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/RelatedEntityUpdateRequest.php.html#9"><abbr title="App\Core\RelatedEntity\Http\Requests\V3\Admin\RelatedEntityUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/RelatedEntityStoreRequest.php.html#9"><abbr title="App\Core\RelatedEntity\Http\Requests\V3\Client\RelatedEntityStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/RelatedEntityUpdateRequest.php.html#9"><abbr title="App\Core\RelatedEntity\Http\Requests\V3\Client\RelatedEntityUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Jobs/FindPostRelatedEntitiesJob.php.html#18"><abbr title="App\Core\RelatedEntity\Jobs\FindPostRelatedEntitiesJob::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Jobs/FindPostRelatedEntitiesJob.php.html#26"><abbr title="App\Core\RelatedEntity\Jobs\FindPostRelatedEntitiesJob::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/RelatedEntityRepository.php.html#16"><abbr title="App\Core\RelatedEntity\Repositories\RelatedEntityRepository::model">model</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/RelatedEntitiesService.php.html#15"><abbr title="App\Core\RelatedEntity\Services\RelatedEntitiesService::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/RelatedEntitiesService.php.html#32"><abbr title="App\Core\RelatedEntity\Services\RelatedEntitiesService::findPostRelatedEntities">findPostRelatedEntities</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/RelatedEntitiesService.php.html#37"><abbr title="App\Core\RelatedEntity\Services\RelatedEntitiesService::getRelatedEntities">getRelatedEntities</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/RelatedEntitiesService.php.html#45"><abbr title="App\Core\RelatedEntity\Services\RelatedEntitiesService::getEntityType">getEntityType</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/RelatedEntitiesService.php.html#52"><abbr title="App\Core\RelatedEntity\Services\RelatedEntitiesService::getRelatedContentsUpdateFrequencyNumberFromSetting">getRelatedContentsUpdateFrequencyNumberFromSetting</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/API/CreateRelatedEntityValidator.php.html#9"><abbr title="App\Core\RelatedEntity\Validators\API\CreateRelatedEntityValidator::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/API/CreateRelatedEntityValidator.php.html#19"><abbr title="App\Core\RelatedEntity\Validators\API\CreateRelatedEntityValidator::hasCustomError">hasCustomError</abbr></a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Http/Controllers/API/RelatedEntityController.php.html#12"><abbr title="App\Core\RelatedEntity\Http\Controllers\API\RelatedEntityController::store">store</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Http/Controllers/API/RelatedEntityController.php.html#34"><abbr title="App\Core\RelatedEntity\Http\Controllers\API\RelatedEntityController::find">find</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Services/RelatedEntitiesService.php.html#15"><abbr title="App\Core\RelatedEntity\Services\RelatedEntitiesService::update">update</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Entities/RelatedEntity.php.html#28"><abbr title="App\Core\RelatedEntity\Entities\RelatedEntity::new">new</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Entities/RelatedEntity.php.html#62"><abbr title="App\Core\RelatedEntity\Entities\RelatedEntity::updateRelatedEntity">updateRelatedEntity</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Entities/RelatedEntity.php.html#77"><abbr title="App\Core\RelatedEntity\Entities\RelatedEntity::getRelatedEntitiesObjectsAttribute">getRelatedEntitiesObjectsAttribute</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Jobs/FindPostRelatedEntitiesJob.php.html#26"><abbr title="App\Core\RelatedEntity\Jobs\FindPostRelatedEntitiesJob::handle">handle</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Validators/API/CreateRelatedEntityValidator.php.html#19"><abbr title="App\Core\RelatedEntity\Validators\API\CreateRelatedEntityValidator::hasCustomError">hasCustomError</abbr></a></td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 9.2.32</a> using <a href="https://secure.php.net/" target="_top">PHP 8.1.31</a> and <a href="https://phpunit.de/">PHPUnit 9.6.22</a> at Thu Jan 2 18:35:57 +0330 2025.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../../_js/jquery.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../_js/d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../_js/nv.d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([13,0,0,0,0,0,0,0,0,0,0,2], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([29,0,0,0,0,0,0,0,0,0,0,0], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[0,8,"<a href=\"Entities\/RelatedEntity.php.html#18\">App\\Core\\RelatedEntity\\Entities\\RelatedEntity<\/a>"],[0,1,"<a href=\"Exceptions\/Business\/RelatedEntityApplicationException.php.html#7\">App\\Core\\RelatedEntity\\Exceptions\\Business\\RelatedEntityApplicationException<\/a>"],[0,8,"<a href=\"Http\/Controllers\/API\/RelatedEntityController.php.html#10\">App\\Core\\RelatedEntity\\Http\\Controllers\\API\\RelatedEntityController<\/a>"],[0,4,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/RelatedEntityController.php.html#12\">App\\Core\\RelatedEntity\\Http\\Controllers\\API\\V3\\Admin\\RelatedEntityController<\/a>"],[0,4,"<a href=\"Http\/Controllers\/API\/V3\/Client\/RelatedEntityController.php.html#12\">App\\Core\\RelatedEntity\\Http\\Controllers\\API\\V3\\Client\\RelatedEntityController<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/RelatedEntityStoreRequest.php.html#7\">App\\Core\\RelatedEntity\\Http\\Requests\\V3\\Admin\\RelatedEntityStoreRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/RelatedEntityUpdateRequest.php.html#7\">App\\Core\\RelatedEntity\\Http\\Requests\\V3\\Admin\\RelatedEntityUpdateRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/RelatedEntityStoreRequest.php.html#7\">App\\Core\\RelatedEntity\\Http\\Requests\\V3\\Client\\RelatedEntityStoreRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/RelatedEntityUpdateRequest.php.html#7\">App\\Core\\RelatedEntity\\Http\\Requests\\V3\\Client\\RelatedEntityUpdateRequest<\/a>"],[100,0,"<a href=\"Http\/Transformers\/V3\/Admin\/RelatedEntityTransformer.php.html#10\">App\\Core\\RelatedEntity\\Http\\Transformers\\V3\\Admin\\RelatedEntityTransformer<\/a>"],[100,0,"<a href=\"Http\/Transformers\/V3\/Client\/RelatedEntityTransformer.php.html#10\">App\\Core\\RelatedEntity\\Http\\Transformers\\V3\\Client\\RelatedEntityTransformer<\/a>"],[0,3,"<a href=\"Jobs\/FindPostRelatedEntitiesJob.php.html#14\">App\\Core\\RelatedEntity\\Jobs\\FindPostRelatedEntitiesJob<\/a>"],[0,1,"<a href=\"Repositories\/RelatedEntityRepository.php.html#8\">App\\Core\\RelatedEntity\\Repositories\\RelatedEntityRepository<\/a>"],[0,8,"<a href=\"Services\/RelatedEntitiesService.php.html#13\">App\\Core\\RelatedEntity\\Services\\RelatedEntitiesService<\/a>"],[0,3,"<a href=\"Validators\/API\/CreateRelatedEntityValidator.php.html#7\">App\\Core\\RelatedEntity\\Validators\\API\\CreateRelatedEntityValidator<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[0,3,"<a href=\"Entities\/RelatedEntity.php.html#28\">App\\Core\\RelatedEntity\\Entities\\RelatedEntity::new<\/a>"],[0,1,"<a href=\"Entities\/RelatedEntity.php.html#57\">App\\Core\\RelatedEntity\\Entities\\RelatedEntity::findByEntityTypeAndEntityId<\/a>"],[0,2,"<a href=\"Entities\/RelatedEntity.php.html#62\">App\\Core\\RelatedEntity\\Entities\\RelatedEntity::updateRelatedEntity<\/a>"],[0,2,"<a href=\"Entities\/RelatedEntity.php.html#77\">App\\Core\\RelatedEntity\\Entities\\RelatedEntity::getRelatedEntitiesObjectsAttribute<\/a>"],[0,1,"<a href=\"Exceptions\/Business\/RelatedEntityApplicationException.php.html#11\">App\\Core\\RelatedEntity\\Exceptions\\Business\\RelatedEntityApplicationException::entityTypeDoesNotExists<\/a>"],[0,4,"<a href=\"Http\/Controllers\/API\/RelatedEntityController.php.html#12\">App\\Core\\RelatedEntity\\Http\\Controllers\\API\\RelatedEntityController::store<\/a>"],[0,4,"<a href=\"Http\/Controllers\/API\/RelatedEntityController.php.html#34\">App\\Core\\RelatedEntity\\Http\\Controllers\\API\\RelatedEntityController::find<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/RelatedEntityController.php.html#14\">App\\Core\\RelatedEntity\\Http\\Controllers\\API\\V3\\Admin\\RelatedEntityController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/RelatedEntityController.php.html#46\">App\\Core\\RelatedEntity\\Http\\Controllers\\API\\V3\\Admin\\RelatedEntityController::store<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/RelatedEntityController.php.html#53\">App\\Core\\RelatedEntity\\Http\\Controllers\\API\\V3\\Admin\\RelatedEntityController::update<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/RelatedEntityController.php.html#60\">App\\Core\\RelatedEntity\\Http\\Controllers\\API\\V3\\Admin\\RelatedEntityController::delete<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/RelatedEntityController.php.html#14\">App\\Core\\RelatedEntity\\Http\\Controllers\\API\\V3\\Client\\RelatedEntityController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/RelatedEntityController.php.html#46\">App\\Core\\RelatedEntity\\Http\\Controllers\\API\\V3\\Client\\RelatedEntityController::store<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/RelatedEntityController.php.html#53\">App\\Core\\RelatedEntity\\Http\\Controllers\\API\\V3\\Client\\RelatedEntityController::update<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/RelatedEntityController.php.html#60\">App\\Core\\RelatedEntity\\Http\\Controllers\\API\\V3\\Client\\RelatedEntityController::delete<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/RelatedEntityStoreRequest.php.html#9\">App\\Core\\RelatedEntity\\Http\\Requests\\V3\\Admin\\RelatedEntityStoreRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/RelatedEntityUpdateRequest.php.html#9\">App\\Core\\RelatedEntity\\Http\\Requests\\V3\\Admin\\RelatedEntityUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/RelatedEntityStoreRequest.php.html#9\">App\\Core\\RelatedEntity\\Http\\Requests\\V3\\Client\\RelatedEntityStoreRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/RelatedEntityUpdateRequest.php.html#9\">App\\Core\\RelatedEntity\\Http\\Requests\\V3\\Client\\RelatedEntityUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Jobs\/FindPostRelatedEntitiesJob.php.html#18\">App\\Core\\RelatedEntity\\Jobs\\FindPostRelatedEntitiesJob::__construct<\/a>"],[0,2,"<a href=\"Jobs\/FindPostRelatedEntitiesJob.php.html#26\">App\\Core\\RelatedEntity\\Jobs\\FindPostRelatedEntitiesJob::handle<\/a>"],[0,1,"<a href=\"Repositories\/RelatedEntityRepository.php.html#16\">App\\Core\\RelatedEntity\\Repositories\\RelatedEntityRepository::model<\/a>"],[0,4,"<a href=\"Services\/RelatedEntitiesService.php.html#15\">App\\Core\\RelatedEntity\\Services\\RelatedEntitiesService::update<\/a>"],[0,1,"<a href=\"Services\/RelatedEntitiesService.php.html#32\">App\\Core\\RelatedEntity\\Services\\RelatedEntitiesService::findPostRelatedEntities<\/a>"],[0,1,"<a href=\"Services\/RelatedEntitiesService.php.html#37\">App\\Core\\RelatedEntity\\Services\\RelatedEntitiesService::getRelatedEntities<\/a>"],[0,1,"<a href=\"Services\/RelatedEntitiesService.php.html#45\">App\\Core\\RelatedEntity\\Services\\RelatedEntitiesService::getEntityType<\/a>"],[0,1,"<a href=\"Services\/RelatedEntitiesService.php.html#52\">App\\Core\\RelatedEntity\\Services\\RelatedEntitiesService::getRelatedContentsUpdateFrequencyNumberFromSetting<\/a>"],[0,1,"<a href=\"Validators\/API\/CreateRelatedEntityValidator.php.html#9\">App\\Core\\RelatedEntity\\Validators\\API\\CreateRelatedEntityValidator::rules<\/a>"],[0,2,"<a href=\"Validators\/API\/CreateRelatedEntityValidator.php.html#19\">App\\Core\\RelatedEntity\\Validators\\API\\CreateRelatedEntityValidator::hasCustomError<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>

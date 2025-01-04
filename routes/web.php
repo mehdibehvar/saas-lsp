@@ -16,6 +16,8 @@ declare(strict_types = 1);
  */
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Http\Middleware\Authenticate;
+use App\Http\Middleware\SpatieAuthorize;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -87,3 +89,40 @@ Route::get('/crm-manual-task-distribution', static function () {
 });
 
 Route::view('/ui/monitoring', 'ui.monitoring.index')->name('ui.monitoring');
+
+Route::middleware([Authenticate::class, SpatieAuthorize::class])
+    ->prefix('phpunit-reports')
+    ->group(function () {
+        Route::get('', function () {
+            $filePath = base_path('resources/views/phpunit-reports/index.html');
+
+            if (file_exists($filePath)) {
+                return response()->file($filePath);
+            }
+
+            abort(404);
+        });
+
+        Route::get('{path}/{filename?}', function ($path, $filename = null) {
+            if (null === $filename) {
+                $filePath = base_path("resources/views/phpunit-reports/{$path}");
+            } else {
+                $filePath = base_path("resources/views/phpunit-reports/{$path}/{$filename}");
+            }
+
+            if (file_exists($filePath)) {
+                // بررسی فرمت فایل و ارسال به صورت مناسب
+                $extension = pathinfo($filePath, PATHINFO_EXTENSION);
+
+                if ($extension == 'css') {
+                    return response()->file($filePath, ['Content-Type' => 'text/css']);
+                } elseif ($extension == 'js') {
+                    return response()->file($filePath, ['Content-Type' => 'application/javascript']);
+                }
+
+                return response()->file($filePath);
+            }
+
+            abort(404);
+        });
+    });

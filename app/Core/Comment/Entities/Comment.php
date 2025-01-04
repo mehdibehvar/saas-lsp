@@ -19,6 +19,7 @@ namespace App\Core\Comment\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Comment\Database\Factories\CommentFactory;
+use App\Core\Comment\Enums\CommentStatus;
 use App\Core\General\Utilities\DateTime;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
@@ -53,7 +54,6 @@ class Comment extends BaseModel implements HasCoreMedia
         'entity_id',
         'entity_type',
         'author_id',
-        'author_id',
         'author_email',
         'author_name',
         'content',
@@ -64,6 +64,7 @@ class Comment extends BaseModel implements HasCoreMedia
     ];
 
     protected $casts = [
+        'status' => CommentStatus::class,
         'meta' => 'array',
     ];
 
