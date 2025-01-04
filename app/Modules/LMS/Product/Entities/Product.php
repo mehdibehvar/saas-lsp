@@ -667,9 +667,4 @@ class Product extends BaseModel implements HasCoreMedia
             MediaCollectionEnum::ICON_MULTIPLE_COLOR->value => MediaDefaultsEnum::LMS_PRODUCT->value,
         ];
     }
-
-    protected static function newFactory(): ProductFactory
-    {
-        return ProductFactory::new();
-    }
 }

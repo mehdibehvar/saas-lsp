@@ -60,6 +60,8 @@ class LMSServiceProvider extends ServiceProvider
             $this->moduleNameLower
         );
 
+        $this->registerFactory();
+
         $this->commands([
             ProductItemSortCommand::class,
             ProductItemUpdateDurationCommand::class,

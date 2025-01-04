@@ -21,7 +21,7 @@ use App\Criteria\RequestCriteria;
 use App\Http\Controllers\BaseClientAPIController;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentLogType;
 use App\Modules\LMS\Enrollment\Http\Transformers\V3\Client\EnrollmentTransformer;
-use App\Modules\LMS\Product\Http\Transformers\V3\Admin\ProductItemTransformer;
+use App\Modules\LMS\Product\Http\Transformers\V3\Client\ProductItemTransformer;
 use App\Modules\LMS\Product\Http\Transformers\V3\Client\ProductTransformer;
 use App\Modules\LMS\Product\Repositories\ProductRepository;
 use App\Modules\LMS\Product\Services\ProductItemLockService;
@@ -68,8 +68,6 @@ class ProductController extends BaseClientAPIController
             return $this->response->notFound();
         }
 
-        $model = CampaignService::lazyLoadCampaign(new Collection([$model]))->first();
-
         if ($model->relationLoaded('currentUserEnrollment') && $model->currentUserEnrollment) {
             $enrollment = $model->currentUserEnrollment;
             $type = EnrollmentLogType::Completed;
@@ -88,6 +86,8 @@ class ProductController extends BaseClientAPIController
             $this->transformer->pushKeyValue('resume_item', $course, $productItemTransformer);
             $this->transformer->pushKeyValue('enrollment', $enrollment, $enrollmentTransformer);
         }
+
+        $model = CampaignService::lazyLoadCampaign(new Collection([$model]))->first();
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }
