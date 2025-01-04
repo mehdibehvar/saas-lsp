@@ -24,7 +24,7 @@
                     <div class="col-md-3">
                         <label class="position-relative">
                             نام کاربر
-                            <input type="checkbox" name="columns[]" value="real_name">
+                            <input type="checkbox" name="columns[]" value="full_name">
                         </label>
                     </div>
                     <div class="col-md-3">
@@ -49,7 +49,7 @@
                 <div class="row d-flex align-items-center mt-2">
                     <div class="col-lg-6 col-12">
                         <div class="input-group">
-                            <label>حدافل درصد پیشرفت</label>
+                            <label>حداقل درصد پیشرفت</label>
                             <input type="text" name="progress_percent" value="60">
                         </div>
                     </div>
