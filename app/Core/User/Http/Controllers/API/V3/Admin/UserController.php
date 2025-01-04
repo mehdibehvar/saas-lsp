@@ -17,7 +17,6 @@ declare(strict_types=1);
 
 namespace App\Core\User\Http\Controllers\API\V3\Admin;
 
-use App\Core\Access\Enums\RoleLevel;
 use App\Core\User\Http\Requests\API\V3\Admin\UserStoreRequest;
 use App\Core\User\Http\Requests\API\V3\Admin\UserUpdateRequest;
 use App\Core\User\Http\Transformers\V3\Admin\UserTransformer;
@@ -42,9 +41,10 @@ class UserController extends BaseAdminAPIController
     public function index(Request $request): JsonResponse
     {
         $this->repository->pushCriteria(
-            new HasModulePermissionCriteria(
-                $request->get('module'),
-                RoleLevel::tryFrom((int)$request->get('role_level'))
+            criteria: new HasModulePermissionCriteria(
+                module: $request->get('module'),
+                permissionType: $request->get('permissionType'),
+                roleLevel: $request->get('role_level')
             )
         );
 
