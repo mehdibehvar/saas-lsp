@@ -5,6 +5,7 @@ import { initCampaignList } from '../../../pages/campaign-list';
 import { initPortfolio } from '../../../pages/portfolio-project-form';
 import { crmTasknitializeHandlers } from '../../../pages/crm-tasks';
 import { initializeManualPage } from '../../../pages/crm-manual-task/main';
+import {initLmsProductList} from "../../../pages/lms/lms-product-list";
 
 export const initPages = () => {
   ///crm
@@ -17,6 +18,7 @@ export const initPages = () => {
     initEditCmsPost();
   ///lms
   initializeFaculty();
+  initLmsProductList();
   ///campaign
   initCampaignList();
   ///portfolio
