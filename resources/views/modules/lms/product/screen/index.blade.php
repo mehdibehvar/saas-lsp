@@ -63,9 +63,4 @@
 @endsection
 @section('footer')
     @include('Script::arvan-player')
-    <script>
-        window.addEventListener("load", function() {
-            initializePlayerHandler('.video-screen');
-        });
-    </script>
 @endsection

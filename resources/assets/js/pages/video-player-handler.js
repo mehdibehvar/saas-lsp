@@ -3,7 +3,7 @@ export const initVideoPlayerHandler = () => {
   if (videoScreen.length === 0) {
     return;
   }
-  window.initializePlayerHandler = function (videoScreenSelector) {
+  const initializePlayerHandler = function (videoScreenSelector) {
     let videoScreen = document.querySelector(videoScreenSelector);
     if (!videoScreen) {
       console.error(
@@ -11,7 +11,6 @@ export const initVideoPlayerHandler = () => {
       );
       return;
     }
-
     const elements = [
       // Video Js
       '.vjs-big-play-button.vjs-big-play-button',
@@ -46,6 +45,7 @@ export const initVideoPlayerHandler = () => {
       const productItemId = videoScreen.dataset.productItemId;
       const csrfToken = document.querySelector('input[name="_token"]');
       const authToken = getCookie('token');
+      
       let prefixDomain = videoScreen.dataset.prefixDomain;
       if (!prefixDomain.includes('/api/')) {
         prefixDomain = prefixDomain + '/api/';
@@ -73,4 +73,5 @@ export const initVideoPlayerHandler = () => {
       return response.json();
     }
   };
+  initializePlayerHandler('.video-screen');
 };

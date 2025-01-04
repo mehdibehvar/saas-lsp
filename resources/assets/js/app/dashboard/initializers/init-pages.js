@@ -7,6 +7,7 @@ import { crmTasknitializeHandlers } from '../../../pages/crm-tasks';
 import { initializeManualPage } from '../../../pages/crm-manual-task/main';
 import { initVideoPlayerHandler } from '../../../pages/video-player-handler';
 import { initLmsProductScreen } from '../../../pages/lms-product-screen';
+import { initVideJs } from '../../../configs/videojs';
 
 export const initPages = () => {
   ///crm
@@ -21,6 +22,7 @@ export const initPages = () => {
   initializeFaculty();
   initVideoPlayerHandler();
   initLmsProductScreen();
+  initVideJs();
   ///campaign
   initCampaignList();
   ///portfolio
