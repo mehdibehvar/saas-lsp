@@ -26,12 +26,12 @@ trait WorkflowProvider
     private function provideWorkflow(
         int $stateCount = 0,
         int $taskCount = 0,
-        int $clientVariablesCount = 1,
-        array $workflowStates = []
+        int $clientVariablesCount = 0,
+        array $workflowData = []
     ): Workflow {
         $workflow = Workflow::factory()
             ->forCreator()
-            ->state($workflowStates)
+            ->state($workflowData)
             ->hasVariables(
                 $clientVariablesCount,
                 [

@@ -77,22 +77,13 @@ final class BPMSCRMToScreenWebTest extends WebTestBase
     private function provideData(WorkflowType $type): Workflow
     {
         $defaultWorkflow = $this->provideWorkflow(
-            0,
-            0,
-            0,
-            ['type' => $type, 'is_default' => true]
+            workflowData: ['type' => $type, 'is_default' => true]
         );
         $this->provideWorkflow(
-            0,
-            0,
-            0,
-            ['type' => $type]
+            workflowData: ['type' => $type]
         );
         $this->provideWorkflow(
-            0,
-            0,
-            0,
-            ['type' => WorkflowType::Task, 'is_default' => true]
+            workflowData: ['type' => WorkflowType::Task, 'is_default' => true]
         );
 
         return $defaultWorkflow;
