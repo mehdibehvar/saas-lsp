@@ -6,8 +6,10 @@ use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Cart\DTOs\CartItemDTO;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
+use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Enums\CartType;
 use App\Modules\SalesFlow\Cart\Events\AddedItemToCart;
+use App\Modules\SalesFlow\Cart\Repositories\CartRepository;
 use App\Modules\SalesFlow\Cart\Utilities\CartItemPriceUtility;
 use App\Modules\SalesFlow\Receivable\Mappers\ProformaMapper;
 use App\Modules\SalesFlow\Receivable\Services\Proforma\CreateProforma;
@@ -68,5 +70,41 @@ class CartService
         event(new AddedItemToCart($data->cart, $cartItem, $data->cart->user));
 
         return $cartItem;
+    }
+
+    public function cancel(User $user, array $types, array $statuses): void
+    {
+        resolve(CartRepository::class)
+            ->where('user_id', $user->id)
+            ->whereIn('type', $types)
+            ->whereIn('status', $statuses)
+            ->updateAll([
+                'status' => CartStatus::CANCELED
+            ]);
+    }
+
+    public function cancelCartsWithSameItems(Cart $cart, array $types, array $statuses): void
+    {
+        resolve(CartRepository::class)
+            ->where('user_id', $cart->user_id)
+            ->where('id', '!=', $cart->id)
+            ->whereIn('type', $types)
+            ->whereIn('status', $statuses)
+            ->whereHas('items', function ($query) use ($cart) {
+                $itemsConditions = $cart->items->map(fn($item) => [
+                    'entity_type' => $item->entity_type,
+                    'entity_id' => $item->entity_id,
+                ])->toArray();
+
+                $query->where(function ($query) use ($itemsConditions) {
+                    foreach ($itemsConditions as $condition) {
+                        $query->orWhere($condition);
+                    }
+                });
+
+            })
+            ->updateAll([
+                'status' => CartStatus::CANCELED
+            ]);
     }
 }

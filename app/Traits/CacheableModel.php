@@ -82,7 +82,11 @@ trait CacheableModel
                 return;
             }
             $cache = $model->{$model->cacheFieldName} ?? [];
-            if (array_diff_key($model::$cacheKey, $cache) || array_diff_key($cache, $model::$cacheKey)) {
+            if (
+                empty(array_filter($cache)) ||
+                array_diff_key($model::$cacheKey, $cache) ||
+                array_diff_key($cache, $model::$cacheKey)
+            ) {
                 HandleModelCacheKeyJob::dispatch($model);
             }
         });

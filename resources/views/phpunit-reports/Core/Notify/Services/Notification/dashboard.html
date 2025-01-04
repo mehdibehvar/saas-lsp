@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/app/Core/Notify/Services/Notification</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../../../../_css/bootstrap.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../../_css/nv.d3.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../../_css/style.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../../../../index.html">/var/www/app</a></li>
+         <li class="breadcrumb-item"><a href="../../../index.html">Core</a></li>
+         <li class="breadcrumb-item"><a href="../../index.html">Notify</a></li>
+         <li class="breadcrumb-item"><a href="../index.html">Services</a></li>
+         <li class="breadcrumb-item"><a href="index.html">Notification</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="AnonymousNotification.php.html#26">App\Core\Notify\Services\Notification\AnonymousNotification</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Channels/EmailChannel.php.html#30">App\Core\Notify\Services\Notification\Channels\EmailChannel</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Channels/InAppChannel.php.html#28">App\Core\Notify\Services\Notification\Channels\InAppChannel</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Channels/Mailable.php.html#29">App\Core\Notify\Services\Notification\Channels\Mailable</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Channels/SMSChannel.php.html#30">App\Core\Notify\Services\Notification\Channels\SMSChannel</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Channels/TelegramChannel.php.html#31">App\Core\Notify\Services\Notification\Channels\TelegramChannel</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/NotificationScanner.php.html#30">App\Core\Notify\Services\Notification\Commands\NotificationScanner</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/RetryFailedNotification.php.html#30">App\Core\Notify\Services\Notification\Commands\RetryFailedNotification</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Contracts/BaseNotificationTemplate.php.html#27">App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Contracts/EmailTemplateAbstract.php.html#25">App\Core\Notify\Services\Notification\Contracts\EmailTemplateAbstract</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="NotificationCreator.php.html#30">App\Core\Notify\Services\Notification\NotificationCreator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="NotificationManager.php.html#27">App\Core\Notify\Services\Notification\NotificationManager</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="NotificationResender.php.html#24">App\Core\Notify\Services\Notification\NotificationResender</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="NotificationSender.php.html#26">App\Core\Notify\Services\Notification\NotificationSender</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="StatusUpdater.php.html#13">App\Core\Notify\Services\Notification\StatusUpdater</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Templates/GeneralEmailNotificationTemplate.php.html#23">App\Core\Notify\Services\Notification\Templates\GeneralEmailNotificationTemplate</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Templates/GeneralInAppNotificationTemplate.php.html#24">App\Core\Notify\Services\Notification\Templates\GeneralInAppNotificationTemplate</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Templates/GeneralSMSNotificationTemplate.php.html#24">App\Core\Notify\Services\Notification\Templates\GeneralSMSNotificationTemplate</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Templates/GeneralTelegramNotificationTemplate.php.html#24">App\Core\Notify\Services\Notification\Templates\GeneralTelegramNotificationTemplate</a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Contracts/BaseNotificationTemplate.php.html#27">App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate</a></td><td class="text-right">420</td></tr>
+       <tr><td><a href="Channels/SMSChannel.php.html#30">App\Core\Notify\Services\Notification\Channels\SMSChannel</a></td><td class="text-right">182</td></tr>
+       <tr><td><a href="Contracts/EmailTemplateAbstract.php.html#25">App\Core\Notify\Services\Notification\Contracts\EmailTemplateAbstract</a></td><td class="text-right">56</td></tr>
+       <tr><td><a href="NotificationCreator.php.html#30">App\Core\Notify\Services\Notification\NotificationCreator</a></td><td class="text-right">56</td></tr>
+       <tr><td><a href="StatusUpdater.php.html#13">App\Core\Notify\Services\Notification\StatusUpdater</a></td><td class="text-right">56</td></tr>
+       <tr><td><a href="Channels/InAppChannel.php.html#28">App\Core\Notify\Services\Notification\Channels\InAppChannel</a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="Channels/EmailChannel.php.html#30">App\Core\Notify\Services\Notification\Channels\EmailChannel</a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Channels/TelegramChannel.php.html#31">App\Core\Notify\Services\Notification\Channels\TelegramChannel</a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="AnonymousNotification.php.html#26">App\Core\Notify\Services\Notification\AnonymousNotification</a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="NotificationResender.php.html#24">App\Core\Notify\Services\Notification\NotificationResender</a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Commands/NotificationScanner.php.html#30">App\Core\Notify\Services\Notification\Commands\NotificationScanner</a></td><td class="text-right">12</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="AnonymousNotification.php.html#28"><abbr title="App\Core\Notify\Services\Notification\AnonymousNotification::send">send</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AnonymousNotification.php.html#33"><abbr title="App\Core\Notify\Services\Notification\AnonymousNotification::sendNow">sendNow</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Channels/EmailChannel.php.html#35"><abbr title="App\Core\Notify\Services\Notification\Channels\EmailChannel::send">send</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Channels/EmailChannel.php.html#57"><abbr title="App\Core\Notify\Services\Notification\Channels\EmailChannel::sendEmail">sendEmail</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Channels/InAppChannel.php.html#30"><abbr title="App\Core\Notify\Services\Notification\Channels\InAppChannel::send">send</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Channels/InAppChannel.php.html#44"><abbr title="App\Core\Notify\Services\Notification\Channels\InAppChannel::sendInApp">sendInApp</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Channels/Mailable.php.html#37"><abbr title="App\Core\Notify\Services\Notification\Channels\Mailable::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Channels/Mailable.php.html#42"><abbr title="App\Core\Notify\Services\Notification\Channels\Mailable::build">build</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Channels/Mailable.php.html#46"><abbr title="App\Core\Notify\Services\Notification\Channels\Mailable::envelope">envelope</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Channels/Mailable.php.html#57"><abbr title="App\Core\Notify\Services\Notification\Channels\Mailable::content">content</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Channels/Mailable.php.html#76"><abbr title="App\Core\Notify\Services\Notification\Channels\Mailable::attachments">attachments</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Channels/SMSChannel.php.html#34"><abbr title="App\Core\Notify\Services\Notification\Channels\SMSChannel::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Channels/SMSChannel.php.html#39"><abbr title="App\Core\Notify\Services\Notification\Channels\SMSChannel::send">send</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Channels/SMSChannel.php.html#48"><abbr title="App\Core\Notify\Services\Notification\Channels\SMSChannel::sendSMS">sendSMS</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Channels/SMSChannel.php.html#70"><abbr title="App\Core\Notify\Services\Notification\Channels\SMSChannel::sendForLocalTemplate">sendForLocalTemplate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Channels/SMSChannel.php.html#77"><abbr title="App\Core\Notify\Services\Notification\Channels\SMSChannel::sendForOnlineTemplate">sendForOnlineTemplate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Channels/SMSChannel.php.html#95"><abbr title="App\Core\Notify\Services\Notification\Channels\SMSChannel::convertSpacesToDash">convertSpacesToDash</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Channels/SMSChannel.php.html#104"><abbr title="App\Core\Notify\Services\Notification\Channels\SMSChannel::getMobile">getMobile</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Channels/TelegramChannel.php.html#33"><abbr title="App\Core\Notify\Services\Notification\Channels\TelegramChannel::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Channels/TelegramChannel.php.html#41"><abbr title="App\Core\Notify\Services\Notification\Channels\TelegramChannel::send">send</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Channels/TelegramChannel.php.html#61"><abbr title="App\Core\Notify\Services\Notification\Channels\TelegramChannel::sendTelegram">sendTelegram</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/NotificationScanner.php.html#38"><abbr title="App\Core\Notify\Services\Notification\Commands\NotificationScanner::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/NotificationScanner.php.html#45"><abbr title="App\Core\Notify\Services\Notification\Commands\NotificationScanner::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/RetryFailedNotification.php.html#38"><abbr title="App\Core\Notify\Services\Notification\Commands\RetryFailedNotification::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/RetryFailedNotification.php.html#50"><abbr title="App\Core\Notify\Services\Notification\Commands\RetryFailedNotification::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Contracts/BaseNotificationTemplate.php.html#41"><abbr title="App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate::addMessage">addMessage</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Contracts/BaseNotificationTemplate.php.html#48"><abbr title="App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate::getName">getName</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Contracts/BaseNotificationTemplate.php.html#53"><abbr title="App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate::getIdentifier">getIdentifier</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Contracts/BaseNotificationTemplate.php.html#64"><abbr title="App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate::getLanguageMessage">getLanguageMessage</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Contracts/BaseNotificationTemplate.php.html#77"><abbr title="App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate::getLastTryTimeInHour">getLastTryTimeInHour</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Contracts/BaseNotificationTemplate.php.html#82"><abbr title="App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate::getMaxTryCount">getMaxTryCount</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Contracts/BaseNotificationTemplate.php.html#87"><abbr title="App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate::getLocale">getLocale</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Contracts/BaseNotificationTemplate.php.html#100"><abbr title="App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate::parse">parse</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Contracts/BaseNotificationTemplate.php.html#124"><abbr title="App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate::protectedParse">protectedParse</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Contracts/BaseNotificationTemplate.php.html#139"><abbr title="App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate::setRecipientData">setRecipientData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Contracts/BaseNotificationTemplate.php.html#149"><abbr title="App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate::validate">validate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Contracts/EmailTemplateAbstract.php.html#33"><abbr title="App\Core\Notify\Services\Notification\Contracts\EmailTemplateAbstract::setTheme">setTheme</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Contracts/EmailTemplateAbstract.php.html#39"><abbr title="App\Core\Notify\Services\Notification\Contracts\EmailTemplateAbstract::setAttachments">setAttachments</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Contracts/EmailTemplateAbstract.php.html#46"><abbr title="App\Core\Notify\Services\Notification\Contracts\EmailTemplateAbstract::setMailSubject">setMailSubject</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Contracts/EmailTemplateAbstract.php.html#53"><abbr title="App\Core\Notify\Services\Notification\Contracts\EmailTemplateAbstract::getAttachments">getAttachments</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Contracts/EmailTemplateAbstract.php.html#63"><abbr title="App\Core\Notify\Services\Notification\Contracts\EmailTemplateAbstract::getMailSubject">getMailSubject</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Contracts/EmailTemplateAbstract.php.html#72"><abbr title="App\Core\Notify\Services\Notification\Contracts\EmailTemplateAbstract::getTheme">getTheme</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="NotificationCreator.php.html#32"><abbr title="App\Core\Notify\Services\Notification\NotificationCreator::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="NotificationCreator.php.html#39"><abbr title="App\Core\Notify\Services\Notification\NotificationCreator::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="NotificationCreator.php.html#74"><abbr title="App\Core\Notify\Services\Notification\NotificationCreator::notificationStore">notificationStore</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="NotificationManager.php.html#29"><abbr title="App\Core\Notify\Services\Notification\NotificationManager::channel">channel</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="NotificationManager.php.html#34"><abbr title="App\Core\Notify\Services\Notification\NotificationManager::getDefaultDriver">getDefaultDriver</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="NotificationManager.php.html#39"><abbr title="App\Core\Notify\Services\Notification\NotificationManager::createSmsDriver">createSmsDriver</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="NotificationManager.php.html#44"><abbr title="App\Core\Notify\Services\Notification\NotificationManager::createInAppDriver">createInAppDriver</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="NotificationManager.php.html#49"><abbr title="App\Core\Notify\Services\Notification\NotificationManager::createEmailDriver">createEmailDriver</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="NotificationManager.php.html#54"><abbr title="App\Core\Notify\Services\Notification\NotificationManager::createTelegramDriver">createTelegramDriver</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="NotificationResender.php.html#26"><abbr title="App\Core\Notify\Services\Notification\NotificationResender::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="NotificationResender.php.html#31"><abbr title="App\Core\Notify\Services\Notification\NotificationResender::resend">resend</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="NotificationSender.php.html#28"><abbr title="App\Core\Notify\Services\Notification\NotificationSender::getFacadeAccessor">getFacadeAccessor</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="StatusUpdater.php.html#15"><abbr title="App\Core\Notify\Services\Notification\StatusUpdater::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="StatusUpdater.php.html#22"><abbr title="App\Core\Notify\Services\Notification\StatusUpdater::toQueued">toQueued</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="StatusUpdater.php.html#45"><abbr title="App\Core\Notify\Services\Notification\StatusUpdater::toSent">toSent</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="StatusUpdater.php.html#80"><abbr title="App\Core\Notify\Services\Notification\StatusUpdater::toFailed">toFailed</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="StatusUpdater.php.html#106"><abbr title="App\Core\Notify\Services\Notification\StatusUpdater::toTryingToSend">toTryingToSend</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Templates/GeneralEmailNotificationTemplate.php.html#29"><abbr title="App\Core\Notify\Services\Notification\Templates\GeneralEmailNotificationTemplate::getVars">getVars</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Templates/GeneralEmailNotificationTemplate.php.html#36"><abbr title="App\Core\Notify\Services\Notification\Templates\GeneralEmailNotificationTemplate::type">type</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Templates/GeneralEmailNotificationTemplate.php.html#41"><abbr title="App\Core\Notify\Services\Notification\Templates\GeneralEmailNotificationTemplate::getTemplate">getTemplate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Templates/GeneralEmailNotificationTemplate.php.html#46"><abbr title="App\Core\Notify\Services\Notification\Templates\GeneralEmailNotificationTemplate::parse">parse</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Templates/GeneralInAppNotificationTemplate.php.html#30"><abbr title="App\Core\Notify\Services\Notification\Templates\GeneralInAppNotificationTemplate::getVars">getVars</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Templates/GeneralInAppNotificationTemplate.php.html#37"><abbr title="App\Core\Notify\Services\Notification\Templates\GeneralInAppNotificationTemplate::type">type</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Templates/GeneralInAppNotificationTemplate.php.html#42"><abbr title="App\Core\Notify\Services\Notification\Templates\GeneralInAppNotificationTemplate::getTemplate">getTemplate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Templates/GeneralSMSNotificationTemplate.php.html#30"><abbr title="App\Core\Notify\Services\Notification\Templates\GeneralSMSNotificationTemplate::getVars">getVars</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Templates/GeneralSMSNotificationTemplate.php.html#37"><abbr title="App\Core\Notify\Services\Notification\Templates\GeneralSMSNotificationTemplate::type">type</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Templates/GeneralSMSNotificationTemplate.php.html#42"><abbr title="App\Core\Notify\Services\Notification\Templates\GeneralSMSNotificationTemplate::getTemplate">getTemplate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Templates/GeneralTelegramNotificationTemplate.php.html#30"><abbr title="App\Core\Notify\Services\Notification\Templates\GeneralTelegramNotificationTemplate::getVars">getVars</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Templates/GeneralTelegramNotificationTemplate.php.html#37"><abbr title="App\Core\Notify\Services\Notification\Templates\GeneralTelegramNotificationTemplate::type">type</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Templates/GeneralTelegramNotificationTemplate.php.html#42"><abbr title="App\Core\Notify\Services\Notification\Templates\GeneralTelegramNotificationTemplate::getTemplate">getTemplate</abbr></a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Channels/InAppChannel.php.html#30"><abbr title="App\Core\Notify\Services\Notification\Channels\InAppChannel::send">send</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Channels/EmailChannel.php.html#35"><abbr title="App\Core\Notify\Services\Notification\Channels\EmailChannel::send">send</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Contracts/BaseNotificationTemplate.php.html#64"><abbr title="App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate::getLanguageMessage">getLanguageMessage</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="AnonymousNotification.php.html#33"><abbr title="App\Core\Notify\Services\Notification\AnonymousNotification::sendNow">sendNow</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Channels/SMSChannel.php.html#77"><abbr title="App\Core\Notify\Services\Notification\Channels\SMSChannel::sendForOnlineTemplate">sendForOnlineTemplate</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Channels/SMSChannel.php.html#104"><abbr title="App\Core\Notify\Services\Notification\Channels\SMSChannel::getMobile">getMobile</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Contracts/BaseNotificationTemplate.php.html#100"><abbr title="App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate::parse">parse</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Contracts/BaseNotificationTemplate.php.html#149"><abbr title="App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate::validate">validate</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="NotificationCreator.php.html#39"><abbr title="App\Core\Notify\Services\Notification\NotificationCreator::handle">handle</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="NotificationCreator.php.html#74"><abbr title="App\Core\Notify\Services\Notification\NotificationCreator::notificationStore">notificationStore</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="NotificationResender.php.html#31"><abbr title="App\Core\Notify\Services\Notification\NotificationResender::resend">resend</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="StatusUpdater.php.html#45"><abbr title="App\Core\Notify\Services\Notification\StatusUpdater::toSent">toSent</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Channels/SMSChannel.php.html#48"><abbr title="App\Core\Notify\Services\Notification\Channels\SMSChannel::sendSMS">sendSMS</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Channels/SMSChannel.php.html#95"><abbr title="App\Core\Notify\Services\Notification\Channels\SMSChannel::convertSpacesToDash">convertSpacesToDash</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Channels/TelegramChannel.php.html#41"><abbr title="App\Core\Notify\Services\Notification\Channels\TelegramChannel::send">send</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Channels/TelegramChannel.php.html#61"><abbr title="App\Core\Notify\Services\Notification\Channels\TelegramChannel::sendTelegram">sendTelegram</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Commands/NotificationScanner.php.html#45"><abbr title="App\Core\Notify\Services\Notification\Commands\NotificationScanner::handle">handle</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Contracts/BaseNotificationTemplate.php.html#87"><abbr title="App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate::getLocale">getLocale</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Contracts/BaseNotificationTemplate.php.html#124"><abbr title="App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate::protectedParse">protectedParse</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Contracts/EmailTemplateAbstract.php.html#53"><abbr title="App\Core\Notify\Services\Notification\Contracts\EmailTemplateAbstract::getAttachments">getAttachments</abbr></a></td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 9.2.32</a> using <a href="https://secure.php.net/" target="_top">PHP 8.1.31</a> and <a href="https://phpunit.de/">PHPUnit 9.6.22</a> at Thu Jan 2 18:35:57 +0330 2025.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../../../../_js/jquery.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../../_js/d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../../_js/nv.d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([19,0,0,0,0,0,0,0,0,0,0,1], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([72,0,0,0,0,0,0,0,0,0,0,3], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[0,4,"<a href=\"AnonymousNotification.php.html#26\">App\\Core\\Notify\\Services\\Notification\\AnonymousNotification<\/a>"],[0,5,"<a href=\"Channels\/EmailChannel.php.html#30\">App\\Core\\Notify\\Services\\Notification\\Channels\\EmailChannel<\/a>"],[0,6,"<a href=\"Channels\/InAppChannel.php.html#28\">App\\Core\\Notify\\Services\\Notification\\Channels\\InAppChannel<\/a>"],[0,5,"<a href=\"Channels\/Mailable.php.html#29\">App\\Core\\Notify\\Services\\Notification\\Channels\\Mailable<\/a>"],[0,13,"<a href=\"Channels\/SMSChannel.php.html#30\">App\\Core\\Notify\\Services\\Notification\\Channels\\SMSChannel<\/a>"],[0,5,"<a href=\"Channels\/TelegramChannel.php.html#31\">App\\Core\\Notify\\Services\\Notification\\Channels\\TelegramChannel<\/a>"],[0,3,"<a href=\"Commands\/NotificationScanner.php.html#30\">App\\Core\\Notify\\Services\\Notification\\Commands\\NotificationScanner<\/a>"],[0,2,"<a href=\"Commands\/RetryFailedNotification.php.html#30\">App\\Core\\Notify\\Services\\Notification\\Commands\\RetryFailedNotification<\/a>"],[0,20,"<a href=\"Contracts\/BaseNotificationTemplate.php.html#27\">App\\Core\\Notify\\Services\\Notification\\Contracts\\BaseNotificationTemplate<\/a>"],[0,7,"<a href=\"Contracts\/EmailTemplateAbstract.php.html#25\">App\\Core\\Notify\\Services\\Notification\\Contracts\\EmailTemplateAbstract<\/a>"],[100,0,"<a href=\"Exceptions\/MissingIdentifierOnlineTemplateException.php.html#22\">App\\Core\\Notify\\Services\\Notification\\Exceptions\\MissingIdentifierOnlineTemplateException<\/a>"],[0,7,"<a href=\"NotificationCreator.php.html#30\">App\\Core\\Notify\\Services\\Notification\\NotificationCreator<\/a>"],[0,6,"<a href=\"NotificationManager.php.html#27\">App\\Core\\Notify\\Services\\Notification\\NotificationManager<\/a>"],[0,4,"<a href=\"NotificationResender.php.html#24\">App\\Core\\Notify\\Services\\Notification\\NotificationResender<\/a>"],[0,1,"<a href=\"NotificationSender.php.html#26\">App\\Core\\Notify\\Services\\Notification\\NotificationSender<\/a>"],[0,7,"<a href=\"StatusUpdater.php.html#13\">App\\Core\\Notify\\Services\\Notification\\StatusUpdater<\/a>"],[0,4,"<a href=\"Templates\/GeneralEmailNotificationTemplate.php.html#23\">App\\Core\\Notify\\Services\\Notification\\Templates\\GeneralEmailNotificationTemplate<\/a>"],[0,3,"<a href=\"Templates\/GeneralInAppNotificationTemplate.php.html#24\">App\\Core\\Notify\\Services\\Notification\\Templates\\GeneralInAppNotificationTemplate<\/a>"],[0,3,"<a href=\"Templates\/GeneralSMSNotificationTemplate.php.html#24\">App\\Core\\Notify\\Services\\Notification\\Templates\\GeneralSMSNotificationTemplate<\/a>"],[0,3,"<a href=\"Templates\/GeneralTelegramNotificationTemplate.php.html#24\">App\\Core\\Notify\\Services\\Notification\\Templates\\GeneralTelegramNotificationTemplate<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[0,1,"<a href=\"AnonymousNotification.php.html#28\">App\\Core\\Notify\\Services\\Notification\\AnonymousNotification::send<\/a>"],[0,3,"<a href=\"AnonymousNotification.php.html#33\">App\\Core\\Notify\\Services\\Notification\\AnonymousNotification::sendNow<\/a>"],[0,4,"<a href=\"Channels\/EmailChannel.php.html#35\">App\\Core\\Notify\\Services\\Notification\\Channels\\EmailChannel::send<\/a>"],[0,1,"<a href=\"Channels\/EmailChannel.php.html#57\">App\\Core\\Notify\\Services\\Notification\\Channels\\EmailChannel::sendEmail<\/a>"],[0,5,"<a href=\"Channels\/InAppChannel.php.html#30\">App\\Core\\Notify\\Services\\Notification\\Channels\\InAppChannel::send<\/a>"],[0,1,"<a href=\"Channels\/InAppChannel.php.html#44\">App\\Core\\Notify\\Services\\Notification\\Channels\\InAppChannel::sendInApp<\/a>"],[0,1,"<a href=\"Channels\/Mailable.php.html#37\">App\\Core\\Notify\\Services\\Notification\\Channels\\Mailable::__construct<\/a>"],[0,1,"<a href=\"Channels\/Mailable.php.html#42\">App\\Core\\Notify\\Services\\Notification\\Channels\\Mailable::build<\/a>"],[0,1,"<a href=\"Channels\/Mailable.php.html#46\">App\\Core\\Notify\\Services\\Notification\\Channels\\Mailable::envelope<\/a>"],[0,1,"<a href=\"Channels\/Mailable.php.html#57\">App\\Core\\Notify\\Services\\Notification\\Channels\\Mailable::content<\/a>"],[0,1,"<a href=\"Channels\/Mailable.php.html#76\">App\\Core\\Notify\\Services\\Notification\\Channels\\Mailable::attachments<\/a>"],[0,1,"<a href=\"Channels\/SMSChannel.php.html#34\">App\\Core\\Notify\\Services\\Notification\\Channels\\SMSChannel::__construct<\/a>"],[0,1,"<a href=\"Channels\/SMSChannel.php.html#39\">App\\Core\\Notify\\Services\\Notification\\Channels\\SMSChannel::send<\/a>"],[0,2,"<a href=\"Channels\/SMSChannel.php.html#48\">App\\Core\\Notify\\Services\\Notification\\Channels\\SMSChannel::sendSMS<\/a>"],[0,1,"<a href=\"Channels\/SMSChannel.php.html#70\">App\\Core\\Notify\\Services\\Notification\\Channels\\SMSChannel::sendForLocalTemplate<\/a>"],[0,3,"<a href=\"Channels\/SMSChannel.php.html#77\">App\\Core\\Notify\\Services\\Notification\\Channels\\SMSChannel::sendForOnlineTemplate<\/a>"],[0,2,"<a href=\"Channels\/SMSChannel.php.html#95\">App\\Core\\Notify\\Services\\Notification\\Channels\\SMSChannel::convertSpacesToDash<\/a>"],[0,3,"<a href=\"Channels\/SMSChannel.php.html#104\">App\\Core\\Notify\\Services\\Notification\\Channels\\SMSChannel::getMobile<\/a>"],[0,1,"<a href=\"Channels\/TelegramChannel.php.html#33\">App\\Core\\Notify\\Services\\Notification\\Channels\\TelegramChannel::__construct<\/a>"],[0,2,"<a href=\"Channels\/TelegramChannel.php.html#41\">App\\Core\\Notify\\Services\\Notification\\Channels\\TelegramChannel::send<\/a>"],[0,2,"<a href=\"Channels\/TelegramChannel.php.html#61\">App\\Core\\Notify\\Services\\Notification\\Channels\\TelegramChannel::sendTelegram<\/a>"],[0,1,"<a href=\"Commands\/NotificationScanner.php.html#38\">App\\Core\\Notify\\Services\\Notification\\Commands\\NotificationScanner::__construct<\/a>"],[0,2,"<a href=\"Commands\/NotificationScanner.php.html#45\">App\\Core\\Notify\\Services\\Notification\\Commands\\NotificationScanner::handle<\/a>"],[0,1,"<a href=\"Commands\/RetryFailedNotification.php.html#38\">App\\Core\\Notify\\Services\\Notification\\Commands\\RetryFailedNotification::__construct<\/a>"],[0,1,"<a href=\"Commands\/RetryFailedNotification.php.html#50\">App\\Core\\Notify\\Services\\Notification\\Commands\\RetryFailedNotification::handle<\/a>"],[0,1,"<a href=\"Contracts\/BaseNotificationTemplate.php.html#41\">App\\Core\\Notify\\Services\\Notification\\Contracts\\BaseNotificationTemplate::addMessage<\/a>"],[0,1,"<a href=\"Contracts\/BaseNotificationTemplate.php.html#48\">App\\Core\\Notify\\Services\\Notification\\Contracts\\BaseNotificationTemplate::getName<\/a>"],[0,1,"<a href=\"Contracts\/BaseNotificationTemplate.php.html#53\">App\\Core\\Notify\\Services\\Notification\\Contracts\\BaseNotificationTemplate::getIdentifier<\/a>"],[100,0,"<a href=\"Contracts\/BaseNotificationTemplate.php.html#58\">App\\Core\\Notify\\Services\\Notification\\Contracts\\BaseNotificationTemplate::getVars<\/a>"],[100,0,"<a href=\"Contracts\/BaseNotificationTemplate.php.html#60\">App\\Core\\Notify\\Services\\Notification\\Contracts\\BaseNotificationTemplate::type<\/a>"],[100,0,"<a href=\"Contracts\/BaseNotificationTemplate.php.html#62\">App\\Core\\Notify\\Services\\Notification\\Contracts\\BaseNotificationTemplate::getTemplate<\/a>"],[0,4,"<a href=\"Contracts\/BaseNotificationTemplate.php.html#64\">App\\Core\\Notify\\Services\\Notification\\Contracts\\BaseNotificationTemplate::getLanguageMessage<\/a>"],[0,1,"<a href=\"Contracts\/BaseNotificationTemplate.php.html#77\">App\\Core\\Notify\\Services\\Notification\\Contracts\\BaseNotificationTemplate::getLastTryTimeInHour<\/a>"],[0,1,"<a href=\"Contracts\/BaseNotificationTemplate.php.html#82\">App\\Core\\Notify\\Services\\Notification\\Contracts\\BaseNotificationTemplate::getMaxTryCount<\/a>"],[0,2,"<a href=\"Contracts\/BaseNotificationTemplate.php.html#87\">App\\Core\\Notify\\Services\\Notification\\Contracts\\BaseNotificationTemplate::getLocale<\/a>"],[0,3,"<a href=\"Contracts\/BaseNotificationTemplate.php.html#100\">App\\Core\\Notify\\Services\\Notification\\Contracts\\BaseNotificationTemplate::parse<\/a>"],[0,2,"<a href=\"Contracts\/BaseNotificationTemplate.php.html#124\">App\\Core\\Notify\\Services\\Notification\\Contracts\\BaseNotificationTemplate::protectedParse<\/a>"],[0,1,"<a href=\"Contracts\/BaseNotificationTemplate.php.html#139\">App\\Core\\Notify\\Services\\Notification\\Contracts\\BaseNotificationTemplate::setRecipientData<\/a>"],[0,3,"<a href=\"Contracts\/BaseNotificationTemplate.php.html#149\">App\\Core\\Notify\\Services\\Notification\\Contracts\\BaseNotificationTemplate::validate<\/a>"],[0,1,"<a href=\"Contracts\/EmailTemplateAbstract.php.html#33\">App\\Core\\Notify\\Services\\Notification\\Contracts\\EmailTemplateAbstract::setTheme<\/a>"],[0,1,"<a href=\"Contracts\/EmailTemplateAbstract.php.html#39\">App\\Core\\Notify\\Services\\Notification\\Contracts\\EmailTemplateAbstract::setAttachments<\/a>"],[0,1,"<a href=\"Contracts\/EmailTemplateAbstract.php.html#46\">App\\Core\\Notify\\Services\\Notification\\Contracts\\EmailTemplateAbstract::setMailSubject<\/a>"],[0,2,"<a href=\"Contracts\/EmailTemplateAbstract.php.html#53\">App\\Core\\Notify\\Services\\Notification\\Contracts\\EmailTemplateAbstract::getAttachments<\/a>"],[0,1,"<a href=\"Contracts\/EmailTemplateAbstract.php.html#63\">App\\Core\\Notify\\Services\\Notification\\Contracts\\EmailTemplateAbstract::getMailSubject<\/a>"],[0,1,"<a href=\"Contracts\/EmailTemplateAbstract.php.html#72\">App\\Core\\Notify\\Services\\Notification\\Contracts\\EmailTemplateAbstract::getTheme<\/a>"],[0,1,"<a href=\"NotificationCreator.php.html#32\">App\\Core\\Notify\\Services\\Notification\\NotificationCreator::__construct<\/a>"],[0,3,"<a href=\"NotificationCreator.php.html#39\">App\\Core\\Notify\\Services\\Notification\\NotificationCreator::handle<\/a>"],[0,3,"<a href=\"NotificationCreator.php.html#74\">App\\Core\\Notify\\Services\\Notification\\NotificationCreator::notificationStore<\/a>"],[0,1,"<a href=\"NotificationManager.php.html#29\">App\\Core\\Notify\\Services\\Notification\\NotificationManager::channel<\/a>"],[0,1,"<a href=\"NotificationManager.php.html#34\">App\\Core\\Notify\\Services\\Notification\\NotificationManager::getDefaultDriver<\/a>"],[0,1,"<a href=\"NotificationManager.php.html#39\">App\\Core\\Notify\\Services\\Notification\\NotificationManager::createSmsDriver<\/a>"],[0,1,"<a href=\"NotificationManager.php.html#44\">App\\Core\\Notify\\Services\\Notification\\NotificationManager::createInAppDriver<\/a>"],[0,1,"<a href=\"NotificationManager.php.html#49\">App\\Core\\Notify\\Services\\Notification\\NotificationManager::createEmailDriver<\/a>"],[0,1,"<a href=\"NotificationManager.php.html#54\">App\\Core\\Notify\\Services\\Notification\\NotificationManager::createTelegramDriver<\/a>"],[0,1,"<a href=\"NotificationResender.php.html#26\">App\\Core\\Notify\\Services\\Notification\\NotificationResender::__construct<\/a>"],[0,3,"<a href=\"NotificationResender.php.html#31\">App\\Core\\Notify\\Services\\Notification\\NotificationResender::resend<\/a>"],[0,1,"<a href=\"NotificationSender.php.html#28\">App\\Core\\Notify\\Services\\Notification\\NotificationSender::getFacadeAccessor<\/a>"],[0,1,"<a href=\"StatusUpdater.php.html#15\">App\\Core\\Notify\\Services\\Notification\\StatusUpdater::__construct<\/a>"],[0,1,"<a href=\"StatusUpdater.php.html#22\">App\\Core\\Notify\\Services\\Notification\\StatusUpdater::toQueued<\/a>"],[0,3,"<a href=\"StatusUpdater.php.html#45\">App\\Core\\Notify\\Services\\Notification\\StatusUpdater::toSent<\/a>"],[0,1,"<a href=\"StatusUpdater.php.html#80\">App\\Core\\Notify\\Services\\Notification\\StatusUpdater::toFailed<\/a>"],[0,1,"<a href=\"StatusUpdater.php.html#106\">App\\Core\\Notify\\Services\\Notification\\StatusUpdater::toTryingToSend<\/a>"],[0,1,"<a href=\"Templates\/GeneralEmailNotificationTemplate.php.html#29\">App\\Core\\Notify\\Services\\Notification\\Templates\\GeneralEmailNotificationTemplate::getVars<\/a>"],[0,1,"<a href=\"Templates\/GeneralEmailNotificationTemplate.php.html#36\">App\\Core\\Notify\\Services\\Notification\\Templates\\GeneralEmailNotificationTemplate::type<\/a>"],[0,1,"<a href=\"Templates\/GeneralEmailNotificationTemplate.php.html#41\">App\\Core\\Notify\\Services\\Notification\\Templates\\GeneralEmailNotificationTemplate::getTemplate<\/a>"],[0,1,"<a href=\"Templates\/GeneralEmailNotificationTemplate.php.html#46\">App\\Core\\Notify\\Services\\Notification\\Templates\\GeneralEmailNotificationTemplate::parse<\/a>"],[0,1,"<a href=\"Templates\/GeneralInAppNotificationTemplate.php.html#30\">App\\Core\\Notify\\Services\\Notification\\Templates\\GeneralInAppNotificationTemplate::getVars<\/a>"],[0,1,"<a href=\"Templates\/GeneralInAppNotificationTemplate.php.html#37\">App\\Core\\Notify\\Services\\Notification\\Templates\\GeneralInAppNotificationTemplate::type<\/a>"],[0,1,"<a href=\"Templates\/GeneralInAppNotificationTemplate.php.html#42\">App\\Core\\Notify\\Services\\Notification\\Templates\\GeneralInAppNotificationTemplate::getTemplate<\/a>"],[0,1,"<a href=\"Templates\/GeneralSMSNotificationTemplate.php.html#30\">App\\Core\\Notify\\Services\\Notification\\Templates\\GeneralSMSNotificationTemplate::getVars<\/a>"],[0,1,"<a href=\"Templates\/GeneralSMSNotificationTemplate.php.html#37\">App\\Core\\Notify\\Services\\Notification\\Templates\\GeneralSMSNotificationTemplate::type<\/a>"],[0,1,"<a href=\"Templates\/GeneralSMSNotificationTemplate.php.html#42\">App\\Core\\Notify\\Services\\Notification\\Templates\\GeneralSMSNotificationTemplate::getTemplate<\/a>"],[0,1,"<a href=\"Templates\/GeneralTelegramNotificationTemplate.php.html#30\">App\\Core\\Notify\\Services\\Notification\\Templates\\GeneralTelegramNotificationTemplate::getVars<\/a>"],[0,1,"<a href=\"Templates\/GeneralTelegramNotificationTemplate.php.html#37\">App\\Core\\Notify\\Services\\Notification\\Templates\\GeneralTelegramNotificationTemplate::type<\/a>"],[0,1,"<a href=\"Templates\/GeneralTelegramNotificationTemplate.php.html#42\">App\\Core\\Notify\\Services\\Notification\\Templates\\GeneralTelegramNotificationTemplate::getTemplate<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>

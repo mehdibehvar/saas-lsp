@@ -584,9 +584,4 @@ class ProductItem extends BaseModel implements HasCoreMedia
             MediaCollectionEnum::IMAGE->value => MediaDefaultsEnum::LMS_ITEM->value,
         ];
     }
-
-    protected static function newFactory(): ProductItemFactory
-    {
-        return ProductItemFactory::new();
-    }
 }

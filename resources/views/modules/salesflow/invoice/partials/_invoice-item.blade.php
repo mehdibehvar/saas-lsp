@@ -138,50 +138,54 @@
                                 <span class="title d-none d-md-flex">پرداخت نشده</span>
                             </span>
                         @endif
-                        <span class="row-icon btn-circle lg si-comment-plus" data-jsc="sub-footer.comment"></span>
+                        @if($payment->status->name === 'UNPAID')
+                            <span class="row-icon btn-circle lg si-comment-plus" data-jsc="sub-footer.comment"></span>
+                        @endif
                     </div>
-                    <div class="sub-footer comment p-3" style="display: none;">
-                        <form action="{{ safe_route('salesflow.payment.api.admin.v3.payment.update', $payment->id) }}"
-                              method="post" enctype="multipart/form-data" data-jsc="ajax-form"
-                              data-after-success="refresh">
-                            @csrf
-                            @method('PUT')
-                            <div class="row">
-                                <div class="col-12">
+                    @if($payment->status->name === 'UNPAID')
+                        <div class="sub-footer comment p-3" style="display: none;">
+                            <form action="{{ safe_route('salesflow.payment.api.admin.v3.payment.update', $payment->id) }}"
+                                  method="post" enctype="multipart/form-data" data-jsc="ajax-form"
+                                  data-after-success="refresh">
+                                @csrf
+                                @method('PUT')
+                                <div class="row">
+                                    <div class="col-12">
                                     <textarea name="comment"
                                               placeholder="نتیجه پیگیری یا کامنت خود را بنویسید..."></textarea>
-                                </div>
+                                    </div>
 
-                                <div class="col-12">
-                                    <div class="input-group">
-                                        <label>
-                                            پرداخت کاربر
-                                        </label>
-                                        <label>
-                                            <input type="checkbox" name="status" value="1">
-                                            پرداخت کاربر بررسی و تایید شد.
-                                        </label>
+                                    <div class="col-12">
+                                        <div class="input-group">
+                                            <label>
+                                                پرداخت کاربر
+                                            </label>
+                                            <label>
+                                                <input type="checkbox" name="status" value="1">
+                                                پرداخت کاربر بررسی و تایید شد.
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-2">
+                                        @php
+                                            $uniqueId = create_unique_id();
+                                        @endphp
+                                        <input type="hidden" name="unique_id" value="{{ $uniqueId }}">
+                                        <v-uploader :simple-uploader="true" uploader-text="پیوست" collection-name="document"
+                                                    unique-id="{{ $uniqueId }}">
+                                        </v-uploader>
+                                    </div>
+                                    <div class="col-10">
+                                        <button type="submit" class="btn btn-primary d-block mt-2 me-auto">
+                                            ثبت
+                                            <i class="si-arrow-left-r"></i>
+                                        </button>
                                     </div>
                                 </div>
-
-                                <div class="col-2">
-                                    @php
-                                        $uniqueId = create_unique_id();
-                                    @endphp
-                                    <input type="hidden" name="unique_id" value="{{ $uniqueId }}">
-                                    <v-uploader :simple-uploader="true" uploader-text="پیوست" collection-name="document"
-                                                unique-id="{{ $uniqueId }}">
-                                    </v-uploader>
-                                </div>
-                                <div class="col-10">
-                                    <button type="submit" class="btn btn-primary d-block mt-2 me-auto">
-                                        ثبت
-                                        <i class="si-arrow-left-r"></i>
-                                    </button>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
+                            </form>
+                        </div>
+                    @endif
                 </div>
             @endforeach
         </div>

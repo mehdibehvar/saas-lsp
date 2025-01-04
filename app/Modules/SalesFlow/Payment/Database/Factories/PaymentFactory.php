@@ -20,6 +20,7 @@ namespace App\Modules\SalesFlow\Payment\Database\Factories;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Payment\Entities\Gateway;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
+use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class PaymentFactory extends Factory
@@ -34,5 +35,12 @@ class PaymentFactory extends Factory
             'amount'     => $this->faker->numberBetween(100000, 99999999),
             'ip'         => $this->faker->ipv4,
         ];
+    }
+
+    public function asUnpaid(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'status' => PaymentStatus::UNPAID,
+        ]);
     }
 }

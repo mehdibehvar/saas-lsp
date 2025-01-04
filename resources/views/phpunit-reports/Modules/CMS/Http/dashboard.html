@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/app/Modules/CMS/Http</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../../../_css/bootstrap.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/nv.d3.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/style.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../../../index.html">/var/www/app</a></li>
+         <li class="breadcrumb-item"><a href="../../index.html">Modules</a></li>
+         <li class="breadcrumb-item"><a href="../index.html">CMS</a></li>
+         <li class="breadcrumb-item"><a href="index.html">Http</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Controllers/API/PostController.php.html#26">App\Modules\CMS\Http\Controllers\API\PostController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/HookController.php.html#27">App\Modules\CMS\Http\Controllers\API\V3\Admin\HookController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/HookDownloadController.php.html#24">App\Modules\CMS\Http\Controllers\API\V3\Admin\HookDownloadController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/PostController.php.html#27">App\Modules\CMS\Http\Controllers\API\V3\Admin\PostController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/PostsSeriesController.php.html#28">App\Modules\CMS\Http\Controllers\API\V3\Admin\PostsSeriesController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/HookController.php.html#31">App\Modules\CMS\Http\Controllers\API\V3\Client\HookController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/HookDownloadController.php.html#33">App\Modules\CMS\Http\Controllers\API\V3\Client\HookDownloadController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/PostController.php.html#32">App\Modules\CMS\Http\Controllers\API\V3\Client\PostController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/PostsSeriesController.php.html#27">App\Modules\CMS\Http\Controllers\API\V3\Client\PostsSeriesController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/CalendarController.php.html#26">App\Modules\CMS\Http\Controllers\CalendarController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/HookController.php.html#51">App\Modules\CMS\Http\Controllers\HookController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/PostController.php.html#36">App\Modules\CMS\Http\Controllers\PostController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/PostShowController.php.html#37">App\Modules\CMS\Http\Controllers\PostShowController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/PostUpdateController.php.html#37">App\Modules\CMS\Http\Controllers\PostUpdateController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/SeriesController.php.html#26">App\Modules\CMS\Http\Controllers\SeriesController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/HookFilter.php.html#23">App\Modules\CMS\Http\Filters\HookFilter</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/PostFilter.php.html#14">App\Modules\CMS\Http\Filters\PostFilter</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Admin/HookDownloadStoreRequest.php.html#22">App\Modules\CMS\Http\Requests\V3\Admin\HookDownloadStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Admin/HookDownloadUpdateRequest.php.html#22">App\Modules\CMS\Http\Requests\V3\Admin\HookDownloadUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Admin/HookStoreRequest.php.html#23">App\Modules\CMS\Http\Requests\V3\Admin\HookStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Admin/HookUpdateRequest.php.html#23">App\Modules\CMS\Http\Requests\V3\Admin\HookUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Admin/PostStoreRequest.php.html#7">App\Modules\CMS\Http\Requests\V3\Admin\PostStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Admin/PostUpdateRequest.php.html#7">App\Modules\CMS\Http\Requests\V3\Admin\PostUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Admin/PostsSeriesStoreRequest.php.html#22">App\Modules\CMS\Http\Requests\V3\Admin\PostsSeriesStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Admin/PostsSeriesUpdateRequest.php.html#22">App\Modules\CMS\Http\Requests\V3\Admin\PostsSeriesUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Client/HookDownloadStoreRequest.php.html#22">App\Modules\CMS\Http\Requests\V3\Client\HookDownloadStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Client/HookSignalRequest.php.html#7">App\Modules\CMS\Http\Requests\V3\Client\HookSignalRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Client/HookStoreRequest.php.html#7">App\Modules\CMS\Http\Requests\V3\Client\HookStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Client/HookUpdateRequest.php.html#7">App\Modules\CMS\Http\Requests\V3\Client\HookUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Client/PostStoreRequest.php.html#7">App\Modules\CMS\Http\Requests\V3\Client\PostStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Client/PostUpdateRequest.php.html#7">App\Modules\CMS\Http\Requests\V3\Client\PostUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Client/PostsSeriesStoreRequest.php.html#22">App\Modules\CMS\Http\Requests\V3\Client\PostsSeriesStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Client/PostsSeriesUpdateRequest.php.html#22">App\Modules\CMS\Http\Requests\V3\Client\PostsSeriesUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/Web/ExportLogRequest.php.html#24">App\Modules\CMS\Http\Requests\Web\ExportLogRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/API/V1/PostResource.php.html#28">App\Modules\CMS\Http\Resources\API\V1\PostResource</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/API/V1/PostSearchResource.php.html#15">App\Modules\CMS\Http\Resources\API\V1\PostSearchResource</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/CMSListResourceTransformer.php.html#26">App\Modules\CMS\Http\Resources\Web\CMSListResourceTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/HookAddOrEditResourceTransformer.php.html#31">App\Modules\CMS\Http\Resources\Web\HookAddOrEditResourceTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/HookListResourceTransformerCollection.php.html#26">App\Modules\CMS\Http\Resources\Web\HookListResourceTransformerCollection</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/HookTransformer.php.html#29">App\Modules\CMS\Http\Transformers\V3\Admin\HookTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/PostTransformer.php.html#14">App\Modules\CMS\Http\Transformers\V3\Admin\PostTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/SeriesTransformer.php.html#27">App\Modules\CMS\Http\Transformers\V3\Admin\SeriesTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/HookTransformer.php.html#29">App\Modules\CMS\Http\Transformers\V3\Client\HookTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/PostTransformer.php.html#28">App\Modules\CMS\Http\Transformers\V3\Client\PostTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/SeriesTransformer.php.html#25">App\Modules\CMS\Http\Transformers\V3\Client\SeriesTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/SeriesController.php.html#29">App\Modules\CMS\Http\Controllers\API\V3\Admin\SeriesController</a></td><td class="text-right">66%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Controllers/HookController.php.html#51">App\Modules\CMS\Http\Controllers\HookController</a></td><td class="text-right">702</td></tr>
+       <tr><td><a href="Resources/Web/CMSListResourceTransformer.php.html#26">App\Modules\CMS\Http\Resources\Web\CMSListResourceTransformer</a></td><td class="text-right">702</td></tr>
+       <tr><td><a href="Filters/PostFilter.php.html#14">App\Modules\CMS\Http\Filters\PostFilter</a></td><td class="text-right">462</td></tr>
+       <tr><td><a href="Controllers/API/PostController.php.html#26">App\Modules\CMS\Http\Controllers\API\PostController</a></td><td class="text-right">156</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/HookDownloadController.php.html#33">App\Modules\CMS\Http\Controllers\API\V3\Client\HookDownloadController</a></td><td class="text-right">156</td></tr>
+       <tr><td><a href="Controllers/PostShowController.php.html#37">App\Modules\CMS\Http\Controllers\PostShowController</a></td><td class="text-right">110</td></tr>
+       <tr><td><a href="Resources/Web/HookAddOrEditResourceTransformer.php.html#31">App\Modules\CMS\Http\Resources\Web\HookAddOrEditResourceTransformer</a></td><td class="text-right">110</td></tr>
+       <tr><td><a href="Controllers/PostUpdateController.php.html#37">App\Modules\CMS\Http\Controllers\PostUpdateController</a></td><td class="text-right">72</td></tr>
+       <tr><td><a href="Transformers/V3/Client/PostTransformer.php.html#28">App\Modules\CMS\Http\Transformers\V3\Client\PostTransformer</a></td><td class="text-right">72</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/PostsSeriesController.php.html#28">App\Modules\CMS\Http\Controllers\API\V3\Admin\PostsSeriesController</a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/PostController.php.html#32">App\Modules\CMS\Http\Controllers\API\V3\Client\PostController</a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/HookController.php.html#27">App\Modules\CMS\Http\Controllers\API\V3\Admin\HookController</a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Controllers/PostController.php.html#36">App\Modules\CMS\Http\Controllers\PostController</a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/HookController.php.html#31">App\Modules\CMS\Http\Controllers\API\V3\Client\HookController</a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Resources/Web/HookListResourceTransformerCollection.php.html#26">App\Modules\CMS\Http\Resources\Web\HookListResourceTransformerCollection</a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Controllers/CalendarController.php.html#26">App\Modules\CMS\Http\Controllers\CalendarController</a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Controllers/SeriesController.php.html#26">App\Modules\CMS\Http\Controllers\SeriesController</a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Resources/API/V1/PostResource.php.html#28">App\Modules\CMS\Http\Resources\API\V1\PostResource</a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/SeriesController.php.html#29">App\Modules\CMS\Http\Controllers\API\V3\Admin\SeriesController</a></td><td class="text-right">7</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Controllers/API/PostController.php.html#30"><abbr title="App\Modules\CMS\Http\Controllers\API\PostController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/PostController.php.html#35"><abbr title="App\Modules\CMS\Http\Controllers\API\PostController::rich">rich</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/PostController.php.html#40"><abbr title="App\Modules\CMS\Http\Controllers\API\PostController::list">list</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/PostController.php.html#47"><abbr title="App\Modules\CMS\Http\Controllers\API\PostController::find">find</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/PostController.php.html#102"><abbr title="App\Modules\CMS\Http\Controllers\API\PostController::param">param</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/PostController.php.html#111"><abbr title="App\Modules\CMS\Http\Controllers\API\PostController::signal">signal</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/HookController.php.html#29"><abbr title="App\Modules\CMS\Http\Controllers\API\V3\Admin\HookController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/HookController.php.html#61"><abbr title="App\Modules\CMS\Http\Controllers\API\V3\Admin\HookController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/HookController.php.html#68"><abbr title="App\Modules\CMS\Http\Controllers\API\V3\Admin\HookController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/HookController.php.html#75"><abbr title="App\Modules\CMS\Http\Controllers\API\V3\Admin\HookController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/HookDownloadController.php.html#26"><abbr title="App\Modules\CMS\Http\Controllers\API\V3\Admin\HookDownloadController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/PostController.php.html#29"><abbr title="App\Modules\CMS\Http\Controllers\API\V3\Admin\PostController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/PostController.php.html#34"><abbr title="App\Modules\CMS\Http\Controllers\API\V3\Admin\PostController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/PostController.php.html#41"><abbr title="App\Modules\CMS\Http\Controllers\API\V3\Admin\PostController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/PostController.php.html#48"><abbr title="App\Modules\CMS\Http\Controllers\API\V3\Admin\PostController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/PostsSeriesController.php.html#41"><abbr title="App\Modules\CMS\Http\Controllers\API\V3\Admin\PostsSeriesController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/PostsSeriesController.php.html#63"><abbr title="App\Modules\CMS\Http\Controllers\API\V3\Admin\PostsSeriesController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/PostsSeriesController.php.html#105"><abbr title="App\Modules\CMS\Http\Controllers\API\V3\Admin\PostsSeriesController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/PostsSeriesController.php.html#135"><abbr title="App\Modules\CMS\Http\Controllers\API\V3\Admin\PostsSeriesController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/HookController.php.html#33"><abbr title="App\Modules\CMS\Http\Controllers\API\V3\Client\HookController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/HookController.php.html#41"><abbr title="App\Modules\CMS\Http\Controllers\API\V3\Client\HookController::show">show</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/HookController.php.html#48"><abbr title="App\Modules\CMS\Http\Controllers\API\V3\Client\HookController::customSignal">customSignal</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/HookDownloadController.php.html#35"><abbr title="App\Modules\CMS\Http\Controllers\API\V3\Client\HookDownloadController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/HookDownloadController.php.html#44"><abbr title="App\Modules\CMS\Http\Controllers\API\V3\Client\HookDownloadController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/PostController.php.html#34"><abbr title="App\Modules\CMS\Http\Controllers\API\V3\Client\PostController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/PostController.php.html#39"><abbr title="App\Modules\CMS\Http\Controllers\API\V3\Client\PostController::index">index</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/PostController.php.html#49"><abbr title="App\Modules\CMS\Http\Controllers\API\V3\Client\PostController::signal">signal</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/PostController.php.html#63"><abbr title="App\Modules\CMS\Http\Controllers\API\V3\Client\PostController::terminologyIndex">terminologyIndex</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/PostController.php.html#81"><abbr title="App\Modules\CMS\Http\Controllers\API\V3\Client\PostController::terminologyPostsCount">terminologyPostsCount</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/PostsSeriesController.php.html#29"><abbr title="App\Modules\CMS\Http\Controllers\API\V3\Client\PostsSeriesController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/PostsSeriesController.php.html#70"><abbr title="App\Modules\CMS\Http\Controllers\API\V3\Client\PostsSeriesController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/PostsSeriesController.php.html#77"><abbr title="App\Modules\CMS\Http\Controllers\API\V3\Client\PostsSeriesController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/PostsSeriesController.php.html#84"><abbr title="App\Modules\CMS\Http\Controllers\API\V3\Client\PostsSeriesController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/CalendarController.php.html#28"><abbr title="App\Modules\CMS\Http\Controllers\CalendarController::contentCalendar">contentCalendar</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/HookController.php.html#53"><abbr title="App\Modules\CMS\Http\Controllers\HookController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/HookController.php.html#58"><abbr title="App\Modules\CMS\Http\Controllers\HookController::list">list</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/HookController.php.html#98"><abbr title="App\Modules\CMS\Http\Controllers\HookController::addOrEdit">addOrEdit</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/HookController.php.html#120"><abbr title="App\Modules\CMS\Http\Controllers\HookController::download">download</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/HookController.php.html#173"><abbr title="App\Modules\CMS\Http\Controllers\HookController::create">create</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/HookController.php.html#193"><abbr title="App\Modules\CMS\Http\Controllers\HookController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/HookController.php.html#212"><abbr title="App\Modules\CMS\Http\Controllers\HookController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/HookController.php.html#219"><abbr title="App\Modules\CMS\Http\Controllers\HookController::exportLog">exportLog</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/PostController.php.html#38"><abbr title="App\Modules\CMS\Http\Controllers\PostController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/PostController.php.html#44"><abbr title="App\Modules\CMS\Http\Controllers\PostController::create">create</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/PostController.php.html#87"><abbr title="App\Modules\CMS\Http\Controllers\PostController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/PostController.php.html#103"><abbr title="App\Modules\CMS\Http\Controllers\PostController::getForSelect">getForSelect</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/PostShowController.php.html#39"><abbr title="App\Modules\CMS\Http\Controllers\PostShowController::list">list</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/PostShowController.php.html#115"><abbr title="App\Modules\CMS\Http\Controllers\PostShowController::add">add</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/PostShowController.php.html#146"><abbr title="App\Modules\CMS\Http\Controllers\PostShowController::edit">edit</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/PostUpdateController.php.html#39"><abbr title="App\Modules\CMS\Http\Controllers\PostUpdateController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/PostUpdateController.php.html#44"><abbr title="App\Modules\CMS\Http\Controllers\PostUpdateController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/PostUpdateController.php.html#56"><abbr title="App\Modules\CMS\Http\Controllers\PostUpdateController::partialUpdate">partialUpdate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/PostUpdateController.php.html#89"><abbr title="App\Modules\CMS\Http\Controllers\PostUpdateController::featuredPost">featuredPost</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/PostUpdateController.php.html#97"><abbr title="App\Modules\CMS\Http\Controllers\PostUpdateController::moveToTrash">moveToTrash</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/SeriesController.php.html#37"><abbr title="App\Modules\CMS\Http\Controllers\SeriesController::index">index</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/SeriesController.php.html#56"><abbr title="App\Modules\CMS\Http\Controllers\SeriesController::items">items</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/HookFilter.php.html#25"><abbr title="App\Modules\CMS\Http\Filters\HookFilter::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/HookFilter.php.html#30"><abbr title="App\Modules\CMS\Http\Filters\HookFilter::search">search</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/PostFilter.php.html#16"><abbr title="App\Modules\CMS\Http\Filters\PostFilter::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/PostFilter.php.html#21"><abbr title="App\Modules\CMS\Http\Filters\PostFilter::search">search</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/PostFilter.php.html#28"><abbr title="App\Modules\CMS\Http\Filters\PostFilter::byType">byType</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/PostFilter.php.html#41"><abbr title="App\Modules\CMS\Http\Filters\PostFilter::byStatus">byStatus</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/PostFilter.php.html#50"><abbr title="App\Modules\CMS\Http\Filters\PostFilter::byMultipleStatus">byMultipleStatus</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/PostFilter.php.html#57"><abbr title="App\Modules\CMS\Http\Filters\PostFilter::byCategory">byCategory</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/PostFilter.php.html#67"><abbr title="App\Modules\CMS\Http\Filters\PostFilter::take">take</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/PostFilter.php.html#74"><abbr title="App\Modules\CMS\Http\Filters\PostFilter::isFeatured">isFeatured</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/PostFilter.php.html#85"><abbr title="App\Modules\CMS\Http\Filters\PostFilter::customOrderBy">customOrderBy</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Admin/HookDownloadStoreRequest.php.html#24"><abbr title="App\Modules\CMS\Http\Requests\V3\Admin\HookDownloadStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Admin/HookDownloadUpdateRequest.php.html#24"><abbr title="App\Modules\CMS\Http\Requests\V3\Admin\HookDownloadUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Admin/HookStoreRequest.php.html#25"><abbr title="App\Modules\CMS\Http\Requests\V3\Admin\HookStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Admin/HookUpdateRequest.php.html#25"><abbr title="App\Modules\CMS\Http\Requests\V3\Admin\HookUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Admin/PostStoreRequest.php.html#9"><abbr title="App\Modules\CMS\Http\Requests\V3\Admin\PostStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Admin/PostUpdateRequest.php.html#9"><abbr title="App\Modules\CMS\Http\Requests\V3\Admin\PostUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Admin/PostsSeriesStoreRequest.php.html#24"><abbr title="App\Modules\CMS\Http\Requests\V3\Admin\PostsSeriesStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Admin/PostsSeriesStoreRequest.php.html#32"><abbr title="App\Modules\CMS\Http\Requests\V3\Admin\PostsSeriesStoreRequest::messages">messages</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Admin/PostsSeriesUpdateRequest.php.html#24"><abbr title="App\Modules\CMS\Http\Requests\V3\Admin\PostsSeriesUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Admin/PostsSeriesUpdateRequest.php.html#33"><abbr title="App\Modules\CMS\Http\Requests\V3\Admin\PostsSeriesUpdateRequest::messages">messages</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Client/HookDownloadStoreRequest.php.html#24"><abbr title="App\Modules\CMS\Http\Requests\V3\Client\HookDownloadStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Client/HookSignalRequest.php.html#9"><abbr title="App\Modules\CMS\Http\Requests\V3\Client\HookSignalRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Client/HookStoreRequest.php.html#9"><abbr title="App\Modules\CMS\Http\Requests\V3\Client\HookStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Client/HookUpdateRequest.php.html#9"><abbr title="App\Modules\CMS\Http\Requests\V3\Client\HookUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Client/PostStoreRequest.php.html#9"><abbr title="App\Modules\CMS\Http\Requests\V3\Client\PostStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Client/PostUpdateRequest.php.html#9"><abbr title="App\Modules\CMS\Http\Requests\V3\Client\PostUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Client/PostsSeriesStoreRequest.php.html#24"><abbr title="App\Modules\CMS\Http\Requests\V3\Client\PostsSeriesStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Client/PostsSeriesUpdateRequest.php.html#24"><abbr title="App\Modules\CMS\Http\Requests\V3\Client\PostsSeriesUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/Web/ExportLogRequest.php.html#26"><abbr title="App\Modules\CMS\Http\Requests\Web\ExportLogRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/API/V1/PostResource.php.html#37"><abbr title="App\Modules\CMS\Http\Resources\API\V1\PostResource::toArray">toArray</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/API/V1/PostResource.php.html#62"><abbr title="App\Modules\CMS\Http\Resources\API\V1\PostResource::author">author</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/API/V1/PostSearchResource.php.html#17"><abbr title="App\Modules\CMS\Http\Resources\API\V1\PostSearchResource::toArray">toArray</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/API/V1/PostSearchResource.php.html#32"><abbr title="App\Modules\CMS\Http\Resources\API\V1\PostSearchResource::with">with</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/CMSListResourceTransformer.php.html#50"><abbr title="App\Modules\CMS\Http\Resources\Web\CMSListResourceTransformer::transform">transform</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/CMSListResourceTransformer.php.html#83"><abbr title="App\Modules\CMS\Http\Resources\Web\CMSListResourceTransformer::getPostCategories">getPostCategories</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/CMSListResourceTransformer.php.html#88"><abbr title="App\Modules\CMS\Http\Resources\Web\CMSListResourceTransformer::setPostCategories">setPostCategories</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/CMSListResourceTransformer.php.html#95"><abbr title="App\Modules\CMS\Http\Resources\Web\CMSListResourceTransformer::getPostTags">getPostTags</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/CMSListResourceTransformer.php.html#100"><abbr title="App\Modules\CMS\Http\Resources\Web\CMSListResourceTransformer::setPostTags">setPostTags</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/CMSListResourceTransformer.php.html#107"><abbr title="App\Modules\CMS\Http\Resources\Web\CMSListResourceTransformer::getCategories">getCategories</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/CMSListResourceTransformer.php.html#112"><abbr title="App\Modules\CMS\Http\Resources\Web\CMSListResourceTransformer::setCategories">setCategories</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/CMSListResourceTransformer.php.html#119"><abbr title="App\Modules\CMS\Http\Resources\Web\CMSListResourceTransformer::getTags">getTags</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/CMSListResourceTransformer.php.html#124"><abbr title="App\Modules\CMS\Http\Resources\Web\CMSListResourceTransformer::setTags">setTags</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/CMSListResourceTransformer.php.html#131"><abbr title="App\Modules\CMS\Http\Resources\Web\CMSListResourceTransformer::getPodcastVideos">getPodcastVideos</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/CMSListResourceTransformer.php.html#136"><abbr title="App\Modules\CMS\Http\Resources\Web\CMSListResourceTransformer::setPodcastVideos">setPodcastVideos</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/CMSListResourceTransformer.php.html#143"><abbr title="App\Modules\CMS\Http\Resources\Web\CMSListResourceTransformer::getGalleries">getGalleries</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/CMSListResourceTransformer.php.html#148"><abbr title="App\Modules\CMS\Http\Resources\Web\CMSListResourceTransformer::setGalleries">setGalleries</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/CMSListResourceTransformer.php.html#155"><abbr title="App\Modules\CMS\Http\Resources\Web\CMSListResourceTransformer::getPersonas">getPersonas</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/CMSListResourceTransformer.php.html#160"><abbr title="App\Modules\CMS\Http\Resources\Web\CMSListResourceTransformer::setPersonas">setPersonas</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/CMSListResourceTransformer.php.html#167"><abbr title="App\Modules\CMS\Http\Resources\Web\CMSListResourceTransformer::getTerms">getTerms</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/CMSListResourceTransformer.php.html#172"><abbr title="App\Modules\CMS\Http\Resources\Web\CMSListResourceTransformer::setTerms">setTerms</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/CMSListResourceTransformer.php.html#179"><abbr title="App\Modules\CMS\Http\Resources\Web\CMSListResourceTransformer::getRelatedHooks">getRelatedHooks</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/CMSListResourceTransformer.php.html#192"><abbr title="App\Modules\CMS\Http\Resources\Web\CMSListResourceTransformer::setRelatedHooks">setRelatedHooks</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/CMSListResourceTransformer.php.html#199"><abbr title="App\Modules\CMS\Http\Resources\Web\CMSListResourceTransformer::setPostCategoriesCount">setPostCategoriesCount</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/CMSListResourceTransformer.php.html#206"><abbr title="App\Modules\CMS\Http\Resources\Web\CMSListResourceTransformer::getPostCategoriesCount">getPostCategoriesCount</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/CMSListResourceTransformer.php.html#211"><abbr title="App\Modules\CMS\Http\Resources\Web\CMSListResourceTransformer::setPostTagsCount">setPostTagsCount</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/CMSListResourceTransformer.php.html#218"><abbr title="App\Modules\CMS\Http\Resources\Web\CMSListResourceTransformer::getPostTagsCount">getPostTagsCount</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/HookAddOrEditResourceTransformer.php.html#39"><abbr title="App\Modules\CMS\Http\Resources\Web\HookAddOrEditResourceTransformer::transform">transform</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/HookAddOrEditResourceTransformer.php.html#54"><abbr title="App\Modules\CMS\Http\Resources\Web\HookAddOrEditResourceTransformer::getPersonas">getPersonas</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/HookAddOrEditResourceTransformer.php.html#59"><abbr title="App\Modules\CMS\Http\Resources\Web\HookAddOrEditResourceTransformer::setPersonas">setPersonas</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/HookAddOrEditResourceTransformer.php.html#66"><abbr title="App\Modules\CMS\Http\Resources\Web\HookAddOrEditResourceTransformer::getCategories">getCategories</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/HookAddOrEditResourceTransformer.php.html#71"><abbr title="App\Modules\CMS\Http\Resources\Web\HookAddOrEditResourceTransformer::setCategories">setCategories</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/HookAddOrEditResourceTransformer.php.html#78"><abbr title="App\Modules\CMS\Http\Resources\Web\HookAddOrEditResourceTransformer::getTags">getTags</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/HookAddOrEditResourceTransformer.php.html#83"><abbr title="App\Modules\CMS\Http\Resources\Web\HookAddOrEditResourceTransformer::setTags">setTags</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/HookAddOrEditResourceTransformer.php.html#90"><abbr title="App\Modules\CMS\Http\Resources\Web\HookAddOrEditResourceTransformer::hook">hook</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/HookAddOrEditResourceTransformer.php.html#99"><abbr title="App\Modules\CMS\Http\Resources\Web\HookAddOrEditResourceTransformer::media">media</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/HookListResourceTransformerCollection.php.html#28"><abbr title="App\Modules\CMS\Http\Resources\Web\HookListResourceTransformerCollection::transform">transform</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Web/HookListResourceTransformerCollection.php.html#76"><abbr title="App\Modules\CMS\Http\Resources\Web\HookListResourceTransformerCollection::hookSubtitle">hookSubtitle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/HookTransformer.php.html#52"><abbr title="App\Modules\CMS\Http\Transformers\V3\Admin\HookTransformer::includeTerms">includeTerms</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/HookTransformer.php.html#59"><abbr title="App\Modules\CMS\Http\Transformers\V3\Admin\HookTransformer::includeMedia">includeMedia</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/HookTransformer.php.html#66"><abbr title="App\Modules\CMS\Http\Transformers\V3\Admin\HookTransformer::addBanner">addBanner</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/PostTransformer.php.html#68"><abbr title="App\Modules\CMS\Http\Transformers\V3\Admin\PostTransformer::includeTerms">includeTerms</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/PostTransformer.php.html#75"><abbr title="App\Modules\CMS\Http\Transformers\V3\Admin\PostTransformer::includeCategories">includeCategories</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/PostTransformer.php.html#82"><abbr title="App\Modules\CMS\Http\Transformers\V3\Admin\PostTransformer::includeTags">includeTags</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/PostTransformer.php.html#89"><abbr title="App\Modules\CMS\Http\Transformers\V3\Admin\PostTransformer::includeMainCategories">includeMainCategories</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/PostTransformer.php.html#96"><abbr title="App\Modules\CMS\Http\Transformers\V3\Admin\PostTransformer::includeMainCategory">includeMainCategory</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/PostTransformer.php.html#103"><abbr title="App\Modules\CMS\Http\Transformers\V3\Admin\PostTransformer::includeComments">includeComments</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/PostTransformer.php.html#110"><abbr title="App\Modules\CMS\Http\Transformers\V3\Admin\PostTransformer::includeApprovedComments">includeApprovedComments</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/PostTransformer.php.html#117"><abbr title="App\Modules\CMS\Http\Transformers\V3\Admin\PostTransformer::includeUser">includeUser</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/PostTransformer.php.html#124"><abbr title="App\Modules\CMS\Http\Transformers\V3\Admin\PostTransformer::includeMedia">includeMedia</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/SeriesTransformer.php.html#34"><abbr title="App\Modules\CMS\Http\Transformers\V3\Admin\SeriesTransformer::includePosts">includePosts</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/SeriesTransformer.php.html#41"><abbr title="App\Modules\CMS\Http\Transformers\V3\Admin\SeriesTransformer::includeUser">includeUser</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/HookTransformer.php.html#54"><abbr title="App\Modules\CMS\Http\Transformers\V3\Client\HookTransformer::includeTerms">includeTerms</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/HookTransformer.php.html#61"><abbr title="App\Modules\CMS\Http\Transformers\V3\Client\HookTransformer::includeMedia">includeMedia</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/HookTransformer.php.html#68"><abbr title="App\Modules\CMS\Http\Transformers\V3\Client\HookTransformer::addBanner">addBanner</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/HookTransformer.php.html#73"><abbr title="App\Modules\CMS\Http\Transformers\V3\Client\HookTransformer::addHookLogo">addHookLogo</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/PostTransformer.php.html#49"><abbr title="App\Modules\CMS\Http\Transformers\V3\Client\PostTransformer::includeUser">includeUser</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/PostTransformer.php.html#56"><abbr title="App\Modules\CMS\Http\Transformers\V3\Client\PostTransformer::includeCategories">includeCategories</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/PostTransformer.php.html#63"><abbr title="App\Modules\CMS\Http\Transformers\V3\Client\PostTransformer::includeMainCategory">includeMainCategory</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/PostTransformer.php.html#72"><abbr title="App\Modules\CMS\Http\Transformers\V3\Client\PostTransformer::includeTags">includeTags</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/PostTransformer.php.html#79"><abbr title="App\Modules\CMS\Http\Transformers\V3\Client\PostTransformer::includeComments">includeComments</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/PostTransformer.php.html#86"><abbr title="App\Modules\CMS\Http\Transformers\V3\Client\PostTransformer::includeApprovedComments">includeApprovedComments</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/PostTransformer.php.html#93"><abbr title="App\Modules\CMS\Http\Transformers\V3\Client\PostTransformer::addViews">addViews</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/SeriesTransformer.php.html#31"><abbr title="App\Modules\CMS\Http\Transformers\V3\Client\SeriesTransformer::includeUser">includeUser</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/SeriesController.php.html#58"><abbr title="App\Modules\CMS\Http\Controllers\API\V3\Admin\SeriesController::store">store</abbr></a></td><td class="text-right">50%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/SeriesController.php.html#105"><abbr title="App\Modules\CMS\Http\Controllers\API\V3\Admin\SeriesController::delete">delete</abbr></a></td><td class="text-right">80%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Controllers/API/V3/Client/HookDownloadController.php.html#44"><abbr title="App\Modules\CMS\Http\Controllers\API\V3\Client\HookDownloadController::store">store</abbr></a></td><td class="text-right">132</td></tr>
+       <tr><td><a href="Controllers/HookController.php.html#120"><abbr title="App\Modules\CMS\Http\Controllers\HookController::download">download</abbr></a></td><td class="text-right">90</td></tr>
+       <tr><td><a href="Controllers/PostShowController.php.html#39"><abbr title="App\Modules\CMS\Http\Controllers\PostShowController::list">list</abbr></a></td><td class="text-right">72</td></tr>
+       <tr><td><a href="Controllers/API/PostController.php.html#47"><abbr title="App\Modules\CMS\Http\Controllers\API\PostController::find">find</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Controllers/HookController.php.html#219"><abbr title="App\Modules\CMS\Http\Controllers\HookController::exportLog">exportLog</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Filters/PostFilter.php.html#28"><abbr title="App\Modules\CMS\Http\Filters\PostFilter::byType">byType</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Filters/PostFilter.php.html#41"><abbr title="App\Modules\CMS\Http\Filters\PostFilter::byStatus">byStatus</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Controllers/API/PostController.php.html#111"><abbr title="App\Modules\CMS\Http\Controllers\API\PostController::signal">signal</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Controllers/CalendarController.php.html#28"><abbr title="App\Modules\CMS\Http\Controllers\CalendarController::contentCalendar">contentCalendar</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Controllers/HookController.php.html#173"><abbr title="App\Modules\CMS\Http\Controllers\HookController::create">create</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Controllers/HookController.php.html#193"><abbr title="App\Modules\CMS\Http\Controllers\HookController::update">update</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Controllers/PostUpdateController.php.html#56"><abbr title="App\Modules\CMS\Http\Controllers\PostUpdateController::partialUpdate">partialUpdate</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Filters/PostFilter.php.html#57"><abbr title="App\Modules\CMS\Http\Filters\PostFilter::byCategory">byCategory</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Filters/PostFilter.php.html#74"><abbr title="App\Modules\CMS\Http\Filters\PostFilter::isFeatured">isFeatured</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Resources/Web/CMSListResourceTransformer.php.html#50"><abbr title="App\Modules\CMS\Http\Resources\Web\CMSListResourceTransformer::transform">transform</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/HookController.php.html#75"><abbr title="App\Modules\CMS\Http\Controllers\API\V3\Admin\HookController::delete">delete</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/PostsSeriesController.php.html#63"><abbr title="App\Modules\CMS\Http\Controllers\API\V3\Admin\PostsSeriesController::store">store</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/PostsSeriesController.php.html#105"><abbr title="App\Modules\CMS\Http\Controllers\API\V3\Admin\PostsSeriesController::update">update</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/HookController.php.html#48"><abbr title="App\Modules\CMS\Http\Controllers\API\V3\Client\HookController::customSignal">customSignal</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/PostController.php.html#63"><abbr title="App\Modules\CMS\Http\Controllers\API\V3\Client\PostController::terminologyIndex">terminologyIndex</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/HookController.php.html#58"><abbr title="App\Modules\CMS\Http\Controllers\HookController::list">list</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/HookController.php.html#98"><abbr title="App\Modules\CMS\Http\Controllers\HookController::addOrEdit">addOrEdit</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/PostController.php.html#44"><abbr title="App\Modules\CMS\Http\Controllers\PostController::create">create</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/PostUpdateController.php.html#97"><abbr title="App\Modules\CMS\Http\Controllers\PostUpdateController::moveToTrash">moveToTrash</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/SeriesController.php.html#37"><abbr title="App\Modules\CMS\Http\Controllers\SeriesController::index">index</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Filters/PostFilter.php.html#50"><abbr title="App\Modules\CMS\Http\Filters\PostFilter::byMultipleStatus">byMultipleStatus</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Resources/API/V1/PostResource.php.html#37"><abbr title="App\Modules\CMS\Http\Resources\API\V1\PostResource::toArray">toArray</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Resources/Web/CMSListResourceTransformer.php.html#179"><abbr title="App\Modules\CMS\Http\Resources\Web\CMSListResourceTransformer::getRelatedHooks">getRelatedHooks</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Resources/Web/HookAddOrEditResourceTransformer.php.html#99"><abbr title="App\Modules\CMS\Http\Resources\Web\HookAddOrEditResourceTransformer::media">media</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Resources/Web/HookListResourceTransformerCollection.php.html#28"><abbr title="App\Modules\CMS\Http\Resources\Web\HookListResourceTransformerCollection::transform">transform</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Resources/Web/HookListResourceTransformerCollection.php.html#76"><abbr title="App\Modules\CMS\Http\Resources\Web\HookListResourceTransformerCollection::hookSubtitle">hookSubtitle</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Transformers/V3/Client/PostTransformer.php.html#63"><abbr title="App\Modules\CMS\Http\Transformers\V3\Client\PostTransformer::includeMainCategory">includeMainCategory</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/SeriesController.php.html#58"><abbr title="App\Modules\CMS\Http\Controllers\API\V3\Admin\SeriesController::store">store</abbr></a></td><td class="text-right">2</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/SeriesController.php.html#105"><abbr title="App\Modules\CMS\Http\Controllers\API\V3\Admin\SeriesController::delete">delete</abbr></a></td><td class="text-right">2</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 9.2.32</a> using <a href="https://secure.php.net/" target="_top">PHP 8.1.31</a> and <a href="https://phpunit.de/">PHPUnit 9.6.22</a> at Thu Jan 2 18:35:57 +0330 2025.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../../../_js/jquery.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../_js/d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../_js/nv.d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([45,0,0,0,0,0,0,1,0,0,0,7], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([150,0,0,0,0,0,1,0,0,1,0,7], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[0,12,"<a href=\"Controllers\/API\/PostController.php.html#26\">App\\Modules\\CMS\\Http\\Controllers\\API\\PostController<\/a>"],[0,5,"<a href=\"Controllers\/API\/V3\/Admin\/HookController.php.html#27\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Admin\\HookController<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/HookDownloadController.php.html#24\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Admin\\HookDownloadController<\/a>"],[0,4,"<a href=\"Controllers\/API\/V3\/Admin\/PostController.php.html#27\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Admin\\PostController<\/a>"],[0,6,"<a href=\"Controllers\/API\/V3\/Admin\/PostsSeriesController.php.html#28\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Admin\\PostsSeriesController<\/a>"],[66.66666666666666,6,"<a href=\"Controllers\/API\/V3\/Admin\/SeriesController.php.html#29\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Admin\\SeriesController<\/a>"],[0,4,"<a href=\"Controllers\/API\/V3\/Client\/HookController.php.html#31\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Client\\HookController<\/a>"],[0,12,"<a href=\"Controllers\/API\/V3\/Client\/HookDownloadController.php.html#33\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Client\\HookDownloadController<\/a>"],[0,6,"<a href=\"Controllers\/API\/V3\/Client\/PostController.php.html#32\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Client\\PostController<\/a>"],[0,4,"<a href=\"Controllers\/API\/V3\/Client\/PostsSeriesController.php.html#27\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Client\\PostsSeriesController<\/a>"],[100,1,"<a href=\"Controllers\/API\/V3\/Client\/SeriesController.php.html#27\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Client\\SeriesController<\/a>"],[0,3,"<a href=\"Controllers\/CalendarController.php.html#26\">App\\Modules\\CMS\\Http\\Controllers\\CalendarController<\/a>"],[0,26,"<a href=\"Controllers\/HookController.php.html#51\">App\\Modules\\CMS\\Http\\Controllers\\HookController<\/a>"],[0,5,"<a href=\"Controllers\/PostController.php.html#36\">App\\Modules\\CMS\\Http\\Controllers\\PostController<\/a>"],[0,10,"<a href=\"Controllers\/PostShowController.php.html#37\">App\\Modules\\CMS\\Http\\Controllers\\PostShowController<\/a>"],[0,8,"<a href=\"Controllers\/PostUpdateController.php.html#37\">App\\Modules\\CMS\\Http\\Controllers\\PostUpdateController<\/a>"],[0,3,"<a href=\"Controllers\/SeriesController.php.html#26\">App\\Modules\\CMS\\Http\\Controllers\\SeriesController<\/a>"],[0,2,"<a href=\"Filters\/HookFilter.php.html#23\">App\\Modules\\CMS\\Http\\Filters\\HookFilter<\/a>"],[0,21,"<a href=\"Filters\/PostFilter.php.html#14\">App\\Modules\\CMS\\Http\\Filters\\PostFilter<\/a>"],[0,1,"<a href=\"Requests\/V3\/Admin\/HookDownloadStoreRequest.php.html#22\">App\\Modules\\CMS\\Http\\Requests\\V3\\Admin\\HookDownloadStoreRequest<\/a>"],[0,1,"<a href=\"Requests\/V3\/Admin\/HookDownloadUpdateRequest.php.html#22\">App\\Modules\\CMS\\Http\\Requests\\V3\\Admin\\HookDownloadUpdateRequest<\/a>"],[0,1,"<a href=\"Requests\/V3\/Admin\/HookStoreRequest.php.html#23\">App\\Modules\\CMS\\Http\\Requests\\V3\\Admin\\HookStoreRequest<\/a>"],[0,1,"<a href=\"Requests\/V3\/Admin\/HookUpdateRequest.php.html#23\">App\\Modules\\CMS\\Http\\Requests\\V3\\Admin\\HookUpdateRequest<\/a>"],[0,1,"<a href=\"Requests\/V3\/Admin\/PostStoreRequest.php.html#7\">App\\Modules\\CMS\\Http\\Requests\\V3\\Admin\\PostStoreRequest<\/a>"],[0,1,"<a href=\"Requests\/V3\/Admin\/PostUpdateRequest.php.html#7\">App\\Modules\\CMS\\Http\\Requests\\V3\\Admin\\PostUpdateRequest<\/a>"],[0,2,"<a href=\"Requests\/V3\/Admin\/PostsSeriesStoreRequest.php.html#22\">App\\Modules\\CMS\\Http\\Requests\\V3\\Admin\\PostsSeriesStoreRequest<\/a>"],[0,2,"<a href=\"Requests\/V3\/Admin\/PostsSeriesUpdateRequest.php.html#22\">App\\Modules\\CMS\\Http\\Requests\\V3\\Admin\\PostsSeriesUpdateRequest<\/a>"],[100,2,"<a href=\"Requests\/V3\/Admin\/SeriesStoreRequest.php.html#32\">App\\Modules\\CMS\\Http\\Requests\\V3\\Admin\\SeriesStoreRequest<\/a>"],[100,2,"<a href=\"Requests\/V3\/Admin\/SeriesUpdateRequest.php.html#33\">App\\Modules\\CMS\\Http\\Requests\\V3\\Admin\\SeriesUpdateRequest<\/a>"],[0,1,"<a href=\"Requests\/V3\/Client\/HookDownloadStoreRequest.php.html#22\">App\\Modules\\CMS\\Http\\Requests\\V3\\Client\\HookDownloadStoreRequest<\/a>"],[0,1,"<a href=\"Requests\/V3\/Client\/HookSignalRequest.php.html#7\">App\\Modules\\CMS\\Http\\Requests\\V3\\Client\\HookSignalRequest<\/a>"],[0,1,"<a href=\"Requests\/V3\/Client\/HookStoreRequest.php.html#7\">App\\Modules\\CMS\\Http\\Requests\\V3\\Client\\HookStoreRequest<\/a>"],[0,1,"<a href=\"Requests\/V3\/Client\/HookUpdateRequest.php.html#7\">App\\Modules\\CMS\\Http\\Requests\\V3\\Client\\HookUpdateRequest<\/a>"],[0,1,"<a href=\"Requests\/V3\/Client\/PostStoreRequest.php.html#7\">App\\Modules\\CMS\\Http\\Requests\\V3\\Client\\PostStoreRequest<\/a>"],[0,1,"<a href=\"Requests\/V3\/Client\/PostUpdateRequest.php.html#7\">App\\Modules\\CMS\\Http\\Requests\\V3\\Client\\PostUpdateRequest<\/a>"],[0,1,"<a href=\"Requests\/V3\/Client\/PostsSeriesStoreRequest.php.html#22\">App\\Modules\\CMS\\Http\\Requests\\V3\\Client\\PostsSeriesStoreRequest<\/a>"],[0,1,"<a href=\"Requests\/V3\/Client\/PostsSeriesUpdateRequest.php.html#22\">App\\Modules\\CMS\\Http\\Requests\\V3\\Client\\PostsSeriesUpdateRequest<\/a>"],[0,1,"<a href=\"Requests\/Web\/ExportLogRequest.php.html#24\">App\\Modules\\CMS\\Http\\Requests\\Web\\ExportLogRequest<\/a>"],[0,3,"<a href=\"Resources\/API\/V1\/PostResource.php.html#28\">App\\Modules\\CMS\\Http\\Resources\\API\\V1\\PostResource<\/a>"],[0,2,"<a href=\"Resources\/API\/V1\/PostSearchResource.php.html#15\">App\\Modules\\CMS\\Http\\Resources\\API\\V1\\PostSearchResource<\/a>"],[0,26,"<a href=\"Resources\/Web\/CMSListResourceTransformer.php.html#26\">App\\Modules\\CMS\\Http\\Resources\\Web\\CMSListResourceTransformer<\/a>"],[0,10,"<a href=\"Resources\/Web\/HookAddOrEditResourceTransformer.php.html#31\">App\\Modules\\CMS\\Http\\Resources\\Web\\HookAddOrEditResourceTransformer<\/a>"],[0,4,"<a href=\"Resources\/Web\/HookListResourceTransformerCollection.php.html#26\">App\\Modules\\CMS\\Http\\Resources\\Web\\HookListResourceTransformerCollection<\/a>"],[100,0,"<a href=\"Transformers\/V3\/Admin\/HookDownloadTransformer.php.html#22\">App\\Modules\\CMS\\Http\\Transformers\\V3\\Admin\\HookDownloadTransformer<\/a>"],[0,3,"<a href=\"Transformers\/V3\/Admin\/HookTransformer.php.html#29\">App\\Modules\\CMS\\Http\\Transformers\\V3\\Admin\\HookTransformer<\/a>"],[0,9,"<a href=\"Transformers\/V3\/Admin\/PostTransformer.php.html#14\">App\\Modules\\CMS\\Http\\Transformers\\V3\\Admin\\PostTransformer<\/a>"],[100,0,"<a href=\"Transformers\/V3\/Admin\/PostsSeriesTransformer.php.html#22\">App\\Modules\\CMS\\Http\\Transformers\\V3\\Admin\\PostsSeriesTransformer<\/a>"],[0,2,"<a href=\"Transformers\/V3\/Admin\/SeriesTransformer.php.html#27\">App\\Modules\\CMS\\Http\\Transformers\\V3\\Admin\\SeriesTransformer<\/a>"],[100,0,"<a href=\"Transformers\/V3\/Client\/HookDownloadTransformer.php.html#22\">App\\Modules\\CMS\\Http\\Transformers\\V3\\Client\\HookDownloadTransformer<\/a>"],[0,4,"<a href=\"Transformers\/V3\/Client\/HookTransformer.php.html#29\">App\\Modules\\CMS\\Http\\Transformers\\V3\\Client\\HookTransformer<\/a>"],[0,8,"<a href=\"Transformers\/V3\/Client\/PostTransformer.php.html#28\">App\\Modules\\CMS\\Http\\Transformers\\V3\\Client\\PostTransformer<\/a>"],[100,0,"<a href=\"Transformers\/V3\/Client\/PostsSeriesTransformer.php.html#22\">App\\Modules\\CMS\\Http\\Transformers\\V3\\Client\\PostsSeriesTransformer<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/SeriesTransformer.php.html#25\">App\\Modules\\CMS\\Http\\Transformers\\V3\\Client\\SeriesTransformer<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[0,1,"<a href=\"Controllers\/API\/PostController.php.html#30\">App\\Modules\\CMS\\Http\\Controllers\\API\\PostController::__construct<\/a>"],[0,1,"<a href=\"Controllers\/API\/PostController.php.html#35\">App\\Modules\\CMS\\Http\\Controllers\\API\\PostController::rich<\/a>"],[0,1,"<a href=\"Controllers\/API\/PostController.php.html#40\">App\\Modules\\CMS\\Http\\Controllers\\API\\PostController::list<\/a>"],[0,5,"<a href=\"Controllers\/API\/PostController.php.html#47\">App\\Modules\\CMS\\Http\\Controllers\\API\\PostController::find<\/a>"],[0,1,"<a href=\"Controllers\/API\/PostController.php.html#102\">App\\Modules\\CMS\\Http\\Controllers\\API\\PostController::param<\/a>"],[0,3,"<a href=\"Controllers\/API\/PostController.php.html#111\">App\\Modules\\CMS\\Http\\Controllers\\API\\PostController::signal<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/HookController.php.html#29\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Admin\\HookController::__construct<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/HookController.php.html#61\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Admin\\HookController::store<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/HookController.php.html#68\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Admin\\HookController::update<\/a>"],[0,2,"<a href=\"Controllers\/API\/V3\/Admin\/HookController.php.html#75\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Admin\\HookController::delete<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/HookDownloadController.php.html#26\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Admin\\HookDownloadController::__construct<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/PostController.php.html#29\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Admin\\PostController::__construct<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/PostController.php.html#34\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Admin\\PostController::store<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/PostController.php.html#41\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Admin\\PostController::update<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/PostController.php.html#48\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Admin\\PostController::delete<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/PostsSeriesController.php.html#41\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Admin\\PostsSeriesController::__construct<\/a>"],[0,2,"<a href=\"Controllers\/API\/V3\/Admin\/PostsSeriesController.php.html#63\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Admin\\PostsSeriesController::store<\/a>"],[0,2,"<a href=\"Controllers\/API\/V3\/Admin\/PostsSeriesController.php.html#105\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Admin\\PostsSeriesController::update<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/PostsSeriesController.php.html#135\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Admin\\PostsSeriesController::delete<\/a>"],[100,1,"<a href=\"Controllers\/API\/V3\/Admin\/SeriesController.php.html#38\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Admin\\SeriesController::__construct<\/a>"],[50,2,"<a href=\"Controllers\/API\/V3\/Admin\/SeriesController.php.html#58\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Admin\\SeriesController::store<\/a>"],[100,1,"<a href=\"Controllers\/API\/V3\/Admin\/SeriesController.php.html#86\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Admin\\SeriesController::update<\/a>"],[80,2,"<a href=\"Controllers\/API\/V3\/Admin\/SeriesController.php.html#105\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Admin\\SeriesController::delete<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/HookController.php.html#33\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Client\\HookController::__construct<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/HookController.php.html#41\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Client\\HookController::show<\/a>"],[0,2,"<a href=\"Controllers\/API\/V3\/Client\/HookController.php.html#48\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Client\\HookController::customSignal<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/HookDownloadController.php.html#35\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Client\\HookDownloadController::__construct<\/a>"],[0,11,"<a href=\"Controllers\/API\/V3\/Client\/HookDownloadController.php.html#44\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Client\\HookDownloadController::store<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/PostController.php.html#34\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Client\\PostController::__construct<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/PostController.php.html#39\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Client\\PostController::index<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/PostController.php.html#49\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Client\\PostController::signal<\/a>"],[0,2,"<a href=\"Controllers\/API\/V3\/Client\/PostController.php.html#63\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Client\\PostController::terminologyIndex<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/PostController.php.html#81\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Client\\PostController::terminologyPostsCount<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/PostsSeriesController.php.html#29\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Client\\PostsSeriesController::__construct<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/PostsSeriesController.php.html#70\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Client\\PostsSeriesController::store<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/PostsSeriesController.php.html#77\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Client\\PostsSeriesController::update<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/PostsSeriesController.php.html#84\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Client\\PostsSeriesController::delete<\/a>"],[100,1,"<a href=\"Controllers\/API\/V3\/Client\/SeriesController.php.html#32\">App\\Modules\\CMS\\Http\\Controllers\\API\\V3\\Client\\SeriesController::__construct<\/a>"],[0,3,"<a href=\"Controllers\/CalendarController.php.html#28\">App\\Modules\\CMS\\Http\\Controllers\\CalendarController::contentCalendar<\/a>"],[0,1,"<a href=\"Controllers\/HookController.php.html#53\">App\\Modules\\CMS\\Http\\Controllers\\HookController::__construct<\/a>"],[0,2,"<a href=\"Controllers\/HookController.php.html#58\">App\\Modules\\CMS\\Http\\Controllers\\HookController::list<\/a>"],[0,2,"<a href=\"Controllers\/HookController.php.html#98\">App\\Modules\\CMS\\Http\\Controllers\\HookController::addOrEdit<\/a>"],[0,9,"<a href=\"Controllers\/HookController.php.html#120\">App\\Modules\\CMS\\Http\\Controllers\\HookController::download<\/a>"],[0,3,"<a href=\"Controllers\/HookController.php.html#173\">App\\Modules\\CMS\\Http\\Controllers\\HookController::create<\/a>"],[0,3,"<a href=\"Controllers\/HookController.php.html#193\">App\\Modules\\CMS\\Http\\Controllers\\HookController::update<\/a>"],[0,1,"<a href=\"Controllers\/HookController.php.html#212\">App\\Modules\\CMS\\Http\\Controllers\\HookController::delete<\/a>"],[0,5,"<a href=\"Controllers\/HookController.php.html#219\">App\\Modules\\CMS\\Http\\Controllers\\HookController::exportLog<\/a>"],[0,1,"<a href=\"Controllers\/PostController.php.html#38\">App\\Modules\\CMS\\Http\\Controllers\\PostController::__construct<\/a>"],[0,2,"<a href=\"Controllers\/PostController.php.html#44\">App\\Modules\\CMS\\Http\\Controllers\\PostController::create<\/a>"],[0,1,"<a href=\"Controllers\/PostController.php.html#87\">App\\Modules\\CMS\\Http\\Controllers\\PostController::delete<\/a>"],[0,1,"<a href=\"Controllers\/PostController.php.html#103\">App\\Modules\\CMS\\Http\\Controllers\\PostController::getForSelect<\/a>"],[0,8,"<a href=\"Controllers\/PostShowController.php.html#39\">App\\Modules\\CMS\\Http\\Controllers\\PostShowController::list<\/a>"],[0,1,"<a href=\"Controllers\/PostShowController.php.html#115\">App\\Modules\\CMS\\Http\\Controllers\\PostShowController::add<\/a>"],[0,1,"<a href=\"Controllers\/PostShowController.php.html#146\">App\\Modules\\CMS\\Http\\Controllers\\PostShowController::edit<\/a>"],[0,1,"<a href=\"Controllers\/PostUpdateController.php.html#39\">App\\Modules\\CMS\\Http\\Controllers\\PostUpdateController::__construct<\/a>"],[0,1,"<a href=\"Controllers\/PostUpdateController.php.html#44\">App\\Modules\\CMS\\Http\\Controllers\\PostUpdateController::update<\/a>"],[0,3,"<a href=\"Controllers\/PostUpdateController.php.html#56\">App\\Modules\\CMS\\Http\\Controllers\\PostUpdateController::partialUpdate<\/a>"],[0,1,"<a href=\"Controllers\/PostUpdateController.php.html#89\">App\\Modules\\CMS\\Http\\Controllers\\PostUpdateController::featuredPost<\/a>"],[0,2,"<a href=\"Controllers\/PostUpdateController.php.html#97\">App\\Modules\\CMS\\Http\\Controllers\\PostUpdateController::moveToTrash<\/a>"],[0,2,"<a href=\"Controllers\/SeriesController.php.html#37\">App\\Modules\\CMS\\Http\\Controllers\\SeriesController::index<\/a>"],[0,1,"<a href=\"Controllers\/SeriesController.php.html#56\">App\\Modules\\CMS\\Http\\Controllers\\SeriesController::items<\/a>"],[0,1,"<a href=\"Filters\/HookFilter.php.html#25\">App\\Modules\\CMS\\Http\\Filters\\HookFilter::__construct<\/a>"],[0,1,"<a href=\"Filters\/HookFilter.php.html#30\">App\\Modules\\CMS\\Http\\Filters\\HookFilter::search<\/a>"],[0,1,"<a href=\"Filters\/PostFilter.php.html#16\">App\\Modules\\CMS\\Http\\Filters\\PostFilter::__construct<\/a>"],[0,1,"<a href=\"Filters\/PostFilter.php.html#21\">App\\Modules\\CMS\\Http\\Filters\\PostFilter::search<\/a>"],[0,5,"<a href=\"Filters\/PostFilter.php.html#28\">App\\Modules\\CMS\\Http\\Filters\\PostFilter::byType<\/a>"],[0,4,"<a href=\"Filters\/PostFilter.php.html#41\">App\\Modules\\CMS\\Http\\Filters\\PostFilter::byStatus<\/a>"],[0,2,"<a href=\"Filters\/PostFilter.php.html#50\">App\\Modules\\CMS\\Http\\Filters\\PostFilter::byMultipleStatus<\/a>"],[0,3,"<a href=\"Filters\/PostFilter.php.html#57\">App\\Modules\\CMS\\Http\\Filters\\PostFilter::byCategory<\/a>"],[0,1,"<a href=\"Filters\/PostFilter.php.html#67\">App\\Modules\\CMS\\Http\\Filters\\PostFilter::take<\/a>"],[0,3,"<a href=\"Filters\/PostFilter.php.html#74\">App\\Modules\\CMS\\Http\\Filters\\PostFilter::isFeatured<\/a>"],[0,1,"<a href=\"Filters\/PostFilter.php.html#85\">App\\Modules\\CMS\\Http\\Filters\\PostFilter::customOrderBy<\/a>"],[0,1,"<a href=\"Requests\/V3\/Admin\/HookDownloadStoreRequest.php.html#24\">App\\Modules\\CMS\\Http\\Requests\\V3\\Admin\\HookDownloadStoreRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/V3\/Admin\/HookDownloadUpdateRequest.php.html#24\">App\\Modules\\CMS\\Http\\Requests\\V3\\Admin\\HookDownloadUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/V3\/Admin\/HookStoreRequest.php.html#25\">App\\Modules\\CMS\\Http\\Requests\\V3\\Admin\\HookStoreRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/V3\/Admin\/HookUpdateRequest.php.html#25\">App\\Modules\\CMS\\Http\\Requests\\V3\\Admin\\HookUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/V3\/Admin\/PostStoreRequest.php.html#9\">App\\Modules\\CMS\\Http\\Requests\\V3\\Admin\\PostStoreRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/V3\/Admin\/PostUpdateRequest.php.html#9\">App\\Modules\\CMS\\Http\\Requests\\V3\\Admin\\PostUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/V3\/Admin\/PostsSeriesStoreRequest.php.html#24\">App\\Modules\\CMS\\Http\\Requests\\V3\\Admin\\PostsSeriesStoreRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/V3\/Admin\/PostsSeriesStoreRequest.php.html#32\">App\\Modules\\CMS\\Http\\Requests\\V3\\Admin\\PostsSeriesStoreRequest::messages<\/a>"],[0,1,"<a href=\"Requests\/V3\/Admin\/PostsSeriesUpdateRequest.php.html#24\">App\\Modules\\CMS\\Http\\Requests\\V3\\Admin\\PostsSeriesUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/V3\/Admin\/PostsSeriesUpdateRequest.php.html#33\">App\\Modules\\CMS\\Http\\Requests\\V3\\Admin\\PostsSeriesUpdateRequest::messages<\/a>"],[100,1,"<a href=\"Requests\/V3\/Admin\/SeriesStoreRequest.php.html#47\">App\\Modules\\CMS\\Http\\Requests\\V3\\Admin\\SeriesStoreRequest::rules<\/a>"],[100,1,"<a href=\"Requests\/V3\/Admin\/SeriesStoreRequest.php.html#72\">App\\Modules\\CMS\\Http\\Requests\\V3\\Admin\\SeriesStoreRequest::messages<\/a>"],[100,1,"<a href=\"Requests\/V3\/Admin\/SeriesUpdateRequest.php.html#51\">App\\Modules\\CMS\\Http\\Requests\\V3\\Admin\\SeriesUpdateRequest::rules<\/a>"],[100,1,"<a href=\"Requests\/V3\/Admin\/SeriesUpdateRequest.php.html#79\">App\\Modules\\CMS\\Http\\Requests\\V3\\Admin\\SeriesUpdateRequest::messages<\/a>"],[0,1,"<a href=\"Requests\/V3\/Client\/HookDownloadStoreRequest.php.html#24\">App\\Modules\\CMS\\Http\\Requests\\V3\\Client\\HookDownloadStoreRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/V3\/Client\/HookSignalRequest.php.html#9\">App\\Modules\\CMS\\Http\\Requests\\V3\\Client\\HookSignalRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/V3\/Client\/HookStoreRequest.php.html#9\">App\\Modules\\CMS\\Http\\Requests\\V3\\Client\\HookStoreRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/V3\/Client\/HookUpdateRequest.php.html#9\">App\\Modules\\CMS\\Http\\Requests\\V3\\Client\\HookUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/V3\/Client\/PostStoreRequest.php.html#9\">App\\Modules\\CMS\\Http\\Requests\\V3\\Client\\PostStoreRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/V3\/Client\/PostUpdateRequest.php.html#9\">App\\Modules\\CMS\\Http\\Requests\\V3\\Client\\PostUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/V3\/Client\/PostsSeriesStoreRequest.php.html#24\">App\\Modules\\CMS\\Http\\Requests\\V3\\Client\\PostsSeriesStoreRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/V3\/Client\/PostsSeriesUpdateRequest.php.html#24\">App\\Modules\\CMS\\Http\\Requests\\V3\\Client\\PostsSeriesUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/Web\/ExportLogRequest.php.html#26\">App\\Modules\\CMS\\Http\\Requests\\Web\\ExportLogRequest::rules<\/a>"],[0,2,"<a href=\"Resources\/API\/V1\/PostResource.php.html#37\">App\\Modules\\CMS\\Http\\Resources\\API\\V1\\PostResource::toArray<\/a>"],[0,1,"<a href=\"Resources\/API\/V1\/PostResource.php.html#62\">App\\Modules\\CMS\\Http\\Resources\\API\\V1\\PostResource::author<\/a>"],[0,1,"<a href=\"Resources\/API\/V1\/PostSearchResource.php.html#17\">App\\Modules\\CMS\\Http\\Resources\\API\\V1\\PostSearchResource::toArray<\/a>"],[0,1,"<a href=\"Resources\/API\/V1\/PostSearchResource.php.html#32\">App\\Modules\\CMS\\Http\\Resources\\API\\V1\\PostSearchResource::with<\/a>"],[0,3,"<a href=\"Resources\/Web\/CMSListResourceTransformer.php.html#50\">App\\Modules\\CMS\\Http\\Resources\\Web\\CMSListResourceTransformer::transform<\/a>"],[0,1,"<a href=\"Resources\/Web\/CMSListResourceTransformer.php.html#83\">App\\Modules\\CMS\\Http\\Resources\\Web\\CMSListResourceTransformer::getPostCategories<\/a>"],[0,1,"<a href=\"Resources\/Web\/CMSListResourceTransformer.php.html#88\">App\\Modules\\CMS\\Http\\Resources\\Web\\CMSListResourceTransformer::setPostCategories<\/a>"],[0,1,"<a href=\"Resources\/Web\/CMSListResourceTransformer.php.html#95\">App\\Modules\\CMS\\Http\\Resources\\Web\\CMSListResourceTransformer::getPostTags<\/a>"],[0,1,"<a href=\"Resources\/Web\/CMSListResourceTransformer.php.html#100\">App\\Modules\\CMS\\Http\\Resources\\Web\\CMSListResourceTransformer::setPostTags<\/a>"],[0,1,"<a href=\"Resources\/Web\/CMSListResourceTransformer.php.html#107\">App\\Modules\\CMS\\Http\\Resources\\Web\\CMSListResourceTransformer::getCategories<\/a>"],[0,1,"<a href=\"Resources\/Web\/CMSListResourceTransformer.php.html#112\">App\\Modules\\CMS\\Http\\Resources\\Web\\CMSListResourceTransformer::setCategories<\/a>"],[0,1,"<a href=\"Resources\/Web\/CMSListResourceTransformer.php.html#119\">App\\Modules\\CMS\\Http\\Resources\\Web\\CMSListResourceTransformer::getTags<\/a>"],[0,1,"<a href=\"Resources\/Web\/CMSListResourceTransformer.php.html#124\">App\\Modules\\CMS\\Http\\Resources\\Web\\CMSListResourceTransformer::setTags<\/a>"],[0,1,"<a href=\"Resources\/Web\/CMSListResourceTransformer.php.html#131\">App\\Modules\\CMS\\Http\\Resources\\Web\\CMSListResourceTransformer::getPodcastVideos<\/a>"],[0,1,"<a href=\"Resources\/Web\/CMSListResourceTransformer.php.html#136\">App\\Modules\\CMS\\Http\\Resources\\Web\\CMSListResourceTransformer::setPodcastVideos<\/a>"],[0,1,"<a href=\"Resources\/Web\/CMSListResourceTransformer.php.html#143\">App\\Modules\\CMS\\Http\\Resources\\Web\\CMSListResourceTransformer::getGalleries<\/a>"],[0,1,"<a href=\"Resources\/Web\/CMSListResourceTransformer.php.html#148\">App\\Modules\\CMS\\Http\\Resources\\Web\\CMSListResourceTransformer::setGalleries<\/a>"],[0,1,"<a href=\"Resources\/Web\/CMSListResourceTransformer.php.html#155\">App\\Modules\\CMS\\Http\\Resources\\Web\\CMSListResourceTransformer::getPersonas<\/a>"],[0,1,"<a href=\"Resources\/Web\/CMSListResourceTransformer.php.html#160\">App\\Modules\\CMS\\Http\\Resources\\Web\\CMSListResourceTransformer::setPersonas<\/a>"],[0,1,"<a href=\"Resources\/Web\/CMSListResourceTransformer.php.html#167\">App\\Modules\\CMS\\Http\\Resources\\Web\\CMSListResourceTransformer::getTerms<\/a>"],[0,1,"<a href=\"Resources\/Web\/CMSListResourceTransformer.php.html#172\">App\\Modules\\CMS\\Http\\Resources\\Web\\CMSListResourceTransformer::setTerms<\/a>"],[0,2,"<a href=\"Resources\/Web\/CMSListResourceTransformer.php.html#179\">App\\Modules\\CMS\\Http\\Resources\\Web\\CMSListResourceTransformer::getRelatedHooks<\/a>"],[0,1,"<a href=\"Resources\/Web\/CMSListResourceTransformer.php.html#192\">App\\Modules\\CMS\\Http\\Resources\\Web\\CMSListResourceTransformer::setRelatedHooks<\/a>"],[0,1,"<a href=\"Resources\/Web\/CMSListResourceTransformer.php.html#199\">App\\Modules\\CMS\\Http\\Resources\\Web\\CMSListResourceTransformer::setPostCategoriesCount<\/a>"],[0,1,"<a href=\"Resources\/Web\/CMSListResourceTransformer.php.html#206\">App\\Modules\\CMS\\Http\\Resources\\Web\\CMSListResourceTransformer::getPostCategoriesCount<\/a>"],[0,1,"<a href=\"Resources\/Web\/CMSListResourceTransformer.php.html#211\">App\\Modules\\CMS\\Http\\Resources\\Web\\CMSListResourceTransformer::setPostTagsCount<\/a>"],[0,1,"<a href=\"Resources\/Web\/CMSListResourceTransformer.php.html#218\">App\\Modules\\CMS\\Http\\Resources\\Web\\CMSListResourceTransformer::getPostTagsCount<\/a>"],[0,1,"<a href=\"Resources\/Web\/HookAddOrEditResourceTransformer.php.html#39\">App\\Modules\\CMS\\Http\\Resources\\Web\\HookAddOrEditResourceTransformer::transform<\/a>"],[0,1,"<a href=\"Resources\/Web\/HookAddOrEditResourceTransformer.php.html#54\">App\\Modules\\CMS\\Http\\Resources\\Web\\HookAddOrEditResourceTransformer::getPersonas<\/a>"],[0,1,"<a href=\"Resources\/Web\/HookAddOrEditResourceTransformer.php.html#59\">App\\Modules\\CMS\\Http\\Resources\\Web\\HookAddOrEditResourceTransformer::setPersonas<\/a>"],[0,1,"<a href=\"Resources\/Web\/HookAddOrEditResourceTransformer.php.html#66\">App\\Modules\\CMS\\Http\\Resources\\Web\\HookAddOrEditResourceTransformer::getCategories<\/a>"],[0,1,"<a href=\"Resources\/Web\/HookAddOrEditResourceTransformer.php.html#71\">App\\Modules\\CMS\\Http\\Resources\\Web\\HookAddOrEditResourceTransformer::setCategories<\/a>"],[0,1,"<a href=\"Resources\/Web\/HookAddOrEditResourceTransformer.php.html#78\">App\\Modules\\CMS\\Http\\Resources\\Web\\HookAddOrEditResourceTransformer::getTags<\/a>"],[0,1,"<a href=\"Resources\/Web\/HookAddOrEditResourceTransformer.php.html#83\">App\\Modules\\CMS\\Http\\Resources\\Web\\HookAddOrEditResourceTransformer::setTags<\/a>"],[0,1,"<a href=\"Resources\/Web\/HookAddOrEditResourceTransformer.php.html#90\">App\\Modules\\CMS\\Http\\Resources\\Web\\HookAddOrEditResourceTransformer::hook<\/a>"],[0,2,"<a href=\"Resources\/Web\/HookAddOrEditResourceTransformer.php.html#99\">App\\Modules\\CMS\\Http\\Resources\\Web\\HookAddOrEditResourceTransformer::media<\/a>"],[0,2,"<a href=\"Resources\/Web\/HookListResourceTransformerCollection.php.html#28\">App\\Modules\\CMS\\Http\\Resources\\Web\\HookListResourceTransformerCollection::transform<\/a>"],[0,2,"<a href=\"Resources\/Web\/HookListResourceTransformerCollection.php.html#76\">App\\Modules\\CMS\\Http\\Resources\\Web\\HookListResourceTransformerCollection::hookSubtitle<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/HookTransformer.php.html#52\">App\\Modules\\CMS\\Http\\Transformers\\V3\\Admin\\HookTransformer::includeTerms<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/HookTransformer.php.html#59\">App\\Modules\\CMS\\Http\\Transformers\\V3\\Admin\\HookTransformer::includeMedia<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/HookTransformer.php.html#66\">App\\Modules\\CMS\\Http\\Transformers\\V3\\Admin\\HookTransformer::addBanner<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/PostTransformer.php.html#68\">App\\Modules\\CMS\\Http\\Transformers\\V3\\Admin\\PostTransformer::includeTerms<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/PostTransformer.php.html#75\">App\\Modules\\CMS\\Http\\Transformers\\V3\\Admin\\PostTransformer::includeCategories<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/PostTransformer.php.html#82\">App\\Modules\\CMS\\Http\\Transformers\\V3\\Admin\\PostTransformer::includeTags<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/PostTransformer.php.html#89\">App\\Modules\\CMS\\Http\\Transformers\\V3\\Admin\\PostTransformer::includeMainCategories<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/PostTransformer.php.html#96\">App\\Modules\\CMS\\Http\\Transformers\\V3\\Admin\\PostTransformer::includeMainCategory<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/PostTransformer.php.html#103\">App\\Modules\\CMS\\Http\\Transformers\\V3\\Admin\\PostTransformer::includeComments<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/PostTransformer.php.html#110\">App\\Modules\\CMS\\Http\\Transformers\\V3\\Admin\\PostTransformer::includeApprovedComments<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/PostTransformer.php.html#117\">App\\Modules\\CMS\\Http\\Transformers\\V3\\Admin\\PostTransformer::includeUser<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/PostTransformer.php.html#124\">App\\Modules\\CMS\\Http\\Transformers\\V3\\Admin\\PostTransformer::includeMedia<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/SeriesTransformer.php.html#34\">App\\Modules\\CMS\\Http\\Transformers\\V3\\Admin\\SeriesTransformer::includePosts<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/SeriesTransformer.php.html#41\">App\\Modules\\CMS\\Http\\Transformers\\V3\\Admin\\SeriesTransformer::includeUser<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/HookTransformer.php.html#54\">App\\Modules\\CMS\\Http\\Transformers\\V3\\Client\\HookTransformer::includeTerms<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/HookTransformer.php.html#61\">App\\Modules\\CMS\\Http\\Transformers\\V3\\Client\\HookTransformer::includeMedia<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/HookTransformer.php.html#68\">App\\Modules\\CMS\\Http\\Transformers\\V3\\Client\\HookTransformer::addBanner<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/HookTransformer.php.html#73\">App\\Modules\\CMS\\Http\\Transformers\\V3\\Client\\HookTransformer::addHookLogo<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/PostTransformer.php.html#49\">App\\Modules\\CMS\\Http\\Transformers\\V3\\Client\\PostTransformer::includeUser<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/PostTransformer.php.html#56\">App\\Modules\\CMS\\Http\\Transformers\\V3\\Client\\PostTransformer::includeCategories<\/a>"],[0,2,"<a href=\"Transformers\/V3\/Client\/PostTransformer.php.html#63\">App\\Modules\\CMS\\Http\\Transformers\\V3\\Client\\PostTransformer::includeMainCategory<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/PostTransformer.php.html#72\">App\\Modules\\CMS\\Http\\Transformers\\V3\\Client\\PostTransformer::includeTags<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/PostTransformer.php.html#79\">App\\Modules\\CMS\\Http\\Transformers\\V3\\Client\\PostTransformer::includeComments<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/PostTransformer.php.html#86\">App\\Modules\\CMS\\Http\\Transformers\\V3\\Client\\PostTransformer::includeApprovedComments<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/PostTransformer.php.html#93\">App\\Modules\\CMS\\Http\\Transformers\\V3\\Client\\PostTransformer::addViews<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/SeriesTransformer.php.html#31\">App\\Modules\\CMS\\Http\\Transformers\\V3\\Client\\SeriesTransformer::includeUser<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>

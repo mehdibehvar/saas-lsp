@@ -37,74 +37,73 @@ Route::prefix('me')
 
 Route::prefix('core/user')
     ->name('core.user.')
-    ->middleware('throttle:20')
     ->group(static function (): void {
-        Route::get('list', [UserController::class, 'list'])
-            ->can('viewAny', User::class)
-            ->name('list')
-        ;
-
         Route::get('get-for-select', [UserController::class, 'getForSelect'])
             ->can('getForSelect', User::class)
-            ->withoutMiddleware('throttle')
             ->name('getForSelect')
         ;
+        Route::middleware('throttle:20')->group(static function (): void {
+            Route::get('list', [UserController::class, 'list'])
+                ->can('viewAny', User::class)
+                ->name('list')
+            ;
 
-        Route::post('create', [UserController::class, 'create'])
-            ->can('create', User::class)
-            ->name('create')
-        ;
+            Route::post('create', [UserController::class, 'create'])
+                ->can('create', User::class)
+                ->name('create')
+            ;
 
-        Route::get('login-as={user:id}', [UserController::class, 'loginAsAnotherUser'])
-            ->middleware('login-as.is-not.platform-owner')
-            ->name('login-as')
-        ;
+            Route::get('login-as={user:id}', [UserController::class, 'loginAsAnotherUser'])
+                ->middleware('login-as.is-not.platform-owner')
+                ->name('login-as')
+            ;
 
-        Route::get('login-as-yourself', [UserController::class, 'loginAsYourself'])
-            ->name('login-as-yourself')
-        ;
+            Route::get('login-as-yourself', [UserController::class, 'loginAsYourself'])
+                ->name('login-as-yourself')
+            ;
 
-        Route::get('import', [UserController::class, 'importFrom'])
-            ->name('import')
-        ;
+            Route::get('import', [UserController::class, 'importFrom'])
+                ->name('import')
+            ;
 
-        Route::post('import', [UserController::class, 'import']);
+            Route::post('import', [UserController::class, 'import']);
 
-        Route::put('update-password', [UserUpdateController::class, 'updatePassword'])
-            ->name('update-password')
-        ;
+            Route::put('update-password', [UserUpdateController::class, 'updatePassword'])
+                ->name('update-password')
+            ;
 
-        Route::put('update-info', [UserUpdateController::class, 'updateInfo'])
-            ->name('update-info')
-        ;
+            Route::put('update-info', [UserUpdateController::class, 'updateInfo'])
+                ->name('update-info')
+            ;
 
-        Route::put('update-mobile', [UserUpdateController::class, 'updateMobile'])
-            ->name('update-mobile')
-        ;
+            Route::put('update-mobile', [UserUpdateController::class, 'updateMobile'])
+                ->name('update-mobile')
+            ;
 
-        Route::put('update-mobile-directly', [UserUpdateController::class, 'updateMobileDirectly'])
-            ->name('update-mobile-directly')
-        ;
+            Route::put('update-mobile-directly', [UserUpdateController::class, 'updateMobileDirectly'])
+                ->name('update-mobile-directly')
+            ;
 
-        Route::put('update-password-directly', [UserUpdateController::class, 'updatePasswordDirectly'])
-            ->name('update-password-directly')
-        ;
+            Route::put('update-password-directly', [UserUpdateController::class, 'updatePasswordDirectly'])
+                ->name('update-password-directly')
+            ;
 
-        Route::put('update-email-directly', [UserUpdateController::class, 'updateEmailDirectly'])
-            ->name('update-email-directly')
-        ;
+            Route::put('update-email-directly', [UserUpdateController::class, 'updateEmailDirectly'])
+                ->name('update-email-directly')
+            ;
 
-        Route::put('update-name-directly', [UserUpdateController::class, 'updateNameDirectly'])
-            ->name('update-name-directly')
-        ;
+            Route::put('update-name-directly', [UserUpdateController::class, 'updateNameDirectly'])
+                ->name('update-name-directly')
+            ;
 
-        Route::put('update-verification-info', [UserUpdateController::class, 'updateVerificationInfo'])
-            ->name('update-verification-info')
-        ;
+            Route::put('update-verification-info', [UserUpdateController::class, 'updateVerificationInfo'])
+                ->name('update-verification-info')
+            ;
 
-        Route::put('update-address', [UserAddressController::class, 'update'])
-            ->name('update-address')
-        ;
+            Route::put('update-address', [UserAddressController::class, 'update'])
+                ->name('update-address')
+            ;
+        });
     });
 
 Route::prefix('core/user/resume')

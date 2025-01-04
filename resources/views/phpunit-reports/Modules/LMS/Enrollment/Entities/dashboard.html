@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/app/Modules/LMS/Enrollment/Entities</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../../../../_css/bootstrap.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../../_css/nv.d3.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../../_css/style.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../../../../index.html">/var/www/app</a></li>
+         <li class="breadcrumb-item"><a href="../../../index.html">Modules</a></li>
+         <li class="breadcrumb-item"><a href="../../index.html">LMS</a></li>
+         <li class="breadcrumb-item"><a href="../index.html">Enrollment</a></li>
+         <li class="breadcrumb-item"><a href="index.html">Entities</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="ChapterEnrollment.php.html#10">App\Modules\LMS\Enrollment\Entities\ChapterEnrollment</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EnrollmentLog.php.html#44">App\Modules\LMS\Enrollment\Entities\EnrollmentLog</a></td><td class="text-right">2%</td></tr>
+       <tr><td><a href="Enrollment.php.html#70">App\Modules\LMS\Enrollment\Entities\Enrollment</a></td><td class="text-right">6%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Enrollment.php.html#70">App\Modules\LMS\Enrollment\Entities\Enrollment</a></td><td class="text-right">2509</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="ChapterEnrollment.php.html#18"><abbr title="App\Modules\LMS\Enrollment\Entities\ChapterEnrollment::free">free</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ChapterEnrollment.php.html#29"><abbr title="App\Modules\LMS\Enrollment\Entities\ChapterEnrollment::exists">exists</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ChapterEnrollment.php.html#34"><abbr title="App\Modules\LMS\Enrollment\Entities\ChapterEnrollment::findByUserAndChapter">findByUserAndChapter</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ChapterEnrollment.php.html#39"><abbr title="App\Modules\LMS\Enrollment\Entities\ChapterEnrollment::item">item</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#122"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::haveAlreadyEnrolled">haveAlreadyEnrolled</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#133"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::exists">exists</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#144"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::findByUserAndProduct">findByUserAndProduct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#156"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::updateMainItemsCount">updateMainItemsCount</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#173"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::toggleActive">toggleActive</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#178"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::isActive">isActive</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#183"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::deactivate">deactivate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#193"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::activate">activate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#203"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::refund">refund</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#213"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::isRefunded">isRefunded</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#218"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::isExpired">isExpired</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#223"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::incrementVisitedCount">incrementVisitedCount</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#230"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::incrementStartedCount">incrementStartedCount</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#237"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::incrementCompletedCount">incrementCompletedCount</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#244"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::isOnetime">isOnetime</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#249"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::isInstallment">isInstallment</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#254"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::updateLogCounts">updateLogCounts</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#259"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::progressPercent">progressPercent</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#269"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::registerLicence">registerLicence</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#278"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::setGiftBecauseOfAttribute">setGiftBecauseOfAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#287"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::setGiftSourceAttribute">setGiftSourceAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#296"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::getGiftedByProduct">getGiftedByProduct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#306"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::getRemainedAmountAttribute">getRemainedAmountAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#311"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::getPublishedItemsCountAttribute">getPublishedItemsCountAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#316"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::getIsActiveInPersianAttribute">getIsActiveInPersianAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#321"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::getPayAmountInPersianAttribute">getPayAmountInPersianAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#328"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::getCreatedAtInPersianAttribute">getCreatedAtInPersianAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#333"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::getSupportExpirationDateInPersianAttribute">getSupportExpirationDateInPersianAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#338"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::getExpirationDateInPersianAttribute">getExpirationDateInPersianAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#343"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::getInactivationDescriptionAttribute">getInactivationDescriptionAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#348"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::getProgressPercentInPersianAttribute">getProgressPercentInPersianAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#355"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::gifts">gifts</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#360"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::campaign">campaign</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#365"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::utmLog">utmLog</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#370"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::cart">cart</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#385"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::creator">creator</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#390"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::brand">brand</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#394"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::affiliateAgent">affiliateAgent</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#399"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::enrollmentLogs">enrollmentLogs</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#404"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::completedEnrollmentLogs">completedEnrollmentLogs</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#419"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::isGifted">isGifted</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enrollment.php.html#424"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::isSettled">isSettled</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EnrollmentLog.php.html#56"><abbr title="App\Modules\LMS\Enrollment\Entities\EnrollmentLog::visited">visited</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EnrollmentLog.php.html#69"><abbr title="App\Modules\LMS\Enrollment\Entities\EnrollmentLog::completed">completed</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EnrollmentLog.php.html#82"><abbr title="App\Modules\LMS\Enrollment\Entities\EnrollmentLog::played">played</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EnrollmentLog.php.html#95"><abbr title="App\Modules\LMS\Enrollment\Entities\EnrollmentLog::addVisit">addVisit</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EnrollmentLog.php.html#102"><abbr title="App\Modules\LMS\Enrollment\Entities\EnrollmentLog::updateFirstVisitedAt">updateFirstVisitedAt</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EnrollmentLog.php.html#109"><abbr title="App\Modules\LMS\Enrollment\Entities\EnrollmentLog::updateLastVisitedAt">updateLastVisitedAt</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EnrollmentLog.php.html#116"><abbr title="App\Modules\LMS\Enrollment\Entities\EnrollmentLog::updateFirstPlayedAt">updateFirstPlayedAt</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EnrollmentLog.php.html#123"><abbr title="App\Modules\LMS\Enrollment\Entities\EnrollmentLog::updateLastPlayedAt">updateLastPlayedAt</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EnrollmentLog.php.html#130"><abbr title="App\Modules\LMS\Enrollment\Entities\EnrollmentLog::updateCompletedAt">updateCompletedAt</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EnrollmentLog.php.html#137"><abbr title="App\Modules\LMS\Enrollment\Entities\EnrollmentLog::setNewIp">setNewIp</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EnrollmentLog.php.html#149"><abbr title="App\Modules\LMS\Enrollment\Entities\EnrollmentLog::enrollment">enrollment</abbr></a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Enrollment.php.html#173"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::toggleActive">toggleActive</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Enrollment.php.html#203"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::refund">refund</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Enrollment.php.html#218"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::isExpired">isExpired</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Enrollment.php.html#259"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::progressPercent">progressPercent</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Enrollment.php.html#296"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::getGiftedByProduct">getGiftedByProduct</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Enrollment.php.html#316"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::getIsActiveInPersianAttribute">getIsActiveInPersianAttribute</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Enrollment.php.html#321"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::getPayAmountInPersianAttribute">getPayAmountInPersianAttribute</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Enrollment.php.html#333"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::getSupportExpirationDateInPersianAttribute">getSupportExpirationDateInPersianAttribute</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Enrollment.php.html#338"><abbr title="App\Modules\LMS\Enrollment\Entities\Enrollment::getExpirationDateInPersianAttribute">getExpirationDateInPersianAttribute</abbr></a></td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 9.2.32</a> using <a href="https://secure.php.net/" target="_top">PHP 8.1.31</a> and <a href="https://phpunit.de/">PHPUnit 9.6.22</a> at Thu Jan 2 18:35:57 +0330 2025.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../../../../_js/jquery.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../../_js/d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../../_js/nv.d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([1,2,0,0,0,0,0,0,0,0,0,1], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([57,0,0,0,0,0,0,0,0,0,0,4], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[100,0,"<a href=\"Certification.php.html#7\">App\\Modules\\LMS\\Enrollment\\Entities\\Certification<\/a>"],[0,4,"<a href=\"ChapterEnrollment.php.html#10\">App\\Modules\\LMS\\Enrollment\\Entities\\ChapterEnrollment<\/a>"],[6.730769230769231,55,"<a href=\"Enrollment.php.html#70\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment<\/a>"],[2.5,12,"<a href=\"EnrollmentLog.php.html#44\">App\\Modules\\LMS\\Enrollment\\Entities\\EnrollmentLog<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[0,1,"<a href=\"ChapterEnrollment.php.html#18\">App\\Modules\\LMS\\Enrollment\\Entities\\ChapterEnrollment::free<\/a>"],[0,1,"<a href=\"ChapterEnrollment.php.html#29\">App\\Modules\\LMS\\Enrollment\\Entities\\ChapterEnrollment::exists<\/a>"],[0,1,"<a href=\"ChapterEnrollment.php.html#34\">App\\Modules\\LMS\\Enrollment\\Entities\\ChapterEnrollment::findByUserAndChapter<\/a>"],[0,1,"<a href=\"ChapterEnrollment.php.html#39\">App\\Modules\\LMS\\Enrollment\\Entities\\ChapterEnrollment::item<\/a>"],[0,1,"<a href=\"Enrollment.php.html#122\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::haveAlreadyEnrolled<\/a>"],[0,1,"<a href=\"Enrollment.php.html#133\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::exists<\/a>"],[0,1,"<a href=\"Enrollment.php.html#144\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::findByUserAndProduct<\/a>"],[0,1,"<a href=\"Enrollment.php.html#156\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::updateMainItemsCount<\/a>"],[0,2,"<a href=\"Enrollment.php.html#173\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::toggleActive<\/a>"],[0,1,"<a href=\"Enrollment.php.html#178\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::isActive<\/a>"],[0,1,"<a href=\"Enrollment.php.html#183\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::deactivate<\/a>"],[0,1,"<a href=\"Enrollment.php.html#193\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::activate<\/a>"],[0,2,"<a href=\"Enrollment.php.html#203\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::refund<\/a>"],[0,1,"<a href=\"Enrollment.php.html#213\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::isRefunded<\/a>"],[0,2,"<a href=\"Enrollment.php.html#218\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::isExpired<\/a>"],[0,1,"<a href=\"Enrollment.php.html#223\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::incrementVisitedCount<\/a>"],[0,1,"<a href=\"Enrollment.php.html#230\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::incrementStartedCount<\/a>"],[0,1,"<a href=\"Enrollment.php.html#237\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::incrementCompletedCount<\/a>"],[0,1,"<a href=\"Enrollment.php.html#244\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::isOnetime<\/a>"],[0,1,"<a href=\"Enrollment.php.html#249\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::isInstallment<\/a>"],[0,1,"<a href=\"Enrollment.php.html#254\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::updateLogCounts<\/a>"],[0,2,"<a href=\"Enrollment.php.html#259\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::progressPercent<\/a>"],[0,1,"<a href=\"Enrollment.php.html#269\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::registerLicence<\/a>"],[0,1,"<a href=\"Enrollment.php.html#278\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::setGiftBecauseOfAttribute<\/a>"],[0,1,"<a href=\"Enrollment.php.html#287\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::setGiftSourceAttribute<\/a>"],[0,2,"<a href=\"Enrollment.php.html#296\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::getGiftedByProduct<\/a>"],[0,1,"<a href=\"Enrollment.php.html#306\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::getRemainedAmountAttribute<\/a>"],[0,1,"<a href=\"Enrollment.php.html#311\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::getPublishedItemsCountAttribute<\/a>"],[0,2,"<a href=\"Enrollment.php.html#316\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::getIsActiveInPersianAttribute<\/a>"],[0,2,"<a href=\"Enrollment.php.html#321\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::getPayAmountInPersianAttribute<\/a>"],[0,1,"<a href=\"Enrollment.php.html#328\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::getCreatedAtInPersianAttribute<\/a>"],[0,2,"<a href=\"Enrollment.php.html#333\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::getSupportExpirationDateInPersianAttribute<\/a>"],[0,2,"<a href=\"Enrollment.php.html#338\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::getExpirationDateInPersianAttribute<\/a>"],[0,1,"<a href=\"Enrollment.php.html#343\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::getInactivationDescriptionAttribute<\/a>"],[0,1,"<a href=\"Enrollment.php.html#348\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::getProgressPercentInPersianAttribute<\/a>"],[0,1,"<a href=\"Enrollment.php.html#355\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::gifts<\/a>"],[0,1,"<a href=\"Enrollment.php.html#360\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::campaign<\/a>"],[0,1,"<a href=\"Enrollment.php.html#365\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::utmLog<\/a>"],[0,1,"<a href=\"Enrollment.php.html#370\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::cart<\/a>"],[100,1,"<a href=\"Enrollment.php.html#375\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::entity<\/a>"],[100,1,"<a href=\"Enrollment.php.html#380\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::user<\/a>"],[0,1,"<a href=\"Enrollment.php.html#385\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::creator<\/a>"],[0,1,"<a href=\"Enrollment.php.html#390\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::brand<\/a>"],[0,1,"<a href=\"Enrollment.php.html#394\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::affiliateAgent<\/a>"],[0,1,"<a href=\"Enrollment.php.html#399\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::enrollmentLogs<\/a>"],[0,1,"<a href=\"Enrollment.php.html#404\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::completedEnrollmentLogs<\/a>"],[100,2,"<a href=\"Enrollment.php.html#409\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::boot<\/a>"],[0,1,"<a href=\"Enrollment.php.html#419\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::isGifted<\/a>"],[0,1,"<a href=\"Enrollment.php.html#424\">App\\Modules\\LMS\\Enrollment\\Entities\\Enrollment::isSettled<\/a>"],[0,1,"<a href=\"EnrollmentLog.php.html#56\">App\\Modules\\LMS\\Enrollment\\Entities\\EnrollmentLog::visited<\/a>"],[0,1,"<a href=\"EnrollmentLog.php.html#69\">App\\Modules\\LMS\\Enrollment\\Entities\\EnrollmentLog::completed<\/a>"],[0,1,"<a href=\"EnrollmentLog.php.html#82\">App\\Modules\\LMS\\Enrollment\\Entities\\EnrollmentLog::played<\/a>"],[0,1,"<a href=\"EnrollmentLog.php.html#95\">App\\Modules\\LMS\\Enrollment\\Entities\\EnrollmentLog::addVisit<\/a>"],[0,1,"<a href=\"EnrollmentLog.php.html#102\">App\\Modules\\LMS\\Enrollment\\Entities\\EnrollmentLog::updateFirstVisitedAt<\/a>"],[0,1,"<a href=\"EnrollmentLog.php.html#109\">App\\Modules\\LMS\\Enrollment\\Entities\\EnrollmentLog::updateLastVisitedAt<\/a>"],[0,1,"<a href=\"EnrollmentLog.php.html#116\">App\\Modules\\LMS\\Enrollment\\Entities\\EnrollmentLog::updateFirstPlayedAt<\/a>"],[0,1,"<a href=\"EnrollmentLog.php.html#123\">App\\Modules\\LMS\\Enrollment\\Entities\\EnrollmentLog::updateLastPlayedAt<\/a>"],[0,1,"<a href=\"EnrollmentLog.php.html#130\">App\\Modules\\LMS\\Enrollment\\Entities\\EnrollmentLog::updateCompletedAt<\/a>"],[0,1,"<a href=\"EnrollmentLog.php.html#137\">App\\Modules\\LMS\\Enrollment\\Entities\\EnrollmentLog::setNewIp<\/a>"],[100,1,"<a href=\"EnrollmentLog.php.html#144\">App\\Modules\\LMS\\Enrollment\\Entities\\EnrollmentLog::productItem<\/a>"],[0,1,"<a href=\"EnrollmentLog.php.html#149\">App\\Modules\\LMS\\Enrollment\\Entities\\EnrollmentLog::enrollment<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>
