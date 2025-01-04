@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/app/Core/Quiz/Entities</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../../../_css/bootstrap.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/nv.d3.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/style.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../../../index.html">/var/www/app</a></li>
+         <li class="breadcrumb-item"><a href="../../index.html">Core</a></li>
+         <li class="breadcrumb-item"><a href="../index.html">Quiz</a></li>
+         <li class="breadcrumb-item"><a href="index.html">Entities</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Answer.php.html#42">App\Core\Quiz\Entities\Answer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AnswerLog.php.html#31">App\Core\Quiz\Entities\AnswerLog</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Answersheet.php.html#52">App\Core\Quiz\Entities\Answersheet</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Quiz.php.html#43">App\Core\Quiz\Entities\Quiz</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Question.php.html#55">App\Core\Quiz\Entities\Question</a></td><td class="text-right">1%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Question.php.html#55">App\Core\Quiz\Entities\Question</a></td><td class="text-right">1648</td></tr>
+       <tr><td><a href="Answer.php.html#42">App\Core\Quiz\Entities\Answer</a></td><td class="text-right">380</td></tr>
+       <tr><td><a href="Answersheet.php.html#52">App\Core\Quiz\Entities\Answersheet</a></td><td class="text-right">156</td></tr>
+       <tr><td><a href="AnswerLog.php.html#31">App\Core\Quiz\Entities\AnswerLog</a></td><td class="text-right">90</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Answer.php.html#67"><abbr title="App\Core\Quiz\Entities\Answer::reactionOptions">reactionOptions</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Answer.php.html#81"><abbr title="App\Core\Quiz\Entities\Answer::newFactory">newFactory</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Answer.php.html#86"><abbr title="App\Core\Quiz\Entities\Answer::question">question</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Answer.php.html#91"><abbr title="App\Core\Quiz\Entities\Answer::user">user</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Answer.php.html#96"><abbr title="App\Core\Quiz\Entities\Answer::quiz">quiz</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Answer.php.html#101"><abbr title="App\Core\Quiz\Entities\Answer::answersheet">answersheet</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Answer.php.html#106"><abbr title="App\Core\Quiz\Entities\Answer::logs">logs</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Answer.php.html#111"><abbr title="App\Core\Quiz\Entities\Answer::showAnswer">showAnswer</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Answer.php.html#122"><abbr title="App\Core\Quiz\Entities\Answer::answer">answer</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Answer.php.html#138"><abbr title="App\Core\Quiz\Entities\Answer::correctedAnswer">correctedAnswer</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Answer.php.html#158"><abbr title="App\Core\Quiz\Entities\Answer::getOwnerId">getOwnerId</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AnswerLog.php.html#46"><abbr title="App\Core\Quiz\Entities\AnswerLog::log">log</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AnswerLog.php.html#58"><abbr title="App\Core\Quiz\Entities\AnswerLog::user">user</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AnswerLog.php.html#63"><abbr title="App\Core\Quiz\Entities\AnswerLog::relatedAnswer">relatedAnswer</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AnswerLog.php.html#68"><abbr title="App\Core\Quiz\Entities\AnswerLog::answer">answer</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AnswerLog.php.html#84"><abbr title="App\Core\Quiz\Entities\AnswerLog::correctedAnswer">correctedAnswer</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Answersheet.php.html#78"><abbr title="App\Core\Quiz\Entities\Answersheet::newFactory">newFactory</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Answersheet.php.html#83"><abbr title="App\Core\Quiz\Entities\Answersheet::user">user</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Answersheet.php.html#88"><abbr title="App\Core\Quiz\Entities\Answersheet::corrector">corrector</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Answersheet.php.html#93"><abbr title="App\Core\Quiz\Entities\Answersheet::quiz">quiz</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Answersheet.php.html#98"><abbr title="App\Core\Quiz\Entities\Answersheet::answers">answers</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Answersheet.php.html#103"><abbr title="App\Core\Quiz\Entities\Answersheet::duration">duration</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Answersheet.php.html#122"><abbr title="App\Core\Quiz\Entities\Answersheet::note">note</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Answersheet.php.html#129"><abbr title="App\Core\Quiz\Entities\Answersheet::scopeGetWithRowNumber">scopeGetWithRowNumber</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Question.php.html#82"><abbr title="App\Core\Quiz\Entities\Question::getMultiChoiceDataChart">getMultiChoiceDataChart</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Question.php.html#114"><abbr title="App\Core\Quiz\Entities\Question::getLikertDataChart">getLikertDataChart</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Question.php.html#130"><abbr title="App\Core\Quiz\Entities\Question::correctOptions">correctOptions</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Question.php.html#146"><abbr title="App\Core\Quiz\Entities\Question::hasSeveralCorrectOptions">hasSeveralCorrectOptions</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Question.php.html#163"><abbr title="App\Core\Quiz\Entities\Question::isAnswerCorrect">isAnswerCorrect</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Question.php.html#190"><abbr title="App\Core\Quiz\Entities\Question::answers">answers</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Question.php.html#195"><abbr title="App\Core\Quiz\Entities\Question::currentUserAnswer">currentUserAnswer</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Question.php.html#200"><abbr title="App\Core\Quiz\Entities\Question::createdAtInPersian">createdAtInPersian</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Question.php.html#207"><abbr title="App\Core\Quiz\Entities\Question::questionShort">questionShort</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Question.php.html#214"><abbr title="App\Core\Quiz\Entities\Question::question">question</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Question.php.html#221"><abbr title="App\Core\Quiz\Entities\Question::answerDescription">answerDescription</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Question.php.html#228"><abbr title="App\Core\Quiz\Entities\Question::newFactory">newFactory</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Quiz.php.html#58"><abbr title="App\Core\Quiz\Entities\Quiz::newFactory">newFactory</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Quiz.php.html#63"><abbr title="App\Core\Quiz\Entities\Quiz::creator">creator</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Quiz.php.html#68"><abbr title="App\Core\Quiz\Entities\Quiz::productItem">productItem</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Quiz.php.html#73"><abbr title="App\Core\Quiz\Entities\Quiz::questions">questions</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Quiz.php.html#78"><abbr title="App\Core\Quiz\Entities\Quiz::answers">answers</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Quiz.php.html#83"><abbr title="App\Core\Quiz\Entities\Quiz::answersheets">answersheets</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Quiz.php.html#88"><abbr title="App\Core\Quiz\Entities\Quiz::currentUserAnswersheet">currentUserAnswersheet</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Quiz.php.html#95"><abbr title="App\Core\Quiz\Entities\Quiz::isUserParticipated">isUserParticipated</abbr></a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Question.php.html#82"><abbr title="App\Core\Quiz\Entities\Question::getMultiChoiceDataChart">getMultiChoiceDataChart</abbr></a></td><td class="text-right">72</td></tr>
+       <tr><td><a href="Question.php.html#163"><abbr title="App\Core\Quiz\Entities\Question::isAnswerCorrect">isAnswerCorrect</abbr></a></td><td class="text-right">72</td></tr>
+       <tr><td><a href="Question.php.html#146"><abbr title="App\Core\Quiz\Entities\Question::hasSeveralCorrectOptions">hasSeveralCorrectOptions</abbr></a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="Question.php.html#130"><abbr title="App\Core\Quiz\Entities\Question::correctOptions">correctOptions</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Answer.php.html#111"><abbr title="App\Core\Quiz\Entities\Answer::showAnswer">showAnswer</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Answer.php.html#138"><abbr title="App\Core\Quiz\Entities\Answer::correctedAnswer">correctedAnswer</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Answersheet.php.html#103"><abbr title="App\Core\Quiz\Entities\Answersheet::duration">duration</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Question.php.html#114"><abbr title="App\Core\Quiz\Entities\Question::getLikertDataChart">getLikertDataChart</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Answer.php.html#122"><abbr title="App\Core\Quiz\Entities\Answer::answer">answer</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="AnswerLog.php.html#68"><abbr title="App\Core\Quiz\Entities\AnswerLog::answer">answer</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="AnswerLog.php.html#84"><abbr title="App\Core\Quiz\Entities\AnswerLog::correctedAnswer">correctedAnswer</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Answersheet.php.html#122"><abbr title="App\Core\Quiz\Entities\Answersheet::note">note</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Question.php.html#214"><abbr title="App\Core\Quiz\Entities\Question::question">question</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Question.php.html#221"><abbr title="App\Core\Quiz\Entities\Question::answerDescription">answerDescription</abbr></a></td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 9.2.32</a> using <a href="https://secure.php.net/" target="_top">PHP 8.1.31</a> and <a href="https://phpunit.de/">PHPUnit 9.6.22</a> at Thu Jan 2 18:35:57 +0330 2025.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../../../_js/jquery.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../_js/d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../_js/nv.d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([4,1,0,0,0,0,0,0,0,0,0,0], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([44,0,0,0,0,0,0,0,0,0,0,1], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[0,19,"<a href=\"Answer.php.html#42\">App\\Core\\Quiz\\Entities\\Answer<\/a>"],[0,9,"<a href=\"AnswerLog.php.html#31\">App\\Core\\Quiz\\Entities\\AnswerLog<\/a>"],[0,12,"<a href=\"Answersheet.php.html#52\">App\\Core\\Quiz\\Entities\\Answersheet<\/a>"],[1.4705882352941175,41,"<a href=\"Question.php.html#55\">App\\Core\\Quiz\\Entities\\Question<\/a>"],[0,8,"<a href=\"Quiz.php.html#43\">App\\Core\\Quiz\\Entities\\Quiz<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[0,1,"<a href=\"Answer.php.html#67\">App\\Core\\Quiz\\Entities\\Answer::reactionOptions<\/a>"],[0,1,"<a href=\"Answer.php.html#81\">App\\Core\\Quiz\\Entities\\Answer::newFactory<\/a>"],[0,1,"<a href=\"Answer.php.html#86\">App\\Core\\Quiz\\Entities\\Answer::question<\/a>"],[0,1,"<a href=\"Answer.php.html#91\">App\\Core\\Quiz\\Entities\\Answer::user<\/a>"],[0,1,"<a href=\"Answer.php.html#96\">App\\Core\\Quiz\\Entities\\Answer::quiz<\/a>"],[0,1,"<a href=\"Answer.php.html#101\">App\\Core\\Quiz\\Entities\\Answer::answersheet<\/a>"],[0,1,"<a href=\"Answer.php.html#106\">App\\Core\\Quiz\\Entities\\Answer::logs<\/a>"],[0,4,"<a href=\"Answer.php.html#111\">App\\Core\\Quiz\\Entities\\Answer::showAnswer<\/a>"],[0,3,"<a href=\"Answer.php.html#122\">App\\Core\\Quiz\\Entities\\Answer::answer<\/a>"],[0,4,"<a href=\"Answer.php.html#138\">App\\Core\\Quiz\\Entities\\Answer::correctedAnswer<\/a>"],[0,1,"<a href=\"Answer.php.html#158\">App\\Core\\Quiz\\Entities\\Answer::getOwnerId<\/a>"],[0,1,"<a href=\"AnswerLog.php.html#46\">App\\Core\\Quiz\\Entities\\AnswerLog::log<\/a>"],[0,1,"<a href=\"AnswerLog.php.html#58\">App\\Core\\Quiz\\Entities\\AnswerLog::user<\/a>"],[0,1,"<a href=\"AnswerLog.php.html#63\">App\\Core\\Quiz\\Entities\\AnswerLog::relatedAnswer<\/a>"],[0,3,"<a href=\"AnswerLog.php.html#68\">App\\Core\\Quiz\\Entities\\AnswerLog::answer<\/a>"],[0,3,"<a href=\"AnswerLog.php.html#84\">App\\Core\\Quiz\\Entities\\AnswerLog::correctedAnswer<\/a>"],[0,1,"<a href=\"Answersheet.php.html#78\">App\\Core\\Quiz\\Entities\\Answersheet::newFactory<\/a>"],[0,1,"<a href=\"Answersheet.php.html#83\">App\\Core\\Quiz\\Entities\\Answersheet::user<\/a>"],[0,1,"<a href=\"Answersheet.php.html#88\">App\\Core\\Quiz\\Entities\\Answersheet::corrector<\/a>"],[0,1,"<a href=\"Answersheet.php.html#93\">App\\Core\\Quiz\\Entities\\Answersheet::quiz<\/a>"],[0,1,"<a href=\"Answersheet.php.html#98\">App\\Core\\Quiz\\Entities\\Answersheet::answers<\/a>"],[0,4,"<a href=\"Answersheet.php.html#103\">App\\Core\\Quiz\\Entities\\Answersheet::duration<\/a>"],[0,2,"<a href=\"Answersheet.php.html#122\">App\\Core\\Quiz\\Entities\\Answersheet::note<\/a>"],[0,1,"<a href=\"Answersheet.php.html#129\">App\\Core\\Quiz\\Entities\\Answersheet::scopeGetWithRowNumber<\/a>"],[0,8,"<a href=\"Question.php.html#82\">App\\Core\\Quiz\\Entities\\Question::getMultiChoiceDataChart<\/a>"],[0,4,"<a href=\"Question.php.html#114\">App\\Core\\Quiz\\Entities\\Question::getLikertDataChart<\/a>"],[0,5,"<a href=\"Question.php.html#130\">App\\Core\\Quiz\\Entities\\Question::correctOptions<\/a>"],[0,6,"<a href=\"Question.php.html#146\">App\\Core\\Quiz\\Entities\\Question::hasSeveralCorrectOptions<\/a>"],[0,8,"<a href=\"Question.php.html#163\">App\\Core\\Quiz\\Entities\\Question::isAnswerCorrect<\/a>"],[100,1,"<a href=\"Question.php.html#185\">App\\Core\\Quiz\\Entities\\Question::quiz<\/a>"],[0,1,"<a href=\"Question.php.html#190\">App\\Core\\Quiz\\Entities\\Question::answers<\/a>"],[0,1,"<a href=\"Question.php.html#195\">App\\Core\\Quiz\\Entities\\Question::currentUserAnswer<\/a>"],[0,1,"<a href=\"Question.php.html#200\">App\\Core\\Quiz\\Entities\\Question::createdAtInPersian<\/a>"],[0,1,"<a href=\"Question.php.html#207\">App\\Core\\Quiz\\Entities\\Question::questionShort<\/a>"],[0,2,"<a href=\"Question.php.html#214\">App\\Core\\Quiz\\Entities\\Question::question<\/a>"],[0,2,"<a href=\"Question.php.html#221\">App\\Core\\Quiz\\Entities\\Question::answerDescription<\/a>"],[0,1,"<a href=\"Question.php.html#228\">App\\Core\\Quiz\\Entities\\Question::newFactory<\/a>"],[0,1,"<a href=\"Quiz.php.html#58\">App\\Core\\Quiz\\Entities\\Quiz::newFactory<\/a>"],[0,1,"<a href=\"Quiz.php.html#63\">App\\Core\\Quiz\\Entities\\Quiz::creator<\/a>"],[0,1,"<a href=\"Quiz.php.html#68\">App\\Core\\Quiz\\Entities\\Quiz::productItem<\/a>"],[0,1,"<a href=\"Quiz.php.html#73\">App\\Core\\Quiz\\Entities\\Quiz::questions<\/a>"],[0,1,"<a href=\"Quiz.php.html#78\">App\\Core\\Quiz\\Entities\\Quiz::answers<\/a>"],[0,1,"<a href=\"Quiz.php.html#83\">App\\Core\\Quiz\\Entities\\Quiz::answersheets<\/a>"],[0,1,"<a href=\"Quiz.php.html#88\">App\\Core\\Quiz\\Entities\\Quiz::currentUserAnswersheet<\/a>"],[0,1,"<a href=\"Quiz.php.html#95\">App\\Core\\Quiz\\Entities\\Quiz::isUserParticipated<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>

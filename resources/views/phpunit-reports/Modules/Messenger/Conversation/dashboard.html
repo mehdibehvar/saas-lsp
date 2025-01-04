@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/app/Modules/Messenger/Conversation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../../../_css/bootstrap.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/nv.d3.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/style.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../../../index.html">/var/www/app</a></li>
+         <li class="breadcrumb-item"><a href="../../index.html">Modules</a></li>
+         <li class="breadcrumb-item"><a href="../index.html">Messenger</a></li>
+         <li class="breadcrumb-item"><a href="index.html">Conversation</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Database/factories/ConversationFactory.php.html#15">App\Modules\Messenger\Conversation\Database\factories\ConversationFactory</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Database/seeders/ConversationSeeder.php.html#8">App\Modules\Messenger\Conversation\Database\seeders\ConversationSeeder</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Conversation.php.html#18">App\Modules\Messenger\Conversation\Entities\Conversation</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Events/MessageSent.php.html#18">App\Modules\Messenger\Conversation\Events\MessageSent</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/ConversationController.php.html#12">App\Modules\Messenger\Conversation\Http\Controllers\API\V3\Admin\ConversationController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/ConversationUserController.php.html#12">App\Modules\Messenger\Conversation\Http\Controllers\API\V3\Admin\ConversationUserController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/ConversationUserPivotController.php.html#12">App\Modules\Messenger\Conversation\Http\Controllers\API\V3\Admin\ConversationUserPivotController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/ConversationController.php.html#12">App\Modules\Messenger\Conversation\Http\Controllers\API\V3\Client\ConversationController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/ConversationUserController.php.html#12">App\Modules\Messenger\Conversation\Http\Controllers\API\V3\Client\ConversationUserController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/ConversationUserPivotController.php.html#12">App\Modules\Messenger\Conversation\Http\Controllers\API\V3\Client\ConversationUserPivotController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/Api/Microservice/ConversationController.php.html#11">App\Modules\Messenger\Conversation\Http\Controllers\Api\Microservice\ConversationController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/Api/Microservice/ConversationUserController.php.html#10">App\Modules\Messenger\Conversation\Http\Controllers\Api\Microservice\ConversationUserController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/Api/V1/ConversationController.php.html#10">App\Modules\Messenger\Conversation\Http\Controllers\Api\V1\ConversationController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/Api/Microservice/ConversationRequest.php.html#10">App\Modules\Messenger\Conversation\Http\Requests\Api\Microservice\ConversationRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/Api/Microservice/ConversationUserRequest.php.html#9">App\Modules\Messenger\Conversation\Http\Requests\Api\Microservice\ConversationUserRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/ConversationStoreRequest.php.html#7">App\Modules\Messenger\Conversation\Http\Requests\V3\Admin\ConversationStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/ConversationUpdateRequest.php.html#7">App\Modules\Messenger\Conversation\Http\Requests\V3\Admin\ConversationUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/ConversationUserPivotStoreRequest.php.html#7">App\Modules\Messenger\Conversation\Http\Requests\V3\Admin\ConversationUserPivotStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/ConversationUserPivotUpdateRequest.php.html#7">App\Modules\Messenger\Conversation\Http\Requests\V3\Admin\ConversationUserPivotUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/ConversationUserStoreRequest.php.html#7">App\Modules\Messenger\Conversation\Http\Requests\V3\Admin\ConversationUserStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/ConversationUserUpdateRequest.php.html#7">App\Modules\Messenger\Conversation\Http\Requests\V3\Admin\ConversationUserUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/ConversationStoreRequest.php.html#7">App\Modules\Messenger\Conversation\Http\Requests\V3\Client\ConversationStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/ConversationUpdateRequest.php.html#7">App\Modules\Messenger\Conversation\Http\Requests\V3\Client\ConversationUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/ConversationUserPivotStoreRequest.php.html#7">App\Modules\Messenger\Conversation\Http\Requests\V3\Client\ConversationUserPivotStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/ConversationUserPivotUpdateRequest.php.html#7">App\Modules\Messenger\Conversation\Http\Requests\V3\Client\ConversationUserPivotUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/ConversationUserStoreRequest.php.html#7">App\Modules\Messenger\Conversation\Http\Requests\V3\Client\ConversationUserStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/ConversationUserUpdateRequest.php.html#7">App\Modules\Messenger\Conversation\Http\Requests\V3\Client\ConversationUserUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Resources/Api/Microservice/ConversationResource.php.html#10">App\Modules\Messenger\Conversation\Http\Resources\Api\Microservice\ConversationResource</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Resources/Api/V1/ConversationResource.php.html#11">App\Modules\Messenger\Conversation\Http\Resources\Api\V1\ConversationResource</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/ConversationTransformer.php.html#12">App\Modules\Messenger\Conversation\Http\Transformers\V3\Admin\ConversationTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/ConversationTransformer.php.html#12">App\Modules\Messenger\Conversation\Http\Transformers\V3\Client\ConversationTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Jobs/SendMessageToConversationsList.php.html#14">App\Modules\Messenger\Conversation\Jobs\SendMessageToConversationsList</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Jobs/UpdateLatestDeliveryConversation.php.html#12">App\Modules\Messenger\Conversation\Jobs\UpdateLatestDeliveryConversation</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Jobs/UpdateLatestSeenOnlineUsersInConversation.php.html#13">App\Modules\Messenger\Conversation\Jobs\UpdateLatestSeenOnlineUsersInConversation</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Jobs/UpdateLatestSeenUser.php.html#12">App\Modules\Messenger\Conversation\Jobs\UpdateLatestSeenUser</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/ConversationRepository.php.html#8">App\Modules\Messenger\Conversation\Repositories\ConversationRepository</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/ConversationUserPivotRepository.php.html#8">App\Modules\Messenger\Conversation\Repositories\ConversationUserPivotRepository</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/ConversationUserRepository.php.html#8">App\Modules\Messenger\Conversation\Repositories\ConversationUserRepository</a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Entities/Conversation.php.html#18">App\Modules\Messenger\Conversation\Entities\Conversation</a></td><td class="text-right">90</td></tr>
+       <tr><td><a href="Http/Controllers/Api/Microservice/ConversationController.php.html#11">App\Modules\Messenger\Conversation\Http\Controllers\Api\Microservice\ConversationController</a></td><td class="text-right">72</td></tr>
+       <tr><td><a href="Http/Controllers/Api/Microservice/ConversationUserController.php.html#10">App\Modules\Messenger\Conversation\Http\Controllers\Api\Microservice\ConversationUserController</a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Jobs/SendMessageToConversationsList.php.html#14">App\Modules\Messenger\Conversation\Jobs\SendMessageToConversationsList</a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Jobs/UpdateLatestSeenOnlineUsersInConversation.php.html#13">App\Modules\Messenger\Conversation\Jobs\UpdateLatestSeenOnlineUsersInConversation</a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Http/Requests/Api/Microservice/ConversationRequest.php.html#10">App\Modules\Messenger\Conversation\Http\Requests\Api\Microservice\ConversationRequest</a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Http/Requests/Api/Microservice/ConversationUserRequest.php.html#9">App\Modules\Messenger\Conversation\Http\Requests\Api\Microservice\ConversationUserRequest</a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Http/Controllers/Api/V1/ConversationController.php.html#10">App\Modules\Messenger\Conversation\Http\Controllers\Api\V1\ConversationController</a></td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Database/factories/ConversationFactory.php.html#22"><abbr title="App\Modules\Messenger\Conversation\Database\factories\ConversationFactory::definition">definition</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Database/seeders/ConversationSeeder.php.html#15"><abbr title="App\Modules\Messenger\Conversation\Database\seeders\ConversationSeeder::run">run</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Conversation.php.html#35"><abbr title="App\Modules\Messenger\Conversation\Entities\Conversation::newFactory">newFactory</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Conversation.php.html#40"><abbr title="App\Modules\Messenger\Conversation\Entities\Conversation::users">users</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Conversation.php.html#54"><abbr title="App\Modules\Messenger\Conversation\Entities\Conversation::activeUsers">activeUsers</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Conversation.php.html#59"><abbr title="App\Modules\Messenger\Conversation\Entities\Conversation::creator">creator</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Conversation.php.html#64"><abbr title="App\Modules\Messenger\Conversation\Entities\Conversation::messages">messages</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Conversation.php.html#69"><abbr title="App\Modules\Messenger\Conversation\Entities\Conversation::lastMessage">lastMessage</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Conversation.php.html#74"><abbr title="App\Modules\Messenger\Conversation\Entities\Conversation::unreadMessages">unreadMessages</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Conversation.php.html#88"><abbr title="App\Modules\Messenger\Conversation\Entities\Conversation::senderMessages">senderMessages</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Events/MessageSent.php.html#54"><abbr title="App\Modules\Messenger\Conversation\Events\MessageSent::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Events/MessageSent.php.html#68"><abbr title="App\Modules\Messenger\Conversation\Events\MessageSent::broadcastOn">broadcastOn</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Events/MessageSent.php.html#73"><abbr title="App\Modules\Messenger\Conversation\Events\MessageSent::broadcastAs">broadcastAs</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/ConversationController.php.html#14"><abbr title="App\Modules\Messenger\Conversation\Http\Controllers\API\V3\Admin\ConversationController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/ConversationController.php.html#46"><abbr title="App\Modules\Messenger\Conversation\Http\Controllers\API\V3\Admin\ConversationController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/ConversationController.php.html#53"><abbr title="App\Modules\Messenger\Conversation\Http\Controllers\API\V3\Admin\ConversationController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/ConversationController.php.html#60"><abbr title="App\Modules\Messenger\Conversation\Http\Controllers\API\V3\Admin\ConversationController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/ConversationUserController.php.html#14"><abbr title="App\Modules\Messenger\Conversation\Http\Controllers\API\V3\Admin\ConversationUserController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/ConversationUserController.php.html#46"><abbr title="App\Modules\Messenger\Conversation\Http\Controllers\API\V3\Admin\ConversationUserController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/ConversationUserController.php.html#53"><abbr title="App\Modules\Messenger\Conversation\Http\Controllers\API\V3\Admin\ConversationUserController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/ConversationUserController.php.html#60"><abbr title="App\Modules\Messenger\Conversation\Http\Controllers\API\V3\Admin\ConversationUserController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/ConversationUserPivotController.php.html#14"><abbr title="App\Modules\Messenger\Conversation\Http\Controllers\API\V3\Admin\ConversationUserPivotController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/ConversationUserPivotController.php.html#46"><abbr title="App\Modules\Messenger\Conversation\Http\Controllers\API\V3\Admin\ConversationUserPivotController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/ConversationUserPivotController.php.html#53"><abbr title="App\Modules\Messenger\Conversation\Http\Controllers\API\V3\Admin\ConversationUserPivotController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/ConversationUserPivotController.php.html#60"><abbr title="App\Modules\Messenger\Conversation\Http\Controllers\API\V3\Admin\ConversationUserPivotController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/ConversationController.php.html#14"><abbr title="App\Modules\Messenger\Conversation\Http\Controllers\API\V3\Client\ConversationController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/ConversationController.php.html#46"><abbr title="App\Modules\Messenger\Conversation\Http\Controllers\API\V3\Client\ConversationController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/ConversationController.php.html#53"><abbr title="App\Modules\Messenger\Conversation\Http\Controllers\API\V3\Client\ConversationController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/ConversationController.php.html#60"><abbr title="App\Modules\Messenger\Conversation\Http\Controllers\API\V3\Client\ConversationController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/ConversationUserController.php.html#14"><abbr title="App\Modules\Messenger\Conversation\Http\Controllers\API\V3\Client\ConversationUserController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/ConversationUserController.php.html#46"><abbr title="App\Modules\Messenger\Conversation\Http\Controllers\API\V3\Client\ConversationUserController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/ConversationUserController.php.html#53"><abbr title="App\Modules\Messenger\Conversation\Http\Controllers\API\V3\Client\ConversationUserController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/ConversationUserController.php.html#60"><abbr title="App\Modules\Messenger\Conversation\Http\Controllers\API\V3\Client\ConversationUserController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/ConversationUserPivotController.php.html#14"><abbr title="App\Modules\Messenger\Conversation\Http\Controllers\API\V3\Client\ConversationUserPivotController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/ConversationUserPivotController.php.html#46"><abbr title="App\Modules\Messenger\Conversation\Http\Controllers\API\V3\Client\ConversationUserPivotController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/ConversationUserPivotController.php.html#53"><abbr title="App\Modules\Messenger\Conversation\Http\Controllers\API\V3\Client\ConversationUserPivotController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/ConversationUserPivotController.php.html#60"><abbr title="App\Modules\Messenger\Conversation\Http\Controllers\API\V3\Client\ConversationUserPivotController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/Api/Microservice/ConversationController.php.html#13"><abbr title="App\Modules\Messenger\Conversation\Http\Controllers\Api\Microservice\ConversationController::index">index</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/Api/Microservice/ConversationController.php.html#20"><abbr title="App\Modules\Messenger\Conversation\Http\Controllers\Api\Microservice\ConversationController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/Api/Microservice/ConversationController.php.html#33"><abbr title="App\Modules\Messenger\Conversation\Http\Controllers\Api\Microservice\ConversationController::edit">edit</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/Api/Microservice/ConversationController.php.html#43"><abbr title="App\Modules\Messenger\Conversation\Http\Controllers\Api\Microservice\ConversationController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/Api/Microservice/ConversationController.php.html#55"><abbr title="App\Modules\Messenger\Conversation\Http\Controllers\Api\Microservice\ConversationController::destroy">destroy</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/Api/Microservice/ConversationController.php.html#64"><abbr title="App\Modules\Messenger\Conversation\Http\Controllers\Api\Microservice\ConversationController::addUsersToConversation">addUsersToConversation</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/Api/Microservice/ConversationUserController.php.html#12"><abbr title="App\Modules\Messenger\Conversation\Http\Controllers\Api\Microservice\ConversationUserController::attach">attach</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/Api/Microservice/ConversationUserController.php.html#31"><abbr title="App\Modules\Messenger\Conversation\Http\Controllers\Api\Microservice\ConversationUserController::detach">detach</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/Api/V1/ConversationController.php.html#12"><abbr title="App\Modules\Messenger\Conversation\Http\Controllers\Api\V1\ConversationController::index">index</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/Api/Microservice/ConversationRequest.php.html#12"><abbr title="App\Modules\Messenger\Conversation\Http\Requests\Api\Microservice\ConversationRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/Api/Microservice/ConversationUserRequest.php.html#11"><abbr title="App\Modules\Messenger\Conversation\Http\Requests\Api\Microservice\ConversationUserRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/ConversationStoreRequest.php.html#9"><abbr title="App\Modules\Messenger\Conversation\Http\Requests\V3\Admin\ConversationStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/ConversationUpdateRequest.php.html#9"><abbr title="App\Modules\Messenger\Conversation\Http\Requests\V3\Admin\ConversationUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/ConversationUserPivotStoreRequest.php.html#9"><abbr title="App\Modules\Messenger\Conversation\Http\Requests\V3\Admin\ConversationUserPivotStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/ConversationUserPivotUpdateRequest.php.html#9"><abbr title="App\Modules\Messenger\Conversation\Http\Requests\V3\Admin\ConversationUserPivotUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/ConversationUserStoreRequest.php.html#9"><abbr title="App\Modules\Messenger\Conversation\Http\Requests\V3\Admin\ConversationUserStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/ConversationUserUpdateRequest.php.html#9"><abbr title="App\Modules\Messenger\Conversation\Http\Requests\V3\Admin\ConversationUserUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/ConversationStoreRequest.php.html#9"><abbr title="App\Modules\Messenger\Conversation\Http\Requests\V3\Client\ConversationStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/ConversationUpdateRequest.php.html#9"><abbr title="App\Modules\Messenger\Conversation\Http\Requests\V3\Client\ConversationUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/ConversationUserPivotStoreRequest.php.html#9"><abbr title="App\Modules\Messenger\Conversation\Http\Requests\V3\Client\ConversationUserPivotStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/ConversationUserPivotUpdateRequest.php.html#9"><abbr title="App\Modules\Messenger\Conversation\Http\Requests\V3\Client\ConversationUserPivotUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/ConversationUserStoreRequest.php.html#9"><abbr title="App\Modules\Messenger\Conversation\Http\Requests\V3\Client\ConversationUserStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/ConversationUserUpdateRequest.php.html#9"><abbr title="App\Modules\Messenger\Conversation\Http\Requests\V3\Client\ConversationUserUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Resources/Api/Microservice/ConversationResource.php.html#18"><abbr title="App\Modules\Messenger\Conversation\Http\Resources\Api\Microservice\ConversationResource::toArray">toArray</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Resources/Api/V1/ConversationResource.php.html#19"><abbr title="App\Modules\Messenger\Conversation\Http\Resources\Api\V1\ConversationResource::toArray">toArray</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/ConversationTransformer.php.html#43"><abbr title="App\Modules\Messenger\Conversation\Http\Transformers\V3\Admin\ConversationTransformer::includeUsers">includeUsers</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/ConversationTransformer.php.html#55"><abbr title="App\Modules\Messenger\Conversation\Http\Transformers\V3\Admin\ConversationTransformer::includeCreator">includeCreator</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/ConversationTransformer.php.html#43"><abbr title="App\Modules\Messenger\Conversation\Http\Transformers\V3\Client\ConversationTransformer::includeUsers">includeUsers</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/ConversationTransformer.php.html#50"><abbr title="App\Modules\Messenger\Conversation\Http\Transformers\V3\Client\ConversationTransformer::includeActiveUsers">includeActiveUsers</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/ConversationTransformer.php.html#57"><abbr title="App\Modules\Messenger\Conversation\Http\Transformers\V3\Client\ConversationTransformer::includeCreator">includeCreator</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/ConversationTransformer.php.html#64"><abbr title="App\Modules\Messenger\Conversation\Http\Transformers\V3\Client\ConversationTransformer::includeMessages">includeMessages</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/ConversationTransformer.php.html#71"><abbr title="App\Modules\Messenger\Conversation\Http\Transformers\V3\Client\ConversationTransformer::includeLastMessage">includeLastMessage</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Jobs/SendMessageToConversationsList.php.html#27"><abbr title="App\Modules\Messenger\Conversation\Jobs\SendMessageToConversationsList::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Jobs/SendMessageToConversationsList.php.html#38"><abbr title="App\Modules\Messenger\Conversation\Jobs\SendMessageToConversationsList::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Jobs/UpdateLatestDeliveryConversation.php.html#23"><abbr title="App\Modules\Messenger\Conversation\Jobs\UpdateLatestDeliveryConversation::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Jobs/UpdateLatestDeliveryConversation.php.html#33"><abbr title="App\Modules\Messenger\Conversation\Jobs\UpdateLatestDeliveryConversation::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Jobs/UpdateLatestSeenOnlineUsersInConversation.php.html#26"><abbr title="App\Modules\Messenger\Conversation\Jobs\UpdateLatestSeenOnlineUsersInConversation::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Jobs/UpdateLatestSeenOnlineUsersInConversation.php.html#37"><abbr title="App\Modules\Messenger\Conversation\Jobs\UpdateLatestSeenOnlineUsersInConversation::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Jobs/UpdateLatestSeenUser.php.html#25"><abbr title="App\Modules\Messenger\Conversation\Jobs\UpdateLatestSeenUser::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Jobs/UpdateLatestSeenUser.php.html#36"><abbr title="App\Modules\Messenger\Conversation\Jobs\UpdateLatestSeenUser::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/ConversationRepository.php.html#16"><abbr title="App\Modules\Messenger\Conversation\Repositories\ConversationRepository::model">model</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/ConversationUserPivotRepository.php.html#15"><abbr title="App\Modules\Messenger\Conversation\Repositories\ConversationUserPivotRepository::model">model</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/ConversationUserRepository.php.html#15"><abbr title="App\Modules\Messenger\Conversation\Repositories\ConversationUserRepository::model">model</abbr></a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Jobs/SendMessageToConversationsList.php.html#38"><abbr title="App\Modules\Messenger\Conversation\Jobs\SendMessageToConversationsList::handle">handle</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Http/Controllers/Api/Microservice/ConversationController.php.html#64"><abbr title="App\Modules\Messenger\Conversation\Http\Controllers\Api\Microservice\ConversationController::addUsersToConversation">addUsersToConversation</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Http/Controllers/Api/Microservice/ConversationUserController.php.html#12"><abbr title="App\Modules\Messenger\Conversation\Http\Controllers\Api\Microservice\ConversationUserController::attach">attach</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Http/Requests/Api/Microservice/ConversationRequest.php.html#12"><abbr title="App\Modules\Messenger\Conversation\Http\Requests\Api\Microservice\ConversationRequest::rules">rules</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Http/Requests/Api/Microservice/ConversationUserRequest.php.html#11"><abbr title="App\Modules\Messenger\Conversation\Http\Requests\Api\Microservice\ConversationUserRequest::rules">rules</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Jobs/UpdateLatestSeenOnlineUsersInConversation.php.html#37"><abbr title="App\Modules\Messenger\Conversation\Jobs\UpdateLatestSeenOnlineUsersInConversation::handle">handle</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Entities/Conversation.php.html#74"><abbr title="App\Modules\Messenger\Conversation\Entities\Conversation::unreadMessages">unreadMessages</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Http/Controllers/Api/Microservice/ConversationUserController.php.html#31"><abbr title="App\Modules\Messenger\Conversation\Http\Controllers\Api\Microservice\ConversationUserController::detach">detach</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Http/Controllers/Api/V1/ConversationController.php.html#12"><abbr title="App\Modules\Messenger\Conversation\Http\Controllers\Api\V1\ConversationController::index">index</abbr></a></td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 9.2.32</a> using <a href="https://secure.php.net/" target="_top">PHP 8.1.31</a> and <a href="https://phpunit.de/">PHPUnit 9.6.22</a> at Thu Jan 2 18:35:57 +0330 2025.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../../../_js/jquery.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../_js/d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../_js/nv.d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([38,0,0,0,0,0,0,0,0,0,0,6], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([80,0,0,0,0,0,0,0,0,0,0,3], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[0,1,"<a href=\"Database\/factories\/ConversationFactory.php.html#15\">App\\Modules\\Messenger\\Conversation\\Database\\factories\\ConversationFactory<\/a>"],[0,1,"<a href=\"Database\/seeders\/ConversationSeeder.php.html#8\">App\\Modules\\Messenger\\Conversation\\Database\\seeders\\ConversationSeeder<\/a>"],[0,9,"<a href=\"Entities\/Conversation.php.html#18\">App\\Modules\\Messenger\\Conversation\\Entities\\Conversation<\/a>"],[100,0,"<a href=\"Entities\/ConversationUser.php.html#9\">App\\Modules\\Messenger\\Conversation\\Entities\\ConversationUser<\/a>"],[100,0,"<a href=\"Entities\/Pivot\/ConversationUserPivot.php.html#9\">App\\Modules\\Messenger\\Conversation\\Entities\\Pivot\\ConversationUserPivot<\/a>"],[0,3,"<a href=\"Events\/MessageSent.php.html#18\">App\\Modules\\Messenger\\Conversation\\Events\\MessageSent<\/a>"],[0,4,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/ConversationController.php.html#12\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\API\\V3\\Admin\\ConversationController<\/a>"],[0,4,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/ConversationUserController.php.html#12\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\API\\V3\\Admin\\ConversationUserController<\/a>"],[0,4,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/ConversationUserPivotController.php.html#12\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\API\\V3\\Admin\\ConversationUserPivotController<\/a>"],[0,4,"<a href=\"Http\/Controllers\/API\/V3\/Client\/ConversationController.php.html#12\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\API\\V3\\Client\\ConversationController<\/a>"],[0,4,"<a href=\"Http\/Controllers\/API\/V3\/Client\/ConversationUserController.php.html#12\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\API\\V3\\Client\\ConversationUserController<\/a>"],[0,4,"<a href=\"Http\/Controllers\/API\/V3\/Client\/ConversationUserPivotController.php.html#12\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\API\\V3\\Client\\ConversationUserPivotController<\/a>"],[0,8,"<a href=\"Http\/Controllers\/Api\/Microservice\/ConversationController.php.html#11\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\Api\\Microservice\\ConversationController<\/a>"],[0,5,"<a href=\"Http\/Controllers\/Api\/Microservice\/ConversationUserController.php.html#10\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\Api\\Microservice\\ConversationUserController<\/a>"],[0,2,"<a href=\"Http\/Controllers\/Api\/V1\/ConversationController.php.html#10\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\Api\\V1\\ConversationController<\/a>"],[0,3,"<a href=\"Http\/Requests\/Api\/Microservice\/ConversationRequest.php.html#10\">App\\Modules\\Messenger\\Conversation\\Http\\Requests\\Api\\Microservice\\ConversationRequest<\/a>"],[0,3,"<a href=\"Http\/Requests\/Api\/Microservice\/ConversationUserRequest.php.html#9\">App\\Modules\\Messenger\\Conversation\\Http\\Requests\\Api\\Microservice\\ConversationUserRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/ConversationStoreRequest.php.html#7\">App\\Modules\\Messenger\\Conversation\\Http\\Requests\\V3\\Admin\\ConversationStoreRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/ConversationUpdateRequest.php.html#7\">App\\Modules\\Messenger\\Conversation\\Http\\Requests\\V3\\Admin\\ConversationUpdateRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/ConversationUserPivotStoreRequest.php.html#7\">App\\Modules\\Messenger\\Conversation\\Http\\Requests\\V3\\Admin\\ConversationUserPivotStoreRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/ConversationUserPivotUpdateRequest.php.html#7\">App\\Modules\\Messenger\\Conversation\\Http\\Requests\\V3\\Admin\\ConversationUserPivotUpdateRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/ConversationUserStoreRequest.php.html#7\">App\\Modules\\Messenger\\Conversation\\Http\\Requests\\V3\\Admin\\ConversationUserStoreRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/ConversationUserUpdateRequest.php.html#7\">App\\Modules\\Messenger\\Conversation\\Http\\Requests\\V3\\Admin\\ConversationUserUpdateRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/ConversationStoreRequest.php.html#7\">App\\Modules\\Messenger\\Conversation\\Http\\Requests\\V3\\Client\\ConversationStoreRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/ConversationUpdateRequest.php.html#7\">App\\Modules\\Messenger\\Conversation\\Http\\Requests\\V3\\Client\\ConversationUpdateRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/ConversationUserPivotStoreRequest.php.html#7\">App\\Modules\\Messenger\\Conversation\\Http\\Requests\\V3\\Client\\ConversationUserPivotStoreRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/ConversationUserPivotUpdateRequest.php.html#7\">App\\Modules\\Messenger\\Conversation\\Http\\Requests\\V3\\Client\\ConversationUserPivotUpdateRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/ConversationUserStoreRequest.php.html#7\">App\\Modules\\Messenger\\Conversation\\Http\\Requests\\V3\\Client\\ConversationUserStoreRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/ConversationUserUpdateRequest.php.html#7\">App\\Modules\\Messenger\\Conversation\\Http\\Requests\\V3\\Client\\ConversationUserUpdateRequest<\/a>"],[0,1,"<a href=\"Http\/Resources\/Api\/Microservice\/ConversationResource.php.html#10\">App\\Modules\\Messenger\\Conversation\\Http\\Resources\\Api\\Microservice\\ConversationResource<\/a>"],[0,1,"<a href=\"Http\/Resources\/Api\/V1\/ConversationResource.php.html#11\">App\\Modules\\Messenger\\Conversation\\Http\\Resources\\Api\\V1\\ConversationResource<\/a>"],[0,5,"<a href=\"Http\/Transformers\/V3\/Admin\/ConversationTransformer.php.html#12\">App\\Modules\\Messenger\\Conversation\\Http\\Transformers\\V3\\Admin\\ConversationTransformer<\/a>"],[100,0,"<a href=\"Http\/Transformers\/V3\/Admin\/ConversationUserPivotTransformer.php.html#9\">App\\Modules\\Messenger\\Conversation\\Http\\Transformers\\V3\\Admin\\ConversationUserPivotTransformer<\/a>"],[100,0,"<a href=\"Http\/Transformers\/V3\/Admin\/ConversationUserTransformer.php.html#10\">App\\Modules\\Messenger\\Conversation\\Http\\Transformers\\V3\\Admin\\ConversationUserTransformer<\/a>"],[0,5,"<a href=\"Http\/Transformers\/V3\/Client\/ConversationTransformer.php.html#12\">App\\Modules\\Messenger\\Conversation\\Http\\Transformers\\V3\\Client\\ConversationTransformer<\/a>"],[100,0,"<a href=\"Http\/Transformers\/V3\/Client\/ConversationUserPivotTransformer.php.html#9\">App\\Modules\\Messenger\\Conversation\\Http\\Transformers\\V3\\Client\\ConversationUserPivotTransformer<\/a>"],[100,0,"<a href=\"Http\/Transformers\/V3\/Client\/ConversationUserTransformer.php.html#10\">App\\Modules\\Messenger\\Conversation\\Http\\Transformers\\V3\\Client\\ConversationUserTransformer<\/a>"],[0,5,"<a href=\"Jobs\/SendMessageToConversationsList.php.html#14\">App\\Modules\\Messenger\\Conversation\\Jobs\\SendMessageToConversationsList<\/a>"],[0,2,"<a href=\"Jobs\/UpdateLatestDeliveryConversation.php.html#12\">App\\Modules\\Messenger\\Conversation\\Jobs\\UpdateLatestDeliveryConversation<\/a>"],[0,4,"<a href=\"Jobs\/UpdateLatestSeenOnlineUsersInConversation.php.html#13\">App\\Modules\\Messenger\\Conversation\\Jobs\\UpdateLatestSeenOnlineUsersInConversation<\/a>"],[0,2,"<a href=\"Jobs\/UpdateLatestSeenUser.php.html#12\">App\\Modules\\Messenger\\Conversation\\Jobs\\UpdateLatestSeenUser<\/a>"],[0,1,"<a href=\"Repositories\/ConversationRepository.php.html#8\">App\\Modules\\Messenger\\Conversation\\Repositories\\ConversationRepository<\/a>"],[0,1,"<a href=\"Repositories\/ConversationUserPivotRepository.php.html#8\">App\\Modules\\Messenger\\Conversation\\Repositories\\ConversationUserPivotRepository<\/a>"],[0,1,"<a href=\"Repositories\/ConversationUserRepository.php.html#8\">App\\Modules\\Messenger\\Conversation\\Repositories\\ConversationUserRepository<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[0,1,"<a href=\"Database\/factories\/ConversationFactory.php.html#22\">App\\Modules\\Messenger\\Conversation\\Database\\factories\\ConversationFactory::definition<\/a>"],[0,1,"<a href=\"Database\/seeders\/ConversationSeeder.php.html#15\">App\\Modules\\Messenger\\Conversation\\Database\\seeders\\ConversationSeeder::run<\/a>"],[0,1,"<a href=\"Entities\/Conversation.php.html#35\">App\\Modules\\Messenger\\Conversation\\Entities\\Conversation::newFactory<\/a>"],[0,1,"<a href=\"Entities\/Conversation.php.html#40\">App\\Modules\\Messenger\\Conversation\\Entities\\Conversation::users<\/a>"],[0,1,"<a href=\"Entities\/Conversation.php.html#54\">App\\Modules\\Messenger\\Conversation\\Entities\\Conversation::activeUsers<\/a>"],[0,1,"<a href=\"Entities\/Conversation.php.html#59\">App\\Modules\\Messenger\\Conversation\\Entities\\Conversation::creator<\/a>"],[0,1,"<a href=\"Entities\/Conversation.php.html#64\">App\\Modules\\Messenger\\Conversation\\Entities\\Conversation::messages<\/a>"],[0,1,"<a href=\"Entities\/Conversation.php.html#69\">App\\Modules\\Messenger\\Conversation\\Entities\\Conversation::lastMessage<\/a>"],[0,2,"<a href=\"Entities\/Conversation.php.html#74\">App\\Modules\\Messenger\\Conversation\\Entities\\Conversation::unreadMessages<\/a>"],[0,1,"<a href=\"Entities\/Conversation.php.html#88\">App\\Modules\\Messenger\\Conversation\\Entities\\Conversation::senderMessages<\/a>"],[0,1,"<a href=\"Events\/MessageSent.php.html#54\">App\\Modules\\Messenger\\Conversation\\Events\\MessageSent::__construct<\/a>"],[0,1,"<a href=\"Events\/MessageSent.php.html#68\">App\\Modules\\Messenger\\Conversation\\Events\\MessageSent::broadcastOn<\/a>"],[0,1,"<a href=\"Events\/MessageSent.php.html#73\">App\\Modules\\Messenger\\Conversation\\Events\\MessageSent::broadcastAs<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/ConversationController.php.html#14\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\API\\V3\\Admin\\ConversationController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/ConversationController.php.html#46\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\API\\V3\\Admin\\ConversationController::store<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/ConversationController.php.html#53\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\API\\V3\\Admin\\ConversationController::update<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/ConversationController.php.html#60\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\API\\V3\\Admin\\ConversationController::delete<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/ConversationUserController.php.html#14\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\API\\V3\\Admin\\ConversationUserController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/ConversationUserController.php.html#46\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\API\\V3\\Admin\\ConversationUserController::store<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/ConversationUserController.php.html#53\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\API\\V3\\Admin\\ConversationUserController::update<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/ConversationUserController.php.html#60\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\API\\V3\\Admin\\ConversationUserController::delete<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/ConversationUserPivotController.php.html#14\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\API\\V3\\Admin\\ConversationUserPivotController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/ConversationUserPivotController.php.html#46\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\API\\V3\\Admin\\ConversationUserPivotController::store<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/ConversationUserPivotController.php.html#53\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\API\\V3\\Admin\\ConversationUserPivotController::update<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/ConversationUserPivotController.php.html#60\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\API\\V3\\Admin\\ConversationUserPivotController::delete<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/ConversationController.php.html#14\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\API\\V3\\Client\\ConversationController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/ConversationController.php.html#46\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\API\\V3\\Client\\ConversationController::store<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/ConversationController.php.html#53\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\API\\V3\\Client\\ConversationController::update<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/ConversationController.php.html#60\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\API\\V3\\Client\\ConversationController::delete<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/ConversationUserController.php.html#14\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\API\\V3\\Client\\ConversationUserController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/ConversationUserController.php.html#46\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\API\\V3\\Client\\ConversationUserController::store<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/ConversationUserController.php.html#53\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\API\\V3\\Client\\ConversationUserController::update<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/ConversationUserController.php.html#60\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\API\\V3\\Client\\ConversationUserController::delete<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/ConversationUserPivotController.php.html#14\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\API\\V3\\Client\\ConversationUserPivotController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/ConversationUserPivotController.php.html#46\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\API\\V3\\Client\\ConversationUserPivotController::store<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/ConversationUserPivotController.php.html#53\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\API\\V3\\Client\\ConversationUserPivotController::update<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/ConversationUserPivotController.php.html#60\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\API\\V3\\Client\\ConversationUserPivotController::delete<\/a>"],[0,1,"<a href=\"Http\/Controllers\/Api\/Microservice\/ConversationController.php.html#13\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\Api\\Microservice\\ConversationController::index<\/a>"],[0,1,"<a href=\"Http\/Controllers\/Api\/Microservice\/ConversationController.php.html#20\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\Api\\Microservice\\ConversationController::store<\/a>"],[0,1,"<a href=\"Http\/Controllers\/Api\/Microservice\/ConversationController.php.html#33\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\Api\\Microservice\\ConversationController::edit<\/a>"],[0,1,"<a href=\"Http\/Controllers\/Api\/Microservice\/ConversationController.php.html#43\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\Api\\Microservice\\ConversationController::update<\/a>"],[0,1,"<a href=\"Http\/Controllers\/Api\/Microservice\/ConversationController.php.html#55\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\Api\\Microservice\\ConversationController::destroy<\/a>"],[0,3,"<a href=\"Http\/Controllers\/Api\/Microservice\/ConversationController.php.html#64\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\Api\\Microservice\\ConversationController::addUsersToConversation<\/a>"],[0,3,"<a href=\"Http\/Controllers\/Api\/Microservice\/ConversationUserController.php.html#12\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\Api\\Microservice\\ConversationUserController::attach<\/a>"],[0,2,"<a href=\"Http\/Controllers\/Api\/Microservice\/ConversationUserController.php.html#31\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\Api\\Microservice\\ConversationUserController::detach<\/a>"],[0,2,"<a href=\"Http\/Controllers\/Api\/V1\/ConversationController.php.html#12\">App\\Modules\\Messenger\\Conversation\\Http\\Controllers\\Api\\V1\\ConversationController::index<\/a>"],[0,3,"<a href=\"Http\/Requests\/Api\/Microservice\/ConversationRequest.php.html#12\">App\\Modules\\Messenger\\Conversation\\Http\\Requests\\Api\\Microservice\\ConversationRequest::rules<\/a>"],[0,3,"<a href=\"Http\/Requests\/Api\/Microservice\/ConversationUserRequest.php.html#11\">App\\Modules\\Messenger\\Conversation\\Http\\Requests\\Api\\Microservice\\ConversationUserRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/ConversationStoreRequest.php.html#9\">App\\Modules\\Messenger\\Conversation\\Http\\Requests\\V3\\Admin\\ConversationStoreRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/ConversationUpdateRequest.php.html#9\">App\\Modules\\Messenger\\Conversation\\Http\\Requests\\V3\\Admin\\ConversationUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/ConversationUserPivotStoreRequest.php.html#9\">App\\Modules\\Messenger\\Conversation\\Http\\Requests\\V3\\Admin\\ConversationUserPivotStoreRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/ConversationUserPivotUpdateRequest.php.html#9\">App\\Modules\\Messenger\\Conversation\\Http\\Requests\\V3\\Admin\\ConversationUserPivotUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/ConversationUserStoreRequest.php.html#9\">App\\Modules\\Messenger\\Conversation\\Http\\Requests\\V3\\Admin\\ConversationUserStoreRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/ConversationUserUpdateRequest.php.html#9\">App\\Modules\\Messenger\\Conversation\\Http\\Requests\\V3\\Admin\\ConversationUserUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/ConversationStoreRequest.php.html#9\">App\\Modules\\Messenger\\Conversation\\Http\\Requests\\V3\\Client\\ConversationStoreRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/ConversationUpdateRequest.php.html#9\">App\\Modules\\Messenger\\Conversation\\Http\\Requests\\V3\\Client\\ConversationUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/ConversationUserPivotStoreRequest.php.html#9\">App\\Modules\\Messenger\\Conversation\\Http\\Requests\\V3\\Client\\ConversationUserPivotStoreRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/ConversationUserPivotUpdateRequest.php.html#9\">App\\Modules\\Messenger\\Conversation\\Http\\Requests\\V3\\Client\\ConversationUserPivotUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/ConversationUserStoreRequest.php.html#9\">App\\Modules\\Messenger\\Conversation\\Http\\Requests\\V3\\Client\\ConversationUserStoreRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/ConversationUserUpdateRequest.php.html#9\">App\\Modules\\Messenger\\Conversation\\Http\\Requests\\V3\\Client\\ConversationUserUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Resources\/Api\/Microservice\/ConversationResource.php.html#18\">App\\Modules\\Messenger\\Conversation\\Http\\Resources\\Api\\Microservice\\ConversationResource::toArray<\/a>"],[0,1,"<a href=\"Http\/Resources\/Api\/V1\/ConversationResource.php.html#19\">App\\Modules\\Messenger\\Conversation\\Http\\Resources\\Api\\V1\\ConversationResource::toArray<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/ConversationTransformer.php.html#43\">App\\Modules\\Messenger\\Conversation\\Http\\Transformers\\V3\\Admin\\ConversationTransformer::includeUsers<\/a>"],[100,1,"<a href=\"Http\/Transformers\/V3\/Admin\/ConversationTransformer.php.html#49\">App\\Modules\\Messenger\\Conversation\\Http\\Transformers\\V3\\Admin\\ConversationTransformer::includeActiveUsers<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/ConversationTransformer.php.html#55\">App\\Modules\\Messenger\\Conversation\\Http\\Transformers\\V3\\Admin\\ConversationTransformer::includeCreator<\/a>"],[100,1,"<a href=\"Http\/Transformers\/V3\/Admin\/ConversationTransformer.php.html#61\">App\\Modules\\Messenger\\Conversation\\Http\\Transformers\\V3\\Admin\\ConversationTransformer::includeMessages<\/a>"],[100,1,"<a href=\"Http\/Transformers\/V3\/Admin\/ConversationTransformer.php.html#67\">App\\Modules\\Messenger\\Conversation\\Http\\Transformers\\V3\\Admin\\ConversationTransformer::includeLastMessage<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/ConversationTransformer.php.html#43\">App\\Modules\\Messenger\\Conversation\\Http\\Transformers\\V3\\Client\\ConversationTransformer::includeUsers<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/ConversationTransformer.php.html#50\">App\\Modules\\Messenger\\Conversation\\Http\\Transformers\\V3\\Client\\ConversationTransformer::includeActiveUsers<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/ConversationTransformer.php.html#57\">App\\Modules\\Messenger\\Conversation\\Http\\Transformers\\V3\\Client\\ConversationTransformer::includeCreator<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/ConversationTransformer.php.html#64\">App\\Modules\\Messenger\\Conversation\\Http\\Transformers\\V3\\Client\\ConversationTransformer::includeMessages<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/ConversationTransformer.php.html#71\">App\\Modules\\Messenger\\Conversation\\Http\\Transformers\\V3\\Client\\ConversationTransformer::includeLastMessage<\/a>"],[0,1,"<a href=\"Jobs\/SendMessageToConversationsList.php.html#27\">App\\Modules\\Messenger\\Conversation\\Jobs\\SendMessageToConversationsList::__construct<\/a>"],[0,4,"<a href=\"Jobs\/SendMessageToConversationsList.php.html#38\">App\\Modules\\Messenger\\Conversation\\Jobs\\SendMessageToConversationsList::handle<\/a>"],[0,1,"<a href=\"Jobs\/UpdateLatestDeliveryConversation.php.html#23\">App\\Modules\\Messenger\\Conversation\\Jobs\\UpdateLatestDeliveryConversation::__construct<\/a>"],[0,1,"<a href=\"Jobs\/UpdateLatestDeliveryConversation.php.html#33\">App\\Modules\\Messenger\\Conversation\\Jobs\\UpdateLatestDeliveryConversation::handle<\/a>"],[0,1,"<a href=\"Jobs\/UpdateLatestSeenOnlineUsersInConversation.php.html#26\">App\\Modules\\Messenger\\Conversation\\Jobs\\UpdateLatestSeenOnlineUsersInConversation::__construct<\/a>"],[0,3,"<a href=\"Jobs\/UpdateLatestSeenOnlineUsersInConversation.php.html#37\">App\\Modules\\Messenger\\Conversation\\Jobs\\UpdateLatestSeenOnlineUsersInConversation::handle<\/a>"],[0,1,"<a href=\"Jobs\/UpdateLatestSeenUser.php.html#25\">App\\Modules\\Messenger\\Conversation\\Jobs\\UpdateLatestSeenUser::__construct<\/a>"],[0,1,"<a href=\"Jobs\/UpdateLatestSeenUser.php.html#36\">App\\Modules\\Messenger\\Conversation\\Jobs\\UpdateLatestSeenUser::handle<\/a>"],[0,1,"<a href=\"Repositories\/ConversationRepository.php.html#16\">App\\Modules\\Messenger\\Conversation\\Repositories\\ConversationRepository::model<\/a>"],[0,1,"<a href=\"Repositories\/ConversationUserPivotRepository.php.html#15\">App\\Modules\\Messenger\\Conversation\\Repositories\\ConversationUserPivotRepository::model<\/a>"],[0,1,"<a href=\"Repositories\/ConversationUserRepository.php.html#15\">App\\Modules\\Messenger\\Conversation\\Repositories\\ConversationUserRepository::model<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>

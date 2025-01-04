@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/app/Core/BI/Services/Types</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../../../../_css/bootstrap.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../../_css/nv.d3.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../../_css/style.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../../../../index.html">/var/www/app</a></li>
+         <li class="breadcrumb-item"><a href="../../../index.html">Core</a></li>
+         <li class="breadcrumb-item"><a href="../../index.html">BI</a></li>
+         <li class="breadcrumb-item"><a href="../index.html">Services</a></li>
+         <li class="breadcrumb-item"><a href="index.html">Types</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Banner.php.html#5">App\Core\BI\Services\Types\Banner</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="BaseType.php.html#7">App\Core\BI\Services\Types\BaseType</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Card.php.html#9">App\Core\BI\Services\Types\Card</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Chart.php.html#23">App\Core\BI\Services\Types\Chart</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filter.php.html#5">App\Core\BI\Services\Types\Filter</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listing.php.html#9">App\Core\BI\Services\Types\Listing</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Modal.php.html#5">App\Core\BI\Services\Types\Modal</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Structure.php.html#11">App\Core\BI\Services\Types\Structure</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Table.php.html#5">App\Core\BI\Services\Types\Table</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Text.php.html#7">App\Core\BI\Services\Types\Text</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Timeline.php.html#8">App\Core\BI\Services\Types\Timeline</a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Chart.php.html#23">App\Core\BI\Services\Types\Chart</a></td><td class="text-right">702</td></tr>
+       <tr><td><a href="Structure.php.html#11">App\Core\BI\Services\Types\Structure</a></td><td class="text-right">182</td></tr>
+       <tr><td><a href="Listing.php.html#9">App\Core\BI\Services\Types\Listing</a></td><td class="text-right">156</td></tr>
+       <tr><td><a href="Timeline.php.html#8">App\Core\BI\Services\Types\Timeline</a></td><td class="text-right">90</td></tr>
+       <tr><td><a href="BaseType.php.html#7">App\Core\BI\Services\Types\BaseType</a></td><td class="text-right">12</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Banner.php.html#7"><abbr title="App\Core\BI\Services\Types\Banner::setDataset">setDataset</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="BaseType.php.html#11"><abbr title="App\Core\BI\Services\Types\BaseType::setOption">setOption</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="BaseType.php.html#20"><abbr title="App\Core\BI\Services\Types\BaseType::getOptions">getOptions</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Card.php.html#11"><abbr title="App\Core\BI\Services\Types\Card::addCard">addCard</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Chart.php.html#29"><abbr title="App\Core\BI\Services\Types\Chart::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Chart.php.html#147"><abbr title="App\Core\BI\Services\Types\Chart::setTitle">setTitle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Chart.php.html#158"><abbr title="App\Core\BI\Services\Types\Chart::setSubtitle">setSubtitle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Chart.php.html#169"><abbr title="App\Core\BI\Services\Types\Chart::setColors">setColors</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Chart.php.html#178"><abbr title="App\Core\BI\Services\Types\Chart::setLabels">setLabels</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Chart.php.html#189"><abbr title="App\Core\BI\Services\Types\Chart::setDataset">setDataset</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Chart.php.html#217"><abbr title="App\Core\BI\Services\Types\Chart::isStacked">isStacked</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Chart.php.html#228"><abbr title="App\Core\BI\Services\Types\Chart::withToolbar">withToolbar</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Chart.php.html#241"><abbr title="App\Core\BI\Services\Types\Chart::isGridX">isGridX</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Chart.php.html#256"><abbr title="App\Core\BI\Services\Types\Chart::isGridY">isGridY</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Chart.php.html#271"><abbr title="App\Core\BI\Services\Types\Chart::yaxis">yaxis</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Chart.php.html#284"><abbr title="App\Core\BI\Services\Types\Chart::xaxis">xaxis</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Chart.php.html#295"><abbr title="App\Core\BI\Services\Types\Chart::withLabels">withLabels</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Chart.php.html#306"><abbr title="App\Core\BI\Services\Types\Chart::legendPosition">legendPosition</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Chart.php.html#318"><abbr title="App\Core\BI\Services\Types\Chart::trimLabel">trimLabel</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Chart.php.html#331"><abbr title="App\Core\BI\Services\Types\Chart::showYaxis">showYaxis</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Chart.php.html#342"><abbr title="App\Core\BI\Services\Types\Chart::yaxisMinMax">yaxisMinMax</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Chart.php.html#354"><abbr title="App\Core\BI\Services\Types\Chart::tooltipWithoutShared">tooltipWithoutShared</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Chart.php.html#365"><abbr title="App\Core\BI\Services\Types\Chart::rotateOn">rotateOn</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Chart.php.html#378"><abbr title="App\Core\BI\Services\Types\Chart::setType">setType</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Chart.php.html#387"><abbr title="App\Core\BI\Services\Types\Chart::setSeries">setSeries</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filter.php.html#7"><abbr title="App\Core\BI\Services\Types\Filter::makeInputSearch">makeInputSearch</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filter.php.html#15"><abbr title="App\Core\BI\Services\Types\Filter::makeSelect">makeSelect</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listing.php.html#11"><abbr title="App\Core\BI\Services\Types\Listing::makeRow">makeRow</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listing.php.html#17"><abbr title="App\Core\BI\Services\Types\Listing::makeImageColumn">makeImageColumn</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listing.php.html#23"><abbr title="App\Core\BI\Services\Types\Listing::makeTextColumn">makeTextColumn</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listing.php.html#29"><abbr title="App\Core\BI\Services\Types\Listing::makeTitleSubtitleColumn">makeTitleSubtitleColumn</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listing.php.html#35"><abbr title="App\Core\BI\Services\Types\Listing::makeIconColumn">makeIconColumn</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listing.php.html#42"><abbr title="App\Core\BI\Services\Types\Listing::makeButtonColumn">makeButtonColumn</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listing.php.html#48"><abbr title="App\Core\BI\Services\Types\Listing::makeScoreColumn">makeScoreColumn</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listing.php.html#54"><abbr title="App\Core\BI\Services\Types\Listing::paginate">paginate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listing.php.html#62"><abbr title="App\Core\BI\Services\Types\Listing::nextPage">nextPage</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listing.php.html#69"><abbr title="App\Core\BI\Services\Types\Listing::prevPage">prevPage</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Modal.php.html#9"><abbr title="App\Core\BI\Services\Types\Modal::setHeaderTitle">setHeaderTitle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Modal.php.html#18"><abbr title="App\Core\BI\Services\Types\Modal::setItem">setItem</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Structure.php.html#15"><abbr title="App\Core\BI\Services\Types\Structure::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Structure.php.html#19"><abbr title="App\Core\BI\Services\Types\Structure::make">make</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Structure.php.html#32"><abbr title="App\Core\BI\Services\Types\Structure::addButton">addButton</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Structure.php.html#41"><abbr title="App\Core\BI\Services\Types\Structure::addTitle">addTitle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Structure.php.html#48"><abbr title="App\Core\BI\Services\Types\Structure::getStructureByMethod">getStructureByMethod</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Structure.php.html#69"><abbr title="App\Core\BI\Services\Types\Structure::hasTab">hasTab</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Structure.php.html#74"><abbr title="App\Core\BI\Services\Types\Structure::hasFilter">hasFilter</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Structure.php.html#79"><abbr title="App\Core\BI\Services\Types\Structure::methodExistInStructure">methodExistInStructure</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Structure.php.html#84"><abbr title="App\Core\BI\Services\Types\Structure::getExtra">getExtra</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Table.php.html#7"><abbr title="App\Core\BI\Services\Types\Table::setHead">setHead</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Table.php.html#16"><abbr title="App\Core\BI\Services\Types\Table::setBody">setBody</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Text.php.html#9"><abbr title="App\Core\BI\Services\Types\Text::add">add</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Timeline.php.html#14"><abbr title="App\Core\BI\Services\Types\Timeline::addItem">addItem</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Timeline.php.html#35"><abbr title="App\Core\BI\Services\Types\Timeline::addAvatarBadge">addAvatarBadge</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Timeline.php.html#41"><abbr title="App\Core\BI\Services\Types\Timeline::addBadge">addBadge</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Timeline.php.html#47"><abbr title="App\Core\BI\Services\Types\Timeline::setChannelName">setChannelName</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Timeline.php.html#54"><abbr title="App\Core\BI\Services\Types\Timeline::setEventName">setEventName</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Timeline.php.html#61"><abbr title="App\Core\BI\Services\Types\Timeline::getChannelName">getChannelName</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Timeline.php.html#66"><abbr title="App\Core\BI\Services\Types\Timeline::getEventName">getEventName</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Timeline.php.html#71"><abbr title="App\Core\BI\Services\Types\Timeline::getOptions">getOptions</abbr></a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Chart.php.html#189"><abbr title="App\Core\BI\Services\Types\Chart::setDataset">setDataset</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Structure.php.html#48"><abbr title="App\Core\BI\Services\Types\Structure::getStructureByMethod">getStructureByMethod</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Listing.php.html#54"><abbr title="App\Core\BI\Services\Types\Listing::paginate">paginate</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="BaseType.php.html#11"><abbr title="App\Core\BI\Services\Types\BaseType::setOption">setOption</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Chart.php.html#387"><abbr title="App\Core\BI\Services\Types\Chart::setSeries">setSeries</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Structure.php.html#19"><abbr title="App\Core\BI\Services\Types\Structure::make">make</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Timeline.php.html#71"><abbr title="App\Core\BI\Services\Types\Timeline::getOptions">getOptions</abbr></a></td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 9.2.32</a> using <a href="https://secure.php.net/" target="_top">PHP 8.1.31</a> and <a href="https://phpunit.de/">PHPUnit 9.6.22</a> at Thu Jan 2 18:35:57 +0330 2025.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../../../../_js/jquery.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../../_js/d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../../_js/nv.d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([11,0,0,0,0,0,0,0,0,0,0,1], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([59,0,0,0,0,0,0,0,0,0,0,0], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[100,0,"<a href=\"Ajax.php.html#5\">App\\Core\\BI\\Services\\Types\\Ajax<\/a>"],[0,1,"<a href=\"Banner.php.html#5\">App\\Core\\BI\\Services\\Types\\Banner<\/a>"],[0,3,"<a href=\"BaseType.php.html#7\">App\\Core\\BI\\Services\\Types\\BaseType<\/a>"],[0,1,"<a href=\"Card.php.html#9\">App\\Core\\BI\\Services\\Types\\Card<\/a>"],[0,26,"<a href=\"Chart.php.html#23\">App\\Core\\BI\\Services\\Types\\Chart<\/a>"],[0,2,"<a href=\"Filter.php.html#5\">App\\Core\\BI\\Services\\Types\\Filter<\/a>"],[0,12,"<a href=\"Listing.php.html#9\">App\\Core\\BI\\Services\\Types\\Listing<\/a>"],[0,2,"<a href=\"Modal.php.html#5\">App\\Core\\BI\\Services\\Types\\Modal<\/a>"],[0,13,"<a href=\"Structure.php.html#11\">App\\Core\\BI\\Services\\Types\\Structure<\/a>"],[0,2,"<a href=\"Table.php.html#5\">App\\Core\\BI\\Services\\Types\\Table<\/a>"],[0,1,"<a href=\"Text.php.html#7\">App\\Core\\BI\\Services\\Types\\Text<\/a>"],[0,9,"<a href=\"Timeline.php.html#8\">App\\Core\\BI\\Services\\Types\\Timeline<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[0,1,"<a href=\"Banner.php.html#7\">App\\Core\\BI\\Services\\Types\\Banner::setDataset<\/a>"],[0,2,"<a href=\"BaseType.php.html#11\">App\\Core\\BI\\Services\\Types\\BaseType::setOption<\/a>"],[0,1,"<a href=\"BaseType.php.html#20\">App\\Core\\BI\\Services\\Types\\BaseType::getOptions<\/a>"],[0,1,"<a href=\"Card.php.html#11\">App\\Core\\BI\\Services\\Types\\Card::addCard<\/a>"],[0,1,"<a href=\"Chart.php.html#29\">App\\Core\\BI\\Services\\Types\\Chart::__construct<\/a>"],[0,1,"<a href=\"Chart.php.html#147\">App\\Core\\BI\\Services\\Types\\Chart::setTitle<\/a>"],[0,1,"<a href=\"Chart.php.html#158\">App\\Core\\BI\\Services\\Types\\Chart::setSubtitle<\/a>"],[0,1,"<a href=\"Chart.php.html#169\">App\\Core\\BI\\Services\\Types\\Chart::setColors<\/a>"],[0,1,"<a href=\"Chart.php.html#178\">App\\Core\\BI\\Services\\Types\\Chart::setLabels<\/a>"],[0,5,"<a href=\"Chart.php.html#189\">App\\Core\\BI\\Services\\Types\\Chart::setDataset<\/a>"],[0,1,"<a href=\"Chart.php.html#217\">App\\Core\\BI\\Services\\Types\\Chart::isStacked<\/a>"],[0,1,"<a href=\"Chart.php.html#228\">App\\Core\\BI\\Services\\Types\\Chart::withToolbar<\/a>"],[0,1,"<a href=\"Chart.php.html#241\">App\\Core\\BI\\Services\\Types\\Chart::isGridX<\/a>"],[0,1,"<a href=\"Chart.php.html#256\">App\\Core\\BI\\Services\\Types\\Chart::isGridY<\/a>"],[0,1,"<a href=\"Chart.php.html#271\">App\\Core\\BI\\Services\\Types\\Chart::yaxis<\/a>"],[0,1,"<a href=\"Chart.php.html#284\">App\\Core\\BI\\Services\\Types\\Chart::xaxis<\/a>"],[0,1,"<a href=\"Chart.php.html#295\">App\\Core\\BI\\Services\\Types\\Chart::withLabels<\/a>"],[0,1,"<a href=\"Chart.php.html#306\">App\\Core\\BI\\Services\\Types\\Chart::legendPosition<\/a>"],[0,1,"<a href=\"Chart.php.html#318\">App\\Core\\BI\\Services\\Types\\Chart::trimLabel<\/a>"],[0,1,"<a href=\"Chart.php.html#331\">App\\Core\\BI\\Services\\Types\\Chart::showYaxis<\/a>"],[0,1,"<a href=\"Chart.php.html#342\">App\\Core\\BI\\Services\\Types\\Chart::yaxisMinMax<\/a>"],[0,1,"<a href=\"Chart.php.html#354\">App\\Core\\BI\\Services\\Types\\Chart::tooltipWithoutShared<\/a>"],[0,1,"<a href=\"Chart.php.html#365\">App\\Core\\BI\\Services\\Types\\Chart::rotateOn<\/a>"],[0,1,"<a href=\"Chart.php.html#378\">App\\Core\\BI\\Services\\Types\\Chart::setType<\/a>"],[0,2,"<a href=\"Chart.php.html#387\">App\\Core\\BI\\Services\\Types\\Chart::setSeries<\/a>"],[0,1,"<a href=\"Filter.php.html#7\">App\\Core\\BI\\Services\\Types\\Filter::makeInputSearch<\/a>"],[0,1,"<a href=\"Filter.php.html#15\">App\\Core\\BI\\Services\\Types\\Filter::makeSelect<\/a>"],[0,1,"<a href=\"Listing.php.html#11\">App\\Core\\BI\\Services\\Types\\Listing::makeRow<\/a>"],[0,1,"<a href=\"Listing.php.html#17\">App\\Core\\BI\\Services\\Types\\Listing::makeImageColumn<\/a>"],[0,1,"<a href=\"Listing.php.html#23\">App\\Core\\BI\\Services\\Types\\Listing::makeTextColumn<\/a>"],[0,1,"<a href=\"Listing.php.html#29\">App\\Core\\BI\\Services\\Types\\Listing::makeTitleSubtitleColumn<\/a>"],[0,1,"<a href=\"Listing.php.html#35\">App\\Core\\BI\\Services\\Types\\Listing::makeIconColumn<\/a>"],[0,1,"<a href=\"Listing.php.html#42\">App\\Core\\BI\\Services\\Types\\Listing::makeButtonColumn<\/a>"],[0,1,"<a href=\"Listing.php.html#48\">App\\Core\\BI\\Services\\Types\\Listing::makeScoreColumn<\/a>"],[0,3,"<a href=\"Listing.php.html#54\">App\\Core\\BI\\Services\\Types\\Listing::paginate<\/a>"],[0,1,"<a href=\"Listing.php.html#62\">App\\Core\\BI\\Services\\Types\\Listing::nextPage<\/a>"],[0,1,"<a href=\"Listing.php.html#69\">App\\Core\\BI\\Services\\Types\\Listing::prevPage<\/a>"],[0,1,"<a href=\"Modal.php.html#9\">App\\Core\\BI\\Services\\Types\\Modal::setHeaderTitle<\/a>"],[0,1,"<a href=\"Modal.php.html#18\">App\\Core\\BI\\Services\\Types\\Modal::setItem<\/a>"],[0,1,"<a href=\"Structure.php.html#15\">App\\Core\\BI\\Services\\Types\\Structure::__construct<\/a>"],[0,2,"<a href=\"Structure.php.html#19\">App\\Core\\BI\\Services\\Types\\Structure::make<\/a>"],[0,1,"<a href=\"Structure.php.html#32\">App\\Core\\BI\\Services\\Types\\Structure::addButton<\/a>"],[0,1,"<a href=\"Structure.php.html#41\">App\\Core\\BI\\Services\\Types\\Structure::addTitle<\/a>"],[0,4,"<a href=\"Structure.php.html#48\">App\\Core\\BI\\Services\\Types\\Structure::getStructureByMethod<\/a>"],[0,1,"<a href=\"Structure.php.html#69\">App\\Core\\BI\\Services\\Types\\Structure::hasTab<\/a>"],[0,1,"<a href=\"Structure.php.html#74\">App\\Core\\BI\\Services\\Types\\Structure::hasFilter<\/a>"],[0,1,"<a href=\"Structure.php.html#79\">App\\Core\\BI\\Services\\Types\\Structure::methodExistInStructure<\/a>"],[0,1,"<a href=\"Structure.php.html#84\">App\\Core\\BI\\Services\\Types\\Structure::getExtra<\/a>"],[0,1,"<a href=\"Table.php.html#7\">App\\Core\\BI\\Services\\Types\\Table::setHead<\/a>"],[0,1,"<a href=\"Table.php.html#16\">App\\Core\\BI\\Services\\Types\\Table::setBody<\/a>"],[0,1,"<a href=\"Text.php.html#9\">App\\Core\\BI\\Services\\Types\\Text::add<\/a>"],[0,1,"<a href=\"Timeline.php.html#14\">App\\Core\\BI\\Services\\Types\\Timeline::addItem<\/a>"],[0,1,"<a href=\"Timeline.php.html#35\">App\\Core\\BI\\Services\\Types\\Timeline::addAvatarBadge<\/a>"],[0,1,"<a href=\"Timeline.php.html#41\">App\\Core\\BI\\Services\\Types\\Timeline::addBadge<\/a>"],[0,1,"<a href=\"Timeline.php.html#47\">App\\Core\\BI\\Services\\Types\\Timeline::setChannelName<\/a>"],[0,1,"<a href=\"Timeline.php.html#54\">App\\Core\\BI\\Services\\Types\\Timeline::setEventName<\/a>"],[0,1,"<a href=\"Timeline.php.html#61\">App\\Core\\BI\\Services\\Types\\Timeline::getChannelName<\/a>"],[0,1,"<a href=\"Timeline.php.html#66\">App\\Core\\BI\\Services\\Types\\Timeline::getEventName<\/a>"],[0,2,"<a href=\"Timeline.php.html#71\">App\\Core\\BI\\Services\\Types\\Timeline::getOptions<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>

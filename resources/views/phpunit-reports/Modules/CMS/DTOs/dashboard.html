@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/app/Modules/CMS/DTOs</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../../../_css/bootstrap.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/nv.d3.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/style.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../../../index.html">/var/www/app</a></li>
+         <li class="breadcrumb-item"><a href="../../index.html">Modules</a></li>
+         <li class="breadcrumb-item"><a href="../index.html">CMS</a></li>
+         <li class="breadcrumb-item"><a href="index.html">DTOs</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="CreatePostDTO.php.html#25">App\Modules\CMS\DTOs\CreatePostDTO</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDTO.php.html#23">App\Modules\CMS\DTOs\HookDTO</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDownloadDTO.php.html#7">App\Modules\CMS\DTOs\HookDownloadDTO</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostListDTO.php.html#7">App\Modules\CMS\DTOs\PostListDTO</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostParamDTO.php.html#7">App\Modules\CMS\DTOs\PostParamDTO</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostUpdatePartialDTO.php.html#26">App\Modules\CMS\DTOs\PostUpdatePartialDTO</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SeriesDTO.php.html#30">App\Modules\CMS\DTOs\SeriesDTO</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UpdatePostDTO.php.html#8">App\Modules\CMS\DTOs\UpdatePostDTO</a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="PostUpdatePartialDTO.php.html#26">App\Modules\CMS\DTOs\PostUpdatePartialDTO</a></td><td class="text-right">1406</td></tr>
+       <tr><td><a href="HookDTO.php.html#23">App\Modules\CMS\DTOs\HookDTO</a></td><td class="text-right">1332</td></tr>
+       <tr><td><a href="PostParamDTO.php.html#7">App\Modules\CMS\DTOs\PostParamDTO</a></td><td class="text-right">992</td></tr>
+       <tr><td><a href="PostListDTO.php.html#7">App\Modules\CMS\DTOs\PostListDTO</a></td><td class="text-right">272</td></tr>
+       <tr><td><a href="CreatePostDTO.php.html#25">App\Modules\CMS\DTOs\CreatePostDTO</a></td><td class="text-right">240</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="CreatePostDTO.php.html#49"><abbr title="App\Modules\CMS\DTOs\CreatePostDTO::fromRequest">fromRequest</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CreatePostDTO.php.html#71"><abbr title="App\Modules\CMS\DTOs\CreatePostDTO::getCategories">getCategories</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CreatePostDTO.php.html#76"><abbr title="App\Modules\CMS\DTOs\CreatePostDTO::getTags">getTags</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CreatePostDTO.php.html#81"><abbr title="App\Modules\CMS\DTOs\CreatePostDTO::getMainCategory">getMainCategory</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CreatePostDTO.php.html#86"><abbr title="App\Modules\CMS\DTOs\CreatePostDTO::getTitle">getTitle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CreatePostDTO.php.html#91"><abbr title="App\Modules\CMS\DTOs\CreatePostDTO::getSlug">getSlug</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CreatePostDTO.php.html#96"><abbr title="App\Modules\CMS\DTOs\CreatePostDTO::getType">getType</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CreatePostDTO.php.html#101"><abbr title="App\Modules\CMS\DTOs\CreatePostDTO::getPersonaIds">getPersonaIds</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CreatePostDTO.php.html#106"><abbr title="App\Modules\CMS\DTOs\CreatePostDTO::getDeadline">getDeadline</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CreatePostDTO.php.html#111"><abbr title="App\Modules\CMS\DTOs\CreatePostDTO::getAuthorId">getAuthorId</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CreatePostDTO.php.html#116"><abbr title="App\Modules\CMS\DTOs\CreatePostDTO::getNote">getNote</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CreatePostDTO.php.html#121"><abbr title="App\Modules\CMS\DTOs\CreatePostDTO::getUniqueId">getUniqueId</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDTO.php.html#57"><abbr title="App\Modules\CMS\DTOs\HookDTO::fromRequest">fromRequest</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDTO.php.html#111"><abbr title="App\Modules\CMS\DTOs\HookDTO::getShortDescription">getShortDescription</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDTO.php.html#116"><abbr title="App\Modules\CMS\DTOs\HookDTO::setShortDescription">setShortDescription</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDTO.php.html#123"><abbr title="App\Modules\CMS\DTOs\HookDTO::setInputs">setInputs</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDTO.php.html#130"><abbr title="App\Modules\CMS\DTOs\HookDTO::getInputs">getInputs</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDTO.php.html#135"><abbr title="App\Modules\CMS\DTOs\HookDTO::setConditions">setConditions</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDTO.php.html#142"><abbr title="App\Modules\CMS\DTOs\HookDTO::getConditions">getConditions</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDTO.php.html#147"><abbr title="App\Modules\CMS\DTOs\HookDTO::getUniqueId">getUniqueId</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDTO.php.html#152"><abbr title="App\Modules\CMS\DTOs\HookDTO::setHookId">setHookId</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDTO.php.html#159"><abbr title="App\Modules\CMS\DTOs\HookDTO::getHookId">getHookId</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDTO.php.html#164"><abbr title="App\Modules\CMS\DTOs\HookDTO::getTitleFa">getTitleFa</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDTO.php.html#169"><abbr title="App\Modules\CMS\DTOs\HookDTO::setTitleFa">setTitleFa</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDTO.php.html#176"><abbr title="App\Modules\CMS\DTOs\HookDTO::getTitleEn">getTitleEn</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDTO.php.html#181"><abbr title="App\Modules\CMS\DTOs\HookDTO::setTitleEn">setTitleEn</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDTO.php.html#188"><abbr title="App\Modules\CMS\DTOs\HookDTO::getSlug">getSlug</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDTO.php.html#193"><abbr title="App\Modules\CMS\DTOs\HookDTO::setSlug">setSlug</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDTO.php.html#200"><abbr title="App\Modules\CMS\DTOs\HookDTO::getPersonaID">getPersonaID</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDTO.php.html#205"><abbr title="App\Modules\CMS\DTOs\HookDTO::setPersonaIDs">setPersonaIDs</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDTO.php.html#212"><abbr title="App\Modules\CMS\DTOs\HookDTO::getStatus">getStatus</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDTO.php.html#217"><abbr title="App\Modules\CMS\DTOs\HookDTO::setStatus">setStatus</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDTO.php.html#224"><abbr title="App\Modules\CMS\DTOs\HookDTO::getDescription">getDescription</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDTO.php.html#229"><abbr title="App\Modules\CMS\DTOs\HookDTO::setDescription">setDescription</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDTO.php.html#260"><abbr title="App\Modules\CMS\DTOs\HookDTO::getTags">getTags</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDTO.php.html#265"><abbr title="App\Modules\CMS\DTOs\HookDTO::setTags">setTags</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDTO.php.html#272"><abbr title="App\Modules\CMS\DTOs\HookDTO::getCategories">getCategories</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDTO.php.html#277"><abbr title="App\Modules\CMS\DTOs\HookDTO::setCategories">setCategories</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDTO.php.html#284"><abbr title="App\Modules\CMS\DTOs\HookDTO::getMainCategory">getMainCategory</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDTO.php.html#289"><abbr title="App\Modules\CMS\DTOs\HookDTO::setMainCategory">setMainCategory</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDTO.php.html#296"><abbr title="App\Modules\CMS\DTOs\HookDTO::getRequiredLogin">getRequiredLogin</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDTO.php.html#301"><abbr title="App\Modules\CMS\DTOs\HookDTO::setRequiredLogin">setRequiredLogin</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDTO.php.html#308"><abbr title="App\Modules\CMS\DTOs\HookDTO::extractField">extractField</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDownloadDTO.php.html#17"><abbr title="App\Modules\CMS\DTOs\HookDownloadDTO::fromRequest">fromRequest</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDownloadDTO.php.html#29"><abbr title="App\Modules\CMS\DTOs\HookDownloadDTO::getMobile">getMobile</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDownloadDTO.php.html#34"><abbr title="App\Modules\CMS\DTOs\HookDownloadDTO::setMobile">setMobile</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDownloadDTO.php.html#41"><abbr title="App\Modules\CMS\DTOs\HookDownloadDTO::getEmail">getEmail</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDownloadDTO.php.html#46"><abbr title="App\Modules\CMS\DTOs\HookDownloadDTO::setEmail">setEmail</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDownloadDTO.php.html#53"><abbr title="App\Modules\CMS\DTOs\HookDownloadDTO::getFullName">getFullName</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDownloadDTO.php.html#58"><abbr title="App\Modules\CMS\DTOs\HookDownloadDTO::setFullName">setFullName</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDownloadDTO.php.html#65"><abbr title="App\Modules\CMS\DTOs\HookDownloadDTO::isNewUser">isNewUser</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDownloadDTO.php.html#70"><abbr title="App\Modules\CMS\DTOs\HookDownloadDTO::setIsNewUser">setIsNewUser</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDownloadDTO.php.html#77"><abbr title="App\Modules\CMS\DTOs\HookDownloadDTO::getPage">getPage</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDownloadDTO.php.html#82"><abbr title="App\Modules\CMS\DTOs\HookDownloadDTO::setPage">setPage</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDownloadDTO.php.html#89"><abbr title="App\Modules\CMS\DTOs\HookDownloadDTO::setHookId">setHookId</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDownloadDTO.php.html#96"><abbr title="App\Modules\CMS\DTOs\HookDownloadDTO::getHookId">getHookId</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDownloadDTO.php.html#101"><abbr title="App\Modules\CMS\DTOs\HookDownloadDTO::setUserId">setUserId</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="HookDownloadDTO.php.html#108"><abbr title="App\Modules\CMS\DTOs\HookDownloadDTO::getUserId">getUserId</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostListDTO.php.html#17"><abbr title="App\Modules\CMS\DTOs\PostListDTO::fromRequest">fromRequest</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostListDTO.php.html#32"><abbr title="App\Modules\CMS\DTOs\PostListDTO::getWith">getWith</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostListDTO.php.html#37"><abbr title="App\Modules\CMS\DTOs\PostListDTO::setWith">setWith</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostListDTO.php.html#42"><abbr title="App\Modules\CMS\DTOs\PostListDTO::getFilter">getFilter</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostListDTO.php.html#47"><abbr title="App\Modules\CMS\DTOs\PostListDTO::setFilter">setFilter</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostListDTO.php.html#52"><abbr title="App\Modules\CMS\DTOs\PostListDTO::getParams">getParams</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostListDTO.php.html#57"><abbr title="App\Modules\CMS\DTOs\PostListDTO::setParams">setParams</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostListDTO.php.html#62"><abbr title="App\Modules\CMS\DTOs\PostListDTO::getOrderBy">getOrderBy</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostListDTO.php.html#67"><abbr title="App\Modules\CMS\DTOs\PostListDTO::setOrderBy">setOrderBy</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostListDTO.php.html#72"><abbr title="App\Modules\CMS\DTOs\PostListDTO::getPerPage">getPerPage</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostListDTO.php.html#77"><abbr title="App\Modules\CMS\DTOs\PostListDTO::setPerPage">setPerPage</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostListDTO.php.html#82"><abbr title="App\Modules\CMS\DTOs\PostListDTO::getColumns">getColumns</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostListDTO.php.html#87"><abbr title="App\Modules\CMS\DTOs\PostListDTO::setColumns">setColumns</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostListDTO.php.html#92"><abbr title="App\Modules\CMS\DTOs\PostListDTO::getAs">getAs</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostListDTO.php.html#97"><abbr title="App\Modules\CMS\DTOs\PostListDTO::setAs">setAs</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostParamDTO.php.html#23"><abbr title="App\Modules\CMS\DTOs\PostParamDTO::fromRequest">fromRequest</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostParamDTO.php.html#54"><abbr title="App\Modules\CMS\DTOs\PostParamDTO::getS">getS</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostParamDTO.php.html#59"><abbr title="App\Modules\CMS\DTOs\PostParamDTO::setS">setS</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostParamDTO.php.html#64"><abbr title="App\Modules\CMS\DTOs\PostParamDTO::getWith">getWith</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostParamDTO.php.html#69"><abbr title="App\Modules\CMS\DTOs\PostParamDTO::setWith">setWith</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostParamDTO.php.html#74"><abbr title="App\Modules\CMS\DTOs\PostParamDTO::getByCategory">getByCategory</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostParamDTO.php.html#79"><abbr title="App\Modules\CMS\DTOs\PostParamDTO::setByCategory">setByCategory</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostParamDTO.php.html#84"><abbr title="App\Modules\CMS\DTOs\PostParamDTO::getIsFeatured">getIsFeatured</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostParamDTO.php.html#89"><abbr title="App\Modules\CMS\DTOs\PostParamDTO::setIsFeatured">setIsFeatured</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostParamDTO.php.html#94"><abbr title="App\Modules\CMS\DTOs\PostParamDTO::getType">getType</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostParamDTO.php.html#99"><abbr title="App\Modules\CMS\DTOs\PostParamDTO::setType">setType</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostParamDTO.php.html#104"><abbr title="App\Modules\CMS\DTOs\PostParamDTO::getStatus">getStatus</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostParamDTO.php.html#109"><abbr title="App\Modules\CMS\DTOs\PostParamDTO::setStatus">setStatus</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostParamDTO.php.html#114"><abbr title="App\Modules\CMS\DTOs\PostParamDTO::getColumns">getColumns</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostParamDTO.php.html#119"><abbr title="App\Modules\CMS\DTOs\PostParamDTO::setColumns">setColumns</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostParamDTO.php.html#124"><abbr title="App\Modules\CMS\DTOs\PostParamDTO::getCount">getCount</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostParamDTO.php.html#129"><abbr title="App\Modules\CMS\DTOs\PostParamDTO::setCount">setCount</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostParamDTO.php.html#134"><abbr title="App\Modules\CMS\DTOs\PostParamDTO::getPerPage">getPerPage</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostParamDTO.php.html#139"><abbr title="App\Modules\CMS\DTOs\PostParamDTO::setPerPage">setPerPage</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostParamDTO.php.html#144"><abbr title="App\Modules\CMS\DTOs\PostParamDTO::getPage">getPage</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostParamDTO.php.html#149"><abbr title="App\Modules\CMS\DTOs\PostParamDTO::setPage">setPage</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostParamDTO.php.html#154"><abbr title="App\Modules\CMS\DTOs\PostParamDTO::getOrderBy">getOrderBy</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostParamDTO.php.html#159"><abbr title="App\Modules\CMS\DTOs\PostParamDTO::setOrderBy">setOrderBy</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostParamDTO.php.html#164"><abbr title="App\Modules\CMS\DTOs\PostParamDTO::getDir">getDir</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostParamDTO.php.html#169"><abbr title="App\Modules\CMS\DTOs\PostParamDTO::setDir">setDir</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostParamDTO.php.html#174"><abbr title="App\Modules\CMS\DTOs\PostParamDTO::getResponseKeyAs">getResponseKeyAs</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostParamDTO.php.html#179"><abbr title="App\Modules\CMS\DTOs\PostParamDTO::setResponseKeyAs">setResponseKeyAs</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostUpdatePartialDTO.php.html#60"><abbr title="App\Modules\CMS\DTOs\PostUpdatePartialDTO::fromRequest">fromRequest</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostUpdatePartialDTO.php.html#82"><abbr title="App\Modules\CMS\DTOs\PostUpdatePartialDTO::getThumbnail">getThumbnail</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostUpdatePartialDTO.php.html#87"><abbr title="App\Modules\CMS\DTOs\PostUpdatePartialDTO::setThumbnail">setThumbnail</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostUpdatePartialDTO.php.html#94"><abbr title="App\Modules\CMS\DTOs\PostUpdatePartialDTO::getStatus">getStatus</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostUpdatePartialDTO.php.html#99"><abbr title="App\Modules\CMS\DTOs\PostUpdatePartialDTO::setStatus">setStatus</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostUpdatePartialDTO.php.html#106"><abbr title="App\Modules\CMS\DTOs\PostUpdatePartialDTO::getType">getType</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostUpdatePartialDTO.php.html#111"><abbr title="App\Modules\CMS\DTOs\PostUpdatePartialDTO::setType">setType</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostUpdatePartialDTO.php.html#118"><abbr title="App\Modules\CMS\DTOs\PostUpdatePartialDTO::getTitle">getTitle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostUpdatePartialDTO.php.html#123"><abbr title="App\Modules\CMS\DTOs\PostUpdatePartialDTO::setTitle">setTitle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostUpdatePartialDTO.php.html#130"><abbr title="App\Modules\CMS\DTOs\PostUpdatePartialDTO::getSlug">getSlug</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostUpdatePartialDTO.php.html#135"><abbr title="App\Modules\CMS\DTOs\PostUpdatePartialDTO::setSlug">setSlug</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostUpdatePartialDTO.php.html#142"><abbr title="App\Modules\CMS\DTOs\PostUpdatePartialDTO::getContent">getContent</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostUpdatePartialDTO.php.html#147"><abbr title="App\Modules\CMS\DTOs\PostUpdatePartialDTO::setContent">setContent</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostUpdatePartialDTO.php.html#154"><abbr title="App\Modules\CMS\DTOs\PostUpdatePartialDTO::getMedia">getMedia</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostUpdatePartialDTO.php.html#159"><abbr title="App\Modules\CMS\DTOs\PostUpdatePartialDTO::setMedia">setMedia</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostUpdatePartialDTO.php.html#166"><abbr title="App\Modules\CMS\DTOs\PostUpdatePartialDTO::getMediaName">getMediaName</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostUpdatePartialDTO.php.html#171"><abbr title="App\Modules\CMS\DTOs\PostUpdatePartialDTO::setMediaName">setMediaName</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostUpdatePartialDTO.php.html#178"><abbr title="App\Modules\CMS\DTOs\PostUpdatePartialDTO::getTags">getTags</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostUpdatePartialDTO.php.html#183"><abbr title="App\Modules\CMS\DTOs\PostUpdatePartialDTO::setTags">setTags</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostUpdatePartialDTO.php.html#190"><abbr title="App\Modules\CMS\DTOs\PostUpdatePartialDTO::getCategories">getCategories</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostUpdatePartialDTO.php.html#195"><abbr title="App\Modules\CMS\DTOs\PostUpdatePartialDTO::setCategories">setCategories</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostUpdatePartialDTO.php.html#202"><abbr title="App\Modules\CMS\DTOs\PostUpdatePartialDTO::getMainCategory">getMainCategory</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostUpdatePartialDTO.php.html#207"><abbr title="App\Modules\CMS\DTOs\PostUpdatePartialDTO::setMainCategory">setMainCategory</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostUpdatePartialDTO.php.html#214"><abbr title="App\Modules\CMS\DTOs\PostUpdatePartialDTO::setUser">setUser</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostUpdatePartialDTO.php.html#221"><abbr title="App\Modules\CMS\DTOs\PostUpdatePartialDTO::getUser">getUser</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostUpdatePartialDTO.php.html#226"><abbr title="App\Modules\CMS\DTOs\PostUpdatePartialDTO::getPersonaIds">getPersonaIds</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostUpdatePartialDTO.php.html#231"><abbr title="App\Modules\CMS\DTOs\PostUpdatePartialDTO::setPersonaIds">setPersonaIds</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostUpdatePartialDTO.php.html#236"><abbr title="App\Modules\CMS\DTOs\PostUpdatePartialDTO::getVocabularyEn">getVocabularyEn</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostUpdatePartialDTO.php.html#241"><abbr title="App\Modules\CMS\DTOs\PostUpdatePartialDTO::setVocabularyEn">setVocabularyEn</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostUpdatePartialDTO.php.html#246"><abbr title="App\Modules\CMS\DTOs\PostUpdatePartialDTO::getVocabularyFa">getVocabularyFa</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostUpdatePartialDTO.php.html#251"><abbr title="App\Modules\CMS\DTOs\PostUpdatePartialDTO::setVocabularyFa">setVocabularyFa</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostUpdatePartialDTO.php.html#256"><abbr title="App\Modules\CMS\DTOs\PostUpdatePartialDTO::getDeadLine">getDeadLine</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostUpdatePartialDTO.php.html#261"><abbr title="App\Modules\CMS\DTOs\PostUpdatePartialDTO::setDeadLine">setDeadLine</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostUpdatePartialDTO.php.html#266"><abbr title="App\Modules\CMS\DTOs\PostUpdatePartialDTO::isTypePodcastOrVideo">isTypePodcastOrVideo</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SeriesDTO.php.html#58"><abbr title="App\Modules\CMS\DTOs\SeriesDTO::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UpdatePostDTO.php.html#20"><abbr title="App\Modules\CMS\DTOs\UpdatePostDTO::fromRequest">fromRequest</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UpdatePostDTO.php.html#34"><abbr title="App\Modules\CMS\DTOs\UpdatePostDTO::getUpdateData">getUpdateData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UpdatePostDTO.php.html#45"><abbr title="App\Modules\CMS\DTOs\UpdatePostDTO::getCategories">getCategories</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UpdatePostDTO.php.html#50"><abbr title="App\Modules\CMS\DTOs\UpdatePostDTO::getTags">getTags</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UpdatePostDTO.php.html#55"><abbr title="App\Modules\CMS\DTOs\UpdatePostDTO::getMainCategory">getMainCategory</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UpdatePostDTO.php.html#60"><abbr title="App\Modules\CMS\DTOs\UpdatePostDTO::getTitle">getTitle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UpdatePostDTO.php.html#65"><abbr title="App\Modules\CMS\DTOs\UpdatePostDTO::getSlug">getSlug</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UpdatePostDTO.php.html#70"><abbr title="App\Modules\CMS\DTOs\UpdatePostDTO::getContent">getContent</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UpdatePostDTO.php.html#75"><abbr title="App\Modules\CMS\DTOs\UpdatePostDTO::getType">getType</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UpdatePostDTO.php.html#80"><abbr title="App\Modules\CMS\DTOs\UpdatePostDTO::getStatus">getStatus</abbr></a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="HookDTO.php.html#57"><abbr title="App\Modules\CMS\DTOs\HookDTO::fromRequest">fromRequest</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="PostParamDTO.php.html#23"><abbr title="App\Modules\CMS\DTOs\PostParamDTO::fromRequest">fromRequest</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="CreatePostDTO.php.html#49"><abbr title="App\Modules\CMS\DTOs\CreatePostDTO::fromRequest">fromRequest</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="PostUpdatePartialDTO.php.html#60"><abbr title="App\Modules\CMS\DTOs\PostUpdatePartialDTO::fromRequest">fromRequest</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="CreatePostDTO.php.html#111"><abbr title="App\Modules\CMS\DTOs\CreatePostDTO::getAuthorId">getAuthorId</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="HookDTO.php.html#308"><abbr title="App\Modules\CMS\DTOs\HookDTO::extractField">extractField</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="PostListDTO.php.html#17"><abbr title="App\Modules\CMS\DTOs\PostListDTO::fromRequest">fromRequest</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="PostUpdatePartialDTO.php.html#266"><abbr title="App\Modules\CMS\DTOs\PostUpdatePartialDTO::isTypePodcastOrVideo">isTypePodcastOrVideo</abbr></a></td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 9.2.32</a> using <a href="https://secure.php.net/" target="_top">PHP 8.1.31</a> and <a href="https://phpunit.de/">PHPUnit 9.6.22</a> at Thu Jan 2 18:35:57 +0330 2025.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../../../_js/jquery.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../_js/d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../_js/nv.d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([8,0,0,0,0,0,0,0,0,0,0,0], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([145,0,0,0,0,0,0,0,0,0,0,0], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[0,15,"<a href=\"CreatePostDTO.php.html#25\">App\\Modules\\CMS\\DTOs\\CreatePostDTO<\/a>"],[0,36,"<a href=\"HookDTO.php.html#23\">App\\Modules\\CMS\\DTOs\\HookDTO<\/a>"],[0,15,"<a href=\"HookDownloadDTO.php.html#7\">App\\Modules\\CMS\\DTOs\\HookDownloadDTO<\/a>"],[0,16,"<a href=\"PostListDTO.php.html#7\">App\\Modules\\CMS\\DTOs\\PostListDTO<\/a>"],[0,31,"<a href=\"PostParamDTO.php.html#7\">App\\Modules\\CMS\\DTOs\\PostParamDTO<\/a>"],[0,37,"<a href=\"PostUpdatePartialDTO.php.html#26\">App\\Modules\\CMS\\DTOs\\PostUpdatePartialDTO<\/a>"],[0,1,"<a href=\"SeriesDTO.php.html#30\">App\\Modules\\CMS\\DTOs\\SeriesDTO<\/a>"],[0,10,"<a href=\"UpdatePostDTO.php.html#8\">App\\Modules\\CMS\\DTOs\\UpdatePostDTO<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[0,3,"<a href=\"CreatePostDTO.php.html#49\">App\\Modules\\CMS\\DTOs\\CreatePostDTO::fromRequest<\/a>"],[0,1,"<a href=\"CreatePostDTO.php.html#71\">App\\Modules\\CMS\\DTOs\\CreatePostDTO::getCategories<\/a>"],[0,1,"<a href=\"CreatePostDTO.php.html#76\">App\\Modules\\CMS\\DTOs\\CreatePostDTO::getTags<\/a>"],[0,1,"<a href=\"CreatePostDTO.php.html#81\">App\\Modules\\CMS\\DTOs\\CreatePostDTO::getMainCategory<\/a>"],[0,1,"<a href=\"CreatePostDTO.php.html#86\">App\\Modules\\CMS\\DTOs\\CreatePostDTO::getTitle<\/a>"],[0,1,"<a href=\"CreatePostDTO.php.html#91\">App\\Modules\\CMS\\DTOs\\CreatePostDTO::getSlug<\/a>"],[0,1,"<a href=\"CreatePostDTO.php.html#96\">App\\Modules\\CMS\\DTOs\\CreatePostDTO::getType<\/a>"],[0,1,"<a href=\"CreatePostDTO.php.html#101\">App\\Modules\\CMS\\DTOs\\CreatePostDTO::getPersonaIds<\/a>"],[0,1,"<a href=\"CreatePostDTO.php.html#106\">App\\Modules\\CMS\\DTOs\\CreatePostDTO::getDeadline<\/a>"],[0,2,"<a href=\"CreatePostDTO.php.html#111\">App\\Modules\\CMS\\DTOs\\CreatePostDTO::getAuthorId<\/a>"],[0,1,"<a href=\"CreatePostDTO.php.html#116\">App\\Modules\\CMS\\DTOs\\CreatePostDTO::getNote<\/a>"],[0,1,"<a href=\"CreatePostDTO.php.html#121\">App\\Modules\\CMS\\DTOs\\CreatePostDTO::getUniqueId<\/a>"],[0,5,"<a href=\"HookDTO.php.html#57\">App\\Modules\\CMS\\DTOs\\HookDTO::fromRequest<\/a>"],[0,1,"<a href=\"HookDTO.php.html#111\">App\\Modules\\CMS\\DTOs\\HookDTO::getShortDescription<\/a>"],[0,1,"<a href=\"HookDTO.php.html#116\">App\\Modules\\CMS\\DTOs\\HookDTO::setShortDescription<\/a>"],[0,1,"<a href=\"HookDTO.php.html#123\">App\\Modules\\CMS\\DTOs\\HookDTO::setInputs<\/a>"],[0,1,"<a href=\"HookDTO.php.html#130\">App\\Modules\\CMS\\DTOs\\HookDTO::getInputs<\/a>"],[0,1,"<a href=\"HookDTO.php.html#135\">App\\Modules\\CMS\\DTOs\\HookDTO::setConditions<\/a>"],[0,1,"<a href=\"HookDTO.php.html#142\">App\\Modules\\CMS\\DTOs\\HookDTO::getConditions<\/a>"],[0,1,"<a href=\"HookDTO.php.html#147\">App\\Modules\\CMS\\DTOs\\HookDTO::getUniqueId<\/a>"],[0,1,"<a href=\"HookDTO.php.html#152\">App\\Modules\\CMS\\DTOs\\HookDTO::setHookId<\/a>"],[0,1,"<a href=\"HookDTO.php.html#159\">App\\Modules\\CMS\\DTOs\\HookDTO::getHookId<\/a>"],[0,1,"<a href=\"HookDTO.php.html#164\">App\\Modules\\CMS\\DTOs\\HookDTO::getTitleFa<\/a>"],[0,1,"<a href=\"HookDTO.php.html#169\">App\\Modules\\CMS\\DTOs\\HookDTO::setTitleFa<\/a>"],[0,1,"<a href=\"HookDTO.php.html#176\">App\\Modules\\CMS\\DTOs\\HookDTO::getTitleEn<\/a>"],[0,1,"<a href=\"HookDTO.php.html#181\">App\\Modules\\CMS\\DTOs\\HookDTO::setTitleEn<\/a>"],[0,1,"<a href=\"HookDTO.php.html#188\">App\\Modules\\CMS\\DTOs\\HookDTO::getSlug<\/a>"],[0,1,"<a href=\"HookDTO.php.html#193\">App\\Modules\\CMS\\DTOs\\HookDTO::setSlug<\/a>"],[0,1,"<a href=\"HookDTO.php.html#200\">App\\Modules\\CMS\\DTOs\\HookDTO::getPersonaID<\/a>"],[0,1,"<a href=\"HookDTO.php.html#205\">App\\Modules\\CMS\\DTOs\\HookDTO::setPersonaIDs<\/a>"],[0,1,"<a href=\"HookDTO.php.html#212\">App\\Modules\\CMS\\DTOs\\HookDTO::getStatus<\/a>"],[0,1,"<a href=\"HookDTO.php.html#217\">App\\Modules\\CMS\\DTOs\\HookDTO::setStatus<\/a>"],[0,1,"<a href=\"HookDTO.php.html#224\">App\\Modules\\CMS\\DTOs\\HookDTO::getDescription<\/a>"],[0,1,"<a href=\"HookDTO.php.html#229\">App\\Modules\\CMS\\DTOs\\HookDTO::setDescription<\/a>"],[0,1,"<a href=\"HookDTO.php.html#260\">App\\Modules\\CMS\\DTOs\\HookDTO::getTags<\/a>"],[0,1,"<a href=\"HookDTO.php.html#265\">App\\Modules\\CMS\\DTOs\\HookDTO::setTags<\/a>"],[0,1,"<a href=\"HookDTO.php.html#272\">App\\Modules\\CMS\\DTOs\\HookDTO::getCategories<\/a>"],[0,1,"<a href=\"HookDTO.php.html#277\">App\\Modules\\CMS\\DTOs\\HookDTO::setCategories<\/a>"],[0,1,"<a href=\"HookDTO.php.html#284\">App\\Modules\\CMS\\DTOs\\HookDTO::getMainCategory<\/a>"],[0,1,"<a href=\"HookDTO.php.html#289\">App\\Modules\\CMS\\DTOs\\HookDTO::setMainCategory<\/a>"],[0,1,"<a href=\"HookDTO.php.html#296\">App\\Modules\\CMS\\DTOs\\HookDTO::getRequiredLogin<\/a>"],[0,1,"<a href=\"HookDTO.php.html#301\">App\\Modules\\CMS\\DTOs\\HookDTO::setRequiredLogin<\/a>"],[0,2,"<a href=\"HookDTO.php.html#308\">App\\Modules\\CMS\\DTOs\\HookDTO::extractField<\/a>"],[0,1,"<a href=\"HookDownloadDTO.php.html#17\">App\\Modules\\CMS\\DTOs\\HookDownloadDTO::fromRequest<\/a>"],[0,1,"<a href=\"HookDownloadDTO.php.html#29\">App\\Modules\\CMS\\DTOs\\HookDownloadDTO::getMobile<\/a>"],[0,1,"<a href=\"HookDownloadDTO.php.html#34\">App\\Modules\\CMS\\DTOs\\HookDownloadDTO::setMobile<\/a>"],[0,1,"<a href=\"HookDownloadDTO.php.html#41\">App\\Modules\\CMS\\DTOs\\HookDownloadDTO::getEmail<\/a>"],[0,1,"<a href=\"HookDownloadDTO.php.html#46\">App\\Modules\\CMS\\DTOs\\HookDownloadDTO::setEmail<\/a>"],[0,1,"<a href=\"HookDownloadDTO.php.html#53\">App\\Modules\\CMS\\DTOs\\HookDownloadDTO::getFullName<\/a>"],[0,1,"<a href=\"HookDownloadDTO.php.html#58\">App\\Modules\\CMS\\DTOs\\HookDownloadDTO::setFullName<\/a>"],[0,1,"<a href=\"HookDownloadDTO.php.html#65\">App\\Modules\\CMS\\DTOs\\HookDownloadDTO::isNewUser<\/a>"],[0,1,"<a href=\"HookDownloadDTO.php.html#70\">App\\Modules\\CMS\\DTOs\\HookDownloadDTO::setIsNewUser<\/a>"],[0,1,"<a href=\"HookDownloadDTO.php.html#77\">App\\Modules\\CMS\\DTOs\\HookDownloadDTO::getPage<\/a>"],[0,1,"<a href=\"HookDownloadDTO.php.html#82\">App\\Modules\\CMS\\DTOs\\HookDownloadDTO::setPage<\/a>"],[0,1,"<a href=\"HookDownloadDTO.php.html#89\">App\\Modules\\CMS\\DTOs\\HookDownloadDTO::setHookId<\/a>"],[0,1,"<a href=\"HookDownloadDTO.php.html#96\">App\\Modules\\CMS\\DTOs\\HookDownloadDTO::getHookId<\/a>"],[0,1,"<a href=\"HookDownloadDTO.php.html#101\">App\\Modules\\CMS\\DTOs\\HookDownloadDTO::setUserId<\/a>"],[0,1,"<a href=\"HookDownloadDTO.php.html#108\">App\\Modules\\CMS\\DTOs\\HookDownloadDTO::getUserId<\/a>"],[0,2,"<a href=\"PostListDTO.php.html#17\">App\\Modules\\CMS\\DTOs\\PostListDTO::fromRequest<\/a>"],[0,1,"<a href=\"PostListDTO.php.html#32\">App\\Modules\\CMS\\DTOs\\PostListDTO::getWith<\/a>"],[0,1,"<a href=\"PostListDTO.php.html#37\">App\\Modules\\CMS\\DTOs\\PostListDTO::setWith<\/a>"],[0,1,"<a href=\"PostListDTO.php.html#42\">App\\Modules\\CMS\\DTOs\\PostListDTO::getFilter<\/a>"],[0,1,"<a href=\"PostListDTO.php.html#47\">App\\Modules\\CMS\\DTOs\\PostListDTO::setFilter<\/a>"],[0,1,"<a href=\"PostListDTO.php.html#52\">App\\Modules\\CMS\\DTOs\\PostListDTO::getParams<\/a>"],[0,1,"<a href=\"PostListDTO.php.html#57\">App\\Modules\\CMS\\DTOs\\PostListDTO::setParams<\/a>"],[0,1,"<a href=\"PostListDTO.php.html#62\">App\\Modules\\CMS\\DTOs\\PostListDTO::getOrderBy<\/a>"],[0,1,"<a href=\"PostListDTO.php.html#67\">App\\Modules\\CMS\\DTOs\\PostListDTO::setOrderBy<\/a>"],[0,1,"<a href=\"PostListDTO.php.html#72\">App\\Modules\\CMS\\DTOs\\PostListDTO::getPerPage<\/a>"],[0,1,"<a href=\"PostListDTO.php.html#77\">App\\Modules\\CMS\\DTOs\\PostListDTO::setPerPage<\/a>"],[0,1,"<a href=\"PostListDTO.php.html#82\">App\\Modules\\CMS\\DTOs\\PostListDTO::getColumns<\/a>"],[0,1,"<a href=\"PostListDTO.php.html#87\">App\\Modules\\CMS\\DTOs\\PostListDTO::setColumns<\/a>"],[0,1,"<a href=\"PostListDTO.php.html#92\">App\\Modules\\CMS\\DTOs\\PostListDTO::getAs<\/a>"],[0,1,"<a href=\"PostListDTO.php.html#97\">App\\Modules\\CMS\\DTOs\\PostListDTO::setAs<\/a>"],[0,5,"<a href=\"PostParamDTO.php.html#23\">App\\Modules\\CMS\\DTOs\\PostParamDTO::fromRequest<\/a>"],[0,1,"<a href=\"PostParamDTO.php.html#54\">App\\Modules\\CMS\\DTOs\\PostParamDTO::getS<\/a>"],[0,1,"<a href=\"PostParamDTO.php.html#59\">App\\Modules\\CMS\\DTOs\\PostParamDTO::setS<\/a>"],[0,1,"<a href=\"PostParamDTO.php.html#64\">App\\Modules\\CMS\\DTOs\\PostParamDTO::getWith<\/a>"],[0,1,"<a href=\"PostParamDTO.php.html#69\">App\\Modules\\CMS\\DTOs\\PostParamDTO::setWith<\/a>"],[0,1,"<a href=\"PostParamDTO.php.html#74\">App\\Modules\\CMS\\DTOs\\PostParamDTO::getByCategory<\/a>"],[0,1,"<a href=\"PostParamDTO.php.html#79\">App\\Modules\\CMS\\DTOs\\PostParamDTO::setByCategory<\/a>"],[0,1,"<a href=\"PostParamDTO.php.html#84\">App\\Modules\\CMS\\DTOs\\PostParamDTO::getIsFeatured<\/a>"],[0,1,"<a href=\"PostParamDTO.php.html#89\">App\\Modules\\CMS\\DTOs\\PostParamDTO::setIsFeatured<\/a>"],[0,1,"<a href=\"PostParamDTO.php.html#94\">App\\Modules\\CMS\\DTOs\\PostParamDTO::getType<\/a>"],[0,1,"<a href=\"PostParamDTO.php.html#99\">App\\Modules\\CMS\\DTOs\\PostParamDTO::setType<\/a>"],[0,1,"<a href=\"PostParamDTO.php.html#104\">App\\Modules\\CMS\\DTOs\\PostParamDTO::getStatus<\/a>"],[0,1,"<a href=\"PostParamDTO.php.html#109\">App\\Modules\\CMS\\DTOs\\PostParamDTO::setStatus<\/a>"],[0,1,"<a href=\"PostParamDTO.php.html#114\">App\\Modules\\CMS\\DTOs\\PostParamDTO::getColumns<\/a>"],[0,1,"<a href=\"PostParamDTO.php.html#119\">App\\Modules\\CMS\\DTOs\\PostParamDTO::setColumns<\/a>"],[0,1,"<a href=\"PostParamDTO.php.html#124\">App\\Modules\\CMS\\DTOs\\PostParamDTO::getCount<\/a>"],[0,1,"<a href=\"PostParamDTO.php.html#129\">App\\Modules\\CMS\\DTOs\\PostParamDTO::setCount<\/a>"],[0,1,"<a href=\"PostParamDTO.php.html#134\">App\\Modules\\CMS\\DTOs\\PostParamDTO::getPerPage<\/a>"],[0,1,"<a href=\"PostParamDTO.php.html#139\">App\\Modules\\CMS\\DTOs\\PostParamDTO::setPerPage<\/a>"],[0,1,"<a href=\"PostParamDTO.php.html#144\">App\\Modules\\CMS\\DTOs\\PostParamDTO::getPage<\/a>"],[0,1,"<a href=\"PostParamDTO.php.html#149\">App\\Modules\\CMS\\DTOs\\PostParamDTO::setPage<\/a>"],[0,1,"<a href=\"PostParamDTO.php.html#154\">App\\Modules\\CMS\\DTOs\\PostParamDTO::getOrderBy<\/a>"],[0,1,"<a href=\"PostParamDTO.php.html#159\">App\\Modules\\CMS\\DTOs\\PostParamDTO::setOrderBy<\/a>"],[0,1,"<a href=\"PostParamDTO.php.html#164\">App\\Modules\\CMS\\DTOs\\PostParamDTO::getDir<\/a>"],[0,1,"<a href=\"PostParamDTO.php.html#169\">App\\Modules\\CMS\\DTOs\\PostParamDTO::setDir<\/a>"],[0,1,"<a href=\"PostParamDTO.php.html#174\">App\\Modules\\CMS\\DTOs\\PostParamDTO::getResponseKeyAs<\/a>"],[0,1,"<a href=\"PostParamDTO.php.html#179\">App\\Modules\\CMS\\DTOs\\PostParamDTO::setResponseKeyAs<\/a>"],[0,3,"<a href=\"PostUpdatePartialDTO.php.html#60\">App\\Modules\\CMS\\DTOs\\PostUpdatePartialDTO::fromRequest<\/a>"],[0,1,"<a href=\"PostUpdatePartialDTO.php.html#82\">App\\Modules\\CMS\\DTOs\\PostUpdatePartialDTO::getThumbnail<\/a>"],[0,1,"<a href=\"PostUpdatePartialDTO.php.html#87\">App\\Modules\\CMS\\DTOs\\PostUpdatePartialDTO::setThumbnail<\/a>"],[0,1,"<a href=\"PostUpdatePartialDTO.php.html#94\">App\\Modules\\CMS\\DTOs\\PostUpdatePartialDTO::getStatus<\/a>"],[0,1,"<a href=\"PostUpdatePartialDTO.php.html#99\">App\\Modules\\CMS\\DTOs\\PostUpdatePartialDTO::setStatus<\/a>"],[0,1,"<a href=\"PostUpdatePartialDTO.php.html#106\">App\\Modules\\CMS\\DTOs\\PostUpdatePartialDTO::getType<\/a>"],[0,1,"<a href=\"PostUpdatePartialDTO.php.html#111\">App\\Modules\\CMS\\DTOs\\PostUpdatePartialDTO::setType<\/a>"],[0,1,"<a href=\"PostUpdatePartialDTO.php.html#118\">App\\Modules\\CMS\\DTOs\\PostUpdatePartialDTO::getTitle<\/a>"],[0,1,"<a href=\"PostUpdatePartialDTO.php.html#123\">App\\Modules\\CMS\\DTOs\\PostUpdatePartialDTO::setTitle<\/a>"],[0,1,"<a href=\"PostUpdatePartialDTO.php.html#130\">App\\Modules\\CMS\\DTOs\\PostUpdatePartialDTO::getSlug<\/a>"],[0,1,"<a href=\"PostUpdatePartialDTO.php.html#135\">App\\Modules\\CMS\\DTOs\\PostUpdatePartialDTO::setSlug<\/a>"],[0,1,"<a href=\"PostUpdatePartialDTO.php.html#142\">App\\Modules\\CMS\\DTOs\\PostUpdatePartialDTO::getContent<\/a>"],[0,1,"<a href=\"PostUpdatePartialDTO.php.html#147\">App\\Modules\\CMS\\DTOs\\PostUpdatePartialDTO::setContent<\/a>"],[0,1,"<a href=\"PostUpdatePartialDTO.php.html#154\">App\\Modules\\CMS\\DTOs\\PostUpdatePartialDTO::getMedia<\/a>"],[0,1,"<a href=\"PostUpdatePartialDTO.php.html#159\">App\\Modules\\CMS\\DTOs\\PostUpdatePartialDTO::setMedia<\/a>"],[0,1,"<a href=\"PostUpdatePartialDTO.php.html#166\">App\\Modules\\CMS\\DTOs\\PostUpdatePartialDTO::getMediaName<\/a>"],[0,1,"<a href=\"PostUpdatePartialDTO.php.html#171\">App\\Modules\\CMS\\DTOs\\PostUpdatePartialDTO::setMediaName<\/a>"],[0,1,"<a href=\"PostUpdatePartialDTO.php.html#178\">App\\Modules\\CMS\\DTOs\\PostUpdatePartialDTO::getTags<\/a>"],[0,1,"<a href=\"PostUpdatePartialDTO.php.html#183\">App\\Modules\\CMS\\DTOs\\PostUpdatePartialDTO::setTags<\/a>"],[0,1,"<a href=\"PostUpdatePartialDTO.php.html#190\">App\\Modules\\CMS\\DTOs\\PostUpdatePartialDTO::getCategories<\/a>"],[0,1,"<a href=\"PostUpdatePartialDTO.php.html#195\">App\\Modules\\CMS\\DTOs\\PostUpdatePartialDTO::setCategories<\/a>"],[0,1,"<a href=\"PostUpdatePartialDTO.php.html#202\">App\\Modules\\CMS\\DTOs\\PostUpdatePartialDTO::getMainCategory<\/a>"],[0,1,"<a href=\"PostUpdatePartialDTO.php.html#207\">App\\Modules\\CMS\\DTOs\\PostUpdatePartialDTO::setMainCategory<\/a>"],[0,1,"<a href=\"PostUpdatePartialDTO.php.html#214\">App\\Modules\\CMS\\DTOs\\PostUpdatePartialDTO::setUser<\/a>"],[0,1,"<a href=\"PostUpdatePartialDTO.php.html#221\">App\\Modules\\CMS\\DTOs\\PostUpdatePartialDTO::getUser<\/a>"],[0,1,"<a href=\"PostUpdatePartialDTO.php.html#226\">App\\Modules\\CMS\\DTOs\\PostUpdatePartialDTO::getPersonaIds<\/a>"],[0,1,"<a href=\"PostUpdatePartialDTO.php.html#231\">App\\Modules\\CMS\\DTOs\\PostUpdatePartialDTO::setPersonaIds<\/a>"],[0,1,"<a href=\"PostUpdatePartialDTO.php.html#236\">App\\Modules\\CMS\\DTOs\\PostUpdatePartialDTO::getVocabularyEn<\/a>"],[0,1,"<a href=\"PostUpdatePartialDTO.php.html#241\">App\\Modules\\CMS\\DTOs\\PostUpdatePartialDTO::setVocabularyEn<\/a>"],[0,1,"<a href=\"PostUpdatePartialDTO.php.html#246\">App\\Modules\\CMS\\DTOs\\PostUpdatePartialDTO::getVocabularyFa<\/a>"],[0,1,"<a href=\"PostUpdatePartialDTO.php.html#251\">App\\Modules\\CMS\\DTOs\\PostUpdatePartialDTO::setVocabularyFa<\/a>"],[0,1,"<a href=\"PostUpdatePartialDTO.php.html#256\">App\\Modules\\CMS\\DTOs\\PostUpdatePartialDTO::getDeadLine<\/a>"],[0,1,"<a href=\"PostUpdatePartialDTO.php.html#261\">App\\Modules\\CMS\\DTOs\\PostUpdatePartialDTO::setDeadLine<\/a>"],[0,2,"<a href=\"PostUpdatePartialDTO.php.html#266\">App\\Modules\\CMS\\DTOs\\PostUpdatePartialDTO::isTypePodcastOrVideo<\/a>"],[0,1,"<a href=\"SeriesDTO.php.html#58\">App\\Modules\\CMS\\DTOs\\SeriesDTO::__construct<\/a>"],[0,1,"<a href=\"UpdatePostDTO.php.html#20\">App\\Modules\\CMS\\DTOs\\UpdatePostDTO::fromRequest<\/a>"],[0,1,"<a href=\"UpdatePostDTO.php.html#34\">App\\Modules\\CMS\\DTOs\\UpdatePostDTO::getUpdateData<\/a>"],[0,1,"<a href=\"UpdatePostDTO.php.html#45\">App\\Modules\\CMS\\DTOs\\UpdatePostDTO::getCategories<\/a>"],[0,1,"<a href=\"UpdatePostDTO.php.html#50\">App\\Modules\\CMS\\DTOs\\UpdatePostDTO::getTags<\/a>"],[0,1,"<a href=\"UpdatePostDTO.php.html#55\">App\\Modules\\CMS\\DTOs\\UpdatePostDTO::getMainCategory<\/a>"],[0,1,"<a href=\"UpdatePostDTO.php.html#60\">App\\Modules\\CMS\\DTOs\\UpdatePostDTO::getTitle<\/a>"],[0,1,"<a href=\"UpdatePostDTO.php.html#65\">App\\Modules\\CMS\\DTOs\\UpdatePostDTO::getSlug<\/a>"],[0,1,"<a href=\"UpdatePostDTO.php.html#70\">App\\Modules\\CMS\\DTOs\\UpdatePostDTO::getContent<\/a>"],[0,1,"<a href=\"UpdatePostDTO.php.html#75\">App\\Modules\\CMS\\DTOs\\UpdatePostDTO::getType<\/a>"],[0,1,"<a href=\"UpdatePostDTO.php.html#80\">App\\Modules\\CMS\\DTOs\\UpdatePostDTO::getStatus<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>

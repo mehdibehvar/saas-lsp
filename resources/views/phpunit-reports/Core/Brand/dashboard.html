@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/app/Core/Brand</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../../_css/bootstrap.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../_css/nv.d3.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../_css/style.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../../index.html">/var/www/app</a></li>
+         <li class="breadcrumb-item"><a href="../index.html">Core</a></li>
+         <li class="breadcrumb-item"><a href="index.html">Brand</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="DTOs/BrandUpdateOrCreateDTO.php.html#23">App\Core\Brand\DTOs\BrandUpdateOrCreateDTO</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Brand.php.html#50">App\Core\Brand\Entities\Brand</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/BrandContactInfo.php.html#39">App\Core\Brand\Entities\BrandContactInfo</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/BrandSupervisor.php.html#27">App\Core\Brand\Entities\BrandSupervisor</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Exceptions/Business/BrandApplicationException.php.html#22">App\Core\Brand\Exceptions\Business\BrandApplicationException</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/BrandContactInfoController.php.html#27">App\Core\Brand\Http\Controllers\API\V3\Admin\BrandContactInfoController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/BrandController.php.html#34">App\Core\Brand\Http\Controllers\API\V3\Admin\BrandController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/BrandContactInfoController.php.html#26">App\Core\Brand\Http\Controllers\API\V3\Client\BrandContactInfoController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/BrandController.php.html#24">App\Core\Brand\Http\Controllers\API\V3\Client\BrandController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/BrandController.php.html#32">App\Core\Brand\Http\Controllers\BrandController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/BrandFilter.php.html#24">App\Core\Brand\Http\Filters\BrandFilter</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/BrandContactInfoStoreRequest.php.html#24">App\Core\Brand\Http\Requests\V3\Admin\BrandContactInfoStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/BrandContactInfoUpdateRequest.php.html#22">App\Core\Brand\Http\Requests\V3\Admin\BrandContactInfoUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/BrandStoreRequest.php.html#24">App\Core\Brand\Http\Requests\V3\Admin\BrandStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/BrandUpdateRequest.php.html#24">App\Core\Brand\Http\Requests\V3\Admin\BrandUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/BrandContactInfoStoreRequest.php.html#22">App\Core\Brand\Http\Requests\V3\Client\BrandContactInfoStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/BrandContactInfoUpdateRequest.php.html#22">App\Core\Brand\Http\Requests\V3\Client\BrandContactInfoUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/BrandContactInfoTransformer.php.html#25">App\Core\Brand\Http\Transformers\V3\Admin\BrandContactInfoTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/BrandTransformer.php.html#25">App\Core\Brand\Http\Transformers\V3\Admin\BrandTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/BrandContactInfoTransformer.php.html#24">App\Core\Brand\Http\Transformers\V3\Client\BrandContactInfoTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/BrandTransformer.php.html#25">App\Core\Brand\Http\Transformers\V3\Client\BrandTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/BrandContactInfoRepository.php.html#23">App\Core\Brand\Repositories\BrandContactInfoRepository</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/BrandRepository.php.html#23">App\Core\Brand\Repositories\BrandRepository</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/BrandService.php.html#28">App\Core\Brand\Services\BrandService</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Utility/BrandUtility.php.html#23">App\Core\Brand\Utility\BrandUtility</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/BrandSupervisorType.php.html#22">App\Core\Brand\Enums\BrandSupervisorType</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/ContactInfoType.php.html#22">App\Core\Brand\Enums\ContactInfoType</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Observers/BrandObserver.php.html#23">App\Core\Brand\Observers\BrandObserver</a></td><td class="text-right">50%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="DTOs/BrandUpdateOrCreateDTO.php.html#23">App\Core\Brand\DTOs\BrandUpdateOrCreateDTO</a></td><td class="text-right">992</td></tr>
+       <tr><td><a href="Services/BrandService.php.html#28">App\Core\Brand\Services\BrandService</a></td><td class="text-right">756</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/BrandController.php.html#34">App\Core\Brand\Http\Controllers\API\V3\Admin\BrandController</a></td><td class="text-right">90</td></tr>
+       <tr><td><a href="Enums/ContactInfoType.php.html#22">App\Core\Brand\Enums\ContactInfoType</a></td><td class="text-right">56</td></tr>
+       <tr><td><a href="Http/Controllers/BrandController.php.html#32">App\Core\Brand\Http\Controllers\BrandController</a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Utility/BrandUtility.php.html#23">App\Core\Brand\Utility\BrandUtility</a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Observers/BrandObserver.php.html#23">App\Core\Brand\Observers\BrandObserver</a></td><td class="text-right">2</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="DTOs/BrandUpdateOrCreateDTO.php.html#51"><abbr title="App\Core\Brand\DTOs\BrandUpdateOrCreateDTO::fromRequest">fromRequest</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/BrandUpdateOrCreateDTO.php.html#69"><abbr title="App\Core\Brand\DTOs\BrandUpdateOrCreateDTO::setBrandId">setBrandId</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/BrandUpdateOrCreateDTO.php.html#76"><abbr title="App\Core\Brand\DTOs\BrandUpdateOrCreateDTO::getBrandId">getBrandId</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/BrandUpdateOrCreateDTO.php.html#81"><abbr title="App\Core\Brand\DTOs\BrandUpdateOrCreateDTO::getNameFa">getNameFa</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/BrandUpdateOrCreateDTO.php.html#86"><abbr title="App\Core\Brand\DTOs\BrandUpdateOrCreateDTO::setNameFa">setNameFa</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/BrandUpdateOrCreateDTO.php.html#93"><abbr title="App\Core\Brand\DTOs\BrandUpdateOrCreateDTO::getNameEn">getNameEn</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/BrandUpdateOrCreateDTO.php.html#98"><abbr title="App\Core\Brand\DTOs\BrandUpdateOrCreateDTO::setNameEn">setNameEn</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/BrandUpdateOrCreateDTO.php.html#105"><abbr title="App\Core\Brand\DTOs\BrandUpdateOrCreateDTO::getSlug">getSlug</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/BrandUpdateOrCreateDTO.php.html#110"><abbr title="App\Core\Brand\DTOs\BrandUpdateOrCreateDTO::setSlug">setSlug</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/BrandUpdateOrCreateDTO.php.html#117"><abbr title="App\Core\Brand\DTOs\BrandUpdateOrCreateDTO::isMain">isMain</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/BrandUpdateOrCreateDTO.php.html#122"><abbr title="App\Core\Brand\DTOs\BrandUpdateOrCreateDTO::setIsMain">setIsMain</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/BrandUpdateOrCreateDTO.php.html#129"><abbr title="App\Core\Brand\DTOs\BrandUpdateOrCreateDTO::getDescription">getDescription</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/BrandUpdateOrCreateDTO.php.html#134"><abbr title="App\Core\Brand\DTOs\BrandUpdateOrCreateDTO::setDescription">setDescription</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/BrandUpdateOrCreateDTO.php.html#153"><abbr title="App\Core\Brand\DTOs\BrandUpdateOrCreateDTO::getOrder">getOrder</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/BrandUpdateOrCreateDTO.php.html#158"><abbr title="App\Core\Brand\DTOs\BrandUpdateOrCreateDTO::setOrder">setOrder</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/BrandUpdateOrCreateDTO.php.html#165"><abbr title="App\Core\Brand\DTOs\BrandUpdateOrCreateDTO::getBrandContactInfo">getBrandContactInfo</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/BrandUpdateOrCreateDTO.php.html#170"><abbr title="App\Core\Brand\DTOs\BrandUpdateOrCreateDTO::setBrandContactInfo">setBrandContactInfo</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/BrandUpdateOrCreateDTO.php.html#177"><abbr title="App\Core\Brand\DTOs\BrandUpdateOrCreateDTO::getSupervisors">getSupervisors</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/BrandUpdateOrCreateDTO.php.html#182"><abbr title="App\Core\Brand\DTOs\BrandUpdateOrCreateDTO::setSupervisors">setSupervisors</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/BrandUpdateOrCreateDTO.php.html#189"><abbr title="App\Core\Brand\DTOs\BrandUpdateOrCreateDTO::getParentId">getParentId</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/BrandUpdateOrCreateDTO.php.html#194"><abbr title="App\Core\Brand\DTOs\BrandUpdateOrCreateDTO::setParentId">setParentId</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/BrandUpdateOrCreateDTO.php.html#201"><abbr title="App\Core\Brand\DTOs\BrandUpdateOrCreateDTO::getCityId">getCityId</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/BrandUpdateOrCreateDTO.php.html#206"><abbr title="App\Core\Brand\DTOs\BrandUpdateOrCreateDTO::setCityId">setCityId</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/BrandUpdateOrCreateDTO.php.html#213"><abbr title="App\Core\Brand\DTOs\BrandUpdateOrCreateDTO::convertBrandContactInfo">convertBrandContactInfo</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/BrandUpdateOrCreateDTO.php.html#238"><abbr title="App\Core\Brand\DTOs\BrandUpdateOrCreateDTO::getContactType">getContactType</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/BrandUpdateOrCreateDTO.php.html#253"><abbr title="App\Core\Brand\DTOs\BrandUpdateOrCreateDTO::getUniqueId">getUniqueId</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Brand.php.html#62"><abbr title="App\Core\Brand\Entities\Brand::getAppendToArray">getAppendToArray</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Brand.php.html#67"><abbr title="App\Core\Brand\Entities\Brand::parent">parent</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Brand.php.html#72"><abbr title="App\Core\Brand\Entities\Brand::contactInfos">contactInfos</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Brand.php.html#77"><abbr title="App\Core\Brand\Entities\Brand::city">city</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Brand.php.html#82"><abbr title="App\Core\Brand\Entities\Brand::supervisors">supervisors</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Brand.php.html#87"><abbr title="App\Core\Brand\Entities\Brand::getLogoAttribute">getLogoAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Brand.php.html#92"><abbr title="App\Core\Brand\Entities\Brand::getMediaDefaultReplacements">getMediaDefaultReplacements</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/BrandContactInfo.php.html#54"><abbr title="App\Core\Brand\Entities\BrandContactInfo::brand">brand</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/BrandSupervisor.php.html#42"><abbr title="App\Core\Brand\Entities\BrandSupervisor::brand">brand</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/BrandSupervisor.php.html#47"><abbr title="App\Core\Brand\Entities\BrandSupervisor::user">user</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Exceptions/Business/BrandApplicationException.php.html#36"><abbr title="App\Core\Brand\Exceptions\Business\BrandApplicationException::brandNotFound">brandNotFound</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Exceptions/Business/BrandApplicationException.php.html#41"><abbr title="App\Core\Brand\Exceptions\Business\BrandApplicationException::onlyOneBrandCanBeMain">onlyOneBrandCanBeMain</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Exceptions/Business/BrandApplicationException.php.html#46"><abbr title="App\Core\Brand\Exceptions\Business\BrandApplicationException::brandSlugExists">brandSlugExists</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Exceptions/Business/BrandApplicationException.php.html#51"><abbr title="App\Core\Brand\Exceptions\Business\BrandApplicationException::brandWithSameOrderExists">brandWithSameOrderExists</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Exceptions/Business/BrandApplicationException.php.html#56"><abbr title="App\Core\Brand\Exceptions\Business\BrandApplicationException::userIdIsRequired">userIdIsRequired</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Exceptions/Business/BrandApplicationException.php.html#61"><abbr title="App\Core\Brand\Exceptions\Business\BrandApplicationException::brandInfosWithDuplicateOrdersAreNotAllowed">brandInfosWithDuplicateOrdersAreNotAllowed</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/BrandContactInfoController.php.html#29"><abbr title="App\Core\Brand\Http\Controllers\API\V3\Admin\BrandContactInfoController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/BrandContactInfoController.php.html#34"><abbr title="App\Core\Brand\Http\Controllers\API\V3\Admin\BrandContactInfoController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/BrandContactInfoController.php.html#41"><abbr title="App\Core\Brand\Http\Controllers\API\V3\Admin\BrandContactInfoController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/BrandContactInfoController.php.html#48"><abbr title="App\Core\Brand\Http\Controllers\API\V3\Admin\BrandContactInfoController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/BrandController.php.html#36"><abbr title="App\Core\Brand\Http\Controllers\API\V3\Admin\BrandController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/BrandController.php.html#71"><abbr title="App\Core\Brand\Http\Controllers\API\V3\Admin\BrandController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/BrandController.php.html#92"><abbr title="App\Core\Brand\Http\Controllers\API\V3\Admin\BrandController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/BrandController.php.html#116"><abbr title="App\Core\Brand\Http\Controllers\API\V3\Admin\BrandController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/BrandController.php.html#123"><abbr title="App\Core\Brand\Http\Controllers\API\V3\Admin\BrandController::toggleMain">toggleMain</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/BrandContactInfoController.php.html#28"><abbr title="App\Core\Brand\Http\Controllers\API\V3\Client\BrandContactInfoController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/BrandContactInfoController.php.html#33"><abbr title="App\Core\Brand\Http\Controllers\API\V3\Client\BrandContactInfoController::types">types</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/BrandController.php.html#26"><abbr title="App\Core\Brand\Http\Controllers\API\V3\Client\BrandController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/BrandController.php.html#34"><abbr title="App\Core\Brand\Http\Controllers\BrandController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/BrandController.php.html#40"><abbr title="App\Core\Brand\Http\Controllers\BrandController::list">list</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/BrandController.php.html#54"><abbr title="App\Core\Brand\Http\Controllers\BrandController::addOrEdit">addOrEdit</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/BrandFilter.php.html#26"><abbr title="App\Core\Brand\Http\Filters\BrandFilter::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/BrandFilter.php.html#31"><abbr title="App\Core\Brand\Http\Filters\BrandFilter::search">search</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/BrandContactInfoStoreRequest.php.html#26"><abbr title="App\Core\Brand\Http\Requests\V3\Admin\BrandContactInfoStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/BrandContactInfoUpdateRequest.php.html#24"><abbr title="App\Core\Brand\Http\Requests\V3\Admin\BrandContactInfoUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/BrandStoreRequest.php.html#26"><abbr title="App\Core\Brand\Http\Requests\V3\Admin\BrandStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/BrandUpdateRequest.php.html#26"><abbr title="App\Core\Brand\Http\Requests\V3\Admin\BrandUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/BrandContactInfoStoreRequest.php.html#24"><abbr title="App\Core\Brand\Http\Requests\V3\Client\BrandContactInfoStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/BrandContactInfoUpdateRequest.php.html#24"><abbr title="App\Core\Brand\Http\Requests\V3\Client\BrandContactInfoUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/BrandContactInfoTransformer.php.html#35"><abbr title="App\Core\Brand\Http\Transformers\V3\Admin\BrandContactInfoTransformer::includeBrand">includeBrand</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/BrandTransformer.php.html#37"><abbr title="App\Core\Brand\Http\Transformers\V3\Admin\BrandTransformer::includeMedia">includeMedia</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/BrandTransformer.php.html#44"><abbr title="App\Core\Brand\Http\Transformers\V3\Admin\BrandTransformer::includeContactInfos">includeContactInfos</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/BrandContactInfoTransformer.php.html#32"><abbr title="App\Core\Brand\Http\Transformers\V3\Client\BrandContactInfoTransformer::includeBrand">includeBrand</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/BrandTransformer.php.html#34"><abbr title="App\Core\Brand\Http\Transformers\V3\Client\BrandTransformer::includeMedia">includeMedia</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/BrandTransformer.php.html#41"><abbr title="App\Core\Brand\Http\Transformers\V3\Client\BrandTransformer::includeContactInfos">includeContactInfos</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/BrandContactInfoRepository.php.html#33"><abbr title="App\Core\Brand\Repositories\BrandContactInfoRepository::model">model</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/BrandRepository.php.html#34"><abbr title="App\Core\Brand\Repositories\BrandRepository::model">model</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/BrandService.php.html#32"><abbr title="App\Core\Brand\Services\BrandService::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/BrandService.php.html#39"><abbr title="App\Core\Brand\Services\BrandService::save">save</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/BrandService.php.html#48"><abbr title="App\Core\Brand\Services\BrandService::setUserId">setUserId</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/BrandService.php.html#55"><abbr title="App\Core\Brand\Services\BrandService::getUserId">getUserId</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/BrandService.php.html#60"><abbr title="App\Core\Brand\Services\BrandService::create">create</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/BrandService.php.html#87"><abbr title="App\Core\Brand\Services\BrandService::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/BrandService.php.html#108"><abbr title="App\Core\Brand\Services\BrandService::prepareData">prepareData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/BrandService.php.html#122"><abbr title="App\Core\Brand\Services\BrandService::updateOtherBrandIsMainToFalse">updateOtherBrandIsMainToFalse</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/BrandService.php.html#139"><abbr title="App\Core\Brand\Services\BrandService::checkIfSlugExists">checkIfSlugExists</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/BrandService.php.html#148"><abbr title="App\Core\Brand\Services\BrandService::checkIfBrandWithSameOrderExists">checkIfBrandWithSameOrderExists</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/BrandService.php.html#157"><abbr title="App\Core\Brand\Services\BrandService::findBrand">findBrand</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/BrandService.php.html#171"><abbr title="App\Core\Brand\Services\BrandService::validateSlug">validateSlug</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/BrandService.php.html#178"><abbr title="App\Core\Brand\Services\BrandService::validateOrder">validateOrder</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/BrandService.php.html#185"><abbr title="App\Core\Brand\Services\BrandService::validateBrandInfoOrders">validateBrandInfoOrders</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/BrandService.php.html#193"><abbr title="App\Core\Brand\Services\BrandService::insertOrUpdateBrandContactInfo">insertOrUpdateBrandContactInfo</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/BrandService.php.html#212"><abbr title="App\Core\Brand\Services\BrandService::insertOrUpdateBrandSupervisors">insertOrUpdateBrandSupervisors</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Utility/BrandUtility.php.html#25"><abbr title="App\Core\Brand\Utility\BrandUtility::generateRandomCode">generateRandomCode</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/BrandSupervisorType.php.html#30"><abbr title="App\Core\Brand\Enums\BrandSupervisorType::toPersian">toPersian</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/ContactInfoType.php.html#43"><abbr title="App\Core\Brand\Enums\ContactInfoType::toPersian">toPersian</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/ContactInfoType.php.html#66"><abbr title="App\Core\Brand\Enums\ContactInfoType::icon">icon</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/ContactInfoType.php.html#74"><abbr title="App\Core\Brand\Enums\ContactInfoType::fromName">fromName</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/ContactInfoType.php.html#85"><abbr title="App\Core\Brand\Enums\ContactInfoType::link">link</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/ContactInfoType.php.html#103"><abbr title="App\Core\Brand\Enums\ContactInfoType::canBeCopied">canBeCopied</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Observers/BrandObserver.php.html#25"><abbr title="App\Core\Brand\Observers\BrandObserver::creating">creating</abbr></a></td><td class="text-right">50%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="DTOs/BrandUpdateOrCreateDTO.php.html#213"><abbr title="App\Core\Brand\DTOs\BrandUpdateOrCreateDTO::convertBrandContactInfo">convertBrandContactInfo</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="DTOs/BrandUpdateOrCreateDTO.php.html#238"><abbr title="App\Core\Brand\DTOs\BrandUpdateOrCreateDTO::getContactType">getContactType</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/BrandController.php.html#123"><abbr title="App\Core\Brand\Http\Controllers\API\V3\Admin\BrandController::toggleMain">toggleMain</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Services/BrandService.php.html#60"><abbr title="App\Core\Brand\Services\BrandService::create">create</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Services/BrandService.php.html#193"><abbr title="App\Core\Brand\Services\BrandService::insertOrUpdateBrandContactInfo">insertOrUpdateBrandContactInfo</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Enums/ContactInfoType.php.html#74"><abbr title="App\Core\Brand\Enums\ContactInfoType::fromName">fromName</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/BrandController.php.html#71"><abbr title="App\Core\Brand\Http\Controllers\API\V3\Admin\BrandController::store">store</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/BrandController.php.html#92"><abbr title="App\Core\Brand\Http\Controllers\API\V3\Admin\BrandController::update">update</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Http/Controllers/BrandController.php.html#54"><abbr title="App\Core\Brand\Http\Controllers\BrandController::addOrEdit">addOrEdit</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Services/BrandService.php.html#39"><abbr title="App\Core\Brand\Services\BrandService::save">save</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Services/BrandService.php.html#87"><abbr title="App\Core\Brand\Services\BrandService::update">update</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Services/BrandService.php.html#122"><abbr title="App\Core\Brand\Services\BrandService::updateOtherBrandIsMainToFalse">updateOtherBrandIsMainToFalse</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Services/BrandService.php.html#157"><abbr title="App\Core\Brand\Services\BrandService::findBrand">findBrand</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Services/BrandService.php.html#171"><abbr title="App\Core\Brand\Services\BrandService::validateSlug">validateSlug</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Services/BrandService.php.html#178"><abbr title="App\Core\Brand\Services\BrandService::validateOrder">validateOrder</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Services/BrandService.php.html#185"><abbr title="App\Core\Brand\Services\BrandService::validateBrandInfoOrders">validateBrandInfoOrders</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Utility/BrandUtility.php.html#25"><abbr title="App\Core\Brand\Utility\BrandUtility::generateRandomCode">generateRandomCode</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Observers/BrandObserver.php.html#25"><abbr title="App\Core\Brand\Observers\BrandObserver::creating">creating</abbr></a></td><td class="text-right">2</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 9.2.32</a> using <a href="https://secure.php.net/" target="_top">PHP 8.1.31</a> and <a href="https://phpunit.de/">PHPUnit 9.6.22</a> at Thu Jan 2 18:35:57 +0330 2025.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../../_js/jquery.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../_js/d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../_js/nv.d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([27,0,0,0,0,0,1,0,0,0,0,2], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([96,0,0,0,0,0,1,0,0,0,0,2], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[0,31,"<a href=\"DTOs\/BrandUpdateOrCreateDTO.php.html#23\">App\\Core\\Brand\\DTOs\\BrandUpdateOrCreateDTO<\/a>"],[100,1,"<a href=\"Database\/Factories\/BrandFactory.php.html#8\">App\\Core\\Brand\\Database\\Factories\\BrandFactory<\/a>"],[0,7,"<a href=\"Entities\/Brand.php.html#50\">App\\Core\\Brand\\Entities\\Brand<\/a>"],[0,1,"<a href=\"Entities\/BrandContactInfo.php.html#39\">App\\Core\\Brand\\Entities\\BrandContactInfo<\/a>"],[0,2,"<a href=\"Entities\/BrandSupervisor.php.html#27\">App\\Core\\Brand\\Entities\\BrandSupervisor<\/a>"],[0,6,"<a href=\"Exceptions\/Business\/BrandApplicationException.php.html#22\">App\\Core\\Brand\\Exceptions\\Business\\BrandApplicationException<\/a>"],[0,4,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/BrandContactInfoController.php.html#27\">App\\Core\\Brand\\Http\\Controllers\\API\\V3\\Admin\\BrandContactInfoController<\/a>"],[0,9,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/BrandController.php.html#34\">App\\Core\\Brand\\Http\\Controllers\\API\\V3\\Admin\\BrandController<\/a>"],[0,2,"<a href=\"Http\/Controllers\/API\/V3\/Client\/BrandContactInfoController.php.html#26\">App\\Core\\Brand\\Http\\Controllers\\API\\V3\\Client\\BrandContactInfoController<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/BrandController.php.html#24\">App\\Core\\Brand\\Http\\Controllers\\API\\V3\\Client\\BrandController<\/a>"],[0,4,"<a href=\"Http\/Controllers\/BrandController.php.html#32\">App\\Core\\Brand\\Http\\Controllers\\BrandController<\/a>"],[0,2,"<a href=\"Http\/Filters\/BrandFilter.php.html#24\">App\\Core\\Brand\\Http\\Filters\\BrandFilter<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/BrandContactInfoStoreRequest.php.html#24\">App\\Core\\Brand\\Http\\Requests\\V3\\Admin\\BrandContactInfoStoreRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/BrandContactInfoUpdateRequest.php.html#22\">App\\Core\\Brand\\Http\\Requests\\V3\\Admin\\BrandContactInfoUpdateRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/BrandStoreRequest.php.html#24\">App\\Core\\Brand\\Http\\Requests\\V3\\Admin\\BrandStoreRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/BrandUpdateRequest.php.html#24\">App\\Core\\Brand\\Http\\Requests\\V3\\Admin\\BrandUpdateRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/BrandContactInfoStoreRequest.php.html#22\">App\\Core\\Brand\\Http\\Requests\\V3\\Client\\BrandContactInfoStoreRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/BrandContactInfoUpdateRequest.php.html#22\">App\\Core\\Brand\\Http\\Requests\\V3\\Client\\BrandContactInfoUpdateRequest<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/BrandContactInfoTransformer.php.html#25\">App\\Core\\Brand\\Http\\Transformers\\V3\\Admin\\BrandContactInfoTransformer<\/a>"],[0,2,"<a href=\"Http\/Transformers\/V3\/Admin\/BrandTransformer.php.html#25\">App\\Core\\Brand\\Http\\Transformers\\V3\\Admin\\BrandTransformer<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/BrandContactInfoTransformer.php.html#24\">App\\Core\\Brand\\Http\\Transformers\\V3\\Client\\BrandContactInfoTransformer<\/a>"],[0,2,"<a href=\"Http\/Transformers\/V3\/Client\/BrandTransformer.php.html#25\">App\\Core\\Brand\\Http\\Transformers\\V3\\Client\\BrandTransformer<\/a>"],[50,2,"<a href=\"Observers\/BrandObserver.php.html#23\">App\\Core\\Brand\\Observers\\BrandObserver<\/a>"],[100,1,"<a href=\"Providers\/BrandServiceProvider.php.html#22\">App\\Core\\Brand\\Providers\\BrandServiceProvider<\/a>"],[0,1,"<a href=\"Repositories\/BrandContactInfoRepository.php.html#23\">App\\Core\\Brand\\Repositories\\BrandContactInfoRepository<\/a>"],[0,1,"<a href=\"Repositories\/BrandRepository.php.html#23\">App\\Core\\Brand\\Repositories\\BrandRepository<\/a>"],[0,27,"<a href=\"Services\/BrandService.php.html#28\">App\\Core\\Brand\\Services\\BrandService<\/a>"],[0,2,"<a href=\"Utility\/BrandUtility.php.html#23\">App\\Core\\Brand\\Utility\\BrandUtility<\/a>"],[0,1,"<a href=\"Enums\/BrandSupervisorType.php.html#22\">App\\Core\\Brand\\Enums\\BrandSupervisorType<\/a>"],[0,7,"<a href=\"Enums\/ContactInfoType.php.html#22\">App\\Core\\Brand\\Enums\\ContactInfoType<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[0,1,"<a href=\"DTOs\/BrandUpdateOrCreateDTO.php.html#51\">App\\Core\\Brand\\DTOs\\BrandUpdateOrCreateDTO::fromRequest<\/a>"],[0,1,"<a href=\"DTOs\/BrandUpdateOrCreateDTO.php.html#69\">App\\Core\\Brand\\DTOs\\BrandUpdateOrCreateDTO::setBrandId<\/a>"],[0,1,"<a href=\"DTOs\/BrandUpdateOrCreateDTO.php.html#76\">App\\Core\\Brand\\DTOs\\BrandUpdateOrCreateDTO::getBrandId<\/a>"],[0,1,"<a href=\"DTOs\/BrandUpdateOrCreateDTO.php.html#81\">App\\Core\\Brand\\DTOs\\BrandUpdateOrCreateDTO::getNameFa<\/a>"],[0,1,"<a href=\"DTOs\/BrandUpdateOrCreateDTO.php.html#86\">App\\Core\\Brand\\DTOs\\BrandUpdateOrCreateDTO::setNameFa<\/a>"],[0,1,"<a href=\"DTOs\/BrandUpdateOrCreateDTO.php.html#93\">App\\Core\\Brand\\DTOs\\BrandUpdateOrCreateDTO::getNameEn<\/a>"],[0,1,"<a href=\"DTOs\/BrandUpdateOrCreateDTO.php.html#98\">App\\Core\\Brand\\DTOs\\BrandUpdateOrCreateDTO::setNameEn<\/a>"],[0,1,"<a href=\"DTOs\/BrandUpdateOrCreateDTO.php.html#105\">App\\Core\\Brand\\DTOs\\BrandUpdateOrCreateDTO::getSlug<\/a>"],[0,1,"<a href=\"DTOs\/BrandUpdateOrCreateDTO.php.html#110\">App\\Core\\Brand\\DTOs\\BrandUpdateOrCreateDTO::setSlug<\/a>"],[0,1,"<a href=\"DTOs\/BrandUpdateOrCreateDTO.php.html#117\">App\\Core\\Brand\\DTOs\\BrandUpdateOrCreateDTO::isMain<\/a>"],[0,1,"<a href=\"DTOs\/BrandUpdateOrCreateDTO.php.html#122\">App\\Core\\Brand\\DTOs\\BrandUpdateOrCreateDTO::setIsMain<\/a>"],[0,1,"<a href=\"DTOs\/BrandUpdateOrCreateDTO.php.html#129\">App\\Core\\Brand\\DTOs\\BrandUpdateOrCreateDTO::getDescription<\/a>"],[0,1,"<a href=\"DTOs\/BrandUpdateOrCreateDTO.php.html#134\">App\\Core\\Brand\\DTOs\\BrandUpdateOrCreateDTO::setDescription<\/a>"],[0,1,"<a href=\"DTOs\/BrandUpdateOrCreateDTO.php.html#153\">App\\Core\\Brand\\DTOs\\BrandUpdateOrCreateDTO::getOrder<\/a>"],[0,1,"<a href=\"DTOs\/BrandUpdateOrCreateDTO.php.html#158\">App\\Core\\Brand\\DTOs\\BrandUpdateOrCreateDTO::setOrder<\/a>"],[0,1,"<a href=\"DTOs\/BrandUpdateOrCreateDTO.php.html#165\">App\\Core\\Brand\\DTOs\\BrandUpdateOrCreateDTO::getBrandContactInfo<\/a>"],[0,1,"<a href=\"DTOs\/BrandUpdateOrCreateDTO.php.html#170\">App\\Core\\Brand\\DTOs\\BrandUpdateOrCreateDTO::setBrandContactInfo<\/a>"],[0,1,"<a href=\"DTOs\/BrandUpdateOrCreateDTO.php.html#177\">App\\Core\\Brand\\DTOs\\BrandUpdateOrCreateDTO::getSupervisors<\/a>"],[0,1,"<a href=\"DTOs\/BrandUpdateOrCreateDTO.php.html#182\">App\\Core\\Brand\\DTOs\\BrandUpdateOrCreateDTO::setSupervisors<\/a>"],[0,1,"<a href=\"DTOs\/BrandUpdateOrCreateDTO.php.html#189\">App\\Core\\Brand\\DTOs\\BrandUpdateOrCreateDTO::getParentId<\/a>"],[0,1,"<a href=\"DTOs\/BrandUpdateOrCreateDTO.php.html#194\">App\\Core\\Brand\\DTOs\\BrandUpdateOrCreateDTO::setParentId<\/a>"],[0,1,"<a href=\"DTOs\/BrandUpdateOrCreateDTO.php.html#201\">App\\Core\\Brand\\DTOs\\BrandUpdateOrCreateDTO::getCityId<\/a>"],[0,1,"<a href=\"DTOs\/BrandUpdateOrCreateDTO.php.html#206\">App\\Core\\Brand\\DTOs\\BrandUpdateOrCreateDTO::setCityId<\/a>"],[0,4,"<a href=\"DTOs\/BrandUpdateOrCreateDTO.php.html#213\">App\\Core\\Brand\\DTOs\\BrandUpdateOrCreateDTO::convertBrandContactInfo<\/a>"],[0,3,"<a href=\"DTOs\/BrandUpdateOrCreateDTO.php.html#238\">App\\Core\\Brand\\DTOs\\BrandUpdateOrCreateDTO::getContactType<\/a>"],[0,1,"<a href=\"DTOs\/BrandUpdateOrCreateDTO.php.html#253\">App\\Core\\Brand\\DTOs\\BrandUpdateOrCreateDTO::getUniqueId<\/a>"],[100,1,"<a href=\"Database\/Factories\/BrandFactory.php.html#12\">App\\Core\\Brand\\Database\\Factories\\BrandFactory::definition<\/a>"],[0,1,"<a href=\"Entities\/Brand.php.html#62\">App\\Core\\Brand\\Entities\\Brand::getAppendToArray<\/a>"],[0,1,"<a href=\"Entities\/Brand.php.html#67\">App\\Core\\Brand\\Entities\\Brand::parent<\/a>"],[0,1,"<a href=\"Entities\/Brand.php.html#72\">App\\Core\\Brand\\Entities\\Brand::contactInfos<\/a>"],[0,1,"<a href=\"Entities\/Brand.php.html#77\">App\\Core\\Brand\\Entities\\Brand::city<\/a>"],[0,1,"<a href=\"Entities\/Brand.php.html#82\">App\\Core\\Brand\\Entities\\Brand::supervisors<\/a>"],[0,1,"<a href=\"Entities\/Brand.php.html#87\">App\\Core\\Brand\\Entities\\Brand::getLogoAttribute<\/a>"],[0,1,"<a href=\"Entities\/Brand.php.html#92\">App\\Core\\Brand\\Entities\\Brand::getMediaDefaultReplacements<\/a>"],[0,1,"<a href=\"Entities\/BrandContactInfo.php.html#54\">App\\Core\\Brand\\Entities\\BrandContactInfo::brand<\/a>"],[0,1,"<a href=\"Entities\/BrandSupervisor.php.html#42\">App\\Core\\Brand\\Entities\\BrandSupervisor::brand<\/a>"],[0,1,"<a href=\"Entities\/BrandSupervisor.php.html#47\">App\\Core\\Brand\\Entities\\BrandSupervisor::user<\/a>"],[0,1,"<a href=\"Exceptions\/Business\/BrandApplicationException.php.html#36\">App\\Core\\Brand\\Exceptions\\Business\\BrandApplicationException::brandNotFound<\/a>"],[0,1,"<a href=\"Exceptions\/Business\/BrandApplicationException.php.html#41\">App\\Core\\Brand\\Exceptions\\Business\\BrandApplicationException::onlyOneBrandCanBeMain<\/a>"],[0,1,"<a href=\"Exceptions\/Business\/BrandApplicationException.php.html#46\">App\\Core\\Brand\\Exceptions\\Business\\BrandApplicationException::brandSlugExists<\/a>"],[0,1,"<a href=\"Exceptions\/Business\/BrandApplicationException.php.html#51\">App\\Core\\Brand\\Exceptions\\Business\\BrandApplicationException::brandWithSameOrderExists<\/a>"],[0,1,"<a href=\"Exceptions\/Business\/BrandApplicationException.php.html#56\">App\\Core\\Brand\\Exceptions\\Business\\BrandApplicationException::userIdIsRequired<\/a>"],[0,1,"<a href=\"Exceptions\/Business\/BrandApplicationException.php.html#61\">App\\Core\\Brand\\Exceptions\\Business\\BrandApplicationException::brandInfosWithDuplicateOrdersAreNotAllowed<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/BrandContactInfoController.php.html#29\">App\\Core\\Brand\\Http\\Controllers\\API\\V3\\Admin\\BrandContactInfoController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/BrandContactInfoController.php.html#34\">App\\Core\\Brand\\Http\\Controllers\\API\\V3\\Admin\\BrandContactInfoController::store<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/BrandContactInfoController.php.html#41\">App\\Core\\Brand\\Http\\Controllers\\API\\V3\\Admin\\BrandContactInfoController::update<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/BrandContactInfoController.php.html#48\">App\\Core\\Brand\\Http\\Controllers\\API\\V3\\Admin\\BrandContactInfoController::delete<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/BrandController.php.html#36\">App\\Core\\Brand\\Http\\Controllers\\API\\V3\\Admin\\BrandController::__construct<\/a>"],[0,2,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/BrandController.php.html#71\">App\\Core\\Brand\\Http\\Controllers\\API\\V3\\Admin\\BrandController::store<\/a>"],[0,2,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/BrandController.php.html#92\">App\\Core\\Brand\\Http\\Controllers\\API\\V3\\Admin\\BrandController::update<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/BrandController.php.html#116\">App\\Core\\Brand\\Http\\Controllers\\API\\V3\\Admin\\BrandController::delete<\/a>"],[0,3,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/BrandController.php.html#123\">App\\Core\\Brand\\Http\\Controllers\\API\\V3\\Admin\\BrandController::toggleMain<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/BrandContactInfoController.php.html#28\">App\\Core\\Brand\\Http\\Controllers\\API\\V3\\Client\\BrandContactInfoController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/BrandContactInfoController.php.html#33\">App\\Core\\Brand\\Http\\Controllers\\API\\V3\\Client\\BrandContactInfoController::types<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/BrandController.php.html#26\">App\\Core\\Brand\\Http\\Controllers\\API\\V3\\Client\\BrandController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/BrandController.php.html#34\">App\\Core\\Brand\\Http\\Controllers\\BrandController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/BrandController.php.html#40\">App\\Core\\Brand\\Http\\Controllers\\BrandController::list<\/a>"],[0,2,"<a href=\"Http\/Controllers\/BrandController.php.html#54\">App\\Core\\Brand\\Http\\Controllers\\BrandController::addOrEdit<\/a>"],[0,1,"<a href=\"Http\/Filters\/BrandFilter.php.html#26\">App\\Core\\Brand\\Http\\Filters\\BrandFilter::__construct<\/a>"],[0,1,"<a href=\"Http\/Filters\/BrandFilter.php.html#31\">App\\Core\\Brand\\Http\\Filters\\BrandFilter::search<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/BrandContactInfoStoreRequest.php.html#26\">App\\Core\\Brand\\Http\\Requests\\V3\\Admin\\BrandContactInfoStoreRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/BrandContactInfoUpdateRequest.php.html#24\">App\\Core\\Brand\\Http\\Requests\\V3\\Admin\\BrandContactInfoUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/BrandStoreRequest.php.html#26\">App\\Core\\Brand\\Http\\Requests\\V3\\Admin\\BrandStoreRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/BrandUpdateRequest.php.html#26\">App\\Core\\Brand\\Http\\Requests\\V3\\Admin\\BrandUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/BrandContactInfoStoreRequest.php.html#24\">App\\Core\\Brand\\Http\\Requests\\V3\\Client\\BrandContactInfoStoreRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/BrandContactInfoUpdateRequest.php.html#24\">App\\Core\\Brand\\Http\\Requests\\V3\\Client\\BrandContactInfoUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/BrandContactInfoTransformer.php.html#35\">App\\Core\\Brand\\Http\\Transformers\\V3\\Admin\\BrandContactInfoTransformer::includeBrand<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/BrandTransformer.php.html#37\">App\\Core\\Brand\\Http\\Transformers\\V3\\Admin\\BrandTransformer::includeMedia<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/BrandTransformer.php.html#44\">App\\Core\\Brand\\Http\\Transformers\\V3\\Admin\\BrandTransformer::includeContactInfos<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/BrandContactInfoTransformer.php.html#32\">App\\Core\\Brand\\Http\\Transformers\\V3\\Client\\BrandContactInfoTransformer::includeBrand<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/BrandTransformer.php.html#34\">App\\Core\\Brand\\Http\\Transformers\\V3\\Client\\BrandTransformer::includeMedia<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/BrandTransformer.php.html#41\">App\\Core\\Brand\\Http\\Transformers\\V3\\Client\\BrandTransformer::includeContactInfos<\/a>"],[50,2,"<a href=\"Observers\/BrandObserver.php.html#25\">App\\Core\\Brand\\Observers\\BrandObserver::creating<\/a>"],[100,1,"<a href=\"Providers\/BrandServiceProvider.php.html#24\">App\\Core\\Brand\\Providers\\BrandServiceProvider::boot<\/a>"],[0,1,"<a href=\"Repositories\/BrandContactInfoRepository.php.html#33\">App\\Core\\Brand\\Repositories\\BrandContactInfoRepository::model<\/a>"],[0,1,"<a href=\"Repositories\/BrandRepository.php.html#34\">App\\Core\\Brand\\Repositories\\BrandRepository::model<\/a>"],[0,1,"<a href=\"Services\/BrandService.php.html#32\">App\\Core\\Brand\\Services\\BrandService::__construct<\/a>"],[0,2,"<a href=\"Services\/BrandService.php.html#39\">App\\Core\\Brand\\Services\\BrandService::save<\/a>"],[0,1,"<a href=\"Services\/BrandService.php.html#48\">App\\Core\\Brand\\Services\\BrandService::setUserId<\/a>"],[0,1,"<a href=\"Services\/BrandService.php.html#55\">App\\Core\\Brand\\Services\\BrandService::getUserId<\/a>"],[0,3,"<a href=\"Services\/BrandService.php.html#60\">App\\Core\\Brand\\Services\\BrandService::create<\/a>"],[0,2,"<a href=\"Services\/BrandService.php.html#87\">App\\Core\\Brand\\Services\\BrandService::update<\/a>"],[0,1,"<a href=\"Services\/BrandService.php.html#108\">App\\Core\\Brand\\Services\\BrandService::prepareData<\/a>"],[0,2,"<a href=\"Services\/BrandService.php.html#122\">App\\Core\\Brand\\Services\\BrandService::updateOtherBrandIsMainToFalse<\/a>"],[0,1,"<a href=\"Services\/BrandService.php.html#139\">App\\Core\\Brand\\Services\\BrandService::checkIfSlugExists<\/a>"],[0,1,"<a href=\"Services\/BrandService.php.html#148\">App\\Core\\Brand\\Services\\BrandService::checkIfBrandWithSameOrderExists<\/a>"],[0,2,"<a href=\"Services\/BrandService.php.html#157\">App\\Core\\Brand\\Services\\BrandService::findBrand<\/a>"],[0,2,"<a href=\"Services\/BrandService.php.html#171\">App\\Core\\Brand\\Services\\BrandService::validateSlug<\/a>"],[0,2,"<a href=\"Services\/BrandService.php.html#178\">App\\Core\\Brand\\Services\\BrandService::validateOrder<\/a>"],[0,2,"<a href=\"Services\/BrandService.php.html#185\">App\\Core\\Brand\\Services\\BrandService::validateBrandInfoOrders<\/a>"],[0,3,"<a href=\"Services\/BrandService.php.html#193\">App\\Core\\Brand\\Services\\BrandService::insertOrUpdateBrandContactInfo<\/a>"],[0,1,"<a href=\"Services\/BrandService.php.html#212\">App\\Core\\Brand\\Services\\BrandService::insertOrUpdateBrandSupervisors<\/a>"],[0,2,"<a href=\"Utility\/BrandUtility.php.html#25\">App\\Core\\Brand\\Utility\\BrandUtility::generateRandomCode<\/a>"],[0,1,"<a href=\"Enums\/BrandSupervisorType.php.html#30\">App\\Core\\Brand\\Enums\\BrandSupervisorType::toPersian<\/a>"],[0,1,"<a href=\"Enums\/ContactInfoType.php.html#43\">App\\Core\\Brand\\Enums\\ContactInfoType::toPersian<\/a>"],[0,1,"<a href=\"Enums\/ContactInfoType.php.html#66\">App\\Core\\Brand\\Enums\\ContactInfoType::icon<\/a>"],[0,3,"<a href=\"Enums\/ContactInfoType.php.html#74\">App\\Core\\Brand\\Enums\\ContactInfoType::fromName<\/a>"],[0,1,"<a href=\"Enums\/ContactInfoType.php.html#85\">App\\Core\\Brand\\Enums\\ContactInfoType::link<\/a>"],[0,1,"<a href=\"Enums\/ContactInfoType.php.html#103\">App\\Core\\Brand\\Enums\\ContactInfoType::canBeCopied<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>

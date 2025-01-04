@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/app/Modules/Accounting</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../../_css/bootstrap.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../_css/nv.d3.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../_css/style.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../../index.html">/var/www/app</a></li>
+         <li class="breadcrumb-item"><a href="../index.html">Modules</a></li>
+         <li class="breadcrumb-item"><a href="index.html">Accounting</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Commands/RegisterDocumentForPayments.php.html#15">App\Modules\Accounting\Commands\RegisterDocumentForPayments</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/DocumentDto.php.html#9">App\Modules\Accounting\DTOs\DocumentDto</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/RecordDto.php.html#8">App\Modules\Accounting\DTOs\RecordDto</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Database/Seeders/FixDocumentRecords.php.html#12">App\Modules\Accounting\Database\Seeders\FixDocumentRecords</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Database/Seeders/UpdateEnrollments.php.html#13">App\Modules\Accounting\Database\Seeders\UpdateEnrollments</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/AccountingAccount.php.html#36">App\Modules\Accounting\Entities\AccountingAccount</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/AccountingDocument.php.html#62">App\Modules\Accounting\Entities\AccountingDocument</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/AccountingRecord.php.html#34">App\Modules\Accounting\Entities\AccountingRecord</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/AccountingAccountController.php.html#12">App\Modules\Accounting\Http\Controllers\API\V3\Admin\AccountingAccountController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/AccountingDocumentController.php.html#12">App\Modules\Accounting\Http\Controllers\API\V3\Admin\AccountingDocumentController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/AccountingRecordController.php.html#12">App\Modules\Accounting\Http\Controllers\API\V3\Admin\AccountingRecordController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/AccountingAccountController.php.html#12">App\Modules\Accounting\Http\Controllers\API\V3\Client\AccountingAccountController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/AccountingDocumentController.php.html#12">App\Modules\Accounting\Http\Controllers\API\V3\Client\AccountingDocumentController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/AccountingRecordController.php.html#12">App\Modules\Accounting\Http\Controllers\API\V3\Client\AccountingRecordController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/AccountController.php.html#35">App\Modules\Accounting\Http\Controllers\AccountController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/DocumentController.php.html#33">App\Modules\Accounting\Http\Controllers\DocumentController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/AccountFilter.php.html#9">App\Modules\Accounting\Http\Filters\AccountFilter</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/DocumentFilter.php.html#9">App\Modules\Accounting\Http\Filters\DocumentFilter</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/AccountingAccountStoreRequest.php.html#7">App\Modules\Accounting\Http\Requests\V3\Admin\AccountingAccountStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/AccountingAccountUpdateRequest.php.html#7">App\Modules\Accounting\Http\Requests\V3\Admin\AccountingAccountUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/AccountingDocumentStoreRequest.php.html#7">App\Modules\Accounting\Http\Requests\V3\Admin\AccountingDocumentStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/AccountingDocumentUpdateRequest.php.html#7">App\Modules\Accounting\Http\Requests\V3\Admin\AccountingDocumentUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/AccountingRecordStoreRequest.php.html#7">App\Modules\Accounting\Http\Requests\V3\Admin\AccountingRecordStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/AccountingRecordUpdateRequest.php.html#7">App\Modules\Accounting\Http\Requests\V3\Admin\AccountingRecordUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/AccountingAccountStoreRequest.php.html#7">App\Modules\Accounting\Http\Requests\V3\Client\AccountingAccountStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/AccountingAccountUpdateRequest.php.html#7">App\Modules\Accounting\Http\Requests\V3\Client\AccountingAccountUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/AccountingDocumentStoreRequest.php.html#7">App\Modules\Accounting\Http\Requests\V3\Client\AccountingDocumentStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/AccountingDocumentUpdateRequest.php.html#7">App\Modules\Accounting\Http\Requests\V3\Client\AccountingDocumentUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/AccountingRecordStoreRequest.php.html#7">App\Modules\Accounting\Http\Requests\V3\Client\AccountingRecordStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/AccountingRecordUpdateRequest.php.html#7">App\Modules\Accounting\Http\Requests\V3\Client\AccountingRecordUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/AccountingAccountTransformer.php.html#11">App\Modules\Accounting\Http\Transformers\V3\Admin\AccountingAccountTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/AccountingDocumentTransformer.php.html#12">App\Modules\Accounting\Http\Transformers\V3\Admin\AccountingDocumentTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/AccountingRecordTransformer.php.html#10">App\Modules\Accounting\Http\Transformers\V3\Admin\AccountingRecordTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/AccountingAccountTransformer.php.html#11">App\Modules\Accounting\Http\Transformers\V3\Client\AccountingAccountTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/AccountingDocumentTransformer.php.html#12">App\Modules\Accounting\Http\Transformers\V3\Client\AccountingDocumentTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/AccountingRecordTransformer.php.html#10">App\Modules\Accounting\Http\Transformers\V3\Client\AccountingRecordTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/DocumentRegistrarForLmsEnroll.php.html#40">App\Modules\Accounting\Listeners\DocumentRegistrarForLmsEnroll</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/RegisterAccountingDocument.php.html#33">App\Modules\Accounting\Listeners\RegisterAccountingDocument</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/RegisterAccountingDocumentForHlmsEnrollment.php.html#10">App\Modules\Accounting\Listeners\RegisterAccountingDocumentForHlmsEnrollment</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/RegisterAccountingDocumentForShop.php.html#10">App\Modules\Accounting\Listeners\RegisterAccountingDocumentForShop</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Mappers/DocumentMapper.php.html#25">App\Modules\Accounting\Mappers\DocumentMapper</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Mappers/RecordMapper.php.html#23">App\Modules\Accounting\Mappers\RecordMapper</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/AccountPolicy.php.html#11">App\Modules\Accounting\Policies\AccountPolicy</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/DocumentPolicy.php.html#13">App\Modules\Accounting\Policies\DocumentPolicy</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/AccountingAccountRepository.php.html#8">App\Modules\Accounting\Repositories\AccountingAccountRepository</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/AccountingDocumentRepository.php.html#8">App\Modules\Accounting\Repositories\AccountingDocumentRepository</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/AccountingRecordRepository.php.html#8">App\Modules\Accounting\Repositories\AccountingRecordRepository</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Utilities/UpdateColumnParentIdFromAccountTable.php.html#8">App\Modules\Accounting\Utilities\UpdateColumnParentIdFromAccountTable</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/AccountImportValidator.php.html#7">App\Modules\Accounting\Validators\AccountImportValidator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/AccountValidator.php.html#11">App\Modules\Accounting\Validators\AccountValidator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/DocumentValidator.php.html#8">App\Modules\Accounting\Validators\DocumentValidator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/AccountRelatedEntity.php.html#12">App\Modules\Accounting\Enums\AccountRelatedEntity</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/AccountSide.php.html#5">App\Modules\Accounting\Enums\AccountSide</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/AccountType.php.html#5">App\Modules\Accounting\Enums\AccountType</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/DocumentType.php.html#5">App\Modules\Accounting\Enums\DocumentType</a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Listeners/DocumentRegistrarForLmsEnroll.php.html#40">App\Modules\Accounting\Listeners\DocumentRegistrarForLmsEnroll</a></td><td class="text-right">756</td></tr>
+       <tr><td><a href="Http/Controllers/DocumentController.php.html#33">App\Modules\Accounting\Http\Controllers\DocumentController</a></td><td class="text-right">182</td></tr>
+       <tr><td><a href="Http/Controllers/AccountController.php.html#35">App\Modules\Accounting\Http\Controllers\AccountController</a></td><td class="text-right">110</td></tr>
+       <tr><td><a href="Entities/AccountingAccount.php.html#36">App\Modules\Accounting\Entities\AccountingAccount</a></td><td class="text-right">56</td></tr>
+       <tr><td><a href="Listeners/RegisterAccountingDocument.php.html#33">App\Modules\Accounting\Listeners\RegisterAccountingDocument</a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="Utilities/UpdateColumnParentIdFromAccountTable.php.html#8">App\Modules\Accounting\Utilities\UpdateColumnParentIdFromAccountTable</a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="Commands/RegisterDocumentForPayments.php.html#15">App\Modules\Accounting\Commands\RegisterDocumentForPayments</a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Policies/DocumentPolicy.php.html#13">App\Modules\Accounting\Policies\DocumentPolicy</a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Database/Seeders/UpdateEnrollments.php.html#13">App\Modules\Accounting\Database\Seeders\UpdateEnrollments</a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Database/Seeders/FixDocumentRecords.php.html#12">App\Modules\Accounting\Database\Seeders\FixDocumentRecords</a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Mappers/RecordMapper.php.html#23">App\Modules\Accounting\Mappers\RecordMapper</a></td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Commands/RegisterDocumentForPayments.php.html#23"><abbr title="App\Modules\Accounting\Commands\RegisterDocumentForPayments::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Commands/RegisterDocumentForPayments.php.html#30"><abbr title="App\Modules\Accounting\Commands\RegisterDocumentForPayments::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/DocumentDto.php.html#14"><abbr title="App\Modules\Accounting\DTOs\DocumentDto::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/RecordDto.php.html#18"><abbr title="App\Modules\Accounting\DTOs\RecordDto::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Database/Seeders/FixDocumentRecords.php.html#14"><abbr title="App\Modules\Accounting\Database\Seeders\FixDocumentRecords::run">run</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Database/Seeders/UpdateEnrollments.php.html#15"><abbr title="App\Modules\Accounting\Database\Seeders\UpdateEnrollments::run">run</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/AccountingAccount.php.html#49"><abbr title="App\Modules\Accounting\Entities\AccountingAccount::newCode">newCode</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/AccountingAccount.php.html#63"><abbr title="App\Modules\Accounting\Entities\AccountingAccount::findByTitle">findByTitle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/AccountingAccount.php.html#70"><abbr title="App\Modules\Accounting\Entities\AccountingAccount::creator">creator</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/AccountingAccount.php.html#75"><abbr title="App\Modules\Accounting\Entities\AccountingAccount::parent">parent</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/AccountingAccount.php.html#80"><abbr title="App\Modules\Accounting\Entities\AccountingAccount::child">child</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/AccountingAccount.php.html#86"><abbr title="App\Modules\Accounting\Entities\AccountingAccount::children">children</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/AccountingDocument.php.html#73"><abbr title="App\Modules\Accounting\Entities\AccountingDocument::payment">payment</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/AccountingDocument.php.html#78"><abbr title="App\Modules\Accounting\Entities\AccountingDocument::parent">parent</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/AccountingDocument.php.html#83"><abbr title="App\Modules\Accounting\Entities\AccountingDocument::children">children</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/AccountingDocument.php.html#88"><abbr title="App\Modules\Accounting\Entities\AccountingDocument::records">records</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/AccountingDocument.php.html#93"><abbr title="App\Modules\Accounting\Entities\AccountingDocument::user">user</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/AccountingDocument.php.html#98"><abbr title="App\Modules\Accounting\Entities\AccountingDocument::creator">creator</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/AccountingDocument.php.html#103"><abbr title="App\Modules\Accounting\Entities\AccountingDocument::entity">entity</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/AccountingDocument.php.html#108"><abbr title="App\Modules\Accounting\Entities\AccountingDocument::sumCreditorAmountRecords">sumCreditorAmountRecords</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/AccountingDocument.php.html#117"><abbr title="App\Modules\Accounting\Entities\AccountingDocument::sumDebtorAmountRecords">sumDebtorAmountRecords</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/AccountingDocument.php.html#126"><abbr title="App\Modules\Accounting\Entities\AccountingDocument::balanceAmount">balanceAmount</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/AccountingRecord.php.html#40"><abbr title="App\Modules\Accounting\Entities\AccountingRecord::user">user</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/AccountingRecord.php.html#45"><abbr title="App\Modules\Accounting\Entities\AccountingRecord::document">document</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/AccountingRecord.php.html#50"><abbr title="App\Modules\Accounting\Entities\AccountingRecord::account">account</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/AccountingRecord.php.html#55"><abbr title="App\Modules\Accounting\Entities\AccountingRecord::entity">entity</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/AccountingAccountController.php.html#14"><abbr title="App\Modules\Accounting\Http\Controllers\API\V3\Admin\AccountingAccountController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/AccountingAccountController.php.html#46"><abbr title="App\Modules\Accounting\Http\Controllers\API\V3\Admin\AccountingAccountController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/AccountingAccountController.php.html#53"><abbr title="App\Modules\Accounting\Http\Controllers\API\V3\Admin\AccountingAccountController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/AccountingAccountController.php.html#60"><abbr title="App\Modules\Accounting\Http\Controllers\API\V3\Admin\AccountingAccountController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/AccountingDocumentController.php.html#14"><abbr title="App\Modules\Accounting\Http\Controllers\API\V3\Admin\AccountingDocumentController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/AccountingDocumentController.php.html#46"><abbr title="App\Modules\Accounting\Http\Controllers\API\V3\Admin\AccountingDocumentController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/AccountingDocumentController.php.html#53"><abbr title="App\Modules\Accounting\Http\Controllers\API\V3\Admin\AccountingDocumentController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/AccountingDocumentController.php.html#60"><abbr title="App\Modules\Accounting\Http\Controllers\API\V3\Admin\AccountingDocumentController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/AccountingRecordController.php.html#14"><abbr title="App\Modules\Accounting\Http\Controllers\API\V3\Admin\AccountingRecordController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/AccountingRecordController.php.html#46"><abbr title="App\Modules\Accounting\Http\Controllers\API\V3\Admin\AccountingRecordController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/AccountingRecordController.php.html#53"><abbr title="App\Modules\Accounting\Http\Controllers\API\V3\Admin\AccountingRecordController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/AccountingRecordController.php.html#60"><abbr title="App\Modules\Accounting\Http\Controllers\API\V3\Admin\AccountingRecordController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/AccountingAccountController.php.html#14"><abbr title="App\Modules\Accounting\Http\Controllers\API\V3\Client\AccountingAccountController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/AccountingAccountController.php.html#46"><abbr title="App\Modules\Accounting\Http\Controllers\API\V3\Client\AccountingAccountController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/AccountingAccountController.php.html#53"><abbr title="App\Modules\Accounting\Http\Controllers\API\V3\Client\AccountingAccountController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/AccountingAccountController.php.html#60"><abbr title="App\Modules\Accounting\Http\Controllers\API\V3\Client\AccountingAccountController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/AccountingDocumentController.php.html#14"><abbr title="App\Modules\Accounting\Http\Controllers\API\V3\Client\AccountingDocumentController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/AccountingDocumentController.php.html#46"><abbr title="App\Modules\Accounting\Http\Controllers\API\V3\Client\AccountingDocumentController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/AccountingDocumentController.php.html#53"><abbr title="App\Modules\Accounting\Http\Controllers\API\V3\Client\AccountingDocumentController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/AccountingDocumentController.php.html#60"><abbr title="App\Modules\Accounting\Http\Controllers\API\V3\Client\AccountingDocumentController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/AccountingRecordController.php.html#14"><abbr title="App\Modules\Accounting\Http\Controllers\API\V3\Client\AccountingRecordController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/AccountingRecordController.php.html#46"><abbr title="App\Modules\Accounting\Http\Controllers\API\V3\Client\AccountingRecordController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/AccountingRecordController.php.html#53"><abbr title="App\Modules\Accounting\Http\Controllers\API\V3\Client\AccountingRecordController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/AccountingRecordController.php.html#60"><abbr title="App\Modules\Accounting\Http\Controllers\API\V3\Client\AccountingRecordController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/AccountController.php.html#37"><abbr title="App\Modules\Accounting\Http\Controllers\AccountController::list">list</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/AccountController.php.html#57"><abbr title="App\Modules\Accounting\Http\Controllers\AccountController::getForSelect">getForSelect</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/AccountController.php.html#86"><abbr title="App\Modules\Accounting\Http\Controllers\AccountController::createOrUpdate">createOrUpdate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/AccountController.php.html#108"><abbr title="App\Modules\Accounting\Http\Controllers\AccountController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/AccountController.php.html#115"><abbr title="App\Modules\Accounting\Http\Controllers\AccountController::export">export</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/AccountController.php.html#124"><abbr title="App\Modules\Accounting\Http\Controllers\AccountController::import">import</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/DocumentController.php.html#35"><abbr title="App\Modules\Accounting\Http\Controllers\DocumentController::list">list</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/DocumentController.php.html#50"><abbr title="App\Modules\Accounting\Http\Controllers\DocumentController::getForSelect">getForSelect</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/DocumentController.php.html#77"><abbr title="App\Modules\Accounting\Http\Controllers\DocumentController::add">add</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/DocumentController.php.html#82"><abbr title="App\Modules\Accounting\Http\Controllers\DocumentController::edit">edit</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/DocumentController.php.html#92"><abbr title="App\Modules\Accounting\Http\Controllers\DocumentController::createOrUpdate">createOrUpdate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/DocumentController.php.html#137"><abbr title="App\Modules\Accounting\Http\Controllers\DocumentController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/DocumentController.php.html#144"><abbr title="App\Modules\Accounting\Http\Controllers\DocumentController::getRelatedEntities">getRelatedEntities</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/DocumentController.php.html#159"><abbr title="App\Modules\Accounting\Http\Controllers\DocumentController::manualRegistration">manualRegistration</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/AccountFilter.php.html#11"><abbr title="App\Modules\Accounting\Http\Filters\AccountFilter::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/AccountFilter.php.html#17"><abbr title="App\Modules\Accounting\Http\Filters\AccountFilter::search">search</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/AccountFilter.php.html#28"><abbr title="App\Modules\Accounting\Http\Filters\AccountFilter::type">type</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/AccountFilter.php.html#37"><abbr title="App\Modules\Accounting\Http\Filters\AccountFilter::bedOrBes">bedOrBes</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/DocumentFilter.php.html#11"><abbr title="App\Modules\Accounting\Http\Filters\DocumentFilter::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/DocumentFilter.php.html#16"><abbr title="App\Modules\Accounting\Http\Filters\DocumentFilter::search">search</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/DocumentFilter.php.html#30"><abbr title="App\Modules\Accounting\Http\Filters\DocumentFilter::type">type</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/AccountingAccountStoreRequest.php.html#9"><abbr title="App\Modules\Accounting\Http\Requests\V3\Admin\AccountingAccountStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/AccountingAccountUpdateRequest.php.html#9"><abbr title="App\Modules\Accounting\Http\Requests\V3\Admin\AccountingAccountUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/AccountingDocumentStoreRequest.php.html#9"><abbr title="App\Modules\Accounting\Http\Requests\V3\Admin\AccountingDocumentStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/AccountingDocumentUpdateRequest.php.html#9"><abbr title="App\Modules\Accounting\Http\Requests\V3\Admin\AccountingDocumentUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/AccountingRecordStoreRequest.php.html#9"><abbr title="App\Modules\Accounting\Http\Requests\V3\Admin\AccountingRecordStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/AccountingRecordUpdateRequest.php.html#9"><abbr title="App\Modules\Accounting\Http\Requests\V3\Admin\AccountingRecordUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/AccountingAccountStoreRequest.php.html#9"><abbr title="App\Modules\Accounting\Http\Requests\V3\Client\AccountingAccountStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/AccountingAccountUpdateRequest.php.html#9"><abbr title="App\Modules\Accounting\Http\Requests\V3\Client\AccountingAccountUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/AccountingDocumentStoreRequest.php.html#9"><abbr title="App\Modules\Accounting\Http\Requests\V3\Client\AccountingDocumentStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/AccountingDocumentUpdateRequest.php.html#9"><abbr title="App\Modules\Accounting\Http\Requests\V3\Client\AccountingDocumentUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/AccountingRecordStoreRequest.php.html#9"><abbr title="App\Modules\Accounting\Http\Requests\V3\Client\AccountingRecordStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/AccountingRecordUpdateRequest.php.html#9"><abbr title="App\Modules\Accounting\Http\Requests\V3\Client\AccountingRecordUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/AccountingAccountTransformer.php.html#46"><abbr title="App\Modules\Accounting\Http\Transformers\V3\Admin\AccountingAccountTransformer::includeCreator">includeCreator</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/AccountingAccountTransformer.php.html#53"><abbr title="App\Modules\Accounting\Http\Transformers\V3\Admin\AccountingAccountTransformer::includeParent">includeParent</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/AccountingAccountTransformer.php.html#60"><abbr title="App\Modules\Accounting\Http\Transformers\V3\Admin\AccountingAccountTransformer::includeChildren">includeChildren</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/AccountingDocumentTransformer.php.html#48"><abbr title="App\Modules\Accounting\Http\Transformers\V3\Admin\AccountingDocumentTransformer::includePayment">includePayment</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/AccountingDocumentTransformer.php.html#55"><abbr title="App\Modules\Accounting\Http\Transformers\V3\Admin\AccountingDocumentTransformer::includeParent">includeParent</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/AccountingDocumentTransformer.php.html#62"><abbr title="App\Modules\Accounting\Http\Transformers\V3\Admin\AccountingDocumentTransformer::includeChildren">includeChildren</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/AccountingDocumentTransformer.php.html#69"><abbr title="App\Modules\Accounting\Http\Transformers\V3\Admin\AccountingDocumentTransformer::includeRecords">includeRecords</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/AccountingDocumentTransformer.php.html#76"><abbr title="App\Modules\Accounting\Http\Transformers\V3\Admin\AccountingDocumentTransformer::includeUser">includeUser</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/AccountingDocumentTransformer.php.html#83"><abbr title="App\Modules\Accounting\Http\Transformers\V3\Admin\AccountingDocumentTransformer::includeCreator">includeCreator</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/AccountingDocumentTransformer.php.html#90"><abbr title="App\Modules\Accounting\Http\Transformers\V3\Admin\AccountingDocumentTransformer::includeEntity">includeEntity</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/AccountingRecordTransformer.php.html#46"><abbr title="App\Modules\Accounting\Http\Transformers\V3\Admin\AccountingRecordTransformer::includeUser">includeUser</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/AccountingRecordTransformer.php.html#53"><abbr title="App\Modules\Accounting\Http\Transformers\V3\Admin\AccountingRecordTransformer::includeDocument">includeDocument</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/AccountingRecordTransformer.php.html#60"><abbr title="App\Modules\Accounting\Http\Transformers\V3\Admin\AccountingRecordTransformer::includeAccount">includeAccount</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/AccountingRecordTransformer.php.html#67"><abbr title="App\Modules\Accounting\Http\Transformers\V3\Admin\AccountingRecordTransformer::includeEntity">includeEntity</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/AccountingAccountTransformer.php.html#46"><abbr title="App\Modules\Accounting\Http\Transformers\V3\Client\AccountingAccountTransformer::includeCreator">includeCreator</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/AccountingAccountTransformer.php.html#53"><abbr title="App\Modules\Accounting\Http\Transformers\V3\Client\AccountingAccountTransformer::includeParent">includeParent</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/AccountingAccountTransformer.php.html#60"><abbr title="App\Modules\Accounting\Http\Transformers\V3\Client\AccountingAccountTransformer::includeChildren">includeChildren</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/AccountingDocumentTransformer.php.html#48"><abbr title="App\Modules\Accounting\Http\Transformers\V3\Client\AccountingDocumentTransformer::includePayment">includePayment</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/AccountingDocumentTransformer.php.html#55"><abbr title="App\Modules\Accounting\Http\Transformers\V3\Client\AccountingDocumentTransformer::includeParent">includeParent</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/AccountingDocumentTransformer.php.html#62"><abbr title="App\Modules\Accounting\Http\Transformers\V3\Client\AccountingDocumentTransformer::includeChildren">includeChildren</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/AccountingDocumentTransformer.php.html#69"><abbr title="App\Modules\Accounting\Http\Transformers\V3\Client\AccountingDocumentTransformer::includeRecords">includeRecords</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/AccountingDocumentTransformer.php.html#76"><abbr title="App\Modules\Accounting\Http\Transformers\V3\Client\AccountingDocumentTransformer::includeUser">includeUser</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/AccountingDocumentTransformer.php.html#83"><abbr title="App\Modules\Accounting\Http\Transformers\V3\Client\AccountingDocumentTransformer::includeCreator">includeCreator</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/AccountingDocumentTransformer.php.html#90"><abbr title="App\Modules\Accounting\Http\Transformers\V3\Client\AccountingDocumentTransformer::includeEntity">includeEntity</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/AccountingRecordTransformer.php.html#46"><abbr title="App\Modules\Accounting\Http\Transformers\V3\Client\AccountingRecordTransformer::includeUser">includeUser</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/AccountingRecordTransformer.php.html#53"><abbr title="App\Modules\Accounting\Http\Transformers\V3\Client\AccountingRecordTransformer::includeDocument">includeDocument</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/AccountingRecordTransformer.php.html#60"><abbr title="App\Modules\Accounting\Http\Transformers\V3\Client\AccountingRecordTransformer::includeAccount">includeAccount</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/AccountingRecordTransformer.php.html#67"><abbr title="App\Modules\Accounting\Http\Transformers\V3\Client\AccountingRecordTransformer::includeEntity">includeEntity</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/DocumentRegistrarForLmsEnroll.php.html#44"><abbr title="App\Modules\Accounting\Listeners\DocumentRegistrarForLmsEnroll::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/DocumentRegistrarForLmsEnroll.php.html#50"><abbr title="App\Modules\Accounting\Listeners\DocumentRegistrarForLmsEnroll::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/DocumentRegistrarForLmsEnroll.php.html#60"><abbr title="App\Modules\Accounting\Listeners\DocumentRegistrarForLmsEnroll::issuePayDocument">issuePayDocument</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/DocumentRegistrarForLmsEnroll.php.html#85"><abbr title="App\Modules\Accounting\Listeners\DocumentRegistrarForLmsEnroll::registerDocument">registerDocument</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/DocumentRegistrarForLmsEnroll.php.html#100"><abbr title="App\Modules\Accounting\Listeners\DocumentRegistrarForLmsEnroll::getUserMorphClass">getUserMorphClass</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/DocumentRegistrarForLmsEnroll.php.html#105"><abbr title="App\Modules\Accounting\Listeners\DocumentRegistrarForLmsEnroll::getSuccessPayment">getSuccessPayment</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/DocumentRegistrarForLmsEnroll.php.html#113"><abbr title="App\Modules\Accounting\Listeners\DocumentRegistrarForLmsEnroll::getGateway">getGateway</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/DocumentRegistrarForLmsEnroll.php.html#118"><abbr title="App\Modules\Accounting\Listeners\DocumentRegistrarForLmsEnroll::getVerifiedAt">getVerifiedAt</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/DocumentRegistrarForLmsEnroll.php.html#123"><abbr title="App\Modules\Accounting\Listeners\DocumentRegistrarForLmsEnroll::getVat">getVat</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/DocumentRegistrarForLmsEnroll.php.html#128"><abbr title="App\Modules\Accounting\Listeners\DocumentRegistrarForLmsEnroll::getAmountVat">getAmountVat</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/DocumentRegistrarForLmsEnroll.php.html#133"><abbr title="App\Modules\Accounting\Listeners\DocumentRegistrarForLmsEnroll::registrationPaymentGatewayDebtorRecord">registrationPaymentGatewayDebtorRecord</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/DocumentRegistrarForLmsEnroll.php.html#152"><abbr title="App\Modules\Accounting\Listeners\DocumentRegistrarForLmsEnroll::registrationUserCreditedRecord">registrationUserCreditedRecord</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/DocumentRegistrarForLmsEnroll.php.html#171"><abbr title="App\Modules\Accounting\Listeners\DocumentRegistrarForLmsEnroll::registrationUserDebtorRecord">registrationUserDebtorRecord</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/DocumentRegistrarForLmsEnroll.php.html#190"><abbr title="App\Modules\Accounting\Listeners\DocumentRegistrarForLmsEnroll::registrationLmsProductCreditedRecord">registrationLmsProductCreditedRecord</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/DocumentRegistrarForLmsEnroll.php.html#209"><abbr title="App\Modules\Accounting\Listeners\DocumentRegistrarForLmsEnroll::registrationTaxCreditedRecord">registrationTaxCreditedRecord</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/DocumentRegistrarForLmsEnroll.php.html#226"><abbr title="App\Modules\Accounting\Listeners\DocumentRegistrarForLmsEnroll::registrationGatewayCreditedRecord">registrationGatewayCreditedRecord</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/DocumentRegistrarForLmsEnroll.php.html#245"><abbr title="App\Modules\Accounting\Listeners\DocumentRegistrarForLmsEnroll::getTeachers">getTeachers</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/DocumentRegistrarForLmsEnroll.php.html#257"><abbr title="App\Modules\Accounting\Listeners\DocumentRegistrarForLmsEnroll::getTeacherShare">getTeacherShare</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/DocumentRegistrarForLmsEnroll.php.html#262"><abbr title="App\Modules\Accounting\Listeners\DocumentRegistrarForLmsEnroll::registrationTeacherRecords">registrationTeacherRecords</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/DocumentRegistrarForLmsEnroll.php.html#281"><abbr title="App\Modules\Accounting\Listeners\DocumentRegistrarForLmsEnroll::registrationTeacherShareDebitedRecord">registrationTeacherShareDebitedRecord</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/DocumentRegistrarForLmsEnroll.php.html#301"><abbr title="App\Modules\Accounting\Listeners\DocumentRegistrarForLmsEnroll::registrationTeacherShareCreditedRecord">registrationTeacherShareCreditedRecord</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/RegisterAccountingDocument.php.html#38"><abbr title="App\Modules\Accounting\Listeners\RegisterAccountingDocument::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/RegisterAccountingDocument.php.html#66"><abbr title="App\Modules\Accounting\Listeners\RegisterAccountingDocument::registerDocuments">registerDocuments</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/RegisterAccountingDocumentForHlmsEnrollment.php.html#14"><abbr title="App\Modules\Accounting\Listeners\RegisterAccountingDocumentForHlmsEnrollment::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/RegisterAccountingDocumentForHlmsEnrollment.php.html#18"><abbr title="App\Modules\Accounting\Listeners\RegisterAccountingDocumentForHlmsEnrollment::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/RegisterAccountingDocumentForHlmsEnrollment.php.html#22"><abbr title="App\Modules\Accounting\Listeners\RegisterAccountingDocumentForHlmsEnrollment::issueDocument1">issueDocument1</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/RegisterAccountingDocumentForShop.php.html#14"><abbr title="App\Modules\Accounting\Listeners\RegisterAccountingDocumentForShop::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/RegisterAccountingDocumentForShop.php.html#18"><abbr title="App\Modules\Accounting\Listeners\RegisterAccountingDocumentForShop::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/RegisterAccountingDocumentForShop.php.html#22"><abbr title="App\Modules\Accounting\Listeners\RegisterAccountingDocumentForShop::issueDocument1">issueDocument1</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Mappers/DocumentMapper.php.html#27"><abbr title="App\Modules\Accounting\Mappers\DocumentMapper::entityMap">entityMap</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Mappers/DocumentMapper.php.html#47"><abbr title="App\Modules\Accounting\Mappers\DocumentMapper::getPaymentPaid">getPaymentPaid</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Mappers/DocumentMapper.php.html#55"><abbr title="App\Modules\Accounting\Mappers\DocumentMapper::newDocId">newDocId</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Mappers/RecordMapper.php.html#25"><abbr title="App\Modules\Accounting\Mappers\RecordMapper::entityMap">entityMap</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/AccountPolicy.php.html#15"><abbr title="App\Modules\Accounting\Policies\AccountPolicy::isOwner">isOwner</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/AccountPolicy.php.html#22"><abbr title="App\Modules\Accounting\Policies\AccountPolicy::export">export</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/AccountPolicy.php.html#28"><abbr title="App\Modules\Accounting\Policies\AccountPolicy::import">import</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/AccountPolicy.php.html#34"><abbr title="App\Modules\Accounting\Policies\AccountPolicy::ordering">ordering</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/DocumentPolicy.php.html#17"><abbr title="App\Modules\Accounting\Policies\DocumentPolicy::isOwner">isOwner</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/DocumentPolicy.php.html#23"><abbr title="App\Modules\Accounting\Policies\DocumentPolicy::manualRegistration">manualRegistration</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/AccountingAccountRepository.php.html#18"><abbr title="App\Modules\Accounting\Repositories\AccountingAccountRepository::model">model</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/AccountingDocumentRepository.php.html#17"><abbr title="App\Modules\Accounting\Repositories\AccountingDocumentRepository::model">model</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/AccountingRecordRepository.php.html#18"><abbr title="App\Modules\Accounting\Repositories\AccountingRecordRepository::model">model</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Utilities/UpdateColumnParentIdFromAccountTable.php.html#10"><abbr title="App\Modules\Accounting\Utilities\UpdateColumnParentIdFromAccountTable::toNew">toNew</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Utilities/UpdateColumnParentIdFromAccountTable.php.html#23"><abbr title="App\Modules\Accounting\Utilities\UpdateColumnParentIdFromAccountTable::toOld">toOld</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/AccountImportValidator.php.html#9"><abbr title="App\Modules\Accounting\Validators\AccountImportValidator::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/AccountValidator.php.html#13"><abbr title="App\Modules\Accounting\Validators\AccountValidator::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/AccountValidator.php.html#32"><abbr title="App\Modules\Accounting\Validators\AccountValidator::attributes">attributes</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/DocumentValidator.php.html#10"><abbr title="App\Modules\Accounting\Validators\DocumentValidator::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/DocumentValidator.php.html#30"><abbr title="App\Modules\Accounting\Validators\DocumentValidator::attributes">attributes</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/AccountRelatedEntity.php.html#24"><abbr title="App\Modules\Accounting\Enums\AccountRelatedEntity::toPersian">toPersian</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/AccountRelatedEntity.php.html#39"><abbr title="App\Modules\Accounting\Enums\AccountRelatedEntity::toTableName">toTableName</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/AccountRelatedEntity.php.html#51"><abbr title="App\Modules\Accounting\Enums\AccountRelatedEntity::getRelatedEntities">getRelatedEntities</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/AccountRelatedEntity.php.html#106"><abbr title="App\Modules\Accounting\Enums\AccountRelatedEntity::isUser">isUser</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/AccountRelatedEntity.php.html#111"><abbr title="App\Modules\Accounting\Enums\AccountRelatedEntity::isLmsProduct">isLmsProduct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/AccountRelatedEntity.php.html#116"><abbr title="App\Modules\Accounting\Enums\AccountRelatedEntity::isShopProduct">isShopProduct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/AccountRelatedEntity.php.html#121"><abbr title="App\Modules\Accounting\Enums\AccountRelatedEntity::isEmployee">isEmployee</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/AccountSide.php.html#10"><abbr title="App\Modules\Accounting\Enums\AccountSide::toPersian">toPersian</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/AccountType.php.html#12"><abbr title="App\Modules\Accounting\Enums\AccountType::toPersian">toPersian</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/AccountType.php.html#22"><abbr title="App\Modules\Accounting\Enums\AccountType::getSubType">getSubType</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/AccountType.php.html#32"><abbr title="App\Modules\Accounting\Enums\AccountType::isGroup">isGroup</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/AccountType.php.html#37"><abbr title="App\Modules\Accounting\Enums\AccountType::isKol">isKol</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/AccountType.php.html#42"><abbr title="App\Modules\Accounting\Enums\AccountType::isMoein">isMoein</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/AccountType.php.html#47"><abbr title="App\Modules\Accounting\Enums\AccountType::isTafsili">isTafsili</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/DocumentType.php.html#10"><abbr title="App\Modules\Accounting\Enums\DocumentType::isGeneral">isGeneral</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/DocumentType.php.html#15"><abbr title="App\Modules\Accounting\Enums\DocumentType::isSale">isSale</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/DocumentType.php.html#20"><abbr title="App\Modules\Accounting\Enums\DocumentType::toPersian">toPersian</abbr></a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Http/Controllers/AccountController.php.html#124"><abbr title="App\Modules\Accounting\Http\Controllers\AccountController::import">import</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Commands/RegisterDocumentForPayments.php.html#30"><abbr title="App\Modules\Accounting\Commands\RegisterDocumentForPayments::handle">handle</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Http/Controllers/DocumentController.php.html#92"><abbr title="App\Modules\Accounting\Http\Controllers\DocumentController::createOrUpdate">createOrUpdate</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Listeners/DocumentRegistrarForLmsEnroll.php.html#262"><abbr title="App\Modules\Accounting\Listeners\DocumentRegistrarForLmsEnroll::registrationTeacherRecords">registrationTeacherRecords</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Database/Seeders/UpdateEnrollments.php.html#15"><abbr title="App\Modules\Accounting\Database\Seeders\UpdateEnrollments::run">run</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Http/Controllers/DocumentController.php.html#144"><abbr title="App\Modules\Accounting\Http\Controllers\DocumentController::getRelatedEntities">getRelatedEntities</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Listeners/DocumentRegistrarForLmsEnroll.php.html#60"><abbr title="App\Modules\Accounting\Listeners\DocumentRegistrarForLmsEnroll::issuePayDocument">issuePayDocument</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Listeners/RegisterAccountingDocument.php.html#38"><abbr title="App\Modules\Accounting\Listeners\RegisterAccountingDocument::handle">handle</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Listeners/RegisterAccountingDocument.php.html#66"><abbr title="App\Modules\Accounting\Listeners\RegisterAccountingDocument::registerDocuments">registerDocuments</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Policies/DocumentPolicy.php.html#23"><abbr title="App\Modules\Accounting\Policies\DocumentPolicy::manualRegistration">manualRegistration</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Utilities/UpdateColumnParentIdFromAccountTable.php.html#10"><abbr title="App\Modules\Accounting\Utilities\UpdateColumnParentIdFromAccountTable::toNew">toNew</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Utilities/UpdateColumnParentIdFromAccountTable.php.html#23"><abbr title="App\Modules\Accounting\Utilities\UpdateColumnParentIdFromAccountTable::toOld">toOld</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Database/Seeders/FixDocumentRecords.php.html#14"><abbr title="App\Modules\Accounting\Database\Seeders\FixDocumentRecords::run">run</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Entities/AccountingAccount.php.html#49"><abbr title="App\Modules\Accounting\Entities\AccountingAccount::newCode">newCode</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Listeners/DocumentRegistrarForLmsEnroll.php.html#50"><abbr title="App\Modules\Accounting\Listeners\DocumentRegistrarForLmsEnroll::handle">handle</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Mappers/RecordMapper.php.html#25"><abbr title="App\Modules\Accounting\Mappers\RecordMapper::entityMap">entityMap</abbr></a></td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 9.2.32</a> using <a href="https://secure.php.net/" target="_top">PHP 8.1.31</a> and <a href="https://phpunit.de/">PHPUnit 9.6.22</a> at Thu Jan 2 18:35:57 +0330 2025.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../../_js/jquery.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../_js/d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../_js/nv.d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([55,0,0,0,0,0,0,0,0,0,0,4], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([177,0,0,0,0,0,0,0,0,0,0,6], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[0,5,"<a href=\"Commands\/RegisterDocumentForPayments.php.html#15\">App\\Modules\\Accounting\\Commands\\RegisterDocumentForPayments<\/a>"],[0,1,"<a href=\"DTOs\/DocumentDto.php.html#9\">App\\Modules\\Accounting\\DTOs\\DocumentDto<\/a>"],[0,1,"<a href=\"DTOs\/RecordDto.php.html#8\">App\\Modules\\Accounting\\DTOs\\RecordDto<\/a>"],[0,2,"<a href=\"Database\/Seeders\/FixDocumentRecords.php.html#12\">App\\Modules\\Accounting\\Database\\Seeders\\FixDocumentRecords<\/a>"],[0,3,"<a href=\"Database\/Seeders\/UpdateEnrollments.php.html#13\">App\\Modules\\Accounting\\Database\\Seeders\\UpdateEnrollments<\/a>"],[0,7,"<a href=\"Entities\/AccountingAccount.php.html#36\">App\\Modules\\Accounting\\Entities\\AccountingAccount<\/a>"],[0,10,"<a href=\"Entities\/AccountingDocument.php.html#62\">App\\Modules\\Accounting\\Entities\\AccountingDocument<\/a>"],[0,4,"<a href=\"Entities\/AccountingRecord.php.html#34\">App\\Modules\\Accounting\\Entities\\AccountingRecord<\/a>"],[0,4,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/AccountingAccountController.php.html#12\">App\\Modules\\Accounting\\Http\\Controllers\\API\\V3\\Admin\\AccountingAccountController<\/a>"],[0,4,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/AccountingDocumentController.php.html#12\">App\\Modules\\Accounting\\Http\\Controllers\\API\\V3\\Admin\\AccountingDocumentController<\/a>"],[0,4,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/AccountingRecordController.php.html#12\">App\\Modules\\Accounting\\Http\\Controllers\\API\\V3\\Admin\\AccountingRecordController<\/a>"],[0,4,"<a href=\"Http\/Controllers\/API\/V3\/Client\/AccountingAccountController.php.html#12\">App\\Modules\\Accounting\\Http\\Controllers\\API\\V3\\Client\\AccountingAccountController<\/a>"],[0,4,"<a href=\"Http\/Controllers\/API\/V3\/Client\/AccountingDocumentController.php.html#12\">App\\Modules\\Accounting\\Http\\Controllers\\API\\V3\\Client\\AccountingDocumentController<\/a>"],[0,4,"<a href=\"Http\/Controllers\/API\/V3\/Client\/AccountingRecordController.php.html#12\">App\\Modules\\Accounting\\Http\\Controllers\\API\\V3\\Client\\AccountingRecordController<\/a>"],[0,10,"<a href=\"Http\/Controllers\/AccountController.php.html#35\">App\\Modules\\Accounting\\Http\\Controllers\\AccountController<\/a>"],[0,13,"<a href=\"Http\/Controllers\/DocumentController.php.html#33\">App\\Modules\\Accounting\\Http\\Controllers\\DocumentController<\/a>"],[0,4,"<a href=\"Http\/Filters\/AccountFilter.php.html#9\">App\\Modules\\Accounting\\Http\\Filters\\AccountFilter<\/a>"],[0,3,"<a href=\"Http\/Filters\/DocumentFilter.php.html#9\">App\\Modules\\Accounting\\Http\\Filters\\DocumentFilter<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/AccountingAccountStoreRequest.php.html#7\">App\\Modules\\Accounting\\Http\\Requests\\V3\\Admin\\AccountingAccountStoreRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/AccountingAccountUpdateRequest.php.html#7\">App\\Modules\\Accounting\\Http\\Requests\\V3\\Admin\\AccountingAccountUpdateRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/AccountingDocumentStoreRequest.php.html#7\">App\\Modules\\Accounting\\Http\\Requests\\V3\\Admin\\AccountingDocumentStoreRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/AccountingDocumentUpdateRequest.php.html#7\">App\\Modules\\Accounting\\Http\\Requests\\V3\\Admin\\AccountingDocumentUpdateRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/AccountingRecordStoreRequest.php.html#7\">App\\Modules\\Accounting\\Http\\Requests\\V3\\Admin\\AccountingRecordStoreRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/AccountingRecordUpdateRequest.php.html#7\">App\\Modules\\Accounting\\Http\\Requests\\V3\\Admin\\AccountingRecordUpdateRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/AccountingAccountStoreRequest.php.html#7\">App\\Modules\\Accounting\\Http\\Requests\\V3\\Client\\AccountingAccountStoreRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/AccountingAccountUpdateRequest.php.html#7\">App\\Modules\\Accounting\\Http\\Requests\\V3\\Client\\AccountingAccountUpdateRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/AccountingDocumentStoreRequest.php.html#7\">App\\Modules\\Accounting\\Http\\Requests\\V3\\Client\\AccountingDocumentStoreRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/AccountingDocumentUpdateRequest.php.html#7\">App\\Modules\\Accounting\\Http\\Requests\\V3\\Client\\AccountingDocumentUpdateRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/AccountingRecordStoreRequest.php.html#7\">App\\Modules\\Accounting\\Http\\Requests\\V3\\Client\\AccountingRecordStoreRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/AccountingRecordUpdateRequest.php.html#7\">App\\Modules\\Accounting\\Http\\Requests\\V3\\Client\\AccountingRecordUpdateRequest<\/a>"],[0,3,"<a href=\"Http\/Transformers\/V3\/Admin\/AccountingAccountTransformer.php.html#11\">App\\Modules\\Accounting\\Http\\Transformers\\V3\\Admin\\AccountingAccountTransformer<\/a>"],[0,7,"<a href=\"Http\/Transformers\/V3\/Admin\/AccountingDocumentTransformer.php.html#12\">App\\Modules\\Accounting\\Http\\Transformers\\V3\\Admin\\AccountingDocumentTransformer<\/a>"],[0,4,"<a href=\"Http\/Transformers\/V3\/Admin\/AccountingRecordTransformer.php.html#10\">App\\Modules\\Accounting\\Http\\Transformers\\V3\\Admin\\AccountingRecordTransformer<\/a>"],[0,3,"<a href=\"Http\/Transformers\/V3\/Client\/AccountingAccountTransformer.php.html#11\">App\\Modules\\Accounting\\Http\\Transformers\\V3\\Client\\AccountingAccountTransformer<\/a>"],[0,7,"<a href=\"Http\/Transformers\/V3\/Client\/AccountingDocumentTransformer.php.html#12\">App\\Modules\\Accounting\\Http\\Transformers\\V3\\Client\\AccountingDocumentTransformer<\/a>"],[0,4,"<a href=\"Http\/Transformers\/V3\/Client\/AccountingRecordTransformer.php.html#10\">App\\Modules\\Accounting\\Http\\Transformers\\V3\\Client\\AccountingRecordTransformer<\/a>"],[0,27,"<a href=\"Listeners\/DocumentRegistrarForLmsEnroll.php.html#40\">App\\Modules\\Accounting\\Listeners\\DocumentRegistrarForLmsEnroll<\/a>"],[0,6,"<a href=\"Listeners\/RegisterAccountingDocument.php.html#33\">App\\Modules\\Accounting\\Listeners\\RegisterAccountingDocument<\/a>"],[0,3,"<a href=\"Listeners\/RegisterAccountingDocumentForHlmsEnrollment.php.html#10\">App\\Modules\\Accounting\\Listeners\\RegisterAccountingDocumentForHlmsEnrollment<\/a>"],[0,3,"<a href=\"Listeners\/RegisterAccountingDocumentForShop.php.html#10\">App\\Modules\\Accounting\\Listeners\\RegisterAccountingDocumentForShop<\/a>"],[0,3,"<a href=\"Mappers\/DocumentMapper.php.html#25\">App\\Modules\\Accounting\\Mappers\\DocumentMapper<\/a>"],[0,2,"<a href=\"Mappers\/RecordMapper.php.html#23\">App\\Modules\\Accounting\\Mappers\\RecordMapper<\/a>"],[0,4,"<a href=\"Policies\/AccountPolicy.php.html#11\">App\\Modules\\Accounting\\Policies\\AccountPolicy<\/a>"],[0,4,"<a href=\"Policies\/DocumentPolicy.php.html#13\">App\\Modules\\Accounting\\Policies\\DocumentPolicy<\/a>"],[100,0,"<a href=\"Providers\/AccountingEventServiceProvider.php.html#9\">App\\Modules\\Accounting\\Providers\\AccountingEventServiceProvider<\/a>"],[100,1,"<a href=\"Providers\/AccountingPoliciesServiceProvider.php.html#11\">App\\Modules\\Accounting\\Providers\\AccountingPoliciesServiceProvider<\/a>"],[100,3,"<a href=\"Providers\/AccountingRouteServiceProvider.php.html#8\">App\\Modules\\Accounting\\Providers\\AccountingRouteServiceProvider<\/a>"],[100,2,"<a href=\"Providers\/AccountingServiceProvider.php.html#9\">App\\Modules\\Accounting\\Providers\\AccountingServiceProvider<\/a>"],[0,1,"<a href=\"Repositories\/AccountingAccountRepository.php.html#8\">App\\Modules\\Accounting\\Repositories\\AccountingAccountRepository<\/a>"],[0,1,"<a href=\"Repositories\/AccountingDocumentRepository.php.html#8\">App\\Modules\\Accounting\\Repositories\\AccountingDocumentRepository<\/a>"],[0,1,"<a href=\"Repositories\/AccountingRecordRepository.php.html#8\">App\\Modules\\Accounting\\Repositories\\AccountingRecordRepository<\/a>"],[0,6,"<a href=\"Utilities\/UpdateColumnParentIdFromAccountTable.php.html#8\">App\\Modules\\Accounting\\Utilities\\UpdateColumnParentIdFromAccountTable<\/a>"],[0,1,"<a href=\"Validators\/AccountImportValidator.php.html#7\">App\\Modules\\Accounting\\Validators\\AccountImportValidator<\/a>"],[0,2,"<a href=\"Validators\/AccountValidator.php.html#11\">App\\Modules\\Accounting\\Validators\\AccountValidator<\/a>"],[0,2,"<a href=\"Validators\/DocumentValidator.php.html#8\">App\\Modules\\Accounting\\Validators\\DocumentValidator<\/a>"],[0,7,"<a href=\"Enums\/AccountRelatedEntity.php.html#12\">App\\Modules\\Accounting\\Enums\\AccountRelatedEntity<\/a>"],[0,1,"<a href=\"Enums\/AccountSide.php.html#5\">App\\Modules\\Accounting\\Enums\\AccountSide<\/a>"],[0,6,"<a href=\"Enums\/AccountType.php.html#5\">App\\Modules\\Accounting\\Enums\\AccountType<\/a>"],[0,3,"<a href=\"Enums\/DocumentType.php.html#5\">App\\Modules\\Accounting\\Enums\\DocumentType<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[0,1,"<a href=\"Commands\/RegisterDocumentForPayments.php.html#23\">App\\Modules\\Accounting\\Commands\\RegisterDocumentForPayments::__construct<\/a>"],[0,4,"<a href=\"Commands\/RegisterDocumentForPayments.php.html#30\">App\\Modules\\Accounting\\Commands\\RegisterDocumentForPayments::handle<\/a>"],[0,1,"<a href=\"DTOs\/DocumentDto.php.html#14\">App\\Modules\\Accounting\\DTOs\\DocumentDto::__construct<\/a>"],[0,1,"<a href=\"DTOs\/RecordDto.php.html#18\">App\\Modules\\Accounting\\DTOs\\RecordDto::__construct<\/a>"],[0,2,"<a href=\"Database\/Seeders\/FixDocumentRecords.php.html#14\">App\\Modules\\Accounting\\Database\\Seeders\\FixDocumentRecords::run<\/a>"],[0,3,"<a href=\"Database\/Seeders\/UpdateEnrollments.php.html#15\">App\\Modules\\Accounting\\Database\\Seeders\\UpdateEnrollments::run<\/a>"],[0,2,"<a href=\"Entities\/AccountingAccount.php.html#49\">App\\Modules\\Accounting\\Entities\\AccountingAccount::newCode<\/a>"],[0,1,"<a href=\"Entities\/AccountingAccount.php.html#63\">App\\Modules\\Accounting\\Entities\\AccountingAccount::findByTitle<\/a>"],[0,1,"<a href=\"Entities\/AccountingAccount.php.html#70\">App\\Modules\\Accounting\\Entities\\AccountingAccount::creator<\/a>"],[0,1,"<a href=\"Entities\/AccountingAccount.php.html#75\">App\\Modules\\Accounting\\Entities\\AccountingAccount::parent<\/a>"],[0,1,"<a href=\"Entities\/AccountingAccount.php.html#80\">App\\Modules\\Accounting\\Entities\\AccountingAccount::child<\/a>"],[0,1,"<a href=\"Entities\/AccountingAccount.php.html#86\">App\\Modules\\Accounting\\Entities\\AccountingAccount::children<\/a>"],[0,1,"<a href=\"Entities\/AccountingDocument.php.html#73\">App\\Modules\\Accounting\\Entities\\AccountingDocument::payment<\/a>"],[0,1,"<a href=\"Entities\/AccountingDocument.php.html#78\">App\\Modules\\Accounting\\Entities\\AccountingDocument::parent<\/a>"],[0,1,"<a href=\"Entities\/AccountingDocument.php.html#83\">App\\Modules\\Accounting\\Entities\\AccountingDocument::children<\/a>"],[0,1,"<a href=\"Entities\/AccountingDocument.php.html#88\">App\\Modules\\Accounting\\Entities\\AccountingDocument::records<\/a>"],[0,1,"<a href=\"Entities\/AccountingDocument.php.html#93\">App\\Modules\\Accounting\\Entities\\AccountingDocument::user<\/a>"],[0,1,"<a href=\"Entities\/AccountingDocument.php.html#98\">App\\Modules\\Accounting\\Entities\\AccountingDocument::creator<\/a>"],[0,1,"<a href=\"Entities\/AccountingDocument.php.html#103\">App\\Modules\\Accounting\\Entities\\AccountingDocument::entity<\/a>"],[0,1,"<a href=\"Entities\/AccountingDocument.php.html#108\">App\\Modules\\Accounting\\Entities\\AccountingDocument::sumCreditorAmountRecords<\/a>"],[0,1,"<a href=\"Entities\/AccountingDocument.php.html#117\">App\\Modules\\Accounting\\Entities\\AccountingDocument::sumDebtorAmountRecords<\/a>"],[0,1,"<a href=\"Entities\/AccountingDocument.php.html#126\">App\\Modules\\Accounting\\Entities\\AccountingDocument::balanceAmount<\/a>"],[0,1,"<a href=\"Entities\/AccountingRecord.php.html#40\">App\\Modules\\Accounting\\Entities\\AccountingRecord::user<\/a>"],[0,1,"<a href=\"Entities\/AccountingRecord.php.html#45\">App\\Modules\\Accounting\\Entities\\AccountingRecord::document<\/a>"],[0,1,"<a href=\"Entities\/AccountingRecord.php.html#50\">App\\Modules\\Accounting\\Entities\\AccountingRecord::account<\/a>"],[0,1,"<a href=\"Entities\/AccountingRecord.php.html#55\">App\\Modules\\Accounting\\Entities\\AccountingRecord::entity<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/AccountingAccountController.php.html#14\">App\\Modules\\Accounting\\Http\\Controllers\\API\\V3\\Admin\\AccountingAccountController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/AccountingAccountController.php.html#46\">App\\Modules\\Accounting\\Http\\Controllers\\API\\V3\\Admin\\AccountingAccountController::store<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/AccountingAccountController.php.html#53\">App\\Modules\\Accounting\\Http\\Controllers\\API\\V3\\Admin\\AccountingAccountController::update<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/AccountingAccountController.php.html#60\">App\\Modules\\Accounting\\Http\\Controllers\\API\\V3\\Admin\\AccountingAccountController::delete<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/AccountingDocumentController.php.html#14\">App\\Modules\\Accounting\\Http\\Controllers\\API\\V3\\Admin\\AccountingDocumentController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/AccountingDocumentController.php.html#46\">App\\Modules\\Accounting\\Http\\Controllers\\API\\V3\\Admin\\AccountingDocumentController::store<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/AccountingDocumentController.php.html#53\">App\\Modules\\Accounting\\Http\\Controllers\\API\\V3\\Admin\\AccountingDocumentController::update<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/AccountingDocumentController.php.html#60\">App\\Modules\\Accounting\\Http\\Controllers\\API\\V3\\Admin\\AccountingDocumentController::delete<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/AccountingRecordController.php.html#14\">App\\Modules\\Accounting\\Http\\Controllers\\API\\V3\\Admin\\AccountingRecordController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/AccountingRecordController.php.html#46\">App\\Modules\\Accounting\\Http\\Controllers\\API\\V3\\Admin\\AccountingRecordController::store<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/AccountingRecordController.php.html#53\">App\\Modules\\Accounting\\Http\\Controllers\\API\\V3\\Admin\\AccountingRecordController::update<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/AccountingRecordController.php.html#60\">App\\Modules\\Accounting\\Http\\Controllers\\API\\V3\\Admin\\AccountingRecordController::delete<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/AccountingAccountController.php.html#14\">App\\Modules\\Accounting\\Http\\Controllers\\API\\V3\\Client\\AccountingAccountController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/AccountingAccountController.php.html#46\">App\\Modules\\Accounting\\Http\\Controllers\\API\\V3\\Client\\AccountingAccountController::store<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/AccountingAccountController.php.html#53\">App\\Modules\\Accounting\\Http\\Controllers\\API\\V3\\Client\\AccountingAccountController::update<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/AccountingAccountController.php.html#60\">App\\Modules\\Accounting\\Http\\Controllers\\API\\V3\\Client\\AccountingAccountController::delete<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/AccountingDocumentController.php.html#14\">App\\Modules\\Accounting\\Http\\Controllers\\API\\V3\\Client\\AccountingDocumentController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/AccountingDocumentController.php.html#46\">App\\Modules\\Accounting\\Http\\Controllers\\API\\V3\\Client\\AccountingDocumentController::store<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/AccountingDocumentController.php.html#53\">App\\Modules\\Accounting\\Http\\Controllers\\API\\V3\\Client\\AccountingDocumentController::update<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/AccountingDocumentController.php.html#60\">App\\Modules\\Accounting\\Http\\Controllers\\API\\V3\\Client\\AccountingDocumentController::delete<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/AccountingRecordController.php.html#14\">App\\Modules\\Accounting\\Http\\Controllers\\API\\V3\\Client\\AccountingRecordController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/AccountingRecordController.php.html#46\">App\\Modules\\Accounting\\Http\\Controllers\\API\\V3\\Client\\AccountingRecordController::store<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/AccountingRecordController.php.html#53\">App\\Modules\\Accounting\\Http\\Controllers\\API\\V3\\Client\\AccountingRecordController::update<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/AccountingRecordController.php.html#60\">App\\Modules\\Accounting\\Http\\Controllers\\API\\V3\\Client\\AccountingRecordController::delete<\/a>"],[0,1,"<a href=\"Http\/Controllers\/AccountController.php.html#37\">App\\Modules\\Accounting\\Http\\Controllers\\AccountController::list<\/a>"],[0,1,"<a href=\"Http\/Controllers\/AccountController.php.html#57\">App\\Modules\\Accounting\\Http\\Controllers\\AccountController::getForSelect<\/a>"],[0,1,"<a href=\"Http\/Controllers\/AccountController.php.html#86\">App\\Modules\\Accounting\\Http\\Controllers\\AccountController::createOrUpdate<\/a>"],[0,1,"<a href=\"Http\/Controllers\/AccountController.php.html#108\">App\\Modules\\Accounting\\Http\\Controllers\\AccountController::delete<\/a>"],[0,1,"<a href=\"Http\/Controllers\/AccountController.php.html#115\">App\\Modules\\Accounting\\Http\\Controllers\\AccountController::export<\/a>"],[0,5,"<a href=\"Http\/Controllers\/AccountController.php.html#124\">App\\Modules\\Accounting\\Http\\Controllers\\AccountController::import<\/a>"],[0,1,"<a href=\"Http\/Controllers\/DocumentController.php.html#35\">App\\Modules\\Accounting\\Http\\Controllers\\DocumentController::list<\/a>"],[0,1,"<a href=\"Http\/Controllers\/DocumentController.php.html#50\">App\\Modules\\Accounting\\Http\\Controllers\\DocumentController::getForSelect<\/a>"],[0,1,"<a href=\"Http\/Controllers\/DocumentController.php.html#77\">App\\Modules\\Accounting\\Http\\Controllers\\DocumentController::add<\/a>"],[0,1,"<a href=\"Http\/Controllers\/DocumentController.php.html#82\">App\\Modules\\Accounting\\Http\\Controllers\\DocumentController::edit<\/a>"],[0,4,"<a href=\"Http\/Controllers\/DocumentController.php.html#92\">App\\Modules\\Accounting\\Http\\Controllers\\DocumentController::createOrUpdate<\/a>"],[0,1,"<a href=\"Http\/Controllers\/DocumentController.php.html#137\">App\\Modules\\Accounting\\Http\\Controllers\\DocumentController::delete<\/a>"],[0,3,"<a href=\"Http\/Controllers\/DocumentController.php.html#144\">App\\Modules\\Accounting\\Http\\Controllers\\DocumentController::getRelatedEntities<\/a>"],[0,1,"<a href=\"Http\/Controllers\/DocumentController.php.html#159\">App\\Modules\\Accounting\\Http\\Controllers\\DocumentController::manualRegistration<\/a>"],[0,1,"<a href=\"Http\/Filters\/AccountFilter.php.html#11\">App\\Modules\\Accounting\\Http\\Filters\\AccountFilter::__construct<\/a>"],[0,1,"<a href=\"Http\/Filters\/AccountFilter.php.html#17\">App\\Modules\\Accounting\\Http\\Filters\\AccountFilter::search<\/a>"],[0,1,"<a href=\"Http\/Filters\/AccountFilter.php.html#28\">App\\Modules\\Accounting\\Http\\Filters\\AccountFilter::type<\/a>"],[0,1,"<a href=\"Http\/Filters\/AccountFilter.php.html#37\">App\\Modules\\Accounting\\Http\\Filters\\AccountFilter::bedOrBes<\/a>"],[0,1,"<a href=\"Http\/Filters\/DocumentFilter.php.html#11\">App\\Modules\\Accounting\\Http\\Filters\\DocumentFilter::__construct<\/a>"],[0,1,"<a href=\"Http\/Filters\/DocumentFilter.php.html#16\">App\\Modules\\Accounting\\Http\\Filters\\DocumentFilter::search<\/a>"],[0,1,"<a href=\"Http\/Filters\/DocumentFilter.php.html#30\">App\\Modules\\Accounting\\Http\\Filters\\DocumentFilter::type<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/AccountingAccountStoreRequest.php.html#9\">App\\Modules\\Accounting\\Http\\Requests\\V3\\Admin\\AccountingAccountStoreRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/AccountingAccountUpdateRequest.php.html#9\">App\\Modules\\Accounting\\Http\\Requests\\V3\\Admin\\AccountingAccountUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/AccountingDocumentStoreRequest.php.html#9\">App\\Modules\\Accounting\\Http\\Requests\\V3\\Admin\\AccountingDocumentStoreRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/AccountingDocumentUpdateRequest.php.html#9\">App\\Modules\\Accounting\\Http\\Requests\\V3\\Admin\\AccountingDocumentUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/AccountingRecordStoreRequest.php.html#9\">App\\Modules\\Accounting\\Http\\Requests\\V3\\Admin\\AccountingRecordStoreRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/AccountingRecordUpdateRequest.php.html#9\">App\\Modules\\Accounting\\Http\\Requests\\V3\\Admin\\AccountingRecordUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/AccountingAccountStoreRequest.php.html#9\">App\\Modules\\Accounting\\Http\\Requests\\V3\\Client\\AccountingAccountStoreRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/AccountingAccountUpdateRequest.php.html#9\">App\\Modules\\Accounting\\Http\\Requests\\V3\\Client\\AccountingAccountUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/AccountingDocumentStoreRequest.php.html#9\">App\\Modules\\Accounting\\Http\\Requests\\V3\\Client\\AccountingDocumentStoreRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/AccountingDocumentUpdateRequest.php.html#9\">App\\Modules\\Accounting\\Http\\Requests\\V3\\Client\\AccountingDocumentUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/AccountingRecordStoreRequest.php.html#9\">App\\Modules\\Accounting\\Http\\Requests\\V3\\Client\\AccountingRecordStoreRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/AccountingRecordUpdateRequest.php.html#9\">App\\Modules\\Accounting\\Http\\Requests\\V3\\Client\\AccountingRecordUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/AccountingAccountTransformer.php.html#46\">App\\Modules\\Accounting\\Http\\Transformers\\V3\\Admin\\AccountingAccountTransformer::includeCreator<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/AccountingAccountTransformer.php.html#53\">App\\Modules\\Accounting\\Http\\Transformers\\V3\\Admin\\AccountingAccountTransformer::includeParent<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/AccountingAccountTransformer.php.html#60\">App\\Modules\\Accounting\\Http\\Transformers\\V3\\Admin\\AccountingAccountTransformer::includeChildren<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/AccountingDocumentTransformer.php.html#48\">App\\Modules\\Accounting\\Http\\Transformers\\V3\\Admin\\AccountingDocumentTransformer::includePayment<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/AccountingDocumentTransformer.php.html#55\">App\\Modules\\Accounting\\Http\\Transformers\\V3\\Admin\\AccountingDocumentTransformer::includeParent<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/AccountingDocumentTransformer.php.html#62\">App\\Modules\\Accounting\\Http\\Transformers\\V3\\Admin\\AccountingDocumentTransformer::includeChildren<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/AccountingDocumentTransformer.php.html#69\">App\\Modules\\Accounting\\Http\\Transformers\\V3\\Admin\\AccountingDocumentTransformer::includeRecords<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/AccountingDocumentTransformer.php.html#76\">App\\Modules\\Accounting\\Http\\Transformers\\V3\\Admin\\AccountingDocumentTransformer::includeUser<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/AccountingDocumentTransformer.php.html#83\">App\\Modules\\Accounting\\Http\\Transformers\\V3\\Admin\\AccountingDocumentTransformer::includeCreator<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/AccountingDocumentTransformer.php.html#90\">App\\Modules\\Accounting\\Http\\Transformers\\V3\\Admin\\AccountingDocumentTransformer::includeEntity<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/AccountingRecordTransformer.php.html#46\">App\\Modules\\Accounting\\Http\\Transformers\\V3\\Admin\\AccountingRecordTransformer::includeUser<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/AccountingRecordTransformer.php.html#53\">App\\Modules\\Accounting\\Http\\Transformers\\V3\\Admin\\AccountingRecordTransformer::includeDocument<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/AccountingRecordTransformer.php.html#60\">App\\Modules\\Accounting\\Http\\Transformers\\V3\\Admin\\AccountingRecordTransformer::includeAccount<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/AccountingRecordTransformer.php.html#67\">App\\Modules\\Accounting\\Http\\Transformers\\V3\\Admin\\AccountingRecordTransformer::includeEntity<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/AccountingAccountTransformer.php.html#46\">App\\Modules\\Accounting\\Http\\Transformers\\V3\\Client\\AccountingAccountTransformer::includeCreator<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/AccountingAccountTransformer.php.html#53\">App\\Modules\\Accounting\\Http\\Transformers\\V3\\Client\\AccountingAccountTransformer::includeParent<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/AccountingAccountTransformer.php.html#60\">App\\Modules\\Accounting\\Http\\Transformers\\V3\\Client\\AccountingAccountTransformer::includeChildren<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/AccountingDocumentTransformer.php.html#48\">App\\Modules\\Accounting\\Http\\Transformers\\V3\\Client\\AccountingDocumentTransformer::includePayment<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/AccountingDocumentTransformer.php.html#55\">App\\Modules\\Accounting\\Http\\Transformers\\V3\\Client\\AccountingDocumentTransformer::includeParent<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/AccountingDocumentTransformer.php.html#62\">App\\Modules\\Accounting\\Http\\Transformers\\V3\\Client\\AccountingDocumentTransformer::includeChildren<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/AccountingDocumentTransformer.php.html#69\">App\\Modules\\Accounting\\Http\\Transformers\\V3\\Client\\AccountingDocumentTransformer::includeRecords<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/AccountingDocumentTransformer.php.html#76\">App\\Modules\\Accounting\\Http\\Transformers\\V3\\Client\\AccountingDocumentTransformer::includeUser<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/AccountingDocumentTransformer.php.html#83\">App\\Modules\\Accounting\\Http\\Transformers\\V3\\Client\\AccountingDocumentTransformer::includeCreator<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/AccountingDocumentTransformer.php.html#90\">App\\Modules\\Accounting\\Http\\Transformers\\V3\\Client\\AccountingDocumentTransformer::includeEntity<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/AccountingRecordTransformer.php.html#46\">App\\Modules\\Accounting\\Http\\Transformers\\V3\\Client\\AccountingRecordTransformer::includeUser<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/AccountingRecordTransformer.php.html#53\">App\\Modules\\Accounting\\Http\\Transformers\\V3\\Client\\AccountingRecordTransformer::includeDocument<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/AccountingRecordTransformer.php.html#60\">App\\Modules\\Accounting\\Http\\Transformers\\V3\\Client\\AccountingRecordTransformer::includeAccount<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/AccountingRecordTransformer.php.html#67\">App\\Modules\\Accounting\\Http\\Transformers\\V3\\Client\\AccountingRecordTransformer::includeEntity<\/a>"],[0,1,"<a href=\"Listeners\/DocumentRegistrarForLmsEnroll.php.html#44\">App\\Modules\\Accounting\\Listeners\\DocumentRegistrarForLmsEnroll::__construct<\/a>"],[0,2,"<a href=\"Listeners\/DocumentRegistrarForLmsEnroll.php.html#50\">App\\Modules\\Accounting\\Listeners\\DocumentRegistrarForLmsEnroll::handle<\/a>"],[0,3,"<a href=\"Listeners\/DocumentRegistrarForLmsEnroll.php.html#60\">App\\Modules\\Accounting\\Listeners\\DocumentRegistrarForLmsEnroll::issuePayDocument<\/a>"],[0,1,"<a href=\"Listeners\/DocumentRegistrarForLmsEnroll.php.html#85\">App\\Modules\\Accounting\\Listeners\\DocumentRegistrarForLmsEnroll::registerDocument<\/a>"],[0,1,"<a href=\"Listeners\/DocumentRegistrarForLmsEnroll.php.html#100\">App\\Modules\\Accounting\\Listeners\\DocumentRegistrarForLmsEnroll::getUserMorphClass<\/a>"],[0,1,"<a href=\"Listeners\/DocumentRegistrarForLmsEnroll.php.html#105\">App\\Modules\\Accounting\\Listeners\\DocumentRegistrarForLmsEnroll::getSuccessPayment<\/a>"],[0,1,"<a href=\"Listeners\/DocumentRegistrarForLmsEnroll.php.html#113\">App\\Modules\\Accounting\\Listeners\\DocumentRegistrarForLmsEnroll::getGateway<\/a>"],[0,1,"<a href=\"Listeners\/DocumentRegistrarForLmsEnroll.php.html#118\">App\\Modules\\Accounting\\Listeners\\DocumentRegistrarForLmsEnroll::getVerifiedAt<\/a>"],[0,1,"<a href=\"Listeners\/DocumentRegistrarForLmsEnroll.php.html#123\">App\\Modules\\Accounting\\Listeners\\DocumentRegistrarForLmsEnroll::getVat<\/a>"],[0,1,"<a href=\"Listeners\/DocumentRegistrarForLmsEnroll.php.html#128\">App\\Modules\\Accounting\\Listeners\\DocumentRegistrarForLmsEnroll::getAmountVat<\/a>"],[0,1,"<a href=\"Listeners\/DocumentRegistrarForLmsEnroll.php.html#133\">App\\Modules\\Accounting\\Listeners\\DocumentRegistrarForLmsEnroll::registrationPaymentGatewayDebtorRecord<\/a>"],[0,1,"<a href=\"Listeners\/DocumentRegistrarForLmsEnroll.php.html#152\">App\\Modules\\Accounting\\Listeners\\DocumentRegistrarForLmsEnroll::registrationUserCreditedRecord<\/a>"],[0,1,"<a href=\"Listeners\/DocumentRegistrarForLmsEnroll.php.html#171\">App\\Modules\\Accounting\\Listeners\\DocumentRegistrarForLmsEnroll::registrationUserDebtorRecord<\/a>"],[0,1,"<a href=\"Listeners\/DocumentRegistrarForLmsEnroll.php.html#190\">App\\Modules\\Accounting\\Listeners\\DocumentRegistrarForLmsEnroll::registrationLmsProductCreditedRecord<\/a>"],[0,1,"<a href=\"Listeners\/DocumentRegistrarForLmsEnroll.php.html#209\">App\\Modules\\Accounting\\Listeners\\DocumentRegistrarForLmsEnroll::registrationTaxCreditedRecord<\/a>"],[0,1,"<a href=\"Listeners\/DocumentRegistrarForLmsEnroll.php.html#226\">App\\Modules\\Accounting\\Listeners\\DocumentRegistrarForLmsEnroll::registrationGatewayCreditedRecord<\/a>"],[0,1,"<a href=\"Listeners\/DocumentRegistrarForLmsEnroll.php.html#245\">App\\Modules\\Accounting\\Listeners\\DocumentRegistrarForLmsEnroll::getTeachers<\/a>"],[0,1,"<a href=\"Listeners\/DocumentRegistrarForLmsEnroll.php.html#257\">App\\Modules\\Accounting\\Listeners\\DocumentRegistrarForLmsEnroll::getTeacherShare<\/a>"],[0,4,"<a href=\"Listeners\/DocumentRegistrarForLmsEnroll.php.html#262\">App\\Modules\\Accounting\\Listeners\\DocumentRegistrarForLmsEnroll::registrationTeacherRecords<\/a>"],[0,1,"<a href=\"Listeners\/DocumentRegistrarForLmsEnroll.php.html#281\">App\\Modules\\Accounting\\Listeners\\DocumentRegistrarForLmsEnroll::registrationTeacherShareDebitedRecord<\/a>"],[0,1,"<a href=\"Listeners\/DocumentRegistrarForLmsEnroll.php.html#301\">App\\Modules\\Accounting\\Listeners\\DocumentRegistrarForLmsEnroll::registrationTeacherShareCreditedRecord<\/a>"],[0,3,"<a href=\"Listeners\/RegisterAccountingDocument.php.html#38\">App\\Modules\\Accounting\\Listeners\\RegisterAccountingDocument::handle<\/a>"],[0,3,"<a href=\"Listeners\/RegisterAccountingDocument.php.html#66\">App\\Modules\\Accounting\\Listeners\\RegisterAccountingDocument::registerDocuments<\/a>"],[0,1,"<a href=\"Listeners\/RegisterAccountingDocumentForHlmsEnrollment.php.html#14\">App\\Modules\\Accounting\\Listeners\\RegisterAccountingDocumentForHlmsEnrollment::__construct<\/a>"],[0,1,"<a href=\"Listeners\/RegisterAccountingDocumentForHlmsEnrollment.php.html#18\">App\\Modules\\Accounting\\Listeners\\RegisterAccountingDocumentForHlmsEnrollment::handle<\/a>"],[0,1,"<a href=\"Listeners\/RegisterAccountingDocumentForHlmsEnrollment.php.html#22\">App\\Modules\\Accounting\\Listeners\\RegisterAccountingDocumentForHlmsEnrollment::issueDocument1<\/a>"],[0,1,"<a href=\"Listeners\/RegisterAccountingDocumentForShop.php.html#14\">App\\Modules\\Accounting\\Listeners\\RegisterAccountingDocumentForShop::__construct<\/a>"],[0,1,"<a href=\"Listeners\/RegisterAccountingDocumentForShop.php.html#18\">App\\Modules\\Accounting\\Listeners\\RegisterAccountingDocumentForShop::handle<\/a>"],[0,1,"<a href=\"Listeners\/RegisterAccountingDocumentForShop.php.html#22\">App\\Modules\\Accounting\\Listeners\\RegisterAccountingDocumentForShop::issueDocument1<\/a>"],[0,1,"<a href=\"Mappers\/DocumentMapper.php.html#27\">App\\Modules\\Accounting\\Mappers\\DocumentMapper::entityMap<\/a>"],[0,1,"<a href=\"Mappers\/DocumentMapper.php.html#47\">App\\Modules\\Accounting\\Mappers\\DocumentMapper::getPaymentPaid<\/a>"],[0,1,"<a href=\"Mappers\/DocumentMapper.php.html#55\">App\\Modules\\Accounting\\Mappers\\DocumentMapper::newDocId<\/a>"],[0,2,"<a href=\"Mappers\/RecordMapper.php.html#25\">App\\Modules\\Accounting\\Mappers\\RecordMapper::entityMap<\/a>"],[0,1,"<a href=\"Policies\/AccountPolicy.php.html#15\">App\\Modules\\Accounting\\Policies\\AccountPolicy::isOwner<\/a>"],[0,1,"<a href=\"Policies\/AccountPolicy.php.html#22\">App\\Modules\\Accounting\\Policies\\AccountPolicy::export<\/a>"],[0,1,"<a href=\"Policies\/AccountPolicy.php.html#28\">App\\Modules\\Accounting\\Policies\\AccountPolicy::import<\/a>"],[0,1,"<a href=\"Policies\/AccountPolicy.php.html#34\">App\\Modules\\Accounting\\Policies\\AccountPolicy::ordering<\/a>"],[0,1,"<a href=\"Policies\/DocumentPolicy.php.html#17\">App\\Modules\\Accounting\\Policies\\DocumentPolicy::isOwner<\/a>"],[0,3,"<a href=\"Policies\/DocumentPolicy.php.html#23\">App\\Modules\\Accounting\\Policies\\DocumentPolicy::manualRegistration<\/a>"],[100,1,"<a href=\"Providers\/AccountingPoliciesServiceProvider.php.html#18\">App\\Modules\\Accounting\\Providers\\AccountingPoliciesServiceProvider::boot<\/a>"],[100,1,"<a href=\"Providers\/AccountingRouteServiceProvider.php.html#10\">App\\Modules\\Accounting\\Providers\\AccountingRouteServiceProvider::boot<\/a>"],[100,1,"<a href=\"Providers\/AccountingRouteServiceProvider.php.html#15\">App\\Modules\\Accounting\\Providers\\AccountingRouteServiceProvider::map<\/a>"],[100,1,"<a href=\"Providers\/AccountingRouteServiceProvider.php.html#20\">App\\Modules\\Accounting\\Providers\\AccountingRouteServiceProvider::mapWebRoutes<\/a>"],[100,1,"<a href=\"Providers\/AccountingServiceProvider.php.html#11\">App\\Modules\\Accounting\\Providers\\AccountingServiceProvider::boot<\/a>"],[100,1,"<a href=\"Providers\/AccountingServiceProvider.php.html#22\">App\\Modules\\Accounting\\Providers\\AccountingServiceProvider::register<\/a>"],[0,1,"<a href=\"Repositories\/AccountingAccountRepository.php.html#18\">App\\Modules\\Accounting\\Repositories\\AccountingAccountRepository::model<\/a>"],[0,1,"<a href=\"Repositories\/AccountingDocumentRepository.php.html#17\">App\\Modules\\Accounting\\Repositories\\AccountingDocumentRepository::model<\/a>"],[0,1,"<a href=\"Repositories\/AccountingRecordRepository.php.html#18\">App\\Modules\\Accounting\\Repositories\\AccountingRecordRepository::model<\/a>"],[0,3,"<a href=\"Utilities\/UpdateColumnParentIdFromAccountTable.php.html#10\">App\\Modules\\Accounting\\Utilities\\UpdateColumnParentIdFromAccountTable::toNew<\/a>"],[0,3,"<a href=\"Utilities\/UpdateColumnParentIdFromAccountTable.php.html#23\">App\\Modules\\Accounting\\Utilities\\UpdateColumnParentIdFromAccountTable::toOld<\/a>"],[0,1,"<a href=\"Validators\/AccountImportValidator.php.html#9\">App\\Modules\\Accounting\\Validators\\AccountImportValidator::rules<\/a>"],[0,1,"<a href=\"Validators\/AccountValidator.php.html#13\">App\\Modules\\Accounting\\Validators\\AccountValidator::rules<\/a>"],[0,1,"<a href=\"Validators\/AccountValidator.php.html#32\">App\\Modules\\Accounting\\Validators\\AccountValidator::attributes<\/a>"],[0,1,"<a href=\"Validators\/DocumentValidator.php.html#10\">App\\Modules\\Accounting\\Validators\\DocumentValidator::rules<\/a>"],[0,1,"<a href=\"Validators\/DocumentValidator.php.html#30\">App\\Modules\\Accounting\\Validators\\DocumentValidator::attributes<\/a>"],[0,1,"<a href=\"Enums\/AccountRelatedEntity.php.html#24\">App\\Modules\\Accounting\\Enums\\AccountRelatedEntity::toPersian<\/a>"],[0,1,"<a href=\"Enums\/AccountRelatedEntity.php.html#39\">App\\Modules\\Accounting\\Enums\\AccountRelatedEntity::toTableName<\/a>"],[0,1,"<a href=\"Enums\/AccountRelatedEntity.php.html#51\">App\\Modules\\Accounting\\Enums\\AccountRelatedEntity::getRelatedEntities<\/a>"],[0,1,"<a href=\"Enums\/AccountRelatedEntity.php.html#106\">App\\Modules\\Accounting\\Enums\\AccountRelatedEntity::isUser<\/a>"],[0,1,"<a href=\"Enums\/AccountRelatedEntity.php.html#111\">App\\Modules\\Accounting\\Enums\\AccountRelatedEntity::isLmsProduct<\/a>"],[0,1,"<a href=\"Enums\/AccountRelatedEntity.php.html#116\">App\\Modules\\Accounting\\Enums\\AccountRelatedEntity::isShopProduct<\/a>"],[0,1,"<a href=\"Enums\/AccountRelatedEntity.php.html#121\">App\\Modules\\Accounting\\Enums\\AccountRelatedEntity::isEmployee<\/a>"],[0,1,"<a href=\"Enums\/AccountSide.php.html#10\">App\\Modules\\Accounting\\Enums\\AccountSide::toPersian<\/a>"],[0,1,"<a href=\"Enums\/AccountType.php.html#12\">App\\Modules\\Accounting\\Enums\\AccountType::toPersian<\/a>"],[0,1,"<a href=\"Enums\/AccountType.php.html#22\">App\\Modules\\Accounting\\Enums\\AccountType::getSubType<\/a>"],[0,1,"<a href=\"Enums\/AccountType.php.html#32\">App\\Modules\\Accounting\\Enums\\AccountType::isGroup<\/a>"],[0,1,"<a href=\"Enums\/AccountType.php.html#37\">App\\Modules\\Accounting\\Enums\\AccountType::isKol<\/a>"],[0,1,"<a href=\"Enums\/AccountType.php.html#42\">App\\Modules\\Accounting\\Enums\\AccountType::isMoein<\/a>"],[0,1,"<a href=\"Enums\/AccountType.php.html#47\">App\\Modules\\Accounting\\Enums\\AccountType::isTafsili<\/a>"],[0,1,"<a href=\"Enums\/DocumentType.php.html#10\">App\\Modules\\Accounting\\Enums\\DocumentType::isGeneral<\/a>"],[0,1,"<a href=\"Enums\/DocumentType.php.html#15\">App\\Modules\\Accounting\\Enums\\DocumentType::isSale<\/a>"],[0,1,"<a href=\"Enums\/DocumentType.php.html#20\">App\\Modules\\Accounting\\Enums\\DocumentType::toPersian<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>

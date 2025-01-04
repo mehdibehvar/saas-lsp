@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/app/Core/Quiz</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../../_css/bootstrap.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../_css/nv.d3.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../_css/style.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../../index.html">/var/www/app</a></li>
+         <li class="breadcrumb-item"><a href="../index.html">Core</a></li>
+         <li class="breadcrumb-item"><a href="index.html">Quiz</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Database/Factories/AnswerFactory.php.html#9">App\Core\Quiz\Database\Factories\AnswerFactory</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Database/Factories/AnswersheetFactory.php.html#10">App\Core\Quiz\Database\Factories\AnswersheetFactory</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Database/Factories/QuestionFactory.php.html#10">App\Core\Quiz\Database\Factories\QuestionFactory</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Database/Factories/QuizFactory.php.html#10">App\Core\Quiz\Database\Factories\QuizFactory</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Answer.php.html#42">App\Core\Quiz\Entities\Answer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/AnswerLog.php.html#31">App\Core\Quiz\Entities\AnswerLog</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Answersheet.php.html#52">App\Core\Quiz\Entities\Answersheet</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Quiz.php.html#43">App\Core\Quiz\Entities\Quiz</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Events/AnswersheetCorrected.php.html#22">App\Core\Quiz\Events\AnswersheetCorrected</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Exceptions/QuizExceptions.php.html#22">App\Core\Quiz\Exceptions\QuizExceptions</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/AnswerController.php.html#12">App\Core\Quiz\Http\Controllers\API\V3\Admin\AnswerController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/AnswersheetController.php.html#12">App\Core\Quiz\Http\Controllers\API\V3\Admin\AnswersheetController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/QuestionController.php.html#12">App\Core\Quiz\Http\Controllers\API\V3\Admin\QuestionController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/QuizController.php.html#12">App\Core\Quiz\Http\Controllers\API\V3\Admin\QuizController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/AnswerController.php.html#32">App\Core\Quiz\Http\Controllers\API\V3\Client\AnswerController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/AnswersheetController.php.html#29">App\Core\Quiz\Http\Controllers\API\V3\Client\AnswersheetController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/QuestionController.php.html#24">App\Core\Quiz\Http\Controllers\API\V3\Client\QuestionController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/QuizController.php.html#14">App\Core\Quiz\Http\Controllers\API\V3\Client\QuizController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/AnswerController.php.html#14">App\Core\Quiz\Http\Controllers\AnswerController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/AnswersheetController.php.html#17">App\Core\Quiz\Http\Controllers\AnswersheetController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/QuestionController.php.html#13">App\Core\Quiz\Http\Controllers\QuestionController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/QuizController.php.html#19">App\Core\Quiz\Http\Controllers\QuizController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/UserParticipateQuizController.php.html#17">App\Core\Quiz\Http\Controllers\UserParticipateQuizController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/AnswerFilter.php.html#11">App\Core\Quiz\Http\Filters\AnswerFilter</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/AnswersheetFilter.php.html#11">App\Core\Quiz\Http\Filters\AnswersheetFilter</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/QuestionFilter.php.html#10">App\Core\Quiz\Http\Filters\QuestionFilter</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/QuizFilter.php.html#11">App\Core\Quiz\Http\Filters\QuizFilter</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Middlewares/QuizAccessMiddleware.php.html#11">App\Core\Quiz\Http\Middlewares\QuizAccessMiddleware</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/AnswerStoreRequest.php.html#7">App\Core\Quiz\Http\Requests\V3\Admin\AnswerStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/AnswerUpdateRequest.php.html#7">App\Core\Quiz\Http\Requests\V3\Admin\AnswerUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/AnswersheetStoreRequest.php.html#7">App\Core\Quiz\Http\Requests\V3\Admin\AnswersheetStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/AnswersheetUpdateRequest.php.html#7">App\Core\Quiz\Http\Requests\V3\Admin\AnswersheetUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/QuestionStoreRequest.php.html#7">App\Core\Quiz\Http\Requests\V3\Admin\QuestionStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/QuestionUpdateRequest.php.html#7">App\Core\Quiz\Http\Requests\V3\Admin\QuestionUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/QuizStoreRequest.php.html#7">App\Core\Quiz\Http\Requests\V3\Admin\QuizStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/QuizUpdateRequest.php.html#7">App\Core\Quiz\Http\Requests\V3\Admin\QuizUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/AnswerStoreRequest.php.html#7">App\Core\Quiz\Http\Requests\V3\Client\AnswerStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/AnswersheetStoreRequest.php.html#7">App\Core\Quiz\Http\Requests\V3\Client\AnswersheetStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/AnswersheetListTransformer.php.html#7">App\Core\Quiz\Http\Transformers\AnswersheetListTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/AnswersheetShowTransformer.php.html#7">App\Core\Quiz\Http\Transformers\AnswersheetShowTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/QuizListTransformer.php.html#7">App\Core\Quiz\Http\Transformers\QuizListTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/QuizManagerTransformer.php.html#13">App\Core\Quiz\Http\Transformers\QuizManagerTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/AnswerTransformer.php.html#25">App\Core\Quiz\Http\Transformers\V3\Admin\AnswerTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/AnswersheetTransformer.php.html#13">App\Core\Quiz\Http\Transformers\V3\Admin\AnswersheetTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/QuestionTransformer.php.html#11">App\Core\Quiz\Http\Transformers\V3\Admin\QuestionTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/QuizTransformer.php.html#11">App\Core\Quiz\Http\Transformers\V3\Admin\QuizTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/AnswerTransformer.php.html#12">App\Core\Quiz\Http\Transformers\V3\Client\AnswerTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/AnswersheetTransformer.php.html#11">App\Core\Quiz\Http\Transformers\V3\Client\AnswersheetTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/QuestionTransformer.php.html#13">App\Core\Quiz\Http\Transformers\V3\Client\QuestionTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/QuizTransformer.php.html#14">App\Core\Quiz\Http\Transformers\V3\Client\QuizTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Jobs/CorrectAnswersheetJob.php.html#28">App\Core\Quiz\Jobs\CorrectAnswersheetJob</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/UpdateAnswersheet.php.html#7">App\Core\Quiz\Listeners\UpdateAnswersheet</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Observers/AnswerObserver.php.html#9">App\Core\Quiz\Observers\AnswerObserver</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Observers/AnswersheetObserver.php.html#24">App\Core\Quiz\Observers\AnswersheetObserver</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Observers/QuestionObserver.php.html#7">App\Core\Quiz\Observers\QuestionObserver</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/AnswerPolicy.php.html#10">App\Core\Quiz\Policies\AnswerPolicy</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/AnswersheetPolicy.php.html#10">App\Core\Quiz\Policies\AnswersheetPolicy</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/Policy.php.html#9">App\Core\Quiz\Policies\Policy</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/QuestionPolicy.php.html#11">App\Core\Quiz\Policies\QuestionPolicy</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/QuizPolicy.php.html#10">App\Core\Quiz\Policies\QuizPolicy</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/AnswerLogRepository.php.html#8">App\Core\Quiz\Repositories\AnswerLogRepository</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/AnswerRepository.php.html#8">App\Core\Quiz\Repositories\AnswerRepository</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/AnswersheetRepository.php.html#8">App\Core\Quiz\Repositories\AnswersheetRepository</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/QuestionRepository.php.html#8">App\Core\Quiz\Repositories\QuestionRepository</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/QuizRepository.php.html#8">App\Core\Quiz\Repositories\QuizRepository</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/AnswerService.php.html#10">App\Core\Quiz\Services\AnswerService</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/AnswersheetService.php.html#31">App\Core\Quiz\Services\AnswersheetService</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/CacheHandlers/QuestionCacheHandler.php.html#24">App\Core\Quiz\Services\CacheHandlers\QuestionCacheHandler</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/QuestionService.php.html#35">App\Core\Quiz\Services\QuestionService</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/QuizAccessService.php.html#9">App\Core\Quiz\Services\QuizAccessService</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/Types/DescriptiveAnswer.php.html#11">App\Core\Quiz\Services\Types\DescriptiveAnswer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/Types/FileAnswer.php.html#11">App\Core\Quiz\Services\Types\FileAnswer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/Types/LikertAnswer.php.html#9">App\Core\Quiz\Services\Types\LikertAnswer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/Types/MultiChoiceAnswer.php.html#9">App\Core\Quiz\Services\Types\MultiChoiceAnswer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/Types/RepositoryAnswer.php.html#9">App\Core\Quiz\Services\Types\RepositoryAnswer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/AnswerValidator.php.html#8">App\Core\Quiz\Validators\AnswerValidator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/AnswersheetValidator.php.html#7">App\Core\Quiz\Validators\AnswersheetValidator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/QuestionValidator.php.html#9">App\Core\Quiz\Validators\QuestionValidator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/QuizManagerValidator.php.html#9">App\Core\Quiz\Validators\QuizManagerValidator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/QuizValidator.php.html#8">App\Core\Quiz\Validators\QuizValidator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/UserParticipateQuizValidator.php.html#8">App\Core\Quiz\Validators\UserParticipateQuizValidator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="View/UserParticipateQuizForm.php.html#10">App\Core\Quiz\View\UserParticipateQuizForm</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/AnswerStatus.php.html#5">App\Core\Quiz\Enums\AnswerStatus</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/AnswersheetStatus.php.html#5">App\Core\Quiz\Enums\AnswersheetStatus</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/DifficultyLevel.php.html#5">App\Core\Quiz\Enums\DifficultyLevel</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/QuestionType.php.html#27">App\Core\Quiz\Enums\QuestionType</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/QuizType.php.html#5">App\Core\Quiz\Enums\QuizType</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Question.php.html#55">App\Core\Quiz\Entities\Question</a></td><td class="text-right">1%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Entities/Question.php.html#55">App\Core\Quiz\Entities\Question</a></td><td class="text-right">1648</td></tr>
+       <tr><td><a href="Services/QuestionService.php.html#35">App\Core\Quiz\Services\QuestionService</a></td><td class="text-right">702</td></tr>
+       <tr><td><a href="Services/AnswersheetService.php.html#31">App\Core\Quiz\Services\AnswersheetService</a></td><td class="text-right">420</td></tr>
+       <tr><td><a href="Entities/Answer.php.html#42">App\Core\Quiz\Entities\Answer</a></td><td class="text-right">380</td></tr>
+       <tr><td><a href="Validators/QuestionValidator.php.html#9">App\Core\Quiz\Validators\QuestionValidator</a></td><td class="text-right">272</td></tr>
+       <tr><td><a href="Policies/QuestionPolicy.php.html#11">App\Core\Quiz\Policies\QuestionPolicy</a></td><td class="text-right">210</td></tr>
+       <tr><td><a href="Entities/Answersheet.php.html#52">App\Core\Quiz\Entities\Answersheet</a></td><td class="text-right">156</td></tr>
+       <tr><td><a href="Policies/QuizPolicy.php.html#10">App\Core\Quiz\Policies\QuizPolicy</a></td><td class="text-right">132</td></tr>
+       <tr><td><a href="Entities/AnswerLog.php.html#31">App\Core\Quiz\Entities\AnswerLog</a></td><td class="text-right">90</td></tr>
+       <tr><td><a href="Http/Controllers/UserParticipateQuizController.php.html#17">App\Core\Quiz\Http\Controllers\UserParticipateQuizController</a></td><td class="text-right">90</td></tr>
+       <tr><td><a href="Http/Filters/AnswersheetFilter.php.html#11">App\Core\Quiz\Http\Filters\AnswersheetFilter</a></td><td class="text-right">90</td></tr>
+       <tr><td><a href="Policies/AnswersheetPolicy.php.html#10">App\Core\Quiz\Policies\AnswersheetPolicy</a></td><td class="text-right">90</td></tr>
+       <tr><td><a href="Http/Controllers/QuestionController.php.html#13">App\Core\Quiz\Http\Controllers\QuestionController</a></td><td class="text-right">72</td></tr>
+       <tr><td><a href="Http/Filters/QuizFilter.php.html#11">App\Core\Quiz\Http\Filters\QuizFilter</a></td><td class="text-right">72</td></tr>
+       <tr><td><a href="Services/Types/FileAnswer.php.html#11">App\Core\Quiz\Services\Types\FileAnswer</a></td><td class="text-right">72</td></tr>
+       <tr><td><a href="Policies/AnswerPolicy.php.html#10">App\Core\Quiz\Policies\AnswerPolicy</a></td><td class="text-right">56</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/QuizTransformer.php.html#14">App\Core\Quiz\Http\Transformers\V3\Client\QuizTransformer</a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="Services/Types/MultiChoiceAnswer.php.html#9">App\Core\Quiz\Services\Types\MultiChoiceAnswer</a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/AnswerController.php.html#32">App\Core\Quiz\Http\Controllers\API\V3\Client\AnswerController</a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Http/Controllers/AnswerController.php.html#14">App\Core\Quiz\Http\Controllers\AnswerController</a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Http/Controllers/AnswersheetController.php.html#17">App\Core\Quiz\Http\Controllers\AnswersheetController</a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Http/Controllers/QuizController.php.html#19">App\Core\Quiz\Http\Controllers\QuizController</a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Http/Transformers/QuizManagerTransformer.php.html#13">App\Core\Quiz\Http\Transformers\QuizManagerTransformer</a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/AnswersheetTransformer.php.html#11">App\Core\Quiz\Http\Transformers\V3\Client\AnswersheetTransformer</a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/QuestionTransformer.php.html#13">App\Core\Quiz\Http\Transformers\V3\Client\QuestionTransformer</a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Services/Types/DescriptiveAnswer.php.html#11">App\Core\Quiz\Services\Types\DescriptiveAnswer</a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Services/Types/LikertAnswer.php.html#9">App\Core\Quiz\Services\Types\LikertAnswer</a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Http/Filters/AnswerFilter.php.html#11">App\Core\Quiz\Http\Filters\AnswerFilter</a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Http/Middlewares/QuizAccessMiddleware.php.html#11">App\Core\Quiz\Http\Middlewares\QuizAccessMiddleware</a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Services/AnswerService.php.html#10">App\Core\Quiz\Services\AnswerService</a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Services/QuizAccessService.php.html#9">App\Core\Quiz\Services\QuizAccessService</a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Services/Types/RepositoryAnswer.php.html#9">App\Core\Quiz\Services\Types\RepositoryAnswer</a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Validators/UserParticipateQuizValidator.php.html#8">App\Core\Quiz\Validators\UserParticipateQuizValidator</a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/QuizController.php.html#14">App\Core\Quiz\Http\Controllers\API\V3\Client\QuizController</a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Http/Filters/QuestionFilter.php.html#10">App\Core\Quiz\Http\Filters\QuestionFilter</a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Http/Transformers/AnswersheetShowTransformer.php.html#7">App\Core\Quiz\Http\Transformers\AnswersheetShowTransformer</a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Observers/AnswersheetObserver.php.html#24">App\Core\Quiz\Observers\AnswersheetObserver</a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Policies/Policy.php.html#9">App\Core\Quiz\Policies\Policy</a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Http/Transformers/QuizListTransformer.php.html#7">App\Core\Quiz\Http\Transformers\QuizListTransformer</a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Listeners/UpdateAnswersheet.php.html#7">App\Core\Quiz\Listeners\UpdateAnswersheet</a></td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Database/Factories/AnswerFactory.php.html#13"><abbr title="App\Core\Quiz\Database\Factories\AnswerFactory::definition">definition</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Database/Factories/AnswersheetFactory.php.html#14"><abbr title="App\Core\Quiz\Database\Factories\AnswersheetFactory::definition">definition</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Database/Factories/QuestionFactory.php.html#14"><abbr title="App\Core\Quiz\Database\Factories\QuestionFactory::definition">definition</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Database/Factories/QuizFactory.php.html#14"><abbr title="App\Core\Quiz\Database\Factories\QuizFactory::definition">definition</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Answer.php.html#67"><abbr title="App\Core\Quiz\Entities\Answer::reactionOptions">reactionOptions</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Answer.php.html#81"><abbr title="App\Core\Quiz\Entities\Answer::newFactory">newFactory</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Answer.php.html#86"><abbr title="App\Core\Quiz\Entities\Answer::question">question</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Answer.php.html#91"><abbr title="App\Core\Quiz\Entities\Answer::user">user</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Answer.php.html#96"><abbr title="App\Core\Quiz\Entities\Answer::quiz">quiz</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Answer.php.html#101"><abbr title="App\Core\Quiz\Entities\Answer::answersheet">answersheet</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Answer.php.html#106"><abbr title="App\Core\Quiz\Entities\Answer::logs">logs</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Answer.php.html#111"><abbr title="App\Core\Quiz\Entities\Answer::showAnswer">showAnswer</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Answer.php.html#122"><abbr title="App\Core\Quiz\Entities\Answer::answer">answer</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Answer.php.html#138"><abbr title="App\Core\Quiz\Entities\Answer::correctedAnswer">correctedAnswer</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Answer.php.html#158"><abbr title="App\Core\Quiz\Entities\Answer::getOwnerId">getOwnerId</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/AnswerLog.php.html#46"><abbr title="App\Core\Quiz\Entities\AnswerLog::log">log</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/AnswerLog.php.html#58"><abbr title="App\Core\Quiz\Entities\AnswerLog::user">user</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/AnswerLog.php.html#63"><abbr title="App\Core\Quiz\Entities\AnswerLog::relatedAnswer">relatedAnswer</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/AnswerLog.php.html#68"><abbr title="App\Core\Quiz\Entities\AnswerLog::answer">answer</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/AnswerLog.php.html#84"><abbr title="App\Core\Quiz\Entities\AnswerLog::correctedAnswer">correctedAnswer</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Answersheet.php.html#78"><abbr title="App\Core\Quiz\Entities\Answersheet::newFactory">newFactory</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Answersheet.php.html#83"><abbr title="App\Core\Quiz\Entities\Answersheet::user">user</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Answersheet.php.html#88"><abbr title="App\Core\Quiz\Entities\Answersheet::corrector">corrector</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Answersheet.php.html#93"><abbr title="App\Core\Quiz\Entities\Answersheet::quiz">quiz</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Answersheet.php.html#98"><abbr title="App\Core\Quiz\Entities\Answersheet::answers">answers</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Answersheet.php.html#103"><abbr title="App\Core\Quiz\Entities\Answersheet::duration">duration</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Answersheet.php.html#122"><abbr title="App\Core\Quiz\Entities\Answersheet::note">note</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Answersheet.php.html#129"><abbr title="App\Core\Quiz\Entities\Answersheet::scopeGetWithRowNumber">scopeGetWithRowNumber</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Question.php.html#82"><abbr title="App\Core\Quiz\Entities\Question::getMultiChoiceDataChart">getMultiChoiceDataChart</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Question.php.html#114"><abbr title="App\Core\Quiz\Entities\Question::getLikertDataChart">getLikertDataChart</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Question.php.html#130"><abbr title="App\Core\Quiz\Entities\Question::correctOptions">correctOptions</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Question.php.html#146"><abbr title="App\Core\Quiz\Entities\Question::hasSeveralCorrectOptions">hasSeveralCorrectOptions</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Question.php.html#163"><abbr title="App\Core\Quiz\Entities\Question::isAnswerCorrect">isAnswerCorrect</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Question.php.html#190"><abbr title="App\Core\Quiz\Entities\Question::answers">answers</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Question.php.html#195"><abbr title="App\Core\Quiz\Entities\Question::currentUserAnswer">currentUserAnswer</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Question.php.html#200"><abbr title="App\Core\Quiz\Entities\Question::createdAtInPersian">createdAtInPersian</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Question.php.html#207"><abbr title="App\Core\Quiz\Entities\Question::questionShort">questionShort</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Question.php.html#214"><abbr title="App\Core\Quiz\Entities\Question::question">question</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Question.php.html#221"><abbr title="App\Core\Quiz\Entities\Question::answerDescription">answerDescription</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Question.php.html#228"><abbr title="App\Core\Quiz\Entities\Question::newFactory">newFactory</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Quiz.php.html#58"><abbr title="App\Core\Quiz\Entities\Quiz::newFactory">newFactory</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Quiz.php.html#63"><abbr title="App\Core\Quiz\Entities\Quiz::creator">creator</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Quiz.php.html#68"><abbr title="App\Core\Quiz\Entities\Quiz::productItem">productItem</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Quiz.php.html#73"><abbr title="App\Core\Quiz\Entities\Quiz::questions">questions</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Quiz.php.html#78"><abbr title="App\Core\Quiz\Entities\Quiz::answers">answers</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Quiz.php.html#83"><abbr title="App\Core\Quiz\Entities\Quiz::answersheets">answersheets</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Quiz.php.html#88"><abbr title="App\Core\Quiz\Entities\Quiz::currentUserAnswersheet">currentUserAnswersheet</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Quiz.php.html#95"><abbr title="App\Core\Quiz\Entities\Quiz::isUserParticipated">isUserParticipated</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Events/AnswersheetCorrected.php.html#24"><abbr title="App\Core\Quiz\Events\AnswersheetCorrected::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Exceptions/QuizExceptions.php.html#46"><abbr title="App\Core\Quiz\Exceptions\QuizExceptions::questionNotFound">questionNotFound</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Exceptions/QuizExceptions.php.html#51"><abbr title="App\Core\Quiz\Exceptions\QuizExceptions::invalidWordCount">invalidWordCount</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Exceptions/QuizExceptions.php.html#56"><abbr title="App\Core\Quiz\Exceptions\QuizExceptions::invalidRepositoryHost">invalidRepositoryHost</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Exceptions/QuizExceptions.php.html#61"><abbr title="App\Core\Quiz\Exceptions\QuizExceptions::invalidFileData">invalidFileData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Exceptions/QuizExceptions.php.html#66"><abbr title="App\Core\Quiz\Exceptions\QuizExceptions::invalidFileSize">invalidFileSize</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Exceptions/QuizExceptions.php.html#71"><abbr title="App\Core\Quiz\Exceptions\QuizExceptions::invalidFileType">invalidFileType</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Exceptions/QuizExceptions.php.html#76"><abbr title="App\Core\Quiz\Exceptions\QuizExceptions::invalidChoiceOption">invalidChoiceOption</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Exceptions/QuizExceptions.php.html#81"><abbr title="App\Core\Quiz\Exceptions\QuizExceptions::quizDurationIsPast">quizDurationIsPast</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Exceptions/QuizExceptions.php.html#86"><abbr title="App\Core\Quiz\Exceptions\QuizExceptions::invalidLikertRange">invalidLikertRange</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Exceptions/QuizExceptions.php.html#91"><abbr title="App\Core\Quiz\Exceptions\QuizExceptions::answersheetNotInProgress">answersheetNotInProgress</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Exceptions/QuizExceptions.php.html#96"><abbr title="App\Core\Quiz\Exceptions\QuizExceptions::quizAlreadyAnswered">quizAlreadyAnswered</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/AnswerController.php.html#14"><abbr title="App\Core\Quiz\Http\Controllers\API\V3\Admin\AnswerController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/AnswerController.php.html#46"><abbr title="App\Core\Quiz\Http\Controllers\API\V3\Admin\AnswerController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/AnswerController.php.html#53"><abbr title="App\Core\Quiz\Http\Controllers\API\V3\Admin\AnswerController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/AnswerController.php.html#60"><abbr title="App\Core\Quiz\Http\Controllers\API\V3\Admin\AnswerController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/AnswersheetController.php.html#14"><abbr title="App\Core\Quiz\Http\Controllers\API\V3\Admin\AnswersheetController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/AnswersheetController.php.html#46"><abbr title="App\Core\Quiz\Http\Controllers\API\V3\Admin\AnswersheetController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/AnswersheetController.php.html#53"><abbr title="App\Core\Quiz\Http\Controllers\API\V3\Admin\AnswersheetController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/AnswersheetController.php.html#60"><abbr title="App\Core\Quiz\Http\Controllers\API\V3\Admin\AnswersheetController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/QuestionController.php.html#14"><abbr title="App\Core\Quiz\Http\Controllers\API\V3\Admin\QuestionController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/QuestionController.php.html#46"><abbr title="App\Core\Quiz\Http\Controllers\API\V3\Admin\QuestionController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/QuestionController.php.html#53"><abbr title="App\Core\Quiz\Http\Controllers\API\V3\Admin\QuestionController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/QuestionController.php.html#60"><abbr title="App\Core\Quiz\Http\Controllers\API\V3\Admin\QuestionController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/QuizController.php.html#14"><abbr title="App\Core\Quiz\Http\Controllers\API\V3\Admin\QuizController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/QuizController.php.html#46"><abbr title="App\Core\Quiz\Http\Controllers\API\V3\Admin\QuizController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/QuizController.php.html#53"><abbr title="App\Core\Quiz\Http\Controllers\API\V3\Admin\QuizController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/QuizController.php.html#60"><abbr title="App\Core\Quiz\Http\Controllers\API\V3\Admin\QuizController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/AnswerController.php.html#34"><abbr title="App\Core\Quiz\Http\Controllers\API\V3\Client\AnswerController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/AnswerController.php.html#39"><abbr title="App\Core\Quiz\Http\Controllers\API\V3\Client\AnswerController::index">index</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/AnswerController.php.html#61"><abbr title="App\Core\Quiz\Http\Controllers\API\V3\Client\AnswerController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/AnswersheetController.php.html#31"><abbr title="App\Core\Quiz\Http\Controllers\API\V3\Client\AnswersheetController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/AnswersheetController.php.html#36"><abbr title="App\Core\Quiz\Http\Controllers\API\V3\Client\AnswersheetController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/AnswersheetController.php.html#43"><abbr title="App\Core\Quiz\Http\Controllers\API\V3\Client\AnswersheetController::show">show</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/QuestionController.php.html#26"><abbr title="App\Core\Quiz\Http\Controllers\API\V3\Client\QuestionController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/QuizController.php.html#16"><abbr title="App\Core\Quiz\Http\Controllers\API\V3\Client\QuizController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/QuizController.php.html#25"><abbr title="App\Core\Quiz\Http\Controllers\API\V3\Client\QuizController::show">show</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/AnswerController.php.html#16"><abbr title="App\Core\Quiz\Http\Controllers\AnswerController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/AnswerController.php.html#20"><abbr title="App\Core\Quiz\Http\Controllers\AnswerController::list">list</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/AnswerController.php.html#34"><abbr title="App\Core\Quiz\Http\Controllers\AnswerController::correction">correction</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/AnswerController.php.html#47"><abbr title="App\Core\Quiz\Http\Controllers\AnswerController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/AnswersheetController.php.html#19"><abbr title="App\Core\Quiz\Http\Controllers\AnswersheetController::list">list</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/AnswersheetController.php.html#48"><abbr title="App\Core\Quiz\Http\Controllers\AnswersheetController::show">show</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/AnswersheetController.php.html#70"><abbr title="App\Core\Quiz\Http\Controllers\AnswersheetController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/AnswersheetController.php.html#81"><abbr title="App\Core\Quiz\Http\Controllers\AnswersheetController::next">next</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/QuestionController.php.html#15"><abbr title="App\Core\Quiz\Http\Controllers\QuestionController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/QuestionController.php.html#22"><abbr title="App\Core\Quiz\Http\Controllers\QuestionController::getForSelect">getForSelect</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/QuestionController.php.html#38"><abbr title="App\Core\Quiz\Http\Controllers\QuestionController::createOrUpdate">createOrUpdate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/QuestionController.php.html#75"><abbr title="App\Core\Quiz\Http\Controllers\QuestionController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/QuizController.php.html#21"><abbr title="App\Core\Quiz\Http\Controllers\QuizController::list">list</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/QuizController.php.html#44"><abbr title="App\Core\Quiz\Http\Controllers\QuizController::manager">manager</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/QuizController.php.html#75"><abbr title="App\Core\Quiz\Http\Controllers\QuizController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/UserParticipateQuizController.php.html#19"><abbr title="App\Core\Quiz\Http\Controllers\UserParticipateQuizController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/UserParticipateQuizController.php.html#67"><abbr title="App\Core\Quiz\Http\Controllers\UserParticipateQuizController::getAnswerStatus">getAnswerStatus</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/AnswerFilter.php.html#13"><abbr title="App\Core\Quiz\Http\Filters\AnswerFilter::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/AnswerFilter.php.html#18"><abbr title="App\Core\Quiz\Http\Filters\AnswerFilter::quizType">quizType</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/AnswerFilter.php.html#27"><abbr title="App\Core\Quiz\Http\Filters\AnswerFilter::accessMine">accessMine</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/AnswersheetFilter.php.html#13"><abbr title="App\Core\Quiz\Http\Filters\AnswersheetFilter::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/AnswersheetFilter.php.html#18"><abbr title="App\Core\Quiz\Http\Filters\AnswersheetFilter::quizId">quizId</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/AnswersheetFilter.php.html#27"><abbr title="App\Core\Quiz\Http\Filters\AnswersheetFilter::userId">userId</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/AnswersheetFilter.php.html#36"><abbr title="App\Core\Quiz\Http\Filters\AnswersheetFilter::product">product</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/AnswersheetFilter.php.html#51"><abbr title="App\Core\Quiz\Http\Filters\AnswersheetFilter::productItem">productItem</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/AnswersheetFilter.php.html#58"><abbr title="App\Core\Quiz\Http\Filters\AnswersheetFilter::orderByFieldValue">orderByFieldValue</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/AnswersheetFilter.php.html#67"><abbr title="App\Core\Quiz\Http\Filters\AnswersheetFilter::accessMine">accessMine</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/QuestionFilter.php.html#12"><abbr title="App\Core\Quiz\Http\Filters\QuestionFilter::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/QuestionFilter.php.html#17"><abbr title="App\Core\Quiz\Http\Filters\QuestionFilter::accessMine">accessMine</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/QuizFilter.php.html#13"><abbr title="App\Core\Quiz\Http\Filters\QuizFilter::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/QuizFilter.php.html#18"><abbr title="App\Core\Quiz\Http\Filters\QuizFilter::search">search</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/QuizFilter.php.html#27"><abbr title="App\Core\Quiz\Http\Filters\QuizFilter::type">type</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/QuizFilter.php.html#36"><abbr title="App\Core\Quiz\Http\Filters\QuizFilter::product">product</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/QuizFilter.php.html#50"><abbr title="App\Core\Quiz\Http\Filters\QuizFilter::withSum">withSum</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Filters/QuizFilter.php.html#57"><abbr title="App\Core\Quiz\Http\Filters\QuizFilter::accessMine">accessMine</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Middlewares/QuizAccessMiddleware.php.html#13"><abbr title="App\Core\Quiz\Http\Middlewares\QuizAccessMiddleware::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Middlewares/QuizAccessMiddleware.php.html#19"><abbr title="App\Core\Quiz\Http\Middlewares\QuizAccessMiddleware::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/AnswerStoreRequest.php.html#9"><abbr title="App\Core\Quiz\Http\Requests\V3\Admin\AnswerStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/AnswerUpdateRequest.php.html#9"><abbr title="App\Core\Quiz\Http\Requests\V3\Admin\AnswerUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/AnswersheetStoreRequest.php.html#9"><abbr title="App\Core\Quiz\Http\Requests\V3\Admin\AnswersheetStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/AnswersheetUpdateRequest.php.html#9"><abbr title="App\Core\Quiz\Http\Requests\V3\Admin\AnswersheetUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/QuestionStoreRequest.php.html#9"><abbr title="App\Core\Quiz\Http\Requests\V3\Admin\QuestionStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/QuestionUpdateRequest.php.html#9"><abbr title="App\Core\Quiz\Http\Requests\V3\Admin\QuestionUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/QuizStoreRequest.php.html#9"><abbr title="App\Core\Quiz\Http\Requests\V3\Admin\QuizStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/QuizUpdateRequest.php.html#9"><abbr title="App\Core\Quiz\Http\Requests\V3\Admin\QuizUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/AnswerStoreRequest.php.html#9"><abbr title="App\Core\Quiz\Http\Requests\V3\Client\AnswerStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/AnswersheetStoreRequest.php.html#9"><abbr title="App\Core\Quiz\Http\Requests\V3\Client\AnswersheetStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/AnswersheetListTransformer.php.html#9"><abbr title="App\Core\Quiz\Http\Transformers\AnswersheetListTransformer::transform">transform</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/AnswersheetShowTransformer.php.html#9"><abbr title="App\Core\Quiz\Http\Transformers\AnswersheetShowTransformer::transform">transform</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/AnswersheetShowTransformer.php.html#25"><abbr title="App\Core\Quiz\Http\Transformers\AnswersheetShowTransformer::getQuestions">getQuestions</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/QuizListTransformer.php.html#9"><abbr title="App\Core\Quiz\Http\Transformers\QuizListTransformer::transform">transform</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/QuizManagerTransformer.php.html#15"><abbr title="App\Core\Quiz\Http\Transformers\QuizManagerTransformer::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/QuizManagerTransformer.php.html#20"><abbr title="App\Core\Quiz\Http\Transformers\QuizManagerTransformer::transform">transform</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/QuizManagerTransformer.php.html#33"><abbr title="App\Core\Quiz\Http\Transformers\QuizManagerTransformer::getMedia">getMedia</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/QuizManagerTransformer.php.html#43"><abbr title="App\Core\Quiz\Http\Transformers\QuizManagerTransformer::getQuestionTypeItem">getQuestionTypeItem</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/AnswerTransformer.php.html#35"><abbr title="App\Core\Quiz\Http\Transformers\V3\Admin\AnswerTransformer::includeQuestion">includeQuestion</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/AnswerTransformer.php.html#42"><abbr title="App\Core\Quiz\Http\Transformers\V3\Admin\AnswerTransformer::includeUser">includeUser</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/AnswerTransformer.php.html#49"><abbr title="App\Core\Quiz\Http\Transformers\V3\Admin\AnswerTransformer::includeQuiz">includeQuiz</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/AnswerTransformer.php.html#56"><abbr title="App\Core\Quiz\Http\Transformers\V3\Admin\AnswerTransformer::includeAnswersheet">includeAnswersheet</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/AnswersheetTransformer.php.html#49"><abbr title="App\Core\Quiz\Http\Transformers\V3\Admin\AnswersheetTransformer::includeUser">includeUser</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/AnswersheetTransformer.php.html#61"><abbr title="App\Core\Quiz\Http\Transformers\V3\Admin\AnswersheetTransformer::includeQuiz">includeQuiz</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/QuestionTransformer.php.html#46"><abbr title="App\Core\Quiz\Http\Transformers\V3\Admin\QuestionTransformer::includeQuiz">includeQuiz</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/QuestionTransformer.php.html#53"><abbr title="App\Core\Quiz\Http\Transformers\V3\Admin\QuestionTransformer::includeAnswers">includeAnswers</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/QuestionTransformer.php.html#60"><abbr title="App\Core\Quiz\Http\Transformers\V3\Admin\QuestionTransformer::includeMedia">includeMedia</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/QuizTransformer.php.html#53"><abbr title="App\Core\Quiz\Http\Transformers\V3\Admin\QuizTransformer::includeCreator">includeCreator</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/QuizTransformer.php.html#60"><abbr title="App\Core\Quiz\Http\Transformers\V3\Admin\QuizTransformer::includeProductItem">includeProductItem</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/QuizTransformer.php.html#67"><abbr title="App\Core\Quiz\Http\Transformers\V3\Admin\QuizTransformer::includeQuestions">includeQuestions</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/QuizTransformer.php.html#74"><abbr title="App\Core\Quiz\Http\Transformers\V3\Admin\QuizTransformer::includeAnswersheets">includeAnswersheets</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/AnswerTransformer.php.html#27"><abbr title="App\Core\Quiz\Http\Transformers\V3\Client\AnswerTransformer::includeQuestion">includeQuestion</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/AnswerTransformer.php.html#34"><abbr title="App\Core\Quiz\Http\Transformers\V3\Client\AnswerTransformer::includeUser">includeUser</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/AnswerTransformer.php.html#41"><abbr title="App\Core\Quiz\Http\Transformers\V3\Client\AnswerTransformer::includeQuiz">includeQuiz</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/AnswerTransformer.php.html#48"><abbr title="App\Core\Quiz\Http\Transformers\V3\Client\AnswerTransformer::includeAnswersheet">includeAnswersheet</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/AnswerTransformer.php.html#55"><abbr title="App\Core\Quiz\Http\Transformers\V3\Client\AnswerTransformer::includeLogs">includeLogs</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/AnswerTransformer.php.html#62"><abbr title="App\Core\Quiz\Http\Transformers\V3\Client\AnswerTransformer::includeReactions">includeReactions</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/AnswerTransformer.php.html#69"><abbr title="App\Core\Quiz\Http\Transformers\V3\Client\AnswerTransformer::addReacted">addReacted</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/AnswersheetTransformer.php.html#20"><abbr title="App\Core\Quiz\Http\Transformers\V3\Client\AnswersheetTransformer::includeUser">includeUser</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/AnswersheetTransformer.php.html#27"><abbr title="App\Core\Quiz\Http\Transformers\V3\Client\AnswersheetTransformer::includeCorrector">includeCorrector</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/AnswersheetTransformer.php.html#38"><abbr title="App\Core\Quiz\Http\Transformers\V3\Client\AnswersheetTransformer::includeQuiz">includeQuiz</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/AnswersheetTransformer.php.html#45"><abbr title="App\Core\Quiz\Http\Transformers\V3\Client\AnswersheetTransformer::includeAnswers">includeAnswers</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/QuestionTransformer.php.html#26"><abbr title="App\Core\Quiz\Http\Transformers\V3\Client\QuestionTransformer::includeQuiz">includeQuiz</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/QuestionTransformer.php.html#33"><abbr title="App\Core\Quiz\Http\Transformers\V3\Client\QuestionTransformer::includeAnswers">includeAnswers</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/QuestionTransformer.php.html#40"><abbr title="App\Core\Quiz\Http\Transformers\V3\Client\QuestionTransformer::includeCurrentUserAnswer">includeCurrentUserAnswer</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/QuestionTransformer.php.html#50"><abbr title="App\Core\Quiz\Http\Transformers\V3\Client\QuestionTransformer::includeMedia">includeMedia</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/QuizTransformer.php.html#28"><abbr title="App\Core\Quiz\Http\Transformers\V3\Client\QuizTransformer::includeCreator">includeCreator</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/QuizTransformer.php.html#35"><abbr title="App\Core\Quiz\Http\Transformers\V3\Client\QuizTransformer::includeProductItem">includeProductItem</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/QuizTransformer.php.html#42"><abbr title="App\Core\Quiz\Http\Transformers\V3\Client\QuizTransformer::includeQuestions">includeQuestions</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/QuizTransformer.php.html#49"><abbr title="App\Core\Quiz\Http\Transformers\V3\Client\QuizTransformer::includeAnswersheets">includeAnswersheets</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/QuizTransformer.php.html#56"><abbr title="App\Core\Quiz\Http\Transformers\V3\Client\QuizTransformer::includeCurrentUserAnswersheet">includeCurrentUserAnswersheet</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Jobs/CorrectAnswersheetJob.php.html#35"><abbr title="App\Core\Quiz\Jobs\CorrectAnswersheetJob::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Jobs/CorrectAnswersheetJob.php.html#41"><abbr title="App\Core\Quiz\Jobs\CorrectAnswersheetJob::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Listeners/UpdateAnswersheet.php.html#9"><abbr title="App\Core\Quiz\Listeners\UpdateAnswersheet::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Observers/AnswerObserver.php.html#11"><abbr title="App\Core\Quiz\Observers\AnswerObserver::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Observers/AnswerObserver.php.html#15"><abbr title="App\Core\Quiz\Observers\AnswerObserver::saved">saved</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Observers/AnswersheetObserver.php.html#26"><abbr title="App\Core\Quiz\Observers\AnswersheetObserver::created">created</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Observers/QuestionObserver.php.html#9"><abbr title="App\Core\Quiz\Observers\QuestionObserver::saved">saved</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/AnswerPolicy.php.html#12"><abbr title="App\Core\Quiz\Policies\AnswerPolicy::viewAny">viewAny</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/AnswerPolicy.php.html#21"><abbr title="App\Core\Quiz\Policies\AnswerPolicy::correction">correction</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/AnswerPolicy.php.html#37"><abbr title="App\Core\Quiz\Policies\AnswerPolicy::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/AnswersheetPolicy.php.html#12"><abbr title="App\Core\Quiz\Policies\AnswersheetPolicy::viewAny">viewAny</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/AnswersheetPolicy.php.html#21"><abbr title="App\Core\Quiz\Policies\AnswersheetPolicy::view">view</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/AnswersheetPolicy.php.html#39"><abbr title="App\Core\Quiz\Policies\AnswersheetPolicy::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/Policy.php.html#15"><abbr title="App\Core\Quiz\Policies\Policy::hasAccessByRole">hasAccessByRole</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/Policy.php.html#20"><abbr title="App\Core\Quiz\Policies\Policy::hasAccessByFaculty">hasAccessByFaculty</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/QuestionPolicy.php.html#13"><abbr title="App\Core\Quiz\Policies\QuestionPolicy::viewAny">viewAny</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/QuestionPolicy.php.html#22"><abbr title="App\Core\Quiz\Policies\QuestionPolicy::create">create</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/QuestionPolicy.php.html#38"><abbr title="App\Core\Quiz\Policies\QuestionPolicy::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/QuestionPolicy.php.html#54"><abbr title="App\Core\Quiz\Policies\QuestionPolicy::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/QuizPolicy.php.html#12"><abbr title="App\Core\Quiz\Policies\QuizPolicy::viewAny">viewAny</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/QuizPolicy.php.html#21"><abbr title="App\Core\Quiz\Policies\QuizPolicy::manage">manage</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/QuizPolicy.php.html#33"><abbr title="App\Core\Quiz\Policies\QuizPolicy::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/QuizPolicy.php.html#49"><abbr title="App\Core\Quiz\Policies\QuizPolicy::participate">participate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/AnswerLogRepository.php.html#18"><abbr title="App\Core\Quiz\Repositories\AnswerLogRepository::model">model</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/AnswerRepository.php.html#20"><abbr title="App\Core\Quiz\Repositories\AnswerRepository::model">model</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/AnswersheetRepository.php.html#19"><abbr title="App\Core\Quiz\Repositories\AnswersheetRepository::model">model</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/QuestionRepository.php.html#18"><abbr title="App\Core\Quiz\Repositories\QuestionRepository::model">model</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/QuizRepository.php.html#20"><abbr title="App\Core\Quiz\Repositories\QuizRepository::model">model</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/AnswerService.php.html#12"><abbr title="App\Core\Quiz\Services\AnswerService::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/AnswerService.php.html#16"><abbr title="App\Core\Quiz\Services\AnswerService::correction">correction</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/AnswersheetService.php.html#33"><abbr title="App\Core\Quiz\Services\AnswersheetService::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/AnswersheetService.php.html#38"><abbr title="App\Core\Quiz\Services\AnswersheetService::startAnswersheet">startAnswersheet</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/AnswersheetService.php.html#62"><abbr title="App\Core\Quiz\Services\AnswersheetService::endAnswersheet">endAnswersheet</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/AnswersheetService.php.html#83"><abbr title="App\Core\Quiz\Services\AnswersheetService::correction">correction</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/AnswersheetService.php.html#111"><abbr title="App\Core\Quiz\Services\AnswersheetService::getStatus">getStatus</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/CacheHandlers/QuestionCacheHandler.php.html#26"><abbr title="App\Core\Quiz\Services\CacheHandlers\QuestionCacheHandler::getHostModelID">getHostModelID</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/CacheHandlers/QuestionCacheHandler.php.html#36"><abbr title="App\Core\Quiz\Services\CacheHandlers\QuestionCacheHandler::answerCount">answerCount</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/QuestionService.php.html#37"><abbr title="App\Core\Quiz\Services\QuestionService::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/QuestionService.php.html#44"><abbr title="App\Core\Quiz\Services\QuestionService::answer">answer</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/QuestionService.php.html#81"><abbr title="App\Core\Quiz\Services\QuestionService::checkEndDurationTime">checkEndDurationTime</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/QuestionService.php.html#94"><abbr title="App\Core\Quiz\Services\QuestionService::checkAlreadyAnswer">checkAlreadyAnswer</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/QuestionService.php.html#104"><abbr title="App\Core\Quiz\Services\QuestionService::submitAnswer">submitAnswer</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/QuestionService.php.html#128"><abbr title="App\Core\Quiz\Services\QuestionService::getAnswerStatus">getAnswerStatus</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/QuestionService.php.html#142"><abbr title="App\Core\Quiz\Services\QuestionService::isAnswerCorrect">isAnswerCorrect</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/QuestionService.php.html#151"><abbr title="App\Core\Quiz\Services\QuestionService::getCorrectedAnswer">getCorrectedAnswer</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/QuestionService.php.html#166"><abbr title="App\Core\Quiz\Services\QuestionService::getPoint">getPoint</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/QuestionService.php.html#175"><abbr title="App\Core\Quiz\Services\QuestionService::checkFinishAnswering">checkFinishAnswering</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/QuizAccessService.php.html#11"><abbr title="App\Core\Quiz\Services\QuizAccessService::access">access</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/Types/DescriptiveAnswer.php.html#13"><abbr title="App\Core\Quiz\Services\Types\DescriptiveAnswer::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/Types/DescriptiveAnswer.php.html#18"><abbr title="App\Core\Quiz\Services\Types\DescriptiveAnswer::validate">validate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/Types/DescriptiveAnswer.php.html#34"><abbr title="App\Core\Quiz\Services\Types\DescriptiveAnswer::normalizeAnswer">normalizeAnswer</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/Types/DescriptiveAnswer.php.html#39"><abbr title="App\Core\Quiz\Services\Types\DescriptiveAnswer::action">action</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/Types/FileAnswer.php.html#15"><abbr title="App\Core\Quiz\Services\Types\FileAnswer::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/Types/FileAnswer.php.html#20"><abbr title="App\Core\Quiz\Services\Types\FileAnswer::validate">validate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/Types/FileAnswer.php.html#45"><abbr title="App\Core\Quiz\Services\Types\FileAnswer::normalizeAnswer">normalizeAnswer</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/Types/FileAnswer.php.html#50"><abbr title="App\Core\Quiz\Services\Types\FileAnswer::action">action</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/Types/LikertAnswer.php.html#11"><abbr title="App\Core\Quiz\Services\Types\LikertAnswer::validate">validate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/Types/LikertAnswer.php.html#22"><abbr title="App\Core\Quiz\Services\Types\LikertAnswer::normalizeAnswer">normalizeAnswer</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/Types/LikertAnswer.php.html#27"><abbr title="App\Core\Quiz\Services\Types\LikertAnswer::action">action</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/Types/MultiChoiceAnswer.php.html#11"><abbr title="App\Core\Quiz\Services\Types\MultiChoiceAnswer::validate">validate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/Types/MultiChoiceAnswer.php.html#22"><abbr title="App\Core\Quiz\Services\Types\MultiChoiceAnswer::normalizeAnswer">normalizeAnswer</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/Types/MultiChoiceAnswer.php.html#31"><abbr title="App\Core\Quiz\Services\Types\MultiChoiceAnswer::action">action</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/Types/RepositoryAnswer.php.html#11"><abbr title="App\Core\Quiz\Services\Types\RepositoryAnswer::validate">validate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/Types/RepositoryAnswer.php.html#20"><abbr title="App\Core\Quiz\Services\Types\RepositoryAnswer::normalizeAnswer">normalizeAnswer</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/Types/RepositoryAnswer.php.html#25"><abbr title="App\Core\Quiz\Services\Types\RepositoryAnswer::action">action</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/AnswerValidator.php.html#10"><abbr title="App\Core\Quiz\Validators\AnswerValidator::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/AnswerValidator.php.html#21"><abbr title="App\Core\Quiz\Validators\AnswerValidator::attributes">attributes</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/AnswersheetValidator.php.html#9"><abbr title="App\Core\Quiz\Validators\AnswersheetValidator::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/QuestionValidator.php.html#11"><abbr title="App\Core\Quiz\Validators\QuestionValidator::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/QuestionValidator.php.html#41"><abbr title="App\Core\Quiz\Validators\QuestionValidator::attributes">attributes</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/QuestionValidator.php.html#57"><abbr title="App\Core\Quiz\Validators\QuestionValidator::messages">messages</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/QuestionValidator.php.html#64"><abbr title="App\Core\Quiz\Validators\QuestionValidator::hasCustomError">hasCustomError</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/QuizManagerValidator.php.html#11"><abbr title="App\Core\Quiz\Validators\QuizManagerValidator::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/QuizValidator.php.html#10"><abbr title="App\Core\Quiz\Validators\QuizValidator::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/QuizValidator.php.html#21"><abbr title="App\Core\Quiz\Validators\QuizValidator::attributes">attributes</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/UserParticipateQuizValidator.php.html#10"><abbr title="App\Core\Quiz\Validators\UserParticipateQuizValidator::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/UserParticipateQuizValidator.php.html#17"><abbr title="App\Core\Quiz\Validators\UserParticipateQuizValidator::hasCustomError">hasCustomError</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="View/UserParticipateQuizForm.php.html#12"><abbr title="App\Core\Quiz\View\UserParticipateQuizForm::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="View/UserParticipateQuizForm.php.html#16"><abbr title="App\Core\Quiz\View\UserParticipateQuizForm::render">render</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/AnswerStatus.php.html#14"><abbr title="App\Core\Quiz\Enums\AnswerStatus::toPersian">toPersian</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/AnswerStatus.php.html#25"><abbr title="App\Core\Quiz\Enums\AnswerStatus::toClass">toClass</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/AnswerStatus.php.html#36"><abbr title="App\Core\Quiz\Enums\AnswerStatus::isPending">isPending</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/AnswerStatus.php.html#40"><abbr title="App\Core\Quiz\Enums\AnswerStatus::isCorrect">isCorrect</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/AnswerStatus.php.html#44"><abbr title="App\Core\Quiz\Enums\AnswerStatus::isIncorrect">isIncorrect</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/AnswersheetStatus.php.html#14"><abbr title="App\Core\Quiz\Enums\AnswersheetStatus::toPersian">toPersian</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/AnswersheetStatus.php.html#26"><abbr title="App\Core\Quiz\Enums\AnswersheetStatus::toClass">toClass</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/DifficultyLevel.php.html#12"><abbr title="App\Core\Quiz\Enums\DifficultyLevel::toPersian">toPersian</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/QuestionType.php.html#35"><abbr title="App\Core\Quiz\Enums\QuestionType::items">items</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/QuestionType.php.html#44"><abbr title="App\Core\Quiz\Enums\QuestionType::needToBeCorrection">needToBeCorrection</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/QuestionType.php.html#49"><abbr title="App\Core\Quiz\Enums\QuestionType::isMultiChoice">isMultiChoice</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/QuestionType.php.html#54"><abbr title="App\Core\Quiz\Enums\QuestionType::isDescriptive">isDescriptive</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/QuestionType.php.html#59"><abbr title="App\Core\Quiz\Enums\QuestionType::isLikert">isLikert</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/QuestionType.php.html#64"><abbr title="App\Core\Quiz\Enums\QuestionType::isRepository">isRepository</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/QuestionType.php.html#69"><abbr title="App\Core\Quiz\Enums\QuestionType::isFile">isFile</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/QuestionType.php.html#74"><abbr title="App\Core\Quiz\Enums\QuestionType::toPersian">toPersian</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/QuestionType.php.html#85"><abbr title="App\Core\Quiz\Enums\QuestionType::toIcon">toIcon</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/QuestionType.php.html#96"><abbr title="App\Core\Quiz\Enums\QuestionType::getAnswerStrategy">getAnswerStrategy</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Enums/QuizType.php.html#11"><abbr title="App\Core\Quiz\Enums\QuizType::toPersian">toPersian</abbr></a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Validators/QuestionValidator.php.html#64"><abbr title="App\Core\Quiz\Validators\QuestionValidator::hasCustomError">hasCustomError</abbr></a></td><td class="text-right">132</td></tr>
+       <tr><td><a href="Entities/Question.php.html#82"><abbr title="App\Core\Quiz\Entities\Question::getMultiChoiceDataChart">getMultiChoiceDataChart</abbr></a></td><td class="text-right">72</td></tr>
+       <tr><td><a href="Entities/Question.php.html#163"><abbr title="App\Core\Quiz\Entities\Question::isAnswerCorrect">isAnswerCorrect</abbr></a></td><td class="text-right">72</td></tr>
+       <tr><td><a href="Entities/Question.php.html#146"><abbr title="App\Core\Quiz\Entities\Question::hasSeveralCorrectOptions">hasSeveralCorrectOptions</abbr></a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="Services/AnswersheetService.php.html#83"><abbr title="App\Core\Quiz\Services\AnswersheetService::correction">correction</abbr></a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="Entities/Question.php.html#130"><abbr title="App\Core\Quiz\Entities\Question::correctOptions">correctOptions</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Http/Controllers/QuestionController.php.html#38"><abbr title="App\Core\Quiz\Http\Controllers\QuestionController::createOrUpdate">createOrUpdate</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Http/Controllers/UserParticipateQuizController.php.html#67"><abbr title="App\Core\Quiz\Http\Controllers\UserParticipateQuizController::getAnswerStatus">getAnswerStatus</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Services/AnswersheetService.php.html#111"><abbr title="App\Core\Quiz\Services\AnswersheetService::getStatus">getStatus</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Services/QuestionService.php.html#44"><abbr title="App\Core\Quiz\Services\QuestionService::answer">answer</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Services/QuestionService.php.html#81"><abbr title="App\Core\Quiz\Services\QuestionService::checkEndDurationTime">checkEndDurationTime</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Services/QuestionService.php.html#128"><abbr title="App\Core\Quiz\Services\QuestionService::getAnswerStatus">getAnswerStatus</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Services/Types/FileAnswer.php.html#20"><abbr title="App\Core\Quiz\Services\Types\FileAnswer::validate">validate</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Entities/Answer.php.html#111"><abbr title="App\Core\Quiz\Entities\Answer::showAnswer">showAnswer</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Entities/Answer.php.html#138"><abbr title="App\Core\Quiz\Entities\Answer::correctedAnswer">correctedAnswer</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Entities/Answersheet.php.html#103"><abbr title="App\Core\Quiz\Entities\Answersheet::duration">duration</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Entities/Question.php.html#114"><abbr title="App\Core\Quiz\Entities\Question::getLikertDataChart">getLikertDataChart</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Http/Controllers/UserParticipateQuizController.php.html#19"><abbr title="App\Core\Quiz\Http\Controllers\UserParticipateQuizController::store">store</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Policies/AnswerPolicy.php.html#21"><abbr title="App\Core\Quiz\Policies\AnswerPolicy::correction">correction</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Policies/AnswersheetPolicy.php.html#21"><abbr title="App\Core\Quiz\Policies\AnswersheetPolicy::view">view</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Policies/QuestionPolicy.php.html#22"><abbr title="App\Core\Quiz\Policies\QuestionPolicy::create">create</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Policies/QuestionPolicy.php.html#38"><abbr title="App\Core\Quiz\Policies\QuestionPolicy::update">update</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Policies/QuestionPolicy.php.html#54"><abbr title="App\Core\Quiz\Policies\QuestionPolicy::delete">delete</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Policies/QuizPolicy.php.html#33"><abbr title="App\Core\Quiz\Policies\QuizPolicy::update">update</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Services/AnswersheetService.php.html#38"><abbr title="App\Core\Quiz\Services\AnswersheetService::startAnswersheet">startAnswersheet</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Services/AnswersheetService.php.html#62"><abbr title="App\Core\Quiz\Services\AnswersheetService::endAnswersheet">endAnswersheet</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Services/QuizAccessService.php.html#11"><abbr title="App\Core\Quiz\Services\QuizAccessService::access">access</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Entities/Answer.php.html#122"><abbr title="App\Core\Quiz\Entities\Answer::answer">answer</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Entities/AnswerLog.php.html#68"><abbr title="App\Core\Quiz\Entities\AnswerLog::answer">answer</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Entities/AnswerLog.php.html#84"><abbr title="App\Core\Quiz\Entities\AnswerLog::correctedAnswer">correctedAnswer</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Http/Middlewares/QuizAccessMiddleware.php.html#19"><abbr title="App\Core\Quiz\Http\Middlewares\QuizAccessMiddleware::handle">handle</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Observers/AnswersheetObserver.php.html#26"><abbr title="App\Core\Quiz\Observers\AnswersheetObserver::created">created</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Policies/AnswersheetPolicy.php.html#39"><abbr title="App\Core\Quiz\Policies\AnswersheetPolicy::update">update</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Policies/QuizPolicy.php.html#21"><abbr title="App\Core\Quiz\Policies\QuizPolicy::manage">manage</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Services/AnswerService.php.html#16"><abbr title="App\Core\Quiz\Services\AnswerService::correction">correction</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Services/QuestionService.php.html#166"><abbr title="App\Core\Quiz\Services\QuestionService::getPoint">getPoint</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Services/Types/LikertAnswer.php.html#11"><abbr title="App\Core\Quiz\Services\Types\LikertAnswer::validate">validate</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Services/Types/MultiChoiceAnswer.php.html#11"><abbr title="App\Core\Quiz\Services\Types\MultiChoiceAnswer::validate">validate</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Validators/QuestionValidator.php.html#11"><abbr title="App\Core\Quiz\Validators\QuestionValidator::rules">rules</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Validators/UserParticipateQuizValidator.php.html#17"><abbr title="App\Core\Quiz\Validators\UserParticipateQuizValidator::hasCustomError">hasCustomError</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Entities/Answersheet.php.html#122"><abbr title="App\Core\Quiz\Entities\Answersheet::note">note</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Entities/Question.php.html#214"><abbr title="App\Core\Quiz\Entities\Question::question">question</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Entities/Question.php.html#221"><abbr title="App\Core\Quiz\Entities\Question::answerDescription">answerDescription</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/AnswerController.php.html#39"><abbr title="App\Core\Quiz\Http\Controllers\API\V3\Client\AnswerController::index">index</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/AnswerController.php.html#61"><abbr title="App\Core\Quiz\Http\Controllers\API\V3\Client\AnswerController::store">store</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/QuizController.php.html#25"><abbr title="App\Core\Quiz\Http\Controllers\API\V3\Client\QuizController::show">show</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Http/Controllers/AnswerController.php.html#34"><abbr title="App\Core\Quiz\Http\Controllers\AnswerController::correction">correction</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Http/Controllers/AnswersheetController.php.html#81"><abbr title="App\Core\Quiz\Http\Controllers\AnswersheetController::next">next</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Http/Controllers/QuizController.php.html#44"><abbr title="App\Core\Quiz\Http\Controllers\QuizController::manager">manager</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Http/Controllers/QuizController.php.html#75"><abbr title="App\Core\Quiz\Http\Controllers\QuizController::update">update</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Http/Filters/AnswerFilter.php.html#27"><abbr title="App\Core\Quiz\Http\Filters\AnswerFilter::accessMine">accessMine</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Http/Filters/AnswersheetFilter.php.html#36"><abbr title="App\Core\Quiz\Http\Filters\AnswersheetFilter::product">product</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Http/Filters/AnswersheetFilter.php.html#67"><abbr title="App\Core\Quiz\Http\Filters\AnswersheetFilter::accessMine">accessMine</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Http/Filters/QuestionFilter.php.html#17"><abbr title="App\Core\Quiz\Http\Filters\QuestionFilter::accessMine">accessMine</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Http/Filters/QuizFilter.php.html#36"><abbr title="App\Core\Quiz\Http\Filters\QuizFilter::product">product</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Http/Filters/QuizFilter.php.html#57"><abbr title="App\Core\Quiz\Http\Filters\QuizFilter::accessMine">accessMine</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Http/Transformers/AnswersheetShowTransformer.php.html#25"><abbr title="App\Core\Quiz\Http\Transformers\AnswersheetShowTransformer::getQuestions">getQuestions</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Http/Transformers/QuizListTransformer.php.html#9"><abbr title="App\Core\Quiz\Http\Transformers\QuizListTransformer::transform">transform</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Http/Transformers/QuizManagerTransformer.php.html#33"><abbr title="App\Core\Quiz\Http\Transformers\QuizManagerTransformer::getMedia">getMedia</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/AnswersheetTransformer.php.html#27"><abbr title="App\Core\Quiz\Http\Transformers\V3\Client\AnswersheetTransformer::includeCorrector">includeCorrector</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/QuestionTransformer.php.html#40"><abbr title="App\Core\Quiz\Http\Transformers\V3\Client\QuestionTransformer::includeCurrentUserAnswer">includeCurrentUserAnswer</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/QuizTransformer.php.html#56"><abbr title="App\Core\Quiz\Http\Transformers\V3\Client\QuizTransformer::includeCurrentUserAnswersheet">includeCurrentUserAnswersheet</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Listeners/UpdateAnswersheet.php.html#9"><abbr title="App\Core\Quiz\Listeners\UpdateAnswersheet::handle">handle</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Policies/AnswerPolicy.php.html#12"><abbr title="App\Core\Quiz\Policies\AnswerPolicy::viewAny">viewAny</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Policies/AnswersheetPolicy.php.html#12"><abbr title="App\Core\Quiz\Policies\AnswersheetPolicy::viewAny">viewAny</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Policies/Policy.php.html#20"><abbr title="App\Core\Quiz\Policies\Policy::hasAccessByFaculty">hasAccessByFaculty</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Policies/QuestionPolicy.php.html#13"><abbr title="App\Core\Quiz\Policies\QuestionPolicy::viewAny">viewAny</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Policies/QuizPolicy.php.html#12"><abbr title="App\Core\Quiz\Policies\QuizPolicy::viewAny">viewAny</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Policies/QuizPolicy.php.html#49"><abbr title="App\Core\Quiz\Policies\QuizPolicy::participate">participate</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Services/QuestionService.php.html#151"><abbr title="App\Core\Quiz\Services\QuestionService::getCorrectedAnswer">getCorrectedAnswer</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Services/QuestionService.php.html#175"><abbr title="App\Core\Quiz\Services\QuestionService::checkFinishAnswering">checkFinishAnswering</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Services/Types/DescriptiveAnswer.php.html#18"><abbr title="App\Core\Quiz\Services\Types\DescriptiveAnswer::validate">validate</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Services/Types/MultiChoiceAnswer.php.html#22"><abbr title="App\Core\Quiz\Services\Types\MultiChoiceAnswer::normalizeAnswer">normalizeAnswer</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Services/Types/RepositoryAnswer.php.html#11"><abbr title="App\Core\Quiz\Services\Types\RepositoryAnswer::validate">validate</abbr></a></td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 9.2.32</a> using <a href="https://secure.php.net/" target="_top">PHP 8.1.31</a> and <a href="https://phpunit.de/">PHPUnit 9.6.22</a> at Thu Jan 2 18:35:57 +0330 2025.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../../_js/jquery.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../_js/d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../_js/nv.d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([87,1,0,0,0,0,0,0,0,0,0,4], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([271,0,0,0,0,0,0,0,0,0,0,8], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[0,1,"<a href=\"Database\/Factories\/AnswerFactory.php.html#9\">App\\Core\\Quiz\\Database\\Factories\\AnswerFactory<\/a>"],[0,1,"<a href=\"Database\/Factories\/AnswersheetFactory.php.html#10\">App\\Core\\Quiz\\Database\\Factories\\AnswersheetFactory<\/a>"],[0,1,"<a href=\"Database\/Factories\/QuestionFactory.php.html#10\">App\\Core\\Quiz\\Database\\Factories\\QuestionFactory<\/a>"],[0,1,"<a href=\"Database\/Factories\/QuizFactory.php.html#10\">App\\Core\\Quiz\\Database\\Factories\\QuizFactory<\/a>"],[0,19,"<a href=\"Entities\/Answer.php.html#42\">App\\Core\\Quiz\\Entities\\Answer<\/a>"],[0,9,"<a href=\"Entities\/AnswerLog.php.html#31\">App\\Core\\Quiz\\Entities\\AnswerLog<\/a>"],[0,12,"<a href=\"Entities\/Answersheet.php.html#52\">App\\Core\\Quiz\\Entities\\Answersheet<\/a>"],[1.4705882352941175,41,"<a href=\"Entities\/Question.php.html#55\">App\\Core\\Quiz\\Entities\\Question<\/a>"],[0,8,"<a href=\"Entities\/Quiz.php.html#43\">App\\Core\\Quiz\\Entities\\Quiz<\/a>"],[0,1,"<a href=\"Events\/AnswersheetCorrected.php.html#22\">App\\Core\\Quiz\\Events\\AnswersheetCorrected<\/a>"],[0,11,"<a href=\"Exceptions\/QuizExceptions.php.html#22\">App\\Core\\Quiz\\Exceptions\\QuizExceptions<\/a>"],[0,4,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/AnswerController.php.html#12\">App\\Core\\Quiz\\Http\\Controllers\\API\\V3\\Admin\\AnswerController<\/a>"],[0,4,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/AnswersheetController.php.html#12\">App\\Core\\Quiz\\Http\\Controllers\\API\\V3\\Admin\\AnswersheetController<\/a>"],[0,4,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/QuestionController.php.html#12\">App\\Core\\Quiz\\Http\\Controllers\\API\\V3\\Admin\\QuestionController<\/a>"],[0,4,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/QuizController.php.html#12\">App\\Core\\Quiz\\Http\\Controllers\\API\\V3\\Admin\\QuizController<\/a>"],[0,5,"<a href=\"Http\/Controllers\/API\/V3\/Client\/AnswerController.php.html#32\">App\\Core\\Quiz\\Http\\Controllers\\API\\V3\\Client\\AnswerController<\/a>"],[0,3,"<a href=\"Http\/Controllers\/API\/V3\/Client\/AnswersheetController.php.html#29\">App\\Core\\Quiz\\Http\\Controllers\\API\\V3\\Client\\AnswersheetController<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/QuestionController.php.html#24\">App\\Core\\Quiz\\Http\\Controllers\\API\\V3\\Client\\QuestionController<\/a>"],[0,3,"<a href=\"Http\/Controllers\/API\/V3\/Client\/QuizController.php.html#14\">App\\Core\\Quiz\\Http\\Controllers\\API\\V3\\Client\\QuizController<\/a>"],[0,5,"<a href=\"Http\/Controllers\/AnswerController.php.html#14\">App\\Core\\Quiz\\Http\\Controllers\\AnswerController<\/a>"],[0,5,"<a href=\"Http\/Controllers\/AnswersheetController.php.html#17\">App\\Core\\Quiz\\Http\\Controllers\\AnswersheetController<\/a>"],[0,8,"<a href=\"Http\/Controllers\/QuestionController.php.html#13\">App\\Core\\Quiz\\Http\\Controllers\\QuestionController<\/a>"],[0,5,"<a href=\"Http\/Controllers\/QuizController.php.html#19\">App\\Core\\Quiz\\Http\\Controllers\\QuizController<\/a>"],[0,9,"<a href=\"Http\/Controllers\/UserParticipateQuizController.php.html#17\">App\\Core\\Quiz\\Http\\Controllers\\UserParticipateQuizController<\/a>"],[0,4,"<a href=\"Http\/Filters\/AnswerFilter.php.html#11\">App\\Core\\Quiz\\Http\\Filters\\AnswerFilter<\/a>"],[0,9,"<a href=\"Http\/Filters\/AnswersheetFilter.php.html#11\">App\\Core\\Quiz\\Http\\Filters\\AnswersheetFilter<\/a>"],[0,3,"<a href=\"Http\/Filters\/QuestionFilter.php.html#10\">App\\Core\\Quiz\\Http\\Filters\\QuestionFilter<\/a>"],[0,8,"<a href=\"Http\/Filters\/QuizFilter.php.html#11\">App\\Core\\Quiz\\Http\\Filters\\QuizFilter<\/a>"],[0,4,"<a href=\"Http\/Middlewares\/QuizAccessMiddleware.php.html#11\">App\\Core\\Quiz\\Http\\Middlewares\\QuizAccessMiddleware<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/AnswerStoreRequest.php.html#7\">App\\Core\\Quiz\\Http\\Requests\\V3\\Admin\\AnswerStoreRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/AnswerUpdateRequest.php.html#7\">App\\Core\\Quiz\\Http\\Requests\\V3\\Admin\\AnswerUpdateRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/AnswersheetStoreRequest.php.html#7\">App\\Core\\Quiz\\Http\\Requests\\V3\\Admin\\AnswersheetStoreRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/AnswersheetUpdateRequest.php.html#7\">App\\Core\\Quiz\\Http\\Requests\\V3\\Admin\\AnswersheetUpdateRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/QuestionStoreRequest.php.html#7\">App\\Core\\Quiz\\Http\\Requests\\V3\\Admin\\QuestionStoreRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/QuestionUpdateRequest.php.html#7\">App\\Core\\Quiz\\Http\\Requests\\V3\\Admin\\QuestionUpdateRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/QuizStoreRequest.php.html#7\">App\\Core\\Quiz\\Http\\Requests\\V3\\Admin\\QuizStoreRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/QuizUpdateRequest.php.html#7\">App\\Core\\Quiz\\Http\\Requests\\V3\\Admin\\QuizUpdateRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/AnswerStoreRequest.php.html#7\">App\\Core\\Quiz\\Http\\Requests\\V3\\Client\\AnswerStoreRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/AnswersheetStoreRequest.php.html#7\">App\\Core\\Quiz\\Http\\Requests\\V3\\Client\\AnswersheetStoreRequest<\/a>"],[0,1,"<a href=\"Http\/Transformers\/AnswersheetListTransformer.php.html#7\">App\\Core\\Quiz\\Http\\Transformers\\AnswersheetListTransformer<\/a>"],[0,3,"<a href=\"Http\/Transformers\/AnswersheetShowTransformer.php.html#7\">App\\Core\\Quiz\\Http\\Transformers\\AnswersheetShowTransformer<\/a>"],[0,2,"<a href=\"Http\/Transformers\/QuizListTransformer.php.html#7\">App\\Core\\Quiz\\Http\\Transformers\\QuizListTransformer<\/a>"],[0,5,"<a href=\"Http\/Transformers\/QuizManagerTransformer.php.html#13\">App\\Core\\Quiz\\Http\\Transformers\\QuizManagerTransformer<\/a>"],[0,4,"<a href=\"Http\/Transformers\/V3\/Admin\/AnswerTransformer.php.html#25\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Admin\\AnswerTransformer<\/a>"],[0,4,"<a href=\"Http\/Transformers\/V3\/Admin\/AnswersheetTransformer.php.html#13\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Admin\\AnswersheetTransformer<\/a>"],[0,3,"<a href=\"Http\/Transformers\/V3\/Admin\/QuestionTransformer.php.html#11\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Admin\\QuestionTransformer<\/a>"],[0,4,"<a href=\"Http\/Transformers\/V3\/Admin\/QuizTransformer.php.html#11\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Admin\\QuizTransformer<\/a>"],[0,7,"<a href=\"Http\/Transformers\/V3\/Client\/AnswerTransformer.php.html#12\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Client\\AnswerTransformer<\/a>"],[0,5,"<a href=\"Http\/Transformers\/V3\/Client\/AnswersheetTransformer.php.html#11\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Client\\AnswersheetTransformer<\/a>"],[0,5,"<a href=\"Http\/Transformers\/V3\/Client\/QuestionTransformer.php.html#13\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Client\\QuestionTransformer<\/a>"],[0,6,"<a href=\"Http\/Transformers\/V3\/Client\/QuizTransformer.php.html#14\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Client\\QuizTransformer<\/a>"],[0,2,"<a href=\"Jobs\/CorrectAnswersheetJob.php.html#28\">App\\Core\\Quiz\\Jobs\\CorrectAnswersheetJob<\/a>"],[0,2,"<a href=\"Listeners\/UpdateAnswersheet.php.html#7\">App\\Core\\Quiz\\Listeners\\UpdateAnswersheet<\/a>"],[0,2,"<a href=\"Observers\/AnswerObserver.php.html#9\">App\\Core\\Quiz\\Observers\\AnswerObserver<\/a>"],[0,3,"<a href=\"Observers\/AnswersheetObserver.php.html#24\">App\\Core\\Quiz\\Observers\\AnswersheetObserver<\/a>"],[0,1,"<a href=\"Observers\/QuestionObserver.php.html#7\">App\\Core\\Quiz\\Observers\\QuestionObserver<\/a>"],[0,7,"<a href=\"Policies\/AnswerPolicy.php.html#10\">App\\Core\\Quiz\\Policies\\AnswerPolicy<\/a>"],[0,9,"<a href=\"Policies\/AnswersheetPolicy.php.html#10\">App\\Core\\Quiz\\Policies\\AnswersheetPolicy<\/a>"],[0,3,"<a href=\"Policies\/Policy.php.html#9\">App\\Core\\Quiz\\Policies\\Policy<\/a>"],[0,14,"<a href=\"Policies\/QuestionPolicy.php.html#11\">App\\Core\\Quiz\\Policies\\QuestionPolicy<\/a>"],[0,11,"<a href=\"Policies\/QuizPolicy.php.html#10\">App\\Core\\Quiz\\Policies\\QuizPolicy<\/a>"],[100,0,"<a href=\"Providers\/QuizEventServiceProvider.php.html#28\">App\\Core\\Quiz\\Providers\\QuizEventServiceProvider<\/a>"],[100,1,"<a href=\"Providers\/QuizPoliciesServiceProvider.php.html#28\">App\\Core\\Quiz\\Providers\\QuizPoliciesServiceProvider<\/a>"],[100,3,"<a href=\"Providers\/QuizRouteServiceProvider.php.html#23\">App\\Core\\Quiz\\Providers\\QuizRouteServiceProvider<\/a>"],[100,1,"<a href=\"Providers\/QuizServiceProvider.php.html#24\">App\\Core\\Quiz\\Providers\\QuizServiceProvider<\/a>"],[0,1,"<a href=\"Repositories\/AnswerLogRepository.php.html#8\">App\\Core\\Quiz\\Repositories\\AnswerLogRepository<\/a>"],[0,1,"<a href=\"Repositories\/AnswerRepository.php.html#8\">App\\Core\\Quiz\\Repositories\\AnswerRepository<\/a>"],[0,1,"<a href=\"Repositories\/AnswersheetRepository.php.html#8\">App\\Core\\Quiz\\Repositories\\AnswersheetRepository<\/a>"],[0,1,"<a href=\"Repositories\/QuestionRepository.php.html#8\">App\\Core\\Quiz\\Repositories\\QuestionRepository<\/a>"],[0,1,"<a href=\"Repositories\/QuizRepository.php.html#8\">App\\Core\\Quiz\\Repositories\\QuizRepository<\/a>"],[0,4,"<a href=\"Services\/AnswerService.php.html#10\">App\\Core\\Quiz\\Services\\AnswerService<\/a>"],[0,20,"<a href=\"Services\/AnswersheetService.php.html#31\">App\\Core\\Quiz\\Services\\AnswersheetService<\/a>"],[0,2,"<a href=\"Services\/CacheHandlers\/QuestionCacheHandler.php.html#24\">App\\Core\\Quiz\\Services\\CacheHandlers\\QuestionCacheHandler<\/a>"],[0,26,"<a href=\"Services\/QuestionService.php.html#35\">App\\Core\\Quiz\\Services\\QuestionService<\/a>"],[0,4,"<a href=\"Services\/QuizAccessService.php.html#9\">App\\Core\\Quiz\\Services\\QuizAccessService<\/a>"],[0,5,"<a href=\"Services\/Types\/DescriptiveAnswer.php.html#11\">App\\Core\\Quiz\\Services\\Types\\DescriptiveAnswer<\/a>"],[0,8,"<a href=\"Services\/Types\/FileAnswer.php.html#11\">App\\Core\\Quiz\\Services\\Types\\FileAnswer<\/a>"],[0,5,"<a href=\"Services\/Types\/LikertAnswer.php.html#9\">App\\Core\\Quiz\\Services\\Types\\LikertAnswer<\/a>"],[0,6,"<a href=\"Services\/Types\/MultiChoiceAnswer.php.html#9\">App\\Core\\Quiz\\Services\\Types\\MultiChoiceAnswer<\/a>"],[0,4,"<a href=\"Services\/Types\/RepositoryAnswer.php.html#9\">App\\Core\\Quiz\\Services\\Types\\RepositoryAnswer<\/a>"],[0,2,"<a href=\"Validators\/AnswerValidator.php.html#8\">App\\Core\\Quiz\\Validators\\AnswerValidator<\/a>"],[0,1,"<a href=\"Validators\/AnswersheetValidator.php.html#7\">App\\Core\\Quiz\\Validators\\AnswersheetValidator<\/a>"],[0,16,"<a href=\"Validators\/QuestionValidator.php.html#9\">App\\Core\\Quiz\\Validators\\QuestionValidator<\/a>"],[0,1,"<a href=\"Validators\/QuizManagerValidator.php.html#9\">App\\Core\\Quiz\\Validators\\QuizManagerValidator<\/a>"],[0,2,"<a href=\"Validators\/QuizValidator.php.html#8\">App\\Core\\Quiz\\Validators\\QuizValidator<\/a>"],[0,4,"<a href=\"Validators\/UserParticipateQuizValidator.php.html#8\">App\\Core\\Quiz\\Validators\\UserParticipateQuizValidator<\/a>"],[0,2,"<a href=\"View\/UserParticipateQuizForm.php.html#10\">App\\Core\\Quiz\\View\\UserParticipateQuizForm<\/a>"],[0,5,"<a href=\"Enums\/AnswerStatus.php.html#5\">App\\Core\\Quiz\\Enums\\AnswerStatus<\/a>"],[0,2,"<a href=\"Enums\/AnswersheetStatus.php.html#5\">App\\Core\\Quiz\\Enums\\AnswersheetStatus<\/a>"],[0,1,"<a href=\"Enums\/DifficultyLevel.php.html#5\">App\\Core\\Quiz\\Enums\\DifficultyLevel<\/a>"],[0,10,"<a href=\"Enums\/QuestionType.php.html#27\">App\\Core\\Quiz\\Enums\\QuestionType<\/a>"],[0,1,"<a href=\"Enums\/QuizType.php.html#5\">App\\Core\\Quiz\\Enums\\QuizType<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[0,1,"<a href=\"Database\/Factories\/AnswerFactory.php.html#13\">App\\Core\\Quiz\\Database\\Factories\\AnswerFactory::definition<\/a>"],[0,1,"<a href=\"Database\/Factories\/AnswersheetFactory.php.html#14\">App\\Core\\Quiz\\Database\\Factories\\AnswersheetFactory::definition<\/a>"],[0,1,"<a href=\"Database\/Factories\/QuestionFactory.php.html#14\">App\\Core\\Quiz\\Database\\Factories\\QuestionFactory::definition<\/a>"],[0,1,"<a href=\"Database\/Factories\/QuizFactory.php.html#14\">App\\Core\\Quiz\\Database\\Factories\\QuizFactory::definition<\/a>"],[0,1,"<a href=\"Entities\/Answer.php.html#67\">App\\Core\\Quiz\\Entities\\Answer::reactionOptions<\/a>"],[0,1,"<a href=\"Entities\/Answer.php.html#81\">App\\Core\\Quiz\\Entities\\Answer::newFactory<\/a>"],[0,1,"<a href=\"Entities\/Answer.php.html#86\">App\\Core\\Quiz\\Entities\\Answer::question<\/a>"],[0,1,"<a href=\"Entities\/Answer.php.html#91\">App\\Core\\Quiz\\Entities\\Answer::user<\/a>"],[0,1,"<a href=\"Entities\/Answer.php.html#96\">App\\Core\\Quiz\\Entities\\Answer::quiz<\/a>"],[0,1,"<a href=\"Entities\/Answer.php.html#101\">App\\Core\\Quiz\\Entities\\Answer::answersheet<\/a>"],[0,1,"<a href=\"Entities\/Answer.php.html#106\">App\\Core\\Quiz\\Entities\\Answer::logs<\/a>"],[0,4,"<a href=\"Entities\/Answer.php.html#111\">App\\Core\\Quiz\\Entities\\Answer::showAnswer<\/a>"],[0,3,"<a href=\"Entities\/Answer.php.html#122\">App\\Core\\Quiz\\Entities\\Answer::answer<\/a>"],[0,4,"<a href=\"Entities\/Answer.php.html#138\">App\\Core\\Quiz\\Entities\\Answer::correctedAnswer<\/a>"],[0,1,"<a href=\"Entities\/Answer.php.html#158\">App\\Core\\Quiz\\Entities\\Answer::getOwnerId<\/a>"],[0,1,"<a href=\"Entities\/AnswerLog.php.html#46\">App\\Core\\Quiz\\Entities\\AnswerLog::log<\/a>"],[0,1,"<a href=\"Entities\/AnswerLog.php.html#58\">App\\Core\\Quiz\\Entities\\AnswerLog::user<\/a>"],[0,1,"<a href=\"Entities\/AnswerLog.php.html#63\">App\\Core\\Quiz\\Entities\\AnswerLog::relatedAnswer<\/a>"],[0,3,"<a href=\"Entities\/AnswerLog.php.html#68\">App\\Core\\Quiz\\Entities\\AnswerLog::answer<\/a>"],[0,3,"<a href=\"Entities\/AnswerLog.php.html#84\">App\\Core\\Quiz\\Entities\\AnswerLog::correctedAnswer<\/a>"],[0,1,"<a href=\"Entities\/Answersheet.php.html#78\">App\\Core\\Quiz\\Entities\\Answersheet::newFactory<\/a>"],[0,1,"<a href=\"Entities\/Answersheet.php.html#83\">App\\Core\\Quiz\\Entities\\Answersheet::user<\/a>"],[0,1,"<a href=\"Entities\/Answersheet.php.html#88\">App\\Core\\Quiz\\Entities\\Answersheet::corrector<\/a>"],[0,1,"<a href=\"Entities\/Answersheet.php.html#93\">App\\Core\\Quiz\\Entities\\Answersheet::quiz<\/a>"],[0,1,"<a href=\"Entities\/Answersheet.php.html#98\">App\\Core\\Quiz\\Entities\\Answersheet::answers<\/a>"],[0,4,"<a href=\"Entities\/Answersheet.php.html#103\">App\\Core\\Quiz\\Entities\\Answersheet::duration<\/a>"],[0,2,"<a href=\"Entities\/Answersheet.php.html#122\">App\\Core\\Quiz\\Entities\\Answersheet::note<\/a>"],[0,1,"<a href=\"Entities\/Answersheet.php.html#129\">App\\Core\\Quiz\\Entities\\Answersheet::scopeGetWithRowNumber<\/a>"],[0,8,"<a href=\"Entities\/Question.php.html#82\">App\\Core\\Quiz\\Entities\\Question::getMultiChoiceDataChart<\/a>"],[0,4,"<a href=\"Entities\/Question.php.html#114\">App\\Core\\Quiz\\Entities\\Question::getLikertDataChart<\/a>"],[0,5,"<a href=\"Entities\/Question.php.html#130\">App\\Core\\Quiz\\Entities\\Question::correctOptions<\/a>"],[0,6,"<a href=\"Entities\/Question.php.html#146\">App\\Core\\Quiz\\Entities\\Question::hasSeveralCorrectOptions<\/a>"],[0,8,"<a href=\"Entities\/Question.php.html#163\">App\\Core\\Quiz\\Entities\\Question::isAnswerCorrect<\/a>"],[100,1,"<a href=\"Entities\/Question.php.html#185\">App\\Core\\Quiz\\Entities\\Question::quiz<\/a>"],[0,1,"<a href=\"Entities\/Question.php.html#190\">App\\Core\\Quiz\\Entities\\Question::answers<\/a>"],[0,1,"<a href=\"Entities\/Question.php.html#195\">App\\Core\\Quiz\\Entities\\Question::currentUserAnswer<\/a>"],[0,1,"<a href=\"Entities\/Question.php.html#200\">App\\Core\\Quiz\\Entities\\Question::createdAtInPersian<\/a>"],[0,1,"<a href=\"Entities\/Question.php.html#207\">App\\Core\\Quiz\\Entities\\Question::questionShort<\/a>"],[0,2,"<a href=\"Entities\/Question.php.html#214\">App\\Core\\Quiz\\Entities\\Question::question<\/a>"],[0,2,"<a href=\"Entities\/Question.php.html#221\">App\\Core\\Quiz\\Entities\\Question::answerDescription<\/a>"],[0,1,"<a href=\"Entities\/Question.php.html#228\">App\\Core\\Quiz\\Entities\\Question::newFactory<\/a>"],[0,1,"<a href=\"Entities\/Quiz.php.html#58\">App\\Core\\Quiz\\Entities\\Quiz::newFactory<\/a>"],[0,1,"<a href=\"Entities\/Quiz.php.html#63\">App\\Core\\Quiz\\Entities\\Quiz::creator<\/a>"],[0,1,"<a href=\"Entities\/Quiz.php.html#68\">App\\Core\\Quiz\\Entities\\Quiz::productItem<\/a>"],[0,1,"<a href=\"Entities\/Quiz.php.html#73\">App\\Core\\Quiz\\Entities\\Quiz::questions<\/a>"],[0,1,"<a href=\"Entities\/Quiz.php.html#78\">App\\Core\\Quiz\\Entities\\Quiz::answers<\/a>"],[0,1,"<a href=\"Entities\/Quiz.php.html#83\">App\\Core\\Quiz\\Entities\\Quiz::answersheets<\/a>"],[0,1,"<a href=\"Entities\/Quiz.php.html#88\">App\\Core\\Quiz\\Entities\\Quiz::currentUserAnswersheet<\/a>"],[0,1,"<a href=\"Entities\/Quiz.php.html#95\">App\\Core\\Quiz\\Entities\\Quiz::isUserParticipated<\/a>"],[0,1,"<a href=\"Events\/AnswersheetCorrected.php.html#24\">App\\Core\\Quiz\\Events\\AnswersheetCorrected::__construct<\/a>"],[0,1,"<a href=\"Exceptions\/QuizExceptions.php.html#46\">App\\Core\\Quiz\\Exceptions\\QuizExceptions::questionNotFound<\/a>"],[0,1,"<a href=\"Exceptions\/QuizExceptions.php.html#51\">App\\Core\\Quiz\\Exceptions\\QuizExceptions::invalidWordCount<\/a>"],[0,1,"<a href=\"Exceptions\/QuizExceptions.php.html#56\">App\\Core\\Quiz\\Exceptions\\QuizExceptions::invalidRepositoryHost<\/a>"],[0,1,"<a href=\"Exceptions\/QuizExceptions.php.html#61\">App\\Core\\Quiz\\Exceptions\\QuizExceptions::invalidFileData<\/a>"],[0,1,"<a href=\"Exceptions\/QuizExceptions.php.html#66\">App\\Core\\Quiz\\Exceptions\\QuizExceptions::invalidFileSize<\/a>"],[0,1,"<a href=\"Exceptions\/QuizExceptions.php.html#71\">App\\Core\\Quiz\\Exceptions\\QuizExceptions::invalidFileType<\/a>"],[0,1,"<a href=\"Exceptions\/QuizExceptions.php.html#76\">App\\Core\\Quiz\\Exceptions\\QuizExceptions::invalidChoiceOption<\/a>"],[0,1,"<a href=\"Exceptions\/QuizExceptions.php.html#81\">App\\Core\\Quiz\\Exceptions\\QuizExceptions::quizDurationIsPast<\/a>"],[0,1,"<a href=\"Exceptions\/QuizExceptions.php.html#86\">App\\Core\\Quiz\\Exceptions\\QuizExceptions::invalidLikertRange<\/a>"],[0,1,"<a href=\"Exceptions\/QuizExceptions.php.html#91\">App\\Core\\Quiz\\Exceptions\\QuizExceptions::answersheetNotInProgress<\/a>"],[0,1,"<a href=\"Exceptions\/QuizExceptions.php.html#96\">App\\Core\\Quiz\\Exceptions\\QuizExceptions::quizAlreadyAnswered<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/AnswerController.php.html#14\">App\\Core\\Quiz\\Http\\Controllers\\API\\V3\\Admin\\AnswerController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/AnswerController.php.html#46\">App\\Core\\Quiz\\Http\\Controllers\\API\\V3\\Admin\\AnswerController::store<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/AnswerController.php.html#53\">App\\Core\\Quiz\\Http\\Controllers\\API\\V3\\Admin\\AnswerController::update<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/AnswerController.php.html#60\">App\\Core\\Quiz\\Http\\Controllers\\API\\V3\\Admin\\AnswerController::delete<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/AnswersheetController.php.html#14\">App\\Core\\Quiz\\Http\\Controllers\\API\\V3\\Admin\\AnswersheetController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/AnswersheetController.php.html#46\">App\\Core\\Quiz\\Http\\Controllers\\API\\V3\\Admin\\AnswersheetController::store<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/AnswersheetController.php.html#53\">App\\Core\\Quiz\\Http\\Controllers\\API\\V3\\Admin\\AnswersheetController::update<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/AnswersheetController.php.html#60\">App\\Core\\Quiz\\Http\\Controllers\\API\\V3\\Admin\\AnswersheetController::delete<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/QuestionController.php.html#14\">App\\Core\\Quiz\\Http\\Controllers\\API\\V3\\Admin\\QuestionController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/QuestionController.php.html#46\">App\\Core\\Quiz\\Http\\Controllers\\API\\V3\\Admin\\QuestionController::store<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/QuestionController.php.html#53\">App\\Core\\Quiz\\Http\\Controllers\\API\\V3\\Admin\\QuestionController::update<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/QuestionController.php.html#60\">App\\Core\\Quiz\\Http\\Controllers\\API\\V3\\Admin\\QuestionController::delete<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/QuizController.php.html#14\">App\\Core\\Quiz\\Http\\Controllers\\API\\V3\\Admin\\QuizController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/QuizController.php.html#46\">App\\Core\\Quiz\\Http\\Controllers\\API\\V3\\Admin\\QuizController::store<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/QuizController.php.html#53\">App\\Core\\Quiz\\Http\\Controllers\\API\\V3\\Admin\\QuizController::update<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/QuizController.php.html#60\">App\\Core\\Quiz\\Http\\Controllers\\API\\V3\\Admin\\QuizController::delete<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/AnswerController.php.html#34\">App\\Core\\Quiz\\Http\\Controllers\\API\\V3\\Client\\AnswerController::__construct<\/a>"],[0,2,"<a href=\"Http\/Controllers\/API\/V3\/Client\/AnswerController.php.html#39\">App\\Core\\Quiz\\Http\\Controllers\\API\\V3\\Client\\AnswerController::index<\/a>"],[0,2,"<a href=\"Http\/Controllers\/API\/V3\/Client\/AnswerController.php.html#61\">App\\Core\\Quiz\\Http\\Controllers\\API\\V3\\Client\\AnswerController::store<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/AnswersheetController.php.html#31\">App\\Core\\Quiz\\Http\\Controllers\\API\\V3\\Client\\AnswersheetController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/AnswersheetController.php.html#36\">App\\Core\\Quiz\\Http\\Controllers\\API\\V3\\Client\\AnswersheetController::store<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/AnswersheetController.php.html#43\">App\\Core\\Quiz\\Http\\Controllers\\API\\V3\\Client\\AnswersheetController::show<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/QuestionController.php.html#26\">App\\Core\\Quiz\\Http\\Controllers\\API\\V3\\Client\\QuestionController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/QuizController.php.html#16\">App\\Core\\Quiz\\Http\\Controllers\\API\\V3\\Client\\QuizController::__construct<\/a>"],[0,2,"<a href=\"Http\/Controllers\/API\/V3\/Client\/QuizController.php.html#25\">App\\Core\\Quiz\\Http\\Controllers\\API\\V3\\Client\\QuizController::show<\/a>"],[0,1,"<a href=\"Http\/Controllers\/AnswerController.php.html#16\">App\\Core\\Quiz\\Http\\Controllers\\AnswerController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/AnswerController.php.html#20\">App\\Core\\Quiz\\Http\\Controllers\\AnswerController::list<\/a>"],[0,2,"<a href=\"Http\/Controllers\/AnswerController.php.html#34\">App\\Core\\Quiz\\Http\\Controllers\\AnswerController::correction<\/a>"],[0,1,"<a href=\"Http\/Controllers\/AnswerController.php.html#47\">App\\Core\\Quiz\\Http\\Controllers\\AnswerController::delete<\/a>"],[0,1,"<a href=\"Http\/Controllers\/AnswersheetController.php.html#19\">App\\Core\\Quiz\\Http\\Controllers\\AnswersheetController::list<\/a>"],[0,1,"<a href=\"Http\/Controllers\/AnswersheetController.php.html#48\">App\\Core\\Quiz\\Http\\Controllers\\AnswersheetController::show<\/a>"],[0,1,"<a href=\"Http\/Controllers\/AnswersheetController.php.html#70\">App\\Core\\Quiz\\Http\\Controllers\\AnswersheetController::update<\/a>"],[0,2,"<a href=\"Http\/Controllers\/AnswersheetController.php.html#81\">App\\Core\\Quiz\\Http\\Controllers\\AnswersheetController::next<\/a>"],[0,1,"<a href=\"Http\/Controllers\/QuestionController.php.html#15\">App\\Core\\Quiz\\Http\\Controllers\\QuestionController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/QuestionController.php.html#22\">App\\Core\\Quiz\\Http\\Controllers\\QuestionController::getForSelect<\/a>"],[0,5,"<a href=\"Http\/Controllers\/QuestionController.php.html#38\">App\\Core\\Quiz\\Http\\Controllers\\QuestionController::createOrUpdate<\/a>"],[0,1,"<a href=\"Http\/Controllers\/QuestionController.php.html#75\">App\\Core\\Quiz\\Http\\Controllers\\QuestionController::delete<\/a>"],[0,1,"<a href=\"Http\/Controllers\/QuizController.php.html#21\">App\\Core\\Quiz\\Http\\Controllers\\QuizController::list<\/a>"],[0,2,"<a href=\"Http\/Controllers\/QuizController.php.html#44\">App\\Core\\Quiz\\Http\\Controllers\\QuizController::manager<\/a>"],[0,2,"<a href=\"Http\/Controllers\/QuizController.php.html#75\">App\\Core\\Quiz\\Http\\Controllers\\QuizController::update<\/a>"],[0,4,"<a href=\"Http\/Controllers\/UserParticipateQuizController.php.html#19\">App\\Core\\Quiz\\Http\\Controllers\\UserParticipateQuizController::store<\/a>"],[0,5,"<a href=\"Http\/Controllers\/UserParticipateQuizController.php.html#67\">App\\Core\\Quiz\\Http\\Controllers\\UserParticipateQuizController::getAnswerStatus<\/a>"],[0,1,"<a href=\"Http\/Filters\/AnswerFilter.php.html#13\">App\\Core\\Quiz\\Http\\Filters\\AnswerFilter::__construct<\/a>"],[0,1,"<a href=\"Http\/Filters\/AnswerFilter.php.html#18\">App\\Core\\Quiz\\Http\\Filters\\AnswerFilter::quizType<\/a>"],[0,2,"<a href=\"Http\/Filters\/AnswerFilter.php.html#27\">App\\Core\\Quiz\\Http\\Filters\\AnswerFilter::accessMine<\/a>"],[0,1,"<a href=\"Http\/Filters\/AnswersheetFilter.php.html#13\">App\\Core\\Quiz\\Http\\Filters\\AnswersheetFilter::__construct<\/a>"],[0,1,"<a href=\"Http\/Filters\/AnswersheetFilter.php.html#18\">App\\Core\\Quiz\\Http\\Filters\\AnswersheetFilter::quizId<\/a>"],[0,1,"<a href=\"Http\/Filters\/AnswersheetFilter.php.html#27\">App\\Core\\Quiz\\Http\\Filters\\AnswersheetFilter::userId<\/a>"],[0,2,"<a href=\"Http\/Filters\/AnswersheetFilter.php.html#36\">App\\Core\\Quiz\\Http\\Filters\\AnswersheetFilter::product<\/a>"],[0,1,"<a href=\"Http\/Filters\/AnswersheetFilter.php.html#51\">App\\Core\\Quiz\\Http\\Filters\\AnswersheetFilter::productItem<\/a>"],[0,1,"<a href=\"Http\/Filters\/AnswersheetFilter.php.html#58\">App\\Core\\Quiz\\Http\\Filters\\AnswersheetFilter::orderByFieldValue<\/a>"],[0,2,"<a href=\"Http\/Filters\/AnswersheetFilter.php.html#67\">App\\Core\\Quiz\\Http\\Filters\\AnswersheetFilter::accessMine<\/a>"],[0,1,"<a href=\"Http\/Filters\/QuestionFilter.php.html#12\">App\\Core\\Quiz\\Http\\Filters\\QuestionFilter::__construct<\/a>"],[0,2,"<a href=\"Http\/Filters\/QuestionFilter.php.html#17\">App\\Core\\Quiz\\Http\\Filters\\QuestionFilter::accessMine<\/a>"],[0,1,"<a href=\"Http\/Filters\/QuizFilter.php.html#13\">App\\Core\\Quiz\\Http\\Filters\\QuizFilter::__construct<\/a>"],[0,1,"<a href=\"Http\/Filters\/QuizFilter.php.html#18\">App\\Core\\Quiz\\Http\\Filters\\QuizFilter::search<\/a>"],[0,1,"<a href=\"Http\/Filters\/QuizFilter.php.html#27\">App\\Core\\Quiz\\Http\\Filters\\QuizFilter::type<\/a>"],[0,2,"<a href=\"Http\/Filters\/QuizFilter.php.html#36\">App\\Core\\Quiz\\Http\\Filters\\QuizFilter::product<\/a>"],[0,1,"<a href=\"Http\/Filters\/QuizFilter.php.html#50\">App\\Core\\Quiz\\Http\\Filters\\QuizFilter::withSum<\/a>"],[0,2,"<a href=\"Http\/Filters\/QuizFilter.php.html#57\">App\\Core\\Quiz\\Http\\Filters\\QuizFilter::accessMine<\/a>"],[0,1,"<a href=\"Http\/Middlewares\/QuizAccessMiddleware.php.html#13\">App\\Core\\Quiz\\Http\\Middlewares\\QuizAccessMiddleware::__construct<\/a>"],[0,3,"<a href=\"Http\/Middlewares\/QuizAccessMiddleware.php.html#19\">App\\Core\\Quiz\\Http\\Middlewares\\QuizAccessMiddleware::handle<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/AnswerStoreRequest.php.html#9\">App\\Core\\Quiz\\Http\\Requests\\V3\\Admin\\AnswerStoreRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/AnswerUpdateRequest.php.html#9\">App\\Core\\Quiz\\Http\\Requests\\V3\\Admin\\AnswerUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/AnswersheetStoreRequest.php.html#9\">App\\Core\\Quiz\\Http\\Requests\\V3\\Admin\\AnswersheetStoreRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/AnswersheetUpdateRequest.php.html#9\">App\\Core\\Quiz\\Http\\Requests\\V3\\Admin\\AnswersheetUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/QuestionStoreRequest.php.html#9\">App\\Core\\Quiz\\Http\\Requests\\V3\\Admin\\QuestionStoreRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/QuestionUpdateRequest.php.html#9\">App\\Core\\Quiz\\Http\\Requests\\V3\\Admin\\QuestionUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/QuizStoreRequest.php.html#9\">App\\Core\\Quiz\\Http\\Requests\\V3\\Admin\\QuizStoreRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/QuizUpdateRequest.php.html#9\">App\\Core\\Quiz\\Http\\Requests\\V3\\Admin\\QuizUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/AnswerStoreRequest.php.html#9\">App\\Core\\Quiz\\Http\\Requests\\V3\\Client\\AnswerStoreRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/AnswersheetStoreRequest.php.html#9\">App\\Core\\Quiz\\Http\\Requests\\V3\\Client\\AnswersheetStoreRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Transformers\/AnswersheetListTransformer.php.html#9\">App\\Core\\Quiz\\Http\\Transformers\\AnswersheetListTransformer::transform<\/a>"],[0,1,"<a href=\"Http\/Transformers\/AnswersheetShowTransformer.php.html#9\">App\\Core\\Quiz\\Http\\Transformers\\AnswersheetShowTransformer::transform<\/a>"],[0,2,"<a href=\"Http\/Transformers\/AnswersheetShowTransformer.php.html#25\">App\\Core\\Quiz\\Http\\Transformers\\AnswersheetShowTransformer::getQuestions<\/a>"],[0,2,"<a href=\"Http\/Transformers\/QuizListTransformer.php.html#9\">App\\Core\\Quiz\\Http\\Transformers\\QuizListTransformer::transform<\/a>"],[0,1,"<a href=\"Http\/Transformers\/QuizManagerTransformer.php.html#15\">App\\Core\\Quiz\\Http\\Transformers\\QuizManagerTransformer::__construct<\/a>"],[0,1,"<a href=\"Http\/Transformers\/QuizManagerTransformer.php.html#20\">App\\Core\\Quiz\\Http\\Transformers\\QuizManagerTransformer::transform<\/a>"],[0,2,"<a href=\"Http\/Transformers\/QuizManagerTransformer.php.html#33\">App\\Core\\Quiz\\Http\\Transformers\\QuizManagerTransformer::getMedia<\/a>"],[0,1,"<a href=\"Http\/Transformers\/QuizManagerTransformer.php.html#43\">App\\Core\\Quiz\\Http\\Transformers\\QuizManagerTransformer::getQuestionTypeItem<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/AnswerTransformer.php.html#35\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Admin\\AnswerTransformer::includeQuestion<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/AnswerTransformer.php.html#42\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Admin\\AnswerTransformer::includeUser<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/AnswerTransformer.php.html#49\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Admin\\AnswerTransformer::includeQuiz<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/AnswerTransformer.php.html#56\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Admin\\AnswerTransformer::includeAnswersheet<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/AnswersheetTransformer.php.html#49\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Admin\\AnswersheetTransformer::includeUser<\/a>"],[100,1,"<a href=\"Http\/Transformers\/V3\/Admin\/AnswersheetTransformer.php.html#55\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Admin\\AnswersheetTransformer::includeCorrector<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/AnswersheetTransformer.php.html#61\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Admin\\AnswersheetTransformer::includeQuiz<\/a>"],[100,1,"<a href=\"Http\/Transformers\/V3\/Admin\/AnswersheetTransformer.php.html#67\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Admin\\AnswersheetTransformer::includeAnswers<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/QuestionTransformer.php.html#46\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Admin\\QuestionTransformer::includeQuiz<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/QuestionTransformer.php.html#53\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Admin\\QuestionTransformer::includeAnswers<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/QuestionTransformer.php.html#60\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Admin\\QuestionTransformer::includeMedia<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/QuizTransformer.php.html#53\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Admin\\QuizTransformer::includeCreator<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/QuizTransformer.php.html#60\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Admin\\QuizTransformer::includeProductItem<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/QuizTransformer.php.html#67\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Admin\\QuizTransformer::includeQuestions<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/QuizTransformer.php.html#74\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Admin\\QuizTransformer::includeAnswersheets<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/AnswerTransformer.php.html#27\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Client\\AnswerTransformer::includeQuestion<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/AnswerTransformer.php.html#34\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Client\\AnswerTransformer::includeUser<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/AnswerTransformer.php.html#41\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Client\\AnswerTransformer::includeQuiz<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/AnswerTransformer.php.html#48\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Client\\AnswerTransformer::includeAnswersheet<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/AnswerTransformer.php.html#55\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Client\\AnswerTransformer::includeLogs<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/AnswerTransformer.php.html#62\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Client\\AnswerTransformer::includeReactions<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/AnswerTransformer.php.html#69\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Client\\AnswerTransformer::addReacted<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/AnswersheetTransformer.php.html#20\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Client\\AnswersheetTransformer::includeUser<\/a>"],[0,2,"<a href=\"Http\/Transformers\/V3\/Client\/AnswersheetTransformer.php.html#27\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Client\\AnswersheetTransformer::includeCorrector<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/AnswersheetTransformer.php.html#38\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Client\\AnswersheetTransformer::includeQuiz<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/AnswersheetTransformer.php.html#45\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Client\\AnswersheetTransformer::includeAnswers<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/QuestionTransformer.php.html#26\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Client\\QuestionTransformer::includeQuiz<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/QuestionTransformer.php.html#33\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Client\\QuestionTransformer::includeAnswers<\/a>"],[0,2,"<a href=\"Http\/Transformers\/V3\/Client\/QuestionTransformer.php.html#40\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Client\\QuestionTransformer::includeCurrentUserAnswer<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/QuestionTransformer.php.html#50\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Client\\QuestionTransformer::includeMedia<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/QuizTransformer.php.html#28\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Client\\QuizTransformer::includeCreator<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/QuizTransformer.php.html#35\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Client\\QuizTransformer::includeProductItem<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/QuizTransformer.php.html#42\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Client\\QuizTransformer::includeQuestions<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/QuizTransformer.php.html#49\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Client\\QuizTransformer::includeAnswersheets<\/a>"],[0,2,"<a href=\"Http\/Transformers\/V3\/Client\/QuizTransformer.php.html#56\">App\\Core\\Quiz\\Http\\Transformers\\V3\\Client\\QuizTransformer::includeCurrentUserAnswersheet<\/a>"],[0,1,"<a href=\"Jobs\/CorrectAnswersheetJob.php.html#35\">App\\Core\\Quiz\\Jobs\\CorrectAnswersheetJob::__construct<\/a>"],[0,1,"<a href=\"Jobs\/CorrectAnswersheetJob.php.html#41\">App\\Core\\Quiz\\Jobs\\CorrectAnswersheetJob::handle<\/a>"],[0,2,"<a href=\"Listeners\/UpdateAnswersheet.php.html#9\">App\\Core\\Quiz\\Listeners\\UpdateAnswersheet::handle<\/a>"],[0,1,"<a href=\"Observers\/AnswerObserver.php.html#11\">App\\Core\\Quiz\\Observers\\AnswerObserver::__construct<\/a>"],[0,1,"<a href=\"Observers\/AnswerObserver.php.html#15\">App\\Core\\Quiz\\Observers\\AnswerObserver::saved<\/a>"],[0,3,"<a href=\"Observers\/AnswersheetObserver.php.html#26\">App\\Core\\Quiz\\Observers\\AnswersheetObserver::created<\/a>"],[0,1,"<a href=\"Observers\/QuestionObserver.php.html#9\">App\\Core\\Quiz\\Observers\\QuestionObserver::saved<\/a>"],[0,2,"<a href=\"Policies\/AnswerPolicy.php.html#12\">App\\Core\\Quiz\\Policies\\AnswerPolicy::viewAny<\/a>"],[0,4,"<a href=\"Policies\/AnswerPolicy.php.html#21\">App\\Core\\Quiz\\Policies\\AnswerPolicy::correction<\/a>"],[0,1,"<a href=\"Policies\/AnswerPolicy.php.html#37\">App\\Core\\Quiz\\Policies\\AnswerPolicy::delete<\/a>"],[0,2,"<a href=\"Policies\/AnswersheetPolicy.php.html#12\">App\\Core\\Quiz\\Policies\\AnswersheetPolicy::viewAny<\/a>"],[0,4,"<a href=\"Policies\/AnswersheetPolicy.php.html#21\">App\\Core\\Quiz\\Policies\\AnswersheetPolicy::view<\/a>"],[0,3,"<a href=\"Policies\/AnswersheetPolicy.php.html#39\">App\\Core\\Quiz\\Policies\\AnswersheetPolicy::update<\/a>"],[0,1,"<a href=\"Policies\/Policy.php.html#15\">App\\Core\\Quiz\\Policies\\Policy::hasAccessByRole<\/a>"],[0,2,"<a href=\"Policies\/Policy.php.html#20\">App\\Core\\Quiz\\Policies\\Policy::hasAccessByFaculty<\/a>"],[0,2,"<a href=\"Policies\/QuestionPolicy.php.html#13\">App\\Core\\Quiz\\Policies\\QuestionPolicy::viewAny<\/a>"],[0,4,"<a href=\"Policies\/QuestionPolicy.php.html#22\">App\\Core\\Quiz\\Policies\\QuestionPolicy::create<\/a>"],[0,4,"<a href=\"Policies\/QuestionPolicy.php.html#38\">App\\Core\\Quiz\\Policies\\QuestionPolicy::update<\/a>"],[0,4,"<a href=\"Policies\/QuestionPolicy.php.html#54\">App\\Core\\Quiz\\Policies\\QuestionPolicy::delete<\/a>"],[0,2,"<a href=\"Policies\/QuizPolicy.php.html#12\">App\\Core\\Quiz\\Policies\\QuizPolicy::viewAny<\/a>"],[0,3,"<a href=\"Policies\/QuizPolicy.php.html#21\">App\\Core\\Quiz\\Policies\\QuizPolicy::manage<\/a>"],[0,4,"<a href=\"Policies\/QuizPolicy.php.html#33\">App\\Core\\Quiz\\Policies\\QuizPolicy::update<\/a>"],[0,2,"<a href=\"Policies\/QuizPolicy.php.html#49\">App\\Core\\Quiz\\Policies\\QuizPolicy::participate<\/a>"],[100,1,"<a href=\"Providers\/QuizPoliciesServiceProvider.php.html#36\">App\\Core\\Quiz\\Providers\\QuizPoliciesServiceProvider::boot<\/a>"],[100,1,"<a href=\"Providers\/QuizRouteServiceProvider.php.html#31\">App\\Core\\Quiz\\Providers\\QuizRouteServiceProvider::boot<\/a>"],[100,1,"<a href=\"Providers\/QuizRouteServiceProvider.php.html#36\">App\\Core\\Quiz\\Providers\\QuizRouteServiceProvider::map<\/a>"],[100,1,"<a href=\"Providers\/QuizRouteServiceProvider.php.html#41\">App\\Core\\Quiz\\Providers\\QuizRouteServiceProvider::mapWebRoutes<\/a>"],[100,1,"<a href=\"Providers\/QuizServiceProvider.php.html#30\">App\\Core\\Quiz\\Providers\\QuizServiceProvider::register<\/a>"],[0,1,"<a href=\"Repositories\/AnswerLogRepository.php.html#18\">App\\Core\\Quiz\\Repositories\\AnswerLogRepository::model<\/a>"],[0,1,"<a href=\"Repositories\/AnswerRepository.php.html#20\">App\\Core\\Quiz\\Repositories\\AnswerRepository::model<\/a>"],[0,1,"<a href=\"Repositories\/AnswersheetRepository.php.html#19\">App\\Core\\Quiz\\Repositories\\AnswersheetRepository::model<\/a>"],[0,1,"<a href=\"Repositories\/QuestionRepository.php.html#18\">App\\Core\\Quiz\\Repositories\\QuestionRepository::model<\/a>"],[0,1,"<a href=\"Repositories\/QuizRepository.php.html#20\">App\\Core\\Quiz\\Repositories\\QuizRepository::model<\/a>"],[0,1,"<a href=\"Services\/AnswerService.php.html#12\">App\\Core\\Quiz\\Services\\AnswerService::__construct<\/a>"],[0,3,"<a href=\"Services\/AnswerService.php.html#16\">App\\Core\\Quiz\\Services\\AnswerService::correction<\/a>"],[0,1,"<a href=\"Services\/AnswersheetService.php.html#33\">App\\Core\\Quiz\\Services\\AnswersheetService::__construct<\/a>"],[0,4,"<a href=\"Services\/AnswersheetService.php.html#38\">App\\Core\\Quiz\\Services\\AnswersheetService::startAnswersheet<\/a>"],[0,4,"<a href=\"Services\/AnswersheetService.php.html#62\">App\\Core\\Quiz\\Services\\AnswersheetService::endAnswersheet<\/a>"],[0,6,"<a href=\"Services\/AnswersheetService.php.html#83\">App\\Core\\Quiz\\Services\\AnswersheetService::correction<\/a>"],[0,5,"<a href=\"Services\/AnswersheetService.php.html#111\">App\\Core\\Quiz\\Services\\AnswersheetService::getStatus<\/a>"],[0,1,"<a href=\"Services\/CacheHandlers\/QuestionCacheHandler.php.html#26\">App\\Core\\Quiz\\Services\\CacheHandlers\\QuestionCacheHandler::getHostModelID<\/a>"],[0,1,"<a href=\"Services\/CacheHandlers\/QuestionCacheHandler.php.html#36\">App\\Core\\Quiz\\Services\\CacheHandlers\\QuestionCacheHandler::answerCount<\/a>"],[0,1,"<a href=\"Services\/QuestionService.php.html#37\">App\\Core\\Quiz\\Services\\QuestionService::__construct<\/a>"],[0,5,"<a href=\"Services\/QuestionService.php.html#44\">App\\Core\\Quiz\\Services\\QuestionService::answer<\/a>"],[0,5,"<a href=\"Services\/QuestionService.php.html#81\">App\\Core\\Quiz\\Services\\QuestionService::checkEndDurationTime<\/a>"],[0,1,"<a href=\"Services\/QuestionService.php.html#94\">App\\Core\\Quiz\\Services\\QuestionService::checkAlreadyAnswer<\/a>"],[0,1,"<a href=\"Services\/QuestionService.php.html#104\">App\\Core\\Quiz\\Services\\QuestionService::submitAnswer<\/a>"],[0,5,"<a href=\"Services\/QuestionService.php.html#128\">App\\Core\\Quiz\\Services\\QuestionService::getAnswerStatus<\/a>"],[0,1,"<a href=\"Services\/QuestionService.php.html#142\">App\\Core\\Quiz\\Services\\QuestionService::isAnswerCorrect<\/a>"],[0,2,"<a href=\"Services\/QuestionService.php.html#151\">App\\Core\\Quiz\\Services\\QuestionService::getCorrectedAnswer<\/a>"],[0,3,"<a href=\"Services\/QuestionService.php.html#166\">App\\Core\\Quiz\\Services\\QuestionService::getPoint<\/a>"],[0,2,"<a href=\"Services\/QuestionService.php.html#175\">App\\Core\\Quiz\\Services\\QuestionService::checkFinishAnswering<\/a>"],[0,4,"<a href=\"Services\/QuizAccessService.php.html#11\">App\\Core\\Quiz\\Services\\QuizAccessService::access<\/a>"],[0,1,"<a href=\"Services\/Types\/DescriptiveAnswer.php.html#13\">App\\Core\\Quiz\\Services\\Types\\DescriptiveAnswer::__construct<\/a>"],[0,2,"<a href=\"Services\/Types\/DescriptiveAnswer.php.html#18\">App\\Core\\Quiz\\Services\\Types\\DescriptiveAnswer::validate<\/a>"],[0,1,"<a href=\"Services\/Types\/DescriptiveAnswer.php.html#34\">App\\Core\\Quiz\\Services\\Types\\DescriptiveAnswer::normalizeAnswer<\/a>"],[0,1,"<a href=\"Services\/Types\/DescriptiveAnswer.php.html#39\">App\\Core\\Quiz\\Services\\Types\\DescriptiveAnswer::action<\/a>"],[0,1,"<a href=\"Services\/Types\/FileAnswer.php.html#15\">App\\Core\\Quiz\\Services\\Types\\FileAnswer::__construct<\/a>"],[0,5,"<a href=\"Services\/Types\/FileAnswer.php.html#20\">App\\Core\\Quiz\\Services\\Types\\FileAnswer::validate<\/a>"],[0,1,"<a href=\"Services\/Types\/FileAnswer.php.html#45\">App\\Core\\Quiz\\Services\\Types\\FileAnswer::normalizeAnswer<\/a>"],[0,1,"<a href=\"Services\/Types\/FileAnswer.php.html#50\">App\\Core\\Quiz\\Services\\Types\\FileAnswer::action<\/a>"],[0,3,"<a href=\"Services\/Types\/LikertAnswer.php.html#11\">App\\Core\\Quiz\\Services\\Types\\LikertAnswer::validate<\/a>"],[0,1,"<a href=\"Services\/Types\/LikertAnswer.php.html#22\">App\\Core\\Quiz\\Services\\Types\\LikertAnswer::normalizeAnswer<\/a>"],[0,1,"<a href=\"Services\/Types\/LikertAnswer.php.html#27\">App\\Core\\Quiz\\Services\\Types\\LikertAnswer::action<\/a>"],[0,3,"<a href=\"Services\/Types\/MultiChoiceAnswer.php.html#11\">App\\Core\\Quiz\\Services\\Types\\MultiChoiceAnswer::validate<\/a>"],[0,2,"<a href=\"Services\/Types\/MultiChoiceAnswer.php.html#22\">App\\Core\\Quiz\\Services\\Types\\MultiChoiceAnswer::normalizeAnswer<\/a>"],[0,1,"<a href=\"Services\/Types\/MultiChoiceAnswer.php.html#31\">App\\Core\\Quiz\\Services\\Types\\MultiChoiceAnswer::action<\/a>"],[0,2,"<a href=\"Services\/Types\/RepositoryAnswer.php.html#11\">App\\Core\\Quiz\\Services\\Types\\RepositoryAnswer::validate<\/a>"],[0,1,"<a href=\"Services\/Types\/RepositoryAnswer.php.html#20\">App\\Core\\Quiz\\Services\\Types\\RepositoryAnswer::normalizeAnswer<\/a>"],[0,1,"<a href=\"Services\/Types\/RepositoryAnswer.php.html#25\">App\\Core\\Quiz\\Services\\Types\\RepositoryAnswer::action<\/a>"],[0,1,"<a href=\"Validators\/AnswerValidator.php.html#10\">App\\Core\\Quiz\\Validators\\AnswerValidator::rules<\/a>"],[0,1,"<a href=\"Validators\/AnswerValidator.php.html#21\">App\\Core\\Quiz\\Validators\\AnswerValidator::attributes<\/a>"],[0,1,"<a href=\"Validators\/AnswersheetValidator.php.html#9\">App\\Core\\Quiz\\Validators\\AnswersheetValidator::rules<\/a>"],[0,3,"<a href=\"Validators\/QuestionValidator.php.html#11\">App\\Core\\Quiz\\Validators\\QuestionValidator::rules<\/a>"],[0,1,"<a href=\"Validators\/QuestionValidator.php.html#41\">App\\Core\\Quiz\\Validators\\QuestionValidator::attributes<\/a>"],[0,1,"<a href=\"Validators\/QuestionValidator.php.html#57\">App\\Core\\Quiz\\Validators\\QuestionValidator::messages<\/a>"],[0,11,"<a href=\"Validators\/QuestionValidator.php.html#64\">App\\Core\\Quiz\\Validators\\QuestionValidator::hasCustomError<\/a>"],[0,1,"<a href=\"Validators\/QuizManagerValidator.php.html#11\">App\\Core\\Quiz\\Validators\\QuizManagerValidator::rules<\/a>"],[0,1,"<a href=\"Validators\/QuizValidator.php.html#10\">App\\Core\\Quiz\\Validators\\QuizValidator::rules<\/a>"],[0,1,"<a href=\"Validators\/QuizValidator.php.html#21\">App\\Core\\Quiz\\Validators\\QuizValidator::attributes<\/a>"],[0,1,"<a href=\"Validators\/UserParticipateQuizValidator.php.html#10\">App\\Core\\Quiz\\Validators\\UserParticipateQuizValidator::rules<\/a>"],[0,3,"<a href=\"Validators\/UserParticipateQuizValidator.php.html#17\">App\\Core\\Quiz\\Validators\\UserParticipateQuizValidator::hasCustomError<\/a>"],[0,1,"<a href=\"View\/UserParticipateQuizForm.php.html#12\">App\\Core\\Quiz\\View\\UserParticipateQuizForm::__construct<\/a>"],[0,1,"<a href=\"View\/UserParticipateQuizForm.php.html#16\">App\\Core\\Quiz\\View\\UserParticipateQuizForm::render<\/a>"],[0,1,"<a href=\"Enums\/AnswerStatus.php.html#14\">App\\Core\\Quiz\\Enums\\AnswerStatus::toPersian<\/a>"],[0,1,"<a href=\"Enums\/AnswerStatus.php.html#25\">App\\Core\\Quiz\\Enums\\AnswerStatus::toClass<\/a>"],[0,1,"<a href=\"Enums\/AnswerStatus.php.html#36\">App\\Core\\Quiz\\Enums\\AnswerStatus::isPending<\/a>"],[0,1,"<a href=\"Enums\/AnswerStatus.php.html#40\">App\\Core\\Quiz\\Enums\\AnswerStatus::isCorrect<\/a>"],[0,1,"<a href=\"Enums\/AnswerStatus.php.html#44\">App\\Core\\Quiz\\Enums\\AnswerStatus::isIncorrect<\/a>"],[0,1,"<a href=\"Enums\/AnswersheetStatus.php.html#14\">App\\Core\\Quiz\\Enums\\AnswersheetStatus::toPersian<\/a>"],[0,1,"<a href=\"Enums\/AnswersheetStatus.php.html#26\">App\\Core\\Quiz\\Enums\\AnswersheetStatus::toClass<\/a>"],[0,1,"<a href=\"Enums\/DifficultyLevel.php.html#12\">App\\Core\\Quiz\\Enums\\DifficultyLevel::toPersian<\/a>"],[0,1,"<a href=\"Enums\/QuestionType.php.html#35\">App\\Core\\Quiz\\Enums\\QuestionType::items<\/a>"],[0,1,"<a href=\"Enums\/QuestionType.php.html#44\">App\\Core\\Quiz\\Enums\\QuestionType::needToBeCorrection<\/a>"],[0,1,"<a href=\"Enums\/QuestionType.php.html#49\">App\\Core\\Quiz\\Enums\\QuestionType::isMultiChoice<\/a>"],[0,1,"<a href=\"Enums\/QuestionType.php.html#54\">App\\Core\\Quiz\\Enums\\QuestionType::isDescriptive<\/a>"],[0,1,"<a href=\"Enums\/QuestionType.php.html#59\">App\\Core\\Quiz\\Enums\\QuestionType::isLikert<\/a>"],[0,1,"<a href=\"Enums\/QuestionType.php.html#64\">App\\Core\\Quiz\\Enums\\QuestionType::isRepository<\/a>"],[0,1,"<a href=\"Enums\/QuestionType.php.html#69\">App\\Core\\Quiz\\Enums\\QuestionType::isFile<\/a>"],[0,1,"<a href=\"Enums\/QuestionType.php.html#74\">App\\Core\\Quiz\\Enums\\QuestionType::toPersian<\/a>"],[0,1,"<a href=\"Enums\/QuestionType.php.html#85\">App\\Core\\Quiz\\Enums\\QuestionType::toIcon<\/a>"],[0,1,"<a href=\"Enums\/QuestionType.php.html#96\">App\\Core\\Quiz\\Enums\\QuestionType::getAnswerStrategy<\/a>"],[0,1,"<a href=\"Enums\/QuizType.php.html#11\">App\\Core\\Quiz\\Enums\\QuizType::toPersian<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>

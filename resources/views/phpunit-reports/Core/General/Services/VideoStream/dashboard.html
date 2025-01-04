@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/app/Core/General/Services/VideoStream</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../../../../_css/bootstrap.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../../_css/nv.d3.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../../_css/style.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../../../../index.html">/var/www/app</a></li>
+         <li class="breadcrumb-item"><a href="../../../index.html">Core</a></li>
+         <li class="breadcrumb-item"><a href="../../index.html">General</a></li>
+         <li class="breadcrumb-item"><a href="../index.html">Services</a></li>
+         <li class="breadcrumb-item"><a href="index.html">VideoStream</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="DTOs/ArvanCloudChannelCollectionDTO.php.html#5">App\Core\General\Services\VideoStream\DTOs\ArvanCloudChannelCollectionDTO</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/ArvanCloudVideoCollectionDTO.php.html#5">App\Core\General\Services\VideoStream\DTOs\ArvanCloudVideoCollectionDTO</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/CreateVideoDto.php.html#22">App\Core\General\Services\VideoStream\DTOs\CreateVideoDto</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/KavimoChannelCollectionDTO.php.html#5">App\Core\General\Services\VideoStream\DTOs\KavimoChannelCollectionDTO</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/KavimoVideoCollectionDTO.php.html#5">App\Core\General\Services\VideoStream\DTOs\KavimoVideoCollectionDTO</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/ArvanCloudStreamer.php.html#28">App\Core\General\Services\VideoStream\Factories\ArvanCloudStreamer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/ArvanCloudStreamerFactory.php.html#8">App\Core\General\Services\VideoStream\Factories\ArvanCloudStreamerFactory</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/KavimoStreamer.php.html#28">App\Core\General\Services\VideoStream\Factories\KavimoStreamer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/KavimoStreamerFactory.php.html#8">App\Core\General\Services\VideoStream\Factories\KavimoStreamerFactory</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/VideoStreamFactory.php.html#7">App\Core\General\Services\VideoStream\Factories\VideoStreamFactory</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="VideoStream.php.html#24">App\Core\General\Services\VideoStream\VideoStream</a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Factories/ArvanCloudStreamer.php.html#28">App\Core\General\Services\VideoStream\Factories\ArvanCloudStreamer</a></td><td class="text-right">1892</td></tr>
+       <tr><td><a href="Factories/KavimoStreamer.php.html#28">App\Core\General\Services\VideoStream\Factories\KavimoStreamer</a></td><td class="text-right">1560</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="DTOs/ArvanCloudChannelCollectionDTO.php.html#14"><abbr title="App\Core\General\Services\VideoStream\DTOs\ArvanCloudChannelCollectionDTO::collection">collection</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/ArvanCloudChannelCollectionDTO.php.html#25"><abbr title="App\Core\General\Services\VideoStream\DTOs\ArvanCloudChannelCollectionDTO::make">make</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/ArvanCloudChannelCollectionDTO.php.html#34"><abbr title="App\Core\General\Services\VideoStream\DTOs\ArvanCloudChannelCollectionDTO::getCollectionData">getCollectionData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/ArvanCloudChannelCollectionDTO.php.html#44"><abbr title="App\Core\General\Services\VideoStream\DTOs\ArvanCloudChannelCollectionDTO::getMakeData">getMakeData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/ArvanCloudChannelCollectionDTO.php.html#55"><abbr title="App\Core\General\Services\VideoStream\DTOs\ArvanCloudChannelCollectionDTO::getLinks">getLinks</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/ArvanCloudChannelCollectionDTO.php.html#63"><abbr title="App\Core\General\Services\VideoStream\DTOs\ArvanCloudChannelCollectionDTO::getMeta">getMeta</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/ArvanCloudChannelCollectionDTO.php.html#68"><abbr title="App\Core\General\Services\VideoStream\DTOs\ArvanCloudChannelCollectionDTO::getPayload">getPayload</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/ArvanCloudChannelCollectionDTO.php.html#73"><abbr title="App\Core\General\Services\VideoStream\DTOs\ArvanCloudChannelCollectionDTO::getData">getData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/ArvanCloudChannelCollectionDTO.php.html#84"><abbr title="App\Core\General\Services\VideoStream\DTOs\ArvanCloudChannelCollectionDTO::getChannel">getChannel</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/ArvanCloudVideoCollectionDTO.php.html#14"><abbr title="App\Core\General\Services\VideoStream\DTOs\ArvanCloudVideoCollectionDTO::collection">collection</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/ArvanCloudVideoCollectionDTO.php.html#25"><abbr title="App\Core\General\Services\VideoStream\DTOs\ArvanCloudVideoCollectionDTO::make">make</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/ArvanCloudVideoCollectionDTO.php.html#34"><abbr title="App\Core\General\Services\VideoStream\DTOs\ArvanCloudVideoCollectionDTO::getCollectionData">getCollectionData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/ArvanCloudVideoCollectionDTO.php.html#44"><abbr title="App\Core\General\Services\VideoStream\DTOs\ArvanCloudVideoCollectionDTO::getMakeData">getMakeData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/ArvanCloudVideoCollectionDTO.php.html#55"><abbr title="App\Core\General\Services\VideoStream\DTOs\ArvanCloudVideoCollectionDTO::getLinks">getLinks</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/ArvanCloudVideoCollectionDTO.php.html#63"><abbr title="App\Core\General\Services\VideoStream\DTOs\ArvanCloudVideoCollectionDTO::getMeta">getMeta</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/ArvanCloudVideoCollectionDTO.php.html#68"><abbr title="App\Core\General\Services\VideoStream\DTOs\ArvanCloudVideoCollectionDTO::getPayload">getPayload</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/ArvanCloudVideoCollectionDTO.php.html#73"><abbr title="App\Core\General\Services\VideoStream\DTOs\ArvanCloudVideoCollectionDTO::getData">getData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/ArvanCloudVideoCollectionDTO.php.html#88"><abbr title="App\Core\General\Services\VideoStream\DTOs\ArvanCloudVideoCollectionDTO::getVideo">getVideo</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/CreateVideoDto.php.html#34"><abbr title="App\Core\General\Services\VideoStream\DTOs\CreateVideoDto::getVideoId">getVideoId</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/CreateVideoDto.php.html#39"><abbr title="App\Core\General\Services\VideoStream\DTOs\CreateVideoDto::setVideoId">setVideoId</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/CreateVideoDto.php.html#46"><abbr title="App\Core\General\Services\VideoStream\DTOs\CreateVideoDto::getUserId">getUserId</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/CreateVideoDto.php.html#51"><abbr title="App\Core\General\Services\VideoStream\DTOs\CreateVideoDto::setUserId">setUserId</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/CreateVideoDto.php.html#58"><abbr title="App\Core\General\Services\VideoStream\DTOs\CreateVideoDto::getTitle">getTitle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/CreateVideoDto.php.html#63"><abbr title="App\Core\General\Services\VideoStream\DTOs\CreateVideoDto::setTitle">setTitle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/CreateVideoDto.php.html#70"><abbr title="App\Core\General\Services\VideoStream\DTOs\CreateVideoDto::getStatusCode">getStatusCode</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/CreateVideoDto.php.html#75"><abbr title="App\Core\General\Services\VideoStream\DTOs\CreateVideoDto::setStatusCode">setStatusCode</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/CreateVideoDto.php.html#82"><abbr title="App\Core\General\Services\VideoStream\DTOs\CreateVideoDto::getError">getError</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/CreateVideoDto.php.html#87"><abbr title="App\Core\General\Services\VideoStream\DTOs\CreateVideoDto::setError">setError</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/CreateVideoDto.php.html#94"><abbr title="App\Core\General\Services\VideoStream\DTOs\CreateVideoDto::isSuccessful">isSuccessful</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/KavimoChannelCollectionDTO.php.html#11"><abbr title="App\Core\General\Services\VideoStream\DTOs\KavimoChannelCollectionDTO::collection">collection</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/KavimoChannelCollectionDTO.php.html#20"><abbr title="App\Core\General\Services\VideoStream\DTOs\KavimoChannelCollectionDTO::make">make</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/KavimoChannelCollectionDTO.php.html#29"><abbr title="App\Core\General\Services\VideoStream\DTOs\KavimoChannelCollectionDTO::getCollectionData">getCollectionData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/KavimoChannelCollectionDTO.php.html#39"><abbr title="App\Core\General\Services\VideoStream\DTOs\KavimoChannelCollectionDTO::getMakeData">getMakeData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/KavimoChannelCollectionDTO.php.html#47"><abbr title="App\Core\General\Services\VideoStream\DTOs\KavimoChannelCollectionDTO::getPayload">getPayload</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/KavimoChannelCollectionDTO.php.html#52"><abbr title="App\Core\General\Services\VideoStream\DTOs\KavimoChannelCollectionDTO::getData">getData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/KavimoChannelCollectionDTO.php.html#63"><abbr title="App\Core\General\Services\VideoStream\DTOs\KavimoChannelCollectionDTO::getChannel">getChannel</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/KavimoVideoCollectionDTO.php.html#11"><abbr title="App\Core\General\Services\VideoStream\DTOs\KavimoVideoCollectionDTO::collection">collection</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/KavimoVideoCollectionDTO.php.html#20"><abbr title="App\Core\General\Services\VideoStream\DTOs\KavimoVideoCollectionDTO::make">make</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/KavimoVideoCollectionDTO.php.html#29"><abbr title="App\Core\General\Services\VideoStream\DTOs\KavimoVideoCollectionDTO::getCollectionData">getCollectionData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/KavimoVideoCollectionDTO.php.html#39"><abbr title="App\Core\General\Services\VideoStream\DTOs\KavimoVideoCollectionDTO::getMakeData">getMakeData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/KavimoVideoCollectionDTO.php.html#47"><abbr title="App\Core\General\Services\VideoStream\DTOs\KavimoVideoCollectionDTO::getPayload">getPayload</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/KavimoVideoCollectionDTO.php.html#52"><abbr title="App\Core\General\Services\VideoStream\DTOs\KavimoVideoCollectionDTO::getData">getData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="DTOs/KavimoVideoCollectionDTO.php.html#67"><abbr title="App\Core\General\Services\VideoStream\DTOs\KavimoVideoCollectionDTO::getChannel">getChannel</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/ArvanCloudStreamer.php.html#30"><abbr title="App\Core\General\Services\VideoStream\Factories\ArvanCloudStreamer::apiKey">apiKey</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/ArvanCloudStreamer.php.html#35"><abbr title="App\Core\General\Services\VideoStream\Factories\ArvanCloudStreamer::request">request</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/ArvanCloudStreamer.php.html#50"><abbr title="App\Core\General\Services\VideoStream\Factories\ArvanCloudStreamer::get">get</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/ArvanCloudStreamer.php.html#55"><abbr title="App\Core\General\Services\VideoStream\Factories\ArvanCloudStreamer::post">post</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/ArvanCloudStreamer.php.html#60"><abbr title="App\Core\General\Services\VideoStream\Factories\ArvanCloudStreamer::patch">patch</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/ArvanCloudStreamer.php.html#65"><abbr title="App\Core\General\Services\VideoStream\Factories\ArvanCloudStreamer::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/ArvanCloudStreamer.php.html#70"><abbr title="App\Core\General\Services\VideoStream\Factories\ArvanCloudStreamer::succeed">succeed</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/ArvanCloudStreamer.php.html#75"><abbr title="App\Core\General\Services\VideoStream\Factories\ArvanCloudStreamer::getChannels">getChannels</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/ArvanCloudStreamer.php.html#96"><abbr title="App\Core\General\Services\VideoStream\Factories\ArvanCloudStreamer::getChannel">getChannel</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/ArvanCloudStreamer.php.html#108"><abbr title="App\Core\General\Services\VideoStream\Factories\ArvanCloudStreamer::createChannel">createChannel</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/ArvanCloudStreamer.php.html#128"><abbr title="App\Core\General\Services\VideoStream\Factories\ArvanCloudStreamer::updateChannel">updateChannel</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/ArvanCloudStreamer.php.html#148"><abbr title="App\Core\General\Services\VideoStream\Factories\ArvanCloudStreamer::deleteChannel">deleteChannel</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/ArvanCloudStreamer.php.html#158"><abbr title="App\Core\General\Services\VideoStream\Factories\ArvanCloudStreamer::getVideos">getVideos</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/ArvanCloudStreamer.php.html#179"><abbr title="App\Core\General\Services\VideoStream\Factories\ArvanCloudStreamer::getVideo">getVideo</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/ArvanCloudStreamer.php.html#191"><abbr title="App\Core\General\Services\VideoStream\Factories\ArvanCloudStreamer::createVideo">createVideo</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/ArvanCloudStreamer.php.html#222"><abbr title="App\Core\General\Services\VideoStream\Factories\ArvanCloudStreamer::updateVideo">updateVideo</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/ArvanCloudStreamer.php.html#239"><abbr title="App\Core\General\Services\VideoStream\Factories\ArvanCloudStreamer::deleteVideo">deleteVideo</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/ArvanCloudStreamer.php.html#249"><abbr title="App\Core\General\Services\VideoStream\Factories\ArvanCloudStreamer::getVideoPlayerScript">getVideoPlayerScript</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/ArvanCloudStreamerFactory.php.html#11"><abbr title="App\Core\General\Services\VideoStream\Factories\ArvanCloudStreamerFactory::createStreamer">createStreamer</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/KavimoStreamer.php.html#30"><abbr title="App\Core\General\Services\VideoStream\Factories\KavimoStreamer::apiKey">apiKey</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/KavimoStreamer.php.html#35"><abbr title="App\Core\General\Services\VideoStream\Factories\KavimoStreamer::request">request</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/KavimoStreamer.php.html#50"><abbr title="App\Core\General\Services\VideoStream\Factories\KavimoStreamer::get">get</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/KavimoStreamer.php.html#55"><abbr title="App\Core\General\Services\VideoStream\Factories\KavimoStreamer::post">post</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/KavimoStreamer.php.html#60"><abbr title="App\Core\General\Services\VideoStream\Factories\KavimoStreamer::patch">patch</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/KavimoStreamer.php.html#65"><abbr title="App\Core\General\Services\VideoStream\Factories\KavimoStreamer::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/KavimoStreamer.php.html#70"><abbr title="App\Core\General\Services\VideoStream\Factories\KavimoStreamer::succeed">succeed</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/KavimoStreamer.php.html#75"><abbr title="App\Core\General\Services\VideoStream\Factories\KavimoStreamer::getChannels">getChannels</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/KavimoStreamer.php.html#87"><abbr title="App\Core\General\Services\VideoStream\Factories\KavimoStreamer::getChannel">getChannel</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/KavimoStreamer.php.html#101"><abbr title="App\Core\General\Services\VideoStream\Factories\KavimoStreamer::createChannel">createChannel</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/KavimoStreamer.php.html#123"><abbr title="App\Core\General\Services\VideoStream\Factories\KavimoStreamer::updateChannel">updateChannel</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/KavimoStreamer.php.html#148"><abbr title="App\Core\General\Services\VideoStream\Factories\KavimoStreamer::deleteChannel">deleteChannel</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/KavimoStreamer.php.html#160"><abbr title="App\Core\General\Services\VideoStream\Factories\KavimoStreamer::getVideos">getVideos</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/KavimoStreamer.php.html#177"><abbr title="App\Core\General\Services\VideoStream\Factories\KavimoStreamer::getVideo">getVideo</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/KavimoStreamer.php.html#190"><abbr title="App\Core\General\Services\VideoStream\Factories\KavimoStreamer::createVideo">createVideo</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/KavimoStreamer.php.html#216"><abbr title="App\Core\General\Services\VideoStream\Factories\KavimoStreamer::updateVideo">updateVideo</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/KavimoStreamer.php.html#233"><abbr title="App\Core\General\Services\VideoStream\Factories\KavimoStreamer::deleteVideo">deleteVideo</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/KavimoStreamer.php.html#245"><abbr title="App\Core\General\Services\VideoStream\Factories\KavimoStreamer::getVideoPlayerScript">getVideoPlayerScript</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/KavimoStreamerFactory.php.html#11"><abbr title="App\Core\General\Services\VideoStream\Factories\KavimoStreamerFactory::createStreamer">createStreamer</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Factories/VideoStreamFactory.php.html#9"><abbr title="App\Core\General\Services\VideoStream\Factories\VideoStreamFactory::create">create</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="VideoStream.php.html#28"><abbr title="App\Core\General\Services\VideoStream\VideoStream::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="VideoStream.php.html#33"><abbr title="App\Core\General\Services\VideoStream\VideoStream::getChannels">getChannels</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="VideoStream.php.html#38"><abbr title="App\Core\General\Services\VideoStream\VideoStream::getChannel">getChannel</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="VideoStream.php.html#43"><abbr title="App\Core\General\Services\VideoStream\VideoStream::createChannel">createChannel</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="VideoStream.php.html#48"><abbr title="App\Core\General\Services\VideoStream\VideoStream::updateChannel">updateChannel</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="VideoStream.php.html#53"><abbr title="App\Core\General\Services\VideoStream\VideoStream::deleteChannel">deleteChannel</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="VideoStream.php.html#58"><abbr title="App\Core\General\Services\VideoStream\VideoStream::getVideos">getVideos</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="VideoStream.php.html#63"><abbr title="App\Core\General\Services\VideoStream\VideoStream::getVideo">getVideo</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="VideoStream.php.html#68"><abbr title="App\Core\General\Services\VideoStream\VideoStream::createVideo">createVideo</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="VideoStream.php.html#73"><abbr title="App\Core\General\Services\VideoStream\VideoStream::updateVideo">updateVideo</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="VideoStream.php.html#78"><abbr title="App\Core\General\Services\VideoStream\VideoStream::deleteVideo">deleteVideo</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="VideoStream.php.html#83"><abbr title="App\Core\General\Services\VideoStream\VideoStream::getVideoPlayerScript">getVideoPlayerScript</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="VideoStream.php.html#88"><abbr title="App\Core\General\Services\VideoStream\VideoStream::createStreamer">createStreamer</abbr></a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Factories/ArvanCloudStreamer.php.html#191"><abbr title="App\Core\General\Services\VideoStream\Factories\ArvanCloudStreamer::createVideo">createVideo</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Factories/ArvanCloudStreamer.php.html#75"><abbr title="App\Core\General\Services\VideoStream\Factories\ArvanCloudStreamer::getChannels">getChannels</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Factories/ArvanCloudStreamer.php.html#108"><abbr title="App\Core\General\Services\VideoStream\Factories\ArvanCloudStreamer::createChannel">createChannel</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Factories/ArvanCloudStreamer.php.html#128"><abbr title="App\Core\General\Services\VideoStream\Factories\ArvanCloudStreamer::updateChannel">updateChannel</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Factories/ArvanCloudStreamer.php.html#158"><abbr title="App\Core\General\Services\VideoStream\Factories\ArvanCloudStreamer::getVideos">getVideos</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Factories/KavimoStreamer.php.html#190"><abbr title="App\Core\General\Services\VideoStream\Factories\KavimoStreamer::createVideo">createVideo</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Factories/KavimoStreamer.php.html#245"><abbr title="App\Core\General\Services\VideoStream\Factories\KavimoStreamer::getVideoPlayerScript">getVideoPlayerScript</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Factories/ArvanCloudStreamer.php.html#35"><abbr title="App\Core\General\Services\VideoStream\Factories\ArvanCloudStreamer::request">request</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Factories/ArvanCloudStreamer.php.html#222"><abbr title="App\Core\General\Services\VideoStream\Factories\ArvanCloudStreamer::updateVideo">updateVideo</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Factories/KavimoStreamer.php.html#35"><abbr title="App\Core\General\Services\VideoStream\Factories\KavimoStreamer::request">request</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Factories/KavimoStreamer.php.html#101"><abbr title="App\Core\General\Services\VideoStream\Factories\KavimoStreamer::createChannel">createChannel</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Factories/KavimoStreamer.php.html#123"><abbr title="App\Core\General\Services\VideoStream\Factories\KavimoStreamer::updateChannel">updateChannel</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Factories/KavimoStreamer.php.html#160"><abbr title="App\Core\General\Services\VideoStream\Factories\KavimoStreamer::getVideos">getVideos</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Factories/KavimoStreamer.php.html#216"><abbr title="App\Core\General\Services\VideoStream\Factories\KavimoStreamer::updateVideo">updateVideo</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Factories/ArvanCloudStreamer.php.html#96"><abbr title="App\Core\General\Services\VideoStream\Factories\ArvanCloudStreamer::getChannel">getChannel</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Factories/ArvanCloudStreamer.php.html#148"><abbr title="App\Core\General\Services\VideoStream\Factories\ArvanCloudStreamer::deleteChannel">deleteChannel</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Factories/ArvanCloudStreamer.php.html#179"><abbr title="App\Core\General\Services\VideoStream\Factories\ArvanCloudStreamer::getVideo">getVideo</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Factories/ArvanCloudStreamer.php.html#239"><abbr title="App\Core\General\Services\VideoStream\Factories\ArvanCloudStreamer::deleteVideo">deleteVideo</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Factories/ArvanCloudStreamer.php.html#249"><abbr title="App\Core\General\Services\VideoStream\Factories\ArvanCloudStreamer::getVideoPlayerScript">getVideoPlayerScript</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Factories/KavimoStreamer.php.html#75"><abbr title="App\Core\General\Services\VideoStream\Factories\KavimoStreamer::getChannels">getChannels</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Factories/KavimoStreamer.php.html#87"><abbr title="App\Core\General\Services\VideoStream\Factories\KavimoStreamer::getChannel">getChannel</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Factories/KavimoStreamer.php.html#148"><abbr title="App\Core\General\Services\VideoStream\Factories\KavimoStreamer::deleteChannel">deleteChannel</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Factories/KavimoStreamer.php.html#177"><abbr title="App\Core\General\Services\VideoStream\Factories\KavimoStreamer::getVideo">getVideo</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Factories/KavimoStreamer.php.html#233"><abbr title="App\Core\General\Services\VideoStream\Factories\KavimoStreamer::deleteVideo">deleteVideo</abbr></a></td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 9.2.32</a> using <a href="https://secure.php.net/" target="_top">PHP 8.1.31</a> and <a href="https://phpunit.de/">PHPUnit 9.6.22</a> at Thu Jan 2 18:35:57 +0330 2025.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../../../../_js/jquery.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../../_js/d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../../_js/nv.d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([11,0,0,0,0,0,0,0,0,0,0,0], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([95,0,0,0,0,0,0,0,0,0,0,0], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[0,9,"<a href=\"DTOs\/ArvanCloudChannelCollectionDTO.php.html#5\">App\\Core\\General\\Services\\VideoStream\\DTOs\\ArvanCloudChannelCollectionDTO<\/a>"],[0,9,"<a href=\"DTOs\/ArvanCloudVideoCollectionDTO.php.html#5\">App\\Core\\General\\Services\\VideoStream\\DTOs\\ArvanCloudVideoCollectionDTO<\/a>"],[0,11,"<a href=\"DTOs\/CreateVideoDto.php.html#22\">App\\Core\\General\\Services\\VideoStream\\DTOs\\CreateVideoDto<\/a>"],[0,7,"<a href=\"DTOs\/KavimoChannelCollectionDTO.php.html#5\">App\\Core\\General\\Services\\VideoStream\\DTOs\\KavimoChannelCollectionDTO<\/a>"],[0,7,"<a href=\"DTOs\/KavimoVideoCollectionDTO.php.html#5\">App\\Core\\General\\Services\\VideoStream\\DTOs\\KavimoVideoCollectionDTO<\/a>"],[0,43,"<a href=\"Factories\/ArvanCloudStreamer.php.html#28\">App\\Core\\General\\Services\\VideoStream\\Factories\\ArvanCloudStreamer<\/a>"],[0,1,"<a href=\"Factories\/ArvanCloudStreamerFactory.php.html#8\">App\\Core\\General\\Services\\VideoStream\\Factories\\ArvanCloudStreamerFactory<\/a>"],[0,39,"<a href=\"Factories\/KavimoStreamer.php.html#28\">App\\Core\\General\\Services\\VideoStream\\Factories\\KavimoStreamer<\/a>"],[0,1,"<a href=\"Factories\/KavimoStreamerFactory.php.html#8\">App\\Core\\General\\Services\\VideoStream\\Factories\\KavimoStreamerFactory<\/a>"],[0,1,"<a href=\"Factories\/VideoStreamFactory.php.html#7\">App\\Core\\General\\Services\\VideoStream\\Factories\\VideoStreamFactory<\/a>"],[0,13,"<a href=\"VideoStream.php.html#24\">App\\Core\\General\\Services\\VideoStream\\VideoStream<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[0,1,"<a href=\"DTOs\/ArvanCloudChannelCollectionDTO.php.html#14\">App\\Core\\General\\Services\\VideoStream\\DTOs\\ArvanCloudChannelCollectionDTO::collection<\/a>"],[0,1,"<a href=\"DTOs\/ArvanCloudChannelCollectionDTO.php.html#25\">App\\Core\\General\\Services\\VideoStream\\DTOs\\ArvanCloudChannelCollectionDTO::make<\/a>"],[0,1,"<a href=\"DTOs\/ArvanCloudChannelCollectionDTO.php.html#34\">App\\Core\\General\\Services\\VideoStream\\DTOs\\ArvanCloudChannelCollectionDTO::getCollectionData<\/a>"],[0,1,"<a href=\"DTOs\/ArvanCloudChannelCollectionDTO.php.html#44\">App\\Core\\General\\Services\\VideoStream\\DTOs\\ArvanCloudChannelCollectionDTO::getMakeData<\/a>"],[0,1,"<a href=\"DTOs\/ArvanCloudChannelCollectionDTO.php.html#55\">App\\Core\\General\\Services\\VideoStream\\DTOs\\ArvanCloudChannelCollectionDTO::getLinks<\/a>"],[0,1,"<a href=\"DTOs\/ArvanCloudChannelCollectionDTO.php.html#63\">App\\Core\\General\\Services\\VideoStream\\DTOs\\ArvanCloudChannelCollectionDTO::getMeta<\/a>"],[0,1,"<a href=\"DTOs\/ArvanCloudChannelCollectionDTO.php.html#68\">App\\Core\\General\\Services\\VideoStream\\DTOs\\ArvanCloudChannelCollectionDTO::getPayload<\/a>"],[0,1,"<a href=\"DTOs\/ArvanCloudChannelCollectionDTO.php.html#73\">App\\Core\\General\\Services\\VideoStream\\DTOs\\ArvanCloudChannelCollectionDTO::getData<\/a>"],[0,1,"<a href=\"DTOs\/ArvanCloudChannelCollectionDTO.php.html#84\">App\\Core\\General\\Services\\VideoStream\\DTOs\\ArvanCloudChannelCollectionDTO::getChannel<\/a>"],[0,1,"<a href=\"DTOs\/ArvanCloudVideoCollectionDTO.php.html#14\">App\\Core\\General\\Services\\VideoStream\\DTOs\\ArvanCloudVideoCollectionDTO::collection<\/a>"],[0,1,"<a href=\"DTOs\/ArvanCloudVideoCollectionDTO.php.html#25\">App\\Core\\General\\Services\\VideoStream\\DTOs\\ArvanCloudVideoCollectionDTO::make<\/a>"],[0,1,"<a href=\"DTOs\/ArvanCloudVideoCollectionDTO.php.html#34\">App\\Core\\General\\Services\\VideoStream\\DTOs\\ArvanCloudVideoCollectionDTO::getCollectionData<\/a>"],[0,1,"<a href=\"DTOs\/ArvanCloudVideoCollectionDTO.php.html#44\">App\\Core\\General\\Services\\VideoStream\\DTOs\\ArvanCloudVideoCollectionDTO::getMakeData<\/a>"],[0,1,"<a href=\"DTOs\/ArvanCloudVideoCollectionDTO.php.html#55\">App\\Core\\General\\Services\\VideoStream\\DTOs\\ArvanCloudVideoCollectionDTO::getLinks<\/a>"],[0,1,"<a href=\"DTOs\/ArvanCloudVideoCollectionDTO.php.html#63\">App\\Core\\General\\Services\\VideoStream\\DTOs\\ArvanCloudVideoCollectionDTO::getMeta<\/a>"],[0,1,"<a href=\"DTOs\/ArvanCloudVideoCollectionDTO.php.html#68\">App\\Core\\General\\Services\\VideoStream\\DTOs\\ArvanCloudVideoCollectionDTO::getPayload<\/a>"],[0,1,"<a href=\"DTOs\/ArvanCloudVideoCollectionDTO.php.html#73\">App\\Core\\General\\Services\\VideoStream\\DTOs\\ArvanCloudVideoCollectionDTO::getData<\/a>"],[0,1,"<a href=\"DTOs\/ArvanCloudVideoCollectionDTO.php.html#88\">App\\Core\\General\\Services\\VideoStream\\DTOs\\ArvanCloudVideoCollectionDTO::getVideo<\/a>"],[0,1,"<a href=\"DTOs\/CreateVideoDto.php.html#34\">App\\Core\\General\\Services\\VideoStream\\DTOs\\CreateVideoDto::getVideoId<\/a>"],[0,1,"<a href=\"DTOs\/CreateVideoDto.php.html#39\">App\\Core\\General\\Services\\VideoStream\\DTOs\\CreateVideoDto::setVideoId<\/a>"],[0,1,"<a href=\"DTOs\/CreateVideoDto.php.html#46\">App\\Core\\General\\Services\\VideoStream\\DTOs\\CreateVideoDto::getUserId<\/a>"],[0,1,"<a href=\"DTOs\/CreateVideoDto.php.html#51\">App\\Core\\General\\Services\\VideoStream\\DTOs\\CreateVideoDto::setUserId<\/a>"],[0,1,"<a href=\"DTOs\/CreateVideoDto.php.html#58\">App\\Core\\General\\Services\\VideoStream\\DTOs\\CreateVideoDto::getTitle<\/a>"],[0,1,"<a href=\"DTOs\/CreateVideoDto.php.html#63\">App\\Core\\General\\Services\\VideoStream\\DTOs\\CreateVideoDto::setTitle<\/a>"],[0,1,"<a href=\"DTOs\/CreateVideoDto.php.html#70\">App\\Core\\General\\Services\\VideoStream\\DTOs\\CreateVideoDto::getStatusCode<\/a>"],[0,1,"<a href=\"DTOs\/CreateVideoDto.php.html#75\">App\\Core\\General\\Services\\VideoStream\\DTOs\\CreateVideoDto::setStatusCode<\/a>"],[0,1,"<a href=\"DTOs\/CreateVideoDto.php.html#82\">App\\Core\\General\\Services\\VideoStream\\DTOs\\CreateVideoDto::getError<\/a>"],[0,1,"<a href=\"DTOs\/CreateVideoDto.php.html#87\">App\\Core\\General\\Services\\VideoStream\\DTOs\\CreateVideoDto::setError<\/a>"],[0,1,"<a href=\"DTOs\/CreateVideoDto.php.html#94\">App\\Core\\General\\Services\\VideoStream\\DTOs\\CreateVideoDto::isSuccessful<\/a>"],[0,1,"<a href=\"DTOs\/KavimoChannelCollectionDTO.php.html#11\">App\\Core\\General\\Services\\VideoStream\\DTOs\\KavimoChannelCollectionDTO::collection<\/a>"],[0,1,"<a href=\"DTOs\/KavimoChannelCollectionDTO.php.html#20\">App\\Core\\General\\Services\\VideoStream\\DTOs\\KavimoChannelCollectionDTO::make<\/a>"],[0,1,"<a href=\"DTOs\/KavimoChannelCollectionDTO.php.html#29\">App\\Core\\General\\Services\\VideoStream\\DTOs\\KavimoChannelCollectionDTO::getCollectionData<\/a>"],[0,1,"<a href=\"DTOs\/KavimoChannelCollectionDTO.php.html#39\">App\\Core\\General\\Services\\VideoStream\\DTOs\\KavimoChannelCollectionDTO::getMakeData<\/a>"],[0,1,"<a href=\"DTOs\/KavimoChannelCollectionDTO.php.html#47\">App\\Core\\General\\Services\\VideoStream\\DTOs\\KavimoChannelCollectionDTO::getPayload<\/a>"],[0,1,"<a href=\"DTOs\/KavimoChannelCollectionDTO.php.html#52\">App\\Core\\General\\Services\\VideoStream\\DTOs\\KavimoChannelCollectionDTO::getData<\/a>"],[0,1,"<a href=\"DTOs\/KavimoChannelCollectionDTO.php.html#63\">App\\Core\\General\\Services\\VideoStream\\DTOs\\KavimoChannelCollectionDTO::getChannel<\/a>"],[0,1,"<a href=\"DTOs\/KavimoVideoCollectionDTO.php.html#11\">App\\Core\\General\\Services\\VideoStream\\DTOs\\KavimoVideoCollectionDTO::collection<\/a>"],[0,1,"<a href=\"DTOs\/KavimoVideoCollectionDTO.php.html#20\">App\\Core\\General\\Services\\VideoStream\\DTOs\\KavimoVideoCollectionDTO::make<\/a>"],[0,1,"<a href=\"DTOs\/KavimoVideoCollectionDTO.php.html#29\">App\\Core\\General\\Services\\VideoStream\\DTOs\\KavimoVideoCollectionDTO::getCollectionData<\/a>"],[0,1,"<a href=\"DTOs\/KavimoVideoCollectionDTO.php.html#39\">App\\Core\\General\\Services\\VideoStream\\DTOs\\KavimoVideoCollectionDTO::getMakeData<\/a>"],[0,1,"<a href=\"DTOs\/KavimoVideoCollectionDTO.php.html#47\">App\\Core\\General\\Services\\VideoStream\\DTOs\\KavimoVideoCollectionDTO::getPayload<\/a>"],[0,1,"<a href=\"DTOs\/KavimoVideoCollectionDTO.php.html#52\">App\\Core\\General\\Services\\VideoStream\\DTOs\\KavimoVideoCollectionDTO::getData<\/a>"],[0,1,"<a href=\"DTOs\/KavimoVideoCollectionDTO.php.html#67\">App\\Core\\General\\Services\\VideoStream\\DTOs\\KavimoVideoCollectionDTO::getChannel<\/a>"],[0,1,"<a href=\"Factories\/ArvanCloudStreamer.php.html#30\">App\\Core\\General\\Services\\VideoStream\\Factories\\ArvanCloudStreamer::apiKey<\/a>"],[0,3,"<a href=\"Factories\/ArvanCloudStreamer.php.html#35\">App\\Core\\General\\Services\\VideoStream\\Factories\\ArvanCloudStreamer::request<\/a>"],[0,1,"<a href=\"Factories\/ArvanCloudStreamer.php.html#50\">App\\Core\\General\\Services\\VideoStream\\Factories\\ArvanCloudStreamer::get<\/a>"],[0,1,"<a href=\"Factories\/ArvanCloudStreamer.php.html#55\">App\\Core\\General\\Services\\VideoStream\\Factories\\ArvanCloudStreamer::post<\/a>"],[0,1,"<a href=\"Factories\/ArvanCloudStreamer.php.html#60\">App\\Core\\General\\Services\\VideoStream\\Factories\\ArvanCloudStreamer::patch<\/a>"],[0,1,"<a href=\"Factories\/ArvanCloudStreamer.php.html#65\">App\\Core\\General\\Services\\VideoStream\\Factories\\ArvanCloudStreamer::delete<\/a>"],[0,1,"<a href=\"Factories\/ArvanCloudStreamer.php.html#70\">App\\Core\\General\\Services\\VideoStream\\Factories\\ArvanCloudStreamer::succeed<\/a>"],[0,4,"<a href=\"Factories\/ArvanCloudStreamer.php.html#75\">App\\Core\\General\\Services\\VideoStream\\Factories\\ArvanCloudStreamer::getChannels<\/a>"],[0,2,"<a href=\"Factories\/ArvanCloudStreamer.php.html#96\">App\\Core\\General\\Services\\VideoStream\\Factories\\ArvanCloudStreamer::getChannel<\/a>"],[0,4,"<a href=\"Factories\/ArvanCloudStreamer.php.html#108\">App\\Core\\General\\Services\\VideoStream\\Factories\\ArvanCloudStreamer::createChannel<\/a>"],[0,4,"<a href=\"Factories\/ArvanCloudStreamer.php.html#128\">App\\Core\\General\\Services\\VideoStream\\Factories\\ArvanCloudStreamer::updateChannel<\/a>"],[0,2,"<a href=\"Factories\/ArvanCloudStreamer.php.html#148\">App\\Core\\General\\Services\\VideoStream\\Factories\\ArvanCloudStreamer::deleteChannel<\/a>"],[0,4,"<a href=\"Factories\/ArvanCloudStreamer.php.html#158\">App\\Core\\General\\Services\\VideoStream\\Factories\\ArvanCloudStreamer::getVideos<\/a>"],[0,2,"<a href=\"Factories\/ArvanCloudStreamer.php.html#179\">App\\Core\\General\\Services\\VideoStream\\Factories\\ArvanCloudStreamer::getVideo<\/a>"],[0,5,"<a href=\"Factories\/ArvanCloudStreamer.php.html#191\">App\\Core\\General\\Services\\VideoStream\\Factories\\ArvanCloudStreamer::createVideo<\/a>"],[0,3,"<a href=\"Factories\/ArvanCloudStreamer.php.html#222\">App\\Core\\General\\Services\\VideoStream\\Factories\\ArvanCloudStreamer::updateVideo<\/a>"],[0,2,"<a href=\"Factories\/ArvanCloudStreamer.php.html#239\">App\\Core\\General\\Services\\VideoStream\\Factories\\ArvanCloudStreamer::deleteVideo<\/a>"],[0,2,"<a href=\"Factories\/ArvanCloudStreamer.php.html#249\">App\\Core\\General\\Services\\VideoStream\\Factories\\ArvanCloudStreamer::getVideoPlayerScript<\/a>"],[0,1,"<a href=\"Factories\/ArvanCloudStreamerFactory.php.html#11\">App\\Core\\General\\Services\\VideoStream\\Factories\\ArvanCloudStreamerFactory::createStreamer<\/a>"],[0,1,"<a href=\"Factories\/KavimoStreamer.php.html#30\">App\\Core\\General\\Services\\VideoStream\\Factories\\KavimoStreamer::apiKey<\/a>"],[0,3,"<a href=\"Factories\/KavimoStreamer.php.html#35\">App\\Core\\General\\Services\\VideoStream\\Factories\\KavimoStreamer::request<\/a>"],[0,1,"<a href=\"Factories\/KavimoStreamer.php.html#50\">App\\Core\\General\\Services\\VideoStream\\Factories\\KavimoStreamer::get<\/a>"],[0,1,"<a href=\"Factories\/KavimoStreamer.php.html#55\">App\\Core\\General\\Services\\VideoStream\\Factories\\KavimoStreamer::post<\/a>"],[0,1,"<a href=\"Factories\/KavimoStreamer.php.html#60\">App\\Core\\General\\Services\\VideoStream\\Factories\\KavimoStreamer::patch<\/a>"],[0,1,"<a href=\"Factories\/KavimoStreamer.php.html#65\">App\\Core\\General\\Services\\VideoStream\\Factories\\KavimoStreamer::delete<\/a>"],[0,1,"<a href=\"Factories\/KavimoStreamer.php.html#70\">App\\Core\\General\\Services\\VideoStream\\Factories\\KavimoStreamer::succeed<\/a>"],[0,2,"<a href=\"Factories\/KavimoStreamer.php.html#75\">App\\Core\\General\\Services\\VideoStream\\Factories\\KavimoStreamer::getChannels<\/a>"],[0,2,"<a href=\"Factories\/KavimoStreamer.php.html#87\">App\\Core\\General\\Services\\VideoStream\\Factories\\KavimoStreamer::getChannel<\/a>"],[0,3,"<a href=\"Factories\/KavimoStreamer.php.html#101\">App\\Core\\General\\Services\\VideoStream\\Factories\\KavimoStreamer::createChannel<\/a>"],[0,3,"<a href=\"Factories\/KavimoStreamer.php.html#123\">App\\Core\\General\\Services\\VideoStream\\Factories\\KavimoStreamer::updateChannel<\/a>"],[0,2,"<a href=\"Factories\/KavimoStreamer.php.html#148\">App\\Core\\General\\Services\\VideoStream\\Factories\\KavimoStreamer::deleteChannel<\/a>"],[0,3,"<a href=\"Factories\/KavimoStreamer.php.html#160\">App\\Core\\General\\Services\\VideoStream\\Factories\\KavimoStreamer::getVideos<\/a>"],[0,2,"<a href=\"Factories\/KavimoStreamer.php.html#177\">App\\Core\\General\\Services\\VideoStream\\Factories\\KavimoStreamer::getVideo<\/a>"],[0,4,"<a href=\"Factories\/KavimoStreamer.php.html#190\">App\\Core\\General\\Services\\VideoStream\\Factories\\KavimoStreamer::createVideo<\/a>"],[0,3,"<a href=\"Factories\/KavimoStreamer.php.html#216\">App\\Core\\General\\Services\\VideoStream\\Factories\\KavimoStreamer::updateVideo<\/a>"],[0,2,"<a href=\"Factories\/KavimoStreamer.php.html#233\">App\\Core\\General\\Services\\VideoStream\\Factories\\KavimoStreamer::deleteVideo<\/a>"],[0,4,"<a href=\"Factories\/KavimoStreamer.php.html#245\">App\\Core\\General\\Services\\VideoStream\\Factories\\KavimoStreamer::getVideoPlayerScript<\/a>"],[0,1,"<a href=\"Factories\/KavimoStreamerFactory.php.html#11\">App\\Core\\General\\Services\\VideoStream\\Factories\\KavimoStreamerFactory::createStreamer<\/a>"],[0,1,"<a href=\"Factories\/VideoStreamFactory.php.html#9\">App\\Core\\General\\Services\\VideoStream\\Factories\\VideoStreamFactory::create<\/a>"],[0,1,"<a href=\"VideoStream.php.html#28\">App\\Core\\General\\Services\\VideoStream\\VideoStream::__construct<\/a>"],[0,1,"<a href=\"VideoStream.php.html#33\">App\\Core\\General\\Services\\VideoStream\\VideoStream::getChannels<\/a>"],[0,1,"<a href=\"VideoStream.php.html#38\">App\\Core\\General\\Services\\VideoStream\\VideoStream::getChannel<\/a>"],[0,1,"<a href=\"VideoStream.php.html#43\">App\\Core\\General\\Services\\VideoStream\\VideoStream::createChannel<\/a>"],[0,1,"<a href=\"VideoStream.php.html#48\">App\\Core\\General\\Services\\VideoStream\\VideoStream::updateChannel<\/a>"],[0,1,"<a href=\"VideoStream.php.html#53\">App\\Core\\General\\Services\\VideoStream\\VideoStream::deleteChannel<\/a>"],[0,1,"<a href=\"VideoStream.php.html#58\">App\\Core\\General\\Services\\VideoStream\\VideoStream::getVideos<\/a>"],[0,1,"<a href=\"VideoStream.php.html#63\">App\\Core\\General\\Services\\VideoStream\\VideoStream::getVideo<\/a>"],[0,1,"<a href=\"VideoStream.php.html#68\">App\\Core\\General\\Services\\VideoStream\\VideoStream::createVideo<\/a>"],[0,1,"<a href=\"VideoStream.php.html#73\">App\\Core\\General\\Services\\VideoStream\\VideoStream::updateVideo<\/a>"],[0,1,"<a href=\"VideoStream.php.html#78\">App\\Core\\General\\Services\\VideoStream\\VideoStream::deleteVideo<\/a>"],[0,1,"<a href=\"VideoStream.php.html#83\">App\\Core\\General\\Services\\VideoStream\\VideoStream::getVideoPlayerScript<\/a>"],[0,1,"<a href=\"VideoStream.php.html#88\">App\\Core\\General\\Services\\VideoStream\\VideoStream::createStreamer<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>

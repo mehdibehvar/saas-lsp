@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/app/Core/BI/Services/Widgets</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../../../../_css/bootstrap.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../../_css/nv.d3.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../../_css/style.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../../../../index.html">/var/www/app</a></li>
+         <li class="breadcrumb-item"><a href="../../../index.html">Core</a></li>
+         <li class="breadcrumb-item"><a href="../../index.html">BI</a></li>
+         <li class="breadcrumb-item"><a href="../index.html">Services</a></li>
+         <li class="breadcrumb-item"><a href="index.html">Widgets</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="AppInstallBoxesWidget.php.html#10">App\Core\BI\Services\Widgets\AppInstallBoxesWidget</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="BaseWidget.php.html#13">App\Core\BI\Services\Widgets\BaseWidget</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CollectiveSalesWidget.php.html#11">App\Core\BI\Services\Widgets\CollectiveSalesWidget</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CourseSalesChartWidget.php.html#35">App\Core\BI\Services\Widgets\CourseSalesChartWidget</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CrmStatsWidget.php.html#11">App\Core\BI\Services\Widgets\CrmStatsWidget</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CrmTimelineWidget.php.html#19">App\Core\BI\Services\Widgets\CrmTimelineWidget</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CustomerSaleTimesWidget.php.html#11">App\Core\BI\Services\Widgets\CustomerSaleTimesWidget</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FinanceWidget.php.html#11">App\Core\BI\Services\Widgets\FinanceWidget</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="LmsSaleLeadBoxesWidget.php.html#31">App\Core\BI\Services\Widgets\LmsSaleLeadBoxesWidget</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="LmsSaleLeadCoursesWidget.php.html#36">App\Core\BI\Services\Widgets\LmsSaleLeadCoursesWidget</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="LmsSaleTeamStatsWidget.php.html#35">App\Core\BI\Services\Widgets\LmsSaleTeamStatsWidget</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="LmsStatsWidget.php.html#10">App\Core\BI\Services\Widgets\LmsStatsWidget</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MentorActivitiesChartWidget.php.html#13">App\Core\BI\Services\Widgets\MentorActivitiesChartWidget</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MentorBoxesWidget.php.html#14">App\Core\BI\Services\Widgets\MentorBoxesWidget</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MentorTopicListsWidget.php.html#11">App\Core\BI\Services\Widgets\MentorTopicListsWidget</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SalesBoxesWidget.php.html#12">App\Core\BI\Services\Widgets\SalesBoxesWidget</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SalesChartWidget.php.html#33">App\Core\BI\Services\Widgets\SalesChartWidget</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="StaticBannerWidget.php.html#8">App\Core\BI\Services\Widgets\StaticBannerWidget</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SupportSummaryWidget.php.html#9">App\Core\BI\Services\Widgets\SupportSummaryWidget</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SwiperBannerWidget.php.html#8">App\Core\BI\Services\Widgets\SwiperBannerWidget</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherBoxesWidget.php.html#34">App\Core\BI\Services\Widgets\TeacherBoxesWidget</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherCourseSalesChartWidget.php.html#30">App\Core\BI\Services\Widgets\TeacherCourseSalesChartWidget</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherCoursesWidget.php.html#11">App\Core\BI\Services\Widgets\TeacherCoursesWidget</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherFilterWidget.php.html#9">App\Core\BI\Services\Widgets\TeacherFilterWidget</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherSalesBoxesWidget.php.html#27">App\Core\BI\Services\Widgets\TeacherSalesBoxesWidget</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherSalesChartWidget.php.html#19">App\Core\BI\Services\Widgets\TeacherSalesChartWidget</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherSalesListsWidget.php.html#29">App\Core\BI\Services\Widgets\TeacherSalesListsWidget</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherStaticTextWidget.php.html#9">App\Core\BI\Services\Widgets\TeacherStaticTextWidget</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserAndLeadsWidget.php.html#11">App\Core\BI\Services\Widgets\UserAndLeadsWidget</a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="LmsSaleLeadCoursesWidget.php.html#36">App\Core\BI\Services\Widgets\LmsSaleLeadCoursesWidget</a></td><td class="text-right">1056</td></tr>
+       <tr><td><a href="CourseSalesChartWidget.php.html#35">App\Core\BI\Services\Widgets\CourseSalesChartWidget</a></td><td class="text-right">342</td></tr>
+       <tr><td><a href="LmsSaleTeamStatsWidget.php.html#35">App\Core\BI\Services\Widgets\LmsSaleTeamStatsWidget</a></td><td class="text-right">342</td></tr>
+       <tr><td><a href="BaseWidget.php.html#13">App\Core\BI\Services\Widgets\BaseWidget</a></td><td class="text-right">272</td></tr>
+       <tr><td><a href="TeacherCourseSalesChartWidget.php.html#30">App\Core\BI\Services\Widgets\TeacherCourseSalesChartWidget</a></td><td class="text-right">156</td></tr>
+       <tr><td><a href="TeacherBoxesWidget.php.html#34">App\Core\BI\Services\Widgets\TeacherBoxesWidget</a></td><td class="text-right">110</td></tr>
+       <tr><td><a href="CrmTimelineWidget.php.html#19">App\Core\BI\Services\Widgets\CrmTimelineWidget</a></td><td class="text-right">90</td></tr>
+       <tr><td><a href="MentorActivitiesChartWidget.php.html#13">App\Core\BI\Services\Widgets\MentorActivitiesChartWidget</a></td><td class="text-right">56</td></tr>
+       <tr><td><a href="MentorTopicListsWidget.php.html#11">App\Core\BI\Services\Widgets\MentorTopicListsWidget</a></td><td class="text-right">56</td></tr>
+       <tr><td><a href="SalesChartWidget.php.html#33">App\Core\BI\Services\Widgets\SalesChartWidget</a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="TeacherSalesBoxesWidget.php.html#27">App\Core\BI\Services\Widgets\TeacherSalesBoxesWidget</a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="LmsStatsWidget.php.html#10">App\Core\BI\Services\Widgets\LmsStatsWidget</a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="TeacherSalesListsWidget.php.html#29">App\Core\BI\Services\Widgets\TeacherSalesListsWidget</a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="CollectiveSalesWidget.php.html#11">App\Core\BI\Services\Widgets\CollectiveSalesWidget</a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="CrmStatsWidget.php.html#11">App\Core\BI\Services\Widgets\CrmStatsWidget</a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="CustomerSaleTimesWidget.php.html#11">App\Core\BI\Services\Widgets\CustomerSaleTimesWidget</a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="FinanceWidget.php.html#11">App\Core\BI\Services\Widgets\FinanceWidget</a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="UserAndLeadsWidget.php.html#11">App\Core\BI\Services\Widgets\UserAndLeadsWidget</a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="TeacherCoursesWidget.php.html#11">App\Core\BI\Services\Widgets\TeacherCoursesWidget</a></td><td class="text-right">12</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="AppInstallBoxesWidget.php.html#12"><abbr title="App\Core\BI\Services\Widgets\AppInstallBoxesWidget::structure">structure</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AppInstallBoxesWidget.php.html#18"><abbr title="App\Core\BI\Services\Widgets\AppInstallBoxesWidget::card">card</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="BaseWidget.php.html#19"><abbr title="App\Core\BI\Services\Widgets\BaseWidget::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="BaseWidget.php.html#35"><abbr title="App\Core\BI\Services\Widgets\BaseWidget::getStructure">getStructure</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="BaseWidget.php.html#44"><abbr title="App\Core\BI\Services\Widgets\BaseWidget::transform">transform</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="BaseWidget.php.html#71"><abbr title="App\Core\BI\Services\Widgets\BaseWidget::getPeriodDateFormat">getPeriodDateFormat</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="BaseWidget.php.html#79"><abbr title="App\Core\BI\Services\Widgets\BaseWidget::getDisplayFormat">getDisplayFormat</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="BaseWidget.php.html#87"><abbr title="App\Core\BI\Services\Widgets\BaseWidget::getDatePeriod">getDatePeriod</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="BaseWidget.php.html#96"><abbr title="App\Core\BI\Services\Widgets\BaseWidget::getNumberOfScale">getNumberOfScale</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CollectiveSalesWidget.php.html#13"><abbr title="App\Core\BI\Services\Widgets\CollectiveSalesWidget::structure">structure</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CollectiveSalesWidget.php.html#20"><abbr title="App\Core\BI\Services\Widgets\CollectiveSalesWidget::chart">chart</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CollectiveSalesWidget.php.html#43"><abbr title="App\Core\BI\Services\Widgets\CollectiveSalesWidget::table">table</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CourseSalesChartWidget.php.html#37"><abbr title="App\Core\BI\Services\Widgets\CourseSalesChartWidget::structure">structure</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CourseSalesChartWidget.php.html#50"><abbr title="App\Core\BI\Services\Widgets\CourseSalesChartWidget::init">init</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CourseSalesChartWidget.php.html#58"><abbr title="App\Core\BI\Services\Widgets\CourseSalesChartWidget::chart">chart</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CourseSalesChartWidget.php.html#71"><abbr title="App\Core\BI\Services\Widgets\CourseSalesChartWidget::table">table</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CourseSalesChartWidget.php.html#126"><abbr title="App\Core\BI\Services\Widgets\CourseSalesChartWidget::detail">detail</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CourseSalesChartWidget.php.html#190"><abbr title="App\Core\BI\Services\Widgets\CourseSalesChartWidget::getStudentData">getStudentData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CourseSalesChartWidget.php.html#205"><abbr title="App\Core\BI\Services\Widgets\CourseSalesChartWidget::getSaleData">getSaleData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CourseSalesChartWidget.php.html#219"><abbr title="App\Core\BI\Services\Widgets\CourseSalesChartWidget::getSaleCompanyShare">getSaleCompanyShare</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CourseSalesChartWidget.php.html#239"><abbr title="App\Core\BI\Services\Widgets\CourseSalesChartWidget::getSaleTeacherShare">getSaleTeacherShare</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CourseSalesChartWidget.php.html#263"><abbr title="App\Core\BI\Services\Widgets\CourseSalesChartWidget::makeLabelData">makeLabelData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CrmStatsWidget.php.html#13"><abbr title="App\Core\BI\Services\Widgets\CrmStatsWidget::structure">structure</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CrmStatsWidget.php.html#20"><abbr title="App\Core\BI\Services\Widgets\CrmStatsWidget::chart">chart</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CrmStatsWidget.php.html#38"><abbr title="App\Core\BI\Services\Widgets\CrmStatsWidget::table">table</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CrmTimelineWidget.php.html#24"><abbr title="App\Core\BI\Services\Widgets\CrmTimelineWidget::structure">structure</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CrmTimelineWidget.php.html#41"><abbr title="App\Core\BI\Services\Widgets\CrmTimelineWidget::timeline">timeline</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CrmTimelineWidget.php.html#55"><abbr title="App\Core\BI\Services\Widgets\CrmTimelineWidget::getTask">getTask</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CrmTimelineWidget.php.html#93"><abbr title="App\Core\BI\Services\Widgets\CrmTimelineWidget::getFollowup">getFollowup</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CrmTimelineWidget.php.html#118"><abbr title="App\Core\BI\Services\Widgets\CrmTimelineWidget::actionTest">actionTest</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CustomerSaleTimesWidget.php.html#13"><abbr title="App\Core\BI\Services\Widgets\CustomerSaleTimesWidget::structure">structure</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CustomerSaleTimesWidget.php.html#20"><abbr title="App\Core\BI\Services\Widgets\CustomerSaleTimesWidget::chart">chart</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CustomerSaleTimesWidget.php.html#43"><abbr title="App\Core\BI\Services\Widgets\CustomerSaleTimesWidget::table">table</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FinanceWidget.php.html#13"><abbr title="App\Core\BI\Services\Widgets\FinanceWidget::structure">structure</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FinanceWidget.php.html#20"><abbr title="App\Core\BI\Services\Widgets\FinanceWidget::chart">chart</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FinanceWidget.php.html#46"><abbr title="App\Core\BI\Services\Widgets\FinanceWidget::table">table</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="LmsSaleLeadBoxesWidget.php.html#33"><abbr title="App\Core\BI\Services\Widgets\LmsSaleLeadBoxesWidget::structure">structure</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="LmsSaleLeadBoxesWidget.php.html#39"><abbr title="App\Core\BI\Services\Widgets\LmsSaleLeadBoxesWidget::card">card</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="LmsSaleLeadBoxesWidget.php.html#105"><abbr title="App\Core\BI\Services\Widgets\LmsSaleLeadBoxesWidget::getTaskCount">getTaskCount</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="LmsSaleLeadBoxesWidget.php.html#115"><abbr title="App\Core\BI\Services\Widgets\LmsSaleLeadBoxesWidget::getFollowupTaskCount">getFollowupTaskCount</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="LmsSaleLeadBoxesWidget.php.html#128"><abbr title="App\Core\BI\Services\Widgets\LmsSaleLeadBoxesWidget::getSuccessTaskCount">getSuccessTaskCount</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="LmsSaleLeadCoursesWidget.php.html#42"><abbr title="App\Core\BI\Services\Widgets\LmsSaleLeadCoursesWidget::structure">structure</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="LmsSaleLeadCoursesWidget.php.html#49"><abbr title="App\Core\BI\Services\Widgets\LmsSaleLeadCoursesWidget::init">init</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="LmsSaleLeadCoursesWidget.php.html#69"><abbr title="App\Core\BI\Services\Widgets\LmsSaleLeadCoursesWidget::chart">chart</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="LmsSaleLeadCoursesWidget.php.html#88"><abbr title="App\Core\BI\Services\Widgets\LmsSaleLeadCoursesWidget::table">table</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="LmsSaleLeadCoursesWidget.php.html#95"><abbr title="App\Core\BI\Services\Widgets\LmsSaleLeadCoursesWidget::getTaskData">getTaskData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="LmsSaleLeadCoursesWidget.php.html#129"><abbr title="App\Core\BI\Services\Widgets\LmsSaleLeadCoursesWidget::getWorkflows">getWorkflows</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="LmsSaleLeadCoursesWidget.php.html#137"><abbr title="App\Core\BI\Services\Widgets\LmsSaleLeadCoursesWidget::getWorkflowStates">getWorkflowStates</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="LmsSaleLeadCoursesWidget.php.html#144"><abbr title="App\Core\BI\Services\Widgets\LmsSaleLeadCoursesWidget::transformState">transformState</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="LmsSaleLeadCoursesWidget.php.html#161"><abbr title="App\Core\BI\Services\Widgets\LmsSaleLeadCoursesWidget::getAggregateByStatePosition">getAggregateByStatePosition</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="LmsSaleLeadCoursesWidget.php.html#173"><abbr title="App\Core\BI\Services\Widgets\LmsSaleLeadCoursesWidget::getRateConvert">getRateConvert</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="LmsSaleLeadCoursesWidget.php.html#187"><abbr title="App\Core\BI\Services\Widgets\LmsSaleLeadCoursesWidget::makeColumns">makeColumns</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="LmsSaleTeamStatsWidget.php.html#39"><abbr title="App\Core\BI\Services\Widgets\LmsSaleTeamStatsWidget::structure">structure</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="LmsSaleTeamStatsWidget.php.html#46"><abbr title="App\Core\BI\Services\Widgets\LmsSaleTeamStatsWidget::init">init</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="LmsSaleTeamStatsWidget.php.html#65"><abbr title="App\Core\BI\Services\Widgets\LmsSaleTeamStatsWidget::chart">chart</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="LmsSaleTeamStatsWidget.php.html#119"><abbr title="App\Core\BI\Services\Widgets\LmsSaleTeamStatsWidget::table">table</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="LmsSaleTeamStatsWidget.php.html#126"><abbr title="App\Core\BI\Services\Widgets\LmsSaleTeamStatsWidget::getTaskData">getTaskData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="LmsSaleTeamStatsWidget.php.html#145"><abbr title="App\Core\BI\Services\Widgets\LmsSaleTeamStatsWidget::getFollowupData">getFollowupData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="LmsSaleTeamStatsWidget.php.html#161"><abbr title="App\Core\BI\Services\Widgets\LmsSaleTeamStatsWidget::makeColumns">makeColumns</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="LmsStatsWidget.php.html#12"><abbr title="App\Core\BI\Services\Widgets\LmsStatsWidget::structure">structure</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="LmsStatsWidget.php.html#19"><abbr title="App\Core\BI\Services\Widgets\LmsStatsWidget::chart">chart</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="LmsStatsWidget.php.html#37"><abbr title="App\Core\BI\Services\Widgets\LmsStatsWidget::chart1">chart1</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MentorActivitiesChartWidget.php.html#15"><abbr title="App\Core\BI\Services\Widgets\MentorActivitiesChartWidget::structure">structure</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MentorActivitiesChartWidget.php.html#21"><abbr title="App\Core\BI\Services\Widgets\MentorActivitiesChartWidget::chart">chart</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MentorActivitiesChartWidget.php.html#41"><abbr title="App\Core\BI\Services\Widgets\MentorActivitiesChartWidget::getReplyActivityData">getReplyActivityData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MentorActivitiesChartWidget.php.html#52"><abbr title="App\Core\BI\Services\Widgets\MentorActivitiesChartWidget::transformXPData">transformXPData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MentorBoxesWidget.php.html#16"><abbr title="App\Core\BI\Services\Widgets\MentorBoxesWidget::structure">structure</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MentorBoxesWidget.php.html#22"><abbr title="App\Core\BI\Services\Widgets\MentorBoxesWidget::card">card</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MentorBoxesWidget.php.html#74"><abbr title="App\Core\BI\Services\Widgets\MentorBoxesWidget::getProductIds">getProductIds</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MentorBoxesWidget.php.html#85"><abbr title="App\Core\BI\Services\Widgets\MentorBoxesWidget::getReplyCount">getReplyCount</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MentorBoxesWidget.php.html#92"><abbr title="App\Core\BI\Services\Widgets\MentorBoxesWidget::getTopicCount">getTopicCount</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MentorBoxesWidget.php.html#99"><abbr title="App\Core\BI\Services\Widgets\MentorBoxesWidget::getTopicSolvedCount">getTopicSolvedCount</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MentorBoxesWidget.php.html#106"><abbr title="App\Core\BI\Services\Widgets\MentorBoxesWidget::getTopicClosedCount">getTopicClosedCount</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MentorTopicListsWidget.php.html#13"><abbr title="App\Core\BI\Services\Widgets\MentorTopicListsWidget::structure">structure</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MentorTopicListsWidget.php.html#35"><abbr title="App\Core\BI\Services\Widgets\MentorTopicListsWidget::list">list</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MentorTopicListsWidget.php.html#68"><abbr title="App\Core\BI\Services\Widgets\MentorTopicListsWidget::list1">list1</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="MentorTopicListsWidget.php.html#98"><abbr title="App\Core\BI\Services\Widgets\MentorTopicListsWidget::list2">list2</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SalesBoxesWidget.php.html#14"><abbr title="App\Core\BI\Services\Widgets\SalesBoxesWidget::structure">structure</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SalesBoxesWidget.php.html#20"><abbr title="App\Core\BI\Services\Widgets\SalesBoxesWidget::card">card</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SalesChartWidget.php.html#35"><abbr title="App\Core\BI\Services\Widgets\SalesChartWidget::structure">structure</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SalesChartWidget.php.html#49"><abbr title="App\Core\BI\Services\Widgets\SalesChartWidget::init">init</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SalesChartWidget.php.html#66"><abbr title="App\Core\BI\Services\Widgets\SalesChartWidget::chart">chart</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SalesChartWidget.php.html#77"><abbr title="App\Core\BI\Services\Widgets\SalesChartWidget::table">table</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SalesChartWidget.php.html#112"><abbr title="App\Core\BI\Services\Widgets\SalesChartWidget::getGroupedData">getGroupedData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="StaticBannerWidget.php.html#10"><abbr title="App\Core\BI\Services\Widgets\StaticBannerWidget::structure">structure</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="StaticBannerWidget.php.html#16"><abbr title="App\Core\BI\Services\Widgets\StaticBannerWidget::banner">banner</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SupportSummaryWidget.php.html#11"><abbr title="App\Core\BI\Services\Widgets\SupportSummaryWidget::structure">structure</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SupportSummaryWidget.php.html#19"><abbr title="App\Core\BI\Services\Widgets\SupportSummaryWidget::list">list</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SupportSummaryWidget.php.html#35"><abbr title="App\Core\BI\Services\Widgets\SupportSummaryWidget::list1">list1</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SupportSummaryWidget.php.html#53"><abbr title="App\Core\BI\Services\Widgets\SupportSummaryWidget::list2">list2</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SwiperBannerWidget.php.html#10"><abbr title="App\Core\BI\Services\Widgets\SwiperBannerWidget::structure">structure</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SwiperBannerWidget.php.html#16"><abbr title="App\Core\BI\Services\Widgets\SwiperBannerWidget::banner">banner</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherBoxesWidget.php.html#36"><abbr title="App\Core\BI\Services\Widgets\TeacherBoxesWidget::structure">structure</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherBoxesWidget.php.html#43"><abbr title="App\Core\BI\Services\Widgets\TeacherBoxesWidget::card">card</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherBoxesWidget.php.html#96"><abbr title="App\Core\BI\Services\Widgets\TeacherBoxesWidget::getProductIds">getProductIds</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherBoxesWidget.php.html#108"><abbr title="App\Core\BI\Services\Widgets\TeacherBoxesWidget::getProductItemIds">getProductItemIds</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherBoxesWidget.php.html#119"><abbr title="App\Core\BI\Services\Widgets\TeacherBoxesWidget::getStudentCount">getStudentCount</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherBoxesWidget.php.html#129"><abbr title="App\Core\BI\Services\Widgets\TeacherBoxesWidget::getProductItemsDuration">getProductItemsDuration</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherBoxesWidget.php.html#149"><abbr title="App\Core\BI\Services\Widgets\TeacherBoxesWidget::getTopicCount">getTopicCount</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherBoxesWidget.php.html#158"><abbr title="App\Core\BI\Services\Widgets\TeacherBoxesWidget::getReviewCountAndSum">getReviewCountAndSum</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherBoxesWidget.php.html#175"><abbr title="App\Core\BI\Services\Widgets\TeacherBoxesWidget::getIncomeTotal">getIncomeTotal</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherCourseSalesChartWidget.php.html#32"><abbr title="App\Core\BI\Services\Widgets\TeacherCourseSalesChartWidget::structure">structure</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherCourseSalesChartWidget.php.html#40"><abbr title="App\Core\BI\Services\Widgets\TeacherCourseSalesChartWidget::init">init</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherCourseSalesChartWidget.php.html#57"><abbr title="App\Core\BI\Services\Widgets\TeacherCourseSalesChartWidget::chart">chart</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherCourseSalesChartWidget.php.html#68"><abbr title="App\Core\BI\Services\Widgets\TeacherCourseSalesChartWidget::table">table</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherCourseSalesChartWidget.php.html#91"><abbr title="App\Core\BI\Services\Widgets\TeacherCourseSalesChartWidget::getStudentData">getStudentData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherCourseSalesChartWidget.php.html#103"><abbr title="App\Core\BI\Services\Widgets\TeacherCourseSalesChartWidget::getSaleData">getSaleData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherCourseSalesChartWidget.php.html#119"><abbr title="App\Core\BI\Services\Widgets\TeacherCourseSalesChartWidget::getSaleLastMonthData">getSaleLastMonthData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherCourseSalesChartWidget.php.html#137"><abbr title="App\Core\BI\Services\Widgets\TeacherCourseSalesChartWidget::makeLabelData">makeLabelData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherCoursesWidget.php.html#13"><abbr title="App\Core\BI\Services\Widgets\TeacherCoursesWidget::structure">structure</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherCoursesWidget.php.html#19"><abbr title="App\Core\BI\Services\Widgets\TeacherCoursesWidget::table">table</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherFilterWidget.php.html#11"><abbr title="App\Core\BI\Services\Widgets\TeacherFilterWidget::structure">structure</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherFilterWidget.php.html#17"><abbr title="App\Core\BI\Services\Widgets\TeacherFilterWidget::filter">filter</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherSalesBoxesWidget.php.html#29"><abbr title="App\Core\BI\Services\Widgets\TeacherSalesBoxesWidget::structure">structure</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherSalesBoxesWidget.php.html#36"><abbr title="App\Core\BI\Services\Widgets\TeacherSalesBoxesWidget::card">card</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherSalesBoxesWidget.php.html#80"><abbr title="App\Core\BI\Services\Widgets\TeacherSalesBoxesWidget::getProductIds">getProductIds</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherSalesBoxesWidget.php.html#98"><abbr title="App\Core\BI\Services\Widgets\TeacherSalesBoxesWidget::getAccountDocumentCount">getAccountDocumentCount</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherSalesBoxesWidget.php.html#118"><abbr title="App\Core\BI\Services\Widgets\TeacherSalesBoxesWidget::getSaleTotal">getSaleTotal</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherSalesChartWidget.php.html#21"><abbr title="App\Core\BI\Services\Widgets\TeacherSalesChartWidget::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherSalesChartWidget.php.html#27"><abbr title="App\Core\BI\Services\Widgets\TeacherSalesChartWidget::structure">structure</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherSalesChartWidget.php.html#39"><abbr title="App\Core\BI\Services\Widgets\TeacherSalesChartWidget::init">init</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherSalesChartWidget.php.html#57"><abbr title="App\Core\BI\Services\Widgets\TeacherSalesChartWidget::chart">chart</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherSalesChartWidget.php.html#66"><abbr title="App\Core\BI\Services\Widgets\TeacherSalesChartWidget::getSaleData">getSaleData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherSalesChartWidget.php.html#80"><abbr title="App\Core\BI\Services\Widgets\TeacherSalesChartWidget::getStudentData">getStudentData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherSalesListsWidget.php.html#31"><abbr title="App\Core\BI\Services\Widgets\TeacherSalesListsWidget::structure">structure</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherSalesListsWidget.php.html#38"><abbr title="App\Core\BI\Services\Widgets\TeacherSalesListsWidget::list">list</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherSalesListsWidget.php.html#90"><abbr title="App\Core\BI\Services\Widgets\TeacherSalesListsWidget::getProductIds">getProductIds</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherStaticTextWidget.php.html#11"><abbr title="App\Core\BI\Services\Widgets\TeacherStaticTextWidget::structure">structure</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TeacherStaticTextWidget.php.html#17"><abbr title="App\Core\BI\Services\Widgets\TeacherStaticTextWidget::text">text</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserAndLeadsWidget.php.html#13"><abbr title="App\Core\BI\Services\Widgets\UserAndLeadsWidget::structure">structure</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserAndLeadsWidget.php.html#20"><abbr title="App\Core\BI\Services\Widgets\UserAndLeadsWidget::chart">chart</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserAndLeadsWidget.php.html#38"><abbr title="App\Core\BI\Services\Widgets\UserAndLeadsWidget::table">table</abbr></a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="LmsSaleTeamStatsWidget.php.html#161"><abbr title="App\Core\BI\Services\Widgets\LmsSaleTeamStatsWidget::makeColumns">makeColumns</abbr></a></td><td class="text-right">110</td></tr>
+       <tr><td><a href="LmsSaleLeadCoursesWidget.php.html#144"><abbr title="App\Core\BI\Services\Widgets\LmsSaleLeadCoursesWidget::transformState">transformState</abbr></a></td><td class="text-right">72</td></tr>
+       <tr><td><a href="BaseWidget.php.html#44"><abbr title="App\Core\BI\Services\Widgets\BaseWidget::transform">transform</abbr></a></td><td class="text-right">56</td></tr>
+       <tr><td><a href="LmsSaleLeadCoursesWidget.php.html#187"><abbr title="App\Core\BI\Services\Widgets\LmsSaleLeadCoursesWidget::makeColumns">makeColumns</abbr></a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="CourseSalesChartWidget.php.html#71"><abbr title="App\Core\BI\Services\Widgets\CourseSalesChartWidget::table">table</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="CourseSalesChartWidget.php.html#126"><abbr title="App\Core\BI\Services\Widgets\CourseSalesChartWidget::detail">detail</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="LmsSaleLeadCoursesWidget.php.html#95"><abbr title="App\Core\BI\Services\Widgets\LmsSaleLeadCoursesWidget::getTaskData">getTaskData</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="MentorActivitiesChartWidget.php.html#52"><abbr title="App\Core\BI\Services\Widgets\MentorActivitiesChartWidget::transformXPData">transformXPData</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="TeacherCourseSalesChartWidget.php.html#137"><abbr title="App\Core\BI\Services\Widgets\TeacherCourseSalesChartWidget::makeLabelData">makeLabelData</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="BaseWidget.php.html#87"><abbr title="App\Core\BI\Services\Widgets\BaseWidget::getDatePeriod">getDatePeriod</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="CourseSalesChartWidget.php.html#263"><abbr title="App\Core\BI\Services\Widgets\CourseSalesChartWidget::makeLabelData">makeLabelData</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="CrmTimelineWidget.php.html#55"><abbr title="App\Core\BI\Services\Widgets\CrmTimelineWidget::getTask">getTask</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="LmsSaleLeadCoursesWidget.php.html#161"><abbr title="App\Core\BI\Services\Widgets\LmsSaleLeadCoursesWidget::getAggregateByStatePosition">getAggregateByStatePosition</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="LmsSaleLeadCoursesWidget.php.html#173"><abbr title="App\Core\BI\Services\Widgets\LmsSaleLeadCoursesWidget::getRateConvert">getRateConvert</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="LmsSaleTeamStatsWidget.php.html#65"><abbr title="App\Core\BI\Services\Widgets\LmsSaleTeamStatsWidget::chart">chart</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="BaseWidget.php.html#19"><abbr title="App\Core\BI\Services\Widgets\BaseWidget::__construct">__construct</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="CollectiveSalesWidget.php.html#20"><abbr title="App\Core\BI\Services\Widgets\CollectiveSalesWidget::chart">chart</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="CrmStatsWidget.php.html#20"><abbr title="App\Core\BI\Services\Widgets\CrmStatsWidget::chart">chart</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="CrmTimelineWidget.php.html#24"><abbr title="App\Core\BI\Services\Widgets\CrmTimelineWidget::structure">structure</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="CrmTimelineWidget.php.html#93"><abbr title="App\Core\BI\Services\Widgets\CrmTimelineWidget::getFollowup">getFollowup</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="CustomerSaleTimesWidget.php.html#20"><abbr title="App\Core\BI\Services\Widgets\CustomerSaleTimesWidget::chart">chart</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="FinanceWidget.php.html#20"><abbr title="App\Core\BI\Services\Widgets\FinanceWidget::chart">chart</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="LmsSaleLeadCoursesWidget.php.html#49"><abbr title="App\Core\BI\Services\Widgets\LmsSaleLeadCoursesWidget::init">init</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="LmsSaleLeadCoursesWidget.php.html#69"><abbr title="App\Core\BI\Services\Widgets\LmsSaleLeadCoursesWidget::chart">chart</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="LmsStatsWidget.php.html#19"><abbr title="App\Core\BI\Services\Widgets\LmsStatsWidget::chart">chart</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="LmsStatsWidget.php.html#37"><abbr title="App\Core\BI\Services\Widgets\LmsStatsWidget::chart1">chart1</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="MentorTopicListsWidget.php.html#35"><abbr title="App\Core\BI\Services\Widgets\MentorTopicListsWidget::list">list</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="MentorTopicListsWidget.php.html#68"><abbr title="App\Core\BI\Services\Widgets\MentorTopicListsWidget::list1">list1</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="MentorTopicListsWidget.php.html#98"><abbr title="App\Core\BI\Services\Widgets\MentorTopicListsWidget::list2">list2</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="SalesChartWidget.php.html#77"><abbr title="App\Core\BI\Services\Widgets\SalesChartWidget::table">table</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="TeacherBoxesWidget.php.html#158"><abbr title="App\Core\BI\Services\Widgets\TeacherBoxesWidget::getReviewCountAndSum">getReviewCountAndSum</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="TeacherCourseSalesChartWidget.php.html#68"><abbr title="App\Core\BI\Services\Widgets\TeacherCourseSalesChartWidget::table">table</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="TeacherCoursesWidget.php.html#19"><abbr title="App\Core\BI\Services\Widgets\TeacherCoursesWidget::table">table</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="TeacherSalesBoxesWidget.php.html#80"><abbr title="App\Core\BI\Services\Widgets\TeacherSalesBoxesWidget::getProductIds">getProductIds</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="TeacherSalesListsWidget.php.html#38"><abbr title="App\Core\BI\Services\Widgets\TeacherSalesListsWidget::list">list</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="TeacherSalesListsWidget.php.html#90"><abbr title="App\Core\BI\Services\Widgets\TeacherSalesListsWidget::getProductIds">getProductIds</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="UserAndLeadsWidget.php.html#20"><abbr title="App\Core\BI\Services\Widgets\UserAndLeadsWidget::chart">chart</abbr></a></td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 9.2.32</a> using <a href="https://secure.php.net/" target="_top">PHP 8.1.31</a> and <a href="https://phpunit.de/">PHPUnit 9.6.22</a> at Thu Jan 2 18:35:57 +0330 2025.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../../../../_js/jquery.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../../_js/d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../../_js/nv.d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([29,0,0,0,0,0,0,0,0,0,0,0], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([132,0,0,0,0,0,0,0,0,0,0,1], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[0,2,"<a href=\"AppInstallBoxesWidget.php.html#10\">App\\Core\\BI\\Services\\Widgets\\AppInstallBoxesWidget<\/a>"],[0,16,"<a href=\"BaseWidget.php.html#13\">App\\Core\\BI\\Services\\Widgets\\BaseWidget<\/a>"],[0,4,"<a href=\"CollectiveSalesWidget.php.html#11\">App\\Core\\BI\\Services\\Widgets\\CollectiveSalesWidget<\/a>"],[0,18,"<a href=\"CourseSalesChartWidget.php.html#35\">App\\Core\\BI\\Services\\Widgets\\CourseSalesChartWidget<\/a>"],[0,4,"<a href=\"CrmStatsWidget.php.html#11\">App\\Core\\BI\\Services\\Widgets\\CrmStatsWidget<\/a>"],[0,9,"<a href=\"CrmTimelineWidget.php.html#19\">App\\Core\\BI\\Services\\Widgets\\CrmTimelineWidget<\/a>"],[0,4,"<a href=\"CustomerSaleTimesWidget.php.html#11\">App\\Core\\BI\\Services\\Widgets\\CustomerSaleTimesWidget<\/a>"],[0,4,"<a href=\"FinanceWidget.php.html#11\">App\\Core\\BI\\Services\\Widgets\\FinanceWidget<\/a>"],[0,5,"<a href=\"LmsSaleLeadBoxesWidget.php.html#31\">App\\Core\\BI\\Services\\Widgets\\LmsSaleLeadBoxesWidget<\/a>"],[0,32,"<a href=\"LmsSaleLeadCoursesWidget.php.html#36\">App\\Core\\BI\\Services\\Widgets\\LmsSaleLeadCoursesWidget<\/a>"],[0,18,"<a href=\"LmsSaleTeamStatsWidget.php.html#35\">App\\Core\\BI\\Services\\Widgets\\LmsSaleTeamStatsWidget<\/a>"],[0,5,"<a href=\"LmsStatsWidget.php.html#10\">App\\Core\\BI\\Services\\Widgets\\LmsStatsWidget<\/a>"],[0,7,"<a href=\"MentorActivitiesChartWidget.php.html#13\">App\\Core\\BI\\Services\\Widgets\\MentorActivitiesChartWidget<\/a>"],[0,7,"<a href=\"MentorBoxesWidget.php.html#14\">App\\Core\\BI\\Services\\Widgets\\MentorBoxesWidget<\/a>"],[0,7,"<a href=\"MentorTopicListsWidget.php.html#11\">App\\Core\\BI\\Services\\Widgets\\MentorTopicListsWidget<\/a>"],[0,2,"<a href=\"SalesBoxesWidget.php.html#12\">App\\Core\\BI\\Services\\Widgets\\SalesBoxesWidget<\/a>"],[0,6,"<a href=\"SalesChartWidget.php.html#33\">App\\Core\\BI\\Services\\Widgets\\SalesChartWidget<\/a>"],[0,2,"<a href=\"StaticBannerWidget.php.html#8\">App\\Core\\BI\\Services\\Widgets\\StaticBannerWidget<\/a>"],[0,4,"<a href=\"SupportSummaryWidget.php.html#9\">App\\Core\\BI\\Services\\Widgets\\SupportSummaryWidget<\/a>"],[0,2,"<a href=\"SwiperBannerWidget.php.html#8\">App\\Core\\BI\\Services\\Widgets\\SwiperBannerWidget<\/a>"],[0,10,"<a href=\"TeacherBoxesWidget.php.html#34\">App\\Core\\BI\\Services\\Widgets\\TeacherBoxesWidget<\/a>"],[0,12,"<a href=\"TeacherCourseSalesChartWidget.php.html#30\">App\\Core\\BI\\Services\\Widgets\\TeacherCourseSalesChartWidget<\/a>"],[0,3,"<a href=\"TeacherCoursesWidget.php.html#11\">App\\Core\\BI\\Services\\Widgets\\TeacherCoursesWidget<\/a>"],[0,2,"<a href=\"TeacherFilterWidget.php.html#9\">App\\Core\\BI\\Services\\Widgets\\TeacherFilterWidget<\/a>"],[0,6,"<a href=\"TeacherSalesBoxesWidget.php.html#27\">App\\Core\\BI\\Services\\Widgets\\TeacherSalesBoxesWidget<\/a>"],[0,6,"<a href=\"TeacherSalesChartWidget.php.html#19\">App\\Core\\BI\\Services\\Widgets\\TeacherSalesChartWidget<\/a>"],[0,5,"<a href=\"TeacherSalesListsWidget.php.html#29\">App\\Core\\BI\\Services\\Widgets\\TeacherSalesListsWidget<\/a>"],[0,2,"<a href=\"TeacherStaticTextWidget.php.html#9\">App\\Core\\BI\\Services\\Widgets\\TeacherStaticTextWidget<\/a>"],[0,4,"<a href=\"UserAndLeadsWidget.php.html#11\">App\\Core\\BI\\Services\\Widgets\\UserAndLeadsWidget<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[0,1,"<a href=\"AppInstallBoxesWidget.php.html#12\">App\\Core\\BI\\Services\\Widgets\\AppInstallBoxesWidget::structure<\/a>"],[0,1,"<a href=\"AppInstallBoxesWidget.php.html#18\">App\\Core\\BI\\Services\\Widgets\\AppInstallBoxesWidget::card<\/a>"],[0,2,"<a href=\"BaseWidget.php.html#19\">App\\Core\\BI\\Services\\Widgets\\BaseWidget::__construct<\/a>"],[100,0,"<a href=\"BaseWidget.php.html#33\">App\\Core\\BI\\Services\\Widgets\\BaseWidget::structure<\/a>"],[0,1,"<a href=\"BaseWidget.php.html#35\">App\\Core\\BI\\Services\\Widgets\\BaseWidget::getStructure<\/a>"],[0,7,"<a href=\"BaseWidget.php.html#44\">App\\Core\\BI\\Services\\Widgets\\BaseWidget::transform<\/a>"],[0,1,"<a href=\"BaseWidget.php.html#71\">App\\Core\\BI\\Services\\Widgets\\BaseWidget::getPeriodDateFormat<\/a>"],[0,1,"<a href=\"BaseWidget.php.html#79\">App\\Core\\BI\\Services\\Widgets\\BaseWidget::getDisplayFormat<\/a>"],[0,3,"<a href=\"BaseWidget.php.html#87\">App\\Core\\BI\\Services\\Widgets\\BaseWidget::getDatePeriod<\/a>"],[0,1,"<a href=\"BaseWidget.php.html#96\">App\\Core\\BI\\Services\\Widgets\\BaseWidget::getNumberOfScale<\/a>"],[0,1,"<a href=\"CollectiveSalesWidget.php.html#13\">App\\Core\\BI\\Services\\Widgets\\CollectiveSalesWidget::structure<\/a>"],[0,2,"<a href=\"CollectiveSalesWidget.php.html#20\">App\\Core\\BI\\Services\\Widgets\\CollectiveSalesWidget::chart<\/a>"],[0,1,"<a href=\"CollectiveSalesWidget.php.html#43\">App\\Core\\BI\\Services\\Widgets\\CollectiveSalesWidget::table<\/a>"],[0,1,"<a href=\"CourseSalesChartWidget.php.html#37\">App\\Core\\BI\\Services\\Widgets\\CourseSalesChartWidget::structure<\/a>"],[0,1,"<a href=\"CourseSalesChartWidget.php.html#50\">App\\Core\\BI\\Services\\Widgets\\CourseSalesChartWidget::init<\/a>"],[0,1,"<a href=\"CourseSalesChartWidget.php.html#58\">App\\Core\\BI\\Services\\Widgets\\CourseSalesChartWidget::chart<\/a>"],[0,4,"<a href=\"CourseSalesChartWidget.php.html#71\">App\\Core\\BI\\Services\\Widgets\\CourseSalesChartWidget::table<\/a>"],[0,4,"<a href=\"CourseSalesChartWidget.php.html#126\">App\\Core\\BI\\Services\\Widgets\\CourseSalesChartWidget::detail<\/a>"],[0,1,"<a href=\"CourseSalesChartWidget.php.html#190\">App\\Core\\BI\\Services\\Widgets\\CourseSalesChartWidget::getStudentData<\/a>"],[0,1,"<a href=\"CourseSalesChartWidget.php.html#205\">App\\Core\\BI\\Services\\Widgets\\CourseSalesChartWidget::getSaleData<\/a>"],[0,1,"<a href=\"CourseSalesChartWidget.php.html#219\">App\\Core\\BI\\Services\\Widgets\\CourseSalesChartWidget::getSaleCompanyShare<\/a>"],[0,1,"<a href=\"CourseSalesChartWidget.php.html#239\">App\\Core\\BI\\Services\\Widgets\\CourseSalesChartWidget::getSaleTeacherShare<\/a>"],[0,3,"<a href=\"CourseSalesChartWidget.php.html#263\">App\\Core\\BI\\Services\\Widgets\\CourseSalesChartWidget::makeLabelData<\/a>"],[0,1,"<a href=\"CrmStatsWidget.php.html#13\">App\\Core\\BI\\Services\\Widgets\\CrmStatsWidget::structure<\/a>"],[0,2,"<a href=\"CrmStatsWidget.php.html#20\">App\\Core\\BI\\Services\\Widgets\\CrmStatsWidget::chart<\/a>"],[0,1,"<a href=\"CrmStatsWidget.php.html#38\">App\\Core\\BI\\Services\\Widgets\\CrmStatsWidget::table<\/a>"],[0,2,"<a href=\"CrmTimelineWidget.php.html#24\">App\\Core\\BI\\Services\\Widgets\\CrmTimelineWidget::structure<\/a>"],[0,1,"<a href=\"CrmTimelineWidget.php.html#41\">App\\Core\\BI\\Services\\Widgets\\CrmTimelineWidget::timeline<\/a>"],[0,3,"<a href=\"CrmTimelineWidget.php.html#55\">App\\Core\\BI\\Services\\Widgets\\CrmTimelineWidget::getTask<\/a>"],[0,2,"<a href=\"CrmTimelineWidget.php.html#93\">App\\Core\\BI\\Services\\Widgets\\CrmTimelineWidget::getFollowup<\/a>"],[0,1,"<a href=\"CrmTimelineWidget.php.html#118\">App\\Core\\BI\\Services\\Widgets\\CrmTimelineWidget::actionTest<\/a>"],[0,1,"<a href=\"CustomerSaleTimesWidget.php.html#13\">App\\Core\\BI\\Services\\Widgets\\CustomerSaleTimesWidget::structure<\/a>"],[0,2,"<a href=\"CustomerSaleTimesWidget.php.html#20\">App\\Core\\BI\\Services\\Widgets\\CustomerSaleTimesWidget::chart<\/a>"],[0,1,"<a href=\"CustomerSaleTimesWidget.php.html#43\">App\\Core\\BI\\Services\\Widgets\\CustomerSaleTimesWidget::table<\/a>"],[0,1,"<a href=\"FinanceWidget.php.html#13\">App\\Core\\BI\\Services\\Widgets\\FinanceWidget::structure<\/a>"],[0,2,"<a href=\"FinanceWidget.php.html#20\">App\\Core\\BI\\Services\\Widgets\\FinanceWidget::chart<\/a>"],[0,1,"<a href=\"FinanceWidget.php.html#46\">App\\Core\\BI\\Services\\Widgets\\FinanceWidget::table<\/a>"],[0,1,"<a href=\"LmsSaleLeadBoxesWidget.php.html#33\">App\\Core\\BI\\Services\\Widgets\\LmsSaleLeadBoxesWidget::structure<\/a>"],[0,1,"<a href=\"LmsSaleLeadBoxesWidget.php.html#39\">App\\Core\\BI\\Services\\Widgets\\LmsSaleLeadBoxesWidget::card<\/a>"],[0,1,"<a href=\"LmsSaleLeadBoxesWidget.php.html#105\">App\\Core\\BI\\Services\\Widgets\\LmsSaleLeadBoxesWidget::getTaskCount<\/a>"],[0,1,"<a href=\"LmsSaleLeadBoxesWidget.php.html#115\">App\\Core\\BI\\Services\\Widgets\\LmsSaleLeadBoxesWidget::getFollowupTaskCount<\/a>"],[0,1,"<a href=\"LmsSaleLeadBoxesWidget.php.html#128\">App\\Core\\BI\\Services\\Widgets\\LmsSaleLeadBoxesWidget::getSuccessTaskCount<\/a>"],[0,1,"<a href=\"LmsSaleLeadCoursesWidget.php.html#42\">App\\Core\\BI\\Services\\Widgets\\LmsSaleLeadCoursesWidget::structure<\/a>"],[0,2,"<a href=\"LmsSaleLeadCoursesWidget.php.html#49\">App\\Core\\BI\\Services\\Widgets\\LmsSaleLeadCoursesWidget::init<\/a>"],[0,2,"<a href=\"LmsSaleLeadCoursesWidget.php.html#69\">App\\Core\\BI\\Services\\Widgets\\LmsSaleLeadCoursesWidget::chart<\/a>"],[0,1,"<a href=\"LmsSaleLeadCoursesWidget.php.html#88\">App\\Core\\BI\\Services\\Widgets\\LmsSaleLeadCoursesWidget::table<\/a>"],[0,4,"<a href=\"LmsSaleLeadCoursesWidget.php.html#95\">App\\Core\\BI\\Services\\Widgets\\LmsSaleLeadCoursesWidget::getTaskData<\/a>"],[0,1,"<a href=\"LmsSaleLeadCoursesWidget.php.html#129\">App\\Core\\BI\\Services\\Widgets\\LmsSaleLeadCoursesWidget::getWorkflows<\/a>"],[0,1,"<a href=\"LmsSaleLeadCoursesWidget.php.html#137\">App\\Core\\BI\\Services\\Widgets\\LmsSaleLeadCoursesWidget::getWorkflowStates<\/a>"],[0,8,"<a href=\"LmsSaleLeadCoursesWidget.php.html#144\">App\\Core\\BI\\Services\\Widgets\\LmsSaleLeadCoursesWidget::transformState<\/a>"],[0,3,"<a href=\"LmsSaleLeadCoursesWidget.php.html#161\">App\\Core\\BI\\Services\\Widgets\\LmsSaleLeadCoursesWidget::getAggregateByStatePosition<\/a>"],[0,3,"<a href=\"LmsSaleLeadCoursesWidget.php.html#173\">App\\Core\\BI\\Services\\Widgets\\LmsSaleLeadCoursesWidget::getRateConvert<\/a>"],[0,6,"<a href=\"LmsSaleLeadCoursesWidget.php.html#187\">App\\Core\\BI\\Services\\Widgets\\LmsSaleLeadCoursesWidget::makeColumns<\/a>"],[0,1,"<a href=\"LmsSaleTeamStatsWidget.php.html#39\">App\\Core\\BI\\Services\\Widgets\\LmsSaleTeamStatsWidget::structure<\/a>"],[0,1,"<a href=\"LmsSaleTeamStatsWidget.php.html#46\">App\\Core\\BI\\Services\\Widgets\\LmsSaleTeamStatsWidget::init<\/a>"],[0,3,"<a href=\"LmsSaleTeamStatsWidget.php.html#65\">App\\Core\\BI\\Services\\Widgets\\LmsSaleTeamStatsWidget::chart<\/a>"],[0,1,"<a href=\"LmsSaleTeamStatsWidget.php.html#119\">App\\Core\\BI\\Services\\Widgets\\LmsSaleTeamStatsWidget::table<\/a>"],[0,1,"<a href=\"LmsSaleTeamStatsWidget.php.html#126\">App\\Core\\BI\\Services\\Widgets\\LmsSaleTeamStatsWidget::getTaskData<\/a>"],[0,1,"<a href=\"LmsSaleTeamStatsWidget.php.html#145\">App\\Core\\BI\\Services\\Widgets\\LmsSaleTeamStatsWidget::getFollowupData<\/a>"],[0,10,"<a href=\"LmsSaleTeamStatsWidget.php.html#161\">App\\Core\\BI\\Services\\Widgets\\LmsSaleTeamStatsWidget::makeColumns<\/a>"],[0,1,"<a href=\"LmsStatsWidget.php.html#12\">App\\Core\\BI\\Services\\Widgets\\LmsStatsWidget::structure<\/a>"],[0,2,"<a href=\"LmsStatsWidget.php.html#19\">App\\Core\\BI\\Services\\Widgets\\LmsStatsWidget::chart<\/a>"],[0,2,"<a href=\"LmsStatsWidget.php.html#37\">App\\Core\\BI\\Services\\Widgets\\LmsStatsWidget::chart1<\/a>"],[0,1,"<a href=\"MentorActivitiesChartWidget.php.html#15\">App\\Core\\BI\\Services\\Widgets\\MentorActivitiesChartWidget::structure<\/a>"],[0,1,"<a href=\"MentorActivitiesChartWidget.php.html#21\">App\\Core\\BI\\Services\\Widgets\\MentorActivitiesChartWidget::chart<\/a>"],[0,1,"<a href=\"MentorActivitiesChartWidget.php.html#41\">App\\Core\\BI\\Services\\Widgets\\MentorActivitiesChartWidget::getReplyActivityData<\/a>"],[0,4,"<a href=\"MentorActivitiesChartWidget.php.html#52\">App\\Core\\BI\\Services\\Widgets\\MentorActivitiesChartWidget::transformXPData<\/a>"],[0,1,"<a href=\"MentorBoxesWidget.php.html#16\">App\\Core\\BI\\Services\\Widgets\\MentorBoxesWidget::structure<\/a>"],[0,1,"<a href=\"MentorBoxesWidget.php.html#22\">App\\Core\\BI\\Services\\Widgets\\MentorBoxesWidget::card<\/a>"],[0,1,"<a href=\"MentorBoxesWidget.php.html#74\">App\\Core\\BI\\Services\\Widgets\\MentorBoxesWidget::getProductIds<\/a>"],[0,1,"<a href=\"MentorBoxesWidget.php.html#85\">App\\Core\\BI\\Services\\Widgets\\MentorBoxesWidget::getReplyCount<\/a>"],[0,1,"<a href=\"MentorBoxesWidget.php.html#92\">App\\Core\\BI\\Services\\Widgets\\MentorBoxesWidget::getTopicCount<\/a>"],[0,1,"<a href=\"MentorBoxesWidget.php.html#99\">App\\Core\\BI\\Services\\Widgets\\MentorBoxesWidget::getTopicSolvedCount<\/a>"],[0,1,"<a href=\"MentorBoxesWidget.php.html#106\">App\\Core\\BI\\Services\\Widgets\\MentorBoxesWidget::getTopicClosedCount<\/a>"],[0,1,"<a href=\"MentorTopicListsWidget.php.html#13\">App\\Core\\BI\\Services\\Widgets\\MentorTopicListsWidget::structure<\/a>"],[0,2,"<a href=\"MentorTopicListsWidget.php.html#35\">App\\Core\\BI\\Services\\Widgets\\MentorTopicListsWidget::list<\/a>"],[0,2,"<a href=\"MentorTopicListsWidget.php.html#68\">App\\Core\\BI\\Services\\Widgets\\MentorTopicListsWidget::list1<\/a>"],[0,2,"<a href=\"MentorTopicListsWidget.php.html#98\">App\\Core\\BI\\Services\\Widgets\\MentorTopicListsWidget::list2<\/a>"],[0,1,"<a href=\"SalesBoxesWidget.php.html#14\">App\\Core\\BI\\Services\\Widgets\\SalesBoxesWidget::structure<\/a>"],[0,1,"<a href=\"SalesBoxesWidget.php.html#20\">App\\Core\\BI\\Services\\Widgets\\SalesBoxesWidget::card<\/a>"],[0,1,"<a href=\"SalesChartWidget.php.html#35\">App\\Core\\BI\\Services\\Widgets\\SalesChartWidget::structure<\/a>"],[0,1,"<a href=\"SalesChartWidget.php.html#49\">App\\Core\\BI\\Services\\Widgets\\SalesChartWidget::init<\/a>"],[0,1,"<a href=\"SalesChartWidget.php.html#66\">App\\Core\\BI\\Services\\Widgets\\SalesChartWidget::chart<\/a>"],[0,2,"<a href=\"SalesChartWidget.php.html#77\">App\\Core\\BI\\Services\\Widgets\\SalesChartWidget::table<\/a>"],[0,1,"<a href=\"SalesChartWidget.php.html#112\">App\\Core\\BI\\Services\\Widgets\\SalesChartWidget::getGroupedData<\/a>"],[0,1,"<a href=\"StaticBannerWidget.php.html#10\">App\\Core\\BI\\Services\\Widgets\\StaticBannerWidget::structure<\/a>"],[0,1,"<a href=\"StaticBannerWidget.php.html#16\">App\\Core\\BI\\Services\\Widgets\\StaticBannerWidget::banner<\/a>"],[0,1,"<a href=\"SupportSummaryWidget.php.html#11\">App\\Core\\BI\\Services\\Widgets\\SupportSummaryWidget::structure<\/a>"],[0,1,"<a href=\"SupportSummaryWidget.php.html#19\">App\\Core\\BI\\Services\\Widgets\\SupportSummaryWidget::list<\/a>"],[0,1,"<a href=\"SupportSummaryWidget.php.html#35\">App\\Core\\BI\\Services\\Widgets\\SupportSummaryWidget::list1<\/a>"],[0,1,"<a href=\"SupportSummaryWidget.php.html#53\">App\\Core\\BI\\Services\\Widgets\\SupportSummaryWidget::list2<\/a>"],[0,1,"<a href=\"SwiperBannerWidget.php.html#10\">App\\Core\\BI\\Services\\Widgets\\SwiperBannerWidget::structure<\/a>"],[0,1,"<a href=\"SwiperBannerWidget.php.html#16\">App\\Core\\BI\\Services\\Widgets\\SwiperBannerWidget::banner<\/a>"],[0,1,"<a href=\"TeacherBoxesWidget.php.html#36\">App\\Core\\BI\\Services\\Widgets\\TeacherBoxesWidget::structure<\/a>"],[0,1,"<a href=\"TeacherBoxesWidget.php.html#43\">App\\Core\\BI\\Services\\Widgets\\TeacherBoxesWidget::card<\/a>"],[0,1,"<a href=\"TeacherBoxesWidget.php.html#96\">App\\Core\\BI\\Services\\Widgets\\TeacherBoxesWidget::getProductIds<\/a>"],[0,1,"<a href=\"TeacherBoxesWidget.php.html#108\">App\\Core\\BI\\Services\\Widgets\\TeacherBoxesWidget::getProductItemIds<\/a>"],[0,1,"<a href=\"TeacherBoxesWidget.php.html#119\">App\\Core\\BI\\Services\\Widgets\\TeacherBoxesWidget::getStudentCount<\/a>"],[0,1,"<a href=\"TeacherBoxesWidget.php.html#129\">App\\Core\\BI\\Services\\Widgets\\TeacherBoxesWidget::getProductItemsDuration<\/a>"],[0,1,"<a href=\"TeacherBoxesWidget.php.html#149\">App\\Core\\BI\\Services\\Widgets\\TeacherBoxesWidget::getTopicCount<\/a>"],[0,2,"<a href=\"TeacherBoxesWidget.php.html#158\">App\\Core\\BI\\Services\\Widgets\\TeacherBoxesWidget::getReviewCountAndSum<\/a>"],[0,1,"<a href=\"TeacherBoxesWidget.php.html#175\">App\\Core\\BI\\Services\\Widgets\\TeacherBoxesWidget::getIncomeTotal<\/a>"],[0,1,"<a href=\"TeacherCourseSalesChartWidget.php.html#32\">App\\Core\\BI\\Services\\Widgets\\TeacherCourseSalesChartWidget::structure<\/a>"],[0,1,"<a href=\"TeacherCourseSalesChartWidget.php.html#40\">App\\Core\\BI\\Services\\Widgets\\TeacherCourseSalesChartWidget::init<\/a>"],[0,1,"<a href=\"TeacherCourseSalesChartWidget.php.html#57\">App\\Core\\BI\\Services\\Widgets\\TeacherCourseSalesChartWidget::chart<\/a>"],[0,2,"<a href=\"TeacherCourseSalesChartWidget.php.html#68\">App\\Core\\BI\\Services\\Widgets\\TeacherCourseSalesChartWidget::table<\/a>"],[0,1,"<a href=\"TeacherCourseSalesChartWidget.php.html#91\">App\\Core\\BI\\Services\\Widgets\\TeacherCourseSalesChartWidget::getStudentData<\/a>"],[0,1,"<a href=\"TeacherCourseSalesChartWidget.php.html#103\">App\\Core\\BI\\Services\\Widgets\\TeacherCourseSalesChartWidget::getSaleData<\/a>"],[0,1,"<a href=\"TeacherCourseSalesChartWidget.php.html#119\">App\\Core\\BI\\Services\\Widgets\\TeacherCourseSalesChartWidget::getSaleLastMonthData<\/a>"],[0,4,"<a href=\"TeacherCourseSalesChartWidget.php.html#137\">App\\Core\\BI\\Services\\Widgets\\TeacherCourseSalesChartWidget::makeLabelData<\/a>"],[0,1,"<a href=\"TeacherCoursesWidget.php.html#13\">App\\Core\\BI\\Services\\Widgets\\TeacherCoursesWidget::structure<\/a>"],[0,2,"<a href=\"TeacherCoursesWidget.php.html#19\">App\\Core\\BI\\Services\\Widgets\\TeacherCoursesWidget::table<\/a>"],[0,1,"<a href=\"TeacherFilterWidget.php.html#11\">App\\Core\\BI\\Services\\Widgets\\TeacherFilterWidget::structure<\/a>"],[0,1,"<a href=\"TeacherFilterWidget.php.html#17\">App\\Core\\BI\\Services\\Widgets\\TeacherFilterWidget::filter<\/a>"],[0,1,"<a href=\"TeacherSalesBoxesWidget.php.html#29\">App\\Core\\BI\\Services\\Widgets\\TeacherSalesBoxesWidget::structure<\/a>"],[0,1,"<a href=\"TeacherSalesBoxesWidget.php.html#36\">App\\Core\\BI\\Services\\Widgets\\TeacherSalesBoxesWidget::card<\/a>"],[0,2,"<a href=\"TeacherSalesBoxesWidget.php.html#80\">App\\Core\\BI\\Services\\Widgets\\TeacherSalesBoxesWidget::getProductIds<\/a>"],[0,1,"<a href=\"TeacherSalesBoxesWidget.php.html#98\">App\\Core\\BI\\Services\\Widgets\\TeacherSalesBoxesWidget::getAccountDocumentCount<\/a>"],[0,1,"<a href=\"TeacherSalesBoxesWidget.php.html#118\">App\\Core\\BI\\Services\\Widgets\\TeacherSalesBoxesWidget::getSaleTotal<\/a>"],[0,1,"<a href=\"TeacherSalesChartWidget.php.html#21\">App\\Core\\BI\\Services\\Widgets\\TeacherSalesChartWidget::__construct<\/a>"],[0,1,"<a href=\"TeacherSalesChartWidget.php.html#27\">App\\Core\\BI\\Services\\Widgets\\TeacherSalesChartWidget::structure<\/a>"],[0,1,"<a href=\"TeacherSalesChartWidget.php.html#39\">App\\Core\\BI\\Services\\Widgets\\TeacherSalesChartWidget::init<\/a>"],[0,1,"<a href=\"TeacherSalesChartWidget.php.html#57\">App\\Core\\BI\\Services\\Widgets\\TeacherSalesChartWidget::chart<\/a>"],[0,1,"<a href=\"TeacherSalesChartWidget.php.html#66\">App\\Core\\BI\\Services\\Widgets\\TeacherSalesChartWidget::getSaleData<\/a>"],[0,1,"<a href=\"TeacherSalesChartWidget.php.html#80\">App\\Core\\BI\\Services\\Widgets\\TeacherSalesChartWidget::getStudentData<\/a>"],[0,1,"<a href=\"TeacherSalesListsWidget.php.html#31\">App\\Core\\BI\\Services\\Widgets\\TeacherSalesListsWidget::structure<\/a>"],[0,2,"<a href=\"TeacherSalesListsWidget.php.html#38\">App\\Core\\BI\\Services\\Widgets\\TeacherSalesListsWidget::list<\/a>"],[0,2,"<a href=\"TeacherSalesListsWidget.php.html#90\">App\\Core\\BI\\Services\\Widgets\\TeacherSalesListsWidget::getProductIds<\/a>"],[0,1,"<a href=\"TeacherStaticTextWidget.php.html#11\">App\\Core\\BI\\Services\\Widgets\\TeacherStaticTextWidget::structure<\/a>"],[0,1,"<a href=\"TeacherStaticTextWidget.php.html#17\">App\\Core\\BI\\Services\\Widgets\\TeacherStaticTextWidget::text<\/a>"],[0,1,"<a href=\"UserAndLeadsWidget.php.html#13\">App\\Core\\BI\\Services\\Widgets\\UserAndLeadsWidget::structure<\/a>"],[0,2,"<a href=\"UserAndLeadsWidget.php.html#20\">App\\Core\\BI\\Services\\Widgets\\UserAndLeadsWidget::chart<\/a>"],[0,1,"<a href=\"UserAndLeadsWidget.php.html#38\">App\\Core\\BI\\Services\\Widgets\\UserAndLeadsWidget::table<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>

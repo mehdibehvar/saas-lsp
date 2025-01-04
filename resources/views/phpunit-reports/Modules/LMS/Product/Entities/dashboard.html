@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/app/Modules/LMS/Product/Entities</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../../../../_css/bootstrap.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../../_css/nv.d3.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../../_css/style.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../../../../index.html">/var/www/app</a></li>
+         <li class="breadcrumb-item"><a href="../../../index.html">Modules</a></li>
+         <li class="breadcrumb-item"><a href="../../index.html">LMS</a></li>
+         <li class="breadcrumb-item"><a href="../index.html">Product</a></li>
+         <li class="breadcrumb-item"><a href="index.html">Entities</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="ProductItemGift.php.html#8">App\Modules\LMS\Product\Entities\ProductItemGift</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductOpus.php.html#33">App\Modules\LMS\Product\Entities\ProductOpus</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductSlug.php.html#7">App\Modules\LMS\Product\Entities\ProductSlug</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#72">App\Modules\LMS\Product\Entities\ProductItem</a></td><td class="text-right">1%</td></tr>
+       <tr><td><a href="Product.php.html#108">App\Modules\LMS\Product\Entities\Product</a></td><td class="text-right">9%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="ProductItem.php.html#72">App\Modules\LMS\Product\Entities\ProductItem</a></td><td class="text-right">6440</td></tr>
+       <tr><td><a href="Product.php.html#108">App\Modules\LMS\Product\Entities\Product</a></td><td class="text-right">4751</td></tr>
+       <tr><td><a href="ProductItemGift.php.html#8">App\Modules\LMS\Product\Entities\ProductItemGift</a></td><td class="text-right">552</td></tr>
+       <tr><td><a href="ProductSlug.php.html#7">App\Modules\LMS\Product\Entities\ProductSlug</a></td><td class="text-right">42</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Product.php.html#202"><abbr title="App\Modules\LMS\Product\Entities\Product::getOnSaleProducts">getOnSaleProducts</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#213"><abbr title="App\Modules\LMS\Product\Entities\Product::getOnSaleProductAndChapters">getOnSaleProductAndChapters</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#223"><abbr title="App\Modules\LMS\Product\Entities\Product::getUpcomingWebinar">getUpcomingWebinar</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#234"><abbr title="App\Modules\LMS\Product\Entities\Product::getForSelect">getForSelect</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#243"><abbr title="App\Modules\LMS\Product\Entities\Product::remove">remove</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#251"><abbr title="App\Modules\LMS\Product\Entities\Product::isPurchasable">isPurchasable</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#256"><abbr title="App\Modules\LMS\Product\Entities\Product::isCompleted">isCompleted</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#261"><abbr title="App\Modules\LMS\Product\Entities\Product::isFree">isFree</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#266"><abbr title="App\Modules\LMS\Product\Entities\Product::canBeDemoed">canBeDemoed</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#271"><abbr title="App\Modules\LMS\Product\Entities\Product::lastItemOrderPosition">lastItemOrderPosition</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#278"><abbr title="App\Modules\LMS\Product\Entities\Product::hasNonChapterPublishedItems">hasNonChapterPublishedItems</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#283"><abbr title="App\Modules\LMS\Product\Entities\Product::assignTo">assignTo</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#294"><abbr title="App\Modules\LMS\Product\Entities\Product::itemsCount">itemsCount</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#306"><abbr title="App\Modules\LMS\Product\Entities\Product::firstItem">firstItem</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#315"><abbr title="App\Modules\LMS\Product\Entities\Product::productGifts">productGifts</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#349"><abbr title="App\Modules\LMS\Product\Entities\Product::getPersonasDetailAttribute">getPersonasDetailAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#356"><abbr title="App\Modules\LMS\Product\Entities\Product::getTotalAttachmentsDurationsAttribute">getTotalAttachmentsDurationsAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#361"><abbr title="App\Modules\LMS\Product\Entities\Product::getOverallReviewAttribute">getOverallReviewAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#368"><abbr title="App\Modules\LMS\Product\Entities\Product::setOverallReviewAttribute">setOverallReviewAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#375"><abbr title="App\Modules\LMS\Product\Entities\Product::getGiftProductsIdsAttribute">getGiftProductsIdsAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#380"><abbr title="App\Modules\LMS\Product\Entities\Product::getInterviewersAttribute">getInterviewersAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#385"><abbr title="App\Modules\LMS\Product\Entities\Product::setColorAttribute">setColorAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#392"><abbr title="App\Modules\LMS\Product\Entities\Product::getColorAttribute">getColorAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#397"><abbr title="App\Modules\LMS\Product\Entities\Product::getSubscribersCountAttribute">getSubscribersCountAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#402"><abbr title="App\Modules\LMS\Product\Entities\Product::getBadgeAttribute">getBadgeAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#415"><abbr title="App\Modules\LMS\Product\Entities\Product::getPersianStartsAtAttribute">getPersianStartsAtAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#420"><abbr title="App\Modules\LMS\Product\Entities\Product::getUriAttribute">getUriAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#425"><abbr title="App\Modules\LMS\Product\Entities\Product::getUrlAttribute">getUrlAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#430"><abbr title="App\Modules\LMS\Product\Entities\Product::getEditorUrlAttribute">getEditorUrlAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#435"><abbr title="App\Modules\LMS\Product\Entities\Product::getLandingUrlAttribute">getLandingUrlAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#440"><abbr title="App\Modules\LMS\Product\Entities\Product::getShortUrlAttribute">getShortUrlAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#445"><abbr title="App\Modules\LMS\Product\Entities\Product::getTitleEnAttribute">getTitleEnAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#450"><abbr title="App\Modules\LMS\Product\Entities\Product::getIsProtectedAttribute">getIsProtectedAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#455"><abbr title="App\Modules\LMS\Product\Entities\Product::getIconTagSmallAttribute">getIconTagSmallAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#460"><abbr title="App\Modules\LMS\Product\Entities\Product::getIconTagAttribute">getIconTagAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#465"><abbr title="App\Modules\LMS\Product\Entities\Product::getIconTagLargeAttribute">getIconTagLargeAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#470"><abbr title="App\Modules\LMS\Product\Entities\Product::getMainPriceInPersianAttribute">getMainPriceInPersianAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#475"><abbr title="App\Modules\LMS\Product\Entities\Product::getAttachmentDurationSumAttribute">getAttachmentDurationSumAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#481"><abbr title="App\Modules\LMS\Product\Entities\Product::scopeCourses">scopeCourses</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#490"><abbr title="App\Modules\LMS\Product\Entities\Product::scopeNotDraft">scopeNotDraft</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#495"><abbr title="App\Modules\LMS\Product\Entities\Product::scopeFunctional">scopeFunctional</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#500"><abbr title="App\Modules\LMS\Product\Entities\Product::scopeTechnical">scopeTechnical</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#505"><abbr title="App\Modules\LMS\Product\Entities\Product::scopeSoftSkill">scopeSoftSkill</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#512"><abbr title="App\Modules\LMS\Product\Entities\Product::scopeSearch">scopeSearch</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#535"><abbr title="App\Modules\LMS\Product\Entities\Product::terms">terms</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#542"><abbr title="App\Modules\LMS\Product\Entities\Product::items">items</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#547"><abbr title="App\Modules\LMS\Product\Entities\Product::chapters">chapters</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#552"><abbr title="App\Modules\LMS\Product\Entities\Product::publishedItems">publishedItems</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#557"><abbr title="App\Modules\LMS\Product\Entities\Product::publishedChapters">publishedChapters</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#562"><abbr title="App\Modules\LMS\Product\Entities\Product::publishedItemsExceptChapterAndHeading">publishedItemsExceptChapterAndHeading</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#567"><abbr title="App\Modules\LMS\Product\Entities\Product::publishedDemoItems">publishedDemoItems</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#572"><abbr title="App\Modules\LMS\Product\Entities\Product::publishedEvents">publishedEvents</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#577"><abbr title="App\Modules\LMS\Product\Entities\Product::enrollments">enrollments</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#590"><abbr title="App\Modules\LMS\Product\Entities\Product::log">log</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#598"><abbr title="App\Modules\LMS\Product\Entities\Product::comments">comments</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#603"><abbr title="App\Modules\LMS\Product\Entities\Product::community">community</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#608"><abbr title="App\Modules\LMS\Product\Entities\Product::userFaculty">userFaculty</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#616"><abbr title="App\Modules\LMS\Product\Entities\Product::teacherFaculty">teacherFaculty</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#621"><abbr title="App\Modules\LMS\Product\Entities\Product::mentorFaculty">mentorFaculty</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#626"><abbr title="App\Modules\LMS\Product\Entities\Product::mainTeacherFaculty">mainTeacherFaculty</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#633"><abbr title="App\Modules\LMS\Product\Entities\Product::coupons">coupons</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#638"><abbr title="App\Modules\LMS\Product\Entities\Product::primaryCoupon">primaryCoupon</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#652"><abbr title="App\Modules\LMS\Product\Entities\Product::category">category</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Product.php.html#657"><abbr title="App\Modules\LMS\Product\Entities\Product::getModuleName">getModuleName</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#129"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::hasMainVideo">hasMainVideo</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#134"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::attachmentPayload">attachmentPayload</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#144"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::typePayload">typePayload</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#149"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::next">next</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#177"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::prev">prev</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#205"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::firstItemOfChapter">firstItemOfChapter</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#238"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::noneVideoAttachments">noneVideoAttachments</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#243"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::userNotes">userNotes</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#248"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::currentUserNotes">currentUserNotes</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#253"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::togglePublish">togglePublish</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#294"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::scheduleFor">scheduleFor</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#308"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::isChapter">isChapter</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#313"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::isHeading">isHeading</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#318"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::remove">remove</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#324"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::setGiftsAttribute">setGiftsAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#334"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::persianPublishDate">persianPublishDate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#343"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::persianScheduleDate">persianScheduleDate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#352"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::isPublished">isPublished</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#357"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::isScheduled">isScheduled</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#362"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::userCompletedChapterItems">userCompletedChapterItems</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#385"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::userChapterProgressPercent">userChapterProgressPercent</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#401"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::getUriAttribute">getUriAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#414"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::getUrlAttribute">getUrlAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#419"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::getShortUrlAttribute">getShortUrlAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#429"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::getTypeInPersianAttribute">getTypeInPersianAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#444"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::getGiftsAttribute">getGiftsAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#451"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::getAttachmentDurationSumAttribute">getAttachmentDurationSumAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#462"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::scopePublished">scopePublished</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#467"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::scopeNonChapter">scopeNonChapter</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#472"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::scopeCertification">scopeCertification</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#479"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::scopePublishedItems">scopePublishedItems</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#492"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::notes">notes</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#497"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::topics">topics</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#507"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::items">items</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#512"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::publishedItems">publishedItems</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#520"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::parent">parent</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#526"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::log">log</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#534"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::currentUserEnrollmentLog">currentUserEnrollmentLog</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#541"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::currentUserEnrollment">currentUserEnrollment</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#548"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::rootItem">rootItem</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#553"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::children">children</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#558"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::publishedChildren">publishedChildren</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#566"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::quiz">quiz</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#571"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::questions">questions</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#576"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::getModuleName">getModuleName</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItem.php.html#581"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::getMediaDefaultReplacements">getMediaDefaultReplacements</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItemGift.php.html#12"><abbr title="App\Modules\LMS\Product\Entities\ProductItemGift::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItemGift.php.html#17"><abbr title="App\Modules\LMS\Product\Entities\ProductItemGift::coinPackage">coinPackage</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItemGift.php.html#26"><abbr title="App\Modules\LMS\Product\Entities\ProductItemGift::couponPackage">couponPackage</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItemGift.php.html#35"><abbr title="App\Modules\LMS\Product\Entities\ProductItemGift::download">download</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItemGift.php.html#44"><abbr title="App\Modules\LMS\Product\Entities\ProductItemGift::product">product</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItemGift.php.html#53"><abbr title="App\Modules\LMS\Product\Entities\ProductItemGift::all">all</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItemGift.php.html#63"><abbr title="App\Modules\LMS\Product\Entities\ProductItemGift::assignTo">assignTo</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItemGift.php.html#84"><abbr title="App\Modules\LMS\Product\Entities\ProductItemGift::toArray">toArray</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItemGift.php.html#89"><abbr title="App\Modules\LMS\Product\Entities\ProductItemGift::getRelatedGiftObject">getRelatedGiftObject</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductOpus.php.html#46"><abbr title="App\Modules\LMS\Product\Entities\ProductOpus::product">product</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductOpus.php.html#51"><abbr title="App\Modules\LMS\Product\Entities\ProductOpus::getMediaFileAttribute">getMediaFileAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductOpus.php.html#56"><abbr title="App\Modules\LMS\Product\Entities\ProductOpus::getSourceFileAttribute">getSourceFileAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductOpus.php.html#61"><abbr title="App\Modules\LMS\Product\Entities\ProductOpus::user">user</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductSlug.php.html#10"><abbr title="App\Modules\LMS\Product\Entities\ProductSlug::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductSlug.php.html#15"><abbr title="App\Modules\LMS\Product\Entities\ProductSlug::validateSlug">validateSlug</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductSlug.php.html#23"><abbr title="App\Modules\LMS\Product\Entities\ProductSlug::fromString">fromString</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductSlug.php.html#28"><abbr title="App\Modules\LMS\Product\Entities\ProductSlug::__toString">__toString</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductSlug.php.html#33"><abbr title="App\Modules\LMS\Product\Entities\ProductSlug::asString">asString</abbr></a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="ProductItem.php.html#253"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::togglePublish">togglePublish</abbr></a></td><td class="text-right">272</td></tr>
+       <tr><td><a href="ProductItemGift.php.html#63"><abbr title="App\Modules\LMS\Product\Entities\ProductItemGift::assignTo">assignTo</abbr></a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="ProductItemGift.php.html#89"><abbr title="App\Modules\LMS\Product\Entities\ProductItemGift::getRelatedGiftObject">getRelatedGiftObject</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="ProductItem.php.html#294"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::scheduleFor">scheduleFor</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="ProductItem.php.html#149"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::next">next</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="ProductItem.php.html#177"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::prev">prev</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="ProductItem.php.html#205"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::firstItemOfChapter">firstItemOfChapter</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="ProductItem.php.html#401"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::getUriAttribute">getUriAttribute</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Product.php.html#202"><abbr title="App\Modules\LMS\Product\Entities\Product::getOnSaleProducts">getOnSaleProducts</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Product.php.html#213"><abbr title="App\Modules\LMS\Product\Entities\Product::getOnSaleProductAndChapters">getOnSaleProductAndChapters</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Product.php.html#243"><abbr title="App\Modules\LMS\Product\Entities\Product::remove">remove</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Product.php.html#256"><abbr title="App\Modules\LMS\Product\Entities\Product::isCompleted">isCompleted</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Product.php.html#271"><abbr title="App\Modules\LMS\Product\Entities\Product::lastItemOrderPosition">lastItemOrderPosition</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Product.php.html#283"><abbr title="App\Modules\LMS\Product\Entities\Product::assignTo">assignTo</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Product.php.html#294"><abbr title="App\Modules\LMS\Product\Entities\Product::itemsCount">itemsCount</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Product.php.html#306"><abbr title="App\Modules\LMS\Product\Entities\Product::firstItem">firstItem</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Product.php.html#512"><abbr title="App\Modules\LMS\Product\Entities\Product::scopeSearch">scopeSearch</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="ProductItem.php.html#324"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::setGiftsAttribute">setGiftsAttribute</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="ProductItem.php.html#334"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::persianPublishDate">persianPublishDate</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="ProductItem.php.html#343"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::persianScheduleDate">persianScheduleDate</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="ProductItem.php.html#362"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::userCompletedChapterItems">userCompletedChapterItems</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="ProductItem.php.html#385"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::userChapterProgressPercent">userChapterProgressPercent</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="ProductItem.php.html#451"><abbr title="App\Modules\LMS\Product\Entities\ProductItem::getAttachmentDurationSumAttribute">getAttachmentDurationSumAttribute</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="ProductItemGift.php.html#17"><abbr title="App\Modules\LMS\Product\Entities\ProductItemGift::coinPackage">coinPackage</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="ProductItemGift.php.html#26"><abbr title="App\Modules\LMS\Product\Entities\ProductItemGift::couponPackage">couponPackage</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="ProductItemGift.php.html#35"><abbr title="App\Modules\LMS\Product\Entities\ProductItemGift::download">download</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="ProductItemGift.php.html#44"><abbr title="App\Modules\LMS\Product\Entities\ProductItemGift::product">product</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="ProductItemGift.php.html#53"><abbr title="App\Modules\LMS\Product\Entities\ProductItemGift::all">all</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="ProductSlug.php.html#15"><abbr title="App\Modules\LMS\Product\Entities\ProductSlug::validateSlug">validateSlug</abbr></a></td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 9.2.32</a> using <a href="https://secure.php.net/" target="_top">PHP 8.1.31</a> and <a href="https://phpunit.de/">PHPUnit 9.6.22</a> at Thu Jan 2 18:35:57 +0330 2025.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../../../../_js/jquery.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../../_js/d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../../_js/nv.d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([3,2,0,0,0,0,0,0,0,0,0,0], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([128,0,0,0,0,0,0,0,0,0,0,9], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[9.195402298850574,79,"<a href=\"Product.php.html#108\">App\\Modules\\LMS\\Product\\Entities\\Product<\/a>"],[1.8433179723502304,82,"<a href=\"ProductItem.php.html#72\">App\\Modules\\LMS\\Product\\Entities\\ProductItem<\/a>"],[0,23,"<a href=\"ProductItemGift.php.html#8\">App\\Modules\\LMS\\Product\\Entities\\ProductItemGift<\/a>"],[0,4,"<a href=\"ProductOpus.php.html#33\">App\\Modules\\LMS\\Product\\Entities\\ProductOpus<\/a>"],[0,6,"<a href=\"ProductSlug.php.html#7\">App\\Modules\\LMS\\Product\\Entities\\ProductSlug<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[0,2,"<a href=\"Product.php.html#202\">App\\Modules\\LMS\\Product\\Entities\\Product::getOnSaleProducts<\/a>"],[0,2,"<a href=\"Product.php.html#213\">App\\Modules\\LMS\\Product\\Entities\\Product::getOnSaleProductAndChapters<\/a>"],[0,1,"<a href=\"Product.php.html#223\">App\\Modules\\LMS\\Product\\Entities\\Product::getUpcomingWebinar<\/a>"],[0,1,"<a href=\"Product.php.html#234\">App\\Modules\\LMS\\Product\\Entities\\Product::getForSelect<\/a>"],[0,2,"<a href=\"Product.php.html#243\">App\\Modules\\LMS\\Product\\Entities\\Product::remove<\/a>"],[0,1,"<a href=\"Product.php.html#251\">App\\Modules\\LMS\\Product\\Entities\\Product::isPurchasable<\/a>"],[0,2,"<a href=\"Product.php.html#256\">App\\Modules\\LMS\\Product\\Entities\\Product::isCompleted<\/a>"],[0,1,"<a href=\"Product.php.html#261\">App\\Modules\\LMS\\Product\\Entities\\Product::isFree<\/a>"],[0,1,"<a href=\"Product.php.html#266\">App\\Modules\\LMS\\Product\\Entities\\Product::canBeDemoed<\/a>"],[0,2,"<a href=\"Product.php.html#271\">App\\Modules\\LMS\\Product\\Entities\\Product::lastItemOrderPosition<\/a>"],[0,1,"<a href=\"Product.php.html#278\">App\\Modules\\LMS\\Product\\Entities\\Product::hasNonChapterPublishedItems<\/a>"],[0,2,"<a href=\"Product.php.html#283\">App\\Modules\\LMS\\Product\\Entities\\Product::assignTo<\/a>"],[0,2,"<a href=\"Product.php.html#294\">App\\Modules\\LMS\\Product\\Entities\\Product::itemsCount<\/a>"],[0,2,"<a href=\"Product.php.html#306\">App\\Modules\\LMS\\Product\\Entities\\Product::firstItem<\/a>"],[0,1,"<a href=\"Product.php.html#315\">App\\Modules\\LMS\\Product\\Entities\\Product::productGifts<\/a>"],[100,1,"<a href=\"Product.php.html#334\">App\\Modules\\LMS\\Product\\Entities\\Product::attachmentDurationSum<\/a>"],[100,2,"<a href=\"Product.php.html#342\">App\\Modules\\LMS\\Product\\Entities\\Product::titleShort<\/a>"],[0,1,"<a href=\"Product.php.html#349\">App\\Modules\\LMS\\Product\\Entities\\Product::getPersonasDetailAttribute<\/a>"],[0,1,"<a href=\"Product.php.html#356\">App\\Modules\\LMS\\Product\\Entities\\Product::getTotalAttachmentsDurationsAttribute<\/a>"],[0,1,"<a href=\"Product.php.html#361\">App\\Modules\\LMS\\Product\\Entities\\Product::getOverallReviewAttribute<\/a>"],[0,1,"<a href=\"Product.php.html#368\">App\\Modules\\LMS\\Product\\Entities\\Product::setOverallReviewAttribute<\/a>"],[0,1,"<a href=\"Product.php.html#375\">App\\Modules\\LMS\\Product\\Entities\\Product::getGiftProductsIdsAttribute<\/a>"],[0,1,"<a href=\"Product.php.html#380\">App\\Modules\\LMS\\Product\\Entities\\Product::getInterviewersAttribute<\/a>"],[0,1,"<a href=\"Product.php.html#385\">App\\Modules\\LMS\\Product\\Entities\\Product::setColorAttribute<\/a>"],[0,1,"<a href=\"Product.php.html#392\">App\\Modules\\LMS\\Product\\Entities\\Product::getColorAttribute<\/a>"],[0,1,"<a href=\"Product.php.html#397\">App\\Modules\\LMS\\Product\\Entities\\Product::getSubscribersCountAttribute<\/a>"],[0,1,"<a href=\"Product.php.html#402\">App\\Modules\\LMS\\Product\\Entities\\Product::getBadgeAttribute<\/a>"],[0,1,"<a href=\"Product.php.html#415\">App\\Modules\\LMS\\Product\\Entities\\Product::getPersianStartsAtAttribute<\/a>"],[0,1,"<a href=\"Product.php.html#420\">App\\Modules\\LMS\\Product\\Entities\\Product::getUriAttribute<\/a>"],[0,1,"<a href=\"Product.php.html#425\">App\\Modules\\LMS\\Product\\Entities\\Product::getUrlAttribute<\/a>"],[0,1,"<a href=\"Product.php.html#430\">App\\Modules\\LMS\\Product\\Entities\\Product::getEditorUrlAttribute<\/a>"],[0,1,"<a href=\"Product.php.html#435\">App\\Modules\\LMS\\Product\\Entities\\Product::getLandingUrlAttribute<\/a>"],[0,1,"<a href=\"Product.php.html#440\">App\\Modules\\LMS\\Product\\Entities\\Product::getShortUrlAttribute<\/a>"],[0,1,"<a href=\"Product.php.html#445\">App\\Modules\\LMS\\Product\\Entities\\Product::getTitleEnAttribute<\/a>"],[0,1,"<a href=\"Product.php.html#450\">App\\Modules\\LMS\\Product\\Entities\\Product::getIsProtectedAttribute<\/a>"],[0,1,"<a href=\"Product.php.html#455\">App\\Modules\\LMS\\Product\\Entities\\Product::getIconTagSmallAttribute<\/a>"],[0,1,"<a href=\"Product.php.html#460\">App\\Modules\\LMS\\Product\\Entities\\Product::getIconTagAttribute<\/a>"],[0,1,"<a href=\"Product.php.html#465\">App\\Modules\\LMS\\Product\\Entities\\Product::getIconTagLargeAttribute<\/a>"],[0,1,"<a href=\"Product.php.html#470\">App\\Modules\\LMS\\Product\\Entities\\Product::getMainPriceInPersianAttribute<\/a>"],[0,1,"<a href=\"Product.php.html#475\">App\\Modules\\LMS\\Product\\Entities\\Product::getAttachmentDurationSumAttribute<\/a>"],[0,1,"<a href=\"Product.php.html#481\">App\\Modules\\LMS\\Product\\Entities\\Product::scopeCourses<\/a>"],[0,1,"<a href=\"Product.php.html#490\">App\\Modules\\LMS\\Product\\Entities\\Product::scopeNotDraft<\/a>"],[0,1,"<a href=\"Product.php.html#495\">App\\Modules\\LMS\\Product\\Entities\\Product::scopeFunctional<\/a>"],[0,1,"<a href=\"Product.php.html#500\">App\\Modules\\LMS\\Product\\Entities\\Product::scopeTechnical<\/a>"],[0,1,"<a href=\"Product.php.html#505\">App\\Modules\\LMS\\Product\\Entities\\Product::scopeSoftSkill<\/a>"],[0,2,"<a href=\"Product.php.html#512\">App\\Modules\\LMS\\Product\\Entities\\Product::scopeSearch<\/a>"],[0,1,"<a href=\"Product.php.html#535\">App\\Modules\\LMS\\Product\\Entities\\Product::terms<\/a>"],[0,1,"<a href=\"Product.php.html#542\">App\\Modules\\LMS\\Product\\Entities\\Product::items<\/a>"],[0,1,"<a href=\"Product.php.html#547\">App\\Modules\\LMS\\Product\\Entities\\Product::chapters<\/a>"],[0,1,"<a href=\"Product.php.html#552\">App\\Modules\\LMS\\Product\\Entities\\Product::publishedItems<\/a>"],[0,1,"<a href=\"Product.php.html#557\">App\\Modules\\LMS\\Product\\Entities\\Product::publishedChapters<\/a>"],[0,1,"<a href=\"Product.php.html#562\">App\\Modules\\LMS\\Product\\Entities\\Product::publishedItemsExceptChapterAndHeading<\/a>"],[0,1,"<a href=\"Product.php.html#567\">App\\Modules\\LMS\\Product\\Entities\\Product::publishedDemoItems<\/a>"],[0,1,"<a href=\"Product.php.html#572\">App\\Modules\\LMS\\Product\\Entities\\Product::publishedEvents<\/a>"],[0,1,"<a href=\"Product.php.html#577\">App\\Modules\\LMS\\Product\\Entities\\Product::enrollments<\/a>"],[100,1,"<a href=\"Product.php.html#582\">App\\Modules\\LMS\\Product\\Entities\\Product::currentUserEnrollment<\/a>"],[0,1,"<a href=\"Product.php.html#590\">App\\Modules\\LMS\\Product\\Entities\\Product::log<\/a>"],[0,1,"<a href=\"Product.php.html#598\">App\\Modules\\LMS\\Product\\Entities\\Product::comments<\/a>"],[0,1,"<a href=\"Product.php.html#603\">App\\Modules\\LMS\\Product\\Entities\\Product::community<\/a>"],[0,1,"<a href=\"Product.php.html#608\">App\\Modules\\LMS\\Product\\Entities\\Product::userFaculty<\/a>"],[0,1,"<a href=\"Product.php.html#616\">App\\Modules\\LMS\\Product\\Entities\\Product::teacherFaculty<\/a>"],[0,1,"<a href=\"Product.php.html#621\">App\\Modules\\LMS\\Product\\Entities\\Product::mentorFaculty<\/a>"],[0,1,"<a href=\"Product.php.html#626\">App\\Modules\\LMS\\Product\\Entities\\Product::mainTeacherFaculty<\/a>"],[0,1,"<a href=\"Product.php.html#633\">App\\Modules\\LMS\\Product\\Entities\\Product::coupons<\/a>"],[0,1,"<a href=\"Product.php.html#638\">App\\Modules\\LMS\\Product\\Entities\\Product::primaryCoupon<\/a>"],[0,1,"<a href=\"Product.php.html#652\">App\\Modules\\LMS\\Product\\Entities\\Product::category<\/a>"],[0,1,"<a href=\"Product.php.html#657\">App\\Modules\\LMS\\Product\\Entities\\Product::getModuleName<\/a>"],[100,1,"<a href=\"Product.php.html#662\">App\\Modules\\LMS\\Product\\Entities\\Product::getMediaDefaultReplacements<\/a>"],[100,1,"<a href=\"Product.php.html#671\">App\\Modules\\LMS\\Product\\Entities\\Product::newFactory<\/a>"],[0,1,"<a href=\"ProductItem.php.html#129\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::hasMainVideo<\/a>"],[0,1,"<a href=\"ProductItem.php.html#134\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::attachmentPayload<\/a>"],[0,1,"<a href=\"ProductItem.php.html#144\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::typePayload<\/a>"],[0,3,"<a href=\"ProductItem.php.html#149\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::next<\/a>"],[0,3,"<a href=\"ProductItem.php.html#177\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::prev<\/a>"],[0,3,"<a href=\"ProductItem.php.html#205\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::firstItemOfChapter<\/a>"],[0,1,"<a href=\"ProductItem.php.html#238\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::noneVideoAttachments<\/a>"],[0,1,"<a href=\"ProductItem.php.html#243\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::userNotes<\/a>"],[0,1,"<a href=\"ProductItem.php.html#248\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::currentUserNotes<\/a>"],[0,16,"<a href=\"ProductItem.php.html#253\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::togglePublish<\/a>"],[0,4,"<a href=\"ProductItem.php.html#294\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::scheduleFor<\/a>"],[0,1,"<a href=\"ProductItem.php.html#308\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::isChapter<\/a>"],[0,1,"<a href=\"ProductItem.php.html#313\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::isHeading<\/a>"],[0,1,"<a href=\"ProductItem.php.html#318\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::remove<\/a>"],[0,2,"<a href=\"ProductItem.php.html#324\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::setGiftsAttribute<\/a>"],[0,2,"<a href=\"ProductItem.php.html#334\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::persianPublishDate<\/a>"],[0,2,"<a href=\"ProductItem.php.html#343\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::persianScheduleDate<\/a>"],[0,1,"<a href=\"ProductItem.php.html#352\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::isPublished<\/a>"],[0,1,"<a href=\"ProductItem.php.html#357\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::isScheduled<\/a>"],[0,2,"<a href=\"ProductItem.php.html#362\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::userCompletedChapterItems<\/a>"],[0,2,"<a href=\"ProductItem.php.html#385\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::userChapterProgressPercent<\/a>"],[0,3,"<a href=\"ProductItem.php.html#401\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::getUriAttribute<\/a>"],[0,1,"<a href=\"ProductItem.php.html#414\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::getUrlAttribute<\/a>"],[0,1,"<a href=\"ProductItem.php.html#419\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::getShortUrlAttribute<\/a>"],[100,1,"<a href=\"ProductItem.php.html#424\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::getIsPublishedAttribute<\/a>"],[0,1,"<a href=\"ProductItem.php.html#429\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::getTypeInPersianAttribute<\/a>"],[0,1,"<a href=\"ProductItem.php.html#444\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::getGiftsAttribute<\/a>"],[0,2,"<a href=\"ProductItem.php.html#451\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::getAttachmentDurationSumAttribute<\/a>"],[0,1,"<a href=\"ProductItem.php.html#462\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::scopePublished<\/a>"],[0,1,"<a href=\"ProductItem.php.html#467\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::scopeNonChapter<\/a>"],[0,1,"<a href=\"ProductItem.php.html#472\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::scopeCertification<\/a>"],[0,1,"<a href=\"ProductItem.php.html#479\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::scopePublishedItems<\/a>"],[100,1,"<a href=\"ProductItem.php.html#487\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::product<\/a>"],[0,1,"<a href=\"ProductItem.php.html#492\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::notes<\/a>"],[0,1,"<a href=\"ProductItem.php.html#497\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::topics<\/a>"],[100,1,"<a href=\"ProductItem.php.html#502\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::reviews<\/a>"],[0,1,"<a href=\"ProductItem.php.html#507\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::items<\/a>"],[0,1,"<a href=\"ProductItem.php.html#512\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::publishedItems<\/a>"],[0,1,"<a href=\"ProductItem.php.html#520\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::parent<\/a>"],[0,1,"<a href=\"ProductItem.php.html#526\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::log<\/a>"],[0,1,"<a href=\"ProductItem.php.html#534\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::currentUserEnrollmentLog<\/a>"],[0,1,"<a href=\"ProductItem.php.html#541\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::currentUserEnrollment<\/a>"],[0,1,"<a href=\"ProductItem.php.html#548\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::rootItem<\/a>"],[0,1,"<a href=\"ProductItem.php.html#553\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::children<\/a>"],[0,1,"<a href=\"ProductItem.php.html#558\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::publishedChildren<\/a>"],[0,1,"<a href=\"ProductItem.php.html#566\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::quiz<\/a>"],[0,1,"<a href=\"ProductItem.php.html#571\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::questions<\/a>"],[0,1,"<a href=\"ProductItem.php.html#576\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::getModuleName<\/a>"],[0,1,"<a href=\"ProductItem.php.html#581\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::getMediaDefaultReplacements<\/a>"],[100,1,"<a href=\"ProductItem.php.html#588\">App\\Modules\\LMS\\Product\\Entities\\ProductItem::newFactory<\/a>"],[0,1,"<a href=\"ProductItemGift.php.html#12\">App\\Modules\\LMS\\Product\\Entities\\ProductItemGift::__construct<\/a>"],[0,2,"<a href=\"ProductItemGift.php.html#17\">App\\Modules\\LMS\\Product\\Entities\\ProductItemGift::coinPackage<\/a>"],[0,2,"<a href=\"ProductItemGift.php.html#26\">App\\Modules\\LMS\\Product\\Entities\\ProductItemGift::couponPackage<\/a>"],[0,2,"<a href=\"ProductItemGift.php.html#35\">App\\Modules\\LMS\\Product\\Entities\\ProductItemGift::download<\/a>"],[0,2,"<a href=\"ProductItemGift.php.html#44\">App\\Modules\\LMS\\Product\\Entities\\ProductItemGift::product<\/a>"],[0,2,"<a href=\"ProductItemGift.php.html#53\">App\\Modules\\LMS\\Product\\Entities\\ProductItemGift::all<\/a>"],[0,6,"<a href=\"ProductItemGift.php.html#63\">App\\Modules\\LMS\\Product\\Entities\\ProductItemGift::assignTo<\/a>"],[0,1,"<a href=\"ProductItemGift.php.html#84\">App\\Modules\\LMS\\Product\\Entities\\ProductItemGift::toArray<\/a>"],[0,5,"<a href=\"ProductItemGift.php.html#89\">App\\Modules\\LMS\\Product\\Entities\\ProductItemGift::getRelatedGiftObject<\/a>"],[0,1,"<a href=\"ProductOpus.php.html#46\">App\\Modules\\LMS\\Product\\Entities\\ProductOpus::product<\/a>"],[0,1,"<a href=\"ProductOpus.php.html#51\">App\\Modules\\LMS\\Product\\Entities\\ProductOpus::getMediaFileAttribute<\/a>"],[0,1,"<a href=\"ProductOpus.php.html#56\">App\\Modules\\LMS\\Product\\Entities\\ProductOpus::getSourceFileAttribute<\/a>"],[0,1,"<a href=\"ProductOpus.php.html#61\">App\\Modules\\LMS\\Product\\Entities\\ProductOpus::user<\/a>"],[0,1,"<a href=\"ProductSlug.php.html#10\">App\\Modules\\LMS\\Product\\Entities\\ProductSlug::__construct<\/a>"],[0,2,"<a href=\"ProductSlug.php.html#15\">App\\Modules\\LMS\\Product\\Entities\\ProductSlug::validateSlug<\/a>"],[0,1,"<a href=\"ProductSlug.php.html#23\">App\\Modules\\LMS\\Product\\Entities\\ProductSlug::fromString<\/a>"],[0,1,"<a href=\"ProductSlug.php.html#28\">App\\Modules\\LMS\\Product\\Entities\\ProductSlug::__toString<\/a>"],[0,1,"<a href=\"ProductSlug.php.html#33\">App\\Modules\\LMS\\Product\\Entities\\ProductSlug::asString<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>
