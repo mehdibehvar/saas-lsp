@@ -39,7 +39,6 @@ export const pagesInputs = [
   'resources/assets/js/pages/shop-order-form.js',
   'resources/assets/js/pages/shop-product-list.js',
   'resources/assets/js/pages/lms/lms-product-list.js',
-  'resources/assets/js/pages/bpms/bpms-setting.js',
   'resources/assets/js/pages/bpms/bpms-form.js',
   'resources/assets/js/pages/tabs-handler.js',
   'resources/assets/js/pages/pretty-json.js',

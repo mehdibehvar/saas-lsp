@@ -8,6 +8,8 @@ import { initializeManualPage } from '../../../pages/crm-manual-task/main';
 import { initVideoPlayerHandler } from '../../../pages/video-player-handler';
 import { initLmsProductScreen } from '../../../pages/lms-product-screen';
 import { initVideJs } from '../../../configs/videojs';
+import { initWorkflowVariableType } from '../../../pages/bpms/bpms-form';
+import { initListRowSearch } from '../../../pages/bpms/bpms-setting';
 
 export const initPages = () => {
   ///crm
@@ -27,4 +29,8 @@ export const initPages = () => {
   initCampaignList();
   ///portfolio
   initPortfolio();
+  ///bpms
+  initWorkflowVariableType();
+  initListRowSearch();
+
 };
