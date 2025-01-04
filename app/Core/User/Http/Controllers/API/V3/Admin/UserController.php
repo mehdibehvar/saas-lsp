@@ -43,7 +43,7 @@ class UserController extends BaseAdminAPIController
         $this->repository->pushCriteria(
             criteria: new HasModulePermissionCriteria(
                 module: $request->get('module'),
-                permissionType: $request->get('permissionType'),
+                permissionType: $request->get('permission_type'),
                 roleLevel: $request->get('role_level')
             )
         );
