@@ -47,7 +47,7 @@ class HasModulePermissionCriteria implements CriteriaInterface
 
         return $model->where(function ($query) use ($permissions) {
             foreach ($permissions as $permission) {
-                $query->WhereJsonContains('permissions', "{$this->module}:$permission");
+                $query->whereJsonContains('permissions', "{$this->module}:$permission");
             }
         });
     }
