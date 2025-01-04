@@ -131,7 +131,7 @@ abstract class ReceivableTestBase extends APITestBase
                 'is_installment' => $isInstallment ?? random_int(0, 1),
                 'type'           => Arr::random([CartType::PROFORMA, CartType::INVOICE]),
             ])
-            ->pending()
+            ->asPending()
             ->forCreator()
             ->create();
     }

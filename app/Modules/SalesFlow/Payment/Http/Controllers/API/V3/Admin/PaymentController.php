@@ -26,7 +26,9 @@ class PaymentController extends BaseAdminAPIController
         $creator = Auth::user();
         DB::beginTransaction();
         try {
-            $payment = resolve(PaymentService::class)->update($id, (bool) $request->status);
+            $payment = $this->repository->findOrFail($id);
+
+            $payment = resolve(PaymentService::class)->update($payment, (bool) $request->status);
 
             if ($request->comment) {
                 $dto = new CommentDTO(

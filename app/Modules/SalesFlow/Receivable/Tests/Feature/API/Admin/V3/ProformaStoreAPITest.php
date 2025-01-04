@@ -18,6 +18,10 @@ declare(strict_types = 1);
 namespace App\Modules\SalesFlow\Receivable\Tests\Feature\API\Admin\V3;
 
 use App\Core\User\Entities\User;
+use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\SalesFlow\Cart\Entities\Cart;
+use App\Modules\SalesFlow\Cart\Entities\CartItem;
+use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Enums\CartType;
 use App\Modules\SalesFlow\Receivable\Tests\Feature\ReceivableTestBase;
 use Faker\Factory;
@@ -233,6 +237,55 @@ final class ProformaStoreAPITest extends ReceivableTestBase
             );
             self::assertSame($data['final_price'], $totalInstallmentsAmount);
         }
+    }
+
+    public function test_creating_proforma_cancels_existing_draft_and_pending_carts()
+    {
+        // Arrange
+        $user = User::factory()->create();
+        $cart = Cart::factory()->for($user)->asCart()->asDraft()->has(CartItem::factory()->count(2), 'items')->create();
+        $proforma = Cart::factory()->for($user)->asProforma()->asDraft()->has(CartItem::factory()->count(2), 'items')->create();
+        $products = Product::factory()
+            ->state(fn (array $attributes) => [
+                'price' => 500_000,
+            ])
+            ->count(2)
+            ->create();
+
+        $data = [
+            'type'                => CartType::PROFORMA,
+            'mobile'              => $user->mobile,
+            'is_installment'      => 0,
+            'installments'        => [],
+            'total_price'         => 5_900_000,
+            'final_price'         => 5_900_000,
+            'discount_percentage' => 0,
+            'expires_at'          => (string) now()->addDays(random_int(1, 30)),
+            'is_sure'             => true
+        ];
+        foreach ($products as $product) {
+            $data['entities'][] = [
+                'entity_type' => $product->getMorphClass(),
+                'entity_id'   => $product->id,
+                'quantity'    => 1,
+            ];
+        }
+
+        // Act
+        $response = $this->actingAsAdmin()
+            ->postJson($this->getRoute(), $data)
+        ;
+
+        // Assert
+        $this->assertSuccessAPIResponse($response);
+        $this->assertDatabaseHas($proforma->getTable(), [
+            'id' => $proforma->id,
+            'status' => $proforma->status,
+        ]);
+        $this->assertDatabaseHas($cart->getTable(), [
+            'id' => $cart->id,
+            'status' => CartStatus::CANCELED,
+        ]);
     }
 
     private function getRoute(): string

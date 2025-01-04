@@ -6,6 +6,7 @@ use App\Modules\SalesFlow\Cart\Enums\CartType;
 use App\Modules\SalesFlow\Cart\Repositories\CartRepository;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
+use App\Modules\SalesFlow\Payment\Exceptions\Business\PaymentException;
 use App\Modules\SalesFlow\Payment\Repositories\PaymentRepository;
 
 class PaymentService
@@ -16,12 +17,16 @@ class PaymentService
     ) {
     }
 
-    public function update(int $id, bool $status): Payment
+    public function update(Payment $payment, bool $status): Payment
     {
         // TODO add another logic for update payment
+        if ($payment->status === PaymentStatus::PAID) {
+            throw PaymentException::paymentHasAlreadyPaid();
+        }
         $payment = $this->repository->update([
-            'status' => $status ? PaymentStatus::PAID : PaymentStatus::UNPAID
-        ], $id);
+            'status' => $status ? PaymentStatus::PAID : PaymentStatus::UNPAID,
+            'verified_at' => now()
+        ], $payment->id);
 
         $this->cartRepository->update([
             'type' => $status ? CartType::INVOICE : $payment->cart->type
