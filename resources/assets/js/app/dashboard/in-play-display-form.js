@@ -1,8 +1,8 @@
 export const initInPlayDisplayForm = () => {
   const inPlayDisplayForms = document.querySelectorAll('.in-play-display-form');
-if (inPlayDisplayForms.length === 0) {
+  if (inPlayDisplayForms.length === 0) {
     return;
-}
+  }
   inPlayDisplayForms.forEach(function (displayElement) {
     const inPlayDisplayFormVideo = displayElement.querySelector('video');
     const inPlayDisplayFormTimeDisplayResult =
@@ -126,7 +126,7 @@ export const initFormCheckBox = () => {
     return;
   }
   onchangeFormCheckBox.on('change', function () {
-    const hiddenInputVal = this.checked == true ? 1 : 0;        
+    const hiddenInputVal = this.checked == true ? 1 : 0;
     $(this)
       .prev('input[type="hidden"]:not([name="_token"]')
       .val(hiddenInputVal);

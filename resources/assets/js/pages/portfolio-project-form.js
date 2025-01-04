@@ -1,9 +1,9 @@
-import axios from "axios";
+import axios from 'axios';
 
 export const initPortfolio = () => {
-    if ($('#category_filter').length===0) {        
-            return;
-    }
+  if ($('#category_filter').length === 0) {
+    return;
+  }
   $(function () {
     const fetchAttributes = (termId, preselectedAttributes = []) => {
       axios

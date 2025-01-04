@@ -32,5 +32,4 @@ export const initPages = () => {
   ///bpms
   initWorkflowVariableType();
   initListRowSearch();
-
 };

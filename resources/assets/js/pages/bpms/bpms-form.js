@@ -39,12 +39,12 @@ $(function () {
   });
 });
 export const initWorkflowVariableType = () => {
-  if ($('.workflow-variable-type').length === 0) {        
-    return; 
+  if ($('.workflow-variable-type').length === 0) {
+    return;
   }
   $('.workflow-variable-type').each(function (index, elm) {
     if ($(elm).val() == 'select') {
-      $(elm).closest('form').find('.select-choices').removeClass('d-none');      
+      $(elm).closest('form').find('.select-choices').removeClass('d-none');
     }
   });
-}
+};

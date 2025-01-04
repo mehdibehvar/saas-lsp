@@ -106,7 +106,7 @@ export const initializeManualPage = () => {
           : [];
 
         if (_this.prop('checked')) {
-         value!==undefined && taskIds.push(value);
+          value !== undefined && taskIds.push(value);
         } else {
           const index = taskIds.indexOf(value);
           if (index !== -1) {

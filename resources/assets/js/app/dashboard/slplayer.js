@@ -1,4 +1,4 @@
-export const initSlplayer= () => {
+export const initSlplayer = () => {
   const slplayer = $('.slplayer');
   if (slplayer.length === 0) {
     return;

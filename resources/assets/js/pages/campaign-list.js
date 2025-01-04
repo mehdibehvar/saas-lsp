@@ -4,10 +4,10 @@ import { toast } from '../app/toast';
 
 export const initCampaignList = () => {
   const campaignRows = $('.list-row[data-campaign-id]');
-  
-   if (campaignRows.length === 0) {        
-        return;
-   }
+
+  if (campaignRows.length === 0) {
+    return;
+  }
   campaignRows.each(function () {
     const row = $(this);
     const campaignId = row.data('campaign-id');

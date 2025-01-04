@@ -45,7 +45,7 @@ export const initVideoPlayerHandler = () => {
       const productItemId = videoScreen.dataset.productItemId;
       const csrfToken = document.querySelector('input[name="_token"]');
       const authToken = getCookie('token');
-      
+
       let prefixDomain = videoScreen.dataset.prefixDomain;
       if (!prefixDomain.includes('/api/')) {
         prefixDomain = prefixDomain + '/api/';

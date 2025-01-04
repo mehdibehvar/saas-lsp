@@ -1,5 +1,4 @@
 export const initLisRow = () => {
-
   if ($('.list-row').length === 0) {
     return;
   }

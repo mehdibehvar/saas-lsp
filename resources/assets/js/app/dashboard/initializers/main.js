@@ -16,7 +16,7 @@ import { initCommon } from './common';
 
 export const callInitializers = async () => {
   console.log(new Date());
-  
+
   // Check if CKEditor is initialized
   if (!window.ckEditorInitialized) {
     try {
