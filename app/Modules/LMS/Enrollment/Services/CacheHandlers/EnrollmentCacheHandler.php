@@ -59,6 +59,9 @@ class EnrollmentCacheHandler implements CacheHandler
                 return [];
             }
             $productItem = $this->navigationService->firstCourseOfProduct($product);
+            if (! $productItem) {
+                return [];
+            }
         }
 
         return [
@@ -88,6 +91,9 @@ class EnrollmentCacheHandler implements CacheHandler
                 return [];
             }
             $productItem = $this->navigationService->firstCourseOfProduct($product);
+            if (! $productItem) {
+                return [];
+            }
         }
 
         return [
