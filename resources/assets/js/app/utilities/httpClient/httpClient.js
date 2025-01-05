@@ -34,9 +34,9 @@ export const post = async (url, data, configs={},options = { showMessage: true }
 export const get = async (url, data,  configs={},options = { showMessage:false }) => {
   try {
     const response = await axiosInstance.get(url, data, configs);
-    return handleResponse(response, options.showMessage);
+    return handleResponse(response, options.showMessage, options.successMessage);
   } catch (error) {
-    return handleError(error, options.showMessage);
+    return handleError(error, options.showMessage, options.errorMessage);
   }
 };
 
@@ -58,7 +58,7 @@ export const del = async (url, data,  configs={},options = { showMessage: true }
   }
 };
 
-export const request = async (method, url, data, configs) => {
+export const request = async (method, url, data, configs, options = { showMessage: true }) => {
   try {
     const response = await axiosInstance.request({
       url: url,
