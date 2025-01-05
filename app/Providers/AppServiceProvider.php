@@ -73,7 +73,7 @@ class AppServiceProvider extends ServiceProvider
     {
         Bus::pipeThrough([
             function ($job, $next) {
-                if ($job->queue){
+                if (isset($job->queue)){
                     app('sentry')->configureScope(
                         function (Scope $scope) use ($job){
                             $scope->setTag('queue_name', $job->queue);
