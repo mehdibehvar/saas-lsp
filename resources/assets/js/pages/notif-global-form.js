@@ -1,5 +1,4 @@
 import { initCkeditorMini } from '../plugins/ckeditor/ckeditor';
-import select2 from 'select2';
 
 const updateInputChannel = (elm) => {
   if (null === elm) {

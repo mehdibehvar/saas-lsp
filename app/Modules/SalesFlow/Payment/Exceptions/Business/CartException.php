@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\SalesFlow\Payment\Exceptions\Business;
 
-use App\Core\General\Contracts\Exceptions\BusinessException;
+use App\Exceptions\BusinessException;
 
 class CartException extends BusinessException
 {

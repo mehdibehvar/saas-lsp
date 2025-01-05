@@ -17,8 +17,8 @@ declare(strict_types = 1);
 
 namespace App\Modules\LMS\Enrollment\Exceptions\Business;
 
-use App\Core\General\Contracts\Exceptions\BusinessException;
 use App\Core\General\Utilities\Lang;
+use App\Exceptions\BusinessException;
 
 class EnrollmentException extends BusinessException
 {

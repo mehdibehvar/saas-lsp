@@ -44,22 +44,26 @@ class GiftEnrollmentJob implements ShouldQueue
 
     private function register(mixed $enrollment): void
     {
-        $user = $enrollment->user;
-        if (null !== $this->userProductService->getEnrollment($this->targetProduct, $user)) {
-            return;
-        }
+        try {
+            $user = $enrollment->user;
+            if (null !== $this->userProductService->getEnrollment($this->targetProduct, $user)) {
+                return;
+            }
 
-        $service = new EnrollmentService(
-            $this->targetProduct,
-            $user,
-            EnrollmentType::Product
-        );
-        $service
-            ->setPayAmount(0)
-            ->setPayload('gift_because_of', $enrollment->id)
-            ->setPayload('gift_source', $this->targetProduct->getMorphClass())
-            ->setGift()
-            ->save()
-        ;
+            $service = new EnrollmentService(
+                $this->targetProduct,
+                $user,
+                EnrollmentType::Product
+            );
+            $service
+                ->setPayAmount(0)
+                ->setPayload('gift_because_of', $enrollment->id)
+                ->setPayload('gift_source', $this->targetProduct->getMorphClass())
+                ->setGift()
+                ->save()
+            ;
+        } catch (\Exception $exception) {
+
+        }
     }
 }

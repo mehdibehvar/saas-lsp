@@ -24,7 +24,11 @@ export const handleSubmitForm = async (form) => {
     }
     const response = await request(method, url, payload, { headers: headers });
 
-    if (response.status === true || response.success || response.status === 200) {
+    if (
+      response.status === true ||
+      response.success ||
+      response.status === 200
+    ) {
       handleAfterSuccess(response.data, afterSuccessAction);
       submitBtn.removeClass('spinner-left');
     } else {

@@ -2,7 +2,7 @@
 
 namespace App\Core\Media\Exceptions;
 
-use App\Core\General\Contracts\Exceptions\TechnicalException;
+use App\Exceptions\TechnicalException;
 use Symfony\Component\HttpFoundation\Response;
 
 class MediaSecurityExceptions extends TechnicalException

@@ -18,7 +18,6 @@ declare(strict_types=1);
 namespace App\Core\Attribute\Http\Controllers\API\V3\Admin;
 
 use App\Core\Attribute\DTOs\AttributeSaveServiceDTO;
-use App\Core\Attribute\Entities\Attribute;
 use App\Core\Attribute\Enums\AttributeTemplate;
 use App\Core\Attribute\Http\Requests\V3\Admin\AttributeForTermRequest;
 use App\Core\Attribute\Http\Requests\V3\Admin\AttributeStoreRequest;
@@ -26,12 +25,10 @@ use App\Core\Attribute\Http\Requests\V3\Admin\AttributeUpdateRequest;
 use App\Core\Attribute\Http\Transformers\V3\Admin\AttributeTransformer;
 use App\Core\Attribute\Repositories\AttributeRepository;
 use App\Core\Attribute\Services\AttributeSaveService;
-use App\Core\General\Contracts\Exceptions\BusinessException;
-use App\Core\Term\Entities\Term;
 use App\Core\Term\Repositories\TermRepository;
+use App\Exceptions\BusinessException;
 use App\Http\Controllers\BaseAdminAPIController;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 
 class AttributeController extends BaseAdminAPIController
 {

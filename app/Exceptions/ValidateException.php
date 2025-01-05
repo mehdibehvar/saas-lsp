@@ -15,7 +15,7 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\General\Contracts\Exceptions;
+namespace App\Exceptions;
 
 use Illuminate\Http\Response as HttpResponse;
 
@@ -23,14 +23,21 @@ class ValidateException extends BusinessException
 {
     protected array $errors;
 
+    // TODO deprecated
     protected int $statusCode = HttpResponse::HTTP_UNPROCESSABLE_ENTITY;
 
     public function __construct(array $errors)
     {
         $this->errors = $errors;
-        parent::__construct($this->firstError(),$this->getStatusCode());
+        parent::__construct($this->firstError(), $errors);
     }
 
+    protected function statusCode(): HttpStatusCodeEnum
+    {
+        return  HttpStatusCodeEnum::HTTP_UNPROCESSABLE_ENTITY;
+    }
+
+    // TODO deprecated
     public function setStatusCode(int $code): self
     {
         $this->statusCode = $code;

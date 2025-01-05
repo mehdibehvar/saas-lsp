@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\SalesFlow\Receivable\Exceptions;
 
-use App\Core\General\Contracts\Exceptions\BusinessException;
+use App\Exceptions\BusinessException;
 use App\Modules\HLMS\Entities\Course as HlmsCourse;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;

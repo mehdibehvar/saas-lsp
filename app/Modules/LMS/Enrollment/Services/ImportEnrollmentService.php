@@ -17,10 +17,10 @@ declare(strict_types = 1);
 
 namespace App\Modules\LMS\Enrollment\Services;
 
-use App\Core\General\Contracts\Exceptions\ValidateException;
 use App\Core\General\Utilities\DateTime;
 use App\Core\General\Utilities\StringUtility;
 use App\Core\User\Entities\User;
+use App\Exceptions\ValidateException;
 use App\Modules\HLMS\Entities\Course as HlmsCourse;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;

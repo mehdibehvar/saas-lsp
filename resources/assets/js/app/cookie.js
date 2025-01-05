@@ -10,13 +10,13 @@ export const setCookie = (name, value, expire, path) => {
 };
 
 export const getCookie = (name) => {
-    let cookie = document.cookie;
-    let cookieArray = cookie.split("; ");
-    for (let i = 0; i < cookieArray.length; i++) {
-        let key = cookieArray[i].split("=");
-        if (key[0] === name) {
-            return key[1];
-        }
+  let cookie = document.cookie;
+  let cookieArray = cookie.split('; ');
+  for (let i = 0; i < cookieArray.length; i++) {
+    let key = cookieArray[i].split('=');
+    if (key[0] === name) {
+      return key[1];
     }
-    return "";
-}
+  }
+  return '';
+};

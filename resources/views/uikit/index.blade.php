@@ -31,5 +31,4 @@
 @endsection
 
 @section('footer')
-@include('Script::uikit-just-validate')
 @endsection

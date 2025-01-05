@@ -32,21 +32,21 @@ export function deleteTokenCookies() {
 }
 
 export const handleLogout = () => {
-    const logoutBtn = $('.logout_btn');
-    logoutBtn.on('click', async function (e) {
-        try {
-          const response = await get(authApi.LOGOUT);
-          if (response.status) {
-            deleteTokenCookies();
-            checkLogin.setIsLogin(false);
-            window.location.href = '/login';
-          } else if (response.response.status === 403) {
-            deleteTokenCookies();
-          } else {
-            toast('خطایی رخ داده', 'danger');
-          }
-        } catch (error) {
-          console.log(error);
-        }
-      });
-}
+  const logoutBtn = $('.logout_btn');
+  logoutBtn.on('click', async function (e) {
+    try {
+      const response = await get(authApi.LOGOUT);
+      if (response.status) {
+        deleteTokenCookies();
+        checkLogin.setIsLogin(false);
+        window.location.href = '/login';
+      } else if (response.response.status === 403) {
+        deleteTokenCookies();
+      } else {
+        toast('خطایی رخ داده', 'danger');
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  });
+};

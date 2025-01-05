@@ -6,6 +6,7 @@ use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\Media\DTOs\CopyMediaToModelDTO;
 use App\Core\Media\Services\Contracts\MediaService;
+use App\Exceptions\ValidateException;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
@@ -82,7 +83,7 @@ class ProductEditorController extends Controller
     {
         $addItemValidator = AddItemValidator::fromRequest($request->all());
         if ($addItemValidator->hasErrors() or $addItemValidator->hasCustomError()) {
-            return JsonResponse::unprocessableEntity($addItemValidator->errorsForApi()[0]);
+            throw new ValidateException($addItemValidator->errors());
         }
 
         $chapter = ProductItem::find($addItemValidator->get('chapter_id'));
@@ -172,7 +173,7 @@ class ProductEditorController extends Controller
     {
         $addChapterValidator = AddChapterValidator::fromRequest($request->all());
         if ($addChapterValidator->hasErrors() or $addChapterValidator->hasCustomError()) {
-            return JsonResponse::unprocessableEntity($addChapterValidator->errorsForApi()[0]);
+            throw new ValidateException($addChapterValidator->errors());
         }
 
         try {

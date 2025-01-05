@@ -2,10 +2,11 @@
 
 namespace App\Exceptions;
 
-use InvalidArgumentException;
-
-class LSPInvalidData extends InvalidArgumentException
+class LSPInvalidData extends BaseException
 {
-    //
+    protected function statusCode(): HttpStatusCodeEnum
+    {
+        return HttpStatusCodeEnum::HTTP_UNPROCESSABLE_ENTITY;
+    }
 }
  

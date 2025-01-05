@@ -96,7 +96,7 @@ export const crmTasknitializeHandlers = () => {
 
   $(document).on('click', SELECTOR_TASK_ITEM, function () {
     const target = $(this).data('target');
-    $(target).addClass('show').show();    
+    $(target).addClass('show').show();
   });
 
   $(document).on('click', SELECTOR_COUPON_FORM, function (e) {
@@ -263,10 +263,12 @@ const afterLoadTaskModal = (data) => {
   $('form.coupon-form.new input[name=label]').each(function (index, elm) {
     $(elm).val(generateCouponCode($(elm).data('name')));
   });
-  
-  $('.open-task').find('.task-item').on('click', function (e) {
-    unmountApp();
-  });
+
+  $('.open-task')
+    .find('.task-item')
+    .on('click', function (e) {
+      unmountApp();
+    });
 };
 
 const taskModalLoading = (data) => {
