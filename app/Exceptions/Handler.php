@@ -33,6 +33,7 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Http\Response as ResponseAlias;
 use Illuminate\Validation\ValidationException;
 use Sentry\Laravel\Integration;
+use Sentry\State\Scope;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Throwable;
@@ -76,9 +77,19 @@ class Handler extends ExceptionHandler
     {
         $this->reportable(function (Throwable $exception): void {
             if (app()->runningInConsole()) {
+                app('sentry')->configureScope(
+                    function (Scope $scope){
+                        $scope->setTag('execution_mode', 'cli');
+                    }
+                );
                 Integration::captureUnhandledException($exception);
             } else {
                 dispatch(function () use ($exception): void {
+                    app('sentry')->configureScope(
+                        function (Scope $scope){
+                            $scope->setTag('execution_mode', 'http');
+                        }
+                    );
                     Integration::captureUnhandledException($exception);
                 })->afterResponse();
             }
