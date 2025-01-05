@@ -18,8 +18,8 @@ declare(strict_types = 1);
 namespace App\Core\General\Services\ResponseFactory;
 
 use Illuminate\Http\RedirectResponse;
-use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Support\Facades\Route;
+use Symfony\Component\HttpFoundation\Response;
 
 class WebResponse
 {
@@ -45,7 +45,7 @@ class WebResponse
                 ->setStatusCode($statusCode)
                 ->with($with);
         }
-        
+
         return redirect()
             ->to($toRoute)
             ->setStatusCode($statusCode);

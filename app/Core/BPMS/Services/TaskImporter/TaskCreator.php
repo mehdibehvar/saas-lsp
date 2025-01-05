@@ -26,8 +26,8 @@ use App\Core\BPMS\Events\ManuallyCreatedTask;
 use App\Core\BPMS\Services\CreateTask;
 use App\Core\BPMS\Utilities\TaskUtility;
 use App\Core\General\Utilities\OrNull;
-use App\Services\EntitiesMapService;
 use App\Core\User\Entities\User;
+use App\Services\EntitiesMapService;
 use Illuminate\Contracts\Events\Dispatcher;
 
 class TaskCreator

@@ -59,7 +59,7 @@ class DateRange implements Arrayable
      */
     public static function fromString(string $dateRange): self
     {
-        list($start, $end) = explode(self::DATE_SEPARATOR, $dateRange);
+        [$start, $end] = explode(self::DATE_SEPARATOR, $dateRange);
 
         return self::custom($start, $end);
     }

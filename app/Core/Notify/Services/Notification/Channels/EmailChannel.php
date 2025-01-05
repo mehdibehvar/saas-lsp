@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -24,8 +24,8 @@ use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
 use App\Core\Notify\Services\Notification\Contracts\Channels\EmailChannelInterface;
 use App\Core\Notify\Services\Notification\Contracts\Channels\NotificationChannelInterface;
 use App\Core\Notify\Services\Notification\Contracts\EmailTemplateAbstract;
+use App\Core\Notify\Utilities\Recipient;
 use Illuminate\Support\Facades\Mail;
-use InvalidArgumentException;
 
 class EmailChannel implements NotificationChannelInterface, EmailChannelInterface
 {
@@ -33,12 +33,14 @@ class EmailChannel implements NotificationChannelInterface, EmailChannelInterfac
      * @throws \Exception
      */
     public function send(
-        NotificationRecipientDto|NotificationRecipient $notification,
-        BaseNotificationTemplate                       $template
+        NotificationRecipient|NotificationRecipientDto $notification,
+        BaseNotificationTemplate $template
     ): bool {
-        $template->setRecipientData($notification->getAllRecipientData());
+        $template->setRecipientData(
+            Recipient::getRecipientData($notification)
+        );
         if ($notification instanceof NotificationRecipient) {
-            $email = $notification->email !== null ? $notification->email : $notification->user->email;
+            $email = null !== $notification->email ? $notification->email : $notification->user->email;
 
             return $this->sendEmail(
                 $email,
@@ -48,9 +50,10 @@ class EmailChannel implements NotificationChannelInterface, EmailChannelInterfac
         }
 
         $email = $notification->getEmail();
-        if (! CustomValidator::isEmailValid($email)) {
-            throw new InvalidArgumentException('The email entered is not valid');
+        if (!CustomValidator::isEmailValid($email)) {
+            throw new \InvalidArgumentException('The email entered is not valid');
         }
+
         return $this->sendEmail($email, $template);
     }
 
@@ -58,7 +61,7 @@ class EmailChannel implements NotificationChannelInterface, EmailChannelInterfac
     {
         $mailable = new Mailable($template);
         Mail::to([[
-            'name' => $recipientName,
+            'name'  => $recipientName,
             'email' => $email,
         ]])->send($mailable);
 

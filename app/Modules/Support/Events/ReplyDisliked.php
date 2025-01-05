@@ -2,11 +2,15 @@
 
 namespace App\Modules\Support\Events;
 
+use App\Core\General\Contracts\Events\AsAntiAction;
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
+use App\Core\General\Services\BusinessEvent\AntiAction;
+use App\Core\General\Services\BusinessEvent\TargetUserItem;
+use App\Core\General\Services\BusinessEvent\TargetUsers;
 use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Reply;
 
-class ReplyDisliked extends BaseBusinessEvent
+final class ReplyDisliked extends BaseBusinessEvent implements AsAntiAction
 {
     public function __construct(public Reply $reply, public User $user)
     {
@@ -22,11 +26,26 @@ class ReplyDisliked extends BaseBusinessEvent
         return 'reply';
     }
 
-    public static function conditions(): array
+    public static function targetUsers(): TargetUsers
     {
-        return [
-            'antiAction' => ReplyLiked::class,
-            'label' => 'درصورت دیسلایک واحد های اختصاص داده شده مرتبط حذف خواهد شد.',
-        ];
+        return parent::targetUsers()
+            ->put(
+                'support_replies.replier_id',
+                new TargetUserItem(
+                    label: 'ایجاد کننده رپلای',
+                    callback: static function (self $event) {
+                        return $event->reply->replier;
+                    },
+                )
+            )
+        ;
+    }
+
+    public static function getAntiAction(): AntiAction
+    {
+        return new AntiAction(
+            label: 'درصورت دیسلایک واحد های اختصاص داده شده مرتبط حذف خواهد شد.',
+            event: ReplyLiked::class
+        );
     }
 }

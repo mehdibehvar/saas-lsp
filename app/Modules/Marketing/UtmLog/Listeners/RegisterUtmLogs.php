@@ -19,9 +19,11 @@ namespace App\Modules\Marketing\UtmLog\Listeners;
 
 use App\Core\ActionLog\Utilities\ParseUserAgent;
 use App\Core\General\Contracts\Events\BusinessEvent;
-use App\Core\Platform\Event\Utilities\BusinessEventUtil;
+use App\Core\General\Services\BusinessEvent\EventFetcher;
 use App\Modules\Marketing\UtmLog\DTOs\UtmLogData;
 use App\Modules\Marketing\UtmLog\Entities\UtmLog;
+use App\Core\General\Services\BusinessEvent\EventActorExtractor;
+use App\Core\General\Services\BusinessEvent\EventEntityExtractor;
 use Illuminate\Support\Facades\Cookie;
 
 class RegisterUtmLogs
@@ -55,8 +57,8 @@ class RegisterUtmLogs
         if (empty($utm) || !isset($utm['campaign'])) {
             return;
         }
-        $actor         = BusinessEventUtil::getActor($event);
-        $entity        = BusinessEventUtil::getEntity($event);
+        $actor         = EventActorExtractor::getActor($event);
+        $entity        = EventEntityExtractor::getEntity($event);
         $userAgentInfo = ParseUserAgent::fromRequest(request());
         $utmData       = (new UtmLogData($entity, $utm['campaign']))
             ->setUserId($actor?->id)

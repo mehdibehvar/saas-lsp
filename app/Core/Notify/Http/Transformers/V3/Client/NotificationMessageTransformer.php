@@ -2,7 +2,7 @@
 
 namespace App\Core\Notify\Http\Transformers\V3\Client;
 
-use App\Core\Notify\Entities\EventNotification;
+use App\Core\Notify\Entities\EventNotifyConfig;
 use App\Core\Platform\Event\Http\Transformers\V3\Client\EventTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Item;
@@ -41,14 +41,14 @@ class NotificationMessageTransformer extends BaseTransformer
 		'is_active',
 	];*/
 
-    public function includeEntity(EventNotification $notificationMessage): Item
+    public function includeEntity(EventNotifyConfig $notificationMessage): Item
     {
         $entity = $notificationMessage->entity;
 
         return $this->item($entity, new NotificationMessageTransformer($this->request), 'entity');
     }
 
-    public function includeEvent(EventNotification $notificationMessage): Item
+    public function includeEvent(EventNotifyConfig $notificationMessage): Item
     {
         $event = $notificationMessage->event;
 

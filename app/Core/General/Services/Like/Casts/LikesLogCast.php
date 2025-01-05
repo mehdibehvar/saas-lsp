@@ -2,9 +2,9 @@
 
 namespace App\Core\General\Services\Like\Casts;
 
-use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
 use App\Core\General\Services\Like\ValueObjects\LikesLogObject;
 use App\Modules\Support\Exceptions\TopicException;
+use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
 
 class LikesLogCast implements CastsAttributes
 {

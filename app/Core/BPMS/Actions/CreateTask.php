@@ -24,7 +24,8 @@ use App\Core\BPMS\Events\CreatedTask;
 use App\Core\BPMS\Services\CreateTask as CreateTaskService;
 use App\Core\BPMS\Services\DistributionTask\TaskDispatcher;
 use App\Core\General\Contracts\Events\BusinessEvent;
-use App\Core\Platform\Event\Utilities\BusinessEventUtil;
+use App\Core\General\Services\BusinessEvent\EventActorExtractor;
+use App\Core\General\Services\BusinessEvent\EventEntityExtractor;
 use App\Models\BaseModel;
 use Illuminate\Support\Facades\Log;
 
@@ -41,8 +42,8 @@ class CreateTask implements Action
         if (!$actionEntity instanceof WorkflowState) {
             return;
         }
-        $eventEntity = BusinessEventUtil::getEntity($event);
-        $actor       = BusinessEventUtil::getActor($event);
+        $eventEntity = EventEntityExtractor::getEntity($event);
+        $actor       = EventActorExtractor::getActor($event);
         if (null === $actor) {
             return;
         }

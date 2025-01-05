@@ -4,7 +4,6 @@
     @csrf
     {{--Use unique id in ckeditor for media files--}}
     @php($uniqueId = create_unique_id())
-    <input type="hidden" name="unique_id" value="{{ $uniqueId }}">
     <section class="padding">
         <div class="wizard tabs content-transparent">
             <div class="steps">

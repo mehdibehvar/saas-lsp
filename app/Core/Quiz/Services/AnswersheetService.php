@@ -67,9 +67,8 @@ class AnswersheetService
         $quiz = $answersheet->quiz;
 
         $endsAt = now();
-        if (
-            $quiz->max_duration &&
-            Carbon::parse($answersheet->starts_at)->addSeconds($quiz->max_duration)->isPast()
+        if ($quiz->max_duration
+            && Carbon::parse($answersheet->starts_at)->addSeconds($quiz->max_duration)->isPast()
         ) {
             $endsAt = Carbon::parse($answersheet->starts_at)->addSeconds($quiz->max_duration);
         }
@@ -83,7 +82,7 @@ class AnswersheetService
     public function correction(Answersheet $answersheet, ?User $corrector = null, ?string $note = null): void
     {
         $sumPoint = $answersheet->answers->sum('point');
-        $status          = $this->getStatus($answersheet);
+        $status   = $this->getStatus($answersheet);
 
         $data = [
             'status' => $status,
@@ -93,9 +92,8 @@ class AnswersheetService
         if (!$answersheet->corrected_by && $corrector) {
             $data['corrected_by'] = $corrector->getKey();
         }
-        if (
-            !$answersheet->corrected_at &&
-            \in_array($status, [AnswersheetStatus::Passed, AnswersheetStatus::Failed], true)
+        if (!$answersheet->corrected_at
+            && \in_array($status, [AnswersheetStatus::Passed, AnswersheetStatus::Failed], true)
         ) {
             $data['corrected_at'] = now();
         }
@@ -105,7 +103,7 @@ class AnswersheetService
 
         $answersheet = $this->answersheetRepository->update($data, $answersheet->id);
 
-        event(new AnswersheetCorrected($answersheet));
+        event(new AnswersheetCorrected($answersheet, $answersheet->user));
     }
 
     private function getStatus(Answersheet $answersheet): AnswersheetStatus
@@ -127,7 +125,8 @@ class AnswersheetService
 
         $earnPercent = (int) PercentageCalculation::part($sumEarnPoint)
             ->whole($questions->sum('max_point'))
-            ->calculate();
+            ->calculate()
+        ;
 
         if ($earnPercent >= $passingPercent) {
             return AnswersheetStatus::Passed;

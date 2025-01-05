@@ -27,9 +27,9 @@ use App\Core\BPMS\Services\OwnerOrdination\DTOs\DedicatedOwnersEntityDTO;
 use App\Core\BPMS\Services\OwnerOrdination\DTOs\OwnerOrdinationDTO;
 use App\Core\BPMS\Services\OwnerOrdination\Exceptions\OwnerOrdinationException;
 use App\Core\General\Utilities\OrNull;
-use App\Services\EntitiesMapService;
 use App\Core\User\Entities\User;
 use App\Models\Contracts\BaseModelContract;
+use App\Services\EntitiesMapService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
@@ -154,7 +154,7 @@ class DedicatedOwnerOrdination
         foreach ($ownerEntities as $data) {
             event(
                 new DedicatedOwnerAssigned(
-                    actor     : $data->actor,
+                    user     : $data->actor,
                     workflowId: $data->workflowId,
                     entity    : $data->entity,
                     ownerIds  : $data->ownerIds
@@ -172,7 +172,7 @@ class DedicatedOwnerOrdination
 
     private function findRelatedEntity($entity1): ?BaseModelContract
     {
-        list($entityType, $entityId) = explode(',', $entity1);
+        [$entityType, $entityId] = explode(',', $entity1);
 
         return EntitiesMapService::getEntity($entityType, OrNull::intOrNull($entityId));
     }

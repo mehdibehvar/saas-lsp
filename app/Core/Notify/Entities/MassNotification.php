@@ -19,7 +19,7 @@ namespace App\Core\Notify\Entities;
 
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
-use App\Core\Notify\Database\factories\NotificationFactory;
+use App\Core\Notify\Database\Factories\NotificationFactory;
 use App\Core\Notify\Enums\TimingType;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;

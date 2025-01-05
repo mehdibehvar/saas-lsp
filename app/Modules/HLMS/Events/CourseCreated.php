@@ -8,8 +8,12 @@ use App\Modules\HLMS\Entities\Course;
 
 class CourseCreated extends BaseBusinessEvent
 {
-    public function __construct(public Course $course, public User $user)
-    {
+    use CourseAvailableUser;
+
+    public function __construct(
+        public Course $course,
+        public User   $user
+    ) {
     }
 
     public static function toPersian(): string

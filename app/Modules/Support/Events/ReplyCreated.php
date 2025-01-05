@@ -18,11 +18,15 @@ declare(strict_types=1);
 namespace App\Modules\Support\Events;
 
 use App\Core\Access\Entities\Role;
+use App\Core\General\Services\BusinessEvent\ActionCondition;
+use App\Core\General\Services\BusinessEvent\ActionConditions;
+use App\Core\General\Services\BusinessEvent\TargetUserItem;
+use App\Core\General\Services\BusinessEvent\TargetUsers;
 use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Reply;
 use App\Modules\Support\Entities\Topic;
 
-class ReplyCreated extends SupportEvent
+final class ReplyCreated extends SupportEvent
 {
     public function __construct(
         public Topic $topic,
@@ -41,30 +45,53 @@ class ReplyCreated extends SupportEvent
         return 'reply';
     }
 
-    public static function conditions(): array
+    public static function actionConditions(): ActionConditions
     {
-        return [
-            'topic_creator_be_rated' => [
-                'label' => 'به پاسخ های صاحب تاپیک امتیاز داده شود؟',
-                'input_type' => 'select',
-                'choices' => [
-                    'false' => 'خیر',
-                    'true' => 'بله',
-                ],
-                'callback' => static function (self $event, array $conditions) {
-                    $topicCreatorBeRated = $conditions['topic_creator_be_rated'] === 'true';
+        return parent::actionConditions()
+            ->put(
+                'topic_creator_be_rated',
+                new ActionCondition(
+                    label: 'به پاسخ های صاحب تاپیک امتیاز داده شود؟',
+                    inputType: 'select',
+                    callback: static function (self $event, array $conditions) {
+                        $topicCreatorBeRated = $conditions['topic_creator_be_rated'] === 'true';
 
-                    return $topicCreatorBeRated || $event->reply->topic->creator_id !== $event->reply->replier_id;
-                },
-            ],
-            'user_role' => [
-                'label' => 'فقط برای نقش کاربری',
-                'input_type' => 'select',
-                'choices' => Role::query()->pluck('name_fa', 'name_en')->toArray(),
-                'callback' => static function (self $event, array $conditions) {
-                    return $event->user->hasRole($conditions['user_role']);
-                },
-            ],
-        ];
+                        return $topicCreatorBeRated || $event->reply->topic->creator_id !== $event->reply->replier_id;
+                    },
+                    choices: [
+                               'false' => 'خیر',
+                               'true' => 'بله',
+                           ]
+                )
+            )
+            ->put(
+                'user_role',
+                new ActionCondition(
+                    label: 'فقط برای نقش کاربری',
+                    inputType: 'select',
+                    callback: static function (self $event, array $conditions) {
+                        return $event->user->hasRole($conditions['user_role']);
+                    },
+                    choices: Role::query()
+                               ->pluck('name_en', 'name_en')
+                               ->toArray()
+                )
+            )
+        ;
+    }
+
+    public static function targetUsers(): TargetUsers
+    {
+        return parent::targetUsers()
+            ->put(
+                'support_replies.replier_id',
+                new TargetUserItem(
+                    label: 'ایجاد کننده رپلای',
+                    callback: static function (self $event) {
+                        return $event->reply->replier;
+                    },
+                )
+            )
+        ;
     }
 }

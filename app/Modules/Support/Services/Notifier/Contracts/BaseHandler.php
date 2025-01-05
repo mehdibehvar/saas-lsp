@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -19,21 +19,20 @@ namespace App\Modules\Support\Services\Notifier\Contracts;
 
 use App\Core\General\Utilities\TextVariableInjector;
 use App\Core\General\Utilities\UrlParser;
-use App\Core\Notify\DTOs\NotificationContent;
+use App\Core\Notify\DTOs\NotifyContent;
 use App\Core\Notify\DTOs\NotificationData;
 use App\Core\Notify\DTOs\NotificationRecipientDto;
 use App\Core\Notify\DTOs\NotificationTiming;
 use App\Core\Notify\Enums\NotificationType;
 use App\Core\Notify\Enums\TimingType;
 use App\Core\Notify\Services\Notification\NotificationCreator;
-use App\Core\Notify\Utilities\NotificationChannelChecker;
+use App\Core\Notify\Utilities\Recipient;
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Services\Notifier\NotificationOptions;
 use Carbon\Carbon;
-use Closure;
 use Illuminate\Database\Eloquent\Collection;
 
 abstract class BaseHandler
@@ -53,7 +52,7 @@ abstract class BaseHandler
         return TextVariableInjector::inject(
             $this->customVariables(),
             $this->topic,
-            (string)$this->options->get('sms_content')
+            (string) $this->options->get('sms_content')
         );
     }
 
@@ -62,7 +61,7 @@ abstract class BaseHandler
         return TextVariableInjector::inject(
             $this->customVariables(),
             $this->topic,
-            (string)$this->options->get('email_content')
+            (string) $this->options->get('email_content')
         );
     }
 
@@ -71,7 +70,7 @@ abstract class BaseHandler
         return TextVariableInjector::inject(
             $this->customVariables(),
             $this->topic,
-            (string)$this->options->get('email_title', 'اطلاع رسانی')
+            (string) $this->options->get('email_title', 'اطلاع رسانی')
         );
     }
 
@@ -84,7 +83,7 @@ abstract class BaseHandler
         return $this->topic->entity->product;
     }
 
-    protected function sendDelayedNotification(User $user, Carbon $sendAt, Closure $condition): void
+    protected function sendDelayedNotification(User $user, Carbon $sendAt, \Closure $condition): void
     {
         $notificationHandler = $this;
         dispatch(static function () use ($notificationHandler, $user, $condition): void {
@@ -98,31 +97,22 @@ abstract class BaseHandler
 
     protected function createNotifications(?User $user = null, ?Carbon $sendAt = null): void
     {
-        if ($user === null) {
+        if (null === $user) {
             return;
         }
-        $inputs = [
-            'user_id' => $user->id,
-            'email' => $user->email,
-            'mobile' => $user->mobile,
-            'username' => $user->username,
-            'full_name' => $user->full_name,
-        ];
         $channels = $this->options->channels();
-        $content = (new NotificationContent($channels, $this->getNotificationTitle()))
-            ->setSubject($this->parseSubject());
-        if (NotificationChannelChecker::canSmsBeSent($inputs, $channels)) {
-            $content->setSmsContent($this->getSmsMessage());
-        }
-        if (NotificationChannelChecker::canEmailBeSent($inputs, $channels)) {
-            $content->setMailContent($this->getEmailMessage());
-        }
+        $content  = (new NotifyContent($channels, $this->getNotificationTitle()))
+            ->setSubject($this->parseSubject())
+            ->setSmsContent($this->getSmsMessage())
+            ->setMailContent($this->getEmailMessage())
+        ;
 
-        $recipient = new NotificationRecipientDto($content, $inputs);
+        $recipient        = new NotificationRecipientDto($content, Recipient::getRecipientDataFromUser($user));
         $notificationData = (new NotificationData($content, [$recipient], NotificationType::Support))
-            ->setTiming(NotificationTiming::resolved(TimingType::SpecialDate, $sendAt));
-        resolve(NotificationCreator::class)
-            ->handle($notificationData);
+            ->setTiming(NotificationTiming::resolved(TimingType::SpecialDate, $sendAt))
+        ;
+
+        resolve(NotificationCreator::class)->handle($notificationData);
     }
 
     protected function getMainTeacher(): ?User
@@ -147,7 +137,8 @@ abstract class BaseHandler
             ->withCount('replies')
             ->orderByDesc('replies_count')
             ->limit($mentorCount)
-            ->get();
+            ->get()
+        ;
     }
 
     private function ifNeedSendNotificationForMentors(mixed $mentorCount): bool
@@ -172,10 +163,10 @@ abstract class BaseHandler
     private function getNotificationTitle(): string
     {
         return match ($this->keyOption) {
-            'topics' => 'ایجاد تاپیک جدید',
+            'topics'      => 'ایجاد تاپیک جدید',
             'other_reply' => 'رپلای جدید توسط دیگران',
             'owner_reply' => 'رپلای جدید توسط صاحب تاپیک',
-            'reminder' => 'یادآوری',
+            'reminder'    => 'یادآوری',
         };
     }
 

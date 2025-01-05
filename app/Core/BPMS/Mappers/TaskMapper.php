@@ -25,8 +25,8 @@ use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\TaskPriority;
-use App\Core\BPMS\Utilities\SourceReader;
 use App\Core\BPMS\Repositories\WorkflowStateRepository;
+use App\Core\BPMS\Utilities\SourceReader;
 use App\Core\BPMS\Utilities\TaskUtility;
 use App\Core\General\Utilities\OrNull;
 use App\Core\General\Utilities\StringUtility;
@@ -71,7 +71,7 @@ class TaskMapper
         $taskData->sourceTitle      = SourceReader::extractTitle($source);
         $taskData->pinned      = $request->filled('pinned');
 
-        list($taskData->sourceType, $taskData->sourceId) = SourceReader::extractEntity($source);
+        [$taskData->sourceType, $taskData->sourceId] = SourceReader::extractEntity($source);
         $taskData->payload
             ->setTimeToCall($request->get('time2call'))
         ;

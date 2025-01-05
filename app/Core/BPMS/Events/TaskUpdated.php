@@ -8,6 +8,8 @@ use App\Core\User\Entities\User;
 
 class TaskUpdated extends BaseBusinessEvent
 {
+    use TaskAvailableUsers;
+
     public function __construct(
         public Task $beforeUpdate,
         public Task $task,
