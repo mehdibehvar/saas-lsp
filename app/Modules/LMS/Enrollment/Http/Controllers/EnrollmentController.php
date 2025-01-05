@@ -49,7 +49,7 @@ class EnrollmentController extends Controller
                 'entity' => fn ($query) => $query->withTrashed(),
             ])
             ->search($request->get('s'))
-            ->product($request->get('product'))
+            ->product($request->get('pi'))
             ->where('entity_type', '=', 'lms_products')
             ->progressPercent((int)$request->get('min_progress'))
             ->orderByDesc('id')
