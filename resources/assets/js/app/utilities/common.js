@@ -40,7 +40,7 @@ export const secondsToTimeFormat = (time) => {
 
 export const pointSlider = () => {
   const pointValue = $('.point-value');
-  if (pointValue.length>0) {
+  if (pointValue.length > 0) {
     const output = pointValue.find('.output');
     const pointSlider = pointValue.next('.point-slider');
     pointSlider.on('input', function (e) {

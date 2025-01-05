@@ -44,7 +44,6 @@ const handleSort = async (evt) => {
           siblingOrderSpan.textContent = i + 1;
         }
       }
-
     } catch (error) {
       console.error(error);
     }
@@ -61,6 +60,6 @@ export const initSortable = () => {
         onEnd: (evt) => handleSort(evt),
       });
     });
-    return; 
+    return;
   }
 };

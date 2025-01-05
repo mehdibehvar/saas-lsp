@@ -1,5 +1,9 @@
-document.addEventListener('DOMContentLoaded', function () {
-  window.initializePlayerHandler = function (videoScreenSelector) {
+export const initVideoPlayerHandler = () => {
+  const videoScreen = $('.video-screen');
+  if (videoScreen.length === 0) {
+    return;
+  }
+  const initializePlayerHandler = function (videoScreenSelector) {
     let videoScreen = document.querySelector(videoScreenSelector);
     if (!videoScreen) {
       console.error(
@@ -7,7 +11,6 @@ document.addEventListener('DOMContentLoaded', function () {
       );
       return;
     }
-
     const elements = [
       // Video Js
       '.vjs-big-play-button.vjs-big-play-button',
@@ -42,6 +45,7 @@ document.addEventListener('DOMContentLoaded', function () {
       const productItemId = videoScreen.dataset.productItemId;
       const csrfToken = document.querySelector('input[name="_token"]');
       const authToken = getCookie('token');
+
       let prefixDomain = videoScreen.dataset.prefixDomain;
       if (!prefixDomain.includes('/api/')) {
         prefixDomain = prefixDomain + '/api/';
@@ -69,4 +73,5 @@ document.addEventListener('DOMContentLoaded', function () {
       return response.json();
     }
   };
-});
+  initializePlayerHandler('.video-screen');
+};

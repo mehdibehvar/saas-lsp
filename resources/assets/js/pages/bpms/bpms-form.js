@@ -1,12 +1,6 @@
 import { select2Standard } from '../../configs/select2-config';
 
 $(function () {
-  $('.workflow-variable-type').each(function (index, elm) {
-    if ($(elm).val() == 'select') {
-      $(elm).closest('form').find('.select-choices').removeClass('d-none');
-    }
-  });
-
   $(document).on('change', '.workflow-variable-type', function () {
     const _this = $(this),
       form = _this.closest('form');
@@ -44,3 +38,13 @@ $(function () {
     select2Standard();
   });
 });
+export const initWorkflowVariableType = () => {
+  if ($('.workflow-variable-type').length === 0) {
+    return;
+  }
+  $('.workflow-variable-type').each(function (index, elm) {
+    if ($(elm).val() == 'select') {
+      $(elm).closest('form').find('.select-choices').removeClass('d-none');
+    }
+  });
+};

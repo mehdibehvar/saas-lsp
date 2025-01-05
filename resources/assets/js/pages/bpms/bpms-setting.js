@@ -1,4 +1,7 @@
-$(function () {
+export const initListRowSearch = () => {
+  if ($('#search').length === 0) {
+    return;
+  }
   $('#search').on('input', function () {
     let searchText = $(this).val().toLowerCase();
     $('.list-row').each(function () {
@@ -22,4 +25,4 @@ $(function () {
       }
     });
   });
-});
+};

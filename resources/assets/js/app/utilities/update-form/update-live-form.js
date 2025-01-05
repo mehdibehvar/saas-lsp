@@ -6,7 +6,7 @@ const updateTasksNumber = async (tag, url, method) => {
   const tagParent = tagCount.parentElement;
   const json = formDataToJson(tag);
   tagCount.style.display = 'none';
-  await  handleRequest(tag, url, method,json,tagParent,tagCount);
+  await handleRequest(tag, url, method, json, tagParent, tagCount);
 };
 const triggerUpdate = (element) => {
   updateTasksNumber(element.closest('form'), publicApi.GETTASKSNUMBER, 'post');

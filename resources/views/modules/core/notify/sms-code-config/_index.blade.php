@@ -45,9 +45,6 @@
 @section('modals')
     @include('Component::action-modal')
 @endsection
-@section('footer')
-    <script src="{{ Vite::asset('resources/assets/js/pages/bpms/bpms-setting.js')}}"
-            type="module"></script>
-@endsection
+
 
 

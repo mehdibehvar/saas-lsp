@@ -6,6 +6,11 @@ import { initPortfolio } from '../../../pages/portfolio-project-form';
 import { crmTasknitializeHandlers } from '../../../pages/crm-tasks';
 import { initializeManualPage } from '../../../pages/crm-manual-task/main';
 import {initLmsProductList} from "../../../pages/lms/lms-product-list";
+import { initVideoPlayerHandler } from '../../../pages/video-player-handler';
+import { initLmsProductScreen } from '../../../pages/lms-product-screen';
+import { initVideJs } from '../../../configs/videojs';
+import { initWorkflowVariableType } from '../../../pages/bpms/bpms-form';
+import { initListRowSearch } from '../../../pages/bpms/bpms-setting';
 
 export const initPages = () => {
   ///crm
@@ -19,8 +24,14 @@ export const initPages = () => {
   ///lms
   initializeFaculty();
   initLmsProductList();
+  initVideoPlayerHandler();
+  initLmsProductScreen();
+  initVideJs();
   ///campaign
   initCampaignList();
   ///portfolio
   initPortfolio();
+  ///bpms
+  initWorkflowVariableType();
+  initListRowSearch();
 };
