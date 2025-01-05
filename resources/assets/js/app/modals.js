@@ -47,4 +47,10 @@ $(function () {
       Utils.closeAllModals();
     }
   });
+  $(document).on('click', 'body', function (e) {
+    // stable
+    if ($(e.target).is('.modal')) {      
+      Utils.closeNotStableModals();
+    }
+  });
 });
