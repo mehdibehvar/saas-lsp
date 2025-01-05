@@ -37,3 +37,10 @@ export const secondsToTimeFormat = (time) => {
 
   return `${pad(hours)}:${pad(minutes)}:${pad(remainingSeconds)}`;
 };
+
+const isNonEmptyString = (str) =>
+  typeof str === 'string' && str.trim().length > 0;
+export const sanitizeString = (str) => {
+  if (!isNonEmptyString(str)) return '';
+  return str.trim().replace(/[<>]/g, ''); // Basic XSS prevention
+};
