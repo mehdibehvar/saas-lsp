@@ -2,7 +2,7 @@
 
 namespace App\Core\RelatedEntity\Exceptions\Business;
 
-use App\Core\General\Contracts\Exceptions\BusinessException;
+use App\Exceptions\BusinessException;
 
 class RelatedEntityApplicationException extends BusinessException
 {

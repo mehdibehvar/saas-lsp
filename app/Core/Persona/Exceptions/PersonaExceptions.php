@@ -2,7 +2,7 @@
 
 namespace App\Core\Persona\Exceptions;
 
-use App\Core\General\Contracts\Exceptions\TechnicalException;
+use App\Exceptions\TechnicalException;
 
 class PersonaExceptions extends TechnicalException
 {

@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Brand\Exceptions\Business;
 
-use App\Core\General\Contracts\Exceptions\BusinessException;
+use App\Exceptions\BusinessException;
 
 class BrandApplicationException extends BusinessException
 {

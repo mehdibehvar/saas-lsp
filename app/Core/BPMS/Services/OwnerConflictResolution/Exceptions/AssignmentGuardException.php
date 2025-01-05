@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Services\OwnerConflictResolution\Exceptions;
 
-use App\Core\General\Contracts\Exceptions\TechnicalException;
+use App\Exceptions\TechnicalException;
 
 class AssignmentGuardException extends TechnicalException
 {

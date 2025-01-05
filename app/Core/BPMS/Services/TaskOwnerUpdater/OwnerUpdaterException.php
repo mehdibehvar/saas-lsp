@@ -18,7 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\Services\TaskOwnerUpdater;
 
 use App\Core\BPMS\Entities\Workflow;
-use App\Core\General\Contracts\Exceptions\TechnicalException;
+use App\Exceptions\TechnicalException;
 
 class OwnerUpdaterException extends TechnicalException
 {

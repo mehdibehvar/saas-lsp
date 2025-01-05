@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/app/Modules/Marketing/Banner</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../../../_css/bootstrap.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/nv.d3.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/style.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../../../index.html">/var/www/app</a></li>
+         <li class="breadcrumb-item"><a href="../../index.html">Modules</a></li>
+         <li class="breadcrumb-item"><a href="../index.html">Marketing</a></li>
+         <li class="breadcrumb-item"><a href="index.html">Banner</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Database/Seeders/BannerSeeder.php.html#8">App\Modules\Marketing\Banner\Database\Seeders\BannerSeeder</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Database/factories/BannerFactory.php.html#8">App\Modules\Marketing\Banner\Database\factories\BannerFactory</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Banner.php.html#32">App\Modules\Marketing\Banner\Entities\Banner</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/BannerController.php.html#12">App\Modules\Marketing\Banner\Http\Controllers\API\V3\Admin\BannerController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/BannerController.php.html#12">App\Modules\Marketing\Banner\Http\Controllers\API\V3\Client\BannerController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/BannerController.php.html#17">App\Modules\Marketing\Banner\Http\Controllers\BannerController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/BannerStoreRequest.php.html#7">App\Modules\Marketing\Banner\Http\Requests\V3\Admin\BannerStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/BannerUpdateRequest.php.html#7">App\Modules\Marketing\Banner\Http\Requests\V3\Admin\BannerUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/BannerStoreRequest.php.html#7">App\Modules\Marketing\Banner\Http\Requests\V3\Client\BannerStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/BannerUpdateRequest.php.html#7">App\Modules\Marketing\Banner\Http\Requests\V3\Client\BannerUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/BannerTransformer.php.html#25">App\Modules\Marketing\Banner\Http\Transformers\V3\Admin\BannerTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/BannerTransformer.php.html#10">App\Modules\Marketing\Banner\Http\Transformers\V3\Client\BannerTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/BannerRepository.php.html#8">App\Modules\Marketing\Banner\Repositories\BannerRepository</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/CreateBannerValidator.php.html#7">App\Modules\Marketing\Banner\Validators\CreateBannerValidator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/UpdateBannerValidator.php.html#8">App\Modules\Marketing\Banner\Validators\UpdateBannerValidator</a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Http/Controllers/BannerController.php.html#17">App\Modules\Marketing\Banner\Http\Controllers\BannerController</a></td><td class="text-right">72</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Database/Seeders/BannerSeeder.php.html#10"><abbr title="App\Modules\Marketing\Banner\Database\Seeders\BannerSeeder::run">run</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Database/factories/BannerFactory.php.html#12"><abbr title="App\Modules\Marketing\Banner\Database\factories\BannerFactory::definition">definition</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Banner.php.html#54"><abbr title="App\Modules\Marketing\Banner\Entities\Banner::newFactory">newFactory</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Banner.php.html#59"><abbr title="App\Modules\Marketing\Banner\Entities\Banner::getImageDownloadLinkAttribute">getImageDownloadLinkAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Banner.php.html#64"><abbr title="App\Modules\Marketing\Banner\Entities\Banner::getMainImageAttribute">getMainImageAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/BannerController.php.html#14"><abbr title="App\Modules\Marketing\Banner\Http\Controllers\API\V3\Admin\BannerController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/BannerController.php.html#46"><abbr title="App\Modules\Marketing\Banner\Http\Controllers\API\V3\Admin\BannerController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/BannerController.php.html#53"><abbr title="App\Modules\Marketing\Banner\Http\Controllers\API\V3\Admin\BannerController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/BannerController.php.html#60"><abbr title="App\Modules\Marketing\Banner\Http\Controllers\API\V3\Admin\BannerController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/BannerController.php.html#14"><abbr title="App\Modules\Marketing\Banner\Http\Controllers\API\V3\Client\BannerController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/BannerController.php.html#46"><abbr title="App\Modules\Marketing\Banner\Http\Controllers\API\V3\Client\BannerController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/BannerController.php.html#53"><abbr title="App\Modules\Marketing\Banner\Http\Controllers\API\V3\Client\BannerController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/BannerController.php.html#60"><abbr title="App\Modules\Marketing\Banner\Http\Controllers\API\V3\Client\BannerController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/BannerController.php.html#19"><abbr title="App\Modules\Marketing\Banner\Http\Controllers\BannerController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/BannerController.php.html#25"><abbr title="App\Modules\Marketing\Banner\Http\Controllers\BannerController::list">list</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/BannerController.php.html#32"><abbr title="App\Modules\Marketing\Banner\Http\Controllers\BannerController::add">add</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/BannerController.php.html#37"><abbr title="App\Modules\Marketing\Banner\Http\Controllers\BannerController::create">create</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/BannerController.php.html#56"><abbr title="App\Modules\Marketing\Banner\Http\Controllers\BannerController::edit">edit</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/BannerController.php.html#61"><abbr title="App\Modules\Marketing\Banner\Http\Controllers\BannerController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/BannerController.php.html#73"><abbr title="App\Modules\Marketing\Banner\Http\Controllers\BannerController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/BannerStoreRequest.php.html#9"><abbr title="App\Modules\Marketing\Banner\Http\Requests\V3\Admin\BannerStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/BannerUpdateRequest.php.html#9"><abbr title="App\Modules\Marketing\Banner\Http\Requests\V3\Admin\BannerUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/BannerStoreRequest.php.html#9"><abbr title="App\Modules\Marketing\Banner\Http\Requests\V3\Client\BannerStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/BannerUpdateRequest.php.html#9"><abbr title="App\Modules\Marketing\Banner\Http\Requests\V3\Client\BannerUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/BannerTransformer.php.html#42"><abbr title="App\Modules\Marketing\Banner\Http\Transformers\V3\Admin\BannerTransformer::includeMedia">includeMedia</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/BannerTransformer.php.html#58"><abbr title="App\Modules\Marketing\Banner\Http\Transformers\V3\Client\BannerTransformer::includeMedia">includeMedia</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/BannerRepository.php.html#23"><abbr title="App\Modules\Marketing\Banner\Repositories\BannerRepository::model">model</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/CreateBannerValidator.php.html#9"><abbr title="App\Modules\Marketing\Banner\Validators\CreateBannerValidator::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/UpdateBannerValidator.php.html#10"><abbr title="App\Modules\Marketing\Banner\Validators\UpdateBannerValidator::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Http/Controllers/BannerController.php.html#37"><abbr title="App\Modules\Marketing\Banner\Http\Controllers\BannerController::create">create</abbr></a></td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 9.2.32</a> using <a href="https://secure.php.net/" target="_top">PHP 8.1.31</a> and <a href="https://phpunit.de/">PHPUnit 9.6.22</a> at Thu Jan 2 18:35:57 +0330 2025.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../../../_js/jquery.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../_js/d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../_js/nv.d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([15,0,0,0,0,0,0,0,0,0,0,0], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([29,0,0,0,0,0,0,0,0,0,0,0], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[0,1,"<a href=\"Database\/Seeders\/BannerSeeder.php.html#8\">App\\Modules\\Marketing\\Banner\\Database\\Seeders\\BannerSeeder<\/a>"],[0,1,"<a href=\"Database\/factories\/BannerFactory.php.html#8\">App\\Modules\\Marketing\\Banner\\Database\\factories\\BannerFactory<\/a>"],[0,3,"<a href=\"Entities\/Banner.php.html#32\">App\\Modules\\Marketing\\Banner\\Entities\\Banner<\/a>"],[0,4,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/BannerController.php.html#12\">App\\Modules\\Marketing\\Banner\\Http\\Controllers\\API\\V3\\Admin\\BannerController<\/a>"],[0,4,"<a href=\"Http\/Controllers\/API\/V3\/Client\/BannerController.php.html#12\">App\\Modules\\Marketing\\Banner\\Http\\Controllers\\API\\V3\\Client\\BannerController<\/a>"],[0,8,"<a href=\"Http\/Controllers\/BannerController.php.html#17\">App\\Modules\\Marketing\\Banner\\Http\\Controllers\\BannerController<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/BannerStoreRequest.php.html#7\">App\\Modules\\Marketing\\Banner\\Http\\Requests\\V3\\Admin\\BannerStoreRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/BannerUpdateRequest.php.html#7\">App\\Modules\\Marketing\\Banner\\Http\\Requests\\V3\\Admin\\BannerUpdateRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/BannerStoreRequest.php.html#7\">App\\Modules\\Marketing\\Banner\\Http\\Requests\\V3\\Client\\BannerStoreRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/BannerUpdateRequest.php.html#7\">App\\Modules\\Marketing\\Banner\\Http\\Requests\\V3\\Client\\BannerUpdateRequest<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/BannerTransformer.php.html#25\">App\\Modules\\Marketing\\Banner\\Http\\Transformers\\V3\\Admin\\BannerTransformer<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/BannerTransformer.php.html#10\">App\\Modules\\Marketing\\Banner\\Http\\Transformers\\V3\\Client\\BannerTransformer<\/a>"],[0,1,"<a href=\"Repositories\/BannerRepository.php.html#8\">App\\Modules\\Marketing\\Banner\\Repositories\\BannerRepository<\/a>"],[0,1,"<a href=\"Validators\/CreateBannerValidator.php.html#7\">App\\Modules\\Marketing\\Banner\\Validators\\CreateBannerValidator<\/a>"],[0,1,"<a href=\"Validators\/UpdateBannerValidator.php.html#8\">App\\Modules\\Marketing\\Banner\\Validators\\UpdateBannerValidator<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[0,1,"<a href=\"Database\/Seeders\/BannerSeeder.php.html#10\">App\\Modules\\Marketing\\Banner\\Database\\Seeders\\BannerSeeder::run<\/a>"],[0,1,"<a href=\"Database\/factories\/BannerFactory.php.html#12\">App\\Modules\\Marketing\\Banner\\Database\\factories\\BannerFactory::definition<\/a>"],[0,1,"<a href=\"Entities\/Banner.php.html#54\">App\\Modules\\Marketing\\Banner\\Entities\\Banner::newFactory<\/a>"],[0,1,"<a href=\"Entities\/Banner.php.html#59\">App\\Modules\\Marketing\\Banner\\Entities\\Banner::getImageDownloadLinkAttribute<\/a>"],[0,1,"<a href=\"Entities\/Banner.php.html#64\">App\\Modules\\Marketing\\Banner\\Entities\\Banner::getMainImageAttribute<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/BannerController.php.html#14\">App\\Modules\\Marketing\\Banner\\Http\\Controllers\\API\\V3\\Admin\\BannerController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/BannerController.php.html#46\">App\\Modules\\Marketing\\Banner\\Http\\Controllers\\API\\V3\\Admin\\BannerController::store<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/BannerController.php.html#53\">App\\Modules\\Marketing\\Banner\\Http\\Controllers\\API\\V3\\Admin\\BannerController::update<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/BannerController.php.html#60\">App\\Modules\\Marketing\\Banner\\Http\\Controllers\\API\\V3\\Admin\\BannerController::delete<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/BannerController.php.html#14\">App\\Modules\\Marketing\\Banner\\Http\\Controllers\\API\\V3\\Client\\BannerController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/BannerController.php.html#46\">App\\Modules\\Marketing\\Banner\\Http\\Controllers\\API\\V3\\Client\\BannerController::store<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/BannerController.php.html#53\">App\\Modules\\Marketing\\Banner\\Http\\Controllers\\API\\V3\\Client\\BannerController::update<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/BannerController.php.html#60\">App\\Modules\\Marketing\\Banner\\Http\\Controllers\\API\\V3\\Client\\BannerController::delete<\/a>"],[0,1,"<a href=\"Http\/Controllers\/BannerController.php.html#19\">App\\Modules\\Marketing\\Banner\\Http\\Controllers\\BannerController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/BannerController.php.html#25\">App\\Modules\\Marketing\\Banner\\Http\\Controllers\\BannerController::list<\/a>"],[0,1,"<a href=\"Http\/Controllers\/BannerController.php.html#32\">App\\Modules\\Marketing\\Banner\\Http\\Controllers\\BannerController::add<\/a>"],[0,2,"<a href=\"Http\/Controllers\/BannerController.php.html#37\">App\\Modules\\Marketing\\Banner\\Http\\Controllers\\BannerController::create<\/a>"],[0,1,"<a href=\"Http\/Controllers\/BannerController.php.html#56\">App\\Modules\\Marketing\\Banner\\Http\\Controllers\\BannerController::edit<\/a>"],[0,1,"<a href=\"Http\/Controllers\/BannerController.php.html#61\">App\\Modules\\Marketing\\Banner\\Http\\Controllers\\BannerController::update<\/a>"],[0,1,"<a href=\"Http\/Controllers\/BannerController.php.html#73\">App\\Modules\\Marketing\\Banner\\Http\\Controllers\\BannerController::delete<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/BannerStoreRequest.php.html#9\">App\\Modules\\Marketing\\Banner\\Http\\Requests\\V3\\Admin\\BannerStoreRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/BannerUpdateRequest.php.html#9\">App\\Modules\\Marketing\\Banner\\Http\\Requests\\V3\\Admin\\BannerUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/BannerStoreRequest.php.html#9\">App\\Modules\\Marketing\\Banner\\Http\\Requests\\V3\\Client\\BannerStoreRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/BannerUpdateRequest.php.html#9\">App\\Modules\\Marketing\\Banner\\Http\\Requests\\V3\\Client\\BannerUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/BannerTransformer.php.html#42\">App\\Modules\\Marketing\\Banner\\Http\\Transformers\\V3\\Admin\\BannerTransformer::includeMedia<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/BannerTransformer.php.html#58\">App\\Modules\\Marketing\\Banner\\Http\\Transformers\\V3\\Client\\BannerTransformer::includeMedia<\/a>"],[0,1,"<a href=\"Repositories\/BannerRepository.php.html#23\">App\\Modules\\Marketing\\Banner\\Repositories\\BannerRepository::model<\/a>"],[0,1,"<a href=\"Validators\/CreateBannerValidator.php.html#9\">App\\Modules\\Marketing\\Banner\\Validators\\CreateBannerValidator::rules<\/a>"],[0,1,"<a href=\"Validators\/UpdateBannerValidator.php.html#10\">App\\Modules\\Marketing\\Banner\\Validators\\UpdateBannerValidator::rules<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>

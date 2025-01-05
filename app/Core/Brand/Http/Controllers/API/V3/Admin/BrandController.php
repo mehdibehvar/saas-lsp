@@ -24,7 +24,7 @@ use App\Core\Brand\Http\Transformers\V3\Admin\BrandTransformer;
 use App\Core\Brand\Repositories\BrandContactInfoRepository;
 use App\Core\Brand\Repositories\BrandRepository;
 use App\Core\Brand\Services\BrandService;
-use App\Core\General\Contracts\Exceptions\BusinessException;
+use App\Exceptions\BusinessException;
 use App\Http\Controllers\BaseAdminAPIController;
 use Exception;
 use Illuminate\Http\JsonResponse;

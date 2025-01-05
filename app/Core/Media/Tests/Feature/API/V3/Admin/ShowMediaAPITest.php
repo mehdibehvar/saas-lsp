@@ -41,36 +41,6 @@ class ShowMediaAPITest extends APITestBase implements APITestInterface
         return $this;
     }
 
-    public function testInvalidInput(): self
-    {
-
-        return $this;
-    }
-
-    public function testAuthentication(): self
-    {
-
-        return $this;
-    }
-
-    public function testEdgeCases(): self
-    {
-
-        return $this;
-    }
-
-    public function testPerformance(): self
-    {
-
-        return $this;
-    }
-
-    public function testSecurity(): self
-    {
-
-        return $this;
-    }
-
     private function getRoute(string $uuid): string
     {
         return route('core.media.api.admin.v3.media.show', ['uuid' => $uuid]);

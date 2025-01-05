@@ -42,3 +42,6 @@ queue.pid
 /resources/assets/js/ziggy.js
 /config/client
 switcher-databases.php
+
+!/resources/views/phpunit-reports/*/*.min.css
+!/resources/views/phpunit-reports/*/*.min.js

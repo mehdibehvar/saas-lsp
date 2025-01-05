@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/app/Modules/Migration/DataMigrator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../../../_css/bootstrap.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/nv.d3.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/style.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../../../index.html">/var/www/app</a></li>
+         <li class="breadcrumb-item"><a href="../../index.html">Modules</a></li>
+         <li class="breadcrumb-item"><a href="../index.html">Migration</a></li>
+         <li class="breadcrumb-item"><a href="index.html">DataMigrator</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="AttachmentDataMigrator.php.html#14">App\Modules\Migration\DataMigrator\AttachmentDataMigrator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CRMDataMigrator.php.html#12">App\Modules\Migration\DataMigrator\CRMDataMigrator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ChapterEnrollmentDataMigrator.php.html#10">App\Modules\Migration\DataMigrator\ChapterEnrollmentDataMigrator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CommentDataMigrator.php.html#11">App\Modules\Migration\DataMigrator\CommentDataMigrator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CouponDataMigrator.php.html#13">App\Modules\Migration\DataMigrator\CouponDataMigrator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EnrollmentDataMigrator.php.html#14">App\Modules\Migration\DataMigrator\EnrollmentDataMigrator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FAQDataMigrator.php.html#15">App\Modules\Migration\DataMigrator\FAQDataMigrator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostsDataMigrator.php.html#13">App\Modules\Migration\DataMigrator\PostsDataMigrator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItemCommentDataMigrator.php.html#14">App\Modules\Migration\DataMigrator\ProductItemCommentDataMigrator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductsDataMigrator.php.html#18">App\Modules\Migration\DataMigrator\ProductsDataMigrator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SumProductItemAttachmentsDataMigrator.php.html#16">App\Modules\Migration\DataMigrator\SumProductItemAttachmentsDataMigrator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TermsDataMigrator.php.html#10">App\Modules\Migration\DataMigrator\TermsDataMigrator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TopicAndReplyDataMigrator.php.html#14">App\Modules\Migration\DataMigrator\TopicAndReplyDataMigrator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UpdateEnrollmentProgressPercent.php.html#13">App\Modules\Migration\DataMigrator\UpdateEnrollmentProgressPercent</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserDataMigrator.php.html#12">App\Modules\Migration\DataMigrator\UserDataMigrator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserItemsDataMigrator.php.html#11">App\Modules\Migration\DataMigrator\UserItemsDataMigrator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserRequestDataMigrator.php.html#10">App\Modules\Migration\DataMigrator\UserRequestDataMigrator</a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="ProductsDataMigrator.php.html#18">App\Modules\Migration\DataMigrator\ProductsDataMigrator</a></td><td class="text-right">992</td></tr>
+       <tr><td><a href="CRMDataMigrator.php.html#12">App\Modules\Migration\DataMigrator\CRMDataMigrator</a></td><td class="text-right">552</td></tr>
+       <tr><td><a href="PostsDataMigrator.php.html#13">App\Modules\Migration\DataMigrator\PostsDataMigrator</a></td><td class="text-right">272</td></tr>
+       <tr><td><a href="AttachmentDataMigrator.php.html#14">App\Modules\Migration\DataMigrator\AttachmentDataMigrator</a></td><td class="text-right">240</td></tr>
+       <tr><td><a href="TermsDataMigrator.php.html#10">App\Modules\Migration\DataMigrator\TermsDataMigrator</a></td><td class="text-right">210</td></tr>
+       <tr><td><a href="TopicAndReplyDataMigrator.php.html#14">App\Modules\Migration\DataMigrator\TopicAndReplyDataMigrator</a></td><td class="text-right">210</td></tr>
+       <tr><td><a href="EnrollmentDataMigrator.php.html#14">App\Modules\Migration\DataMigrator\EnrollmentDataMigrator</a></td><td class="text-right">156</td></tr>
+       <tr><td><a href="FAQDataMigrator.php.html#15">App\Modules\Migration\DataMigrator\FAQDataMigrator</a></td><td class="text-right">156</td></tr>
+       <tr><td><a href="SumProductItemAttachmentsDataMigrator.php.html#16">App\Modules\Migration\DataMigrator\SumProductItemAttachmentsDataMigrator</a></td><td class="text-right">132</td></tr>
+       <tr><td><a href="UserDataMigrator.php.html#12">App\Modules\Migration\DataMigrator\UserDataMigrator</a></td><td class="text-right">132</td></tr>
+       <tr><td><a href="CommentDataMigrator.php.html#11">App\Modules\Migration\DataMigrator\CommentDataMigrator</a></td><td class="text-right">72</td></tr>
+       <tr><td><a href="ProductItemCommentDataMigrator.php.html#14">App\Modules\Migration\DataMigrator\ProductItemCommentDataMigrator</a></td><td class="text-right">72</td></tr>
+       <tr><td><a href="UserItemsDataMigrator.php.html#11">App\Modules\Migration\DataMigrator\UserItemsDataMigrator</a></td><td class="text-right">72</td></tr>
+       <tr><td><a href="ChapterEnrollmentDataMigrator.php.html#10">App\Modules\Migration\DataMigrator\ChapterEnrollmentDataMigrator</a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="CouponDataMigrator.php.html#13">App\Modules\Migration\DataMigrator\CouponDataMigrator</a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="UserRequestDataMigrator.php.html#10">App\Modules\Migration\DataMigrator\UserRequestDataMigrator</a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="UpdateEnrollmentProgressPercent.php.html#13">App\Modules\Migration\DataMigrator\UpdateEnrollmentProgressPercent</a></td><td class="text-right">20</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="AttachmentDataMigrator.php.html#20"><abbr title="App\Modules\Migration\DataMigrator\AttachmentDataMigrator::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AttachmentDataMigrator.php.html#38"><abbr title="App\Modules\Migration\DataMigrator\AttachmentDataMigrator::startMigration">startMigration</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AttachmentDataMigrator.php.html#61"><abbr title="App\Modules\Migration\DataMigrator\AttachmentDataMigrator::mapOldAttachmentSchemaToNew">mapOldAttachmentSchemaToNew</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AttachmentDataMigrator.php.html#78"><abbr title="App\Modules\Migration\DataMigrator\AttachmentDataMigrator::mapOldAttachmentableSchemaToNew">mapOldAttachmentableSchemaToNew</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AttachmentDataMigrator.php.html#87"><abbr title="App\Modules\Migration\DataMigrator\AttachmentDataMigrator::persistAttachmentDataToNewSchema">persistAttachmentDataToNewSchema</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AttachmentDataMigrator.php.html#96"><abbr title="App\Modules\Migration\DataMigrator\AttachmentDataMigrator::persistAttachmentableDataToNewSchema">persistAttachmentableDataToNewSchema</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AttachmentDataMigrator.php.html#105"><abbr title="App\Modules\Migration\DataMigrator\AttachmentDataMigrator::convertStreamService">convertStreamService</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AttachmentDataMigrator.php.html#118"><abbr title="App\Modules\Migration\DataMigrator\AttachmentDataMigrator::convertAttachmentableType">convertAttachmentableType</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AttachmentDataMigrator.php.html#127"><abbr title="App\Modules\Migration\DataMigrator\AttachmentDataMigrator::convertAttachmentType">convertAttachmentType</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CRMDataMigrator.php.html#18"><abbr title="App\Modules\Migration\DataMigrator\CRMDataMigrator::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CRMDataMigrator.php.html#36"><abbr title="App\Modules\Migration\DataMigrator\CRMDataMigrator::startMigration">startMigration</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CRMDataMigrator.php.html#60"><abbr title="App\Modules\Migration\DataMigrator\CRMDataMigrator::mapOldTaskSchemaToNew">mapOldTaskSchemaToNew</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CRMDataMigrator.php.html#95"><abbr title="App\Modules\Migration\DataMigrator\CRMDataMigrator::mapOldActionsSchemaToNew">mapOldActionsSchemaToNew</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CRMDataMigrator.php.html#132"><abbr title="App\Modules\Migration\DataMigrator\CRMDataMigrator::persistTaskDataToNewSchema">persistTaskDataToNewSchema</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CRMDataMigrator.php.html#161"><abbr title="App\Modules\Migration\DataMigrator\CRMDataMigrator::persistActionDataToNewSchema">persistActionDataToNewSchema</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CRMDataMigrator.php.html#170"><abbr title="App\Modules\Migration\DataMigrator\CRMDataMigrator::convertWorkflowState">convertWorkflowState</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CRMDataMigrator.php.html#181"><abbr title="App\Modules\Migration\DataMigrator\CRMDataMigrator::convertWorkflowFinalStatus">convertWorkflowFinalStatus</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CRMDataMigrator.php.html#193"><abbr title="App\Modules\Migration\DataMigrator\CRMDataMigrator::convertPriority">convertPriority</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CRMDataMigrator.php.html#203"><abbr title="App\Modules\Migration\DataMigrator\CRMDataMigrator::convertPayload">convertPayload</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CRMDataMigrator.php.html#213"><abbr title="App\Modules\Migration\DataMigrator\CRMDataMigrator::convertActionChannelType">convertActionChannelType</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CRMDataMigrator.php.html#226"><abbr title="App\Modules\Migration\DataMigrator\CRMDataMigrator::convertWorkflowStateIdToPositionStatus">convertWorkflowStateIdToPositionStatus</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ChapterEnrollmentDataMigrator.php.html#16"><abbr title="App\Modules\Migration\DataMigrator\ChapterEnrollmentDataMigrator::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ChapterEnrollmentDataMigrator.php.html#33"><abbr title="App\Modules\Migration\DataMigrator\ChapterEnrollmentDataMigrator::startMigration">startMigration</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ChapterEnrollmentDataMigrator.php.html#46"><abbr title="App\Modules\Migration\DataMigrator\ChapterEnrollmentDataMigrator::mapOldSchemaToNew">mapOldSchemaToNew</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ChapterEnrollmentDataMigrator.php.html#57"><abbr title="App\Modules\Migration\DataMigrator\ChapterEnrollmentDataMigrator::persistDataToNewSchema">persistDataToNewSchema</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CommentDataMigrator.php.html#17"><abbr title="App\Modules\Migration\DataMigrator\CommentDataMigrator::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CommentDataMigrator.php.html#34"><abbr title="App\Modules\Migration\DataMigrator\CommentDataMigrator::startMigration">startMigration</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CommentDataMigrator.php.html#49"><abbr title="App\Modules\Migration\DataMigrator\CommentDataMigrator::mapOldSchemaToNew">mapOldSchemaToNew</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CommentDataMigrator.php.html#66"><abbr title="App\Modules\Migration\DataMigrator\CommentDataMigrator::persistDataToNewSchema">persistDataToNewSchema</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CommentDataMigrator.php.html#75"><abbr title="App\Modules\Migration\DataMigrator\CommentDataMigrator::convertWordpressCommentStatus">convertWordpressCommentStatus</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CouponDataMigrator.php.html#19"><abbr title="App\Modules\Migration\DataMigrator\CouponDataMigrator::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CouponDataMigrator.php.html#36"><abbr title="App\Modules\Migration\DataMigrator\CouponDataMigrator::startMigration">startMigration</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CouponDataMigrator.php.html#49"><abbr title="App\Modules\Migration\DataMigrator\CouponDataMigrator::mapOldCouponSchemaToNew">mapOldCouponSchemaToNew</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CouponDataMigrator.php.html#72"><abbr title="App\Modules\Migration\DataMigrator\CouponDataMigrator::persistCouponDataToNewSchema">persistCouponDataToNewSchema</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EnrollmentDataMigrator.php.html#20"><abbr title="App\Modules\Migration\DataMigrator\EnrollmentDataMigrator::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EnrollmentDataMigrator.php.html#37"><abbr title="App\Modules\Migration\DataMigrator\EnrollmentDataMigrator::startMigration">startMigration</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EnrollmentDataMigrator.php.html#50"><abbr title="App\Modules\Migration\DataMigrator\EnrollmentDataMigrator::mapOldSchemaToNew">mapOldSchemaToNew</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EnrollmentDataMigrator.php.html#77"><abbr title="App\Modules\Migration\DataMigrator\EnrollmentDataMigrator::persistDataToNewSchema">persistDataToNewSchema</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EnrollmentDataMigrator.php.html#104"><abbr title="App\Modules\Migration\DataMigrator\EnrollmentDataMigrator::convertOldType">convertOldType</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="EnrollmentDataMigrator.php.html#109"><abbr title="App\Modules\Migration\DataMigrator\EnrollmentDataMigrator::calculateProgressPercent">calculateProgressPercent</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FAQDataMigrator.php.html#21"><abbr title="App\Modules\Migration\DataMigrator\FAQDataMigrator::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FAQDataMigrator.php.html#38"><abbr title="App\Modules\Migration\DataMigrator\FAQDataMigrator::startMigration">startMigration</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FAQDataMigrator.php.html#51"><abbr title="App\Modules\Migration\DataMigrator\FAQDataMigrator::mapOldSchemaToNewOKBTopic">mapOldSchemaToNewOKBTopic</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FAQDataMigrator.php.html#76"><abbr title="App\Modules\Migration\DataMigrator\FAQDataMigrator::persistDataToNewSchema">persistDataToNewSchema</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FAQDataMigrator.php.html#85"><abbr title="App\Modules\Migration\DataMigrator\FAQDataMigrator::getFAQSuperTypeId">getFAQSuperTypeId</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FAQDataMigrator.php.html#108"><abbr title="App\Modules\Migration\DataMigrator\FAQDataMigrator::mapOldPostTypeToEntityType">mapOldPostTypeToEntityType</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="FAQDataMigrator.php.html#117"><abbr title="App\Modules\Migration\DataMigrator\FAQDataMigrator::mapPageIdToEntityId">mapPageIdToEntityId</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostsDataMigrator.php.html#19"><abbr title="App\Modules\Migration\DataMigrator\PostsDataMigrator::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostsDataMigrator.php.html#36"><abbr title="App\Modules\Migration\DataMigrator\PostsDataMigrator::startMigration">startMigration</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostsDataMigrator.php.html#53"><abbr title="App\Modules\Migration\DataMigrator\PostsDataMigrator::mapOldSchemaToNew">mapOldSchemaToNew</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostsDataMigrator.php.html#76"><abbr title="App\Modules\Migration\DataMigrator\PostsDataMigrator::insertTermsForPost">insertTermsForPost</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostsDataMigrator.php.html#113"><abbr title="App\Modules\Migration\DataMigrator\PostsDataMigrator::persistDataToNewSchema">persistDataToNewSchema</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostsDataMigrator.php.html#122"><abbr title="App\Modules\Migration\DataMigrator\PostsDataMigrator::convertWordpressStatusToCmsStatus">convertWordpressStatusToCmsStatus</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostsDataMigrator.php.html#132"><abbr title="App\Modules\Migration\DataMigrator\PostsDataMigrator::getThumbnail">getThumbnail</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="PostsDataMigrator.php.html#159"><abbr title="App\Modules\Migration\DataMigrator\PostsDataMigrator::getViewsFromPostMeta">getViewsFromPostMeta</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItemCommentDataMigrator.php.html#20"><abbr title="App\Modules\Migration\DataMigrator\ProductItemCommentDataMigrator::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItemCommentDataMigrator.php.html#39"><abbr title="App\Modules\Migration\DataMigrator\ProductItemCommentDataMigrator::startMigration">startMigration</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItemCommentDataMigrator.php.html#54"><abbr title="App\Modules\Migration\DataMigrator\ProductItemCommentDataMigrator::mapOldSchemaToNew">mapOldSchemaToNew</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItemCommentDataMigrator.php.html#74"><abbr title="App\Modules\Migration\DataMigrator\ProductItemCommentDataMigrator::persistDataToNewSchema">persistDataToNewSchema</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItemCommentDataMigrator.php.html#83"><abbr title="App\Modules\Migration\DataMigrator\ProductItemCommentDataMigrator::addAvgReviewToProducts">addAvgReviewToProducts</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductItemCommentDataMigrator.php.html#97"><abbr title="App\Modules\Migration\DataMigrator\ProductItemCommentDataMigrator::convertWordpressCommentStatus">convertWordpressCommentStatus</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductsDataMigrator.php.html#24"><abbr title="App\Modules\Migration\DataMigrator\ProductsDataMigrator::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductsDataMigrator.php.html#43"><abbr title="App\Modules\Migration\DataMigrator\ProductsDataMigrator::startMigration">startMigration</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductsDataMigrator.php.html#76"><abbr title="App\Modules\Migration\DataMigrator\ProductsDataMigrator::mapOldProductSchemaToNew">mapOldProductSchemaToNew</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductsDataMigrator.php.html#118"><abbr title="App\Modules\Migration\DataMigrator\ProductsDataMigrator::mapOldProductItemSchemaToNew">mapOldProductItemSchemaToNew</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductsDataMigrator.php.html#139"><abbr title="App\Modules\Migration\DataMigrator\ProductsDataMigrator::mapOldMentorSchemaToNew">mapOldMentorSchemaToNew</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductsDataMigrator.php.html#151"><abbr title="App\Modules\Migration\DataMigrator\ProductsDataMigrator::persistProductDataToNewSchema">persistProductDataToNewSchema</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductsDataMigrator.php.html#160"><abbr title="App\Modules\Migration\DataMigrator\ProductsDataMigrator::persistProductItemDataToNewSchema">persistProductItemDataToNewSchema</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductsDataMigrator.php.html#169"><abbr title="App\Modules\Migration\DataMigrator\ProductsDataMigrator::persistMentorToFaculty">persistMentorToFaculty</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductsDataMigrator.php.html#199"><abbr title="App\Modules\Migration\DataMigrator\ProductsDataMigrator::persistTeachersToFaculty">persistTeachersToFaculty</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductsDataMigrator.php.html#225"><abbr title="App\Modules\Migration\DataMigrator\ProductsDataMigrator::convertWordpressProductStatus">convertWordpressProductStatus</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductsDataMigrator.php.html#235"><abbr title="App\Modules\Migration\DataMigrator\ProductsDataMigrator::convertOldProductTypeToNewOne">convertOldProductTypeToNewOne</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductsDataMigrator.php.html#246"><abbr title="App\Modules\Migration\DataMigrator\ProductsDataMigrator::convertOldMentorLevelToNewOne">convertOldMentorLevelToNewOne</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductsDataMigrator.php.html#255"><abbr title="App\Modules\Migration\DataMigrator\ProductsDataMigrator::getSupperTypeIdForProduct">getSupperTypeIdForProduct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductsDataMigrator.php.html#359"><abbr title="App\Modules\Migration\DataMigrator\ProductsDataMigrator::initSuperTypes">initSuperTypes</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ProductsDataMigrator.php.html#393"><abbr title="App\Modules\Migration\DataMigrator\ProductsDataMigrator::getMentorsOfProduct">getMentorsOfProduct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SumProductItemAttachmentsDataMigrator.php.html#22"><abbr title="App\Modules\Migration\DataMigrator\SumProductItemAttachmentsDataMigrator::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SumProductItemAttachmentsDataMigrator.php.html#40"><abbr title="App\Modules\Migration\DataMigrator\SumProductItemAttachmentsDataMigrator::startMigration">startMigration</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SumProductItemAttachmentsDataMigrator.php.html#52"><abbr title="App\Modules\Migration\DataMigrator\SumProductItemAttachmentsDataMigrator::sumAttachmentsDuration">sumAttachmentsDuration</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="SumProductItemAttachmentsDataMigrator.php.html#104"><abbr title="App\Modules\Migration\DataMigrator\SumProductItemAttachmentsDataMigrator::sumProductAttachmentDuration">sumProductAttachmentDuration</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TermsDataMigrator.php.html#16"><abbr title="App\Modules\Migration\DataMigrator\TermsDataMigrator::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TermsDataMigrator.php.html#33"><abbr title="App\Modules\Migration\DataMigrator\TermsDataMigrator::startMigration">startMigration</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TermsDataMigrator.php.html#59"><abbr title="App\Modules\Migration\DataMigrator\TermsDataMigrator::mapOldSchemaToNew">mapOldSchemaToNew</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TermsDataMigrator.php.html#74"><abbr title="App\Modules\Migration\DataMigrator\TermsDataMigrator::persistDataToNewSchema">persistDataToNewSchema</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TermsDataMigrator.php.html#83"><abbr title="App\Modules\Migration\DataMigrator\TermsDataMigrator::convertWordpressTermType">convertWordpressTermType</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TermsDataMigrator.php.html#91"><abbr title="App\Modules\Migration\DataMigrator\TermsDataMigrator::convertDescriptionToRelatedKeywords">convertDescriptionToRelatedKeywords</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TopicAndReplyDataMigrator.php.html#20"><abbr title="App\Modules\Migration\DataMigrator\TopicAndReplyDataMigrator::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TopicAndReplyDataMigrator.php.html#39"><abbr title="App\Modules\Migration\DataMigrator\TopicAndReplyDataMigrator::startMigration">startMigration</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TopicAndReplyDataMigrator.php.html#62"><abbr title="App\Modules\Migration\DataMigrator\TopicAndReplyDataMigrator::mapOldTopicSchemaToNew">mapOldTopicSchemaToNew</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TopicAndReplyDataMigrator.php.html#98"><abbr title="App\Modules\Migration\DataMigrator\TopicAndReplyDataMigrator::mapOldRepliesSchemaToNew">mapOldRepliesSchemaToNew</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TopicAndReplyDataMigrator.php.html#114"><abbr title="App\Modules\Migration\DataMigrator\TopicAndReplyDataMigrator::persistTopicDataToNewSchema">persistTopicDataToNewSchema</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TopicAndReplyDataMigrator.php.html#124"><abbr title="App\Modules\Migration\DataMigrator\TopicAndReplyDataMigrator::persistRepliesDataToNewSchema">persistRepliesDataToNewSchema</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TopicAndReplyDataMigrator.php.html#133"><abbr title="App\Modules\Migration\DataMigrator\TopicAndReplyDataMigrator::initCommunities">initCommunities</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TopicAndReplyDataMigrator.php.html#413"><abbr title="App\Modules\Migration\DataMigrator\TopicAndReplyDataMigrator::convertTopicStatus">convertTopicStatus</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TopicAndReplyDataMigrator.php.html#424"><abbr title="App\Modules\Migration\DataMigrator\TopicAndReplyDataMigrator::getCommunityIdForProduct">getCommunityIdForProduct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="TopicAndReplyDataMigrator.php.html#577"><abbr title="App\Modules\Migration\DataMigrator\TopicAndReplyDataMigrator::sluggableCustomSlugMethod">sluggableCustomSlugMethod</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UpdateEnrollmentProgressPercent.php.html#20"><abbr title="App\Modules\Migration\DataMigrator\UpdateEnrollmentProgressPercent::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UpdateEnrollmentProgressPercent.php.html#37"><abbr title="App\Modules\Migration\DataMigrator\UpdateEnrollmentProgressPercent::startMigration">startMigration</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UpdateEnrollmentProgressPercent.php.html#50"><abbr title="App\Modules\Migration\DataMigrator\UpdateEnrollmentProgressPercent::updateEnrollmentProgressPercent">updateEnrollmentProgressPercent</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserDataMigrator.php.html#18"><abbr title="App\Modules\Migration\DataMigrator\UserDataMigrator::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserDataMigrator.php.html#23"><abbr title="App\Modules\Migration\DataMigrator\UserDataMigrator::migrateUsers">migrateUsers</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserDataMigrator.php.html#40"><abbr title="App\Modules\Migration\DataMigrator\UserDataMigrator::startMigration">startMigration</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserDataMigrator.php.html#55"><abbr title="App\Modules\Migration\DataMigrator\UserDataMigrator::mapOldSchemaToNew">mapOldSchemaToNew</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserDataMigrator.php.html#69"><abbr title="App\Modules\Migration\DataMigrator\UserDataMigrator::persistDataToNewSchema">persistDataToNewSchema</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserItemsDataMigrator.php.html#18"><abbr title="App\Modules\Migration\DataMigrator\UserItemsDataMigrator::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserItemsDataMigrator.php.html#34"><abbr title="App\Modules\Migration\DataMigrator\UserItemsDataMigrator::startMigration">startMigration</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserItemsDataMigrator.php.html#47"><abbr title="App\Modules\Migration\DataMigrator\UserItemsDataMigrator::mapOldUserItemSchemaToNew">mapOldUserItemSchemaToNew</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserItemsDataMigrator.php.html#64"><abbr title="App\Modules\Migration\DataMigrator\UserItemsDataMigrator::persistUserItemDataToNewSchema">persistUserItemDataToNewSchema</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserItemsDataMigrator.php.html#73"><abbr title="App\Modules\Migration\DataMigrator\UserItemsDataMigrator::updateEnrollmentProgress">updateEnrollmentProgress</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserRequestDataMigrator.php.html#16"><abbr title="App\Modules\Migration\DataMigrator\UserRequestDataMigrator::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserRequestDataMigrator.php.html#33"><abbr title="App\Modules\Migration\DataMigrator\UserRequestDataMigrator::startMigration">startMigration</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserRequestDataMigrator.php.html#46"><abbr title="App\Modules\Migration\DataMigrator\UserRequestDataMigrator::mapOldSchemaToNew">mapOldSchemaToNew</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="UserRequestDataMigrator.php.html#67"><abbr title="App\Modules\Migration\DataMigrator\UserRequestDataMigrator::persistDataToNewSchema">persistDataToNewSchema</abbr></a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="SumProductItemAttachmentsDataMigrator.php.html#52"><abbr title="App\Modules\Migration\DataMigrator\SumProductItemAttachmentsDataMigrator::sumAttachmentsDuration">sumAttachmentsDuration</abbr></a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="UserDataMigrator.php.html#69"><abbr title="App\Modules\Migration\DataMigrator\UserDataMigrator::persistDataToNewSchema">persistDataToNewSchema</abbr></a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="CRMDataMigrator.php.html#132"><abbr title="App\Modules\Migration\DataMigrator\CRMDataMigrator::persistTaskDataToNewSchema">persistTaskDataToNewSchema</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="ProductsDataMigrator.php.html#199"><abbr title="App\Modules\Migration\DataMigrator\ProductsDataMigrator::persistTeachersToFaculty">persistTeachersToFaculty</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="EnrollmentDataMigrator.php.html#109"><abbr title="App\Modules\Migration\DataMigrator\EnrollmentDataMigrator::calculateProgressPercent">calculateProgressPercent</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="PostsDataMigrator.php.html#76"><abbr title="App\Modules\Migration\DataMigrator\PostsDataMigrator::insertTermsForPost">insertTermsForPost</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="PostsDataMigrator.php.html#132"><abbr title="App\Modules\Migration\DataMigrator\PostsDataMigrator::getThumbnail">getThumbnail</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="ProductsDataMigrator.php.html#43"><abbr title="App\Modules\Migration\DataMigrator\ProductsDataMigrator::startMigration">startMigration</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="ProductsDataMigrator.php.html#76"><abbr title="App\Modules\Migration\DataMigrator\ProductsDataMigrator::mapOldProductSchemaToNew">mapOldProductSchemaToNew</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="ProductsDataMigrator.php.html#169"><abbr title="App\Modules\Migration\DataMigrator\ProductsDataMigrator::persistMentorToFaculty">persistMentorToFaculty</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="TermsDataMigrator.php.html#59"><abbr title="App\Modules\Migration\DataMigrator\TermsDataMigrator::mapOldSchemaToNew">mapOldSchemaToNew</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="AttachmentDataMigrator.php.html#38"><abbr title="App\Modules\Migration\DataMigrator\AttachmentDataMigrator::startMigration">startMigration</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="AttachmentDataMigrator.php.html#105"><abbr title="App\Modules\Migration\DataMigrator\AttachmentDataMigrator::convertStreamService">convertStreamService</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="CRMDataMigrator.php.html#36"><abbr title="App\Modules\Migration\DataMigrator\CRMDataMigrator::startMigration">startMigration</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="CRMDataMigrator.php.html#60"><abbr title="App\Modules\Migration\DataMigrator\CRMDataMigrator::mapOldTaskSchemaToNew">mapOldTaskSchemaToNew</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="CRMDataMigrator.php.html#95"><abbr title="App\Modules\Migration\DataMigrator\CRMDataMigrator::mapOldActionsSchemaToNew">mapOldActionsSchemaToNew</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="EnrollmentDataMigrator.php.html#77"><abbr title="App\Modules\Migration\DataMigrator\EnrollmentDataMigrator::persistDataToNewSchema">persistDataToNewSchema</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="TermsDataMigrator.php.html#33"><abbr title="App\Modules\Migration\DataMigrator\TermsDataMigrator::startMigration">startMigration</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="TermsDataMigrator.php.html#91"><abbr title="App\Modules\Migration\DataMigrator\TermsDataMigrator::convertDescriptionToRelatedKeywords">convertDescriptionToRelatedKeywords</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="TopicAndReplyDataMigrator.php.html#39"><abbr title="App\Modules\Migration\DataMigrator\TopicAndReplyDataMigrator::startMigration">startMigration</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="AttachmentDataMigrator.php.html#87"><abbr title="App\Modules\Migration\DataMigrator\AttachmentDataMigrator::persistAttachmentDataToNewSchema">persistAttachmentDataToNewSchema</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="AttachmentDataMigrator.php.html#96"><abbr title="App\Modules\Migration\DataMigrator\AttachmentDataMigrator::persistAttachmentableDataToNewSchema">persistAttachmentableDataToNewSchema</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="CRMDataMigrator.php.html#161"><abbr title="App\Modules\Migration\DataMigrator\CRMDataMigrator::persistActionDataToNewSchema">persistActionDataToNewSchema</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="ChapterEnrollmentDataMigrator.php.html#33"><abbr title="App\Modules\Migration\DataMigrator\ChapterEnrollmentDataMigrator::startMigration">startMigration</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="ChapterEnrollmentDataMigrator.php.html#57"><abbr title="App\Modules\Migration\DataMigrator\ChapterEnrollmentDataMigrator::persistDataToNewSchema">persistDataToNewSchema</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="CommentDataMigrator.php.html#34"><abbr title="App\Modules\Migration\DataMigrator\CommentDataMigrator::startMigration">startMigration</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="CommentDataMigrator.php.html#49"><abbr title="App\Modules\Migration\DataMigrator\CommentDataMigrator::mapOldSchemaToNew">mapOldSchemaToNew</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="CommentDataMigrator.php.html#66"><abbr title="App\Modules\Migration\DataMigrator\CommentDataMigrator::persistDataToNewSchema">persistDataToNewSchema</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="CouponDataMigrator.php.html#36"><abbr title="App\Modules\Migration\DataMigrator\CouponDataMigrator::startMigration">startMigration</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="CouponDataMigrator.php.html#72"><abbr title="App\Modules\Migration\DataMigrator\CouponDataMigrator::persistCouponDataToNewSchema">persistCouponDataToNewSchema</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="EnrollmentDataMigrator.php.html#37"><abbr title="App\Modules\Migration\DataMigrator\EnrollmentDataMigrator::startMigration">startMigration</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="FAQDataMigrator.php.html#38"><abbr title="App\Modules\Migration\DataMigrator\FAQDataMigrator::startMigration">startMigration</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="FAQDataMigrator.php.html#51"><abbr title="App\Modules\Migration\DataMigrator\FAQDataMigrator::mapOldSchemaToNewOKBTopic">mapOldSchemaToNewOKBTopic</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="FAQDataMigrator.php.html#76"><abbr title="App\Modules\Migration\DataMigrator\FAQDataMigrator::persistDataToNewSchema">persistDataToNewSchema</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="FAQDataMigrator.php.html#85"><abbr title="App\Modules\Migration\DataMigrator\FAQDataMigrator::getFAQSuperTypeId">getFAQSuperTypeId</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="FAQDataMigrator.php.html#117"><abbr title="App\Modules\Migration\DataMigrator\FAQDataMigrator::mapPageIdToEntityId">mapPageIdToEntityId</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="PostsDataMigrator.php.html#36"><abbr title="App\Modules\Migration\DataMigrator\PostsDataMigrator::startMigration">startMigration</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="PostsDataMigrator.php.html#113"><abbr title="App\Modules\Migration\DataMigrator\PostsDataMigrator::persistDataToNewSchema">persistDataToNewSchema</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="ProductItemCommentDataMigrator.php.html#39"><abbr title="App\Modules\Migration\DataMigrator\ProductItemCommentDataMigrator::startMigration">startMigration</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="ProductItemCommentDataMigrator.php.html#74"><abbr title="App\Modules\Migration\DataMigrator\ProductItemCommentDataMigrator::persistDataToNewSchema">persistDataToNewSchema</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="ProductsDataMigrator.php.html#139"><abbr title="App\Modules\Migration\DataMigrator\ProductsDataMigrator::mapOldMentorSchemaToNew">mapOldMentorSchemaToNew</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="ProductsDataMigrator.php.html#151"><abbr title="App\Modules\Migration\DataMigrator\ProductsDataMigrator::persistProductDataToNewSchema">persistProductDataToNewSchema</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="ProductsDataMigrator.php.html#160"><abbr title="App\Modules\Migration\DataMigrator\ProductsDataMigrator::persistProductItemDataToNewSchema">persistProductItemDataToNewSchema</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="SumProductItemAttachmentsDataMigrator.php.html#40"><abbr title="App\Modules\Migration\DataMigrator\SumProductItemAttachmentsDataMigrator::startMigration">startMigration</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="SumProductItemAttachmentsDataMigrator.php.html#104"><abbr title="App\Modules\Migration\DataMigrator\SumProductItemAttachmentsDataMigrator::sumProductAttachmentDuration">sumProductAttachmentDuration</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="TermsDataMigrator.php.html#74"><abbr title="App\Modules\Migration\DataMigrator\TermsDataMigrator::persistDataToNewSchema">persistDataToNewSchema</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="TopicAndReplyDataMigrator.php.html#114"><abbr title="App\Modules\Migration\DataMigrator\TopicAndReplyDataMigrator::persistTopicDataToNewSchema">persistTopicDataToNewSchema</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="TopicAndReplyDataMigrator.php.html#124"><abbr title="App\Modules\Migration\DataMigrator\TopicAndReplyDataMigrator::persistRepliesDataToNewSchema">persistRepliesDataToNewSchema</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="UpdateEnrollmentProgressPercent.php.html#37"><abbr title="App\Modules\Migration\DataMigrator\UpdateEnrollmentProgressPercent::startMigration">startMigration</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="UserDataMigrator.php.html#40"><abbr title="App\Modules\Migration\DataMigrator\UserDataMigrator::startMigration">startMigration</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="UserItemsDataMigrator.php.html#34"><abbr title="App\Modules\Migration\DataMigrator\UserItemsDataMigrator::startMigration">startMigration</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="UserItemsDataMigrator.php.html#64"><abbr title="App\Modules\Migration\DataMigrator\UserItemsDataMigrator::persistUserItemDataToNewSchema">persistUserItemDataToNewSchema</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="UserItemsDataMigrator.php.html#73"><abbr title="App\Modules\Migration\DataMigrator\UserItemsDataMigrator::updateEnrollmentProgress">updateEnrollmentProgress</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="UserRequestDataMigrator.php.html#33"><abbr title="App\Modules\Migration\DataMigrator\UserRequestDataMigrator::startMigration">startMigration</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="UserRequestDataMigrator.php.html#67"><abbr title="App\Modules\Migration\DataMigrator\UserRequestDataMigrator::persistDataToNewSchema">persistDataToNewSchema</abbr></a></td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 9.2.32</a> using <a href="https://secure.php.net/" target="_top">PHP 8.1.31</a> and <a href="https://phpunit.de/">PHPUnit 9.6.22</a> at Thu Jan 2 18:35:57 +0330 2025.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../../../_js/jquery.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../_js/d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../_js/nv.d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([17,0,0,0,0,0,0,0,0,0,0,0], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([113,0,0,0,0,0,0,0,0,0,0,0], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[0,15,"<a href=\"AttachmentDataMigrator.php.html#14\">App\\Modules\\Migration\\DataMigrator\\AttachmentDataMigrator<\/a>"],[0,23,"<a href=\"CRMDataMigrator.php.html#12\">App\\Modules\\Migration\\DataMigrator\\CRMDataMigrator<\/a>"],[0,6,"<a href=\"ChapterEnrollmentDataMigrator.php.html#10\">App\\Modules\\Migration\\DataMigrator\\ChapterEnrollmentDataMigrator<\/a>"],[0,8,"<a href=\"CommentDataMigrator.php.html#11\">App\\Modules\\Migration\\DataMigrator\\CommentDataMigrator<\/a>"],[0,6,"<a href=\"CouponDataMigrator.php.html#13\">App\\Modules\\Migration\\DataMigrator\\CouponDataMigrator<\/a>"],[0,12,"<a href=\"EnrollmentDataMigrator.php.html#14\">App\\Modules\\Migration\\DataMigrator\\EnrollmentDataMigrator<\/a>"],[0,12,"<a href=\"FAQDataMigrator.php.html#15\">App\\Modules\\Migration\\DataMigrator\\FAQDataMigrator<\/a>"],[0,16,"<a href=\"PostsDataMigrator.php.html#13\">App\\Modules\\Migration\\DataMigrator\\PostsDataMigrator<\/a>"],[0,8,"<a href=\"ProductItemCommentDataMigrator.php.html#14\">App\\Modules\\Migration\\DataMigrator\\ProductItemCommentDataMigrator<\/a>"],[0,31,"<a href=\"ProductsDataMigrator.php.html#18\">App\\Modules\\Migration\\DataMigrator\\ProductsDataMigrator<\/a>"],[0,11,"<a href=\"SumProductItemAttachmentsDataMigrator.php.html#16\">App\\Modules\\Migration\\DataMigrator\\SumProductItemAttachmentsDataMigrator<\/a>"],[0,14,"<a href=\"TermsDataMigrator.php.html#10\">App\\Modules\\Migration\\DataMigrator\\TermsDataMigrator<\/a>"],[0,14,"<a href=\"TopicAndReplyDataMigrator.php.html#14\">App\\Modules\\Migration\\DataMigrator\\TopicAndReplyDataMigrator<\/a>"],[0,4,"<a href=\"UpdateEnrollmentProgressPercent.php.html#13\">App\\Modules\\Migration\\DataMigrator\\UpdateEnrollmentProgressPercent<\/a>"],[0,11,"<a href=\"UserDataMigrator.php.html#12\">App\\Modules\\Migration\\DataMigrator\\UserDataMigrator<\/a>"],[0,8,"<a href=\"UserItemsDataMigrator.php.html#11\">App\\Modules\\Migration\\DataMigrator\\UserItemsDataMigrator<\/a>"],[0,6,"<a href=\"UserRequestDataMigrator.php.html#10\">App\\Modules\\Migration\\DataMigrator\\UserRequestDataMigrator<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[0,1,"<a href=\"AttachmentDataMigrator.php.html#20\">App\\Modules\\Migration\\DataMigrator\\AttachmentDataMigrator::handle<\/a>"],[0,3,"<a href=\"AttachmentDataMigrator.php.html#38\">App\\Modules\\Migration\\DataMigrator\\AttachmentDataMigrator::startMigration<\/a>"],[0,1,"<a href=\"AttachmentDataMigrator.php.html#61\">App\\Modules\\Migration\\DataMigrator\\AttachmentDataMigrator::mapOldAttachmentSchemaToNew<\/a>"],[0,1,"<a href=\"AttachmentDataMigrator.php.html#78\">App\\Modules\\Migration\\DataMigrator\\AttachmentDataMigrator::mapOldAttachmentableSchemaToNew<\/a>"],[0,2,"<a href=\"AttachmentDataMigrator.php.html#87\">App\\Modules\\Migration\\DataMigrator\\AttachmentDataMigrator::persistAttachmentDataToNewSchema<\/a>"],[0,2,"<a href=\"AttachmentDataMigrator.php.html#96\">App\\Modules\\Migration\\DataMigrator\\AttachmentDataMigrator::persistAttachmentableDataToNewSchema<\/a>"],[0,3,"<a href=\"AttachmentDataMigrator.php.html#105\">App\\Modules\\Migration\\DataMigrator\\AttachmentDataMigrator::convertStreamService<\/a>"],[0,1,"<a href=\"AttachmentDataMigrator.php.html#118\">App\\Modules\\Migration\\DataMigrator\\AttachmentDataMigrator::convertAttachmentableType<\/a>"],[0,1,"<a href=\"AttachmentDataMigrator.php.html#127\">App\\Modules\\Migration\\DataMigrator\\AttachmentDataMigrator::convertAttachmentType<\/a>"],[0,1,"<a href=\"CRMDataMigrator.php.html#18\">App\\Modules\\Migration\\DataMigrator\\CRMDataMigrator::handle<\/a>"],[0,3,"<a href=\"CRMDataMigrator.php.html#36\">App\\Modules\\Migration\\DataMigrator\\CRMDataMigrator::startMigration<\/a>"],[0,3,"<a href=\"CRMDataMigrator.php.html#60\">App\\Modules\\Migration\\DataMigrator\\CRMDataMigrator::mapOldTaskSchemaToNew<\/a>"],[0,3,"<a href=\"CRMDataMigrator.php.html#95\">App\\Modules\\Migration\\DataMigrator\\CRMDataMigrator::mapOldActionsSchemaToNew<\/a>"],[0,5,"<a href=\"CRMDataMigrator.php.html#132\">App\\Modules\\Migration\\DataMigrator\\CRMDataMigrator::persistTaskDataToNewSchema<\/a>"],[0,2,"<a href=\"CRMDataMigrator.php.html#161\">App\\Modules\\Migration\\DataMigrator\\CRMDataMigrator::persistActionDataToNewSchema<\/a>"],[0,1,"<a href=\"CRMDataMigrator.php.html#170\">App\\Modules\\Migration\\DataMigrator\\CRMDataMigrator::convertWorkflowState<\/a>"],[0,1,"<a href=\"CRMDataMigrator.php.html#181\">App\\Modules\\Migration\\DataMigrator\\CRMDataMigrator::convertWorkflowFinalStatus<\/a>"],[0,1,"<a href=\"CRMDataMigrator.php.html#193\">App\\Modules\\Migration\\DataMigrator\\CRMDataMigrator::convertPriority<\/a>"],[0,1,"<a href=\"CRMDataMigrator.php.html#203\">App\\Modules\\Migration\\DataMigrator\\CRMDataMigrator::convertPayload<\/a>"],[0,1,"<a href=\"CRMDataMigrator.php.html#213\">App\\Modules\\Migration\\DataMigrator\\CRMDataMigrator::convertActionChannelType<\/a>"],[0,1,"<a href=\"CRMDataMigrator.php.html#226\">App\\Modules\\Migration\\DataMigrator\\CRMDataMigrator::convertWorkflowStateIdToPositionStatus<\/a>"],[0,1,"<a href=\"ChapterEnrollmentDataMigrator.php.html#16\">App\\Modules\\Migration\\DataMigrator\\ChapterEnrollmentDataMigrator::handle<\/a>"],[0,2,"<a href=\"ChapterEnrollmentDataMigrator.php.html#33\">App\\Modules\\Migration\\DataMigrator\\ChapterEnrollmentDataMigrator::startMigration<\/a>"],[0,1,"<a href=\"ChapterEnrollmentDataMigrator.php.html#46\">App\\Modules\\Migration\\DataMigrator\\ChapterEnrollmentDataMigrator::mapOldSchemaToNew<\/a>"],[0,2,"<a href=\"ChapterEnrollmentDataMigrator.php.html#57\">App\\Modules\\Migration\\DataMigrator\\ChapterEnrollmentDataMigrator::persistDataToNewSchema<\/a>"],[0,1,"<a href=\"CommentDataMigrator.php.html#17\">App\\Modules\\Migration\\DataMigrator\\CommentDataMigrator::handle<\/a>"],[0,2,"<a href=\"CommentDataMigrator.php.html#34\">App\\Modules\\Migration\\DataMigrator\\CommentDataMigrator::startMigration<\/a>"],[0,2,"<a href=\"CommentDataMigrator.php.html#49\">App\\Modules\\Migration\\DataMigrator\\CommentDataMigrator::mapOldSchemaToNew<\/a>"],[0,2,"<a href=\"CommentDataMigrator.php.html#66\">App\\Modules\\Migration\\DataMigrator\\CommentDataMigrator::persistDataToNewSchema<\/a>"],[0,1,"<a href=\"CommentDataMigrator.php.html#75\">App\\Modules\\Migration\\DataMigrator\\CommentDataMigrator::convertWordpressCommentStatus<\/a>"],[0,1,"<a href=\"CouponDataMigrator.php.html#19\">App\\Modules\\Migration\\DataMigrator\\CouponDataMigrator::handle<\/a>"],[0,2,"<a href=\"CouponDataMigrator.php.html#36\">App\\Modules\\Migration\\DataMigrator\\CouponDataMigrator::startMigration<\/a>"],[0,1,"<a href=\"CouponDataMigrator.php.html#49\">App\\Modules\\Migration\\DataMigrator\\CouponDataMigrator::mapOldCouponSchemaToNew<\/a>"],[0,2,"<a href=\"CouponDataMigrator.php.html#72\">App\\Modules\\Migration\\DataMigrator\\CouponDataMigrator::persistCouponDataToNewSchema<\/a>"],[0,1,"<a href=\"EnrollmentDataMigrator.php.html#20\">App\\Modules\\Migration\\DataMigrator\\EnrollmentDataMigrator::handle<\/a>"],[0,2,"<a href=\"EnrollmentDataMigrator.php.html#37\">App\\Modules\\Migration\\DataMigrator\\EnrollmentDataMigrator::startMigration<\/a>"],[0,1,"<a href=\"EnrollmentDataMigrator.php.html#50\">App\\Modules\\Migration\\DataMigrator\\EnrollmentDataMigrator::mapOldSchemaToNew<\/a>"],[0,3,"<a href=\"EnrollmentDataMigrator.php.html#77\">App\\Modules\\Migration\\DataMigrator\\EnrollmentDataMigrator::persistDataToNewSchema<\/a>"],[0,1,"<a href=\"EnrollmentDataMigrator.php.html#104\">App\\Modules\\Migration\\DataMigrator\\EnrollmentDataMigrator::convertOldType<\/a>"],[0,4,"<a href=\"EnrollmentDataMigrator.php.html#109\">App\\Modules\\Migration\\DataMigrator\\EnrollmentDataMigrator::calculateProgressPercent<\/a>"],[0,1,"<a href=\"FAQDataMigrator.php.html#21\">App\\Modules\\Migration\\DataMigrator\\FAQDataMigrator::handle<\/a>"],[0,2,"<a href=\"FAQDataMigrator.php.html#38\">App\\Modules\\Migration\\DataMigrator\\FAQDataMigrator::startMigration<\/a>"],[0,2,"<a href=\"FAQDataMigrator.php.html#51\">App\\Modules\\Migration\\DataMigrator\\FAQDataMigrator::mapOldSchemaToNewOKBTopic<\/a>"],[0,2,"<a href=\"FAQDataMigrator.php.html#76\">App\\Modules\\Migration\\DataMigrator\\FAQDataMigrator::persistDataToNewSchema<\/a>"],[0,2,"<a href=\"FAQDataMigrator.php.html#85\">App\\Modules\\Migration\\DataMigrator\\FAQDataMigrator::getFAQSuperTypeId<\/a>"],[0,1,"<a href=\"FAQDataMigrator.php.html#108\">App\\Modules\\Migration\\DataMigrator\\FAQDataMigrator::mapOldPostTypeToEntityType<\/a>"],[0,2,"<a href=\"FAQDataMigrator.php.html#117\">App\\Modules\\Migration\\DataMigrator\\FAQDataMigrator::mapPageIdToEntityId<\/a>"],[0,1,"<a href=\"PostsDataMigrator.php.html#19\">App\\Modules\\Migration\\DataMigrator\\PostsDataMigrator::handle<\/a>"],[0,2,"<a href=\"PostsDataMigrator.php.html#36\">App\\Modules\\Migration\\DataMigrator\\PostsDataMigrator::startMigration<\/a>"],[0,1,"<a href=\"PostsDataMigrator.php.html#53\">App\\Modules\\Migration\\DataMigrator\\PostsDataMigrator::mapOldSchemaToNew<\/a>"],[0,4,"<a href=\"PostsDataMigrator.php.html#76\">App\\Modules\\Migration\\DataMigrator\\PostsDataMigrator::insertTermsForPost<\/a>"],[0,2,"<a href=\"PostsDataMigrator.php.html#113\">App\\Modules\\Migration\\DataMigrator\\PostsDataMigrator::persistDataToNewSchema<\/a>"],[0,1,"<a href=\"PostsDataMigrator.php.html#122\">App\\Modules\\Migration\\DataMigrator\\PostsDataMigrator::convertWordpressStatusToCmsStatus<\/a>"],[0,4,"<a href=\"PostsDataMigrator.php.html#132\">App\\Modules\\Migration\\DataMigrator\\PostsDataMigrator::getThumbnail<\/a>"],[0,1,"<a href=\"PostsDataMigrator.php.html#159\">App\\Modules\\Migration\\DataMigrator\\PostsDataMigrator::getViewsFromPostMeta<\/a>"],[0,1,"<a href=\"ProductItemCommentDataMigrator.php.html#20\">App\\Modules\\Migration\\DataMigrator\\ProductItemCommentDataMigrator::handle<\/a>"],[0,2,"<a href=\"ProductItemCommentDataMigrator.php.html#39\">App\\Modules\\Migration\\DataMigrator\\ProductItemCommentDataMigrator::startMigration<\/a>"],[0,1,"<a href=\"ProductItemCommentDataMigrator.php.html#54\">App\\Modules\\Migration\\DataMigrator\\ProductItemCommentDataMigrator::mapOldSchemaToNew<\/a>"],[0,2,"<a href=\"ProductItemCommentDataMigrator.php.html#74\">App\\Modules\\Migration\\DataMigrator\\ProductItemCommentDataMigrator::persistDataToNewSchema<\/a>"],[0,1,"<a href=\"ProductItemCommentDataMigrator.php.html#83\">App\\Modules\\Migration\\DataMigrator\\ProductItemCommentDataMigrator::addAvgReviewToProducts<\/a>"],[0,1,"<a href=\"ProductItemCommentDataMigrator.php.html#97\">App\\Modules\\Migration\\DataMigrator\\ProductItemCommentDataMigrator::convertWordpressCommentStatus<\/a>"],[0,1,"<a href=\"ProductsDataMigrator.php.html#24\">App\\Modules\\Migration\\DataMigrator\\ProductsDataMigrator::handle<\/a>"],[0,4,"<a href=\"ProductsDataMigrator.php.html#43\">App\\Modules\\Migration\\DataMigrator\\ProductsDataMigrator::startMigration<\/a>"],[0,4,"<a href=\"ProductsDataMigrator.php.html#76\">App\\Modules\\Migration\\DataMigrator\\ProductsDataMigrator::mapOldProductSchemaToNew<\/a>"],[0,1,"<a href=\"ProductsDataMigrator.php.html#118\">App\\Modules\\Migration\\DataMigrator\\ProductsDataMigrator::mapOldProductItemSchemaToNew<\/a>"],[0,2,"<a href=\"ProductsDataMigrator.php.html#139\">App\\Modules\\Migration\\DataMigrator\\ProductsDataMigrator::mapOldMentorSchemaToNew<\/a>"],[0,2,"<a href=\"ProductsDataMigrator.php.html#151\">App\\Modules\\Migration\\DataMigrator\\ProductsDataMigrator::persistProductDataToNewSchema<\/a>"],[0,2,"<a href=\"ProductsDataMigrator.php.html#160\">App\\Modules\\Migration\\DataMigrator\\ProductsDataMigrator::persistProductItemDataToNewSchema<\/a>"],[0,4,"<a href=\"ProductsDataMigrator.php.html#169\">App\\Modules\\Migration\\DataMigrator\\ProductsDataMigrator::persistMentorToFaculty<\/a>"],[0,5,"<a href=\"ProductsDataMigrator.php.html#199\">App\\Modules\\Migration\\DataMigrator\\ProductsDataMigrator::persistTeachersToFaculty<\/a>"],[0,1,"<a href=\"ProductsDataMigrator.php.html#225\">App\\Modules\\Migration\\DataMigrator\\ProductsDataMigrator::convertWordpressProductStatus<\/a>"],[0,1,"<a href=\"ProductsDataMigrator.php.html#235\">App\\Modules\\Migration\\DataMigrator\\ProductsDataMigrator::convertOldProductTypeToNewOne<\/a>"],[0,1,"<a href=\"ProductsDataMigrator.php.html#246\">App\\Modules\\Migration\\DataMigrator\\ProductsDataMigrator::convertOldMentorLevelToNewOne<\/a>"],[0,1,"<a href=\"ProductsDataMigrator.php.html#255\">App\\Modules\\Migration\\DataMigrator\\ProductsDataMigrator::getSupperTypeIdForProduct<\/a>"],[0,1,"<a href=\"ProductsDataMigrator.php.html#359\">App\\Modules\\Migration\\DataMigrator\\ProductsDataMigrator::initSuperTypes<\/a>"],[0,1,"<a href=\"ProductsDataMigrator.php.html#393\">App\\Modules\\Migration\\DataMigrator\\ProductsDataMigrator::getMentorsOfProduct<\/a>"],[0,1,"<a href=\"SumProductItemAttachmentsDataMigrator.php.html#22\">App\\Modules\\Migration\\DataMigrator\\SumProductItemAttachmentsDataMigrator::handle<\/a>"],[0,2,"<a href=\"SumProductItemAttachmentsDataMigrator.php.html#40\">App\\Modules\\Migration\\DataMigrator\\SumProductItemAttachmentsDataMigrator::startMigration<\/a>"],[0,6,"<a href=\"SumProductItemAttachmentsDataMigrator.php.html#52\">App\\Modules\\Migration\\DataMigrator\\SumProductItemAttachmentsDataMigrator::sumAttachmentsDuration<\/a>"],[0,2,"<a href=\"SumProductItemAttachmentsDataMigrator.php.html#104\">App\\Modules\\Migration\\DataMigrator\\SumProductItemAttachmentsDataMigrator::sumProductAttachmentDuration<\/a>"],[0,1,"<a href=\"TermsDataMigrator.php.html#16\">App\\Modules\\Migration\\DataMigrator\\TermsDataMigrator::handle<\/a>"],[0,3,"<a href=\"TermsDataMigrator.php.html#33\">App\\Modules\\Migration\\DataMigrator\\TermsDataMigrator::startMigration<\/a>"],[0,4,"<a href=\"TermsDataMigrator.php.html#59\">App\\Modules\\Migration\\DataMigrator\\TermsDataMigrator::mapOldSchemaToNew<\/a>"],[0,2,"<a href=\"TermsDataMigrator.php.html#74\">App\\Modules\\Migration\\DataMigrator\\TermsDataMigrator::persistDataToNewSchema<\/a>"],[0,1,"<a href=\"TermsDataMigrator.php.html#83\">App\\Modules\\Migration\\DataMigrator\\TermsDataMigrator::convertWordpressTermType<\/a>"],[0,3,"<a href=\"TermsDataMigrator.php.html#91\">App\\Modules\\Migration\\DataMigrator\\TermsDataMigrator::convertDescriptionToRelatedKeywords<\/a>"],[0,1,"<a href=\"TopicAndReplyDataMigrator.php.html#20\">App\\Modules\\Migration\\DataMigrator\\TopicAndReplyDataMigrator::handle<\/a>"],[0,3,"<a href=\"TopicAndReplyDataMigrator.php.html#39\">App\\Modules\\Migration\\DataMigrator\\TopicAndReplyDataMigrator::startMigration<\/a>"],[0,1,"<a href=\"TopicAndReplyDataMigrator.php.html#62\">App\\Modules\\Migration\\DataMigrator\\TopicAndReplyDataMigrator::mapOldTopicSchemaToNew<\/a>"],[0,1,"<a href=\"TopicAndReplyDataMigrator.php.html#98\">App\\Modules\\Migration\\DataMigrator\\TopicAndReplyDataMigrator::mapOldRepliesSchemaToNew<\/a>"],[0,2,"<a href=\"TopicAndReplyDataMigrator.php.html#114\">App\\Modules\\Migration\\DataMigrator\\TopicAndReplyDataMigrator::persistTopicDataToNewSchema<\/a>"],[0,2,"<a href=\"TopicAndReplyDataMigrator.php.html#124\">App\\Modules\\Migration\\DataMigrator\\TopicAndReplyDataMigrator::persistRepliesDataToNewSchema<\/a>"],[0,1,"<a href=\"TopicAndReplyDataMigrator.php.html#133\">App\\Modules\\Migration\\DataMigrator\\TopicAndReplyDataMigrator::initCommunities<\/a>"],[0,1,"<a href=\"TopicAndReplyDataMigrator.php.html#413\">App\\Modules\\Migration\\DataMigrator\\TopicAndReplyDataMigrator::convertTopicStatus<\/a>"],[0,1,"<a href=\"TopicAndReplyDataMigrator.php.html#424\">App\\Modules\\Migration\\DataMigrator\\TopicAndReplyDataMigrator::getCommunityIdForProduct<\/a>"],[0,1,"<a href=\"TopicAndReplyDataMigrator.php.html#577\">App\\Modules\\Migration\\DataMigrator\\TopicAndReplyDataMigrator::sluggableCustomSlugMethod<\/a>"],[0,1,"<a href=\"UpdateEnrollmentProgressPercent.php.html#20\">App\\Modules\\Migration\\DataMigrator\\UpdateEnrollmentProgressPercent::handle<\/a>"],[0,2,"<a href=\"UpdateEnrollmentProgressPercent.php.html#37\">App\\Modules\\Migration\\DataMigrator\\UpdateEnrollmentProgressPercent::startMigration<\/a>"],[0,1,"<a href=\"UpdateEnrollmentProgressPercent.php.html#50\">App\\Modules\\Migration\\DataMigrator\\UpdateEnrollmentProgressPercent::updateEnrollmentProgressPercent<\/a>"],[0,1,"<a href=\"UserDataMigrator.php.html#18\">App\\Modules\\Migration\\DataMigrator\\UserDataMigrator::handle<\/a>"],[0,1,"<a href=\"UserDataMigrator.php.html#23\">App\\Modules\\Migration\\DataMigrator\\UserDataMigrator::migrateUsers<\/a>"],[0,2,"<a href=\"UserDataMigrator.php.html#40\">App\\Modules\\Migration\\DataMigrator\\UserDataMigrator::startMigration<\/a>"],[0,1,"<a href=\"UserDataMigrator.php.html#55\">App\\Modules\\Migration\\DataMigrator\\UserDataMigrator::mapOldSchemaToNew<\/a>"],[0,6,"<a href=\"UserDataMigrator.php.html#69\">App\\Modules\\Migration\\DataMigrator\\UserDataMigrator::persistDataToNewSchema<\/a>"],[0,1,"<a href=\"UserItemsDataMigrator.php.html#18\">App\\Modules\\Migration\\DataMigrator\\UserItemsDataMigrator::handle<\/a>"],[0,2,"<a href=\"UserItemsDataMigrator.php.html#34\">App\\Modules\\Migration\\DataMigrator\\UserItemsDataMigrator::startMigration<\/a>"],[0,1,"<a href=\"UserItemsDataMigrator.php.html#47\">App\\Modules\\Migration\\DataMigrator\\UserItemsDataMigrator::mapOldUserItemSchemaToNew<\/a>"],[0,2,"<a href=\"UserItemsDataMigrator.php.html#64\">App\\Modules\\Migration\\DataMigrator\\UserItemsDataMigrator::persistUserItemDataToNewSchema<\/a>"],[0,2,"<a href=\"UserItemsDataMigrator.php.html#73\">App\\Modules\\Migration\\DataMigrator\\UserItemsDataMigrator::updateEnrollmentProgress<\/a>"],[0,1,"<a href=\"UserRequestDataMigrator.php.html#16\">App\\Modules\\Migration\\DataMigrator\\UserRequestDataMigrator::handle<\/a>"],[0,2,"<a href=\"UserRequestDataMigrator.php.html#33\">App\\Modules\\Migration\\DataMigrator\\UserRequestDataMigrator::startMigration<\/a>"],[0,1,"<a href=\"UserRequestDataMigrator.php.html#46\">App\\Modules\\Migration\\DataMigrator\\UserRequestDataMigrator::mapOldSchemaToNew<\/a>"],[0,2,"<a href=\"UserRequestDataMigrator.php.html#67\">App\\Modules\\Migration\\DataMigrator\\UserRequestDataMigrator::persistDataToNewSchema<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>

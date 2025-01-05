@@ -35,7 +35,7 @@ class CartStoreRequest extends BaseRequest
             'final_price'             => 'required|numeric|min:0',
             'is_installment'          => 'required|in:0,1',
             'expires_at'              => 'required|date|after_or_equal:today',
-            'discount_percentage'     => 'nullable|numeric|max:100',
+            'discount_percentage'     => 'nullable|numeric|min:0|max:100',
             'entities'                => 'required|array',
             'entities.*.entity_type'  => "required|string|in:{$productTable}",
             'entities.*.entity_id'    => 'required|numeric|exists:' . $productTable . ',id',
@@ -60,7 +60,9 @@ class CartStoreRequest extends BaseRequest
             'entities'              => 'محصولات',
             'entities.*.entity_id'  => 'شناسه محصول',
             'expires_at'            => 'مهلت پرداخت',
+            'installments'          => 'اقساط',
             'installments.*.date'   => 'تاریخ سررسید',
+            'discount_percentage'   => 'تخفیف',
         ];
     }
 
@@ -68,7 +70,7 @@ class CartStoreRequest extends BaseRequest
     {
         if (CartType::tryFrom($this->type) === CartType::PROFORMA) {
             $rules = [
-                'installments'            => 'nullable|required_if:is_installment,1|array',
+                'installments'            => 'nullable|required_if:is_installment,1|array|max:60',
                 'installments.*.step'     => 'required|numeric',
                 'installments.*.date'     => 'required|string|date|after:today',
                 'installments.*.amount'   => 'required|numeric|min:0',

@@ -10,10 +10,10 @@ import 'primevue/resources/primevue.min.css';
 import 'primeicons/primeicons.css';
 import ConfirmationService from 'primevue/confirmationservice';
 import Vue3PersianDatetimePicker from 'vue3-persian-datetime-picker';
-import { callInitializers} from '../../initializers';
 import Cookies from 'js-cookie';
 import { useUploaderConfigStore } from '../stores/uploaderStore';
 import { checkLogin } from '../../utilities/check-login';
+import { callInitializers } from '../../dashboard/initializers/main';
 const token = Cookies.get('token');
 if (token) {
   checkLogin.setIsLogin(true);
@@ -112,4 +112,3 @@ const initializeApp = async () => {
 
 initializeApp();
 export default app;
-

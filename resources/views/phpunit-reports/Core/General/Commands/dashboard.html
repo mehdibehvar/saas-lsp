@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/app/Core/General/Commands</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../../../_css/bootstrap.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/nv.d3.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/style.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../../../index.html">/var/www/app</a></li>
+         <li class="breadcrumb-item"><a href="../../index.html">Core</a></li>
+         <li class="breadcrumb-item"><a href="../index.html">General</a></li>
+         <li class="breadcrumb-item"><a href="index.html">Commands</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="ClientCacheCleanerCommand.php.html#8">App\Core\General\Commands\ClientCacheCleanerCommand</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/GenerateConfigReaderAdapter.php.html#7">App\Core\General\Commands\Module\GenerateConfigReaderAdapter</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/GenerateMetaDataCommand.php.html#9">App\Core\General\Commands\Module\GenerateMetaDataCommand</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/GeneratorPathAdapter.php.html#7">App\Core\General\Commands\Module\GeneratorPathAdapter</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/ModuleMakeCommandAdapter.php.html#11">App\Core\General\Commands\Module\ModuleMakeCommandAdapter</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/PersistModulesToTheTableCommand.php.html#8">App\Core\General\Commands\Module\PersistModulesToTheTableCommand</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/SubModuleGeneratorAdaptor.php.html#7">App\Core\General\Commands\Module\SubModuleGeneratorAdaptor</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/V3GeneratorCommand.php.html#11">App\Core\General\Commands\Module\V3GeneratorCommand</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/V3MakeCommand.php.html#15">App\Core\General\Commands\Module\V3MakeCommand</a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Module/V3MakeCommand.php.html#15">App\Core\General\Commands\Module\V3MakeCommand</a></td><td class="text-right">3306</td></tr>
+       <tr><td><a href="Module/GenerateMetaDataCommand.php.html#9">App\Core\General\Commands\Module\GenerateMetaDataCommand</a></td><td class="text-right">1640</td></tr>
+       <tr><td><a href="Module/SubModuleGeneratorAdaptor.php.html#7">App\Core\General\Commands\Module\SubModuleGeneratorAdaptor</a></td><td class="text-right">306</td></tr>
+       <tr><td><a href="Module/ModuleMakeCommandAdapter.php.html#11">App\Core\General\Commands\Module\ModuleMakeCommandAdapter</a></td><td class="text-right">240</td></tr>
+       <tr><td><a href="Module/PersistModulesToTheTableCommand.php.html#8">App\Core\General\Commands\Module\PersistModulesToTheTableCommand</a></td><td class="text-right">132</td></tr>
+       <tr><td><a href="Module/GeneratorPathAdapter.php.html#7">App\Core\General\Commands\Module\GeneratorPathAdapter</a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="ClientCacheCleanerCommand.php.html#8">App\Core\General\Commands\ClientCacheCleanerCommand</a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Module/V3GeneratorCommand.php.html#11">App\Core\General\Commands\Module\V3GeneratorCommand</a></td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="ClientCacheCleanerCommand.php.html#14"><abbr title="App\Core\General\Commands\ClientCacheCleanerCommand::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="ClientCacheCleanerCommand.php.html#19"><abbr title="App\Core\General\Commands\ClientCacheCleanerCommand::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/GenerateConfigReaderAdapter.php.html#9"><abbr title="App\Core\General\Commands\Module\GenerateConfigReaderAdapter::read">read</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/GenerateMetaDataCommand.php.html#32"><abbr title="App\Core\General\Commands\Module\GenerateMetaDataCommand::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/GenerateMetaDataCommand.php.html#42"><abbr title="App\Core\General\Commands\Module\GenerateMetaDataCommand::persistCoreModules">persistCoreModules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/GenerateMetaDataCommand.php.html#66"><abbr title="App\Core\General\Commands\Module\GenerateMetaDataCommand::persistModules">persistModules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/GenerateMetaDataCommand.php.html#80"><abbr title="App\Core\General\Commands\Module\GenerateMetaDataCommand::insertCoreModulesData">insertCoreModulesData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/GenerateMetaDataCommand.php.html#101"><abbr title="App\Core\General\Commands\Module\GenerateMetaDataCommand::insertModulesData">insertModulesData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/GenerateMetaDataCommand.php.html#130"><abbr title="App\Core\General\Commands\Module\GenerateMetaDataCommand::insertSubModulesData">insertSubModulesData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/GenerateMetaDataCommand.php.html#154"><abbr title="App\Core\General\Commands\Module\GenerateMetaDataCommand::insertEntitiesData">insertEntitiesData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/GenerateMetaDataCommand.php.html#187"><abbr title="App\Core\General\Commands\Module\GenerateMetaDataCommand::handleEntities">handleEntities</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/GenerateMetaDataCommand.php.html#226"><abbr title="App\Core\General\Commands\Module\GenerateMetaDataCommand::persistData">persistData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/GenerateMetaDataCommand.php.html#242"><abbr title="App\Core\General\Commands\Module\GenerateMetaDataCommand::createModuleJsonData">createModuleJsonData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/GenerateMetaDataCommand.php.html#254"><abbr title="App\Core\General\Commands\Module\GenerateMetaDataCommand::updateParentId">updateParentId</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/GenerateMetaDataCommand.php.html#268"><abbr title="App\Core\General\Commands\Module\GenerateMetaDataCommand::getArguments">getArguments</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/GenerateMetaDataCommand.php.html#275"><abbr title="App\Core\General\Commands\Module\GenerateMetaDataCommand::getOptions">getOptions</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/GeneratorPathAdapter.php.html#13"><abbr title="App\Core\General\Commands\Module\GeneratorPathAdapter::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/GeneratorPathAdapter.php.html#27"><abbr title="App\Core\General\Commands\Module\GeneratorPathAdapter::getPath">getPath</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/GeneratorPathAdapter.php.html#32"><abbr title="App\Core\General\Commands\Module\GeneratorPathAdapter::generate">generate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/GeneratorPathAdapter.php.html#37"><abbr title="App\Core\General\Commands\Module\GeneratorPathAdapter::getNamespace">getNamespace</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/GeneratorPathAdapter.php.html#42"><abbr title="App\Core\General\Commands\Module\GeneratorPathAdapter::convertPathToNamespace">convertPathToNamespace</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/ModuleMakeCommandAdapter.php.html#13"><abbr title="App\Core\General\Commands\Module\ModuleMakeCommandAdapter::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/ModuleMakeCommandAdapter.php.html#36"><abbr title="App\Core\General\Commands\Module\ModuleMakeCommandAdapter::getArguments">getArguments</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/ModuleMakeCommandAdapter.php.html#43"><abbr title="App\Core\General\Commands\Module\ModuleMakeCommandAdapter::getOptions">getOptions</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/ModuleMakeCommandAdapter.php.html#55"><abbr title="App\Core\General\Commands\Module\ModuleMakeCommandAdapter::getModuleType">getModuleType</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/ModuleMakeCommandAdapter.php.html#72"><abbr title="App\Core\General\Commands\Module\ModuleMakeCommandAdapter::createModule">createModule</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/ModuleMakeCommandAdapter.php.html#87"><abbr title="App\Core\General\Commands\Module\ModuleMakeCommandAdapter::createSubModule">createSubModule</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/PersistModulesToTheTableCommand.php.html#14"><abbr title="App\Core\General\Commands\Module\PersistModulesToTheTableCommand::handleEntities">handleEntities</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/PersistModulesToTheTableCommand.php.html#80"><abbr title="App\Core\General\Commands\Module\PersistModulesToTheTableCommand::updateEntityParentId">updateEntityParentId</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/PersistModulesToTheTableCommand.php.html#96"><abbr title="App\Core\General\Commands\Module\PersistModulesToTheTableCommand::persistData">persistData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/SubModuleGeneratorAdaptor.php.html#12"><abbr title="App\Core\General\Commands\Module\SubModuleGeneratorAdaptor::getFolders">getFolders</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/SubModuleGeneratorAdaptor.php.html#17"><abbr title="App\Core\General\Commands\Module\SubModuleGeneratorAdaptor::generateFolders">generateFolders</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/SubModuleGeneratorAdaptor.php.html#34"><abbr title="App\Core\General\Commands\Module\SubModuleGeneratorAdaptor::generate">generate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/SubModuleGeneratorAdaptor.php.html#82"><abbr title="App\Core\General\Commands\Module\SubModuleGeneratorAdaptor::generateResources">generateResources</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/SubModuleGeneratorAdaptor.php.html#90"><abbr title="App\Core\General\Commands\Module\SubModuleGeneratorAdaptor::generateModuleJsonFile">generateModuleJsonFile</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/SubModuleGeneratorAdaptor.php.html#107"><abbr title="App\Core\General\Commands\Module\SubModuleGeneratorAdaptor::cleanModuleJsonFile">cleanModuleJsonFile</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/SubModuleGeneratorAdaptor.php.html#122"><abbr title="App\Core\General\Commands\Module\SubModuleGeneratorAdaptor::getSubModuleName">getSubModuleName</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/SubModuleGeneratorAdaptor.php.html#127"><abbr title="App\Core\General\Commands\Module\SubModuleGeneratorAdaptor::getModuleName">getModuleName</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/V3GeneratorCommand.php.html#25"><abbr title="App\Core\General\Commands\Module\V3GeneratorCommand::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/V3MakeCommand.php.html#38"><abbr title="App\Core\General\Commands\Module\V3MakeCommand::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/V3MakeCommand.php.html#44"><abbr title="App\Core\General\Commands\Module\V3MakeCommand::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/V3MakeCommand.php.html#79"><abbr title="App\Core\General\Commands\Module\V3MakeCommand::extractData">extractData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/V3MakeCommand.php.html#91"><abbr title="App\Core\General\Commands\Module\V3MakeCommand::handleFiles">handleFiles</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/V3MakeCommand.php.html#114"><abbr title="App\Core\General\Commands\Module\V3MakeCommand::getStub">getStub</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/V3MakeCommand.php.html#124"><abbr title="App\Core\General\Commands\Module\V3MakeCommand::getPath">getPath</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/V3MakeCommand.php.html#135"><abbr title="App\Core\General\Commands\Module\V3MakeCommand::makeFile">makeFile</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/V3MakeCommand.php.html#149"><abbr title="App\Core\General\Commands\Module\V3MakeCommand::relationships">relationships</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/V3MakeCommand.php.html#196"><abbr title="App\Core\General\Commands\Module\V3MakeCommand::fields">fields</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/V3MakeCommand.php.html#218"><abbr title="App\Core\General\Commands\Module\V3MakeCommand::arrayToStringConversion">arrayToStringConversion</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/V3MakeCommand.php.html#233"><abbr title="App\Core\General\Commands\Module\V3MakeCommand::replaceStubVars">replaceStubVars</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/V3MakeCommand.php.html#242"><abbr title="App\Core\General\Commands\Module\V3MakeCommand::generateController">generateController</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/V3MakeCommand.php.html#265"><abbr title="App\Core\General\Commands\Module\V3MakeCommand::generateRoutes">generateRoutes</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/V3MakeCommand.php.html#312"><abbr title="App\Core\General\Commands\Module\V3MakeCommand::generateRepository">generateRepository</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/V3MakeCommand.php.html#323"><abbr title="App\Core\General\Commands\Module\V3MakeCommand::generateTransformer">generateTransformer</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Module/V3MakeCommand.php.html#372"><abbr title="App\Core\General\Commands\Module\V3MakeCommand::generateRequest">generateRequest</abbr></a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Module/V3MakeCommand.php.html#149"><abbr title="App\Core\General\Commands\Module\V3MakeCommand::relationships">relationships</abbr></a></td><td class="text-right">110</td></tr>
+       <tr><td><a href="Module/GenerateMetaDataCommand.php.html#154"><abbr title="App\Core\General\Commands\Module\GenerateMetaDataCommand::insertEntitiesData">insertEntitiesData</abbr></a></td><td class="text-right">90</td></tr>
+       <tr><td><a href="Module/V3MakeCommand.php.html#44"><abbr title="App\Core\General\Commands\Module\V3MakeCommand::handle">handle</abbr></a></td><td class="text-right">90</td></tr>
+       <tr><td><a href="Module/ModuleMakeCommandAdapter.php.html#13"><abbr title="App\Core\General\Commands\Module\ModuleMakeCommandAdapter::handle">handle</abbr></a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="Module/PersistModulesToTheTableCommand.php.html#14"><abbr title="App\Core\General\Commands\Module\PersistModulesToTheTableCommand::handleEntities">handleEntities</abbr></a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="Module/SubModuleGeneratorAdaptor.php.html#34"><abbr title="App\Core\General\Commands\Module\SubModuleGeneratorAdaptor::generate">generate</abbr></a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="Module/V3MakeCommand.php.html#196"><abbr title="App\Core\General\Commands\Module\V3MakeCommand::fields">fields</abbr></a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="Module/GenerateMetaDataCommand.php.html#187"><abbr title="App\Core\General\Commands\Module\GenerateMetaDataCommand::handleEntities">handleEntities</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Module/ModuleMakeCommandAdapter.php.html#55"><abbr title="App\Core\General\Commands\Module\ModuleMakeCommandAdapter::getModuleType">getModuleType</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Module/V3MakeCommand.php.html#135"><abbr title="App\Core\General\Commands\Module\V3MakeCommand::makeFile">makeFile</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Module/V3MakeCommand.php.html#265"><abbr title="App\Core\General\Commands\Module\V3MakeCommand::generateRoutes">generateRoutes</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Module/V3MakeCommand.php.html#323"><abbr title="App\Core\General\Commands\Module\V3MakeCommand::generateTransformer">generateTransformer</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Module/GenerateMetaDataCommand.php.html#80"><abbr title="App\Core\General\Commands\Module\GenerateMetaDataCommand::insertCoreModulesData">insertCoreModulesData</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Module/GenerateMetaDataCommand.php.html#101"><abbr title="App\Core\General\Commands\Module\GenerateMetaDataCommand::insertModulesData">insertModulesData</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Module/SubModuleGeneratorAdaptor.php.html#17"><abbr title="App\Core\General\Commands\Module\SubModuleGeneratorAdaptor::generateFolders">generateFolders</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Module/V3MakeCommand.php.html#91"><abbr title="App\Core\General\Commands\Module\V3MakeCommand::handleFiles">handleFiles</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Module/GenerateMetaDataCommand.php.html#42"><abbr title="App\Core\General\Commands\Module\GenerateMetaDataCommand::persistCoreModules">persistCoreModules</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Module/GenerateMetaDataCommand.php.html#66"><abbr title="App\Core\General\Commands\Module\GenerateMetaDataCommand::persistModules">persistModules</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Module/GenerateMetaDataCommand.php.html#130"><abbr title="App\Core\General\Commands\Module\GenerateMetaDataCommand::insertSubModulesData">insertSubModulesData</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Module/GenerateMetaDataCommand.php.html#254"><abbr title="App\Core\General\Commands\Module\GenerateMetaDataCommand::updateParentId">updateParentId</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Module/PersistModulesToTheTableCommand.php.html#80"><abbr title="App\Core\General\Commands\Module\PersistModulesToTheTableCommand::updateEntityParentId">updateEntityParentId</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Module/V3MakeCommand.php.html#218"><abbr title="App\Core\General\Commands\Module\V3MakeCommand::arrayToStringConversion">arrayToStringConversion</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="ClientCacheCleanerCommand.php.html#19"><abbr title="App\Core\General\Commands\ClientCacheCleanerCommand::handle">handle</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Module/GenerateMetaDataCommand.php.html#242"><abbr title="App\Core\General\Commands\Module\GenerateMetaDataCommand::createModuleJsonData">createModuleJsonData</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Module/GeneratorPathAdapter.php.html#13"><abbr title="App\Core\General\Commands\Module\GeneratorPathAdapter::__construct">__construct</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Module/PersistModulesToTheTableCommand.php.html#96"><abbr title="App\Core\General\Commands\Module\PersistModulesToTheTableCommand::persistData">persistData</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Module/SubModuleGeneratorAdaptor.php.html#90"><abbr title="App\Core\General\Commands\Module\SubModuleGeneratorAdaptor::generateModuleJsonFile">generateModuleJsonFile</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Module/V3GeneratorCommand.php.html#25"><abbr title="App\Core\General\Commands\Module\V3GeneratorCommand::handle">handle</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Module/V3MakeCommand.php.html#114"><abbr title="App\Core\General\Commands\Module\V3MakeCommand::getStub">getStub</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Module/V3MakeCommand.php.html#242"><abbr title="App\Core\General\Commands\Module\V3MakeCommand::generateController">generateController</abbr></a></td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 9.2.32</a> using <a href="https://secure.php.net/" target="_top">PHP 8.1.31</a> and <a href="https://phpunit.de/">PHPUnit 9.6.22</a> at Thu Jan 2 18:35:57 +0330 2025.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../../../_js/jquery.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../_js/d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../_js/nv.d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([9,0,0,0,0,0,0,0,0,0,0,0], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([55,0,0,0,0,0,0,0,0,0,0,0], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[0,3,"<a href=\"ClientCacheCleanerCommand.php.html#8\">App\\Core\\General\\Commands\\ClientCacheCleanerCommand<\/a>"],[0,1,"<a href=\"Module\/GenerateConfigReaderAdapter.php.html#7\">App\\Core\\General\\Commands\\Module\\GenerateConfigReaderAdapter<\/a>"],[0,40,"<a href=\"Module\/GenerateMetaDataCommand.php.html#9\">App\\Core\\General\\Commands\\Module\\GenerateMetaDataCommand<\/a>"],[0,6,"<a href=\"Module\/GeneratorPathAdapter.php.html#7\">App\\Core\\General\\Commands\\Module\\GeneratorPathAdapter<\/a>"],[0,15,"<a href=\"Module\/ModuleMakeCommandAdapter.php.html#11\">App\\Core\\General\\Commands\\Module\\ModuleMakeCommandAdapter<\/a>"],[0,11,"<a href=\"Module\/PersistModulesToTheTableCommand.php.html#8\">App\\Core\\General\\Commands\\Module\\PersistModulesToTheTableCommand<\/a>"],[0,17,"<a href=\"Module\/SubModuleGeneratorAdaptor.php.html#7\">App\\Core\\General\\Commands\\Module\\SubModuleGeneratorAdaptor<\/a>"],[0,2,"<a href=\"Module\/V3GeneratorCommand.php.html#11\">App\\Core\\General\\Commands\\Module\\V3GeneratorCommand<\/a>"],[0,57,"<a href=\"Module\/V3MakeCommand.php.html#15\">App\\Core\\General\\Commands\\Module\\V3MakeCommand<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[0,1,"<a href=\"ClientCacheCleanerCommand.php.html#14\">App\\Core\\General\\Commands\\ClientCacheCleanerCommand::__construct<\/a>"],[0,2,"<a href=\"ClientCacheCleanerCommand.php.html#19\">App\\Core\\General\\Commands\\ClientCacheCleanerCommand::handle<\/a>"],[0,1,"<a href=\"Module\/GenerateConfigReaderAdapter.php.html#9\">App\\Core\\General\\Commands\\Module\\GenerateConfigReaderAdapter::read<\/a>"],[0,1,"<a href=\"Module\/GenerateMetaDataCommand.php.html#32\">App\\Core\\General\\Commands\\Module\\GenerateMetaDataCommand::handle<\/a>"],[0,3,"<a href=\"Module\/GenerateMetaDataCommand.php.html#42\">App\\Core\\General\\Commands\\Module\\GenerateMetaDataCommand::persistCoreModules<\/a>"],[0,3,"<a href=\"Module\/GenerateMetaDataCommand.php.html#66\">App\\Core\\General\\Commands\\Module\\GenerateMetaDataCommand::persistModules<\/a>"],[0,4,"<a href=\"Module\/GenerateMetaDataCommand.php.html#80\">App\\Core\\General\\Commands\\Module\\GenerateMetaDataCommand::insertCoreModulesData<\/a>"],[0,4,"<a href=\"Module\/GenerateMetaDataCommand.php.html#101\">App\\Core\\General\\Commands\\Module\\GenerateMetaDataCommand::insertModulesData<\/a>"],[0,3,"<a href=\"Module\/GenerateMetaDataCommand.php.html#130\">App\\Core\\General\\Commands\\Module\\GenerateMetaDataCommand::insertSubModulesData<\/a>"],[0,9,"<a href=\"Module\/GenerateMetaDataCommand.php.html#154\">App\\Core\\General\\Commands\\Module\\GenerateMetaDataCommand::insertEntitiesData<\/a>"],[0,5,"<a href=\"Module\/GenerateMetaDataCommand.php.html#187\">App\\Core\\General\\Commands\\Module\\GenerateMetaDataCommand::handleEntities<\/a>"],[0,1,"<a href=\"Module\/GenerateMetaDataCommand.php.html#226\">App\\Core\\General\\Commands\\Module\\GenerateMetaDataCommand::persistData<\/a>"],[0,2,"<a href=\"Module\/GenerateMetaDataCommand.php.html#242\">App\\Core\\General\\Commands\\Module\\GenerateMetaDataCommand::createModuleJsonData<\/a>"],[0,3,"<a href=\"Module\/GenerateMetaDataCommand.php.html#254\">App\\Core\\General\\Commands\\Module\\GenerateMetaDataCommand::updateParentId<\/a>"],[0,1,"<a href=\"Module\/GenerateMetaDataCommand.php.html#268\">App\\Core\\General\\Commands\\Module\\GenerateMetaDataCommand::getArguments<\/a>"],[0,1,"<a href=\"Module\/GenerateMetaDataCommand.php.html#275\">App\\Core\\General\\Commands\\Module\\GenerateMetaDataCommand::getOptions<\/a>"],[0,2,"<a href=\"Module\/GeneratorPathAdapter.php.html#13\">App\\Core\\General\\Commands\\Module\\GeneratorPathAdapter::__construct<\/a>"],[0,1,"<a href=\"Module\/GeneratorPathAdapter.php.html#27\">App\\Core\\General\\Commands\\Module\\GeneratorPathAdapter::getPath<\/a>"],[0,1,"<a href=\"Module\/GeneratorPathAdapter.php.html#32\">App\\Core\\General\\Commands\\Module\\GeneratorPathAdapter::generate<\/a>"],[0,1,"<a href=\"Module\/GeneratorPathAdapter.php.html#37\">App\\Core\\General\\Commands\\Module\\GeneratorPathAdapter::getNamespace<\/a>"],[0,1,"<a href=\"Module\/GeneratorPathAdapter.php.html#42\">App\\Core\\General\\Commands\\Module\\GeneratorPathAdapter::convertPathToNamespace<\/a>"],[0,6,"<a href=\"Module\/ModuleMakeCommandAdapter.php.html#13\">App\\Core\\General\\Commands\\Module\\ModuleMakeCommandAdapter::handle<\/a>"],[0,1,"<a href=\"Module\/ModuleMakeCommandAdapter.php.html#36\">App\\Core\\General\\Commands\\Module\\ModuleMakeCommandAdapter::getArguments<\/a>"],[0,1,"<a href=\"Module\/ModuleMakeCommandAdapter.php.html#43\">App\\Core\\General\\Commands\\Module\\ModuleMakeCommandAdapter::getOptions<\/a>"],[0,5,"<a href=\"Module\/ModuleMakeCommandAdapter.php.html#55\">App\\Core\\General\\Commands\\Module\\ModuleMakeCommandAdapter::getModuleType<\/a>"],[0,1,"<a href=\"Module\/ModuleMakeCommandAdapter.php.html#72\">App\\Core\\General\\Commands\\Module\\ModuleMakeCommandAdapter::createModule<\/a>"],[0,1,"<a href=\"Module\/ModuleMakeCommandAdapter.php.html#87\">App\\Core\\General\\Commands\\Module\\ModuleMakeCommandAdapter::createSubModule<\/a>"],[0,6,"<a href=\"Module\/PersistModulesToTheTableCommand.php.html#14\">App\\Core\\General\\Commands\\Module\\PersistModulesToTheTableCommand::handleEntities<\/a>"],[0,3,"<a href=\"Module\/PersistModulesToTheTableCommand.php.html#80\">App\\Core\\General\\Commands\\Module\\PersistModulesToTheTableCommand::updateEntityParentId<\/a>"],[0,2,"<a href=\"Module\/PersistModulesToTheTableCommand.php.html#96\">App\\Core\\General\\Commands\\Module\\PersistModulesToTheTableCommand::persistData<\/a>"],[0,1,"<a href=\"Module\/SubModuleGeneratorAdaptor.php.html#12\">App\\Core\\General\\Commands\\Module\\SubModuleGeneratorAdaptor::getFolders<\/a>"],[0,4,"<a href=\"Module\/SubModuleGeneratorAdaptor.php.html#17\">App\\Core\\General\\Commands\\Module\\SubModuleGeneratorAdaptor::generateFolders<\/a>"],[0,6,"<a href=\"Module\/SubModuleGeneratorAdaptor.php.html#34\">App\\Core\\General\\Commands\\Module\\SubModuleGeneratorAdaptor::generate<\/a>"],[0,1,"<a href=\"Module\/SubModuleGeneratorAdaptor.php.html#82\">App\\Core\\General\\Commands\\Module\\SubModuleGeneratorAdaptor::generateResources<\/a>"],[0,2,"<a href=\"Module\/SubModuleGeneratorAdaptor.php.html#90\">App\\Core\\General\\Commands\\Module\\SubModuleGeneratorAdaptor::generateModuleJsonFile<\/a>"],[0,1,"<a href=\"Module\/SubModuleGeneratorAdaptor.php.html#107\">App\\Core\\General\\Commands\\Module\\SubModuleGeneratorAdaptor::cleanModuleJsonFile<\/a>"],[0,1,"<a href=\"Module\/SubModuleGeneratorAdaptor.php.html#122\">App\\Core\\General\\Commands\\Module\\SubModuleGeneratorAdaptor::getSubModuleName<\/a>"],[0,1,"<a href=\"Module\/SubModuleGeneratorAdaptor.php.html#127\">App\\Core\\General\\Commands\\Module\\SubModuleGeneratorAdaptor::getModuleName<\/a>"],[0,2,"<a href=\"Module\/V3GeneratorCommand.php.html#25\">App\\Core\\General\\Commands\\Module\\V3GeneratorCommand::handle<\/a>"],[0,1,"<a href=\"Module\/V3MakeCommand.php.html#38\">App\\Core\\General\\Commands\\Module\\V3MakeCommand::__construct<\/a>"],[0,9,"<a href=\"Module\/V3MakeCommand.php.html#44\">App\\Core\\General\\Commands\\Module\\V3MakeCommand::handle<\/a>"],[0,1,"<a href=\"Module\/V3MakeCommand.php.html#79\">App\\Core\\General\\Commands\\Module\\V3MakeCommand::extractData<\/a>"],[0,4,"<a href=\"Module\/V3MakeCommand.php.html#91\">App\\Core\\General\\Commands\\Module\\V3MakeCommand::handleFiles<\/a>"],[0,2,"<a href=\"Module\/V3MakeCommand.php.html#114\">App\\Core\\General\\Commands\\Module\\V3MakeCommand::getStub<\/a>"],[0,1,"<a href=\"Module\/V3MakeCommand.php.html#124\">App\\Core\\General\\Commands\\Module\\V3MakeCommand::getPath<\/a>"],[0,5,"<a href=\"Module\/V3MakeCommand.php.html#135\">App\\Core\\General\\Commands\\Module\\V3MakeCommand::makeFile<\/a>"],[0,10,"<a href=\"Module\/V3MakeCommand.php.html#149\">App\\Core\\General\\Commands\\Module\\V3MakeCommand::relationships<\/a>"],[0,6,"<a href=\"Module\/V3MakeCommand.php.html#196\">App\\Core\\General\\Commands\\Module\\V3MakeCommand::fields<\/a>"],[0,3,"<a href=\"Module\/V3MakeCommand.php.html#218\">App\\Core\\General\\Commands\\Module\\V3MakeCommand::arrayToStringConversion<\/a>"],[0,1,"<a href=\"Module\/V3MakeCommand.php.html#233\">App\\Core\\General\\Commands\\Module\\V3MakeCommand::replaceStubVars<\/a>"],[0,2,"<a href=\"Module\/V3MakeCommand.php.html#242\">App\\Core\\General\\Commands\\Module\\V3MakeCommand::generateController<\/a>"],[0,5,"<a href=\"Module\/V3MakeCommand.php.html#265\">App\\Core\\General\\Commands\\Module\\V3MakeCommand::generateRoutes<\/a>"],[0,1,"<a href=\"Module\/V3MakeCommand.php.html#312\">App\\Core\\General\\Commands\\Module\\V3MakeCommand::generateRepository<\/a>"],[0,5,"<a href=\"Module\/V3MakeCommand.php.html#323\">App\\Core\\General\\Commands\\Module\\V3MakeCommand::generateTransformer<\/a>"],[0,1,"<a href=\"Module\/V3MakeCommand.php.html#372\">App\\Core\\General\\Commands\\Module\\V3MakeCommand::generateRequest<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>

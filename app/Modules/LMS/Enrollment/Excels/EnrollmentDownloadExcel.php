@@ -17,7 +17,6 @@ declare(strict_types=1);
 
 namespace App\Modules\LMS\Enrollment\Excels;
 
-use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Repositories\EnrollmentRepository;
 use App\Modules\LMS\Product\Entities\Product as LmsProduct;
 use Illuminate\Http\Request;
@@ -35,7 +34,7 @@ class EnrollmentDownloadExcel implements FromCollection, WithHeadings, ShouldAut
     private array $defaultColumns = [
         'id',
         'user_id',
-        'real_name',
+        'full_name',
         'email',
         'mobile',
         'progress_percent',
@@ -46,7 +45,7 @@ class EnrollmentDownloadExcel implements FromCollection, WithHeadings, ShouldAut
     private array $persianColumns = [
         'id' => 'شناسه',
         'user_id' => 'آیدی کاربر',
-        'real_name' => 'نام',
+        'full_name' => 'نام',
         'email' => 'ایمیل',
         'mobile' => 'شماره موبایل',
         'progress_percent' => 'درصد پیشرفت',
@@ -136,7 +135,7 @@ class EnrollmentDownloadExcel implements FromCollection, WithHeadings, ShouldAut
         $data = $enrollments->map(function ($enrollment) {
             $row = [];
             foreach ($this->columns as $column) {
-                $row[$column] = \in_array($column, ['real_name', 'email', 'mobile'], true)
+                $row[$column] = \in_array($column, ['full_name', 'email', 'mobile'], true)
                     ? $enrollment->user->{$column}
                     : $enrollment->{$column};
             }

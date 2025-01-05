@@ -27,6 +27,7 @@ use App\Http\Controllers\Controller;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
+use App\Modules\SalesFlow\Cart\Enums\CartType;
 use App\Modules\Support\Entities\Topic;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
@@ -55,6 +56,7 @@ class UserInformationController extends Controller
             ->whereHas('cart', static function (Builder $query) use ($user): void {
                 $query
                     ->where('hidden', '=', false)
+                    ->where('type', CartType::CART)
                     ->whereIn('status', [CartStatus::PENDING, CartStatus::DRAFT])
                     ->where('user_id', '=', $user->id)
                 ;

@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/app/Core/User/Http</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../../../_css/bootstrap.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/nv.d3.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/style.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../../../index.html">/var/www/app</a></li>
+         <li class="breadcrumb-item"><a href="../../index.html">Core</a></li>
+         <li class="breadcrumb-item"><a href="../index.html">User</a></li>
+         <li class="breadcrumb-item"><a href="index.html">Http</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Controllers/API/V1/UserActionController.php.html#33">App\Core\User\Http\Controllers\API\V1\UserActionController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V1/UserInformationController.php.html#36">App\Core\User\Http\Controllers\API\V1\UserInformationController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V1/UserResumeController.php.html#12">App\Core\User\Http\Controllers\API\V1\UserResumeController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/ResumeController.php.html#27">App\Core\User\Http\Controllers\API\V3\Admin\ResumeController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/UserController.php.html#27">App\Core\User\Http\Controllers\API\V3\Admin\UserController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/UserRequestController.php.html#27">App\Core\User\Http\Controllers\API\V3\Admin\UserRequestController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/UserSettingController.php.html#27">App\Core\User\Http\Controllers\API\V3\Admin\UserSettingController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/AccessTokenController.php.html#26">App\Core\User\Http\Controllers\API\V3\Client\AccessTokenController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/AccountSetupController.php.html#36">App\Core\User\Http\Controllers\API\V3\Client\AccountSetupController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/AuthController.php.html#39">App\Core\User\Http\Controllers\API\V3\Client\AuthController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/ResumeController.php.html#27">App\Core\User\Http\Controllers\API\V3\Client\ResumeController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/UserController.php.html#28">App\Core\User\Http\Controllers\API\V3\Client\UserController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/UserLastActivityLogController.php.html#27">App\Core\User\Http\Controllers\API\V3\Client\UserLastActivityLogController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/UserRequestController.php.html#27">App\Core\User\Http\Controllers\API\V3\Client\UserRequestController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/UserSettingController.php.html#27">App\Core\User\Http\Controllers\API\V3\Client\UserSettingController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/Authentication/AuthController.php.html#37">App\Core\User\Http\Controllers\Authentication\AuthController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/Authentication/PasswordResetController.php.html#31">App\Core\User\Http\Controllers\Authentication\PasswordResetController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/Authentication/UserInformationController.php.html#30">App\Core\User\Http\Controllers\Authentication\UserInformationController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/Authentication/VerificationController.php.html#35">App\Core\User\Http\Controllers\Authentication\VerificationController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/ResumeController.php.html#28">App\Core\User\Http\Controllers\ResumeController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/UserAddressController.php.html#25">App\Core\User\Http\Controllers\UserAddressController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/UserController.php.html#37">App\Core\User\Http\Controllers\UserController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/UserUpdateController.php.html#33">App\Core\User\Http\Controllers\UserUpdateController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/UsersFilter.php.html#9">App\Core\User\Http\Filters\UsersFilter</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Middlewares/CheckUserAccessToken.php.html#29">App\Core\User\Http\Middlewares\CheckUserAccessToken</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V1/ChangeEmailRequest.php.html#7">App\Core\User\Http\Requests\API\V1\ChangeEmailRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V1/ChangePasswordRequest.php.html#8">App\Core\User\Http\Requests\API\V1\ChangePasswordRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V1/SetRolesRequest.php.html#7">App\Core\User\Http\Requests\API\V1\SetRolesRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V1/VerifyMobileRequest.php.html#7">App\Core\User\Http\Requests\API\V1\VerifyMobileRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V3/Admin/LogoutAccessTokenRequest.php.html#22">App\Core\User\Http\Requests\API\V3\Admin\LogoutAccessTokenRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V3/Admin/ResumeStoreRequest.php.html#7">App\Core\User\Http\Requests\API\V3\Admin\ResumeStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V3/Admin/ResumeUpdateRequest.php.html#7">App\Core\User\Http\Requests\API\V3\Admin\ResumeUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V3/Admin/UserRequestStoreRequest.php.html#7">App\Core\User\Http\Requests\API\V3\Admin\UserRequestStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V3/Admin/UserRequestUpdateRequest.php.html#7">App\Core\User\Http\Requests\API\V3\Admin\UserRequestUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V3/Admin/UserSettingStoreRequest.php.html#7">App\Core\User\Http\Requests\API\V3\Admin\UserSettingStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V3/Admin/UserSettingUpdateRequest.php.html#7">App\Core\User\Http\Requests\API\V3\Admin\UserSettingUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V3/Admin/UserStoreRequest.php.html#7">App\Core\User\Http\Requests\API\V3\Admin\UserStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V3/Admin/UserUpdateRequest.php.html#7">App\Core\User\Http\Requests\API\V3\Admin\UserUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V3/Client/ResumeStoreRequest.php.html#7">App\Core\User\Http\Requests\API\V3\Client\ResumeStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V3/Client/ResumeUpdateRequest.php.html#7">App\Core\User\Http\Requests\API\V3\Client\ResumeUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V3/Client/UserRequestStoreRequest.php.html#7">App\Core\User\Http\Requests\API\V3\Client\UserRequestStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V3/Client/UserRequestUpdateRequest.php.html#7">App\Core\User\Http\Requests\API\V3\Client\UserRequestUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V3/Client/UserSettingStoreRequest.php.html#7">App\Core\User\Http\Requests\API\V3\Client\UserSettingStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V3/Client/UserSettingUpdateRequest.php.html#7">App\Core\User\Http\Requests\API\V3\Client\UserSettingUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V3/Client/UserStoreRequest.php.html#7">App\Core\User\Http\Requests\API\V3\Client\UserStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V3/Client/UserUpdateRequest.php.html#7">App\Core\User\Http\Requests\API\V3\Client\UserUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/Web/CreateNewRequest.php.html#7">App\Core\User\Http\Requests\Web\CreateNewRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/Web/CreateResumeRequest.php.html#22">App\Core\User\Http\Requests\Web\CreateResumeRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/Web/LoginOrRegisterRequest.php.html#24">App\Core\User\Http\Requests\Web\LoginOrRegisterRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/Web/LoginRequest.php.html#25">App\Core\User\Http\Requests\Web\LoginRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/Web/PreLoginRequest.php.html#8">App\Core\User\Http\Requests\Web\PreLoginRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/Web/UpdateUserAddressRequest.php.html#26">App\Core\User\Http\Requests\Web\UpdateUserAddressRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/Web/UpdateUserInfoRequest.php.html#22">App\Core\User\Http\Requests\Web\UpdateUserInfoRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/Web/UserRequest/ListRequest.php.html#7">App\Core\User\Http\Requests\Web\UserRequest\ListRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Api/V1/MinimumUserResource.php.html#14">App\Core\User\Http\Resources\Api\V1\MinimumUserResource</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Api/V1/UserEnrollmentsResource.php.html#8">App\Core\User\Http\Resources\Api\V1\UserEnrollmentsResource</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Api/V1/UserProductResource.php.html#11">App\Core\User\Http\Resources\Api\V1\UserProductResource</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Api/V1/UserResource.php.html#8">App\Core\User\Http\Resources\Api\V1\UserResource</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/FacultyMemberResourceCollection.php.html#14">App\Core\User\Http\Resources\FacultyMemberResourceCollection</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/UserBaseResourceCollection.php.html#10">App\Core\User\Http\Resources\UserBaseResourceCollection</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/UserMeResourceCollection.php.html#11">App\Core\User\Http\Resources\UserMeResourceCollection</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/UserResourceCollection.php.html#13">App\Core\User\Http\Resources\UserResourceCollection</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/UserResumeCollection.php.html#24">App\Core\User\Http\Resources\UserResumeCollection</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Responses/AccessTokenMiddlewareResponse.php.html#9">App\Core\User\Http\Responses\AccessTokenMiddlewareResponse</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/AccessTokenTransformer.php.html#28">App\Core\User\Http\Transformers\AccessTokenTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/ResumeTransformer.php.html#24">App\Core\User\Http\Transformers\V3\Admin\ResumeTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/UserRequestTransformer.php.html#24">App\Core\User\Http\Transformers\V3\Admin\UserRequestTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/UserSettingTransformer.php.html#24">App\Core\User\Http\Transformers\V3\Admin\UserSettingTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/UserTransformer.php.html#41">App\Core\User\Http\Transformers\V3\Admin\UserTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/AuthTransformer.php.html#23">App\Core\User\Http\Transformers\V3\Client\AuthTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/ResumeTransformer.php.html#24">App\Core\User\Http\Transformers\V3\Client\ResumeTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/SafeUserTransformer.php.html#14">App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/UserRequestTransformer.php.html#24">App\Core\User\Http\Transformers\V3\Client\UserRequestTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/UserSettingTransformer.php.html#24">App\Core\User\Http\Transformers\V3\Client\UserSettingTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/UserTransformer.php.html#43">App\Core\User\Http\Transformers\V3\Client\UserTransformer</a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Controllers/UserUpdateController.php.html#33">App\Core\User\Http\Controllers\UserUpdateController</a></td><td class="text-right">506</td></tr>
+       <tr><td><a href="Controllers/Authentication/AuthController.php.html#37">App\Core\User\Http\Controllers\Authentication\AuthController</a></td><td class="text-right">182</td></tr>
+       <tr><td><a href="Controllers/Authentication/VerificationController.php.html#35">App\Core\User\Http\Controllers\Authentication\VerificationController</a></td><td class="text-right">156</td></tr>
+       <tr><td><a href="Controllers/UserController.php.html#37">App\Core\User\Http\Controllers\UserController</a></td><td class="text-right">156</td></tr>
+       <tr><td><a href="Resources/FacultyMemberResourceCollection.php.html#14">App\Core\User\Http\Resources\FacultyMemberResourceCollection</a></td><td class="text-right">156</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/AuthController.php.html#39">App\Core\User\Http\Controllers\API\V3\Client\AuthController</a></td><td class="text-right">132</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/AccountSetupController.php.html#36">App\Core\User\Http\Controllers\API\V3\Client\AccountSetupController</a></td><td class="text-right">90</td></tr>
+       <tr><td><a href="Controllers/Authentication/PasswordResetController.php.html#31">App\Core\User\Http\Controllers\Authentication\PasswordResetController</a></td><td class="text-right">90</td></tr>
+       <tr><td><a href="Controllers/Authentication/UserInformationController.php.html#30">App\Core\User\Http\Controllers\Authentication\UserInformationController</a></td><td class="text-right">90</td></tr>
+       <tr><td><a href="Controllers/API/V1/UserActionController.php.html#33">App\Core\User\Http\Controllers\API\V1\UserActionController</a></td><td class="text-right">72</td></tr>
+       <tr><td><a href="Middlewares/CheckUserAccessToken.php.html#29">App\Core\User\Http\Middlewares\CheckUserAccessToken</a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Transformers/AccessTokenTransformer.php.html#28">App\Core\User\Http\Transformers\AccessTokenTransformer</a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Controllers/API/V1/UserInformationController.php.html#36">App\Core\User\Http\Controllers\API\V1\UserInformationController</a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/AccessTokenController.php.html#26">App\Core\User\Http\Controllers\API\V3\Client\AccessTokenController</a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Requests/Web/LoginRequest.php.html#25">App\Core\User\Http\Requests\Web\LoginRequest</a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Requests/Web/PreLoginRequest.php.html#8">App\Core\User\Http\Requests\Web\PreLoginRequest</a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Controllers/API/V1/UserResumeController.php.html#12">App\Core\User\Http\Controllers\API\V1\UserResumeController</a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Resources/UserMeResourceCollection.php.html#11">App\Core\User\Http\Resources\UserMeResourceCollection</a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Responses/AccessTokenMiddlewareResponse.php.html#9">App\Core\User\Http\Responses\AccessTokenMiddlewareResponse</a></td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Controllers/API/V1/UserActionController.php.html#35"><abbr title="App\Core\User\Http\Controllers\API\V1\UserActionController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V1/UserActionController.php.html#54"><abbr title="App\Core\User\Http\Controllers\API\V1\UserActionController::sendOtpForMobileNumber">sendOtpForMobileNumber</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V1/UserActionController.php.html#86"><abbr title="App\Core\User\Http\Controllers\API\V1\UserActionController::verifyCodeForUpdatingMobileNumber">verifyCodeForUpdatingMobileNumber</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V1/UserInformationController.php.html#38"><abbr title="App\Core\User\Http\Controllers\API\V1\UserInformationController::rich">rich</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V1/UserInformationController.php.html#48"><abbr title="App\Core\User\Http\Controllers\API\V1\UserInformationController::getCurrentUserData">getCurrentUserData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V1/UserInformationController.php.html#79"><abbr title="App\Core\User\Http\Controllers\API\V1\UserInformationController::getStats">getStats</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V1/UserResumeController.php.html#14"><abbr title="App\Core\User\Http\Controllers\API\V1\UserResumeController::resume">resume</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/ResumeController.php.html#29"><abbr title="App\Core\User\Http\Controllers\API\V3\Admin\ResumeController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/ResumeController.php.html#61"><abbr title="App\Core\User\Http\Controllers\API\V3\Admin\ResumeController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/ResumeController.php.html#68"><abbr title="App\Core\User\Http\Controllers\API\V3\Admin\ResumeController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/ResumeController.php.html#75"><abbr title="App\Core\User\Http\Controllers\API\V3\Admin\ResumeController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/UserController.php.html#29"><abbr title="App\Core\User\Http\Controllers\API\V3\Admin\UserController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/UserController.php.html#61"><abbr title="App\Core\User\Http\Controllers\API\V3\Admin\UserController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/UserController.php.html#68"><abbr title="App\Core\User\Http\Controllers\API\V3\Admin\UserController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/UserController.php.html#75"><abbr title="App\Core\User\Http\Controllers\API\V3\Admin\UserController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/UserRequestController.php.html#29"><abbr title="App\Core\User\Http\Controllers\API\V3\Admin\UserRequestController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/UserRequestController.php.html#61"><abbr title="App\Core\User\Http\Controllers\API\V3\Admin\UserRequestController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/UserRequestController.php.html#68"><abbr title="App\Core\User\Http\Controllers\API\V3\Admin\UserRequestController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/UserRequestController.php.html#75"><abbr title="App\Core\User\Http\Controllers\API\V3\Admin\UserRequestController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/UserSettingController.php.html#29"><abbr title="App\Core\User\Http\Controllers\API\V3\Admin\UserSettingController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/UserSettingController.php.html#61"><abbr title="App\Core\User\Http\Controllers\API\V3\Admin\UserSettingController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/UserSettingController.php.html#68"><abbr title="App\Core\User\Http\Controllers\API\V3\Admin\UserSettingController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/UserSettingController.php.html#75"><abbr title="App\Core\User\Http\Controllers\API\V3\Admin\UserSettingController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/AccessTokenController.php.html#28"><abbr title="App\Core\User\Http\Controllers\API\V3\Client\AccessTokenController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/AccessTokenController.php.html#33"><abbr title="App\Core\User\Http\Controllers\API\V3\Client\AccessTokenController::logout">logout</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/AccountSetupController.php.html#38"><abbr title="App\Core\User\Http\Controllers\API\V3\Client\AccountSetupController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/AccountSetupController.php.html#48"><abbr title="App\Core\User\Http\Controllers\API\V3\Client\AccountSetupController::changePassword">changePassword</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/AccountSetupController.php.html#80"><abbr title="App\Core\User\Http\Controllers\API\V3\Client\AccountSetupController::resetPassword">resetPassword</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/AccountSetupController.php.html#118"><abbr title="App\Core\User\Http\Controllers\API\V3\Client\AccountSetupController::onboarding">onboarding</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/AccountSetupController.php.html#137"><abbr title="App\Core\User\Http\Controllers\API\V3\Client\AccountSetupController::checkExists">checkExists</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/AuthController.php.html#41"><abbr title="App\Core\User\Http\Controllers\API\V3\Client\AuthController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/AuthController.php.html#48"><abbr title="App\Core\User\Http\Controllers\API\V3\Client\AuthController::authSetting">authSetting</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/AuthController.php.html#59"><abbr title="App\Core\User\Http\Controllers\API\V3\Client\AuthController::sendToken">sendToken</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/AuthController.php.html#84"><abbr title="App\Core\User\Http\Controllers\API\V3\Client\AuthController::auth">auth</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/AuthController.php.html#113"><abbr title="App\Core\User\Http\Controllers\API\V3\Client\AuthController::login">login</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/AuthController.php.html#142"><abbr title="App\Core\User\Http\Controllers\API\V3\Client\AuthController::logout">logout</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/AuthController.php.html#168"><abbr title="App\Core\User\Http\Controllers\API\V3\Client\AuthController::register">register</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/ResumeController.php.html#29"><abbr title="App\Core\User\Http\Controllers\API\V3\Client\ResumeController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/ResumeController.php.html#61"><abbr title="App\Core\User\Http\Controllers\API\V3\Client\ResumeController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/ResumeController.php.html#68"><abbr title="App\Core\User\Http\Controllers\API\V3\Client\ResumeController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/ResumeController.php.html#75"><abbr title="App\Core\User\Http\Controllers\API\V3\Client\ResumeController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/UserController.php.html#30"><abbr title="App\Core\User\Http\Controllers\API\V3\Client\UserController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/UserController.php.html#62"><abbr title="App\Core\User\Http\Controllers\API\V3\Client\UserController::profile">profile</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/UserController.php.html#69"><abbr title="App\Core\User\Http\Controllers\API\V3\Client\UserController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/UserController.php.html#76"><abbr title="App\Core\User\Http\Controllers\API\V3\Client\UserController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/UserController.php.html#83"><abbr title="App\Core\User\Http\Controllers\API\V3\Client\UserController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/UserLastActivityLogController.php.html#29"><abbr title="App\Core\User\Http\Controllers\API\V3\Client\UserLastActivityLogController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/UserLastActivityLogController.php.html#34"><abbr title="App\Core\User\Http\Controllers\API\V3\Client\UserLastActivityLogController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/UserRequestController.php.html#29"><abbr title="App\Core\User\Http\Controllers\API\V3\Client\UserRequestController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/UserRequestController.php.html#61"><abbr title="App\Core\User\Http\Controllers\API\V3\Client\UserRequestController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/UserRequestController.php.html#68"><abbr title="App\Core\User\Http\Controllers\API\V3\Client\UserRequestController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/UserRequestController.php.html#75"><abbr title="App\Core\User\Http\Controllers\API\V3\Client\UserRequestController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/UserSettingController.php.html#29"><abbr title="App\Core\User\Http\Controllers\API\V3\Client\UserSettingController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/UserSettingController.php.html#61"><abbr title="App\Core\User\Http\Controllers\API\V3\Client\UserSettingController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/UserSettingController.php.html#68"><abbr title="App\Core\User\Http\Controllers\API\V3\Client\UserSettingController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/UserSettingController.php.html#75"><abbr title="App\Core\User\Http\Controllers\API\V3\Client\UserSettingController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/Authentication/AuthController.php.html#43"><abbr title="App\Core\User\Http\Controllers\Authentication\AuthController::screen">screen</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/Authentication/AuthController.php.html#53"><abbr title="App\Core\User\Http\Controllers\Authentication\AuthController::preLogin">preLogin</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/Authentication/AuthController.php.html#63"><abbr title="App\Core\User\Http\Controllers\Authentication\AuthController::login">login</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/Authentication/AuthController.php.html#92"><abbr title="App\Core\User\Http\Controllers\Authentication\AuthController::register">register</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/Authentication/AuthController.php.html#128"><abbr title="App\Core\User\Http\Controllers\Authentication\AuthController::loginOrRegister">loginOrRegister</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/Authentication/AuthController.php.html#155"><abbr title="App\Core\User\Http\Controllers\Authentication\AuthController::logout">logout</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/Authentication/PasswordResetController.php.html#33"><abbr title="App\Core\User\Http\Controllers\Authentication\PasswordResetController::requestForm">requestForm</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/Authentication/PasswordResetController.php.html#38"><abbr title="App\Core\User\Http\Controllers\Authentication\PasswordResetController::verifyRequest">verifyRequest</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/Authentication/PasswordResetController.php.html#65"><abbr title="App\Core\User\Http\Controllers\Authentication\PasswordResetController::resetForm">resetForm</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/Authentication/PasswordResetController.php.html#76"><abbr title="App\Core\User\Http\Controllers\Authentication\PasswordResetController::reset">reset</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/Authentication/UserInformationController.php.html#32"><abbr title="App\Core\User\Http\Controllers\Authentication\UserInformationController::mobileUpdate">mobileUpdate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/Authentication/UserInformationController.php.html#74"><abbr title="App\Core\User\Http\Controllers\Authentication\UserInformationController::emailUpdate">emailUpdate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/Authentication/VerificationController.php.html#39"><abbr title="App\Core\User\Http\Controllers\Authentication\VerificationController::send">send</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/Authentication/VerificationController.php.html#67"><abbr title="App\Core\User\Http\Controllers\Authentication\VerificationController::form">form</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/Authentication/VerificationController.php.html#85"><abbr title="App\Core\User\Http\Controllers\Authentication\VerificationController::verify">verify</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/ResumeController.php.html#30"><abbr title="App\Core\User\Http\Controllers\ResumeController::form">form</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/ResumeController.php.html#40"><abbr title="App\Core\User\Http\Controllers\ResumeController::save">save</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/UserAddressController.php.html#29"><abbr title="App\Core\User\Http\Controllers\UserAddressController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/UserAddressController.php.html#35"><abbr title="App\Core\User\Http\Controllers\UserAddressController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/UserController.php.html#39"><abbr title="App\Core\User\Http\Controllers\UserController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/UserController.php.html#44"><abbr title="App\Core\User\Http\Controllers\UserController::getProfile">getProfile</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/UserController.php.html#49"><abbr title="App\Core\User\Http\Controllers\UserController::list">list</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/UserController.php.html#76"><abbr title="App\Core\User\Http\Controllers\UserController::getForSelect">getForSelect</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/UserController.php.html#93"><abbr title="App\Core\User\Http\Controllers\UserController::create">create</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/UserController.php.html#108"><abbr title="App\Core\User\Http\Controllers\UserController::loginAsAnotherUser">loginAsAnotherUser</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/UserController.php.html#122"><abbr title="App\Core\User\Http\Controllers\UserController::loginAsYourself">loginAsYourself</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/UserController.php.html#135"><abbr title="App\Core\User\Http\Controllers\UserController::importFrom">importFrom</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/UserController.php.html#148"><abbr title="App\Core\User\Http\Controllers\UserController::import">import</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/UserUpdateController.php.html#35"><abbr title="App\Core\User\Http\Controllers\UserUpdateController::updatePassword">updatePassword</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/UserUpdateController.php.html#53"><abbr title="App\Core\User\Http\Controllers\UserUpdateController::updateInfo">updateInfo</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/UserUpdateController.php.html#66"><abbr title="App\Core\User\Http\Controllers\UserUpdateController::updateMobile">updateMobile</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/UserUpdateController.php.html#88"><abbr title="App\Core\User\Http\Controllers\UserUpdateController::updateMobileDirectly">updateMobileDirectly</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/UserUpdateController.php.html#112"><abbr title="App\Core\User\Http\Controllers\UserUpdateController::updatePasswordDirectly">updatePasswordDirectly</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/UserUpdateController.php.html#130"><abbr title="App\Core\User\Http\Controllers\UserUpdateController::updateEmailDirectly">updateEmailDirectly</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/UserUpdateController.php.html#149"><abbr title="App\Core\User\Http\Controllers\UserUpdateController::updateVerificationInfo">updateVerificationInfo</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/UserUpdateController.php.html#168"><abbr title="App\Core\User\Http\Controllers\UserUpdateController::updateNameDirectly">updateNameDirectly</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/UsersFilter.php.html#11"><abbr title="App\Core\User\Http\Filters\UsersFilter::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/UsersFilter.php.html#16"><abbr title="App\Core\User\Http\Filters\UsersFilter::role">role</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/UsersFilter.php.html#25"><abbr title="App\Core\User\Http\Filters\UsersFilter::search">search</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Middlewares/CheckUserAccessToken.php.html#31"><abbr title="App\Core\User\Http\Middlewares\CheckUserAccessToken::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Middlewares/CheckUserAccessToken.php.html#36"><abbr title="App\Core\User\Http\Middlewares\CheckUserAccessToken::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Middlewares/CheckUserAccessToken.php.html#56"><abbr title="App\Core\User\Http\Middlewares\CheckUserAccessToken::getAuthenticatedUser">getAuthenticatedUser</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V1/ChangeEmailRequest.php.html#14"><abbr title="App\Core\User\Http\Requests\API\V1\ChangeEmailRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V1/ChangeEmailRequest.php.html#28"><abbr title="App\Core\User\Http\Requests\API\V1\ChangeEmailRequest::authorize">authorize</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V1/ChangePasswordRequest.php.html#15"><abbr title="App\Core\User\Http\Requests\API\V1\ChangePasswordRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V1/ChangePasswordRequest.php.html#34"><abbr title="App\Core\User\Http\Requests\API\V1\ChangePasswordRequest::authorize">authorize</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V1/SetRolesRequest.php.html#14"><abbr title="App\Core\User\Http\Requests\API\V1\SetRolesRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V1/SetRolesRequest.php.html#27"><abbr title="App\Core\User\Http\Requests\API\V1\SetRolesRequest::authorize">authorize</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V1/VerifyMobileRequest.php.html#14"><abbr title="App\Core\User\Http\Requests\API\V1\VerifyMobileRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V1/VerifyMobileRequest.php.html#27"><abbr title="App\Core\User\Http\Requests\API\V1\VerifyMobileRequest::authorize">authorize</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V3/Admin/LogoutAccessTokenRequest.php.html#24"><abbr title="App\Core\User\Http\Requests\API\V3\Admin\LogoutAccessTokenRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V3/Admin/ResumeStoreRequest.php.html#9"><abbr title="App\Core\User\Http\Requests\API\V3\Admin\ResumeStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V3/Admin/ResumeUpdateRequest.php.html#9"><abbr title="App\Core\User\Http\Requests\API\V3\Admin\ResumeUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V3/Admin/UserRequestStoreRequest.php.html#9"><abbr title="App\Core\User\Http\Requests\API\V3\Admin\UserRequestStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V3/Admin/UserRequestUpdateRequest.php.html#9"><abbr title="App\Core\User\Http\Requests\API\V3\Admin\UserRequestUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V3/Admin/UserSettingStoreRequest.php.html#9"><abbr title="App\Core\User\Http\Requests\API\V3\Admin\UserSettingStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V3/Admin/UserSettingUpdateRequest.php.html#9"><abbr title="App\Core\User\Http\Requests\API\V3\Admin\UserSettingUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V3/Admin/UserStoreRequest.php.html#9"><abbr title="App\Core\User\Http\Requests\API\V3\Admin\UserStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V3/Admin/UserUpdateRequest.php.html#9"><abbr title="App\Core\User\Http\Requests\API\V3\Admin\UserUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V3/Client/ResumeStoreRequest.php.html#9"><abbr title="App\Core\User\Http\Requests\API\V3\Client\ResumeStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V3/Client/ResumeUpdateRequest.php.html#9"><abbr title="App\Core\User\Http\Requests\API\V3\Client\ResumeUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V3/Client/UserRequestStoreRequest.php.html#9"><abbr title="App\Core\User\Http\Requests\API\V3\Client\UserRequestStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V3/Client/UserRequestUpdateRequest.php.html#9"><abbr title="App\Core\User\Http\Requests\API\V3\Client\UserRequestUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V3/Client/UserSettingStoreRequest.php.html#9"><abbr title="App\Core\User\Http\Requests\API\V3\Client\UserSettingStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V3/Client/UserSettingUpdateRequest.php.html#9"><abbr title="App\Core\User\Http\Requests\API\V3\Client\UserSettingUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V3/Client/UserStoreRequest.php.html#9"><abbr title="App\Core\User\Http\Requests\API\V3\Client\UserStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/API/V3/Client/UserUpdateRequest.php.html#9"><abbr title="App\Core\User\Http\Requests\API\V3\Client\UserUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/Web/CreateNewRequest.php.html#14"><abbr title="App\Core\User\Http\Requests\Web\CreateNewRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/Web/CreateNewRequest.php.html#32"><abbr title="App\Core\User\Http\Requests\Web\CreateNewRequest::authorize">authorize</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/Web/CreateResumeRequest.php.html#24"><abbr title="App\Core\User\Http\Requests\Web\CreateResumeRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/Web/LoginOrRegisterRequest.php.html#26"><abbr title="App\Core\User\Http\Requests\Web\LoginOrRegisterRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/Web/LoginOrRegisterRequest.php.html#43"><abbr title="App\Core\User\Http\Requests\Web\LoginOrRegisterRequest::attributes">attributes</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/Web/LoginRequest.php.html#29"><abbr title="App\Core\User\Http\Requests\Web\LoginRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/Web/LoginRequest.php.html#50"><abbr title="App\Core\User\Http\Requests\Web\LoginRequest::attributes">attributes</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/Web/PreLoginRequest.php.html#12"><abbr title="App\Core\User\Http\Requests\Web\PreLoginRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/Web/UpdateUserAddressRequest.php.html#28"><abbr title="App\Core\User\Http\Requests\Web\UpdateUserAddressRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/Web/UpdateUserInfoRequest.php.html#24"><abbr title="App\Core\User\Http\Requests\Web\UpdateUserInfoRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/Web/UserRequest/ListRequest.php.html#14"><abbr title="App\Core\User\Http\Requests\Web\UserRequest\ListRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/Web/UserRequest/ListRequest.php.html#26"><abbr title="App\Core\User\Http\Requests\Web\UserRequest\ListRequest::authorize">authorize</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Api/V1/MinimumUserResource.php.html#16"><abbr title="App\Core\User\Http\Resources\Api\V1\MinimumUserResource::toArray">toArray</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Api/V1/UserEnrollmentsResource.php.html#16"><abbr title="App\Core\User\Http\Resources\Api\V1\UserEnrollmentsResource::toArray">toArray</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Api/V1/UserProductResource.php.html#19"><abbr title="App\Core\User\Http\Resources\Api\V1\UserProductResource::toArray">toArray</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/Api/V1/UserResource.php.html#16"><abbr title="App\Core\User\Http\Resources\Api\V1\UserResource::toArray">toArray</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/FacultyMemberResourceCollection.php.html#16"><abbr title="App\Core\User\Http\Resources\FacultyMemberResourceCollection::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/FacultyMemberResourceCollection.php.html#21"><abbr title="App\Core\User\Http\Resources\FacultyMemberResourceCollection::toArray">toArray</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/FacultyMemberResourceCollection.php.html#37"><abbr title="App\Core\User\Http\Resources\FacultyMemberResourceCollection::getTotalOfAllProductAttachmentDuration">getTotalOfAllProductAttachmentDuration</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/FacultyMemberResourceCollection.php.html#47"><abbr title="App\Core\User\Http\Resources\FacultyMemberResourceCollection::getRandomDemoItems">getRandomDemoItems</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/FacultyMemberResourceCollection.php.html#73"><abbr title="App\Core\User\Http\Resources\FacultyMemberResourceCollection::getCommunities">getCommunities</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/UserBaseResourceCollection.php.html#17"><abbr title="App\Core\User\Http\Resources\UserBaseResourceCollection::toArray">toArray</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/UserMeResourceCollection.php.html#13"><abbr title="App\Core\User\Http\Resources\UserMeResourceCollection::toArray">toArray</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/UserResourceCollection.php.html#15"><abbr title="App\Core\User\Http\Resources\UserResourceCollection::toArray">toArray</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/UserResumeCollection.php.html#26"><abbr title="App\Core\User\Http\Resources\UserResumeCollection::toArray">toArray</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Resources/UserResumeCollection.php.html#56"><abbr title="App\Core\User\Http\Resources\UserResumeCollection::getResumePath">getResumePath</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Responses/AccessTokenMiddlewareResponse.php.html#11"><abbr title="App\Core\User\Http\Responses\AccessTokenMiddlewareResponse::sessionExpiredResponse">sessionExpiredResponse</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/AccessTokenTransformer.php.html#30"><abbr title="App\Core\User\Http\Transformers\AccessTokenTransformer::transform">transform</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/AccessTokenTransformer.php.html#49"><abbr title="App\Core\User\Http\Transformers\AccessTokenTransformer::getThumbnail">getThumbnail</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/ResumeTransformer.php.html#41"><abbr title="App\Core\User\Http\Transformers\V3\Admin\ResumeTransformer::includeUser">includeUser</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/UserRequestTransformer.php.html#42"><abbr title="App\Core\User\Http\Transformers\V3\Admin\UserRequestTransformer::includeUser">includeUser</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/UserRequestTransformer.php.html#49"><abbr title="App\Core\User\Http\Transformers\V3\Admin\UserRequestTransformer::includeResponder">includeResponder</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/UserSettingTransformer.php.html#41"><abbr title="App\Core\User\Http\Transformers\V3\Admin\UserSettingTransformer::includeUser">includeUser</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/UserTransformer.php.html#95"><abbr title="App\Core\User\Http\Transformers\V3\Admin\UserTransformer::includeFaculty">includeFaculty</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/UserTransformer.php.html#102"><abbr title="App\Core\User\Http\Transformers\V3\Admin\UserTransformer::includeEmployee">includeEmployee</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/UserTransformer.php.html#109"><abbr title="App\Core\User\Http\Transformers\V3\Admin\UserTransformer::includeProducts">includeProducts</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/UserTransformer.php.html#116"><abbr title="App\Core\User\Http\Transformers\V3\Admin\UserTransformer::includeEnrollments">includeEnrollments</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/UserTransformer.php.html#123"><abbr title="App\Core\User\Http\Transformers\V3\Admin\UserTransformer::includeNotes">includeNotes</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/UserTransformer.php.html#130"><abbr title="App\Core\User\Http\Transformers\V3\Admin\UserTransformer::includePosts">includePosts</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/UserTransformer.php.html#137"><abbr title="App\Core\User\Http\Transformers\V3\Admin\UserTransformer::includeAddresses">includeAddresses</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/UserTransformer.php.html#144"><abbr title="App\Core\User\Http\Transformers\V3\Admin\UserTransformer::includeOccasions">includeOccasions</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/UserTransformer.php.html#151"><abbr title="App\Core\User\Http\Transformers\V3\Admin\UserTransformer::includeResume">includeResume</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/UserTransformer.php.html#158"><abbr title="App\Core\User\Http\Transformers\V3\Admin\UserTransformer::includeBankAccounts">includeBankAccounts</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/UserTransformer.php.html#172"><abbr title="App\Core\User\Http\Transformers\V3\Admin\UserTransformer::includeConversations">includeConversations</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/UserTransformer.php.html#179"><abbr title="App\Core\User\Http\Transformers\V3\Admin\UserTransformer::includeMessages">includeMessages</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/UserTransformer.php.html#186"><abbr title="App\Core\User\Http\Transformers\V3\Admin\UserTransformer::includeUserSettings">includeUserSettings</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/UserTransformer.php.html#193"><abbr title="App\Core\User\Http\Transformers\V3\Admin\UserTransformer::includeReplies">includeReplies</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/UserTransformer.php.html#200"><abbr title="App\Core\User\Http\Transformers\V3\Admin\UserTransformer::includeMedia">includeMedia</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/UserTransformer.php.html#207"><abbr title="App\Core\User\Http\Transformers\V3\Admin\UserTransformer::includeTasksToFollow">includeTasksToFollow</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/UserTransformer.php.html#214"><abbr title="App\Core\User\Http\Transformers\V3\Admin\UserTransformer::includeTasks">includeTasks</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/UserTransformer.php.html#221"><abbr title="App\Core\User\Http\Transformers\V3\Admin\UserTransformer::addAvatarImageUrl">addAvatarImageUrl</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/AuthTransformer.php.html#29"><abbr title="App\Core\User\Http\Transformers\V3\Client\AuthTransformer::transform">transform</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/ResumeTransformer.php.html#41"><abbr title="App\Core\User\Http\Transformers\V3\Client\ResumeTransformer::includeUser">includeUser</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/SafeUserTransformer.php.html#97"><abbr title="App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer::includeEnrollments">includeEnrollments</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/SafeUserTransformer.php.html#104"><abbr title="App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer::includePosts">includePosts</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/SafeUserTransformer.php.html#111"><abbr title="App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer::includeResume">includeResume</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/SafeUserTransformer.php.html#118"><abbr title="App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer::includeReplies">includeReplies</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/SafeUserTransformer.php.html#125"><abbr title="App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer::addFullName">addFullName</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/SafeUserTransformer.php.html#130"><abbr title="App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer::addAvatar">addAvatar</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/UserRequestTransformer.php.html#42"><abbr title="App\Core\User\Http\Transformers\V3\Client\UserRequestTransformer::includeUser">includeUser</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/UserRequestTransformer.php.html#49"><abbr title="App\Core\User\Http\Transformers\V3\Client\UserRequestTransformer::includeResponder">includeResponder</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/UserSettingTransformer.php.html#41"><abbr title="App\Core\User\Http\Transformers\V3\Client\UserSettingTransformer::includeUser">includeUser</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/UserTransformer.php.html#121"><abbr title="App\Core\User\Http\Transformers\V3\Client\UserTransformer::includeEmployee">includeEmployee</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/UserTransformer.php.html#128"><abbr title="App\Core\User\Http\Transformers\V3\Client\UserTransformer::includeEnrollments">includeEnrollments</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/UserTransformer.php.html#135"><abbr title="App\Core\User\Http\Transformers\V3\Client\UserTransformer::includeNotes">includeNotes</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/UserTransformer.php.html#142"><abbr title="App\Core\User\Http\Transformers\V3\Client\UserTransformer::includePosts">includePosts</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/UserTransformer.php.html#149"><abbr title="App\Core\User\Http\Transformers\V3\Client\UserTransformer::includeAddresses">includeAddresses</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/UserTransformer.php.html#156"><abbr title="App\Core\User\Http\Transformers\V3\Client\UserTransformer::includeOccasions">includeOccasions</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/UserTransformer.php.html#163"><abbr title="App\Core\User\Http\Transformers\V3\Client\UserTransformer::includeResume">includeResume</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/UserTransformer.php.html#170"><abbr title="App\Core\User\Http\Transformers\V3\Client\UserTransformer::includeBankAccounts">includeBankAccounts</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/UserTransformer.php.html#177"><abbr title="App\Core\User\Http\Transformers\V3\Client\UserTransformer::includeShopOrders">includeShopOrders</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/UserTransformer.php.html#184"><abbr title="App\Core\User\Http\Transformers\V3\Client\UserTransformer::includeConversations">includeConversations</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/UserTransformer.php.html#191"><abbr title="App\Core\User\Http\Transformers\V3\Client\UserTransformer::includeMessages">includeMessages</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/UserTransformer.php.html#198"><abbr title="App\Core\User\Http\Transformers\V3\Client\UserTransformer::includeUserSettings">includeUserSettings</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/UserTransformer.php.html#205"><abbr title="App\Core\User\Http\Transformers\V3\Client\UserTransformer::includeReplies">includeReplies</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/UserTransformer.php.html#212"><abbr title="App\Core\User\Http\Transformers\V3\Client\UserTransformer::includeMedia">includeMedia</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/UserTransformer.php.html#219"><abbr title="App\Core\User\Http\Transformers\V3\Client\UserTransformer::includeTasksToFollow">includeTasksToFollow</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/UserTransformer.php.html#226"><abbr title="App\Core\User\Http\Transformers\V3\Client\UserTransformer::includeTasks">includeTasks</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/UserTransformer.php.html#233"><abbr title="App\Core\User\Http\Transformers\V3\Client\UserTransformer::addFullName">addFullName</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/UserTransformer.php.html#238"><abbr title="App\Core\User\Http\Transformers\V3\Client\UserTransformer::addAvatar">addAvatar</abbr></a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Controllers/Authentication/UserInformationController.php.html#32"><abbr title="App\Core\User\Http\Controllers\Authentication\UserInformationController::mobileUpdate">mobileUpdate</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Controllers/Authentication/VerificationController.php.html#67"><abbr title="App\Core\User\Http\Controllers\Authentication\VerificationController::form">form</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Resources/FacultyMemberResourceCollection.php.html#21"><abbr title="App\Core\User\Http\Resources\FacultyMemberResourceCollection::toArray">toArray</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Controllers/API/V1/UserActionController.php.html#54"><abbr title="App\Core\User\Http\Controllers\API\V1\UserActionController::sendOtpForMobileNumber">sendOtpForMobileNumber</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Controllers/Authentication/AuthController.php.html#155"><abbr title="App\Core\User\Http\Controllers\Authentication\AuthController::logout">logout</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Controllers/Authentication/PasswordResetController.php.html#76"><abbr title="App\Core\User\Http\Controllers\Authentication\PasswordResetController::reset">reset</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Controllers/Authentication/UserInformationController.php.html#74"><abbr title="App\Core\User\Http\Controllers\Authentication\UserInformationController::emailUpdate">emailUpdate</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Controllers/Authentication/VerificationController.php.html#39"><abbr title="App\Core\User\Http\Controllers\Authentication\VerificationController::send">send</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Controllers/UserUpdateController.php.html#35"><abbr title="App\Core\User\Http\Controllers\UserUpdateController::updatePassword">updatePassword</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/AccessTokenController.php.html#33"><abbr title="App\Core\User\Http\Controllers\API\V3\Client\AccessTokenController::logout">logout</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/AccountSetupController.php.html#80"><abbr title="App\Core\User\Http\Controllers\API\V3\Client\AccountSetupController::resetPassword">resetPassword</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Controllers/Authentication/AuthController.php.html#92"><abbr title="App\Core\User\Http\Controllers\Authentication\AuthController::register">register</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Controllers/Authentication/VerificationController.php.html#85"><abbr title="App\Core\User\Http\Controllers\Authentication\VerificationController::verify">verify</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Controllers/UserUpdateController.php.html#66"><abbr title="App\Core\User\Http\Controllers\UserUpdateController::updateMobile">updateMobile</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Controllers/UserUpdateController.php.html#88"><abbr title="App\Core\User\Http\Controllers\UserUpdateController::updateMobileDirectly">updateMobileDirectly</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Controllers/UserUpdateController.php.html#149"><abbr title="App\Core\User\Http\Controllers\UserUpdateController::updateVerificationInfo">updateVerificationInfo</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Controllers/UserUpdateController.php.html#168"><abbr title="App\Core\User\Http\Controllers\UserUpdateController::updateNameDirectly">updateNameDirectly</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Middlewares/CheckUserAccessToken.php.html#36"><abbr title="App\Core\User\Http\Middlewares\CheckUserAccessToken::handle">handle</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Requests/Web/LoginRequest.php.html#29"><abbr title="App\Core\User\Http\Requests\Web\LoginRequest::rules">rules</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Requests/Web/PreLoginRequest.php.html#12"><abbr title="App\Core\User\Http\Requests\Web\PreLoginRequest::rules">rules</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Resources/FacultyMemberResourceCollection.php.html#47"><abbr title="App\Core\User\Http\Resources\FacultyMemberResourceCollection::getRandomDemoItems">getRandomDemoItems</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Transformers/AccessTokenTransformer.php.html#30"><abbr title="App\Core\User\Http\Transformers\AccessTokenTransformer::transform">transform</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Controllers/API/V1/UserActionController.php.html#35"><abbr title="App\Core\User\Http\Controllers\API\V1\UserActionController::update">update</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/API/V1/UserActionController.php.html#86"><abbr title="App\Core\User\Http\Controllers\API\V1\UserActionController::verifyCodeForUpdatingMobileNumber">verifyCodeForUpdatingMobileNumber</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/API/V1/UserInformationController.php.html#48"><abbr title="App\Core\User\Http\Controllers\API\V1\UserInformationController::getCurrentUserData">getCurrentUserData</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/API/V1/UserResumeController.php.html#14"><abbr title="App\Core\User\Http\Controllers\API\V1\UserResumeController::resume">resume</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/AccountSetupController.php.html#48"><abbr title="App\Core\User\Http\Controllers\API\V3\Client\AccountSetupController::changePassword">changePassword</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/AccountSetupController.php.html#118"><abbr title="App\Core\User\Http\Controllers\API\V3\Client\AccountSetupController::onboarding">onboarding</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/AuthController.php.html#84"><abbr title="App\Core\User\Http\Controllers\API\V3\Client\AuthController::auth">auth</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/AuthController.php.html#113"><abbr title="App\Core\User\Http\Controllers\API\V3\Client\AuthController::login">login</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/AuthController.php.html#142"><abbr title="App\Core\User\Http\Controllers\API\V3\Client\AuthController::logout">logout</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/AuthController.php.html#168"><abbr title="App\Core\User\Http\Controllers\API\V3\Client\AuthController::register">register</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/Authentication/AuthController.php.html#63"><abbr title="App\Core\User\Http\Controllers\Authentication\AuthController::login">login</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/Authentication/AuthController.php.html#128"><abbr title="App\Core\User\Http\Controllers\Authentication\AuthController::loginOrRegister">loginOrRegister</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/Authentication/PasswordResetController.php.html#38"><abbr title="App\Core\User\Http\Controllers\Authentication\PasswordResetController::verifyRequest">verifyRequest</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/Authentication/PasswordResetController.php.html#65"><abbr title="App\Core\User\Http\Controllers\Authentication\PasswordResetController::resetForm">resetForm</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/UserController.php.html#108"><abbr title="App\Core\User\Http\Controllers\UserController::loginAsAnotherUser">loginAsAnotherUser</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/UserController.php.html#122"><abbr title="App\Core\User\Http\Controllers\UserController::loginAsYourself">loginAsYourself</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/UserController.php.html#148"><abbr title="App\Core\User\Http\Controllers\UserController::import">import</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/UserUpdateController.php.html#53"><abbr title="App\Core\User\Http\Controllers\UserUpdateController::updateInfo">updateInfo</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/UserUpdateController.php.html#112"><abbr title="App\Core\User\Http\Controllers\UserUpdateController::updatePasswordDirectly">updatePasswordDirectly</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/UserUpdateController.php.html#130"><abbr title="App\Core\User\Http\Controllers\UserUpdateController::updateEmailDirectly">updateEmailDirectly</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Resources/FacultyMemberResourceCollection.php.html#37"><abbr title="App\Core\User\Http\Resources\FacultyMemberResourceCollection::getTotalOfAllProductAttachmentDuration">getTotalOfAllProductAttachmentDuration</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Resources/UserMeResourceCollection.php.html#13"><abbr title="App\Core\User\Http\Resources\UserMeResourceCollection::toArray">toArray</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Responses/AccessTokenMiddlewareResponse.php.html#11"><abbr title="App\Core\User\Http\Responses\AccessTokenMiddlewareResponse::sessionExpiredResponse">sessionExpiredResponse</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Transformers/AccessTokenTransformer.php.html#49"><abbr title="App\Core\User\Http\Transformers\AccessTokenTransformer::getThumbnail">getThumbnail</abbr></a></td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 9.2.32</a> using <a href="https://secure.php.net/" target="_top">PHP 8.1.31</a> and <a href="https://phpunit.de/">PHPUnit 9.6.22</a> at Thu Jan 2 18:35:57 +0330 2025.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../../../_js/jquery.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../_js/d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../_js/nv.d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([75,0,0,0,0,0,0,0,0,0,0,2], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([203,0,0,0,0,0,0,0,0,0,0,0], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[0,8,"<a href=\"Controllers\/API\/V1\/UserActionController.php.html#33\">App\\Core\\User\\Http\\Controllers\\API\\V1\\UserActionController<\/a>"],[0,4,"<a href=\"Controllers\/API\/V1\/UserInformationController.php.html#36\">App\\Core\\User\\Http\\Controllers\\API\\V1\\UserInformationController<\/a>"],[0,2,"<a href=\"Controllers\/API\/V1\/UserResumeController.php.html#12\">App\\Core\\User\\Http\\Controllers\\API\\V1\\UserResumeController<\/a>"],[0,4,"<a href=\"Controllers\/API\/V3\/Admin\/ResumeController.php.html#27\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Admin\\ResumeController<\/a>"],[0,4,"<a href=\"Controllers\/API\/V3\/Admin\/UserController.php.html#27\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Admin\\UserController<\/a>"],[0,4,"<a href=\"Controllers\/API\/V3\/Admin\/UserRequestController.php.html#27\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Admin\\UserRequestController<\/a>"],[0,4,"<a href=\"Controllers\/API\/V3\/Admin\/UserSettingController.php.html#27\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Admin\\UserSettingController<\/a>"],[0,4,"<a href=\"Controllers\/API\/V3\/Client\/AccessTokenController.php.html#26\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Client\\AccessTokenController<\/a>"],[0,9,"<a href=\"Controllers\/API\/V3\/Client\/AccountSetupController.php.html#36\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Client\\AccountSetupController<\/a>"],[0,11,"<a href=\"Controllers\/API\/V3\/Client\/AuthController.php.html#39\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Client\\AuthController<\/a>"],[0,4,"<a href=\"Controllers\/API\/V3\/Client\/ResumeController.php.html#27\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Client\\ResumeController<\/a>"],[0,5,"<a href=\"Controllers\/API\/V3\/Client\/UserController.php.html#28\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Client\\UserController<\/a>"],[0,2,"<a href=\"Controllers\/API\/V3\/Client\/UserLastActivityLogController.php.html#27\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Client\\UserLastActivityLogController<\/a>"],[0,4,"<a href=\"Controllers\/API\/V3\/Client\/UserRequestController.php.html#27\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Client\\UserRequestController<\/a>"],[0,4,"<a href=\"Controllers\/API\/V3\/Client\/UserSettingController.php.html#27\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Client\\UserSettingController<\/a>"],[0,13,"<a href=\"Controllers\/Authentication\/AuthController.php.html#37\">App\\Core\\User\\Http\\Controllers\\Authentication\\AuthController<\/a>"],[0,9,"<a href=\"Controllers\/Authentication\/PasswordResetController.php.html#31\">App\\Core\\User\\Http\\Controllers\\Authentication\\PasswordResetController<\/a>"],[0,9,"<a href=\"Controllers\/Authentication\/UserInformationController.php.html#30\">App\\Core\\User\\Http\\Controllers\\Authentication\\UserInformationController<\/a>"],[0,12,"<a href=\"Controllers\/Authentication\/VerificationController.php.html#35\">App\\Core\\User\\Http\\Controllers\\Authentication\\VerificationController<\/a>"],[0,2,"<a href=\"Controllers\/ResumeController.php.html#28\">App\\Core\\User\\Http\\Controllers\\ResumeController<\/a>"],[0,2,"<a href=\"Controllers\/UserAddressController.php.html#25\">App\\Core\\User\\Http\\Controllers\\UserAddressController<\/a>"],[0,12,"<a href=\"Controllers\/UserController.php.html#37\">App\\Core\\User\\Http\\Controllers\\UserController<\/a>"],[0,22,"<a href=\"Controllers\/UserUpdateController.php.html#33\">App\\Core\\User\\Http\\Controllers\\UserUpdateController<\/a>"],[0,3,"<a href=\"Filters\/UsersFilter.php.html#9\">App\\Core\\User\\Http\\Filters\\UsersFilter<\/a>"],[0,5,"<a href=\"Middlewares\/CheckUserAccessToken.php.html#29\">App\\Core\\User\\Http\\Middlewares\\CheckUserAccessToken<\/a>"],[0,2,"<a href=\"Requests\/API\/V1\/ChangeEmailRequest.php.html#7\">App\\Core\\User\\Http\\Requests\\API\\V1\\ChangeEmailRequest<\/a>"],[0,2,"<a href=\"Requests\/API\/V1\/ChangePasswordRequest.php.html#8\">App\\Core\\User\\Http\\Requests\\API\\V1\\ChangePasswordRequest<\/a>"],[0,2,"<a href=\"Requests\/API\/V1\/SetRolesRequest.php.html#7\">App\\Core\\User\\Http\\Requests\\API\\V1\\SetRolesRequest<\/a>"],[0,2,"<a href=\"Requests\/API\/V1\/VerifyMobileRequest.php.html#7\">App\\Core\\User\\Http\\Requests\\API\\V1\\VerifyMobileRequest<\/a>"],[0,1,"<a href=\"Requests\/API\/V3\/Admin\/LogoutAccessTokenRequest.php.html#22\">App\\Core\\User\\Http\\Requests\\API\\V3\\Admin\\LogoutAccessTokenRequest<\/a>"],[0,1,"<a href=\"Requests\/API\/V3\/Admin\/ResumeStoreRequest.php.html#7\">App\\Core\\User\\Http\\Requests\\API\\V3\\Admin\\ResumeStoreRequest<\/a>"],[0,1,"<a href=\"Requests\/API\/V3\/Admin\/ResumeUpdateRequest.php.html#7\">App\\Core\\User\\Http\\Requests\\API\\V3\\Admin\\ResumeUpdateRequest<\/a>"],[0,1,"<a href=\"Requests\/API\/V3\/Admin\/UserRequestStoreRequest.php.html#7\">App\\Core\\User\\Http\\Requests\\API\\V3\\Admin\\UserRequestStoreRequest<\/a>"],[0,1,"<a href=\"Requests\/API\/V3\/Admin\/UserRequestUpdateRequest.php.html#7\">App\\Core\\User\\Http\\Requests\\API\\V3\\Admin\\UserRequestUpdateRequest<\/a>"],[0,1,"<a href=\"Requests\/API\/V3\/Admin\/UserSettingStoreRequest.php.html#7\">App\\Core\\User\\Http\\Requests\\API\\V3\\Admin\\UserSettingStoreRequest<\/a>"],[0,1,"<a href=\"Requests\/API\/V3\/Admin\/UserSettingUpdateRequest.php.html#7\">App\\Core\\User\\Http\\Requests\\API\\V3\\Admin\\UserSettingUpdateRequest<\/a>"],[0,1,"<a href=\"Requests\/API\/V3\/Admin\/UserStoreRequest.php.html#7\">App\\Core\\User\\Http\\Requests\\API\\V3\\Admin\\UserStoreRequest<\/a>"],[0,1,"<a href=\"Requests\/API\/V3\/Admin\/UserUpdateRequest.php.html#7\">App\\Core\\User\\Http\\Requests\\API\\V3\\Admin\\UserUpdateRequest<\/a>"],[0,1,"<a href=\"Requests\/API\/V3\/Client\/ResumeStoreRequest.php.html#7\">App\\Core\\User\\Http\\Requests\\API\\V3\\Client\\ResumeStoreRequest<\/a>"],[0,1,"<a href=\"Requests\/API\/V3\/Client\/ResumeUpdateRequest.php.html#7\">App\\Core\\User\\Http\\Requests\\API\\V3\\Client\\ResumeUpdateRequest<\/a>"],[0,1,"<a href=\"Requests\/API\/V3\/Client\/UserRequestStoreRequest.php.html#7\">App\\Core\\User\\Http\\Requests\\API\\V3\\Client\\UserRequestStoreRequest<\/a>"],[0,1,"<a href=\"Requests\/API\/V3\/Client\/UserRequestUpdateRequest.php.html#7\">App\\Core\\User\\Http\\Requests\\API\\V3\\Client\\UserRequestUpdateRequest<\/a>"],[0,1,"<a href=\"Requests\/API\/V3\/Client\/UserSettingStoreRequest.php.html#7\">App\\Core\\User\\Http\\Requests\\API\\V3\\Client\\UserSettingStoreRequest<\/a>"],[0,1,"<a href=\"Requests\/API\/V3\/Client\/UserSettingUpdateRequest.php.html#7\">App\\Core\\User\\Http\\Requests\\API\\V3\\Client\\UserSettingUpdateRequest<\/a>"],[0,1,"<a href=\"Requests\/API\/V3\/Client\/UserStoreRequest.php.html#7\">App\\Core\\User\\Http\\Requests\\API\\V3\\Client\\UserStoreRequest<\/a>"],[0,1,"<a href=\"Requests\/API\/V3\/Client\/UserUpdateRequest.php.html#7\">App\\Core\\User\\Http\\Requests\\API\\V3\\Client\\UserUpdateRequest<\/a>"],[0,2,"<a href=\"Requests\/Web\/CreateNewRequest.php.html#7\">App\\Core\\User\\Http\\Requests\\Web\\CreateNewRequest<\/a>"],[0,1,"<a href=\"Requests\/Web\/CreateResumeRequest.php.html#22\">App\\Core\\User\\Http\\Requests\\Web\\CreateResumeRequest<\/a>"],[0,2,"<a href=\"Requests\/Web\/LoginOrRegisterRequest.php.html#24\">App\\Core\\User\\Http\\Requests\\Web\\LoginOrRegisterRequest<\/a>"],[0,4,"<a href=\"Requests\/Web\/LoginRequest.php.html#25\">App\\Core\\User\\Http\\Requests\\Web\\LoginRequest<\/a>"],[0,3,"<a href=\"Requests\/Web\/PreLoginRequest.php.html#8\">App\\Core\\User\\Http\\Requests\\Web\\PreLoginRequest<\/a>"],[0,1,"<a href=\"Requests\/Web\/UpdateUserAddressRequest.php.html#26\">App\\Core\\User\\Http\\Requests\\Web\\UpdateUserAddressRequest<\/a>"],[0,1,"<a href=\"Requests\/Web\/UpdateUserInfoRequest.php.html#22\">App\\Core\\User\\Http\\Requests\\Web\\UpdateUserInfoRequest<\/a>"],[0,2,"<a href=\"Requests\/Web\/UserRequest\/ListRequest.php.html#7\">App\\Core\\User\\Http\\Requests\\Web\\UserRequest\\ListRequest<\/a>"],[0,1,"<a href=\"Resources\/Api\/V1\/MinimumUserResource.php.html#14\">App\\Core\\User\\Http\\Resources\\Api\\V1\\MinimumUserResource<\/a>"],[0,1,"<a href=\"Resources\/Api\/V1\/UserEnrollmentsResource.php.html#8\">App\\Core\\User\\Http\\Resources\\Api\\V1\\UserEnrollmentsResource<\/a>"],[0,1,"<a href=\"Resources\/Api\/V1\/UserProductResource.php.html#11\">App\\Core\\User\\Http\\Resources\\Api\\V1\\UserProductResource<\/a>"],[0,1,"<a href=\"Resources\/Api\/V1\/UserResource.php.html#8\">App\\Core\\User\\Http\\Resources\\Api\\V1\\UserResource<\/a>"],[0,12,"<a href=\"Resources\/FacultyMemberResourceCollection.php.html#14\">App\\Core\\User\\Http\\Resources\\FacultyMemberResourceCollection<\/a>"],[0,1,"<a href=\"Resources\/UserBaseResourceCollection.php.html#10\">App\\Core\\User\\Http\\Resources\\UserBaseResourceCollection<\/a>"],[0,2,"<a href=\"Resources\/UserMeResourceCollection.php.html#11\">App\\Core\\User\\Http\\Resources\\UserMeResourceCollection<\/a>"],[0,1,"<a href=\"Resources\/UserResourceCollection.php.html#13\">App\\Core\\User\\Http\\Resources\\UserResourceCollection<\/a>"],[0,2,"<a href=\"Resources\/UserResumeCollection.php.html#24\">App\\Core\\User\\Http\\Resources\\UserResumeCollection<\/a>"],[0,2,"<a href=\"Responses\/AccessTokenMiddlewareResponse.php.html#9\">App\\Core\\User\\Http\\Responses\\AccessTokenMiddlewareResponse<\/a>"],[0,5,"<a href=\"Transformers\/AccessTokenTransformer.php.html#28\">App\\Core\\User\\Http\\Transformers\\AccessTokenTransformer<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/ResumeTransformer.php.html#24\">App\\Core\\User\\Http\\Transformers\\V3\\Admin\\ResumeTransformer<\/a>"],[0,2,"<a href=\"Transformers\/V3\/Admin\/UserRequestTransformer.php.html#24\">App\\Core\\User\\Http\\Transformers\\V3\\Admin\\UserRequestTransformer<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/UserSettingTransformer.php.html#24\">App\\Core\\User\\Http\\Transformers\\V3\\Admin\\UserSettingTransformer<\/a>"],[0,18,"<a href=\"Transformers\/V3\/Admin\/UserTransformer.php.html#41\">App\\Core\\User\\Http\\Transformers\\V3\\Admin\\UserTransformer<\/a>"],[100,0,"<a href=\"Transformers\/V3\/Client\/AccessTokenTransformer.php.html#22\">App\\Core\\User\\Http\\Transformers\\V3\\Client\\AccessTokenTransformer<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/AuthTransformer.php.html#23\">App\\Core\\User\\Http\\Transformers\\V3\\Client\\AuthTransformer<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/ResumeTransformer.php.html#24\">App\\Core\\User\\Http\\Transformers\\V3\\Client\\ResumeTransformer<\/a>"],[0,6,"<a href=\"Transformers\/V3\/Client\/SafeUserTransformer.php.html#14\">App\\Core\\User\\Http\\Transformers\\V3\\Client\\SafeUserTransformer<\/a>"],[100,0,"<a href=\"Transformers\/V3\/Client\/UserLastActivityLogTransformer.php.html#7\">App\\Core\\User\\Http\\Transformers\\V3\\Client\\UserLastActivityLogTransformer<\/a>"],[0,2,"<a href=\"Transformers\/V3\/Client\/UserRequestTransformer.php.html#24\">App\\Core\\User\\Http\\Transformers\\V3\\Client\\UserRequestTransformer<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/UserSettingTransformer.php.html#24\">App\\Core\\User\\Http\\Transformers\\V3\\Client\\UserSettingTransformer<\/a>"],[0,18,"<a href=\"Transformers\/V3\/Client\/UserTransformer.php.html#43\">App\\Core\\User\\Http\\Transformers\\V3\\Client\\UserTransformer<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[0,2,"<a href=\"Controllers\/API\/V1\/UserActionController.php.html#35\">App\\Core\\User\\Http\\Controllers\\API\\V1\\UserActionController::update<\/a>"],[0,4,"<a href=\"Controllers\/API\/V1\/UserActionController.php.html#54\">App\\Core\\User\\Http\\Controllers\\API\\V1\\UserActionController::sendOtpForMobileNumber<\/a>"],[0,2,"<a href=\"Controllers\/API\/V1\/UserActionController.php.html#86\">App\\Core\\User\\Http\\Controllers\\API\\V1\\UserActionController::verifyCodeForUpdatingMobileNumber<\/a>"],[0,1,"<a href=\"Controllers\/API\/V1\/UserInformationController.php.html#38\">App\\Core\\User\\Http\\Controllers\\API\\V1\\UserInformationController::rich<\/a>"],[0,2,"<a href=\"Controllers\/API\/V1\/UserInformationController.php.html#48\">App\\Core\\User\\Http\\Controllers\\API\\V1\\UserInformationController::getCurrentUserData<\/a>"],[0,1,"<a href=\"Controllers\/API\/V1\/UserInformationController.php.html#79\">App\\Core\\User\\Http\\Controllers\\API\\V1\\UserInformationController::getStats<\/a>"],[0,2,"<a href=\"Controllers\/API\/V1\/UserResumeController.php.html#14\">App\\Core\\User\\Http\\Controllers\\API\\V1\\UserResumeController::resume<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/ResumeController.php.html#29\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Admin\\ResumeController::__construct<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/ResumeController.php.html#61\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Admin\\ResumeController::store<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/ResumeController.php.html#68\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Admin\\ResumeController::update<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/ResumeController.php.html#75\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Admin\\ResumeController::delete<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/UserController.php.html#29\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Admin\\UserController::__construct<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/UserController.php.html#61\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Admin\\UserController::store<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/UserController.php.html#68\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Admin\\UserController::update<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/UserController.php.html#75\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Admin\\UserController::delete<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/UserRequestController.php.html#29\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Admin\\UserRequestController::__construct<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/UserRequestController.php.html#61\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Admin\\UserRequestController::store<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/UserRequestController.php.html#68\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Admin\\UserRequestController::update<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/UserRequestController.php.html#75\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Admin\\UserRequestController::delete<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/UserSettingController.php.html#29\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Admin\\UserSettingController::__construct<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/UserSettingController.php.html#61\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Admin\\UserSettingController::store<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/UserSettingController.php.html#68\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Admin\\UserSettingController::update<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/UserSettingController.php.html#75\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Admin\\UserSettingController::delete<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/AccessTokenController.php.html#28\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Client\\AccessTokenController::__construct<\/a>"],[0,3,"<a href=\"Controllers\/API\/V3\/Client\/AccessTokenController.php.html#33\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Client\\AccessTokenController::logout<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/AccountSetupController.php.html#38\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Client\\AccountSetupController::__construct<\/a>"],[0,2,"<a href=\"Controllers\/API\/V3\/Client\/AccountSetupController.php.html#48\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Client\\AccountSetupController::changePassword<\/a>"],[0,3,"<a href=\"Controllers\/API\/V3\/Client\/AccountSetupController.php.html#80\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Client\\AccountSetupController::resetPassword<\/a>"],[0,2,"<a href=\"Controllers\/API\/V3\/Client\/AccountSetupController.php.html#118\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Client\\AccountSetupController::onboarding<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/AccountSetupController.php.html#137\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Client\\AccountSetupController::checkExists<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/AuthController.php.html#41\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Client\\AuthController::__construct<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/AuthController.php.html#48\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Client\\AuthController::authSetting<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/AuthController.php.html#59\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Client\\AuthController::sendToken<\/a>"],[0,2,"<a href=\"Controllers\/API\/V3\/Client\/AuthController.php.html#84\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Client\\AuthController::auth<\/a>"],[0,2,"<a href=\"Controllers\/API\/V3\/Client\/AuthController.php.html#113\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Client\\AuthController::login<\/a>"],[0,2,"<a href=\"Controllers\/API\/V3\/Client\/AuthController.php.html#142\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Client\\AuthController::logout<\/a>"],[0,2,"<a href=\"Controllers\/API\/V3\/Client\/AuthController.php.html#168\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Client\\AuthController::register<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/ResumeController.php.html#29\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Client\\ResumeController::__construct<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/ResumeController.php.html#61\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Client\\ResumeController::store<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/ResumeController.php.html#68\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Client\\ResumeController::update<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/ResumeController.php.html#75\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Client\\ResumeController::delete<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/UserController.php.html#30\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Client\\UserController::__construct<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/UserController.php.html#62\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Client\\UserController::profile<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/UserController.php.html#69\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Client\\UserController::store<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/UserController.php.html#76\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Client\\UserController::update<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/UserController.php.html#83\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Client\\UserController::delete<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/UserLastActivityLogController.php.html#29\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Client\\UserLastActivityLogController::__construct<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/UserLastActivityLogController.php.html#34\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Client\\UserLastActivityLogController::store<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/UserRequestController.php.html#29\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Client\\UserRequestController::__construct<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/UserRequestController.php.html#61\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Client\\UserRequestController::store<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/UserRequestController.php.html#68\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Client\\UserRequestController::update<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/UserRequestController.php.html#75\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Client\\UserRequestController::delete<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/UserSettingController.php.html#29\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Client\\UserSettingController::__construct<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/UserSettingController.php.html#61\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Client\\UserSettingController::store<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/UserSettingController.php.html#68\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Client\\UserSettingController::update<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/UserSettingController.php.html#75\">App\\Core\\User\\Http\\Controllers\\API\\V3\\Client\\UserSettingController::delete<\/a>"],[0,1,"<a href=\"Controllers\/Authentication\/AuthController.php.html#43\">App\\Core\\User\\Http\\Controllers\\Authentication\\AuthController::screen<\/a>"],[0,1,"<a href=\"Controllers\/Authentication\/AuthController.php.html#53\">App\\Core\\User\\Http\\Controllers\\Authentication\\AuthController::preLogin<\/a>"],[0,2,"<a href=\"Controllers\/Authentication\/AuthController.php.html#63\">App\\Core\\User\\Http\\Controllers\\Authentication\\AuthController::login<\/a>"],[0,3,"<a href=\"Controllers\/Authentication\/AuthController.php.html#92\">App\\Core\\User\\Http\\Controllers\\Authentication\\AuthController::register<\/a>"],[0,2,"<a href=\"Controllers\/Authentication\/AuthController.php.html#128\">App\\Core\\User\\Http\\Controllers\\Authentication\\AuthController::loginOrRegister<\/a>"],[0,4,"<a href=\"Controllers\/Authentication\/AuthController.php.html#155\">App\\Core\\User\\Http\\Controllers\\Authentication\\AuthController::logout<\/a>"],[0,1,"<a href=\"Controllers\/Authentication\/PasswordResetController.php.html#33\">App\\Core\\User\\Http\\Controllers\\Authentication\\PasswordResetController::requestForm<\/a>"],[0,2,"<a href=\"Controllers\/Authentication\/PasswordResetController.php.html#38\">App\\Core\\User\\Http\\Controllers\\Authentication\\PasswordResetController::verifyRequest<\/a>"],[0,2,"<a href=\"Controllers\/Authentication\/PasswordResetController.php.html#65\">App\\Core\\User\\Http\\Controllers\\Authentication\\PasswordResetController::resetForm<\/a>"],[0,4,"<a href=\"Controllers\/Authentication\/PasswordResetController.php.html#76\">App\\Core\\User\\Http\\Controllers\\Authentication\\PasswordResetController::reset<\/a>"],[0,5,"<a href=\"Controllers\/Authentication\/UserInformationController.php.html#32\">App\\Core\\User\\Http\\Controllers\\Authentication\\UserInformationController::mobileUpdate<\/a>"],[0,4,"<a href=\"Controllers\/Authentication\/UserInformationController.php.html#74\">App\\Core\\User\\Http\\Controllers\\Authentication\\UserInformationController::emailUpdate<\/a>"],[0,4,"<a href=\"Controllers\/Authentication\/VerificationController.php.html#39\">App\\Core\\User\\Http\\Controllers\\Authentication\\VerificationController::send<\/a>"],[0,5,"<a href=\"Controllers\/Authentication\/VerificationController.php.html#67\">App\\Core\\User\\Http\\Controllers\\Authentication\\VerificationController::form<\/a>"],[0,3,"<a href=\"Controllers\/Authentication\/VerificationController.php.html#85\">App\\Core\\User\\Http\\Controllers\\Authentication\\VerificationController::verify<\/a>"],[0,1,"<a href=\"Controllers\/ResumeController.php.html#30\">App\\Core\\User\\Http\\Controllers\\ResumeController::form<\/a>"],[0,1,"<a href=\"Controllers\/ResumeController.php.html#40\">App\\Core\\User\\Http\\Controllers\\ResumeController::save<\/a>"],[0,1,"<a href=\"Controllers\/UserAddressController.php.html#29\">App\\Core\\User\\Http\\Controllers\\UserAddressController::__construct<\/a>"],[0,1,"<a href=\"Controllers\/UserAddressController.php.html#35\">App\\Core\\User\\Http\\Controllers\\UserAddressController::update<\/a>"],[0,1,"<a href=\"Controllers\/UserController.php.html#39\">App\\Core\\User\\Http\\Controllers\\UserController::__construct<\/a>"],[0,1,"<a href=\"Controllers\/UserController.php.html#44\">App\\Core\\User\\Http\\Controllers\\UserController::getProfile<\/a>"],[0,1,"<a href=\"Controllers\/UserController.php.html#49\">App\\Core\\User\\Http\\Controllers\\UserController::list<\/a>"],[0,1,"<a href=\"Controllers\/UserController.php.html#76\">App\\Core\\User\\Http\\Controllers\\UserController::getForSelect<\/a>"],[0,1,"<a href=\"Controllers\/UserController.php.html#93\">App\\Core\\User\\Http\\Controllers\\UserController::create<\/a>"],[0,2,"<a href=\"Controllers\/UserController.php.html#108\">App\\Core\\User\\Http\\Controllers\\UserController::loginAsAnotherUser<\/a>"],[0,2,"<a href=\"Controllers\/UserController.php.html#122\">App\\Core\\User\\Http\\Controllers\\UserController::loginAsYourself<\/a>"],[0,1,"<a href=\"Controllers\/UserController.php.html#135\">App\\Core\\User\\Http\\Controllers\\UserController::importFrom<\/a>"],[0,2,"<a href=\"Controllers\/UserController.php.html#148\">App\\Core\\User\\Http\\Controllers\\UserController::import<\/a>"],[0,4,"<a href=\"Controllers\/UserUpdateController.php.html#35\">App\\Core\\User\\Http\\Controllers\\UserUpdateController::updatePassword<\/a>"],[0,2,"<a href=\"Controllers\/UserUpdateController.php.html#53\">App\\Core\\User\\Http\\Controllers\\UserUpdateController::updateInfo<\/a>"],[0,3,"<a href=\"Controllers\/UserUpdateController.php.html#66\">App\\Core\\User\\Http\\Controllers\\UserUpdateController::updateMobile<\/a>"],[0,3,"<a href=\"Controllers\/UserUpdateController.php.html#88\">App\\Core\\User\\Http\\Controllers\\UserUpdateController::updateMobileDirectly<\/a>"],[0,2,"<a href=\"Controllers\/UserUpdateController.php.html#112\">App\\Core\\User\\Http\\Controllers\\UserUpdateController::updatePasswordDirectly<\/a>"],[0,2,"<a href=\"Controllers\/UserUpdateController.php.html#130\">App\\Core\\User\\Http\\Controllers\\UserUpdateController::updateEmailDirectly<\/a>"],[0,3,"<a href=\"Controllers\/UserUpdateController.php.html#149\">App\\Core\\User\\Http\\Controllers\\UserUpdateController::updateVerificationInfo<\/a>"],[0,3,"<a href=\"Controllers\/UserUpdateController.php.html#168\">App\\Core\\User\\Http\\Controllers\\UserUpdateController::updateNameDirectly<\/a>"],[0,1,"<a href=\"Filters\/UsersFilter.php.html#11\">App\\Core\\User\\Http\\Filters\\UsersFilter::__construct<\/a>"],[0,1,"<a href=\"Filters\/UsersFilter.php.html#16\">App\\Core\\User\\Http\\Filters\\UsersFilter::role<\/a>"],[0,1,"<a href=\"Filters\/UsersFilter.php.html#25\">App\\Core\\User\\Http\\Filters\\UsersFilter::search<\/a>"],[0,1,"<a href=\"Middlewares\/CheckUserAccessToken.php.html#31\">App\\Core\\User\\Http\\Middlewares\\CheckUserAccessToken::__construct<\/a>"],[0,3,"<a href=\"Middlewares\/CheckUserAccessToken.php.html#36\">App\\Core\\User\\Http\\Middlewares\\CheckUserAccessToken::handle<\/a>"],[0,1,"<a href=\"Middlewares\/CheckUserAccessToken.php.html#56\">App\\Core\\User\\Http\\Middlewares\\CheckUserAccessToken::getAuthenticatedUser<\/a>"],[0,1,"<a href=\"Requests\/API\/V1\/ChangeEmailRequest.php.html#14\">App\\Core\\User\\Http\\Requests\\API\\V1\\ChangeEmailRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/API\/V1\/ChangeEmailRequest.php.html#28\">App\\Core\\User\\Http\\Requests\\API\\V1\\ChangeEmailRequest::authorize<\/a>"],[0,1,"<a href=\"Requests\/API\/V1\/ChangePasswordRequest.php.html#15\">App\\Core\\User\\Http\\Requests\\API\\V1\\ChangePasswordRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/API\/V1\/ChangePasswordRequest.php.html#34\">App\\Core\\User\\Http\\Requests\\API\\V1\\ChangePasswordRequest::authorize<\/a>"],[0,1,"<a href=\"Requests\/API\/V1\/SetRolesRequest.php.html#14\">App\\Core\\User\\Http\\Requests\\API\\V1\\SetRolesRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/API\/V1\/SetRolesRequest.php.html#27\">App\\Core\\User\\Http\\Requests\\API\\V1\\SetRolesRequest::authorize<\/a>"],[0,1,"<a href=\"Requests\/API\/V1\/VerifyMobileRequest.php.html#14\">App\\Core\\User\\Http\\Requests\\API\\V1\\VerifyMobileRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/API\/V1\/VerifyMobileRequest.php.html#27\">App\\Core\\User\\Http\\Requests\\API\\V1\\VerifyMobileRequest::authorize<\/a>"],[0,1,"<a href=\"Requests\/API\/V3\/Admin\/LogoutAccessTokenRequest.php.html#24\">App\\Core\\User\\Http\\Requests\\API\\V3\\Admin\\LogoutAccessTokenRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/API\/V3\/Admin\/ResumeStoreRequest.php.html#9\">App\\Core\\User\\Http\\Requests\\API\\V3\\Admin\\ResumeStoreRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/API\/V3\/Admin\/ResumeUpdateRequest.php.html#9\">App\\Core\\User\\Http\\Requests\\API\\V3\\Admin\\ResumeUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/API\/V3\/Admin\/UserRequestStoreRequest.php.html#9\">App\\Core\\User\\Http\\Requests\\API\\V3\\Admin\\UserRequestStoreRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/API\/V3\/Admin\/UserRequestUpdateRequest.php.html#9\">App\\Core\\User\\Http\\Requests\\API\\V3\\Admin\\UserRequestUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/API\/V3\/Admin\/UserSettingStoreRequest.php.html#9\">App\\Core\\User\\Http\\Requests\\API\\V3\\Admin\\UserSettingStoreRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/API\/V3\/Admin\/UserSettingUpdateRequest.php.html#9\">App\\Core\\User\\Http\\Requests\\API\\V3\\Admin\\UserSettingUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/API\/V3\/Admin\/UserStoreRequest.php.html#9\">App\\Core\\User\\Http\\Requests\\API\\V3\\Admin\\UserStoreRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/API\/V3\/Admin\/UserUpdateRequest.php.html#9\">App\\Core\\User\\Http\\Requests\\API\\V3\\Admin\\UserUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/API\/V3\/Client\/ResumeStoreRequest.php.html#9\">App\\Core\\User\\Http\\Requests\\API\\V3\\Client\\ResumeStoreRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/API\/V3\/Client\/ResumeUpdateRequest.php.html#9\">App\\Core\\User\\Http\\Requests\\API\\V3\\Client\\ResumeUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/API\/V3\/Client\/UserRequestStoreRequest.php.html#9\">App\\Core\\User\\Http\\Requests\\API\\V3\\Client\\UserRequestStoreRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/API\/V3\/Client\/UserRequestUpdateRequest.php.html#9\">App\\Core\\User\\Http\\Requests\\API\\V3\\Client\\UserRequestUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/API\/V3\/Client\/UserSettingStoreRequest.php.html#9\">App\\Core\\User\\Http\\Requests\\API\\V3\\Client\\UserSettingStoreRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/API\/V3\/Client\/UserSettingUpdateRequest.php.html#9\">App\\Core\\User\\Http\\Requests\\API\\V3\\Client\\UserSettingUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/API\/V3\/Client\/UserStoreRequest.php.html#9\">App\\Core\\User\\Http\\Requests\\API\\V3\\Client\\UserStoreRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/API\/V3\/Client\/UserUpdateRequest.php.html#9\">App\\Core\\User\\Http\\Requests\\API\\V3\\Client\\UserUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/Web\/CreateNewRequest.php.html#14\">App\\Core\\User\\Http\\Requests\\Web\\CreateNewRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/Web\/CreateNewRequest.php.html#32\">App\\Core\\User\\Http\\Requests\\Web\\CreateNewRequest::authorize<\/a>"],[0,1,"<a href=\"Requests\/Web\/CreateResumeRequest.php.html#24\">App\\Core\\User\\Http\\Requests\\Web\\CreateResumeRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/Web\/LoginOrRegisterRequest.php.html#26\">App\\Core\\User\\Http\\Requests\\Web\\LoginOrRegisterRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/Web\/LoginOrRegisterRequest.php.html#43\">App\\Core\\User\\Http\\Requests\\Web\\LoginOrRegisterRequest::attributes<\/a>"],[0,3,"<a href=\"Requests\/Web\/LoginRequest.php.html#29\">App\\Core\\User\\Http\\Requests\\Web\\LoginRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/Web\/LoginRequest.php.html#50\">App\\Core\\User\\Http\\Requests\\Web\\LoginRequest::attributes<\/a>"],[0,3,"<a href=\"Requests\/Web\/PreLoginRequest.php.html#12\">App\\Core\\User\\Http\\Requests\\Web\\PreLoginRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/Web\/UpdateUserAddressRequest.php.html#28\">App\\Core\\User\\Http\\Requests\\Web\\UpdateUserAddressRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/Web\/UpdateUserInfoRequest.php.html#24\">App\\Core\\User\\Http\\Requests\\Web\\UpdateUserInfoRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/Web\/UserRequest\/ListRequest.php.html#14\">App\\Core\\User\\Http\\Requests\\Web\\UserRequest\\ListRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/Web\/UserRequest\/ListRequest.php.html#26\">App\\Core\\User\\Http\\Requests\\Web\\UserRequest\\ListRequest::authorize<\/a>"],[0,1,"<a href=\"Resources\/Api\/V1\/MinimumUserResource.php.html#16\">App\\Core\\User\\Http\\Resources\\Api\\V1\\MinimumUserResource::toArray<\/a>"],[0,1,"<a href=\"Resources\/Api\/V1\/UserEnrollmentsResource.php.html#16\">App\\Core\\User\\Http\\Resources\\Api\\V1\\UserEnrollmentsResource::toArray<\/a>"],[0,1,"<a href=\"Resources\/Api\/V1\/UserProductResource.php.html#19\">App\\Core\\User\\Http\\Resources\\Api\\V1\\UserProductResource::toArray<\/a>"],[0,1,"<a href=\"Resources\/Api\/V1\/UserResource.php.html#16\">App\\Core\\User\\Http\\Resources\\Api\\V1\\UserResource::toArray<\/a>"],[0,1,"<a href=\"Resources\/FacultyMemberResourceCollection.php.html#16\">App\\Core\\User\\Http\\Resources\\FacultyMemberResourceCollection::__construct<\/a>"],[0,5,"<a href=\"Resources\/FacultyMemberResourceCollection.php.html#21\">App\\Core\\User\\Http\\Resources\\FacultyMemberResourceCollection::toArray<\/a>"],[0,2,"<a href=\"Resources\/FacultyMemberResourceCollection.php.html#37\">App\\Core\\User\\Http\\Resources\\FacultyMemberResourceCollection::getTotalOfAllProductAttachmentDuration<\/a>"],[0,3,"<a href=\"Resources\/FacultyMemberResourceCollection.php.html#47\">App\\Core\\User\\Http\\Resources\\FacultyMemberResourceCollection::getRandomDemoItems<\/a>"],[0,1,"<a href=\"Resources\/FacultyMemberResourceCollection.php.html#73\">App\\Core\\User\\Http\\Resources\\FacultyMemberResourceCollection::getCommunities<\/a>"],[0,1,"<a href=\"Resources\/UserBaseResourceCollection.php.html#17\">App\\Core\\User\\Http\\Resources\\UserBaseResourceCollection::toArray<\/a>"],[0,2,"<a href=\"Resources\/UserMeResourceCollection.php.html#13\">App\\Core\\User\\Http\\Resources\\UserMeResourceCollection::toArray<\/a>"],[0,1,"<a href=\"Resources\/UserResourceCollection.php.html#15\">App\\Core\\User\\Http\\Resources\\UserResourceCollection::toArray<\/a>"],[0,1,"<a href=\"Resources\/UserResumeCollection.php.html#26\">App\\Core\\User\\Http\\Resources\\UserResumeCollection::toArray<\/a>"],[0,1,"<a href=\"Resources\/UserResumeCollection.php.html#56\">App\\Core\\User\\Http\\Resources\\UserResumeCollection::getResumePath<\/a>"],[0,2,"<a href=\"Responses\/AccessTokenMiddlewareResponse.php.html#11\">App\\Core\\User\\Http\\Responses\\AccessTokenMiddlewareResponse::sessionExpiredResponse<\/a>"],[0,3,"<a href=\"Transformers\/AccessTokenTransformer.php.html#30\">App\\Core\\User\\Http\\Transformers\\AccessTokenTransformer::transform<\/a>"],[0,2,"<a href=\"Transformers\/AccessTokenTransformer.php.html#49\">App\\Core\\User\\Http\\Transformers\\AccessTokenTransformer::getThumbnail<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/ResumeTransformer.php.html#41\">App\\Core\\User\\Http\\Transformers\\V3\\Admin\\ResumeTransformer::includeUser<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/UserRequestTransformer.php.html#42\">App\\Core\\User\\Http\\Transformers\\V3\\Admin\\UserRequestTransformer::includeUser<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/UserRequestTransformer.php.html#49\">App\\Core\\User\\Http\\Transformers\\V3\\Admin\\UserRequestTransformer::includeResponder<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/UserSettingTransformer.php.html#41\">App\\Core\\User\\Http\\Transformers\\V3\\Admin\\UserSettingTransformer::includeUser<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/UserTransformer.php.html#95\">App\\Core\\User\\Http\\Transformers\\V3\\Admin\\UserTransformer::includeFaculty<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/UserTransformer.php.html#102\">App\\Core\\User\\Http\\Transformers\\V3\\Admin\\UserTransformer::includeEmployee<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/UserTransformer.php.html#109\">App\\Core\\User\\Http\\Transformers\\V3\\Admin\\UserTransformer::includeProducts<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/UserTransformer.php.html#116\">App\\Core\\User\\Http\\Transformers\\V3\\Admin\\UserTransformer::includeEnrollments<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/UserTransformer.php.html#123\">App\\Core\\User\\Http\\Transformers\\V3\\Admin\\UserTransformer::includeNotes<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/UserTransformer.php.html#130\">App\\Core\\User\\Http\\Transformers\\V3\\Admin\\UserTransformer::includePosts<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/UserTransformer.php.html#137\">App\\Core\\User\\Http\\Transformers\\V3\\Admin\\UserTransformer::includeAddresses<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/UserTransformer.php.html#144\">App\\Core\\User\\Http\\Transformers\\V3\\Admin\\UserTransformer::includeOccasions<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/UserTransformer.php.html#151\">App\\Core\\User\\Http\\Transformers\\V3\\Admin\\UserTransformer::includeResume<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/UserTransformer.php.html#158\">App\\Core\\User\\Http\\Transformers\\V3\\Admin\\UserTransformer::includeBankAccounts<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/UserTransformer.php.html#172\">App\\Core\\User\\Http\\Transformers\\V3\\Admin\\UserTransformer::includeConversations<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/UserTransformer.php.html#179\">App\\Core\\User\\Http\\Transformers\\V3\\Admin\\UserTransformer::includeMessages<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/UserTransformer.php.html#186\">App\\Core\\User\\Http\\Transformers\\V3\\Admin\\UserTransformer::includeUserSettings<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/UserTransformer.php.html#193\">App\\Core\\User\\Http\\Transformers\\V3\\Admin\\UserTransformer::includeReplies<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/UserTransformer.php.html#200\">App\\Core\\User\\Http\\Transformers\\V3\\Admin\\UserTransformer::includeMedia<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/UserTransformer.php.html#207\">App\\Core\\User\\Http\\Transformers\\V3\\Admin\\UserTransformer::includeTasksToFollow<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/UserTransformer.php.html#214\">App\\Core\\User\\Http\\Transformers\\V3\\Admin\\UserTransformer::includeTasks<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/UserTransformer.php.html#221\">App\\Core\\User\\Http\\Transformers\\V3\\Admin\\UserTransformer::addAvatarImageUrl<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/AuthTransformer.php.html#29\">App\\Core\\User\\Http\\Transformers\\V3\\Client\\AuthTransformer::transform<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/ResumeTransformer.php.html#41\">App\\Core\\User\\Http\\Transformers\\V3\\Client\\ResumeTransformer::includeUser<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/SafeUserTransformer.php.html#97\">App\\Core\\User\\Http\\Transformers\\V3\\Client\\SafeUserTransformer::includeEnrollments<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/SafeUserTransformer.php.html#104\">App\\Core\\User\\Http\\Transformers\\V3\\Client\\SafeUserTransformer::includePosts<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/SafeUserTransformer.php.html#111\">App\\Core\\User\\Http\\Transformers\\V3\\Client\\SafeUserTransformer::includeResume<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/SafeUserTransformer.php.html#118\">App\\Core\\User\\Http\\Transformers\\V3\\Client\\SafeUserTransformer::includeReplies<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/SafeUserTransformer.php.html#125\">App\\Core\\User\\Http\\Transformers\\V3\\Client\\SafeUserTransformer::addFullName<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/SafeUserTransformer.php.html#130\">App\\Core\\User\\Http\\Transformers\\V3\\Client\\SafeUserTransformer::addAvatar<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/UserRequestTransformer.php.html#42\">App\\Core\\User\\Http\\Transformers\\V3\\Client\\UserRequestTransformer::includeUser<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/UserRequestTransformer.php.html#49\">App\\Core\\User\\Http\\Transformers\\V3\\Client\\UserRequestTransformer::includeResponder<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/UserSettingTransformer.php.html#41\">App\\Core\\User\\Http\\Transformers\\V3\\Client\\UserSettingTransformer::includeUser<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/UserTransformer.php.html#121\">App\\Core\\User\\Http\\Transformers\\V3\\Client\\UserTransformer::includeEmployee<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/UserTransformer.php.html#128\">App\\Core\\User\\Http\\Transformers\\V3\\Client\\UserTransformer::includeEnrollments<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/UserTransformer.php.html#135\">App\\Core\\User\\Http\\Transformers\\V3\\Client\\UserTransformer::includeNotes<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/UserTransformer.php.html#142\">App\\Core\\User\\Http\\Transformers\\V3\\Client\\UserTransformer::includePosts<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/UserTransformer.php.html#149\">App\\Core\\User\\Http\\Transformers\\V3\\Client\\UserTransformer::includeAddresses<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/UserTransformer.php.html#156\">App\\Core\\User\\Http\\Transformers\\V3\\Client\\UserTransformer::includeOccasions<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/UserTransformer.php.html#163\">App\\Core\\User\\Http\\Transformers\\V3\\Client\\UserTransformer::includeResume<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/UserTransformer.php.html#170\">App\\Core\\User\\Http\\Transformers\\V3\\Client\\UserTransformer::includeBankAccounts<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/UserTransformer.php.html#177\">App\\Core\\User\\Http\\Transformers\\V3\\Client\\UserTransformer::includeShopOrders<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/UserTransformer.php.html#184\">App\\Core\\User\\Http\\Transformers\\V3\\Client\\UserTransformer::includeConversations<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/UserTransformer.php.html#191\">App\\Core\\User\\Http\\Transformers\\V3\\Client\\UserTransformer::includeMessages<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/UserTransformer.php.html#198\">App\\Core\\User\\Http\\Transformers\\V3\\Client\\UserTransformer::includeUserSettings<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/UserTransformer.php.html#205\">App\\Core\\User\\Http\\Transformers\\V3\\Client\\UserTransformer::includeReplies<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/UserTransformer.php.html#212\">App\\Core\\User\\Http\\Transformers\\V3\\Client\\UserTransformer::includeMedia<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/UserTransformer.php.html#219\">App\\Core\\User\\Http\\Transformers\\V3\\Client\\UserTransformer::includeTasksToFollow<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/UserTransformer.php.html#226\">App\\Core\\User\\Http\\Transformers\\V3\\Client\\UserTransformer::includeTasks<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/UserTransformer.php.html#233\">App\\Core\\User\\Http\\Transformers\\V3\\Client\\UserTransformer::addFullName<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/UserTransformer.php.html#238\">App\\Core\\User\\Http\\Transformers\\V3\\Client\\UserTransformer::addAvatar<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>

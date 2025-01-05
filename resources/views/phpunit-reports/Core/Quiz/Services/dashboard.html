@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/app/Core/Quiz/Services</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../../../_css/bootstrap.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/nv.d3.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/style.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../../../index.html">/var/www/app</a></li>
+         <li class="breadcrumb-item"><a href="../../index.html">Core</a></li>
+         <li class="breadcrumb-item"><a href="../index.html">Quiz</a></li>
+         <li class="breadcrumb-item"><a href="index.html">Services</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="AnswerService.php.html#10">App\Core\Quiz\Services\AnswerService</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AnswersheetService.php.html#31">App\Core\Quiz\Services\AnswersheetService</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CacheHandlers/QuestionCacheHandler.php.html#24">App\Core\Quiz\Services\CacheHandlers\QuestionCacheHandler</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="QuestionService.php.html#35">App\Core\Quiz\Services\QuestionService</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="QuizAccessService.php.html#9">App\Core\Quiz\Services\QuizAccessService</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Types/DescriptiveAnswer.php.html#11">App\Core\Quiz\Services\Types\DescriptiveAnswer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Types/FileAnswer.php.html#11">App\Core\Quiz\Services\Types\FileAnswer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Types/LikertAnswer.php.html#9">App\Core\Quiz\Services\Types\LikertAnswer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Types/MultiChoiceAnswer.php.html#9">App\Core\Quiz\Services\Types\MultiChoiceAnswer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Types/RepositoryAnswer.php.html#9">App\Core\Quiz\Services\Types\RepositoryAnswer</a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="QuestionService.php.html#35">App\Core\Quiz\Services\QuestionService</a></td><td class="text-right">702</td></tr>
+       <tr><td><a href="AnswersheetService.php.html#31">App\Core\Quiz\Services\AnswersheetService</a></td><td class="text-right">420</td></tr>
+       <tr><td><a href="Types/FileAnswer.php.html#11">App\Core\Quiz\Services\Types\FileAnswer</a></td><td class="text-right">72</td></tr>
+       <tr><td><a href="Types/MultiChoiceAnswer.php.html#9">App\Core\Quiz\Services\Types\MultiChoiceAnswer</a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="Types/DescriptiveAnswer.php.html#11">App\Core\Quiz\Services\Types\DescriptiveAnswer</a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Types/LikertAnswer.php.html#9">App\Core\Quiz\Services\Types\LikertAnswer</a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="AnswerService.php.html#10">App\Core\Quiz\Services\AnswerService</a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="QuizAccessService.php.html#9">App\Core\Quiz\Services\QuizAccessService</a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Types/RepositoryAnswer.php.html#9">App\Core\Quiz\Services\Types\RepositoryAnswer</a></td><td class="text-right">20</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="AnswerService.php.html#12"><abbr title="App\Core\Quiz\Services\AnswerService::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AnswerService.php.html#16"><abbr title="App\Core\Quiz\Services\AnswerService::correction">correction</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AnswersheetService.php.html#33"><abbr title="App\Core\Quiz\Services\AnswersheetService::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AnswersheetService.php.html#38"><abbr title="App\Core\Quiz\Services\AnswersheetService::startAnswersheet">startAnswersheet</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AnswersheetService.php.html#62"><abbr title="App\Core\Quiz\Services\AnswersheetService::endAnswersheet">endAnswersheet</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AnswersheetService.php.html#83"><abbr title="App\Core\Quiz\Services\AnswersheetService::correction">correction</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="AnswersheetService.php.html#111"><abbr title="App\Core\Quiz\Services\AnswersheetService::getStatus">getStatus</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CacheHandlers/QuestionCacheHandler.php.html#26"><abbr title="App\Core\Quiz\Services\CacheHandlers\QuestionCacheHandler::getHostModelID">getHostModelID</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="CacheHandlers/QuestionCacheHandler.php.html#36"><abbr title="App\Core\Quiz\Services\CacheHandlers\QuestionCacheHandler::answerCount">answerCount</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="QuestionService.php.html#37"><abbr title="App\Core\Quiz\Services\QuestionService::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="QuestionService.php.html#44"><abbr title="App\Core\Quiz\Services\QuestionService::answer">answer</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="QuestionService.php.html#81"><abbr title="App\Core\Quiz\Services\QuestionService::checkEndDurationTime">checkEndDurationTime</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="QuestionService.php.html#94"><abbr title="App\Core\Quiz\Services\QuestionService::checkAlreadyAnswer">checkAlreadyAnswer</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="QuestionService.php.html#104"><abbr title="App\Core\Quiz\Services\QuestionService::submitAnswer">submitAnswer</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="QuestionService.php.html#128"><abbr title="App\Core\Quiz\Services\QuestionService::getAnswerStatus">getAnswerStatus</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="QuestionService.php.html#142"><abbr title="App\Core\Quiz\Services\QuestionService::isAnswerCorrect">isAnswerCorrect</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="QuestionService.php.html#151"><abbr title="App\Core\Quiz\Services\QuestionService::getCorrectedAnswer">getCorrectedAnswer</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="QuestionService.php.html#166"><abbr title="App\Core\Quiz\Services\QuestionService::getPoint">getPoint</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="QuestionService.php.html#175"><abbr title="App\Core\Quiz\Services\QuestionService::checkFinishAnswering">checkFinishAnswering</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="QuizAccessService.php.html#11"><abbr title="App\Core\Quiz\Services\QuizAccessService::access">access</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Types/DescriptiveAnswer.php.html#13"><abbr title="App\Core\Quiz\Services\Types\DescriptiveAnswer::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Types/DescriptiveAnswer.php.html#18"><abbr title="App\Core\Quiz\Services\Types\DescriptiveAnswer::validate">validate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Types/DescriptiveAnswer.php.html#34"><abbr title="App\Core\Quiz\Services\Types\DescriptiveAnswer::normalizeAnswer">normalizeAnswer</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Types/DescriptiveAnswer.php.html#39"><abbr title="App\Core\Quiz\Services\Types\DescriptiveAnswer::action">action</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Types/FileAnswer.php.html#15"><abbr title="App\Core\Quiz\Services\Types\FileAnswer::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Types/FileAnswer.php.html#20"><abbr title="App\Core\Quiz\Services\Types\FileAnswer::validate">validate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Types/FileAnswer.php.html#45"><abbr title="App\Core\Quiz\Services\Types\FileAnswer::normalizeAnswer">normalizeAnswer</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Types/FileAnswer.php.html#50"><abbr title="App\Core\Quiz\Services\Types\FileAnswer::action">action</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Types/LikertAnswer.php.html#11"><abbr title="App\Core\Quiz\Services\Types\LikertAnswer::validate">validate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Types/LikertAnswer.php.html#22"><abbr title="App\Core\Quiz\Services\Types\LikertAnswer::normalizeAnswer">normalizeAnswer</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Types/LikertAnswer.php.html#27"><abbr title="App\Core\Quiz\Services\Types\LikertAnswer::action">action</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Types/MultiChoiceAnswer.php.html#11"><abbr title="App\Core\Quiz\Services\Types\MultiChoiceAnswer::validate">validate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Types/MultiChoiceAnswer.php.html#22"><abbr title="App\Core\Quiz\Services\Types\MultiChoiceAnswer::normalizeAnswer">normalizeAnswer</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Types/MultiChoiceAnswer.php.html#31"><abbr title="App\Core\Quiz\Services\Types\MultiChoiceAnswer::action">action</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Types/RepositoryAnswer.php.html#11"><abbr title="App\Core\Quiz\Services\Types\RepositoryAnswer::validate">validate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Types/RepositoryAnswer.php.html#20"><abbr title="App\Core\Quiz\Services\Types\RepositoryAnswer::normalizeAnswer">normalizeAnswer</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Types/RepositoryAnswer.php.html#25"><abbr title="App\Core\Quiz\Services\Types\RepositoryAnswer::action">action</abbr></a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="AnswersheetService.php.html#83"><abbr title="App\Core\Quiz\Services\AnswersheetService::correction">correction</abbr></a></td><td class="text-right">42</td></tr>
+       <tr><td><a href="AnswersheetService.php.html#111"><abbr title="App\Core\Quiz\Services\AnswersheetService::getStatus">getStatus</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="QuestionService.php.html#44"><abbr title="App\Core\Quiz\Services\QuestionService::answer">answer</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="QuestionService.php.html#81"><abbr title="App\Core\Quiz\Services\QuestionService::checkEndDurationTime">checkEndDurationTime</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="QuestionService.php.html#128"><abbr title="App\Core\Quiz\Services\QuestionService::getAnswerStatus">getAnswerStatus</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Types/FileAnswer.php.html#20"><abbr title="App\Core\Quiz\Services\Types\FileAnswer::validate">validate</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="AnswersheetService.php.html#38"><abbr title="App\Core\Quiz\Services\AnswersheetService::startAnswersheet">startAnswersheet</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="AnswersheetService.php.html#62"><abbr title="App\Core\Quiz\Services\AnswersheetService::endAnswersheet">endAnswersheet</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="QuizAccessService.php.html#11"><abbr title="App\Core\Quiz\Services\QuizAccessService::access">access</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="AnswerService.php.html#16"><abbr title="App\Core\Quiz\Services\AnswerService::correction">correction</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="QuestionService.php.html#166"><abbr title="App\Core\Quiz\Services\QuestionService::getPoint">getPoint</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Types/LikertAnswer.php.html#11"><abbr title="App\Core\Quiz\Services\Types\LikertAnswer::validate">validate</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Types/MultiChoiceAnswer.php.html#11"><abbr title="App\Core\Quiz\Services\Types\MultiChoiceAnswer::validate">validate</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="QuestionService.php.html#151"><abbr title="App\Core\Quiz\Services\QuestionService::getCorrectedAnswer">getCorrectedAnswer</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="QuestionService.php.html#175"><abbr title="App\Core\Quiz\Services\QuestionService::checkFinishAnswering">checkFinishAnswering</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Types/DescriptiveAnswer.php.html#18"><abbr title="App\Core\Quiz\Services\Types\DescriptiveAnswer::validate">validate</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Types/MultiChoiceAnswer.php.html#22"><abbr title="App\Core\Quiz\Services\Types\MultiChoiceAnswer::normalizeAnswer">normalizeAnswer</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Types/RepositoryAnswer.php.html#11"><abbr title="App\Core\Quiz\Services\Types\RepositoryAnswer::validate">validate</abbr></a></td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 9.2.32</a> using <a href="https://secure.php.net/" target="_top">PHP 8.1.31</a> and <a href="https://phpunit.de/">PHPUnit 9.6.22</a> at Thu Jan 2 18:35:57 +0330 2025.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../../../_js/jquery.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../_js/d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../_js/nv.d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([10,0,0,0,0,0,0,0,0,0,0,0], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([37,0,0,0,0,0,0,0,0,0,0,0], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[0,4,"<a href=\"AnswerService.php.html#10\">App\\Core\\Quiz\\Services\\AnswerService<\/a>"],[0,20,"<a href=\"AnswersheetService.php.html#31\">App\\Core\\Quiz\\Services\\AnswersheetService<\/a>"],[0,2,"<a href=\"CacheHandlers\/QuestionCacheHandler.php.html#24\">App\\Core\\Quiz\\Services\\CacheHandlers\\QuestionCacheHandler<\/a>"],[0,26,"<a href=\"QuestionService.php.html#35\">App\\Core\\Quiz\\Services\\QuestionService<\/a>"],[0,4,"<a href=\"QuizAccessService.php.html#9\">App\\Core\\Quiz\\Services\\QuizAccessService<\/a>"],[0,5,"<a href=\"Types\/DescriptiveAnswer.php.html#11\">App\\Core\\Quiz\\Services\\Types\\DescriptiveAnswer<\/a>"],[0,8,"<a href=\"Types\/FileAnswer.php.html#11\">App\\Core\\Quiz\\Services\\Types\\FileAnswer<\/a>"],[0,5,"<a href=\"Types\/LikertAnswer.php.html#9\">App\\Core\\Quiz\\Services\\Types\\LikertAnswer<\/a>"],[0,6,"<a href=\"Types\/MultiChoiceAnswer.php.html#9\">App\\Core\\Quiz\\Services\\Types\\MultiChoiceAnswer<\/a>"],[0,4,"<a href=\"Types\/RepositoryAnswer.php.html#9\">App\\Core\\Quiz\\Services\\Types\\RepositoryAnswer<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[0,1,"<a href=\"AnswerService.php.html#12\">App\\Core\\Quiz\\Services\\AnswerService::__construct<\/a>"],[0,3,"<a href=\"AnswerService.php.html#16\">App\\Core\\Quiz\\Services\\AnswerService::correction<\/a>"],[0,1,"<a href=\"AnswersheetService.php.html#33\">App\\Core\\Quiz\\Services\\AnswersheetService::__construct<\/a>"],[0,4,"<a href=\"AnswersheetService.php.html#38\">App\\Core\\Quiz\\Services\\AnswersheetService::startAnswersheet<\/a>"],[0,4,"<a href=\"AnswersheetService.php.html#62\">App\\Core\\Quiz\\Services\\AnswersheetService::endAnswersheet<\/a>"],[0,6,"<a href=\"AnswersheetService.php.html#83\">App\\Core\\Quiz\\Services\\AnswersheetService::correction<\/a>"],[0,5,"<a href=\"AnswersheetService.php.html#111\">App\\Core\\Quiz\\Services\\AnswersheetService::getStatus<\/a>"],[0,1,"<a href=\"CacheHandlers\/QuestionCacheHandler.php.html#26\">App\\Core\\Quiz\\Services\\CacheHandlers\\QuestionCacheHandler::getHostModelID<\/a>"],[0,1,"<a href=\"CacheHandlers\/QuestionCacheHandler.php.html#36\">App\\Core\\Quiz\\Services\\CacheHandlers\\QuestionCacheHandler::answerCount<\/a>"],[0,1,"<a href=\"QuestionService.php.html#37\">App\\Core\\Quiz\\Services\\QuestionService::__construct<\/a>"],[0,5,"<a href=\"QuestionService.php.html#44\">App\\Core\\Quiz\\Services\\QuestionService::answer<\/a>"],[0,5,"<a href=\"QuestionService.php.html#81\">App\\Core\\Quiz\\Services\\QuestionService::checkEndDurationTime<\/a>"],[0,1,"<a href=\"QuestionService.php.html#94\">App\\Core\\Quiz\\Services\\QuestionService::checkAlreadyAnswer<\/a>"],[0,1,"<a href=\"QuestionService.php.html#104\">App\\Core\\Quiz\\Services\\QuestionService::submitAnswer<\/a>"],[0,5,"<a href=\"QuestionService.php.html#128\">App\\Core\\Quiz\\Services\\QuestionService::getAnswerStatus<\/a>"],[0,1,"<a href=\"QuestionService.php.html#142\">App\\Core\\Quiz\\Services\\QuestionService::isAnswerCorrect<\/a>"],[0,2,"<a href=\"QuestionService.php.html#151\">App\\Core\\Quiz\\Services\\QuestionService::getCorrectedAnswer<\/a>"],[0,3,"<a href=\"QuestionService.php.html#166\">App\\Core\\Quiz\\Services\\QuestionService::getPoint<\/a>"],[0,2,"<a href=\"QuestionService.php.html#175\">App\\Core\\Quiz\\Services\\QuestionService::checkFinishAnswering<\/a>"],[0,4,"<a href=\"QuizAccessService.php.html#11\">App\\Core\\Quiz\\Services\\QuizAccessService::access<\/a>"],[0,1,"<a href=\"Types\/DescriptiveAnswer.php.html#13\">App\\Core\\Quiz\\Services\\Types\\DescriptiveAnswer::__construct<\/a>"],[0,2,"<a href=\"Types\/DescriptiveAnswer.php.html#18\">App\\Core\\Quiz\\Services\\Types\\DescriptiveAnswer::validate<\/a>"],[0,1,"<a href=\"Types\/DescriptiveAnswer.php.html#34\">App\\Core\\Quiz\\Services\\Types\\DescriptiveAnswer::normalizeAnswer<\/a>"],[0,1,"<a href=\"Types\/DescriptiveAnswer.php.html#39\">App\\Core\\Quiz\\Services\\Types\\DescriptiveAnswer::action<\/a>"],[0,1,"<a href=\"Types\/FileAnswer.php.html#15\">App\\Core\\Quiz\\Services\\Types\\FileAnswer::__construct<\/a>"],[0,5,"<a href=\"Types\/FileAnswer.php.html#20\">App\\Core\\Quiz\\Services\\Types\\FileAnswer::validate<\/a>"],[0,1,"<a href=\"Types\/FileAnswer.php.html#45\">App\\Core\\Quiz\\Services\\Types\\FileAnswer::normalizeAnswer<\/a>"],[0,1,"<a href=\"Types\/FileAnswer.php.html#50\">App\\Core\\Quiz\\Services\\Types\\FileAnswer::action<\/a>"],[0,3,"<a href=\"Types\/LikertAnswer.php.html#11\">App\\Core\\Quiz\\Services\\Types\\LikertAnswer::validate<\/a>"],[0,1,"<a href=\"Types\/LikertAnswer.php.html#22\">App\\Core\\Quiz\\Services\\Types\\LikertAnswer::normalizeAnswer<\/a>"],[0,1,"<a href=\"Types\/LikertAnswer.php.html#27\">App\\Core\\Quiz\\Services\\Types\\LikertAnswer::action<\/a>"],[0,3,"<a href=\"Types\/MultiChoiceAnswer.php.html#11\">App\\Core\\Quiz\\Services\\Types\\MultiChoiceAnswer::validate<\/a>"],[0,2,"<a href=\"Types\/MultiChoiceAnswer.php.html#22\">App\\Core\\Quiz\\Services\\Types\\MultiChoiceAnswer::normalizeAnswer<\/a>"],[0,1,"<a href=\"Types\/MultiChoiceAnswer.php.html#31\">App\\Core\\Quiz\\Services\\Types\\MultiChoiceAnswer::action<\/a>"],[0,2,"<a href=\"Types\/RepositoryAnswer.php.html#11\">App\\Core\\Quiz\\Services\\Types\\RepositoryAnswer::validate<\/a>"],[0,1,"<a href=\"Types\/RepositoryAnswer.php.html#20\">App\\Core\\Quiz\\Services\\Types\\RepositoryAnswer::normalizeAnswer<\/a>"],[0,1,"<a href=\"Types\/RepositoryAnswer.php.html#25\">App\\Core\\Quiz\\Services\\Types\\RepositoryAnswer::action<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>

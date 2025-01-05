@@ -67,11 +67,12 @@ class EnrollmentFilter extends EntityFilter
         return $this;
     }
 
-    public function product(?string $productId = null): self
+    public function product(?string $product = null): self
     {
-        $this->query->when($productId, static function ($query) use ($productId): void {
+        $this->query->when($product, static function ($query) use ($product): void {
+            [$productType, $productId] = explode(',', $product);
             $query
-                ->where('entity_type', 'lms_products')
+                ->where('entity_type', $productType)
                 ->where('entity_id', $productId)
             ;
         });

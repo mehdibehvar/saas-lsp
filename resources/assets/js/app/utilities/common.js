@@ -38,6 +38,18 @@ export const secondsToTimeFormat = (time) => {
   return `${pad(hours)}:${pad(minutes)}:${pad(remainingSeconds)}`;
 };
 
+export const pointSlider = () => {
+  const pointValue = $('.point-value');
+  if (pointValue.length > 0) {
+    const output = pointValue.find('.output');
+    const pointSlider = pointValue.next('.point-slider');
+    pointSlider.on('input', function (e) {
+      output.text(e.target.value);
+    });
+  }
+};
+
+
 const isNonEmptyString = (str) =>
   typeof str === 'string' && str.trim().length > 0;
 export const sanitizeString = (str) => {

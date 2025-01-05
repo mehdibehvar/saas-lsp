@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/app/Modules/OKB/Http</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../../../_css/bootstrap.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/nv.d3.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/style.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../../../index.html">/var/www/app</a></li>
+         <li class="breadcrumb-item"><a href="../../index.html">Modules</a></li>
+         <li class="breadcrumb-item"><a href="../index.html">OKB</a></li>
+         <li class="breadcrumb-item"><a href="index.html">Http</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Controllers/API/OKBTopicController.php.html#12">App\Modules\OKB\Http\Controllers\API\OKBTopicController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/OKBReplyController.php.html#12">App\Modules\OKB\Http\Controllers\API\V3\Admin\OKBReplyController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/OKBTopicController.php.html#12">App\Modules\OKB\Http\Controllers\API\V3\Admin\OKBTopicController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/OKBReplyController.php.html#12">App\Modules\OKB\Http\Controllers\API\V3\Client\OKBReplyController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/OKBTopicController.php.html#9">App\Modules\OKB\Http\Controllers\API\V3\Client\OKBTopicController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OKBReplyController.php.html#17">App\Modules\OKB\Http\Controllers\OKBReplyController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OKBReportController.php.html#18">App\Modules\OKB\Http\Controllers\OKBReportController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OKBSettingsController.php.html#7">App\Modules\OKB\Http\Controllers\OKBSettingsController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OKBTopicController.php.html#38">App\Modules\OKB\Http\Controllers\OKBTopicController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/OKBTopicsFilter.php.html#11">App\Modules\OKB\Http\Filters\OKBTopicsFilter</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/CreateOKBTopicRequest.php.html#24">App\Modules\OKB\Http\Requests\CreateOKBTopicRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/UpdateOKBTopicRequest.php.html#24">App\Modules\OKB\Http\Requests\UpdateOKBTopicRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Admin/OKBReplyStoreRequest.php.html#7">App\Modules\OKB\Http\Requests\V3\Admin\OKBReplyStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Admin/OKBReplyUpdateRequest.php.html#7">App\Modules\OKB\Http\Requests\V3\Admin\OKBReplyUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Admin/OKBTopicStoreRequest.php.html#7">App\Modules\OKB\Http\Requests\V3\Admin\OKBTopicStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Admin/OKBTopicUpdateRequest.php.html#7">App\Modules\OKB\Http\Requests\V3\Admin\OKBTopicUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Client/OKBReplyStoreRequest.php.html#7">App\Modules\OKB\Http\Requests\V3\Client\OKBReplyStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Client/OKBReplyUpdateRequest.php.html#7">App\Modules\OKB\Http\Requests\V3\Client\OKBReplyUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Client/OKBTopicStoreRequest.php.html#7">App\Modules\OKB\Http\Requests\V3\Client\OKBTopicStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Client/OKBTopicUpdateRequest.php.html#7">App\Modules\OKB\Http\Requests\V3\Client\OKBTopicUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/OKBReplyTransformer.php.html#12">App\Modules\OKB\Http\Transformers\V3\Admin\OKBReplyTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/OKBTopicTransformer.php.html#15">App\Modules\OKB\Http\Transformers\V3\Admin\OKBTopicTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/OKBReplyTransformer.php.html#12">App\Modules\OKB\Http\Transformers\V3\Client\OKBReplyTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/OKBTopicTransformer.php.html#15">App\Modules\OKB\Http\Transformers\V3\Client\OKBTopicTransformer</a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Controllers/OKBReportController.php.html#18">App\Modules\OKB\Http\Controllers\OKBReportController</a></td><td class="text-right">812</td></tr>
+       <tr><td><a href="Controllers/OKBTopicController.php.html#38">App\Modules\OKB\Http\Controllers\OKBTopicController</a></td><td class="text-right">210</td></tr>
+       <tr><td><a href="Controllers/OKBReplyController.php.html#17">App\Modules\OKB\Http\Controllers\OKBReplyController</a></td><td class="text-right">72</td></tr>
+       <tr><td><a href="Controllers/API/OKBTopicController.php.html#12">App\Modules\OKB\Http\Controllers\API\OKBTopicController</a></td><td class="text-right">12</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Controllers/API/OKBTopicController.php.html#14"><abbr title="App\Modules\OKB\Http\Controllers\API\OKBTopicController::list">list</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/OKBTopicController.php.html#31"><abbr title="App\Modules\OKB\Http\Controllers\API\OKBTopicController::find">find</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/OKBReplyController.php.html#14"><abbr title="App\Modules\OKB\Http\Controllers\API\V3\Admin\OKBReplyController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/OKBReplyController.php.html#46"><abbr title="App\Modules\OKB\Http\Controllers\API\V3\Admin\OKBReplyController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/OKBReplyController.php.html#53"><abbr title="App\Modules\OKB\Http\Controllers\API\V3\Admin\OKBReplyController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/OKBReplyController.php.html#60"><abbr title="App\Modules\OKB\Http\Controllers\API\V3\Admin\OKBReplyController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/OKBTopicController.php.html#14"><abbr title="App\Modules\OKB\Http\Controllers\API\V3\Admin\OKBTopicController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/OKBTopicController.php.html#46"><abbr title="App\Modules\OKB\Http\Controllers\API\V3\Admin\OKBTopicController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/OKBTopicController.php.html#53"><abbr title="App\Modules\OKB\Http\Controllers\API\V3\Admin\OKBTopicController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Admin/OKBTopicController.php.html#60"><abbr title="App\Modules\OKB\Http\Controllers\API\V3\Admin\OKBTopicController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/OKBReplyController.php.html#14"><abbr title="App\Modules\OKB\Http\Controllers\API\V3\Client\OKBReplyController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/OKBReplyController.php.html#46"><abbr title="App\Modules\OKB\Http\Controllers\API\V3\Client\OKBReplyController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/OKBReplyController.php.html#53"><abbr title="App\Modules\OKB\Http\Controllers\API\V3\Client\OKBReplyController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/OKBReplyController.php.html#60"><abbr title="App\Modules\OKB\Http\Controllers\API\V3\Client\OKBReplyController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/API/V3/Client/OKBTopicController.php.html#11"><abbr title="App\Modules\OKB\Http\Controllers\API\V3\Client\OKBTopicController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OKBReplyController.php.html#19"><abbr title="App\Modules\OKB\Http\Controllers\OKBReplyController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OKBReplyController.php.html#26"><abbr title="App\Modules\OKB\Http\Controllers\OKBReplyController::reply">reply</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OKBReplyController.php.html#47"><abbr title="App\Modules\OKB\Http\Controllers\OKBReplyController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OKBReplyController.php.html#62"><abbr title="App\Modules\OKB\Http\Controllers\OKBReplyController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OKBReplyController.php.html#69"><abbr title="App\Modules\OKB\Http\Controllers\OKBReplyController::like">like</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OKBReplyController.php.html#81"><abbr title="App\Modules\OKB\Http\Controllers\OKBReplyController::verify">verify</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OKBReportController.php.html#20"><abbr title="App\Modules\OKB\Http\Controllers\OKBReportController::screen">screen</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OKBReportController.php.html#42"><abbr title="App\Modules\OKB\Http\Controllers\OKBReportController::getStats">getStats</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OKBReportController.php.html#56"><abbr title="App\Modules\OKB\Http\Controllers\OKBReportController::statToday">statToday</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OKBReportController.php.html#67"><abbr title="App\Modules\OKB\Http\Controllers\OKBReportController::statCustom">statCustom</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OKBReportController.php.html#82"><abbr title="App\Modules\OKB\Http\Controllers\OKBReportController::statYesterday">statYesterday</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OKBReportController.php.html#94"><abbr title="App\Modules\OKB\Http\Controllers\OKBReportController::statLastSevenDays">statLastSevenDays</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OKBReportController.php.html#105"><abbr title="App\Modules\OKB\Http\Controllers\OKBReportController::statYear">statYear</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OKBReportController.php.html#116"><abbr title="App\Modules\OKB\Http\Controllers\OKBReportController::statLastMonth">statLastMonth</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OKBReportController.php.html#127"><abbr title="App\Modules\OKB\Http\Controllers\OKBReportController::statTotal">statTotal</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OKBReportController.php.html#132"><abbr title="App\Modules\OKB\Http\Controllers\OKBReportController::getChartData">getChartData</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OKBReportController.php.html#153"><abbr title="App\Modules\OKB\Http\Controllers\OKBReportController::getCountTypeTopic">getCountTypeTopic</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OKBReportController.php.html#163"><abbr title="App\Modules\OKB\Http\Controllers\OKBReportController::generateRandomRgbaColor">generateRandomRgbaColor</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OKBReportController.php.html#168"><abbr title="App\Modules\OKB\Http\Controllers\OKBReportController::getMostActiveUsers">getMostActiveUsers</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OKBReportController.php.html#190"><abbr title="App\Modules\OKB\Http\Controllers\OKBReportController::getDateRange">getDateRange</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OKBReportController.php.html#203"><abbr title="App\Modules\OKB\Http\Controllers\OKBReportController::filterMostActiveUsers">filterMostActiveUsers</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OKBReportController.php.html#226"><abbr title="App\Modules\OKB\Http\Controllers\OKBReportController::filterMostLikedTopics">filterMostLikedTopics</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OKBReportController.php.html#252"><abbr title="App\Modules\OKB\Http\Controllers\OKBReportController::filterMostVisitedTopics">filterMostVisitedTopics</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OKBReportController.php.html#278"><abbr title="App\Modules\OKB\Http\Controllers\OKBReportController::filterMostRepliesTopics">filterMostRepliesTopics</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OKBSettingsController.php.html#9"><abbr title="App\Modules\OKB\Http\Controllers\OKBSettingsController::screen">screen</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OKBTopicController.php.html#40"><abbr title="App\Modules\OKB\Http\Controllers\OKBTopicController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OKBTopicController.php.html#45"><abbr title="App\Modules\OKB\Http\Controllers\OKBTopicController::list">list</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OKBTopicController.php.html#78"><abbr title="App\Modules\OKB\Http\Controllers\OKBTopicController::screen">screen</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OKBTopicController.php.html#121"><abbr title="App\Modules\OKB\Http\Controllers\OKBTopicController::add">add</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OKBTopicController.php.html#138"><abbr title="App\Modules\OKB\Http\Controllers\OKBTopicController::create">create</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OKBTopicController.php.html#163"><abbr title="App\Modules\OKB\Http\Controllers\OKBTopicController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OKBTopicController.php.html#188"><abbr title="App\Modules\OKB\Http\Controllers\OKBTopicController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OKBTopicController.php.html#197"><abbr title="App\Modules\OKB\Http\Controllers\OKBTopicController::close">close</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/OKBTopicController.php.html#205"><abbr title="App\Modules\OKB\Http\Controllers\OKBTopicController::like">like</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/OKBTopicsFilter.php.html#13"><abbr title="App\Modules\OKB\Http\Filters\OKBTopicsFilter::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/OKBTopicsFilter.php.html#19"><abbr title="App\Modules\OKB\Http\Filters\OKBTopicsFilter::search">search</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/OKBTopicsFilter.php.html#31"><abbr title="App\Modules\OKB\Http\Filters\OKBTopicsFilter::entityItem">entityItem</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/OKBTopicsFilter.php.html#41"><abbr title="App\Modules\OKB\Http\Filters\OKBTopicsFilter::type">type</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Filters/OKBTopicsFilter.php.html#52"><abbr title="App\Modules\OKB\Http\Filters\OKBTopicsFilter::creator">creator</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/CreateOKBTopicRequest.php.html#26"><abbr title="App\Modules\OKB\Http\Requests\CreateOKBTopicRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/CreateOKBTopicRequest.php.html#44"><abbr title="App\Modules\OKB\Http\Requests\CreateOKBTopicRequest::messages">messages</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/UpdateOKBTopicRequest.php.html#26"><abbr title="App\Modules\OKB\Http\Requests\UpdateOKBTopicRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/UpdateOKBTopicRequest.php.html#44"><abbr title="App\Modules\OKB\Http\Requests\UpdateOKBTopicRequest::messages">messages</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Admin/OKBReplyStoreRequest.php.html#9"><abbr title="App\Modules\OKB\Http\Requests\V3\Admin\OKBReplyStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Admin/OKBReplyUpdateRequest.php.html#9"><abbr title="App\Modules\OKB\Http\Requests\V3\Admin\OKBReplyUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Admin/OKBTopicStoreRequest.php.html#9"><abbr title="App\Modules\OKB\Http\Requests\V3\Admin\OKBTopicStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Admin/OKBTopicUpdateRequest.php.html#9"><abbr title="App\Modules\OKB\Http\Requests\V3\Admin\OKBTopicUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Client/OKBReplyStoreRequest.php.html#9"><abbr title="App\Modules\OKB\Http\Requests\V3\Client\OKBReplyStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Client/OKBReplyUpdateRequest.php.html#9"><abbr title="App\Modules\OKB\Http\Requests\V3\Client\OKBReplyUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Client/OKBTopicStoreRequest.php.html#9"><abbr title="App\Modules\OKB\Http\Requests\V3\Client\OKBTopicStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Requests/V3/Client/OKBTopicUpdateRequest.php.html#9"><abbr title="App\Modules\OKB\Http\Requests\V3\Client\OKBTopicUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/OKBReplyTransformer.php.html#47"><abbr title="App\Modules\OKB\Http\Transformers\V3\Admin\OKBReplyTransformer::includeReplier">includeReplier</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/OKBReplyTransformer.php.html#54"><abbr title="App\Modules\OKB\Http\Transformers\V3\Admin\OKBReplyTransformer::includeTopic">includeTopic</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/OKBReplyTransformer.php.html#61"><abbr title="App\Modules\OKB\Http\Transformers\V3\Admin\OKBReplyTransformer::includeMedia">includeMedia</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/OKBTopicTransformer.php.html#65"><abbr title="App\Modules\OKB\Http\Transformers\V3\Admin\OKBTopicTransformer::includeReplies">includeReplies</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/OKBTopicTransformer.php.html#72"><abbr title="App\Modules\OKB\Http\Transformers\V3\Admin\OKBTopicTransformer::includeCreator">includeCreator</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/OKBTopicTransformer.php.html#79"><abbr title="App\Modules\OKB\Http\Transformers\V3\Admin\OKBTopicTransformer::includeCustomType">includeCustomType</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/OKBTopicTransformer.php.html#86"><abbr title="App\Modules\OKB\Http\Transformers\V3\Admin\OKBTopicTransformer::includeEntity">includeEntity</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/OKBTopicTransformer.php.html#93"><abbr title="App\Modules\OKB\Http\Transformers\V3\Admin\OKBTopicTransformer::includeMedia">includeMedia</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Admin/OKBTopicTransformer.php.html#100"><abbr title="App\Modules\OKB\Http\Transformers\V3\Admin\OKBTopicTransformer::addVoice">addVoice</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/OKBReplyTransformer.php.html#47"><abbr title="App\Modules\OKB\Http\Transformers\V3\Client\OKBReplyTransformer::includeReplier">includeReplier</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/OKBReplyTransformer.php.html#54"><abbr title="App\Modules\OKB\Http\Transformers\V3\Client\OKBReplyTransformer::includeTopic">includeTopic</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/OKBReplyTransformer.php.html#61"><abbr title="App\Modules\OKB\Http\Transformers\V3\Client\OKBReplyTransformer::includeMedia">includeMedia</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/OKBTopicTransformer.php.html#31"><abbr title="App\Modules\OKB\Http\Transformers\V3\Client\OKBTopicTransformer::includeReplies">includeReplies</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/OKBTopicTransformer.php.html#38"><abbr title="App\Modules\OKB\Http\Transformers\V3\Client\OKBTopicTransformer::includeCreator">includeCreator</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/OKBTopicTransformer.php.html#45"><abbr title="App\Modules\OKB\Http\Transformers\V3\Client\OKBTopicTransformer::includeCustomType">includeCustomType</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/OKBTopicTransformer.php.html#52"><abbr title="App\Modules\OKB\Http\Transformers\V3\Client\OKBTopicTransformer::includeEntity">includeEntity</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/OKBTopicTransformer.php.html#59"><abbr title="App\Modules\OKB\Http\Transformers\V3\Client\OKBTopicTransformer::includeMedia">includeMedia</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Transformers/V3/Client/OKBTopicTransformer.php.html#66"><abbr title="App\Modules\OKB\Http\Transformers\V3\Client\OKBTopicTransformer::addVoice">addVoice</abbr></a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Controllers/OKBReportController.php.html#67"><abbr title="App\Modules\OKB\Http\Controllers\OKBReportController::statCustom">statCustom</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Controllers/OKBReportController.php.html#132"><abbr title="App\Modules\OKB\Http\Controllers\OKBReportController::getChartData">getChartData</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Controllers/OKBReportController.php.html#190"><abbr title="App\Modules\OKB\Http\Controllers\OKBReportController::getDateRange">getDateRange</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Controllers/OKBTopicController.php.html#45"><abbr title="App\Modules\OKB\Http\Controllers\OKBTopicController::list">list</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Controllers/API/OKBTopicController.php.html#31"><abbr title="App\Modules\OKB\Http\Controllers\API\OKBTopicController::find">find</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/OKBReplyController.php.html#26"><abbr title="App\Modules\OKB\Http\Controllers\OKBReplyController::reply">reply</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/OKBReplyController.php.html#47"><abbr title="App\Modules\OKB\Http\Controllers\OKBReplyController::update">update</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/OKBReportController.php.html#153"><abbr title="App\Modules\OKB\Http\Controllers\OKBReportController::getCountTypeTopic">getCountTypeTopic</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/OKBReportController.php.html#168"><abbr title="App\Modules\OKB\Http\Controllers\OKBReportController::getMostActiveUsers">getMostActiveUsers</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/OKBTopicController.php.html#78"><abbr title="App\Modules\OKB\Http\Controllers\OKBTopicController::screen">screen</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/OKBTopicController.php.html#138"><abbr title="App\Modules\OKB\Http\Controllers\OKBTopicController::create">create</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/OKBTopicController.php.html#163"><abbr title="App\Modules\OKB\Http\Controllers\OKBTopicController::update">update</abbr></a></td><td class="text-right">6</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 9.2.32</a> using <a href="https://secure.php.net/" target="_top">PHP 8.1.31</a> and <a href="https://phpunit.de/">PHPUnit 9.6.22</a> at Thu Jan 2 18:35:57 +0330 2025.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../../../_js/jquery.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../_js/d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../../_js/nv.d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([24,0,0,0,0,0,0,0,0,0,0,0], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([84,0,0,0,0,0,0,0,0,0,0,0], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[0,3,"<a href=\"Controllers\/API\/OKBTopicController.php.html#12\">App\\Modules\\OKB\\Http\\Controllers\\API\\OKBTopicController<\/a>"],[0,4,"<a href=\"Controllers\/API\/V3\/Admin\/OKBReplyController.php.html#12\">App\\Modules\\OKB\\Http\\Controllers\\API\\V3\\Admin\\OKBReplyController<\/a>"],[0,4,"<a href=\"Controllers\/API\/V3\/Admin\/OKBTopicController.php.html#12\">App\\Modules\\OKB\\Http\\Controllers\\API\\V3\\Admin\\OKBTopicController<\/a>"],[0,4,"<a href=\"Controllers\/API\/V3\/Client\/OKBReplyController.php.html#12\">App\\Modules\\OKB\\Http\\Controllers\\API\\V3\\Client\\OKBReplyController<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/OKBTopicController.php.html#9\">App\\Modules\\OKB\\Http\\Controllers\\API\\V3\\Client\\OKBTopicController<\/a>"],[0,8,"<a href=\"Controllers\/OKBReplyController.php.html#17\">App\\Modules\\OKB\\Http\\Controllers\\OKBReplyController<\/a>"],[0,28,"<a href=\"Controllers\/OKBReportController.php.html#18\">App\\Modules\\OKB\\Http\\Controllers\\OKBReportController<\/a>"],[0,1,"<a href=\"Controllers\/OKBSettingsController.php.html#7\">App\\Modules\\OKB\\Http\\Controllers\\OKBSettingsController<\/a>"],[0,14,"<a href=\"Controllers\/OKBTopicController.php.html#38\">App\\Modules\\OKB\\Http\\Controllers\\OKBTopicController<\/a>"],[0,5,"<a href=\"Filters\/OKBTopicsFilter.php.html#11\">App\\Modules\\OKB\\Http\\Filters\\OKBTopicsFilter<\/a>"],[0,2,"<a href=\"Requests\/CreateOKBTopicRequest.php.html#24\">App\\Modules\\OKB\\Http\\Requests\\CreateOKBTopicRequest<\/a>"],[0,2,"<a href=\"Requests\/UpdateOKBTopicRequest.php.html#24\">App\\Modules\\OKB\\Http\\Requests\\UpdateOKBTopicRequest<\/a>"],[0,1,"<a href=\"Requests\/V3\/Admin\/OKBReplyStoreRequest.php.html#7\">App\\Modules\\OKB\\Http\\Requests\\V3\\Admin\\OKBReplyStoreRequest<\/a>"],[0,1,"<a href=\"Requests\/V3\/Admin\/OKBReplyUpdateRequest.php.html#7\">App\\Modules\\OKB\\Http\\Requests\\V3\\Admin\\OKBReplyUpdateRequest<\/a>"],[0,1,"<a href=\"Requests\/V3\/Admin\/OKBTopicStoreRequest.php.html#7\">App\\Modules\\OKB\\Http\\Requests\\V3\\Admin\\OKBTopicStoreRequest<\/a>"],[0,1,"<a href=\"Requests\/V3\/Admin\/OKBTopicUpdateRequest.php.html#7\">App\\Modules\\OKB\\Http\\Requests\\V3\\Admin\\OKBTopicUpdateRequest<\/a>"],[0,1,"<a href=\"Requests\/V3\/Client\/OKBReplyStoreRequest.php.html#7\">App\\Modules\\OKB\\Http\\Requests\\V3\\Client\\OKBReplyStoreRequest<\/a>"],[0,1,"<a href=\"Requests\/V3\/Client\/OKBReplyUpdateRequest.php.html#7\">App\\Modules\\OKB\\Http\\Requests\\V3\\Client\\OKBReplyUpdateRequest<\/a>"],[0,1,"<a href=\"Requests\/V3\/Client\/OKBTopicStoreRequest.php.html#7\">App\\Modules\\OKB\\Http\\Requests\\V3\\Client\\OKBTopicStoreRequest<\/a>"],[0,1,"<a href=\"Requests\/V3\/Client\/OKBTopicUpdateRequest.php.html#7\">App\\Modules\\OKB\\Http\\Requests\\V3\\Client\\OKBTopicUpdateRequest<\/a>"],[0,3,"<a href=\"Transformers\/V3\/Admin\/OKBReplyTransformer.php.html#12\">App\\Modules\\OKB\\Http\\Transformers\\V3\\Admin\\OKBReplyTransformer<\/a>"],[0,6,"<a href=\"Transformers\/V3\/Admin\/OKBTopicTransformer.php.html#15\">App\\Modules\\OKB\\Http\\Transformers\\V3\\Admin\\OKBTopicTransformer<\/a>"],[0,3,"<a href=\"Transformers\/V3\/Client\/OKBReplyTransformer.php.html#12\">App\\Modules\\OKB\\Http\\Transformers\\V3\\Client\\OKBReplyTransformer<\/a>"],[0,6,"<a href=\"Transformers\/V3\/Client\/OKBTopicTransformer.php.html#15\">App\\Modules\\OKB\\Http\\Transformers\\V3\\Client\\OKBTopicTransformer<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[0,1,"<a href=\"Controllers\/API\/OKBTopicController.php.html#14\">App\\Modules\\OKB\\Http\\Controllers\\API\\OKBTopicController::list<\/a>"],[0,2,"<a href=\"Controllers\/API\/OKBTopicController.php.html#31\">App\\Modules\\OKB\\Http\\Controllers\\API\\OKBTopicController::find<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/OKBReplyController.php.html#14\">App\\Modules\\OKB\\Http\\Controllers\\API\\V3\\Admin\\OKBReplyController::__construct<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/OKBReplyController.php.html#46\">App\\Modules\\OKB\\Http\\Controllers\\API\\V3\\Admin\\OKBReplyController::store<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/OKBReplyController.php.html#53\">App\\Modules\\OKB\\Http\\Controllers\\API\\V3\\Admin\\OKBReplyController::update<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/OKBReplyController.php.html#60\">App\\Modules\\OKB\\Http\\Controllers\\API\\V3\\Admin\\OKBReplyController::delete<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/OKBTopicController.php.html#14\">App\\Modules\\OKB\\Http\\Controllers\\API\\V3\\Admin\\OKBTopicController::__construct<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/OKBTopicController.php.html#46\">App\\Modules\\OKB\\Http\\Controllers\\API\\V3\\Admin\\OKBTopicController::store<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/OKBTopicController.php.html#53\">App\\Modules\\OKB\\Http\\Controllers\\API\\V3\\Admin\\OKBTopicController::update<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Admin\/OKBTopicController.php.html#60\">App\\Modules\\OKB\\Http\\Controllers\\API\\V3\\Admin\\OKBTopicController::delete<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/OKBReplyController.php.html#14\">App\\Modules\\OKB\\Http\\Controllers\\API\\V3\\Client\\OKBReplyController::__construct<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/OKBReplyController.php.html#46\">App\\Modules\\OKB\\Http\\Controllers\\API\\V3\\Client\\OKBReplyController::store<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/OKBReplyController.php.html#53\">App\\Modules\\OKB\\Http\\Controllers\\API\\V3\\Client\\OKBReplyController::update<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/OKBReplyController.php.html#60\">App\\Modules\\OKB\\Http\\Controllers\\API\\V3\\Client\\OKBReplyController::delete<\/a>"],[0,1,"<a href=\"Controllers\/API\/V3\/Client\/OKBTopicController.php.html#11\">App\\Modules\\OKB\\Http\\Controllers\\API\\V3\\Client\\OKBTopicController::__construct<\/a>"],[0,1,"<a href=\"Controllers\/OKBReplyController.php.html#19\">App\\Modules\\OKB\\Http\\Controllers\\OKBReplyController::__construct<\/a>"],[0,2,"<a href=\"Controllers\/OKBReplyController.php.html#26\">App\\Modules\\OKB\\Http\\Controllers\\OKBReplyController::reply<\/a>"],[0,2,"<a href=\"Controllers\/OKBReplyController.php.html#47\">App\\Modules\\OKB\\Http\\Controllers\\OKBReplyController::update<\/a>"],[0,1,"<a href=\"Controllers\/OKBReplyController.php.html#62\">App\\Modules\\OKB\\Http\\Controllers\\OKBReplyController::delete<\/a>"],[0,1,"<a href=\"Controllers\/OKBReplyController.php.html#69\">App\\Modules\\OKB\\Http\\Controllers\\OKBReplyController::like<\/a>"],[0,1,"<a href=\"Controllers\/OKBReplyController.php.html#81\">App\\Modules\\OKB\\Http\\Controllers\\OKBReplyController::verify<\/a>"],[0,1,"<a href=\"Controllers\/OKBReportController.php.html#20\">App\\Modules\\OKB\\Http\\Controllers\\OKBReportController::screen<\/a>"],[0,1,"<a href=\"Controllers\/OKBReportController.php.html#42\">App\\Modules\\OKB\\Http\\Controllers\\OKBReportController::getStats<\/a>"],[0,1,"<a href=\"Controllers\/OKBReportController.php.html#56\">App\\Modules\\OKB\\Http\\Controllers\\OKBReportController::statToday<\/a>"],[0,4,"<a href=\"Controllers\/OKBReportController.php.html#67\">App\\Modules\\OKB\\Http\\Controllers\\OKBReportController::statCustom<\/a>"],[0,1,"<a href=\"Controllers\/OKBReportController.php.html#82\">App\\Modules\\OKB\\Http\\Controllers\\OKBReportController::statYesterday<\/a>"],[0,1,"<a href=\"Controllers\/OKBReportController.php.html#94\">App\\Modules\\OKB\\Http\\Controllers\\OKBReportController::statLastSevenDays<\/a>"],[0,1,"<a href=\"Controllers\/OKBReportController.php.html#105\">App\\Modules\\OKB\\Http\\Controllers\\OKBReportController::statYear<\/a>"],[0,1,"<a href=\"Controllers\/OKBReportController.php.html#116\">App\\Modules\\OKB\\Http\\Controllers\\OKBReportController::statLastMonth<\/a>"],[0,1,"<a href=\"Controllers\/OKBReportController.php.html#127\">App\\Modules\\OKB\\Http\\Controllers\\OKBReportController::statTotal<\/a>"],[0,4,"<a href=\"Controllers\/OKBReportController.php.html#132\">App\\Modules\\OKB\\Http\\Controllers\\OKBReportController::getChartData<\/a>"],[0,2,"<a href=\"Controllers\/OKBReportController.php.html#153\">App\\Modules\\OKB\\Http\\Controllers\\OKBReportController::getCountTypeTopic<\/a>"],[0,1,"<a href=\"Controllers\/OKBReportController.php.html#163\">App\\Modules\\OKB\\Http\\Controllers\\OKBReportController::generateRandomRgbaColor<\/a>"],[0,2,"<a href=\"Controllers\/OKBReportController.php.html#168\">App\\Modules\\OKB\\Http\\Controllers\\OKBReportController::getMostActiveUsers<\/a>"],[0,3,"<a href=\"Controllers\/OKBReportController.php.html#190\">App\\Modules\\OKB\\Http\\Controllers\\OKBReportController::getDateRange<\/a>"],[0,1,"<a href=\"Controllers\/OKBReportController.php.html#203\">App\\Modules\\OKB\\Http\\Controllers\\OKBReportController::filterMostActiveUsers<\/a>"],[0,1,"<a href=\"Controllers\/OKBReportController.php.html#226\">App\\Modules\\OKB\\Http\\Controllers\\OKBReportController::filterMostLikedTopics<\/a>"],[0,1,"<a href=\"Controllers\/OKBReportController.php.html#252\">App\\Modules\\OKB\\Http\\Controllers\\OKBReportController::filterMostVisitedTopics<\/a>"],[0,1,"<a href=\"Controllers\/OKBReportController.php.html#278\">App\\Modules\\OKB\\Http\\Controllers\\OKBReportController::filterMostRepliesTopics<\/a>"],[0,1,"<a href=\"Controllers\/OKBSettingsController.php.html#9\">App\\Modules\\OKB\\Http\\Controllers\\OKBSettingsController::screen<\/a>"],[0,1,"<a href=\"Controllers\/OKBTopicController.php.html#40\">App\\Modules\\OKB\\Http\\Controllers\\OKBTopicController::__construct<\/a>"],[0,3,"<a href=\"Controllers\/OKBTopicController.php.html#45\">App\\Modules\\OKB\\Http\\Controllers\\OKBTopicController::list<\/a>"],[0,2,"<a href=\"Controllers\/OKBTopicController.php.html#78\">App\\Modules\\OKB\\Http\\Controllers\\OKBTopicController::screen<\/a>"],[0,1,"<a href=\"Controllers\/OKBTopicController.php.html#121\">App\\Modules\\OKB\\Http\\Controllers\\OKBTopicController::add<\/a>"],[0,2,"<a href=\"Controllers\/OKBTopicController.php.html#138\">App\\Modules\\OKB\\Http\\Controllers\\OKBTopicController::create<\/a>"],[0,2,"<a href=\"Controllers\/OKBTopicController.php.html#163\">App\\Modules\\OKB\\Http\\Controllers\\OKBTopicController::update<\/a>"],[0,1,"<a href=\"Controllers\/OKBTopicController.php.html#188\">App\\Modules\\OKB\\Http\\Controllers\\OKBTopicController::delete<\/a>"],[0,1,"<a href=\"Controllers\/OKBTopicController.php.html#197\">App\\Modules\\OKB\\Http\\Controllers\\OKBTopicController::close<\/a>"],[0,1,"<a href=\"Controllers\/OKBTopicController.php.html#205\">App\\Modules\\OKB\\Http\\Controllers\\OKBTopicController::like<\/a>"],[0,1,"<a href=\"Filters\/OKBTopicsFilter.php.html#13\">App\\Modules\\OKB\\Http\\Filters\\OKBTopicsFilter::__construct<\/a>"],[0,1,"<a href=\"Filters\/OKBTopicsFilter.php.html#19\">App\\Modules\\OKB\\Http\\Filters\\OKBTopicsFilter::search<\/a>"],[0,1,"<a href=\"Filters\/OKBTopicsFilter.php.html#31\">App\\Modules\\OKB\\Http\\Filters\\OKBTopicsFilter::entityItem<\/a>"],[0,1,"<a href=\"Filters\/OKBTopicsFilter.php.html#41\">App\\Modules\\OKB\\Http\\Filters\\OKBTopicsFilter::type<\/a>"],[0,1,"<a href=\"Filters\/OKBTopicsFilter.php.html#52\">App\\Modules\\OKB\\Http\\Filters\\OKBTopicsFilter::creator<\/a>"],[0,1,"<a href=\"Requests\/CreateOKBTopicRequest.php.html#26\">App\\Modules\\OKB\\Http\\Requests\\CreateOKBTopicRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/CreateOKBTopicRequest.php.html#44\">App\\Modules\\OKB\\Http\\Requests\\CreateOKBTopicRequest::messages<\/a>"],[0,1,"<a href=\"Requests\/UpdateOKBTopicRequest.php.html#26\">App\\Modules\\OKB\\Http\\Requests\\UpdateOKBTopicRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/UpdateOKBTopicRequest.php.html#44\">App\\Modules\\OKB\\Http\\Requests\\UpdateOKBTopicRequest::messages<\/a>"],[0,1,"<a href=\"Requests\/V3\/Admin\/OKBReplyStoreRequest.php.html#9\">App\\Modules\\OKB\\Http\\Requests\\V3\\Admin\\OKBReplyStoreRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/V3\/Admin\/OKBReplyUpdateRequest.php.html#9\">App\\Modules\\OKB\\Http\\Requests\\V3\\Admin\\OKBReplyUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/V3\/Admin\/OKBTopicStoreRequest.php.html#9\">App\\Modules\\OKB\\Http\\Requests\\V3\\Admin\\OKBTopicStoreRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/V3\/Admin\/OKBTopicUpdateRequest.php.html#9\">App\\Modules\\OKB\\Http\\Requests\\V3\\Admin\\OKBTopicUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/V3\/Client\/OKBReplyStoreRequest.php.html#9\">App\\Modules\\OKB\\Http\\Requests\\V3\\Client\\OKBReplyStoreRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/V3\/Client\/OKBReplyUpdateRequest.php.html#9\">App\\Modules\\OKB\\Http\\Requests\\V3\\Client\\OKBReplyUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/V3\/Client\/OKBTopicStoreRequest.php.html#9\">App\\Modules\\OKB\\Http\\Requests\\V3\\Client\\OKBTopicStoreRequest::rules<\/a>"],[0,1,"<a href=\"Requests\/V3\/Client\/OKBTopicUpdateRequest.php.html#9\">App\\Modules\\OKB\\Http\\Requests\\V3\\Client\\OKBTopicUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/OKBReplyTransformer.php.html#47\">App\\Modules\\OKB\\Http\\Transformers\\V3\\Admin\\OKBReplyTransformer::includeReplier<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/OKBReplyTransformer.php.html#54\">App\\Modules\\OKB\\Http\\Transformers\\V3\\Admin\\OKBReplyTransformer::includeTopic<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/OKBReplyTransformer.php.html#61\">App\\Modules\\OKB\\Http\\Transformers\\V3\\Admin\\OKBReplyTransformer::includeMedia<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/OKBTopicTransformer.php.html#65\">App\\Modules\\OKB\\Http\\Transformers\\V3\\Admin\\OKBTopicTransformer::includeReplies<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/OKBTopicTransformer.php.html#72\">App\\Modules\\OKB\\Http\\Transformers\\V3\\Admin\\OKBTopicTransformer::includeCreator<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/OKBTopicTransformer.php.html#79\">App\\Modules\\OKB\\Http\\Transformers\\V3\\Admin\\OKBTopicTransformer::includeCustomType<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/OKBTopicTransformer.php.html#86\">App\\Modules\\OKB\\Http\\Transformers\\V3\\Admin\\OKBTopicTransformer::includeEntity<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/OKBTopicTransformer.php.html#93\">App\\Modules\\OKB\\Http\\Transformers\\V3\\Admin\\OKBTopicTransformer::includeMedia<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Admin\/OKBTopicTransformer.php.html#100\">App\\Modules\\OKB\\Http\\Transformers\\V3\\Admin\\OKBTopicTransformer::addVoice<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/OKBReplyTransformer.php.html#47\">App\\Modules\\OKB\\Http\\Transformers\\V3\\Client\\OKBReplyTransformer::includeReplier<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/OKBReplyTransformer.php.html#54\">App\\Modules\\OKB\\Http\\Transformers\\V3\\Client\\OKBReplyTransformer::includeTopic<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/OKBReplyTransformer.php.html#61\">App\\Modules\\OKB\\Http\\Transformers\\V3\\Client\\OKBReplyTransformer::includeMedia<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/OKBTopicTransformer.php.html#31\">App\\Modules\\OKB\\Http\\Transformers\\V3\\Client\\OKBTopicTransformer::includeReplies<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/OKBTopicTransformer.php.html#38\">App\\Modules\\OKB\\Http\\Transformers\\V3\\Client\\OKBTopicTransformer::includeCreator<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/OKBTopicTransformer.php.html#45\">App\\Modules\\OKB\\Http\\Transformers\\V3\\Client\\OKBTopicTransformer::includeCustomType<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/OKBTopicTransformer.php.html#52\">App\\Modules\\OKB\\Http\\Transformers\\V3\\Client\\OKBTopicTransformer::includeEntity<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/OKBTopicTransformer.php.html#59\">App\\Modules\\OKB\\Http\\Transformers\\V3\\Client\\OKBTopicTransformer::includeMedia<\/a>"],[0,1,"<a href=\"Transformers\/V3\/Client\/OKBTopicTransformer.php.html#66\">App\\Modules\\OKB\\Http\\Transformers\\V3\\Client\\OKBTopicTransformer::addVoice<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>

@@ -5,7 +5,9 @@ class CheckLogin {
 
   constructor() {
     if (instance) {
-      throw new Error("Singleton classes can't be instantiated more than once.");
+      throw new Error(
+        "Singleton classes can't be instantiated more than once.",
+      );
     }
     instance = this;
   }

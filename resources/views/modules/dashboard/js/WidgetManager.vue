@@ -2,9 +2,16 @@
 import FilterBox from './components/filters/FilterBox.vue';
 import Loading from 'vue-loading-overlay';
 import { get } from '@assets/js/app/utilities/httpClient/httpClient';
-import { defineAsyncComponent, computed,defineComponent, onMounted, ref } from 'vue';
+import {
+  defineAsyncComponent,
+  computed,
+  defineComponent,
+  onMounted,
+  ref,
+} from 'vue';
 
 const isLoading = ref(true);
+const isTabLoading = ref(false);
 const result = ref(null);
 const options = ref([]);
 const props = defineProps({
@@ -25,12 +32,12 @@ const asyncComponents = {
   card: defineAsyncComponent(() => import('./components/Card.vue')),
   banner: defineAsyncComponent(() => import('./components/Banner.vue')),
   timeline: defineAsyncComponent(() => import('./components/Timeline.vue')),
-  filterBox: defineAsyncComponent(() => import('./components/filters/FilterBox.vue')),
+  filterBox: defineAsyncComponent(
+    () => import('./components/filters/FilterBox.vue'),
+  ),
 };
 
-const currentComponent = computed(
-  () => (type) => asyncComponents[type]
-);
+const currentComponent = computed(() => (type) => asyncComponents[type]);
 
 const updated = () => {
   $('.fa-number').each(function (index, elm) {
@@ -46,12 +53,11 @@ const fetchData = async (url) => {
     url = url + '?' + searchParams;
   }
   try {
-    isLoading.value = true;
     const response = await get(newUrl);
 
     if (response.success === true) {
       result.value = response.data;
-      
+
       isLoading.value = false;
     } else {
       isLoading.value = false;
@@ -63,7 +69,7 @@ const fetchData = async (url) => {
 };
 const setOptions = (data, index) => {
   if (data.has_tab) {
-    if (index === undefined) {      
+    if (index === undefined) {
       options.value = data.tabs;
     } else {
       options.value.splice(index, 1, ...data.tabs);
@@ -72,14 +78,13 @@ const setOptions = (data, index) => {
     options.value = data;
   }
 };
-const loadMethodData = async (index, tab) => {
+const getTabData = async (index, tab) => {
   if (tab.load) {
     return;
   }
   await updateData(props.url + '/' + tab.method, index);
 };
 const filters = async (filters) => {
-  console.log(filters);
 
   let methodsLoaded = options.value
     .filter((d) => d.load === true)
@@ -97,8 +102,10 @@ const filters = async (filters) => {
   setOptions(result.value);
 };
 const updateData = async (url, index) => {
+  isTabLoading.value = true;
   await fetchData(url);
   setOptions(result.value, index);
+  isTabLoading.value = false;
 };
 onMounted(async () => {
   await fetchData(props.url);
@@ -108,7 +115,7 @@ onMounted(async () => {
 </script>
 <template>
   <div>
-    <div v-if="isLoading" class="d-flex justify-content-center">
+    <div v-if="isLoading" class="d-flex justify-content-center py-4">
       <Loading
         :active="true"
         :can-cancel="false"
@@ -127,7 +134,7 @@ onMounted(async () => {
               class="tab item"
               v-for="(tab, index) in options"
               :class="[index === 0 ? 'active' : '']"
-              @click="loadMethodData(index, tab)"
+              @click="getTabData(index, tab)"
             >
               <span class="title">{{ tab.title }}</span>
             </div>
@@ -164,12 +171,22 @@ onMounted(async () => {
           </div>
         </div>
         <div
-        v-if="options.length > 0"
+          v-if="options.length > 0"
           class="tab-content"
           v-for="(tab, index) in options"
           :class="[index === 0 ? 'active' : '']"
         >
+        <div v-if="isTabLoading" class="d-flex justify-content-center py-4">
+          <Loading
+            :active="true"
+            :can-cancel="false"
+            :is-full-page="false"
+            :backgroundColor="'var(--primary)'"
+            :color="'var(--primary)'"
+          />
+        </div>
           <component
+            v-else
             :is="currentComponent(tab.type)"
             :data="tab.data"
             :index="index"
@@ -177,7 +194,11 @@ onMounted(async () => {
           ></component>
         </div>
       </section>
-      <component v-else :is="currentComponent(options.type)" :data="options.data"></component>
+      <component
+        v-else
+        :is="currentComponent(options.type)"
+        :data="options.data"
+      ></component>
     </div>
   </div>
 </template>

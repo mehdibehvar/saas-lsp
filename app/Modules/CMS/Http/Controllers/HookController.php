@@ -17,7 +17,6 @@ declare(strict_types = 1);
 
 namespace App\Modules\CMS\Http\Controllers;
 
-use App\Core\General\Contracts\Exceptions\BusinessException;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\General\Utilities\RemoteFile;
@@ -25,6 +24,7 @@ use App\Core\Persona\Entities\Persona;
 use App\Core\Term\Entities\Term;
 use App\Core\Term\Enums\TermType;
 use App\Core\Term\Repositories\TermRepository;
+use App\Exceptions\BusinessException;
 use App\Modules\CMS\DTOs\HookDTO;
 use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Entities\HookDownload;

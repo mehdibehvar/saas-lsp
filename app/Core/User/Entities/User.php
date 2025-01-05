@@ -74,6 +74,7 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Vite;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Qirolab\Laravel\Reactions\Contracts\ReactsInterface;
 use Qirolab\Laravel\Reactions\Traits\Reacts;
@@ -600,15 +601,13 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
             return $mediaAvatar;
         }
 
-        // @TODO: remove this after all users tests and attachments removed
-        $hasAvatar = isset($this->attributes['avatar_url']) ? is_valid_url($this->attributes['avatar_url']) : null;
-        $hasEmail  = isset($this->attributes['email']) ? is_valid_email($this->attributes['email']) : null;
+        $hasEmail  = isset($this->attributes['email']) ? !Validator::make(['email' => $this->attributes['email']], ['email' => 'required|email'])->fails() : null;
 
-        if (!$hasAvatar && !$hasEmail) {
-            return Vite::asset('resources/assets/img/gravatar.jpeg');
+        if (!$hasEmail) {
+            return $this->avatar_image['url'];
         }
 
-        return ($hasAvatar) ? $this->attributes['avatar_url'] : Gravatar::get($this->attributes['email']);
+        return Gravatar::get($this->attributes['email']);
     }
 
     public function setOtpAttribute(int $otp): void

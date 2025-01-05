@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/app/Core/Bookmark</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../../_css/bootstrap.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../_css/nv.d3.min.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../_css/style.css?v=9.2.32" rel="stylesheet" type="text/css">
+  <link href="../../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../../index.html">/var/www/app</a></li>
+         <li class="breadcrumb-item"><a href="../index.html">Core</a></li>
+         <li class="breadcrumb-item"><a href="index.html">Bookmark</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Database/Factories/BookmarkFactory.php.html#8">App\Core\Bookmark\Database\Factories\BookmarkFactory</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Bookmark.php.html#29">App\Core\Bookmark\Entities\Bookmark</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/BookmarkController.php.html#12">App\Core\Bookmark\Http\Controllers\API\V3\Admin\BookmarkController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/BookmarkController.php.html#12">App\Core\Bookmark\Http\Controllers\API\V3\Client\BookmarkController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/BookmarkController.php.html#11">App\Core\Bookmark\Http\Controllers\BookmarkController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/BookmarkStoreRequest.php.html#7">App\Core\Bookmark\Http\Requests\V3\Admin\BookmarkStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/BookmarkUpdateRequest.php.html#7">App\Core\Bookmark\Http\Requests\V3\Admin\BookmarkUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/BookmarkStoreRequest.php.html#7">App\Core\Bookmark\Http\Requests\V3\Client\BookmarkStoreRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/BookmarkUpdateRequest.php.html#7">App\Core\Bookmark\Http\Requests\V3\Client\BookmarkUpdateRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/BookmarkTransformer.php.html#11">App\Core\Bookmark\Http\Transformers\V3\Admin\BookmarkTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/BookmarkTransformer.php.html#11">App\Core\Bookmark\Http\Transformers\V3\Client\BookmarkTransformer</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/BookmarkPolicy.php.html#9">App\Core\Bookmark\Policies\BookmarkPolicy</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/BookmarkRepository.php.html#8">App\Core\Bookmark\Repositories\BookmarkRepository</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/BookmarkValidator.php.html#7">App\Core\Bookmark\Validators\BookmarkValidator</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Traits/HasBookmark.php.html#12">App\Core\Bookmark\Traits\HasBookmark</a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Database/Factories/BookmarkFactory.php.html#12"><abbr title="App\Core\Bookmark\Database\Factories\BookmarkFactory::definition">definition</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Bookmark.php.html#37"><abbr title="App\Core\Bookmark\Entities\Bookmark::newFactory">newFactory</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Bookmark.php.html#42"><abbr title="App\Core\Bookmark\Entities\Bookmark::user">user</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Entities/Bookmark.php.html#47"><abbr title="App\Core\Bookmark\Entities\Bookmark::entity">entity</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/BookmarkController.php.html#14"><abbr title="App\Core\Bookmark\Http\Controllers\API\V3\Admin\BookmarkController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/BookmarkController.php.html#46"><abbr title="App\Core\Bookmark\Http\Controllers\API\V3\Admin\BookmarkController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/BookmarkController.php.html#53"><abbr title="App\Core\Bookmark\Http\Controllers\API\V3\Admin\BookmarkController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Admin/BookmarkController.php.html#60"><abbr title="App\Core\Bookmark\Http\Controllers\API\V3\Admin\BookmarkController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/BookmarkController.php.html#14"><abbr title="App\Core\Bookmark\Http\Controllers\API\V3\Client\BookmarkController::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/BookmarkController.php.html#46"><abbr title="App\Core\Bookmark\Http\Controllers\API\V3\Client\BookmarkController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/BookmarkController.php.html#53"><abbr title="App\Core\Bookmark\Http\Controllers\API\V3\Client\BookmarkController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/API/V3/Client/BookmarkController.php.html#60"><abbr title="App\Core\Bookmark\Http\Controllers\API\V3\Client\BookmarkController::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/BookmarkController.php.html#13"><abbr title="App\Core\Bookmark\Http\Controllers\BookmarkController::mark">mark</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/BookmarkController.php.html#32"><abbr title="App\Core\Bookmark\Http\Controllers\BookmarkController::unmark">unmark</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/BookmarkController.php.html#39"><abbr title="App\Core\Bookmark\Http\Controllers\BookmarkController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/BookmarkStoreRequest.php.html#9"><abbr title="App\Core\Bookmark\Http\Requests\V3\Admin\BookmarkStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Admin/BookmarkUpdateRequest.php.html#9"><abbr title="App\Core\Bookmark\Http\Requests\V3\Admin\BookmarkUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/BookmarkStoreRequest.php.html#9"><abbr title="App\Core\Bookmark\Http\Requests\V3\Client\BookmarkStoreRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/V3/Client/BookmarkUpdateRequest.php.html#9"><abbr title="App\Core\Bookmark\Http\Requests\V3\Client\BookmarkUpdateRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/BookmarkTransformer.php.html#45"><abbr title="App\Core\Bookmark\Http\Transformers\V3\Admin\BookmarkTransformer::includeUser">includeUser</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Admin/BookmarkTransformer.php.html#52"><abbr title="App\Core\Bookmark\Http\Transformers\V3\Admin\BookmarkTransformer::includeEntity">includeEntity</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/BookmarkTransformer.php.html#45"><abbr title="App\Core\Bookmark\Http\Transformers\V3\Client\BookmarkTransformer::includeUser">includeUser</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Transformers/V3/Client/BookmarkTransformer.php.html#52"><abbr title="App\Core\Bookmark\Http\Transformers\V3\Client\BookmarkTransformer::includeEntity">includeEntity</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/BookmarkPolicy.php.html#11"><abbr title="App\Core\Bookmark\Policies\BookmarkPolicy::mark">mark</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/BookmarkPolicy.php.html#16"><abbr title="App\Core\Bookmark\Policies\BookmarkPolicy::unmark">unmark</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/BookmarkPolicy.php.html#21"><abbr title="App\Core\Bookmark\Policies\BookmarkPolicy::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Repositories/BookmarkRepository.php.html#18"><abbr title="App\Core\Bookmark\Repositories\BookmarkRepository::model">model</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Validators/BookmarkValidator.php.html#9"><abbr title="App\Core\Bookmark\Validators\BookmarkValidator::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Traits/HasBookmark.php.html#14"><abbr title="App\Core\Bookmark\Traits\HasBookmark::bookmarks">bookmarks</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Traits/HasBookmark.php.html#19"><abbr title="App\Core\Bookmark\Traits\HasBookmark::currentUserMarked">currentUserMarked</abbr></a></td><td class="text-right">0%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 9.2.32</a> using <a href="https://secure.php.net/" target="_top">PHP 8.1.31</a> and <a href="https://phpunit.de/">PHPUnit 9.6.22</a> at Thu Jan 2 18:35:57 +0330 2025.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../../_js/jquery.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../_js/d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script src="../../_js/nv.d3.min.js?v=9.2.32" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([15,0,0,0,0,0,0,0,0,0,0,0], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([30,0,0,0,0,0,0,0,0,0,0,0], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[0,1,"<a href=\"Database\/Factories\/BookmarkFactory.php.html#8\">App\\Core\\Bookmark\\Database\\Factories\\BookmarkFactory<\/a>"],[0,3,"<a href=\"Entities\/Bookmark.php.html#29\">App\\Core\\Bookmark\\Entities\\Bookmark<\/a>"],[0,4,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/BookmarkController.php.html#12\">App\\Core\\Bookmark\\Http\\Controllers\\API\\V3\\Admin\\BookmarkController<\/a>"],[0,4,"<a href=\"Http\/Controllers\/API\/V3\/Client\/BookmarkController.php.html#12\">App\\Core\\Bookmark\\Http\\Controllers\\API\\V3\\Client\\BookmarkController<\/a>"],[0,3,"<a href=\"Http\/Controllers\/BookmarkController.php.html#11\">App\\Core\\Bookmark\\Http\\Controllers\\BookmarkController<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/BookmarkStoreRequest.php.html#7\">App\\Core\\Bookmark\\Http\\Requests\\V3\\Admin\\BookmarkStoreRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/BookmarkUpdateRequest.php.html#7\">App\\Core\\Bookmark\\Http\\Requests\\V3\\Admin\\BookmarkUpdateRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/BookmarkStoreRequest.php.html#7\">App\\Core\\Bookmark\\Http\\Requests\\V3\\Client\\BookmarkStoreRequest<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/BookmarkUpdateRequest.php.html#7\">App\\Core\\Bookmark\\Http\\Requests\\V3\\Client\\BookmarkUpdateRequest<\/a>"],[0,2,"<a href=\"Http\/Transformers\/V3\/Admin\/BookmarkTransformer.php.html#11\">App\\Core\\Bookmark\\Http\\Transformers\\V3\\Admin\\BookmarkTransformer<\/a>"],[0,2,"<a href=\"Http\/Transformers\/V3\/Client\/BookmarkTransformer.php.html#11\">App\\Core\\Bookmark\\Http\\Transformers\\V3\\Client\\BookmarkTransformer<\/a>"],[0,3,"<a href=\"Policies\/BookmarkPolicy.php.html#9\">App\\Core\\Bookmark\\Policies\\BookmarkPolicy<\/a>"],[0,1,"<a href=\"Repositories\/BookmarkRepository.php.html#8\">App\\Core\\Bookmark\\Repositories\\BookmarkRepository<\/a>"],[0,1,"<a href=\"Validators\/BookmarkValidator.php.html#7\">App\\Core\\Bookmark\\Validators\\BookmarkValidator<\/a>"],[0,2,"<a href=\"Traits\/HasBookmark.php.html#12\">App\\Core\\Bookmark\\Traits\\HasBookmark<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[0,1,"<a href=\"Database\/Factories\/BookmarkFactory.php.html#12\">App\\Core\\Bookmark\\Database\\Factories\\BookmarkFactory::definition<\/a>"],[0,1,"<a href=\"Entities\/Bookmark.php.html#37\">App\\Core\\Bookmark\\Entities\\Bookmark::newFactory<\/a>"],[0,1,"<a href=\"Entities\/Bookmark.php.html#42\">App\\Core\\Bookmark\\Entities\\Bookmark::user<\/a>"],[0,1,"<a href=\"Entities\/Bookmark.php.html#47\">App\\Core\\Bookmark\\Entities\\Bookmark::entity<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/BookmarkController.php.html#14\">App\\Core\\Bookmark\\Http\\Controllers\\API\\V3\\Admin\\BookmarkController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/BookmarkController.php.html#46\">App\\Core\\Bookmark\\Http\\Controllers\\API\\V3\\Admin\\BookmarkController::store<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/BookmarkController.php.html#53\">App\\Core\\Bookmark\\Http\\Controllers\\API\\V3\\Admin\\BookmarkController::update<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Admin\/BookmarkController.php.html#60\">App\\Core\\Bookmark\\Http\\Controllers\\API\\V3\\Admin\\BookmarkController::delete<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/BookmarkController.php.html#14\">App\\Core\\Bookmark\\Http\\Controllers\\API\\V3\\Client\\BookmarkController::__construct<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/BookmarkController.php.html#46\">App\\Core\\Bookmark\\Http\\Controllers\\API\\V3\\Client\\BookmarkController::store<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/BookmarkController.php.html#53\">App\\Core\\Bookmark\\Http\\Controllers\\API\\V3\\Client\\BookmarkController::update<\/a>"],[0,1,"<a href=\"Http\/Controllers\/API\/V3\/Client\/BookmarkController.php.html#60\">App\\Core\\Bookmark\\Http\\Controllers\\API\\V3\\Client\\BookmarkController::delete<\/a>"],[0,1,"<a href=\"Http\/Controllers\/BookmarkController.php.html#13\">App\\Core\\Bookmark\\Http\\Controllers\\BookmarkController::mark<\/a>"],[0,1,"<a href=\"Http\/Controllers\/BookmarkController.php.html#32\">App\\Core\\Bookmark\\Http\\Controllers\\BookmarkController::unmark<\/a>"],[0,1,"<a href=\"Http\/Controllers\/BookmarkController.php.html#39\">App\\Core\\Bookmark\\Http\\Controllers\\BookmarkController::update<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/BookmarkStoreRequest.php.html#9\">App\\Core\\Bookmark\\Http\\Requests\\V3\\Admin\\BookmarkStoreRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Admin\/BookmarkUpdateRequest.php.html#9\">App\\Core\\Bookmark\\Http\\Requests\\V3\\Admin\\BookmarkUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/BookmarkStoreRequest.php.html#9\">App\\Core\\Bookmark\\Http\\Requests\\V3\\Client\\BookmarkStoreRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Requests\/V3\/Client\/BookmarkUpdateRequest.php.html#9\">App\\Core\\Bookmark\\Http\\Requests\\V3\\Client\\BookmarkUpdateRequest::rules<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/BookmarkTransformer.php.html#45\">App\\Core\\Bookmark\\Http\\Transformers\\V3\\Admin\\BookmarkTransformer::includeUser<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Admin\/BookmarkTransformer.php.html#52\">App\\Core\\Bookmark\\Http\\Transformers\\V3\\Admin\\BookmarkTransformer::includeEntity<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/BookmarkTransformer.php.html#45\">App\\Core\\Bookmark\\Http\\Transformers\\V3\\Client\\BookmarkTransformer::includeUser<\/a>"],[0,1,"<a href=\"Http\/Transformers\/V3\/Client\/BookmarkTransformer.php.html#52\">App\\Core\\Bookmark\\Http\\Transformers\\V3\\Client\\BookmarkTransformer::includeEntity<\/a>"],[0,1,"<a href=\"Policies\/BookmarkPolicy.php.html#11\">App\\Core\\Bookmark\\Policies\\BookmarkPolicy::mark<\/a>"],[0,1,"<a href=\"Policies\/BookmarkPolicy.php.html#16\">App\\Core\\Bookmark\\Policies\\BookmarkPolicy::unmark<\/a>"],[0,1,"<a href=\"Policies\/BookmarkPolicy.php.html#21\">App\\Core\\Bookmark\\Policies\\BookmarkPolicy::update<\/a>"],[0,1,"<a href=\"Repositories\/BookmarkRepository.php.html#18\">App\\Core\\Bookmark\\Repositories\\BookmarkRepository::model<\/a>"],[0,1,"<a href=\"Validators\/BookmarkValidator.php.html#9\">App\\Core\\Bookmark\\Validators\\BookmarkValidator::rules<\/a>"],[0,1,"<a href=\"Traits\/HasBookmark.php.html#14\">App\\Core\\Bookmark\\Traits\\HasBookmark::bookmarks<\/a>"],[0,1,"<a href=\"Traits\/HasBookmark.php.html#19\">App\\Core\\Bookmark\\Traits\\HasBookmark::currentUserMarked<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>

@@ -2,7 +2,7 @@
 
 namespace App\Modules\SalesFlow\Cart\Services\CouponApplier;
 
-use App\Core\General\Contracts\Exceptions\BusinessException;
+use App\Exceptions\BusinessException;
 
 class CouponApplierException extends BusinessException
 {

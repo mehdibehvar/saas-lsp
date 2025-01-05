@@ -117,7 +117,7 @@
                         <span class="update-target tasks-number">0</span>
                         <span>مورد</span>
                     </div>
-                    <button class="btn-primary px-5 me-auto">
+                    <button class="btn-primary px-5 me-auto get-output-btn">
                         <span>دریافت خروجی</span><i class="si-arrow-left-r"></i>
                     </button>
                 </div>

@@ -2,7 +2,7 @@
 
 namespace App\Modules\SalesFlow\Payment\Exceptions\Business;
 
-use App\Core\General\Contracts\Exceptions\TechnicalException;
+use App\Exceptions\TechnicalException;
 
 class GatewayException extends TechnicalException
 {
