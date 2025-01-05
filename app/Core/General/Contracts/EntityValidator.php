@@ -17,8 +17,8 @@ declare(strict_types = 1);
 
 namespace App\Core\General\Contracts;
 
-use App\Core\General\Contracts\Exceptions\ValidateException;
 use App\Core\General\Utilities\StringUtility;
+use App\Exceptions\ValidateException;
 use Illuminate\Http\Response as HttpResponse;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;

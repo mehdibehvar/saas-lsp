@@ -17,12 +17,12 @@ declare(strict_types = 1);
 
 namespace App\Core\User\Services;
 
-use App\Core\General\Contracts\Exceptions\ValidateException;
 use App\Core\General\Utilities\CustomValidator;
 use App\Core\General\Utilities\DateTime;
 use App\Core\General\Utilities\StringUtility;
 use App\Core\Location\Entities\City;
 use App\Core\User\Validators\ImportUsersValidator;
+use App\Exceptions\ValidateException;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
 use League\Csv\Exception;

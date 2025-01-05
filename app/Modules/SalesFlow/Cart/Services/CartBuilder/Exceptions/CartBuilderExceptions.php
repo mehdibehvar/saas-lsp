@@ -2,7 +2,7 @@
 
 namespace App\Modules\SalesFlow\Cart\Services\CartBuilder\Exceptions;
 
-use App\Core\General\Contracts\Exceptions\BusinessException;
+use App\Exceptions\BusinessException;
 
 class CartBuilderExceptions extends BusinessException
 {
