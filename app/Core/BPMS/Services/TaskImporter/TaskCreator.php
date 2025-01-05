@@ -62,7 +62,7 @@ class TaskCreator
         $this->dispatcher->dispatch(
             new ManuallyCreatedTask(
                 task        : $task,
-                creator     : $taskData->creator,
+                user        : $taskData->creator,
                 description : $this->getFirstFollowupDescription($taskData->creator, $task),
                 followupType: FollowupType::Dispatch,
             )
