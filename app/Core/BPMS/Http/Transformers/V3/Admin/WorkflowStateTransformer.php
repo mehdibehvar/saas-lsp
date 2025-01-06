@@ -31,7 +31,7 @@ class WorkflowStateTransformer extends BaseTransformer
         'tasks',
         'variables',
         'autoActions',
-        'eventNotifications',
+        'eventNotifyConfigs',
     ];
 
     /** You can un-comment fields that want never present:
@@ -73,7 +73,7 @@ class WorkflowStateTransformer extends BaseTransformer
         return $this->collection($autoActions, new AutoActionTransformer($this->request), 'autoActions');
     }
 
-    public function includeEventNotifications(WorkflowState $workflowState): Collection
+    public function includeEventNotifyConfigs(WorkflowState $workflowState): Collection
     {
         $eventNotifyConfigs = $workflowState->eventNotifyConfigs;
 

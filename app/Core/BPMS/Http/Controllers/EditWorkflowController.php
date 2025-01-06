@@ -51,7 +51,7 @@ class EditWorkflowController
                     ->orderByDesc('id')
                 ;
             },
-            'states.eventNotifications',
+            'states.eventNotifyConfigs',
             'states.autoActions',
             'media',
         ]);
