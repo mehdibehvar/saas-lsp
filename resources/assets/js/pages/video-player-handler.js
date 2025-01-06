@@ -1,5 +1,6 @@
 export const initVideoPlayerHandler = () => {
   const videoScreen = $('.video-screen');
+  
   if (videoScreen.length === 0) {
     return;
   }
@@ -75,3 +76,6 @@ export const initVideoPlayerHandler = () => {
   };
   initializePlayerHandler('.video-screen');
 };
+$(function () {
+  initVideoPlayerHandler();
+})

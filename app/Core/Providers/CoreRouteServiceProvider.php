@@ -34,7 +34,8 @@ class CoreRouteServiceProvider extends ServiceProvider
         'BPMS'      => ['v3'],
         'Notify'    => ['v3'],
         'Location'  => ['v3'],
-        'Comment'  => ['v3'],
+        'Comment'   => ['v3'],
+        'User'      => ['v3']
     ];
 
     public function boot(): void
@@ -161,10 +162,6 @@ class CoreRouteServiceProvider extends ServiceProvider
              * not implemented in the API guard.
              */
             ->withoutMiddleware(SetAPIGuard::class)
-            ->group(core_path('User/Routes/api/client/v3.php'));
-
-        Route::prefix('api/admin/v3')
-            ->middleware('api')
-            ->group(core_path('User/Routes/api/admin/v3.php'));
+            ->group(core_path('User/Routes/api/client/auth.php'));
     }
 }

@@ -34,7 +34,7 @@ final class BPMSWorkflowPrepareFormAPITest extends APITestBase implements APITes
     {
         // Arrange
         $clientVariablesCount = 4;
-        $workflow             = $this->workflowProvider($clientVariablesCount);
+        $workflow             = $this->provideWorkflow(clientVariablesCount: $clientVariablesCount);
 
         // Act
         $response = $this->actingAsGuess()

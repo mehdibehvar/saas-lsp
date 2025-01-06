@@ -17,37 +17,59 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Tests;
 
+use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
-use App\Core\BPMS\Enums\StatePosition;
+use App\Core\BPMS\Entities\WorkflowState;
 
 trait WorkflowProvider
 {
-    protected function workflowProvider(
-        int $clientVariablesCount = 2,
-        string $variableValidation = 'nullable'
+    private function provideWorkflow(
+        int $stateCount = 0,
+        int $taskCount = 0,
+        int $clientVariablesCount = 0,
+        array $workflowData = []
     ): Workflow {
-        return Workflow::factory()
+        $workflow = Workflow::factory()
             ->forCreator()
+            ->state($workflowData)
             ->hasVariables(
                 $clientVariablesCount,
                 [
                     'display_in_client_form' => true,
-                    'validation'             => $variableValidation,
+                    'validation' => 'nullable'
                 ]
             )
             ->hasVariables(
-                2,
+                1,
                 [
                     'display_in_client_form' => false,
                 ]
             )
-            ->hasStates(
-                1,
-                [
-                    'position' => StatePosition::Start,
-                ]
-            )
-            ->create()
-        ;
+            ->create();
+
+        if ($stateCount > 0) {
+            /** @var Collection $states */
+            $states = WorkflowState::factory()
+                ->state([
+                            'workflow_id' => $workflow->id,
+                        ])
+                ->count($stateCount)
+                ->create();
+        }
+
+        if ($taskCount > 0) {
+            Task::factory()
+                ->state(function () use ($workflow, $states) {
+                    return [
+                        'workflow_id' => $workflow->id,
+                        'state_id'    => $states->random()->id,
+                    ];
+                })
+                ->count($taskCount)
+                ->create();
+        }
+
+        return $workflow;
     }
+
 }

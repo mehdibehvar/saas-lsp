@@ -20,6 +20,7 @@ namespace App\Core\BPMS\Tests\Feature\CRM\Web;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Entities\WorkflowState;
+use App\Core\BPMS\Tests\WorkflowProvider;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Collection;
 use Tests\WebTestBase;
@@ -32,11 +33,12 @@ use Tests\WebTestBase;
 final class BPMSCRMScreenWebTest extends WebTestBase
 {
     use WithFaker;
+    use WorkflowProvider;
 
     public function testCrmScreenShowsExpectedContent(): void
     {
         // Arrange
-        $workflow = $this->workflowProvider();
+        $workflow = $this->provideWorkflow(stateCount: 3, taskCount: 12, clientVariablesCount: 1);
 
         // Act
         $response = $this->actingAsAdmin()
@@ -52,38 +54,6 @@ final class BPMSCRMScreenWebTest extends WebTestBase
             $response->assertSee($task->full_name);
             $response->assertSee($task->mobile);
         }
-    }
-
-    private function workflowProvider(): Workflow
-    {
-        $workflow = Workflow::factory()
-            ->forCreator()
-            ->create()
-        ;
-
-        /** @var Collection $states */
-        $states = WorkflowState::factory()
-            ->state(
-                [
-                    'workflow_id' => $workflow->id,
-                ]
-            )
-            ->count(3)
-            ->create()
-        ;
-
-        Task::factory()
-            ->state(function () use ($workflow, $states) {
-                return [
-                    'workflow_id' => $workflow->id,
-                    'state_id'    => $states->random()->id,
-                ];
-            })
-            ->count(12)
-            ->create()
-        ;
-
-        return $workflow;
     }
 
     private function getRoute(Workflow $workflow): string
