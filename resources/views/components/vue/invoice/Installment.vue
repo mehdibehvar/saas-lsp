@@ -1,6 +1,6 @@
 <script setup>
 import { onMounted, ref, watch } from 'vue';
-import { formatNumberWithCommas, incrementMonths } from "./useInvoice";
+import { formatNumberWithCommas, incrementDate } from "./useInvoice";
 import { toast } from '../../../../assets/js/app/toast';
 import DatePicker from 'vue3-persian-datetime-picker';
 const props = defineProps({
@@ -23,7 +23,7 @@ const calculateInstallments = () => {
     installments.value = Array.from({ length: installmentCount.value }, (_, i) => {
         return {
             step: i + 1,
-            date: incrementMonths(startDate.value, i),
+            date: incrementDate(startDate.value, i),
             amount: i === 0 ? (baseAmount + remainder) * 1000 : baseAmount * 1000,
         };
     });

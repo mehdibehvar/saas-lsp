@@ -16,9 +16,12 @@ const determineTitle = (item) => {
 };
 
 const determineExpireDate = (item) => {
+    if (item.expires_at === null) {
+        return '';
+    }
     const date = new Date(item.expires_at.main).getTime();
-    const expiresAtDate = new Date();
-    const isExpired = date < expiresAtDate.getTime();
+    const expiresAtDate = new Date().setHours(0,0,0, 0);
+    const isExpired = date < expiresAtDate;
 
     if (item.type.name === 'invoice') {
         return `<p><span class="text-success">پرداخت شده</span> تا ${item.expires_at.jalali.human}</p>`;

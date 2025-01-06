@@ -5,7 +5,7 @@ import {
   get,
   post,
 } from '../../../../assets/js/app/utilities/httpClient/httpClient';
-import { formatNumberWithCommas, useInvoice } from './useInvoice';
+import {formatNumberWithCommas, incrementDate, useInvoice} from './useInvoice';
 import Installment from './Installment.vue';
 import Proforma from './Proforma.vue';
 import Loading from 'vue-loading-overlay';
@@ -63,12 +63,11 @@ const handleSelectProduct = (event, rowIndex) => {
 };
 const searchProducts = async (event) => {
   try {
-    // `/lms/product/search?product_search_keyword=${event.query}&without_chapters=true&per_page=20`
     const response = await get(
-      '/lms/product/search?without_chapters=true&per_page=100',
+      '/api/admin/v3/lms/product?per_page=500&orderBy=created_at&sortedBy=asc',
     );
-    if (response.success) {
-      products.value = response.data;
+    if (response.status === true) {
+      products.value = response.result;
       filteredProducts.value = products.value;
     } else {
       toast('خطا', 'danger');
@@ -87,6 +86,7 @@ const validateDiscount = () => {
   }
 };
 onMounted(async () => {
+  expiresAt.value = incrementDate(new Date(), 0, 2)
   try {
     loading.value = true;
     searchProducts();

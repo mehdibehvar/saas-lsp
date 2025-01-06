@@ -72,7 +72,7 @@ class CartStoreRequest extends BaseRequest
             $rules = [
                 'installments'            => 'nullable|required_if:is_installment,1|array|max:60',
                 'installments.*.step'     => 'required|numeric',
-                'installments.*.date'     => 'required|string|date|after:today',
+                'installments.*.date'     => 'required|string|date|after_or_equal:today',
                 'installments.*.amount'   => 'required|numeric|min:0',
                 'is_sure'                 => 'required|boolean|in:1',
             ];

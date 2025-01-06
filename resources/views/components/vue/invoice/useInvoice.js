@@ -13,11 +13,13 @@ export const useInvoice = (rows) => {
   return { totalSum, totalQuantities };
 };
 
-export const  incrementMonths=(date, incrementBy = 1)=>{
+export const incrementDate = (date, incrementMonths = 0, incrementDays = 0) => {
   if (!date) {
     return '';
   }
+
   const newDate = new Date(date);
-  newDate.setMonth(newDate.getMonth() + incrementBy);
+  newDate.setMonth(newDate.getMonth() + incrementMonths);
+  newDate.setDate(newDate.getDate() + incrementDays);
   return newDate.toISOString().split('T')[0];
-}
+};
