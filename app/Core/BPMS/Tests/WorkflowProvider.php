@@ -67,4 +67,51 @@ trait WorkflowProvider
 
         return $workflow;
     }
+
+    protected function setDistributionPlan(Workflow $workflow): void
+    {
+        $workflow->distribution_plan = [
+            "hours" => [
+                "friday" => [
+                    "end" => null,
+                    "start" => null,
+                ],
+                "monday" => [
+                    "end" => "17",
+                    "start" => "9",
+                    "status" => "1",
+                ],
+                "sunday" => [
+                    "end" => "17",
+                    "start" => "9",
+                    "status" => "1",
+                ],
+                "tuesday" => [
+                    "end" => "17",
+                    "start" => "9",
+                    "status" => "1",
+                ],
+                "saturday" => [
+                    "end" => "17",
+                    "start" => "9",
+                    "status" => "1",
+                ],
+                "thursday" => [
+                    "end" => "14",
+                    "start" => "9",
+                    "status" => "1",
+                ],
+                "wednesday" => [
+                    "end" => "17",
+                    "start" => "9",
+                    "status" => "1",
+                ],
+            ],
+            "owner_selector" => "manual",
+            "max_hourly_task" => "0",
+            "datetime_selector" => "in_the_moment",
+            "propagation_delay" => "0",
+            "redistribution_per_hour" => "0",
+        ];
+    }
 }

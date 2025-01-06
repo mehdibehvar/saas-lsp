@@ -31,7 +31,15 @@ class OwnerSelector
         ?OwnerSelectorMap $selector = null
     ): ?User {
         try {
-            return $this->getSelector($task, $selector)
+            $owner = $this->getSelector($task, $selector)
+                ->select($task, $ownerCandidates)
+            ;
+
+            if (null !== $owner) {
+                return $owner;
+            }
+
+            return $this->getSelector($task, OwnerSelectorMap::Random)
                 ->select($task, $ownerCandidates)
             ;
         } catch (\Throwable $exception) {
