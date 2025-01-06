@@ -1,21 +1,33 @@
 <script setup>
 import { onMounted, ref } from 'vue';
-import { salesflowApi } from '../../../../assets/js/app/utilities/apiPath';
+import { salesflowApi, lmsProductApi } from '../../../../assets/js/app/utilities/apiPath';
 import {
   get,
   post,
 } from '../../../../assets/js/app/utilities/httpClient/httpClient';
-import {formatNumberWithCommas, incrementDate, useInvoice} from './useInvoice';
+import {
+  API_CONFIG, DATE_FORMAT,
+  FORM_DEFAULTS,
+  formatNumberWithCommas,
+  incrementDate, INITIAL_STATES,
+  LOADING_CONFIG, SEARCH_PARAMS,
+  TABLE_CONFIG,
+  useInvoice
+} from './useInvoice';
 import Installment from './Installment.vue';
 import Proforma from './Proforma.vue';
 import Loading from 'vue-loading-overlay';
 import { toastErrorMessages } from '../../../../assets/js/app/utilities/v3-errorHandler';
 import DatePicker from 'vue3-persian-datetime-picker';
+import {invoiceMessages} from "../../../../assets/js/app/utilities/static-messages";
 
 const props = defineProps({
-  mobile: String,
+  mobile: {
+    type: String,
+    required: true
+  },
 });
-const invoicesData = ref({ mobile: '', products: [], full_name: '' });
+const invoicesData = ref(INITIAL_STATES.INVOICE_DATA);
 const rows = ref([]);
 const discountPercent = ref('');
 const products = ref([]);
@@ -23,18 +35,18 @@ const filteredProducts = ref();
 const proformaIndex = ref([]);
 const loading = ref(false);
 const proformaLoading = ref(false);
-const isSure = ref('0');
+const isSure = ref(FORM_DEFAULTS.IS_SURE_FALSE);
 const installmentData = ref([]);
 const expiresAt = ref('');
 
 const { totalSum, totalQuantities } = useInvoice(rows);
-const isInstallment = ref('0');
+const isInstallment = ref(FORM_DEFAULTS.IS_INSTALLMENT_FALSE);
 const addRow = () => {
   rows.value = [
     ...rows.value,
     {
       product: { price: 0, title: '' },
-      quantity: 1,
+      quantity: FORM_DEFAULTS.INITIAL_QUANTITY,
     },
   ];
 };
@@ -47,7 +59,7 @@ const handleUpdateInstallmentMode = (data) => {
 };
 
 const handleUpdateInstallment = (data) => {
-  installmentData.value = data.installments;
+  installmentData.value = data;
 };
 const handleSelectProduct = (event, rowIndex) => {
   const selectedProduct = JSON.parse(event.target.value);
@@ -55,42 +67,62 @@ const handleSelectProduct = (event, rowIndex) => {
     (row, index) => row.product.id === selectedProduct.id && index !== rowIndex,
   );
   if (isAlreadySelected) {
-    event.target.value = JSON.stringify({ id: null, price: 0, title: '' });
-    toast('محصول قبلا انتخاب شده است', 'warning');
+    event.target.value = JSON.stringify(INITIAL_STATES.EMPTY_PRODUCT);
+    toast(invoiceMessages.PRODUCT_DUPLICATE, 'warning');
   } else {
     rows.value[rowIndex].product = selectedProduct;
   }
 };
-const searchProducts = async (event) => {
-  try {
+const loadProducts = async (event) => {
     const response = await get(
-      '/api/admin/v3/lms/product?per_page=500&orderBy=created_at&sortedBy=asc',
+      lmsProductApi.GET_PRODUCT_INDEX+`?per_page=${API_CONFIG.PER_PAGE}&orderBy=${API_CONFIG.ORDER_BY}
+      &sortedBy=${API_CONFIG.SORT_DIRECTION}`,
     );
     if (response.status === true) {
       products.value = response.result;
       filteredProducts.value = products.value;
     } else {
-      toast('خطا', 'danger');
+      toastErrorMessages(response)
     }
-  } catch (error) {
-    console.error(error);
-  }
 };
+
+const loadProforma = async () => {
+  proformaLoading.value = true;
+
+  const url =
+      salesflowApi.GET_PROFORMA_INDEX +
+      `?search=${SEARCH_PARAMS.PROFORMA_TYPES};user.mobile:${props.mobile}&searchFields=${SEARCH_PARAMS.SEARCH_FIELDS}
+      &searchJoin=${SEARCH_PARAMS.SEARCH_JOIN}&withCount=${SEARCH_PARAMS.WITH_COUNT}&orderBy=${SEARCH_PARAMS.ORDER_BY}
+      &sortedBy=${SEARCH_PARAMS.SORT_DIRECTION}`;
+
+  const response = await get(url);
+
+  if (response.status === true) {
+    proformaIndex.value = response.result;
+  } else {
+    toastErrorMessages(response);
+  }
+
+  proformaLoading.value = false;
+}
+
 const validateDiscount = () => {
   if (discountPercent.value < 0) {
-    toast('تخفیف نمی تواند کمتر از 0% باشد', 'warning');
+    toast(invoiceMessages.DISCOUNT_MIN, 'warning');
     discountPercent.value = 0;
   } else if (discountPercent.value > 100) {
-    toast('تخفیف نمی تواند  بیش از 100% باشد', 'warning');
+    toast(invoiceMessages.DISCOUNT_MAX, 'warning');
     discountPercent.value = 100;
   }
 };
 onMounted(async () => {
   expiresAt.value = incrementDate(new Date(), 0, 2)
-  try {
-    loading.value = true;
-    searchProducts();
-    const response = await get(salesflowApi.GETPROFORMAFORMDATA(props.mobile));
+  loading.value = true;
+
+    loadProducts();
+    loadProforma();
+
+    const response = await get(salesflowApi.GET_PROFORMA_SUGGESTED_ITEMS(props.mobile));
     if (response.status === true) {
       invoicesData.value = response.result;
       rows.value = invoicesData.value.products.map((product) => {
@@ -98,90 +130,73 @@ onMounted(async () => {
           product: {
             id: product.id,
             title: product.title,
-            price: product.price.main,
+            price: product.price,
           },
-          quantity: 1,
+          quantity: FORM_DEFAULTS.INITIAL_QUANTITY,
         };
       });
-      loading.value = false;
     } else {
       toastErrorMessages(response);
-      loading.value = false;
     }
-  } catch (error) {
-    console.error('Error fetching invoicesData:', error);
-  }
+
+    loading.value = false;
 });
-onMounted(async () => {
-  try {
-    proformaLoading.value = true;
 
-    const url =
-      salesflowApi.GETPROFORMAIndex +
-      '?search=type:2,3;user.mobile:' +
-      props.mobile +
-      '&searchFields=type:in&searchJoin=and&withCount=payments&orderBy=created_at&sortedBy=desc';
-
-    const response = await get(url);
-
-    if (response.status === true) {
-      proformaIndex.value = response.result;
-      proformaLoading.value = false;
-    } else {
-      toastErrorMessages(response);
-      proformaLoading.value = false;
+const validateEntities = (rows) => {
+  for (let row of rows) {
+    if (!row.product || !row.product.id) {
+      toast(invoiceMessages.PRODUCT_ID_MISSING, 'warning');
+      return false;
     }
-  } catch (error) {
-    console.error('Error fetching :', error);
   }
-});
+  return true;
+}
 
 async function handleSubmit() {
-  try {
-    const entitiesData = rows.value.map((row) => ({
-      entity_id: row.product?.id || null,
-      entity_type: 'lms_products',
-      quantity: row.quantity,
-    }));
-    if (isSure.value === '0') {
-      toast('پیش فاکتور را بررسی کرده و از ثبت آن مطمئن شوید', 'danger');
-      return;
-    }
-    proformaLoading.value = true;
-    const response = await post(salesflowApi.CREATEINVOICE, {
-      type: 2,
-      entities: entitiesData,
-      mobile: props.mobile,
-      installments: isInstallment.value === '1' ? installmentData.value : null,
-      discount_percentage: discountPercent.value ? discountPercent.value : 0,
-      total_price: totalSum.value,
-      final_price:
-        totalSum.value - (discountPercent.value / 100) * totalSum.value,
-      expires_at: expiresAt.value,
-      is_installment: isInstallment.value,
-      is_sure: isSure.value,
-    });
-    if (response.status === true) {
-      toast('فرم با موفقیت ارسال شد!');
-      proformaIndex.value = [response.result, ...proformaIndex.value];
-      proformaLoading.value = false;
-    } else {
-      toastErrorMessages(response);
-      proformaLoading.value = false;
-    }
-  } catch (error) {
-    console.log('Error submitting form:', error);
+  if (isSure.value === FORM_DEFAULTS.IS_SURE_FALSE) {
+    toast(invoiceMessages.CONFIRM_REQUIRED, 'danger');
+    return;
   }
+  const isValid = validateEntities(rows.value);
+  if (!isValid) return;
+
+  const entitiesData = rows.value.map((row) => ({
+    entity_id: row.product.id,
+    entity_type: 'lms_products',
+    quantity: row.quantity,
+  }));
+
+  proformaLoading.value = true;
+  const response = await post(salesflowApi.CREATE_INVOICE, {
+    type: 2,
+    entities: entitiesData,
+    mobile: props.mobile,
+    installments: isInstallment.value === FORM_DEFAULTS.IS_INSTALLMENT_TRUE ? installmentData.value : null,
+    discount_percentage: discountPercent.value ? discountPercent.value : FORM_DEFAULTS.DEFAULT_DISCOUNT,
+    total_price: totalSum.value,
+    final_price: totalSum.value - (discountPercent.value / 100) * totalSum.value,
+    expires_at: expiresAt.value,
+    is_installment: isInstallment.value,
+    is_sure: isSure.value,
+  });
+  if (response.status === true) {
+    toast(invoiceMessages.SUBMIT_SUCCESS);
+    proformaIndex.value = [...proformaIndex.value, response.result];
+  } else {
+    toastErrorMessages(response);
+  }
+
+  proformaLoading.value = false;
 }
 </script>
 <template>
   <div class="py-5 d-flex justify-content-center" v-if="loading">
     <Loading
       v-model:active="loading"
-      :can-cancel="false"
-      :is-full-page="true"
-      :backgroundColor="'var(--primary)'"
-      :color="'var(--primary)'"
+      :can-cancel="LOADING_CONFIG.CAN_CANCEL"
+      :is-full-page="LOADING_CONFIG.IS_FULL_PAGE"
+      :backgroundColor="LOADING_CONFIG.BACKGROUND_COLOR"
+      :color="LOADING_CONFIG.COLOR"
     />
   </div>
   <form v-else @submit.prevent="handleSubmit" class="p-4">
@@ -209,13 +224,13 @@ async function handleSubmit() {
         </thead>
         <thead>
           <tr>
-            <td class="row-num">ردیف</td>
-            <td>محصول</td>
-            <td>تعداد</td>
-            <td style="min-width: 160px">قیمت واحد (تومان)</td>
-            <td style="min-width: 100px">ارزش افزوده</td>
-            <td style="min-width: 100px">مبلغ کل</td>
-            <td>حذف</td>
+            <td class="row-num">{{ TABLE_CONFIG.COLUMNS.ROW_NUMBER }}</td>
+            <td>{{ TABLE_CONFIG.COLUMNS.PRODUCT }}</td>
+            <td :style="{'width': TABLE_CONFIG.STYLES.WIDTH.QUANTITY}">{{ TABLE_CONFIG.COLUMNS.QUANTITY }}</td>
+            <td :style="{'width': TABLE_CONFIG.STYLES.WIDTH.UNIT_PRICE}">{{ TABLE_CONFIG.COLUMNS.UNIT_PRICE }}</td>
+            <td :style="{'width': TABLE_CONFIG.STYLES.WIDTH.VAT}">{{ TABLE_CONFIG.COLUMNS.VAT }}</td>
+            <td :style="{'width': TABLE_CONFIG.STYLES.WIDTH.TOTAL}">{{ TABLE_CONFIG.COLUMNS.TOTAL_PRICE }}</td>
+            <td :style="{'width': TABLE_CONFIG.STYLES.WIDTH.ACTION}">{{ TABLE_CONFIG.COLUMNS.ACTIONS }}</td>
           </tr>
         </thead>
         <tbody>
@@ -249,14 +264,14 @@ async function handleSubmit() {
             </td>
             <td>
               <span class="text-primary">{{
-                formatNumberWithCommas(row.product.price)
+                formatNumberWithCommas(row.product.price.main)
               }}</span>
             </td>
             <td>
               <span>0</span>
             </td>
             <td>
-              {{ formatNumberWithCommas(row.product.price * row.quantity) }}
+              {{ formatNumberWithCommas(row.product.price.main * row.quantity) }}
             </td>
             <td>
               <button
@@ -294,11 +309,11 @@ async function handleSubmit() {
               <input
                 type="number"
                 v-model.number="discountPercent"
-                min="0"
-                max="100"
+                :min="FORM_DEFAULTS.MIN_DISCOUNT"
+                :max="FORM_DEFAULTS.MAX_DISCOUNT"
                 @input="validateDiscount"
                 class="input"
-                placeholder="تخفیف درصد"
+                placeholder="درصد تخفیف"
               />
             </td>
             <td>
@@ -313,8 +328,8 @@ async function handleSubmit() {
                 <date-picker
                   placeholder="مهلت پرداخت"
                   name="expires_at"
-                  format="YYYY-MM-DD"
-                  display-format="jYYYY/jMM/jDD"
+                  :format="DATE_FORMAT.VALUE_FORMAT"
+                  :display-format="DATE_FORMAT.DISPLAY_FORMAT"
                   v-model="expiresAt"
                 >
                 </date-picker>
@@ -350,17 +365,17 @@ async function handleSubmit() {
           بررسی کردم و از ثبت آن مطمئن هستم.
         </label>
       </div>
-      <button type="submit" class="btn btn-success">صدور پیش فاکتور</button>
+      <button type="submit" class="btn btn-success" :disabled="proformaLoading">صدور پیش فاکتور</button>
     </div>
   </form>
   <div class="table-responsive pb-3">
     <div class="py-2 d-flex justify-content-center" v-if="proformaLoading">
       <Loading
         v-model:active="proformaLoading"
-        :can-cancel="false"
-        :is-full-page="true"
-        :backgroundColor="'var(--primary)'"
-        :color="'var(--primary)'"
+        :can-cancel="LOADING_CONFIG.CAN_CANCEL"
+        :is-full-page="LOADING_CONFIG.IS_FULL_PAGE"
+        :backgroundColor="LOADING_CONFIG.BACKGROUND_COLOR"
+        :color="LOADING_CONFIG.COLOR"
       />
     </div>
     <Proforma v-else :proformaList="proformaIndex" :expiresAt="expiresAt" />
@@ -370,6 +385,7 @@ async function handleSubmit() {
 .row-num {
   padding-right: 5px !important;
   padding-left: 5px;
+  width: 50px;
 }
 .product-td {
   width: 150px;

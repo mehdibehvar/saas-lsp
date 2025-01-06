@@ -45,10 +45,10 @@ class CartStoreRequest extends BaseRequest
     public function messages(): array
     {
         return [
-            'is_sure.required' => 'پیش فاکتور را بررسی کرده و از ثبت آن مطمئن شوید',
-            'is_sure.in'       => 'پیش فاکتور را بررسی کرده و از ثبت آن مطمئن شوید',
-            'expires_at.after_or_equal' => 'مهلت پرداخت باید تاریخی مربوط به آینده باشد',
-            'installments.*.date.after' => 'تاریخ سررسید باید تاریخی مربوط به آینده باشد',
+            'is_sure.required' => 'پیش فاکتور را بررسی کرده و از ثبت آن مطمئن شوید.',
+            'is_sure.in'       => 'پیش فاکتور را بررسی کرده و از ثبت آن مطمئن شوید.',
+            'expires_at.after_or_equal' => 'مهلت پرداخت باید تاریخی بعد از امروز باشد.',
+            'installments.*.date.after_or_equal' => 'تاریخ سررسید باید تاریخی بعد از امروز باشد.',
         ];
     }
 
