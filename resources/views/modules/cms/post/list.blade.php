@@ -89,8 +89,8 @@
                     <input type="hidden" name="s" value="{{ request()->get('s') }}">
                     <input type="hidden" name="type" value="{{ request()->get('type') }}">
                     <div class="col-8" style="width:240px">
-                        <select name="category" class="sm select2">
-                            <option value="">همه دسته‌ها</option>
+                        <select name="category" class="sm select2" data-placeholder="دسته بندی" >
+                            <option value="0">همه دسته‌ها</option>
                             @relativeInclude('partials._categories-filter', [
                             'categories' => $categories->where('parent_id', null),
                             'allCategories' => $categories
