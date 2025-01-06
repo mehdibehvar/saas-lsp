@@ -103,7 +103,7 @@
                                         data-data_path="result"
                                         data-searchable-fields="id,mobile,email,display_name,real_name,slug,city"
                                         data-ajax_url="{{ safe_route('core.user.api.admin.v3.user.index',
-                                        ['module' => 'cms' , 'permissionType' => 'create'])}}"
+                                        ['module' => 'cms' , 'permission_type' => 'create'])}}"
                                         data-class="sm b-0"
                                         data-dropdown-class="b-0">
                                     </select>
