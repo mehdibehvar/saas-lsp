@@ -47,9 +47,9 @@ $(function () {
       Utils.closeAllModals();
     }
   });
-  $(document).on('click', 'body', function (e) {
+  $(document).on('mousedown', 'body', function (e) {
     // stable
-    if ($(e.target).is('.modal')) {      
+    if ($(e.target).is('.modal')) {
       Utils.closeNotStableModals();
     }
   });
