@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -17,9 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Tests\Feature\CRM\Web;
 
-use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
-use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\BPMS\Tests\WorkflowProvider;
@@ -38,31 +36,25 @@ final class CRMManualDistributionScreenWebTest extends WebTestBase
     public function test_displaying_undistributed_tasks_on_screen(): void
     {
         // Arrange
+        $stateData = fn() => [
+            'position' => Arr::random([StatePosition::Start, StatePosition::Middle]),
+        ];
+        $taskData = [
+            'next_followup_date' => null,
+            'owner_id' => null,
+        ];
         $workflow = $this->provideWorkflow(
+            stateCount  : 2,
+            taskCount: 3,
             workflowData: ['type' => WorkflowType::Crm],
+            taskData    : $taskData,
+            stateData   : $stateData,
         );
-        $states = WorkflowState::factory()
-            ->state(fn() => [
-                'workflow_id' => $workflow->id,
-                'position' => Arr::random([StatePosition::Start, StatePosition::Middle])
-            ])
-            ->count(2)
-            ->create();
-        /** @var Task[] $undistributedTasks*/
-        $undistributedTasks = Task::factory()
-            ->state(fn() => [
-                'workflow_id' => $workflow->id,
-                'next_followup_date' => null,
-                'owner_id' => null,
-                'state_id' => $states->random()->getKey()
-            ])
-            ->count(3)
-            ->create();
+        $undistributedTasks = $workflow->tasks;
 
         // Act
         $response = $this->actingAsAdmin()
-            ->get($this->getRoute($workflow))
-        ;
+            ->get($this->getRoute($workflow));
 
         // Asserts
         $response->assertOk();

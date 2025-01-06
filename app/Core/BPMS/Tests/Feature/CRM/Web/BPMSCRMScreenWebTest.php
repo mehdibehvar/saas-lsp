@@ -17,12 +17,9 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Tests\Feature\CRM\Web;
 
-use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
-use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\BPMS\Tests\WorkflowProvider;
 use Illuminate\Foundation\Testing\WithFaker;
-use Illuminate\Support\Collection;
 use Tests\WebTestBase;
 
 /**

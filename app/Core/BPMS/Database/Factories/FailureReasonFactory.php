@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\Database\Factories;
 
 use App\Core\BPMS\Entities\FailureReason;
+use App\Core\BPMS\Entities\Workflow;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class FailureReasonFactory extends Factory
@@ -27,6 +28,7 @@ class FailureReasonFactory extends Factory
     public function definition(): array
     {
         return [
+            'workflow_id' => Workflow::factory(),
             'reason' => $this->faker->realText(30),
         ];
     }
