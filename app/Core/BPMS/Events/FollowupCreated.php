@@ -20,7 +20,7 @@ class FollowupCreated extends BaseBusinessEvent implements BroadcastEvent
     public function __construct(
         public Followup $followup,
         public Task     $task,
-        public User     $user
+        public ?User     $user
     ) {
     }
 
