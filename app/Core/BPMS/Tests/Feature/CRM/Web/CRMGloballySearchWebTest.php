@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\BPMS\Tests\Feature\CRM\Web;
 
 use App\Core\BPMS\Entities\Task;
@@ -12,32 +27,32 @@ class CRMGloballySearchWebTest extends WebTestBase
 {
     use WorkflowProvider;
 
-    public static function searchParamsProvider(): array
+    public static function searchParamsProvider(): iterable
     {
         return [
             'search_id' => [
-                'type' => WorkflowType::Crm,
-                'column' => 'id',
+                'type'      => WorkflowType::Crm,
+                'column'    => 'id',
                 'searchKey' => '1123123',
             ],
             'search_user_id' => [
-                'type' => WorkflowType::Task,
-                'column' => 'user_id',
+                'type'      => WorkflowType::Task,
+                'column'    => 'user_id',
                 'searchKey' => '5123123',
             ],
             'search_email' => [
-                'type' => WorkflowType::Crm,
-                'column' => 'email',
+                'type'      => WorkflowType::Crm,
+                'column'    => 'email',
                 'searchKey' => 'test@gmail.com',
             ],
             'search_mobile' => [
-                'type' => WorkflowType::Request,
-                'column' => 'mobile',
+                'type'      => WorkflowType::Request,
+                'column'    => 'mobile',
                 'searchKey' => '0987654321',
             ],
             'search_name' => [
-                'type' => WorkflowType::Sale,
-                'column' => 'full_name',
+                'type'      => WorkflowType::Sale,
+                'column'    => 'full_name',
                 'searchKey' => 'تستر',
             ],
         ];
@@ -48,8 +63,8 @@ class CRMGloballySearchWebTest extends WebTestBase
      */
     public function test_globally_search_with_different_param(
         WorkflowType $workflowType,
-        string       $column,
-        string       $searchKey,
+        string $column,
+        string $searchKey,
     ): void {
         // Arrange
         $workflow = $this->provideWorkflow(
@@ -63,15 +78,20 @@ class CRMGloballySearchWebTest extends WebTestBase
         $response = $this->actingAsAdmin()
             ->post(
                 $this->getRoute(),
-                ['type' => $workflowType->value, 's' => $searchKey]
-            );
+                [
+                    'type' => $workflowType->value,
+                    's'    => $searchKey,
+                ]
+            )
+        ;
 
         // Asserts
         $response->assertOk();
+        self::assertTrue($response->json('success'));
         $html = $response->json('data.html');
-        $this->assertNotEmpty($html);
-        $this->assertTrue(
-            str_contains($html, $task->id),
+        self::assertNotEmpty($html);
+        self::assertTrue(
+            str_contains($html, (string) $task->id),
         );
     }
 
@@ -82,20 +102,26 @@ class CRMGloballySearchWebTest extends WebTestBase
 
     private function createTask(Workflow $workflow, string $column, string $searchKey): Task
     {
-        if ($column === 'user_id') {
+        if ('user_id' === $column) {
             return Task::factory()
-                ->state(['workflow_id' => $workflow->id])
-                ->forUser(['id' => $searchKey])
-                ->create();
+                ->state([
+                    'workflow_id' => $workflow->id,
+                ])
+                ->forUser([
+                    'id' => $searchKey,
+                ])
+                ->create()
+            ;
         }
 
         return Task::factory()
             ->state(
                 [
                     'workflow_id' => $workflow->id,
-                    $column => $searchKey,
+                    $column       => $searchKey,
                 ]
             )
-            ->create();
+            ->create()
+        ;
     }
 }

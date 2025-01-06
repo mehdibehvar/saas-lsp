@@ -19,15 +19,18 @@ namespace App\Core\BPMS\Tests;
 
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
-use App\Core\BPMS\Entities\WorkflowState;
 
 trait WorkflowProvider
 {
-    private function provideWorkflow(
-        int $stateCount = 0,
-        int $taskCount = 0,
-        int $clientVariablesCount = 0,
-        array $workflowData = []
+    protected function provideWorkflow(
+        int   $stateCount = 0,
+        int   $taskCount = 0,
+        int   $clientVariablesCount = 0,
+        int   $followupCount = 0,
+        array $workflowData = [],
+        array $taskData = [],
+        \Closure|array $stateData = [],
+        \Closure|array $followupData = [],
     ): Workflow {
         $workflow = Workflow::factory()
             ->forCreator()
@@ -36,7 +39,7 @@ trait WorkflowProvider
                 $clientVariablesCount,
                 [
                     'display_in_client_form' => true,
-                    'validation' => 'nullable'
+                    'validation' => 'nullable',
                 ]
             )
             ->hasVariables(
@@ -45,31 +48,23 @@ trait WorkflowProvider
                     'display_in_client_form' => false,
                 ]
             )
+            ->hasStates($stateCount, $stateData)
             ->create();
-
-        if ($stateCount > 0) {
-            /** @var Collection $states */
-            $states = WorkflowState::factory()
-                ->state([
-                            'workflow_id' => $workflow->id,
-                        ])
-                ->count($stateCount)
-                ->create();
-        }
 
         if ($taskCount > 0) {
             Task::factory()
-                ->state(function () use ($workflow, $states) {
-                    return [
+                ->state(fn() => array_merge(
+                    [
                         'workflow_id' => $workflow->id,
-                        'state_id'    => $states->random()->id,
-                    ];
-                })
+                        'state_id' => $workflow->states->random()->id ?? null,
+                    ],
+                    $taskData
+                ))
+                ->hasFollowups($followupCount, $followupData)
                 ->count($taskCount)
                 ->create();
         }
 
         return $workflow;
     }
-
 }
