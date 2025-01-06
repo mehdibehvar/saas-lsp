@@ -34,15 +34,12 @@ class LastFollower extends BaseOwnerSelector implements OwnerSelectorStrategy
 
     public function select(Task $task, array $ownerCandidates = []): ?User
     {
-        $availableOwners = $this->getAvailableOwners($task);
+        $availableOwners = $this->getAvailableOwners($task, $ownerCandidates);
 
         /** @var Followup $followup */
         $followup = $this->followupRepository
             ->pushCriteria(
-                resolve(
-                    LastFollowerCriteria::class,
-                    compact('task', 'availableOwners')
-                )
+                new LastFollowerCriteria($task, $availableOwners)
             )
             ->first()
         ;

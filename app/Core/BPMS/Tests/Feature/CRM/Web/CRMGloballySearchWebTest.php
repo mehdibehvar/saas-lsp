@@ -23,11 +23,16 @@ use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\BPMS\Tests\WorkflowProvider;
 use Tests\WebTestBase;
 
-class CRMGloballySearchWebTest extends WebTestBase
+/**
+ * @internal
+ *
+ * @coversNothing
+ */
+final class CRMGloballySearchWebTest extends WebTestBase
 {
     use WorkflowProvider;
 
-    public static function searchParamsProvider(): iterable
+    public static function searchParamsProvider(): array
     {
         return [
             'search_id' => [
@@ -70,7 +75,9 @@ class CRMGloballySearchWebTest extends WebTestBase
         $workflow = $this->provideWorkflow(
             stateCount: 1,
             taskCount: 3,
-            workflowData: ['type' => $workflowType]
+            workflowData: [
+                'type' => $workflowType,
+            ]
         );
         $task = $this->createTask($workflow, $column, $searchKey);
 

@@ -38,7 +38,11 @@ final class BPMSCRMScreenWebTest extends WebTestBase
     public function testCrmScreenShowsExpectedContent(): void
     {
         // Arrange
-        $workflow = $this->provideWorkflow(stateCount: 3, taskCount: 12, clientVariablesCount: 1);
+        $workflow = $this->provideWorkflow(
+            stateCount: 3,
+            taskCount: 12,
+            clientVariablesCount: 1
+        );
 
         // Act
         $response = $this->actingAsAdmin()
