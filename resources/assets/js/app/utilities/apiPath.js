@@ -7,7 +7,7 @@ export const authApi = {
   LOGOUT: route('v3.auth.logout'),
   SENDTOKEN: route('v3.auth.send-token'),
   ONBOARDING: route('v3.auth.onboarding'),
-  PROFILE: route('user.profile'),
+  PROFILE: route('core.user.api.client.v3.user.profile'),
   RETRIVEPASS: route('v3.auth.resetPassword'),
 };
 export const publicApi = {
