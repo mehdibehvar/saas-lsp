@@ -47,6 +47,12 @@ class PostController extends BaseAdminAPIController
 
     public function delete(int $id): JsonResponse
     {
+        $model = $this->repository->findOrFail($id);
+
+        if ($model->trashed()) {
+            return $this->response->failed('پست قبلا حذف شده است');
+        }
+
         $this->repository->delete($id);
 
         return $this->response->success();
