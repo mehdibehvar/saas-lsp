@@ -43,6 +43,7 @@ class TaskFactory extends Factory
             'workflow_id'            => Workflow::factory(),
             'state_id'               => WorkflowState::factory(),
             'mobile'                 => $fakerFa->mobileNumber(),
+            'email'                 => $this->faker->email,
             'full_name'              => $fakerFa->name,
             'current_state_position' => $this->faker->randomElement(StatePosition::cases())->value,
             'priority'               => $this->faker->randomElement(TaskPriority::cases())->value,
