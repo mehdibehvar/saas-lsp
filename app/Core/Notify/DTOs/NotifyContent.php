@@ -50,12 +50,14 @@ class NotifyContent implements Arrayable
         return $this;
     }
 
-    public function setMailTheme(?string $mailTheme): self
+    public function setMailTheme(string|EmailTheme|null $mailTheme): self
     {
         if (empty($mailTheme)) {
             return $this;
         }
-        $this->mailTheme = EmailTheme::from($mailTheme);
+        $this->mailTheme = is_string($mailTheme)
+            ? EmailTheme::from($mailTheme)
+            : $mailTheme;
 
         return $this;
     }

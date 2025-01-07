@@ -18,15 +18,14 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\Http\Controllers;
 
 use App\Core\BPMS\DTOs\FollowupDTO;
-use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Enums\FollowupChannel;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Http\Requests\CreateFollowupRequest;
 use App\Core\BPMS\Mappers\FollowupMapper;
-use App\Core\BPMS\Notifications\FollowupNotification;
 use App\Core\BPMS\Services\CreateFollowup;
+use App\Core\BPMS\Services\FollowupNoticeSender;
 use App\Core\BPMS\Validators\FollowupSendMessageValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\OrNull;
@@ -39,7 +38,8 @@ use App\Modules\SalesFlow\Cart\Validators\CouponValidator;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class FollowupController
 {
@@ -117,41 +117,32 @@ class FollowupController
         );
     }
 
-    public function sendMessage(Task $task, Request $request, CreateFollowup $createFollowup)
-    {
+    public function sendMessage(
+        Task           $task,
+        Request        $request,
+        CreateFollowup $createFollowup
+    ) {
         $validator              = FollowupSendMessageValidator::validateOrFail($request->all());
         $followupDTO            = new FollowupDTO($task, FollowupType::Notice);
         $followupDTO->creatorId = Auth::id();
         $followupDTO->channel   = FollowupChannel::from($validator->get('channel'));
         $followupDTO->payload->addItem('content', $validator->get('content'));
         $followupDTO->payload->addItem('email_title', $validator->get('email_title'));
-        $followup = $createFollowup->execute($followupDTO);
 
-        if (\in_array($followup->channel, [FollowupChannel::Sms, FollowupChannel::Email], true)) {
-            $this->sendNotification($followup);
-        }
+        DB::beginTransaction();
+        try {
+            $followup = $createFollowup->execute($followupDTO);
+            resolve(FollowupNoticeSender::class)->send($followup);
+            DB::commit();
+        }catch (\Throwable $exception) {
+            DB::rollBack();
+            Log::error($exception->getMessage(), compact('exception'));
 
-        if (\in_array($followup->channel, [FollowupChannel::Telegram, FollowupChannel::Whatsapp], true)) {
-            // TODO: Generate Application url.
+            return JsonResponse::error('اطلاعیه مورد نظر ارسال نشد، لطفا بعدا تلاش کنید');
         }
 
         return JsonResponse::success(
             trans('bpms::success-messages.followup_created')
         );
-    }
-
-    private function sendNotification(Followup $followup): void
-    {
-        if ($followup->task->user) {
-            Notification::send($followup->task->user, new FollowupNotification($followup));
-        } elseif (FollowupChannel::Email === $followup->channel && $followup->task->email) {
-            Notification::route('mail', $followup->task->email)
-                ->notify(new FollowupNotification($followup))
-            ;
-        } elseif ('mobile' === $followup->channel && $followup->task->mobile) {
-            Notification::route('sms', $followup->task->mobile)
-                ->notify(new FollowupNotification($followup))
-            ;
-        }
     }
 }

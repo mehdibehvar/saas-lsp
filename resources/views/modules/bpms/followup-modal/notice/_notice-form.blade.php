@@ -64,7 +64,6 @@
         </div>
     </div>
 
-    @php($customVariableKeys = ['user.id', 'user.display_name', 'user.email', 'user.mobile'])
     @isset($customVariableKeys)
         <div class="col-12">
             <p class="fw-700 mb-2 mt-4">شما می توانید از متغیرهای زیر در محتوای نوتیفیکیشن و یا عنوان ایمیل استفاده کنید:</p>
