@@ -15,6 +15,8 @@ use App\Core\Notify\Utilities\Recipient;
 
 class FollowupNoticeSender
 {
+    public const FOLLOWUP_NOTIFICATION_TITLE = 'Followup notice';
+
     public function send(Followup $followup): Notification
     {
         if (! $followup->type->isNotice()) {
@@ -51,7 +53,7 @@ class FollowupNoticeSender
         $content = $followup->payload->get('content');
         $notifyContent = new NotifyContent(
             [$followup->channel->value],
-            'Followup notice',
+            self::FOLLOWUP_NOTIFICATION_TITLE,
         );
         $notifyContent
             ->setMailContent($content)
