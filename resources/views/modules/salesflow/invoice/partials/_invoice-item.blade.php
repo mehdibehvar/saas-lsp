@@ -19,6 +19,7 @@
                 if ($invoice->status->name === 'PAID' && $invoice->final_price->main === 0) {
                     $paymentPercent = 100;
                 }
+                $comments = collect($invoice->payments)->pluck('comments')->flatten(1);
             @endphp
             <div class="scrollable">
                 @php
@@ -94,11 +95,21 @@
                class="row-icon btn-circle lg si-invoice d-none d-md-flex" data-tooltip="پرداخت ها">
                 <span class="badge xs">{{ $paymentCount }}</span>
             </a>
-            <span class="row-icon btn-circle lg si-history-r d-none d-md-flex" data-jsc="footer.history"
-                  data-tooltip="تاریخچه اقدامات"></span>
+            <a href="" target="_blank" data-jsc="footer.history"
+               class="row-icon btn-circle lg si-history-r d-none d-md-flex" data-tooltip="تاریخچه اقدامات">
+                <span class="badge xs">{{ $comments->count() }}</span>
+            </a>
         </div>
         <div class="footer payments gap-1 pt-4">
-            @foreach($invoice->payments as $index => $payment)
+            @php
+                $sortColumn = 'created_at.main';
+                $desc = true;
+                if ($invoice->is_installment) {
+                    $sortColumn = 'id';
+                    $desc = false;
+                }
+            @endphp
+            @foreach(collect($invoice->payments)->sortBy($sortColumn, descending:  $desc) as $index => $payment)
                 <div class="list-row grid mb-0">
                     <div class="content">
                         <div class="scrollable">
@@ -115,9 +126,7 @@
                                 <div class="list-col"><span class="title">پرداختی</span></div>
                                 <div class="list-col">
                                     <span class="title">{{ $payment->amount->readable }} تومان</span>
-                                    @if($payment->status->name === 'PAID')
-                                        <span class="subtitle">در تاریخ: {{ $payment->updated_at->jalali->human }}</span>
-                                    @endif
+                                    <span class="subtitle">در تاریخ: {{ $payment->updated_at->jalali->human }}</span>
                                 </div>
                             @endif
                         </div>
@@ -136,14 +145,12 @@
                         @elseif($payment->status->name === 'UNPAID')
                             <span class="title d-none d-xl-block text-center" style="min-width: 110px;">
                                 <span class="title d-none d-md-flex">پرداخت نشده</span>
+                                <span class="subtitle">{{ $payment->updated_at->jalali->human }}</span>
                             </span>
                         @endif
-                        @if($payment->status->name === 'UNPAID')
-                            <span class="row-icon btn-circle lg si-comment-plus" data-jsc="sub-footer.comment"></span>
-                        @endif
+                        <span class="row-icon btn-circle lg si-comment-plus" data-jsc="sub-footer.comment"></span>
                     </div>
-                    @if($payment->status->name === 'UNPAID')
-                        <div class="sub-footer comment p-3" style="display: none;">
+                    <div class="sub-footer comment p-3" style="display: none;">
                             <form action="{{ safe_route('salesflow.payment.api.admin.v3.payment.update', $payment->id) }}"
                                   method="post" enctype="multipart/form-data" data-jsc="ajax-form"
                                   data-after-success="refresh">
@@ -155,18 +162,19 @@
                                               placeholder="نتیجه پیگیری یا کامنت خود را بنویسید..."></textarea>
                                     </div>
 
-                                    <div class="col-12">
-                                        <div class="input-group">
-                                            <label>
-                                                پرداخت کاربر
-                                            </label>
-                                            <label>
-                                                <input type="checkbox" name="status" value="1">
-                                                پرداخت کاربر بررسی و تایید شد.
-                                            </label>
+                                    @if($payment->status->name === 'UNPAID')
+                                        <div class="col-12">
+                                            <div class="input-group">
+                                                <label>
+                                                    پرداخت کاربر
+                                                </label>
+                                                <label>
+                                                    <input type="checkbox" name="status" value="1">
+                                                    پرداخت کاربر بررسی و تایید شد.
+                                                </label>
+                                            </div>
                                         </div>
-                                    </div>
-
+                                    @endif
                                     <div class="col-2">
                                         @php
                                             $uniqueId = create_unique_id();
@@ -185,7 +193,6 @@
                                 </div>
                             </form>
                         </div>
-                    @endif
                 </div>
             @endforeach
         </div>
@@ -195,7 +202,7 @@
                     @php
                         $first = false;
                     @endphp
-                    @foreach(collect($invoice->payments)->pluck('comments')->flatten(1)->sortByDesc('created_at.timestamp') as $comment)
+                    @foreach($comments->sortByDesc('created_at.timestamp') as $comment)
                         @if(! $first)
                             <div class="timeline-flow-heading bg-white"></div>
                             @php
