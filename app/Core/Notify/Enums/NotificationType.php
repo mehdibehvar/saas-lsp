@@ -11,6 +11,7 @@ enum NotificationType: string
     case EventBase = 'event_base';
 
     case Support = 'support';
+    case Followup = 'followup';
 
     public function toPersian(): string
     {
@@ -19,6 +20,7 @@ enum NotificationType: string
             self::Mass => 'جمعی',
             self::EventBase => 'براساس رویداد',
             self::Support => 'پشتیبانی',
+            self::Followup => 'پیگیری',
         };
     }
 }

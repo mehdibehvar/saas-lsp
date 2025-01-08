@@ -24,6 +24,7 @@ use App\Core\User\Services\OTPService\OTPService;
 use App\Core\User\Tests\AuthTestBase;
 use Faker\Factory;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
 
 /**
  * @internal
@@ -88,6 +89,8 @@ final class LoginPostAPITest extends AuthTestBase
     ): void {
         // Arrange
         $this->app->bind(OTPGenerator::class, FakeGenerator::class);
+        Mail::fake();
+        config()->set('services.sms.provider', 'fake_sms');
         setting()->set([
             'user_login_fields' => json_encode($registerFields),
         ]);

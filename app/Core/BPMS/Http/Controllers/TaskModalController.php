@@ -30,6 +30,7 @@ use App\Core\BPMS\Services\FollowupManager\FollowupManager;
 use App\Core\BPMS\Services\FollowupManager\FollowupManagerTransformer;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Notify\Utilities\NotificationVariables;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 
@@ -94,6 +95,7 @@ class TaskModalController
         $taskInfo       = TaskFormTransformer::make($request, $task);
 
         $userHaveMinAccessSupervisor = has_min_access(RoleLevel::Supervisor, 'bpms');
+        $customVariableKeys = array_keys(NotificationVariables::getAll());
         $html                        = WebResponse::viewRender(
             'modules.bpms.followup-modal._index',
             compact(
@@ -109,6 +111,7 @@ class TaskModalController
                 'taskInfo',
                 'followupManager',
                 'nextTask',
+                'customVariableKeys',
             )
         );
         $mobile = $task->mobile;

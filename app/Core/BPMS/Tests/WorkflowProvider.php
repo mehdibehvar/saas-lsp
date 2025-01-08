@@ -19,6 +19,7 @@ namespace App\Core\BPMS\Tests;
 
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
+use App\Core\User\Entities\User;
 
 trait WorkflowProvider
 {
@@ -113,5 +114,13 @@ trait WorkflowProvider
             "propagation_delay" => "0",
             "redistribution_per_hour" => "0",
         ];
+    }
+
+    protected function createOwner(): User
+    {
+        return User::factory()
+            ->verified()
+            ->withPosition('crm_expert')
+            ->create();
     }
 }
