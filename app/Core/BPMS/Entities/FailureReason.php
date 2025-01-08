@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Entities;
 
+use App\Core\BPMS\Database\Factories\FailureReasonFactory;
 use App\Core\BPMS\Database\Factories\TaskFactory;
 use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Collection;
@@ -49,8 +50,8 @@ class FailureReason extends BaseModel
         return $this->hasMany(Task::class, 'failure_reason_id');
     }
 
-    protected static function newFactory(): TaskFactory
+    protected static function newFactory(): FailureReasonFactory
     {
-        return TaskFactory::new();
+        return FailureReasonFactory::new();
     }
 }

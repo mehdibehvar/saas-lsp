@@ -19,7 +19,6 @@ namespace App\Core\BPMS\Tests\Feature\CRM\Web;
 
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
-use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\BPMS\Services\DistributionTask\DatetimeSelector\DatetimeSelectorMap;
@@ -108,27 +107,23 @@ final class CRMManualDispatchedWebTest extends WebTestBase
         null|string $pinned,
     ): void {
         // Arrange
+        $statesData = fn() => [
+            'position' => Arr::random([StatePosition::Start, StatePosition::Middle]),
+        ];
         $workflow = $this->provideWorkflow(
+            stateCount  : 1,
+            taskCount   : 1,
             workflowData: ['type' => WorkflowType::Crm],
+            taskData    : [
+                              'next_followup_date' => null,
+                              'owner_id' => null,
+                          ],
+            stateData   : $statesData
         );
         $this->setDistributionPlan($workflow);
         $workflow->save();
-        $states = WorkflowState::factory()
-            ->state(fn() => [
-                'workflow_id' => $workflow->id,
-                'position' => Arr::random([StatePosition::Start, StatePosition::Middle]),
-            ])
-            ->count(1)
-            ->create();
         /** @var Task $undistributedTask */
-        $undistributedTask = Task::factory()
-            ->state(fn() => [
-                'workflow_id' => $workflow->id,
-                'next_followup_date' => null,
-                'owner_id' => null,
-                'state_id' => $states->random()->getKey(),
-            ])
-            ->create();
+        $undistributedTask = $workflow->tasks->first();
         $selectedOwner = User::factory()
             ->verified()
             ->withPosition('crm_expert')
