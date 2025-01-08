@@ -17,16 +17,27 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Services\TaskImporter;
 
+use App\Core\BPMS\Entities\FailureReason;
 use App\Core\BPMS\Entities\Workflow;
+use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\SuccessProbability;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Services\TaskImporter\Exceptions\InvalidRecordException;
 use App\Core\General\Contracts\EntityValidator;
+use App\Core\User\Entities\User;
+use App\Modules\HLMS\Entities\Course;
+use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\SalesFlow\Cart\Entities\Cart;
+use App\Modules\Shop\Entities\Product as ShopProduct;
+use App\Modules\Survey\Entities\SurveyAnswersheet;
 use Illuminate\Support\Facades\Log;
 
 class RecordValidator extends EntityValidator
 {
+    /**
+     * @throws InvalidRecordException
+     */
     public static function validate(Workflow $workflow, array $record, int $key): void
     {
         $recordValidator = self::fromRequest($record);
@@ -43,7 +54,7 @@ class RecordValidator extends EntityValidator
             ]
         );
 
-        throw InvalidRecordException::invalid($key);
+        throw InvalidRecordException::invalid($key, $recordValidator->errors());
     }
 
     public static function isRecordInvalid(
@@ -61,28 +72,61 @@ class RecordValidator extends EntityValidator
 
     public function rules(): array
     {
+        $usersTable = (new User())->getTable();
+        $workflowTable = (new Workflow())->getTable();
+        $workflowStateTable = (new WorkflowState())->getTable();
+        $failureReasonTable = (new FailureReason())->getTable();
+        $productTable = (new Product())->getTable();
+        $courseTable = (new Course())->getTable();
+        $shopProductTable = (new ShopProduct())->getTable();
+        $answersheetTable = (new SurveyAnswersheet())->getTable();
+        $cartTable = (new Cart())->getTable();
+
+
         return [
-            'created_by'                  => 'nullable|numeric|exists:users,id',
-            'owner_id'                    => 'nullable|numeric|exists:users,id',
-            'workflow_id'                 => 'nullable|numeric|exists:bpms_workflows,id',
-            'state_id'                    => 'nullable|numeric|exists:bpms_workflow_states,id',
-            'user_id'                     => 'nullable|numeric|exists:users,id',
-            'failure_reason_id'           => 'nullable|numeric|exists:bpms_workflow_failure_reasons,id',
+            'created_by'                  => "nullable|numeric|exists:{$usersTable},id",
+            'owner_id'                    => "nullable|numeric|exists:{$usersTable},id",
+            'workflow_id'                 => "nullable|numeric|exists:{$workflowTable},id",
+            'state_id'                    => "nullable|numeric|exists:{$workflowStateTable},id",
+            'user_id'                     => "nullable|numeric|exists:{$usersTable},id",
+            'failure_reason_id'           => "nullable|numeric|exists:{$failureReasonTable},id",
             'mobile'                      => 'required|mobile',
             'email'                       => 'nullable|string|email',
             'full_name'                   => 'nullable|string|max:128',
-            'entity_type'                 => 'nullable|string|in:lms_products,hlms_courses,shop_products,survey_answersheets',
+            'entity_type'                 => [
+                'nullable',
+                'string',
+                "in:{$productTable},{$courseTable},{$shopProductTable},{$answersheetTable}",
+            ],
             'entity_id'                   => 'nullable|numeric',
-            'current_state_position'      => 'nullable|in:' . implode(',', array_column(StatePosition::cases(), 'value')),
+            'current_state_position'      => [
+                'nullable',
+                'in:' . implode(
+                    ',',
+                    array_column(StatePosition::cases(), 'value')
+                )
+            ],
             'description'                 => 'nullable|string',
-            'priority'                    => 'nullable|in:' . implode(',', array_column(TaskPriority::cases(), 'value')),
+            'priority'                    => [
+                'nullable',
+                'in:' . implode(
+                    ',',
+                    array_column(TaskPriority::cases(), 'value')
+                )
+            ],
             'variable_values'             => 'nullable|array',
             'payload'                     => 'nullable|array',
-            'cart_id'                     => 'nullable|numeric|exists:salesflow_carts,id',
+            'cart_id'                     => "nullable|numeric|exists:{$cartTable},id",
             'paid_at'                     => 'nullable|date',
             'income'                      => 'nullable|numeric',
             'seconds_to_done'             => 'nullable|numeric',
-            'current_success_probability' => 'nullable|in:' . implode(',', array_column(SuccessProbability::cases(), 'value')),
+            'current_success_probability' => [
+                'nullable',
+                'in:' . implode(
+                    ',',
+                    array_column(SuccessProbability::cases(), 'value')
+                )
+            ],
             'last_followup_date'          => 'nullable|date',
             'next_followup_date'          => 'nullable|date',
             'must_done_at'                => 'nullable|date',

@@ -65,7 +65,7 @@ class TaskMapper
         $nextFollowupDate           = $request->get('next_followup_date');
         $taskData->nextFollowupDate = null !== $nextFollowupDate ? Carbon::parse($request->get('next_followup_date')) : null;
         $priority                   = $request->get('priority');
-        $taskData->priority         = null !== $priority ? TaskPriority::from($request->get('priority')) : TaskPriority::Medium;
+        $taskData->priority         = null !== $priority ? TaskPriority::from($request->get('priority')) : TaskPriority::default();
         $taskData->description      = $description;
         $source                     = $request->get('source');
         $taskData->sourceTitle      = SourceReader::extractTitle($source);

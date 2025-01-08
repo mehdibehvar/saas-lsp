@@ -19,8 +19,13 @@ namespace App\Core\BPMS\Services\TaskImporter\Exceptions;
 
 class InvalidRecordException extends \Exception
 {
-    public static function invalid(int $key)
+    public array $errors;
+
+    public static function invalid(int $key, array $errors): self
     {
-        return new self("Invalid task data at index {$key}");
+        $exception = new self("Invalid task data at index {$key}");
+        $exception->errors = $errors;
+
+        return $exception;
     }
 }
