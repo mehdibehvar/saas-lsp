@@ -21,6 +21,7 @@ use App\Core\Access\Enums\RoleLevel;
 use App\Core\BPMS\Criteria\RelatedTaskCriteria;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Enums\FollowupChannel;
+use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\SuccessProbability;
 use App\Core\BPMS\Enums\TaskPriority;
@@ -77,7 +78,7 @@ class TaskModalController
 
         $userTasks = $this->taskRepository
             ->pushCriteria(new RelatedTaskCriteria($task->user_id, $task->mobile, $task->email))
-            ->withCount(['followups'])
+            ->withCount(['followups' => fn($query) => $query->where('type', '=', FollowupType::Followup->value)])
             ->with(['user', 'user.media', 'owner', 'owner.media', 'entity', 'state', 'workflow'])
             ->has('workflow')
             ->whereNot('id', $task->id)
