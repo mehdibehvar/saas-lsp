@@ -207,7 +207,10 @@ class RegisterTaskAbandonedCart extends Command
         $taskData = $this->getTaskData($workflow, $cart, $mostExpensiveProduct);
 
         try {
-            $task = $this->createTask->execute($taskData);
+            $task = $this->createTask->execute(
+                $taskData,
+                trans('bpms::followup-messages.created_task_for_abandoned_cart')
+            );
         } catch (\RuntimeException $exception) {
             return false;
         }
