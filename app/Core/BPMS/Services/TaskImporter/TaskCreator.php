@@ -102,13 +102,13 @@ class TaskCreator
     private function getPriority(array $record): TaskPriority
     {
         if (empty($record['priority'])) {
-            return TaskPriority::Medium;
+            return TaskPriority::default();
         }
 
         try {
             return TaskPriority::from($record['priority']);
         } catch (\Throwable $exception) {
-            return TaskPriority::Medium;
+            return TaskPriority::default();
         }
     }
 

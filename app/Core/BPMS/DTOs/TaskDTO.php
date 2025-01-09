@@ -60,7 +60,7 @@ class TaskDTO implements Arrayable
 
     public bool $pinned = false;
 
-    public TaskPriority $priority = TaskPriority::Medium;
+    public TaskPriority $priority;
 
     public ?User $creator = null;
 
@@ -84,6 +84,7 @@ class TaskDTO implements Arrayable
         public readonly ?string $fullName = null,
     ) {
         $this->payload = new TaskPayloadObject();
+        $this->priority = TaskPriority::default();
     }
 
     public function toArray()

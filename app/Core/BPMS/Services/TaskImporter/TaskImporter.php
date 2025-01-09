@@ -67,21 +67,27 @@ class TaskImporter
                 $record['user_id']   = $this->findUserId($record);
                 $record['full_name'] = $this->findFullName($record);
                 RecordValidator::validate($this->importerDTO->workflow, $record, $key);
+            } catch (InvalidRecordException $exception) {
+                $invalidItems = array_keys($exception->errors);
+                if (in_array('mobile', $invalidItems)) {
+                    $this->handleInvalidTask($key);
+                    continue;
+                }
+                $record = $this->cleanRecord($invalidItems, $record);
+            }
+
+            try {
                 $task = $this->taskCreator->create(
                     $this->importerDTO,
                     $this->importerDTO->currentUser,
                     $record
                 );
                 $createdTaskIds[] = $task->id;
-            } catch (InvalidRecordException $exception) {
-                $this->handleInvalidTask($key);
-
-                continue;
             } catch (DuplicateTaskException $exception) {
                 $this->handleDuplicateException($key);
 
                 continue;
-            } catch (\Exception|\TypeError $exception) {
+            } catch (\Throwable $exception) {
                 $now->subMinutes($durationInMinute);
                 $this->handleFailedCreateTask($exception, $key);
 
@@ -224,5 +230,14 @@ class TaskImporter
             ->findByField('email', $record['email'])
             ->first()
             ?->full_name;
+    }
+
+    private function cleanRecord(array $invalidItems, array $record): array
+    {
+        foreach ($invalidItems as $invalidItem) {
+            unset($record[$invalidItem]);
+        }
+
+        return $record;
     }
 }
