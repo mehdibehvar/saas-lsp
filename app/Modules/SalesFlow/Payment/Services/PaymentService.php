@@ -21,7 +21,7 @@ class PaymentService
     {
         // TODO add another logic for update payment
         if ($payment->status === PaymentStatus::PAID) {
-            throw PaymentException::paymentHasAlreadyPaid();
+            return $payment;
         }
         $payment = $this->repository->update([
             'status' => $status ? PaymentStatus::PAID : PaymentStatus::UNPAID,
