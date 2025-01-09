@@ -60,7 +60,7 @@ class CreateTaskAfterReceivedSmsCode implements SmsCodeHandler
             $task = $this->createTask->execute(
                 $taskData,
                 trans(
-                    'bpms::error-messages.created_task_for_sms_code',
+                    'bpms::followup-messages.created_task_for_sms_code',
                     [
                         'codeId' => $smsCodeConfig->id,
                         'receptor' => $receivedSms->receptor
