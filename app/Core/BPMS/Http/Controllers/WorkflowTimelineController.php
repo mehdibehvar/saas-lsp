@@ -35,7 +35,12 @@ class WorkflowTimelineController
         $timelineStats = (new TimelineStats($type, $currentUser))->prepareData();
         $dataRange     = $timeline->currentLevel()->dateRange();
         $tasks         = Task::query()
-            ->withCount(['followups' => fn($query) => $query->where('type', '=', FollowupType::Followup)])
+            ->withCount(
+                [
+                    'followups' => fn($query) => $query->where('type', '=', FollowupType::Followup),
+                    'followups as requests_count' => fn($query) => $query->where('type', '=', FollowupType::Request),
+                ]
+            )
             ->with(['user', 'owner', 'entity', 'state', 'workflow', 'workflow.primaryVariable'])
             ->where('owner_id', '=', $currentUser->id)
             ->whereHas('state', static function (Builder $query): void {

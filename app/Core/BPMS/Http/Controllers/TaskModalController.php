@@ -78,7 +78,12 @@ class TaskModalController
 
         $userTasks = $this->taskRepository
             ->pushCriteria(new RelatedTaskCriteria($task->user_id, $task->mobile, $task->email))
-            ->withCount(['followups' => fn($query) => $query->where('type', '=', FollowupType::Followup->value)])
+            ->withCount(
+                [
+                    'followups' => fn($query) => $query->where('type', '=', FollowupType::Followup),
+                    'followups as requests_count' => fn($query) => $query->where('type', '=', FollowupType::Request),
+                ]
+            )
             ->with(['user', 'user.media', 'owner', 'owner.media', 'entity', 'state', 'workflow'])
             ->has('workflow')
             ->whereNot('id', $task->id)

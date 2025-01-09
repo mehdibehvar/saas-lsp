@@ -26,7 +26,12 @@ class WorkflowScreenController
         $tasks   = $searchService->execute(Task::query(), $params)
             ->where('workflow_id', '=', $workflow->id)
             ->whereIn('state_id', json_decode($states))
-            ->withCount(['followups' => fn($query) => $query->where('type', '=', FollowupType::Followup)])
+            ->withCount(
+                [
+                    'followups' => fn($query) => $query->where('type', '=', FollowupType::Followup),
+                    'followups as requests_count' => fn($query) => $query->where('type', '=', FollowupType::Request),
+                ]
+            )
             ->with(['user', 'user.media', 'owner', 'owner.media', 'entity', 'state'])
             ->orderByDesc('priority')
             ->orderBy(

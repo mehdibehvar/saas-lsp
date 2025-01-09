@@ -104,7 +104,12 @@ class TaskSeparator
     private function loadRelations(Builder $baseQuery): Builder
     {
         return $baseQuery
-            ->withCount(['followups' => fn($query) => $query->where('type', '=', FollowupType::Followup)])
+            ->withCount(
+                [
+                    'followups' => fn($query) => $query->where('type', '=', FollowupType::Followup),
+                    'followups as requests_count' => fn($query) => $query->where('type', '=', FollowupType::Request),
+                ]
+            )
             ->with(['user', 'user.media', 'owner', 'owner.media', 'entity', 'entity.media', 'state'])
         ;
     }

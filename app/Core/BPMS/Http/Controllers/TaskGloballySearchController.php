@@ -36,7 +36,12 @@ class TaskGloballySearchController
         $params            = SearchParamMapper::requestMap(Auth::user(), $request);
         $params->searchType = SearchType::GLOBALLY;
         $tasksSearchResult = $searchService->execute(Task::query(), $params)
-            ->withCount(['followups' => fn($query) => $query->where('type', '=', FollowupType::Followup)])
+            ->withCount(
+                [
+                    'followups' => fn($query) => $query->where('type', '=', FollowupType::Followup),
+                    'followups as requests_count' => fn($query) => $query->where('type', '=', FollowupType::Request),
+                ]
+            )
             ->has('workflow')
             ->with(['user', 'user.media', 'owner', 'owner.media', 'entity', 'state', 'workflow'])
             ->orderBy('state_id')
