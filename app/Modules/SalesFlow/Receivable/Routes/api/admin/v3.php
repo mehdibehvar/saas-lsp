@@ -30,7 +30,11 @@ Route::prefix('cart')
             ->name('suggested-items')
         ;
 
-        Route::post('store', [CartController::class, 'store'])
+        Route::post('/', [CartController::class, 'store'])
             ->name('store')
+        ;
+
+        Route::put('/{id}', [CartController::class, 'update'])
+            ->name('update')
         ;
     });

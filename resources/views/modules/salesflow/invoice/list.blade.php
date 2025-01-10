@@ -10,16 +10,17 @@
         <section>
             <div class="header p-0 card-info sticky-header d-flex justify-content-between" style="overflow:unset;">
                 <div class="d-flex">
-                <a href="{{ safe_route('salesflow.invoice.list', ['date' => 'today']) }}" class="item {{ request('date') === 'today' ? 'active' : '' }}">
+                <a href="{{ safe_route('salesflow.invoice.list', ['tab' => 'waiting']) }}"
+                   class="item {{ request('tab') === 'waiting' ? 'active' : '' }}">
                         <div class="d-flex gap-2">
                             <span class="title">در انتظار تایید</span>
                             <div class="xs badge-primary bg-primary-40 rounded" style="width: 24px;height:24px">
-                                {{ 55 }}
+                                {{ $data->waiting }}
                             </div>
                         </div>
                     </a>
-                    <a href="{{ safe_route('salesflow.invoice.list', ['date' => 'today']) }}"
-                       class="item {{ request('date') === 'today' ? 'active' : '' }}">
+                    <a href="{{ safe_route('salesflow.invoice.list', ['tab' => 'today']) }}"
+                       class="item {{ request('tab') === 'today' ? 'active' : '' }}">
                         <div class="d-flex gap-2">
                             <span class="title">امروز</span>
                             <div class="xs badge-primary bg-primary-40 rounded" style="width: 24px;height:24px">
@@ -27,8 +28,8 @@
                             </div>
                         </div>
                     </a>
-                    <a href="{{ safe_route('salesflow.invoice.list', ['date' => 'delayed']) }}"
-                       class="item {{ request('date') === 'delayed' ? 'active' : '' }}">
+                    <a href="{{ safe_route('salesflow.invoice.list', ['tab' => 'delayed']) }}"
+                       class="item {{ request('tab') === 'delayed' ? 'active' : '' }}">
                         <div class="d-flex gap-2">
                             <span class="title">عقب افتاده</span>
                             <div class="xs badge-primary bg-primary-40 rounded" style="width: 24px;height:24px">
@@ -36,8 +37,8 @@
                             </div>
                         </div>
                     </a>
-                    <a href="{{ safe_route('salesflow.invoice.list', ['date' => 'new']) }}"
-                       class="item {{ request('date') === 'new' ? 'active' : '' }}">
+                    <a href="{{ safe_route('salesflow.invoice.list', ['tab' => 'new']) }}"
+                       class="item {{ request('tab') === 'new' ? 'active' : '' }}">
                         <div class="d-flex gap-2">
                             <span class="title">جدید</span>
                             <div class="xs badge-primary bg-primary-40 rounded" style="width: 24px;height:24px">
@@ -45,8 +46,8 @@
                             </div>
                         </div>
                     </a>
-                    <a href="{{ safe_route('salesflow.invoice.list') }}"
-                       class="item {{ request('date') === null ? 'active' : '' }}">
+                    <a href="{{ safe_route('salesflow.invoice.list', ['tab' => 'all']) }}"
+                       class="item {{ request('tab') === 'all' ? 'active' : '' }}">
                         <div class="d-flex gap-2">
                             <span class="title">همه</span>
                             <div class="xs badge-primary bg-primary-40 rounded" style="width: 24px;height:24px">

@@ -46,9 +46,13 @@ Route::prefix('salesflow/invoice')
                     $filters['searchJoin'] = 'or';
                 }
 
-                if (request()->filled('date')) {
-                    $filter = request('date');
-                    if ($filter === 'today') {
+                request()->mergeIfMissing(['tab' => 'waiting']);
+                if (request()->filled('tab')) {
+                    $filter = request('tab', 'waiting');
+                    if ($filter === 'waiting') {
+                        $filters['search'] = 'type:2;status:draft';
+                        $filters['searchFields'] = 'type:=;status:=;';
+                    } elseif ($filter === 'today') {
                         $filters['orderBy'] = 'payments|due_date';
                         $filters['search'] .= 'payments.due_date:today';
                         $filters['searchFields'] .= 'payments.due_date:between';

@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Modules\SalesFlow\Receivable\Exceptions;
 
 use App\Exceptions\BusinessException;
+use App\Exceptions\HttpStatusCodeEnum;
 use App\Modules\HLMS\Entities\Course as HlmsCourse;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
@@ -39,6 +40,15 @@ class ProformaException extends BusinessException
     private const EXISTS_DUPLICATED_ENTITY = 'لیست محصولات انتخاب شده شامل محصول تکراری می باشد، لطفا محصول تکراری را حذف کنید';
 
     private const USER_HAVE_ALREADY_ENROLLED = 'کاربر مورد نظر محصول %s رو قبلا خریداری کرده است، شما نمی توانید این محصول را به پیش فاکتور اضافه کنید';
+
+    private const INVALID_PROFORMA_TYPE = 'نوع سبد ارسال شده مغایرت دارد.';
+
+    private const PROFORMA_ALREADY_DETERMINE_STATUS = 'این پیش فاکتور قبلا تعیین تکلیف شده است.';
+
+    protected function statusCode(): HttpStatusCodeEnum
+    {
+        return HttpStatusCodeEnum::HTTP_BAD_REQUEST;
+    }
 
     public static function totalInstallmentsMismatch(): self
     {
@@ -80,5 +90,15 @@ class ProformaException extends BusinessException
         return new self(
             sprintf(self::USER_HAVE_ALREADY_ENROLLED, ($entity->title ?? $entity->name_fa))
         );
+    }
+
+    public static function invalidProformaType(): self
+    {
+        return new self(self::INVALID_PROFORMA_TYPE);
+    }
+
+    public static function proformaAlreadyDetermineStatus(): self
+    {
+        return new self(self::PROFORMA_ALREADY_DETERMINE_STATUS);
     }
 }
