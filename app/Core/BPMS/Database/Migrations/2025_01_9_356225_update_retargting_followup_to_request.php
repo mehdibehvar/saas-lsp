@@ -28,11 +28,10 @@ return new class() extends Migration {
         ;
     }
 
-
     public function down(): void
     {
         DB::table('bpms_followups')
-            ->where('result', 'like', '%مجددا برای این تسک با اطلاعات زیر درخواست داده است.')
+            ->where('type', '=', 'request')
             ->update(['type' => 'auto_action'])
         ;
     }
