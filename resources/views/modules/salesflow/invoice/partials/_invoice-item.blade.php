@@ -204,7 +204,7 @@
                     @endphp
                     @foreach($comments->sortByDesc('created_at.timestamp') as $comment)
                         @if(! $first)
-                            <div class="timeline-flow-heading bg-white"></div>
+                            <div class="timeline-flow-heading" style="background: none;"></div>
                             @php
                                 $first = true;
                             @endphp
