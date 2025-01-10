@@ -67,9 +67,9 @@ class CommentController extends Controller
             ])
         ;
 
-        // Calculate total excluding trash and spam
+        // Calculate total count
         $allCount = $commentsCount->clone()
-            ->whereNotIn('status', [CommentStatus::Trash, CommentStatus::Spam])
+            ->whereIn('status', [CommentStatus::Approved, CommentStatus::Pending])
             ->count()
         ;
 
