@@ -39,6 +39,13 @@ Route::prefix('salesflow/invoice')
                     'sortedBy' => 'desc'
                 ];
 
+                if (request()->filled('s')) {
+                    $search = request('s');
+                    $filters['search'] .= "user.mobile:$search;user.email:$search;user.national_code:$search;user.username:$search;user.real_name:$search;user.display_name:$search;";
+                    $filters['searchFields'] .= "user.mobile:like;user.email:like;user.national_code:like;user.username:like;user.real_name:like;user.display_name:like;";
+                    $filters['searchJoin'] = 'or';
+                }
+
                 if (request()->filled('date')) {
                     $filter = request('date');
                     if ($filter === 'today') {

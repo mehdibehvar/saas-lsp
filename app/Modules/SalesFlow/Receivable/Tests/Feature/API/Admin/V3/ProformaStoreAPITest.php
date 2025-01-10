@@ -190,7 +190,7 @@ final class ProformaStoreAPITest extends ReceivableTestBase
     /**
      * @dataProvider provideProformaStoreCases
      */
-    public function testProformaStore(array $data): void
+    public function test_proforma_store(array $data): void
     {
         // Arrange
         $forGuest = !isset($data['guest']);
@@ -257,8 +257,8 @@ final class ProformaStoreAPITest extends ReceivableTestBase
             'mobile'              => $user->mobile,
             'is_installment'      => 0,
             'installments'        => [],
-            'total_price'         => 5_900_000,
-            'final_price'         => 5_900_000,
+            'total_price'         => 1_000_000,
+            'final_price'         => 1_000_000,
             'discount_percentage' => 0,
             'expires_at'          => (string) now()->addDays(random_int(1, 30)),
             'is_sure'             => true
@@ -286,6 +286,45 @@ final class ProformaStoreAPITest extends ReceivableTestBase
             'id' => $cart->id,
             'status' => CartStatus::CANCELED,
         ]);
+    }
+
+    public function test_cannot_create_proforma_for_self()
+    {
+        // Arrange
+        $user = User::factory()->create();
+        $products = Product::factory()
+            ->state(fn (array $attributes) => [
+                'price' => 500_000,
+            ])
+            ->count(2)
+            ->create();
+
+        $data = [
+            'type'                => CartType::PROFORMA,
+            'mobile'              => $user->mobile,
+            'is_installment'      => 0,
+            'installments'        => [],
+            'total_price'         => 1_000_000,
+            'final_price'         => 1_000_000,
+            'discount_percentage' => 0,
+            'expires_at'          => (string) now()->addDays(random_int(1, 30)),
+            'is_sure'             => true
+        ];
+        foreach ($products as $product) {
+            $data['entities'][] = [
+                'entity_type' => $product->getMorphClass(),
+                'entity_id'   => $product->id,
+                'quantity'    => 1,
+            ];
+        }
+
+        // Act
+        $response = $this->actingAsAdmin($user)
+            ->postJson($this->getRoute(), $data)
+        ;
+
+        // Assert
+        $response->assertForbidden();
     }
 
     private function getRoute(): string

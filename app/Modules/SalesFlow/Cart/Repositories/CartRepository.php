@@ -34,6 +34,11 @@ class CartRepository extends BaseRepository
         'source_device' => 'in',
         'ip' => 'like',
         'user.mobile' => 'like',
+        'user.email' => 'like',
+        'user.national_code' => 'like',
+        'user.username' => 'like',
+        'user.real_name' => 'like',
+        'user.display_name' => 'like',
         'payments.due_date' => '=',
         'created_at' => '=',
     ];

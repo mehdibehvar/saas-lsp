@@ -115,6 +115,9 @@ class CreateProforma
 
     private function registerCashPayment(Cart $proforma, ProformaDTO $data): Payment
     {
+        if ($proforma->final_price !== $data->finalPrice) {
+            throw ProformaException::totalPriceMismatch();
+        }
         $payment = new Payment();
         $payment->cart()->associate($proforma);
         $payment->gateway()->associate($this->getDefaultGateway());

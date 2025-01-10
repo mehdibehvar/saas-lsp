@@ -26,6 +26,8 @@ class ProformaException extends BusinessException
 {
     private const TOTAL_INSTALLMENTS_MISMATCH = 'مجموع مبلغ اقساط با قیمت نهایی سبد مطابقت ندارد';
 
+    private const TOTAL_PRICE_MISMATCH = 'مجموع مبلغ با قیمت نهایی سبد مطابقت ندارد';
+
     private const DEFAULT_GATEWAY_NOT_FOUND = 'درگاه پرداختی برای ایجاد اقساط یافت نشد، لطفا از بخش درگاه ها یک درگاه پیش فرض اضافه کنید';
 
     private const SELECTED_ENTITY_NOT_FOUND = 'محصول انتخاب شده یافت نشد';
@@ -41,6 +43,11 @@ class ProformaException extends BusinessException
     public static function totalInstallmentsMismatch(): self
     {
         return new self(self::TOTAL_INSTALLMENTS_MISMATCH);
+    }
+
+    public static function totalPriceMismatch(): self
+    {
+        return new self(self::TOTAL_PRICE_MISMATCH);
     }
 
     public static function defaultGatewayNotFound(): self
