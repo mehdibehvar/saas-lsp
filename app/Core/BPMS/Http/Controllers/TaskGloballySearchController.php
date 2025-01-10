@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\Http\Controllers;
 
 use App\Core\BPMS\Entities\Task;
+use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Http\Requests\TaskGloballySearchRequest;
 use App\Core\BPMS\Mappers\SearchParamMapper;
 use App\Core\BPMS\Services\TaskSearch\SearchService;
@@ -35,7 +36,12 @@ class TaskGloballySearchController
         $params            = SearchParamMapper::requestMap(Auth::user(), $request);
         $params->searchType = SearchType::GLOBALLY;
         $tasksSearchResult = $searchService->execute(Task::query(), $params)
-            ->withCount(['followups'])
+            ->withCount(
+                [
+                    'followups' => fn($query) => $query->where('type', '=', FollowupType::Followup),
+                    'followups as requests_count' => fn($query) => $query->where('type', '=', FollowupType::Request),
+                ]
+            )
             ->has('workflow')
             ->with(['user', 'user.media', 'owner', 'owner.media', 'entity', 'state', 'workflow'])
             ->orderBy('state_id')

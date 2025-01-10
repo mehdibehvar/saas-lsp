@@ -20,7 +20,7 @@ class CreatedTask extends BaseBusinessEvent implements BroadcastEvent
 
     public static function toPersian(): string
     {
-        return 'ایجاد تسک CRM جدید';
+        return 'ایجاد تسک جدید';
     }
 
     public static function entityVarName(): string

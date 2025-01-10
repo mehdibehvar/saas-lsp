@@ -48,8 +48,12 @@
         @endif
         <div class="d-flex align-items-center justify-content-between gap-2">
             <div class="board-badge bg-secondary-7 text-secondary-85">
-                <span class="pe-1 text-secondary-70">{{ to_persian($task->followups_count) }}</span>
-                <i class="si-call-calling-r"></i>
+                <span class="pe-1 text-secondary-70"
+                      style="margin-left: -4px;top: 1px;position: relative;font-size: 14px">{{ $task->requests_count }}</span>
+                <i class="si-user-arrow-bl-r fs-14"></i>
+                <span class="pe-1 text-secondary-70"
+                      style="margin-left: -4px;top: 1px;position: relative;font-size: 14px">{{ $task->followups_count }}</span>
+                <i class="si-call-calling-r fs-14"></i>
                 @if(null !== $task->current_success_probability)
                     <img src="{{ $task->current_success_probability->toImage() }}" alt="{{ $task->current_success_probability->toPersian() }}">
                 @endif

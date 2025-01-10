@@ -42,13 +42,7 @@ class UpdateTask
     {
         $duplicatedTask = $this->taskRepository->isThereATask($taskData, $task->id);
         if (null !== $duplicatedTask) {
-            $description = trans('bpms::followup-messages.duplicated_task', [
-                'user' => $taskData->creator?->full_name ?? $taskData->fullName,
-                'form' => $taskData->workflow->name_fa,
-            ]);
-            event(new DuplicateTaskRequested($duplicatedTask, $taskData, $description));
-
-            throw DuplicateTaskException::duplicated($duplicatedTask);
+            $this->duplicateHandler($taskData, $duplicatedTask);
         }
 
         // Prevent the change of the owner
@@ -60,5 +54,18 @@ class UpdateTask
         $task->save();
 
         return $task;
+    }
+
+    private function duplicateHandler(
+        TaskDTO $taskData,
+        Task $duplicatedTask
+    ): void {
+        $description = trans('bpms::followup-messages.duplicated_task', [
+            'user' => $taskData->creator?->full_name ?? $taskData->fullName,
+            'form' => $taskData->workflow->name_fa,
+        ]);
+        event(new DuplicateTaskRequested($duplicatedTask, $taskData, $description));
+
+        throw DuplicateTaskException::duplicated($duplicatedTask);
     }
 }

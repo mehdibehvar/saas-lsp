@@ -39,7 +39,6 @@ class TaskMapper
     public static function requestMap(
         Workflow $workflow,
         Request $request,
-        ?string $description = null,
         ?User $creator = null,
     ): TaskDTO {
         $mobile = StringUtility::transformMobile($request->get('mobile'));
@@ -66,7 +65,7 @@ class TaskMapper
         $taskData->nextFollowupDate = null !== $nextFollowupDate ? Carbon::parse($request->get('next_followup_date')) : null;
         $priority                   = $request->get('priority');
         $taskData->priority         = null !== $priority ? TaskPriority::from($request->get('priority')) : TaskPriority::default();
-        $taskData->description      = $description;
+        $taskData->description      = html_anti_xss($request->get('description'));
         $source                     = $request->get('source');
         $taskData->sourceTitle      = SourceReader::extractTitle($source);
         $taskData->pinned      = $request->filled('pinned');

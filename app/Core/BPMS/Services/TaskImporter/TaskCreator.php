@@ -19,10 +19,8 @@ namespace App\Core\BPMS\Services\TaskImporter;
 
 use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Entities\Task;
-use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Events\CreatedTask;
-use App\Core\BPMS\Events\ManuallyCreatedTask;
 use App\Core\BPMS\Services\CreateTask;
 use App\Core\BPMS\Utilities\TaskUtility;
 use App\Core\General\Utilities\OrNull;
@@ -55,32 +53,21 @@ class TaskCreator
         $taskData->priority    = $this->getPriority($record);
         $taskData->description = $this->getDescription($taskData, $record);
         $taskData->pinned      = $importerDTO->pinned;
-        $task                  = $this->createTask->execute($taskData);
+        $task                  = $this->createTask->execute(
+            $taskData,
+            trans(
+                'bpms::followup-messages.created_task_by_importer',
+                [
+                    'creator' => $taskData->creator->full_name,
+                    'source' => $taskData->sourceTitle
+                ]
+            )
+        );
         $this->dispatcher->dispatch(
             new CreatedTask($task, $taskData->creator)
         );
-        $this->dispatcher->dispatch(
-            new ManuallyCreatedTask(
-                task        : $task,
-                user        : $taskData->creator,
-                description : $this->getFirstFollowupDescription($taskData->creator, $task),
-                followupType: FollowupType::Dispatch,
-            )
-        );
 
         return $task;
-    }
-
-    private function getFirstFollowupDescription(User $creator, Task $task): string
-    {
-        return trans(
-            'bpms::import-tasks.first_followup_description',
-            [
-                'creator' => $creator->full_name,
-                'date'    => nice_date(now()),
-                'owner'   => $task->owner?->full_name ?? 'نامشخص',
-            ]
-        );
     }
 
     private function getCreator(array $record, User $currentUser): User

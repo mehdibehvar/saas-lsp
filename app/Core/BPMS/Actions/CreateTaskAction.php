@@ -29,11 +29,11 @@ use App\Core\General\Services\BusinessEvent\EventEntityExtractor;
 use App\Models\BaseModel;
 use Illuminate\Support\Facades\Log;
 
-class CreateTask implements Action
+class CreateTaskAction implements Action
 {
     public function __construct(
-        private TaskDispatcher $taskDispatcher,
-        private CreateTaskService $createTask
+        private readonly TaskDispatcher $taskDispatcher,
+        private readonly CreateTaskService $createTask
     ) {
     }
 
@@ -53,14 +53,19 @@ class CreateTask implements Action
             fullName  : $actor->display_name,
         );
         $taskData->stateId     = $actionEntity->id;
-        $taskData->entityType  = $eventEntity?->getMorphClass();
-        $taskData->entityId    = $eventEntity?->getKey();
+        $taskData->entityType  = $eventEntity->getMorphClass();
+        $taskData->entityId    = $eventEntity->getKey();
         $taskData->creator     = $actor;
         $taskData->email       = $actor->email;
         $taskData->sourceTitle = 'اقدامات اتوماتیک';
 
         try {
-            $task = $this->createTask->execute($taskData);
+            $task = $this->createTask->execute(
+                $taskData,
+                trans(
+                    'bpms::followup-messages.automatic_created_task'
+                )
+            );
             $this->taskDispatcher->dispatch($task);
             $task->refresh();
             event(new CreatedTask($task, $actor));
