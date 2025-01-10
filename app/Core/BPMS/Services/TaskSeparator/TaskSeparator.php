@@ -110,7 +110,18 @@ class TaskSeparator
                     'followups as requests_count' => fn($query) => $query->where('type', '=', FollowupType::Request),
                 ]
             )
-            ->with(['user', 'user.media', 'owner', 'owner.media', 'entity', 'entity.media', 'state'])
+            ->with(
+                [
+                    'user',
+                    'user.media',
+                    'owner',
+                    'owner.media',
+                    'entity',
+                    'entity.media',
+                    'state',
+                    'source',
+                ]
+            )
         ;
     }
 

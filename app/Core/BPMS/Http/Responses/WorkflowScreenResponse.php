@@ -41,6 +41,7 @@ class WorkflowScreenResponse
         int $emergencyTasksCount,
         array $taskScopes,
         TaskScopeFilter $taskScopeValue,
+        Collection $sources,
     ) {
         return WebResponse::view(
             'modules.bpms.screen.index',
@@ -57,6 +58,7 @@ class WorkflowScreenResponse
                     'emergencyTasksCount',
                     'taskScopes',
                     'taskScopeValue',
+                    'sources',
                 ),
                 [
                     'currentUser'                 => $params->currentUser,

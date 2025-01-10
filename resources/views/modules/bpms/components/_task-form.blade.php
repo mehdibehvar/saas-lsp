@@ -84,6 +84,20 @@
         </div>
     @endif
 
+    @if(! isset($task))
+        <div class="col-xxl-4 col-md-6">
+            <div class="input-group">
+                <label>سورس تسک</label>
+                <select name="source_title" class="select2">
+                    @foreach($sources as $source)
+                        <option value="{{ $source->title }}" {{ isset($taskInfo) && $taskInfo->source_id === $source->id ? 'selected' : '' }}
+                        >{{ $source->title }}</option>
+                    @endforeach
+                </select>
+            </div>
+        </div>
+    @endif
+
     <div class="col-12">
         <div class="col-12">
             <p>توضیحات</p>
