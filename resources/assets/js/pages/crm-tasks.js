@@ -244,7 +244,7 @@ export const crmTasknitializeHandlers = () => {
       'crm_scope_filter=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
     window.location.href = this.href;
   });
-  $('#task-details').on('click', function (e) {
+  $('#task-details').on('mousedown', function (e) {
     if (e.target.id === 'task-details') {
       unmountApp();
     }
@@ -263,15 +263,10 @@ const afterLoadTaskModal = (data) => {
   $('form.coupon-form.new input[name=label]').each(function (index, elm) {
     $(elm).val(generateCouponCode($(elm).data('name')));
   });
-
-  $('.open-task')
-    .find('.task-item')
-    .on('click', function (e) {
-      unmountApp();
-    });
 };
 
 const taskModalLoading = (data) => {
+  unmountApp();
   const tag = data.tag,
     target = $(tag.data('target'));
 
