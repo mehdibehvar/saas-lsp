@@ -13,7 +13,7 @@ export const toastErrorMessages = (response) => {
   }
 };
 export const v3handleError = (form, response) => {
-  if (response.errors) {
+  if (response.errors.length > 0) {
     response.errors.forEach((err, index) => {
       const fieldError = form.find(
         `input[name="${err.field}"], select[name="${err.field}"], textarea[name="${err.field}"]`,

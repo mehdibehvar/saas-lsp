@@ -11,6 +11,7 @@ use App\Modules\SalesFlow\Cart\Enums\CartType;
 use App\Modules\SalesFlow\Cart\Events\AddedItemToCart;
 use App\Modules\SalesFlow\Cart\Repositories\CartRepository;
 use App\Modules\SalesFlow\Cart\Utilities\CartItemPriceUtility;
+use App\Modules\SalesFlow\Receivable\Exceptions\ProformaException;
 use App\Modules\SalesFlow\Receivable\Mappers\ProformaMapper;
 use App\Modules\SalesFlow\Receivable\Services\Proforma\CreateProforma;
 use Illuminate\Support\Facades\DB;
@@ -51,6 +52,24 @@ class CartService
 
             throw $exception;
         }
+
+        return $cart;
+    }
+
+    public function update(User $checker, Cart $cart, CartStatus $status): Cart
+    {
+        if ($cart->type !== CartType::PROFORMA) {
+            throw ProformaException::invalidProformaType();
+        }
+        if ($cart->status !== CartStatus::DRAFT) {
+            throw ProformaException::proformaAlreadyDetermineStatus();
+        }
+
+        $cart->update([
+            'status' => $status,
+            'checked_by' => $checker->id,
+            'checked_at' => now()
+        ]);
 
         return $cart;
     }

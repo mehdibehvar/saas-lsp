@@ -48,6 +48,8 @@ use Illuminate\Support\Carbon;
  * @property bool             $is_installment
  * @property CartSourceDevice $source_device
  * @property Carbon           $expires_at
+ * @property int              $checked_by
+ * @property Carbon           $checked_at
  * @property Carbon           $created_at
  * @property Carbon           $updated_at
  *
