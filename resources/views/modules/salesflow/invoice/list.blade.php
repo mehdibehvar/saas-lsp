@@ -37,15 +37,6 @@
                             </div>
                         </div>
                     </a>
-                    <a href="{{ safe_route('salesflow.invoice.list', ['tab' => 'new']) }}"
-                       class="item {{ request('tab') === 'new' ? 'active' : '' }}">
-                        <div class="d-flex gap-2">
-                            <span class="title">جدید</span>
-                            <div class="xs badge-primary bg-primary-40 rounded" style="width: 24px;height:24px">
-                                {{ $data->new }}
-                            </div>
-                        </div>
-                    </a>
                     <a href="{{ safe_route('salesflow.invoice.list', ['tab' => 'all']) }}"
                        class="item {{ request('tab') === 'all' ? 'active' : '' }}">
                         <div class="d-flex gap-2">

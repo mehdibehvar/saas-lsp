@@ -240,30 +240,48 @@
                     </div>
                 </div>
             @endforeach
-            @if($invoice->status->name === 'DRAFT')
-                <form action="{{ safe_route('salesflow.receivable.api.admin.v3.cart.update', $invoice->id) }}"
-                      method="post" data-jsc="ajax-form" data-after-success="refresh">
-                    @csrf
-                    @method('PUT')
-                    <div class="status-form mt-3 mb-2">
-                        <div class="input-group">
-                            <label><b>تعین وضعیت</b></label>
-                            <span class="px-2 bg-success-20" style="max-width: 140px;">
-                        <label class="me-2 px-2 py-2" style="cursor: pointer;">
-                            <input type="radio" name="status" value="{{ \App\Modules\SalesFlow\Cart\Enums\CartStatus::PENDING }}"> مورد تایید
-                        </label>
-                    </span>
-                            <span class="px-2 bg-danger-20" style="max-width: 140px;">
-                        <label class="me-2 px-2 py-2" style="cursor: pointer;">
-                            <input type="radio" name="status" value="{{ \App\Modules\SalesFlow\Cart\Enums\CartStatus::CANCELED }}"> رد شده
-                        </label>
-                    </span>
-                            <input type="text" name="comment" placeholder="توضیح  یا دلیل رد شدن  ...">
-                            <button class="btn btn-primary px-4">ثبت وضعیت</button>
-                        </div>
-                    </div>
-                </form>
-            @endif
+                <div class="status-form mt-3 mb-2">
+                    @if($invoice->status->name === 'DRAFT')
+                        <form action="{{ safe_route('salesflow.receivable.api.admin.v3.cart.update', $invoice->id) }}"
+                              method="post" data-jsc="ajax-form" data-after-success="refresh">
+                            @csrf
+                            @method('PUT')
+                            <div class="input-group">
+                                <label><b>تعیین وضعیت</b></label>
+                                <span class="px-2 bg-success-20" style="max-width: 140px;">
+                            <label class="me-2 px-2 py-2" style="cursor: pointer;">
+                                <input type="radio" name="status" value="{{ \App\Modules\SalesFlow\Cart\Enums\CartStatus::PENDING }}"> مورد تایید
+                            </label>
+                        </span>
+                                <span class="px-2 bg-danger-20" style="max-width: 140px;">
+                            <label class="me-2 px-2 py-2" style="cursor: pointer;">
+                                <input type="radio" name="status" value="{{ \App\Modules\SalesFlow\Cart\Enums\CartStatus::CANCELED }}"> رد شده
+                            </label>
+                        </span>
+                                <input type="text" name="comment" placeholder="توضیح  یا دلیل رد شدن  ...">
+                                <button class="btn btn-primary px-4">ثبت وضعیت</button>
+                            </div>
+                        </form>
+                    @elseif(in_array($invoice->status->name, ['PENDING', 'CANCELED']))
+                            <div class="input-group">
+                                <label><b>وضعیت</b></label>
+                                @php
+                                    $text = $invoice->status->name === 'PENDING' ? 'تایید شده' : 'رد شده';
+
+                                    if($invoice->checked_at && $invoice->checkedBy) {
+                                        $text .= "  در {$invoice->checked_at->jalali->human} توسط {$invoice->checkedBy->full_name}";
+                                    }
+                                    if ($invoice->comment) {
+                                        $text .= " توضیحات: {$invoice->comment->content->full}";
+                                    }
+                                @endphp
+                                <div>
+                                    {{ $text }}
+                                </div>
+                            </div>
+                        @endif
+                </div>
+
         </div>
         <div class="footer history pt-4">
             <div id="timelines" class="padding-x">

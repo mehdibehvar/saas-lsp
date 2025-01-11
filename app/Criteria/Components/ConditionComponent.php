@@ -70,7 +70,8 @@ class ConditionComponent implements CriteriaComponentInterface
                     $newKey = str_replace("$field.", '', $key);
                     $searchData[$newKey] = $value;
                 }
-                $query->whereHas($field, fn ($query) => $this->applySearchQuery($query, $condition, $search, $searchData, $modelForceAndWhere));
+                // TODO fix $modelForceAndWhere
+                $query->whereHas($field, fn ($query) => $this->applySearchQuery($query, $condition, $search, $searchData, false));
                 continue;
             }
 
