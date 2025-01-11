@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\CMS\Events\Posts;
 
+use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\User\Entities\User;
 
 trait PostCustomVariables
@@ -24,22 +25,22 @@ trait PostCustomVariables
     public static function customVariables(): array
     {
         return [
-            'post.title' => static function (self $event) {
+            '#post.title#' => static function (self $event) {
                 return $event->post->title;
             },
-            'post.slug' => static function (self $event) {
+            '#post.slug#' => static function (self $event) {
                 return $event->post->slug;
             },
-            'post.creator.display_name' => static function (self $event) {
+            '#post.creator.display_name#' => static function (self $event) {
                 return $event->creator->display_name ?? User::find($event->post->creator_id)->display_name;
             },
-            'post.author.display_name' => static function (self $event) {
+            '#post.author.display_name#' => static function (self $event) {
                 return $event->author->display_name ?? User::find($event->post->author_id)->display_name;
             },
-            'post.type' => static function (self $event) {
+            '#post.type#' => static function (self $event) {
                 return $event->post->type->toPersian();
             },
-            'post.status' => static function (self $event) {
+            '#post.status#' => static function (self $event) {
                 return $event->post->status->toPersian();
             },
         ];

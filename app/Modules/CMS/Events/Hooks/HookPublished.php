@@ -23,9 +23,4 @@ class HookPublished extends BaseBusinessEvent
     {
         return 'hook';
     }
-
-    public static function conditions(): array
-    {
-        return [];
-    }
 }

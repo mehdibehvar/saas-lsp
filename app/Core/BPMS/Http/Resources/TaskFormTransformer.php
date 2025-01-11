@@ -31,6 +31,8 @@ class TaskFormTransformer extends BaseResourceTransformer
             'state_id' => $this->resource->state_id,
             'next_followup_date' => $this->resource->next_followup_date?->format('Y-m-d H:i:s') ??
                 now()->addHour()->format('Y-m-d H:i:s'),
+            'source_id' => $this->resource->source_id,
+            'source_title' => $this->resource->source?->title ?? null,
         ];
     }
 }

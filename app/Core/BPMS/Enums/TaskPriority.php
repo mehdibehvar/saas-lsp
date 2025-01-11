@@ -24,6 +24,11 @@ enum TaskPriority: string
     case High      = 'high';
     case Emergency = 'emergency';
 
+    public static function default(): self
+    {
+        return self::Medium;
+    }
+
     public function isMedium(): bool
     {
         return self::Medium === $this;

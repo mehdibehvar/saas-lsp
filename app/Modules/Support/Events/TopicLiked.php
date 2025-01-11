@@ -17,10 +17,12 @@ declare(strict_types=1);
 
 namespace App\Modules\Support\Events;
 
+use App\Core\General\Services\BusinessEvent\ActionCondition;
+use App\Core\General\Services\BusinessEvent\ActionConditions;
 use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Topic;
 
-class TopicLiked extends SupportEvent
+final class TopicLiked extends SupportEvent
 {
     public function __construct(
         public Topic $topic,
@@ -38,32 +40,38 @@ class TopicLiked extends SupportEvent
         return 'topic';
     }
 
-    public static function conditions(): array
+    public static function actionConditions(): ActionConditions
     {
-        return [
-            'min_like_count' => [
-                'label' => 'حداقل تعداد لایک',
-                'input_type' => 'number',
-                'callback' => static function (self $event, array $conditions) {
-                    return $event->topic->likes >= $conditions['min_like_count'];
-                },
-            ],
-            'reply_creator_be_rated' => [
-                'label' => 'لایک صاحب تاپیک محاسبه شود؟',
-                'input_type' => 'select',
-                'choices' => [
-                    'false' => 'خیر',
-                    'true' => 'بله',
-                ],
-                'callback' => static function (self $event, array $conditions) {
-                    $replyCreatorBeRated = $conditions['reply_creator_be_rated'] === 'true';
-                    $likeCount = $conditions['like_count'] ?? 1;
+        return parent::actionConditions()
+            ->put(
+                'min_like_count',
+                new ActionCondition(
+                    label: 'حداقل تعداد لایک',
+                    inputType: 'number',
+                    callback: static function (self $event, array $conditions) {
+                        return $event->topic->likes >= $conditions['min_like_count'];
+                    }
+                )
+            )
+            ->put(
+                'reply_creator_be_rated',
+                new ActionCondition(
+                    label: 'لایک صاحب تاپیک محاسبه شود؟',
+                    inputType: 'select',
+                    callback: static function (self $event, array $conditions) {
+                        $replyCreatorBeRated = $conditions['reply_creator_be_rated'] === 'true';
+                        $likeCount = $conditions['like_count'] ?? 1;
 
-                    return $replyCreatorBeRated
-                        || $event->topic->likes >= $likeCount
-                        || ! \in_array($event->user->id, $event->topic->likes_log->allIds(), true);
-                },
-            ],
-        ];
+                        return $replyCreatorBeRated
+                            || $event->topic->likes >= $likeCount
+                            || ! \in_array($event->user->id, $event->topic->likes_log->allIds(), true);
+                    },
+                    choices: [
+                       'false' => 'خیر',
+                       'true' => 'بله',
+                   ]
+                )
+            )
+        ;
     }
 }

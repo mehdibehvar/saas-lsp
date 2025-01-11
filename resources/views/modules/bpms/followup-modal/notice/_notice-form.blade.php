@@ -64,18 +64,17 @@
         </div>
     </div>
 
-    @php($customVariableKeys = ['user.id', 'user.display_name', 'user.email', 'user.mobile'])
     @isset($customVariableKeys)
         <div class="col-12">
             <p class="fw-700 mb-2 mt-4">شما می توانید از متغیرهای زیر در محتوای نوتیفیکیشن و یا عنوان ایمیل استفاده کنید:</p>
         </div>
         <div class="col-12 vars ltr">
             @foreach($customVariableKeys as $keys)
-                <button data-jsc="copy" data-value="#{{ $keys }}#"
+                <button data-jsc="copy" data-value="{{ $keys }}"
                         class="{{ !$loop->first ? 'ms-1' : '' }} d-inline-block t-subtitle mb-2 px-2"
                         data-tooltip="برای کپی کلیک کنید"
                         type="button">
-                    #{{ $keys }}#
+                    {{ $keys }}
                 </button>
             @endforeach
         </div>

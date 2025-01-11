@@ -7,13 +7,13 @@
             </div>
         </div>
         <div class="list-col md">{{ $config->title }}</div>
-        <div class="list-col sm">{{ $config->channels }}</div>
+        <div class="list-col sm">{{ implode(', ', $config->channels) }}</div>
         <div class="list-col sm {{ $config->text_color }}">{{ $config->status }}</div>
 
         <div class="d-flex align-items-center">
             <a href="" class="row-icon btn-circle sm si-trash" data-jsc="modal#action-modal"
-               data-modal='{"action":"{{ safe_route('core.eventNotification.delete', $config->id) }}","backurl":"{{ safe_route('core.eventNotification.list') }}","header":"حذف نوتیفیکیشن","message":"آیا قصد دارید این نوتیفیکیشن را حذف کنید؟","btn":"حذف"}'></a>
-            <a href="{{ safe_route('core.eventNotification.edit', $config->id) }}"
+               data-modal='{"action":"{{ safe_route('core.eventNotifyConfig.delete', $config->id) }}","backurl":"{{ safe_route('core.eventNotifyConfig.list') }}","header":"حذف نوتیفیکیشن","message":"آیا قصد دارید این نوتیفیکیشن را حذف کنید؟","btn":"حذف"}'></a>
+            <a href="{{ safe_route('core.eventNotifyConfig.edit', $config->id) }}"
                class="row-icon btn-circle sm si-edit-3"></a>
         </div>
     </div>

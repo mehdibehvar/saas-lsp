@@ -26,7 +26,7 @@ enum DatetimeSelectorMap: string
 {
     case InTheMoment  = 'in_the_moment';
     case AfterOneHour = 'after_one_hour';
-    case AfterOnDay   = 'after_one_day';
+    case AfterOneDay   = 'after_one_day';
     case MostIdle     = 'most_idle';
 
     public static function default(): self
@@ -44,7 +44,7 @@ enum DatetimeSelectorMap: string
         return match ($this) {
             self::InTheMoment  => 'در لحظه',
             self::AfterOneHour => 'یک ساعت بعد',
-            self::AfterOnDay   => '۲۴ ساعت بعد',
+            self::AfterOneDay   => '۲۴ ساعت بعد',
             self::MostIdle     => 'خلوت ترین زمان امروز',
         };
     }
@@ -54,7 +54,7 @@ enum DatetimeSelectorMap: string
         return match ($this) {
             self::InTheMoment  => InTheMoment::class,
             self::AfterOneHour => AfterOneHour::class,
-            self::AfterOnDay   => AfterOneDay::class,
+            self::AfterOneDay   => AfterOneDay::class,
             self::MostIdle     => MostIdle::class,
         };
     }

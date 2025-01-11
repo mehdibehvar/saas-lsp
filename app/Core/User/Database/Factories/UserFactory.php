@@ -94,4 +94,13 @@ class UserFactory extends Factory
             })
         ;
     }
+
+    public function withPermissions(array $permissions): UserFactory
+    {
+        return $this->state(function (array $attributes) use ($permissions) {
+            return [
+                'permissions' => $permissions,
+            ];
+        });
+    }
 }

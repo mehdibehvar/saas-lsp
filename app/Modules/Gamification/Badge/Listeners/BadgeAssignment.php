@@ -2,13 +2,14 @@
 
 namespace App\Modules\Gamification\Badge\Listeners;
 
-use App\Core\Platform\Event\Utilities\BusinessEventUtil;
+use App\Core\General\Services\BusinessEvent\EventFetcher;
 use App\Core\User\Entities\User;
 use App\Modules\Gamification\Badge\Entities\Badge;
-use App\Modules\Gamification\Unit\Entities\Unit;
 use App\Modules\Gamification\Badge\Entities\UserBadge;
 use App\Modules\Gamification\Badge\Events\BadgeAssignedToTheUser;
+use App\Modules\Gamification\Unit\Entities\Unit;
 use App\Modules\Gamification\Unit\Events\UnitAssignedToTheUser;
+use App\Core\General\Services\BusinessEvent\EventActorExtractor;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -19,7 +20,7 @@ class BadgeAssignment implements ShouldQueue
 
     public function handle(UnitAssignedToTheUser $event): void
     {
-        $user = BusinessEventUtil::getActor($event);
+        $user = EventActorExtractor::getActor($event);
         if (is_null($user)) {
             return;
         }
@@ -28,8 +29,8 @@ class BadgeAssignment implements ShouldQueue
             ->get();
 
         foreach ($badges as $badge) {
-            $positions = $badge->assignment_conditions['positions'] ?? null;
-            if (!BusinessEventUtil::userPositionIsValid($user, $positions)) {
+            $positions = $badge->assignment_conditions['positions'] ?? [];
+            if (!$this->checkUserPosition($user, $positions)) {
                 continue;
             }
 
@@ -44,6 +45,11 @@ class BadgeAssignment implements ShouldQueue
             $this->giveBadgeToTheUser($user, $badge);
             event(new BadgeAssignedToTheUser($badge, $user));
         }
+    }
+
+    private function checkUserPosition(User $user, array $positions): bool
+    {
+        return $positions && \in_array($user->position?->name_en, $positions, true);
     }
 
     private function giveBadgeToTheUser(User $user, mixed $badge)

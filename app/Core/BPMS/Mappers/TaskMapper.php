@@ -25,8 +25,8 @@ use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\TaskPriority;
-use App\Core\BPMS\Utilities\SourceReader;
 use App\Core\BPMS\Repositories\WorkflowStateRepository;
+use App\Core\BPMS\Utilities\SourceReader;
 use App\Core\BPMS\Utilities\TaskUtility;
 use App\Core\General\Utilities\OrNull;
 use App\Core\General\Utilities\StringUtility;
@@ -39,7 +39,6 @@ class TaskMapper
     public static function requestMap(
         Workflow $workflow,
         Request $request,
-        ?string $description = null,
         ?User $creator = null,
     ): TaskDTO {
         $mobile = StringUtility::transformMobile($request->get('mobile'));
@@ -63,15 +62,20 @@ class TaskMapper
         $taskData->stateId          = OrNull::intOrNull($request->get('state'));
         $taskData->ownerId          = OrNull::intOrNull($request->get('owner'));
         $nextFollowupDate           = $request->get('next_followup_date');
-        $taskData->nextFollowupDate = null !== $nextFollowupDate ? Carbon::parse($request->get('next_followup_date')) : null;
+        $taskData->nextFollowupDate = null !== $nextFollowupDate
+            ? Carbon::parse($request->get('next_followup_date'))
+            : null;
         $priority                   = $request->get('priority');
-        $taskData->priority         = null !== $priority ? TaskPriority::from($request->get('priority')) : TaskPriority::Medium;
-        $taskData->description      = $description;
+        $taskData->priority         = null !== $priority
+            ? TaskPriority::from($request->get('priority'))
+            : TaskPriority::default();
+        $taskData->description      = html_anti_xss($request->get('description'));
         $source                     = $request->get('source');
-        $taskData->sourceTitle      = SourceReader::extractTitle($source);
-        $taskData->pinned      = $request->filled('pinned');
+        $taskData->sourceTitle      = $request->get('source_title')
+            ?? SourceReader::extractTitle($source);
+        $taskData->pinned           = $request->filled('pinned');
 
-        list($taskData->sourceType, $taskData->sourceId) = SourceReader::extractEntity($source);
+        [$taskData->sourceType, $taskData->sourceId] = SourceReader::extractEntity($source);
         $taskData->payload
             ->setTimeToCall($request->get('time2call'))
         ;

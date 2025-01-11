@@ -26,10 +26,12 @@ use App\Core\BPMS\Services\UpdateState;
 use App\Core\BPMS\Validators\CreateStateRequest;
 use App\Core\BPMS\Validators\UpdateStateRequest;
 use App\Core\Comment\Events\CommentCreated;
+use App\Core\General\Services\BusinessEvent\ActionConditions;
+use App\Core\General\Services\BusinessEvent\EventFetcher;
+use App\Core\General\Services\BusinessEvent\TargetUsers;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Platform\Event\Entities\Event;
-use App\Core\Platform\Event\Utilities\BusinessEventUtil;
 use App\Core\User\Events\UserRegistered;
 use App\Modules\HLMS\Events\EnrolledHLMSCourse;
 use App\Modules\LMS\Product\Events\EnrolledLMSProduct;
@@ -88,15 +90,15 @@ class WorkflowStateController
         ;
 
         $event = Event::query()->find($request->get('event'));
-        if (!BusinessEventUtil::eventIsValid($event)) {
+        if (!EventFetcher::isValid($event)) {
             return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
         }
 
-        $conditions = BusinessEventUtil::getConditions($event);
-        $columns    = $event->payload['columns'] ?? [];
+        $conditions = ActionConditions::getEventConditions($event);
+        $targetUsers= TargetUsers::getEventTargetUsers($event);
         $html       = WebResponse::viewRender(
             'modules.bpms.workflow.partials._action-form',
-            compact('state', 'event', 'workflowStateEvents', 'columns', 'conditions', 'workflow')
+            compact('state', 'event', 'workflowStateEvents', 'targetUsers', 'conditions', 'workflow')
         );
 
         return JsonResponse::success('', [

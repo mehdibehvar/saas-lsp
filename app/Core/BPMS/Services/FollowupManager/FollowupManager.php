@@ -23,10 +23,15 @@ use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Http\Transformers\FollowupTransformer;
 use App\Core\BPMS\Repositories\TaskRepository;
+use App\Core\BPMS\Utilities\TaskUtility;
+use App\Core\User\Entities\User;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
-use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection as EnrollmentCollection;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 
 class FollowupManager
 {
@@ -134,7 +139,7 @@ class FollowupManager
     protected function loadFollowups(): self
     {
         $this->followups = Followup::query()
-            ->with(['task', 'task.workflow', 'task.entity', 'creator', 'currentState'])
+            ->with(['task', 'task.workflow', 'task.entity', 'creator', 'creator.media', 'currentState'])
             ->whereIn('task_id', $this->relatedTasks)
             ->orderByDesc('created_at')
             ->get()
@@ -158,28 +163,46 @@ class FollowupManager
 
     protected function loadEnrollments(): self
     {
+        $enrollmentsTable = (new Enrollment())->getTable();
+        $lmsProductItemTable = (new ProductItem())->getTable();
+        $lmsProductTable = (new Product())->getTable();
+        $usersTable = (new User())->getTable();
+        $userId = $this->findUserId();
+
+        if ($userId === null) {
+            $this->enrollments = new EnrollmentCollection();
+
+            return $this;
+        }
+
         $this->enrollments = Enrollment::query()
-            ->with(['entity', 'user', 'entity.media'])
-            ->has('entity')
-            ->where(function (Builder $query): void {
-                $query->where('user_id', '=', $this->task->user_id)
-                    ->orWhereHas('user', function (Builder $query): void {
-                        $query
-                            ->where(function (Builder $query): void {
-                                $query
-                                    ->when(null !== $this->task->mobile, function (Builder $query): void {
-                                        $query->orWhere('mobile', '=', $this->task->mobile);
-                                    })
-                                    ->when(null !== $this->task->email, function (Builder $query): void {
-                                        $query->orWhere('email', '=', $this->task->email);
-                                    })
-                                ;
-                            })
-                        ;
-                    })
-                ;
+            ->select("{$enrollmentsTable}.*")
+            ->with(['user', 'user.media', 'entity', 'entity.media'])
+            ->join($lmsProductItemTable, function ($join) use ($enrollmentsTable, $lmsProductItemTable) {
+                $join->on("{$enrollmentsTable}.entity_type", '=', DB::raw("'{$lmsProductItemTable}'"))
+                    ->on("{$enrollmentsTable}.entity_id", '=', "{$lmsProductItemTable}.id")
+                    ->whereNull("{$lmsProductItemTable}.deleted_at");
             })
-            ->orderByDesc('created_at')
+            ->join($lmsProductTable, function ($join) use ($enrollmentsTable, $lmsProductItemTable, $lmsProductTable) {
+                $join->on("{$enrollmentsTable}.entity_type", '=', DB::raw("'{$lmsProductTable}'"))
+                    ->on("{$enrollmentsTable}.entity_id", '=', "{$lmsProductTable}.id")
+                    ->whereNull("{$lmsProductTable}.deleted_at");
+            })
+            ->join($usersTable, function ($join) use ($enrollmentsTable, $lmsProductItemTable, $usersTable) {
+                $join->on("{$enrollmentsTable}.user_id", '=', 'users.id')
+                    ->whereNull("{$usersTable}.deleted_at");
+            })
+            ->where(function ($query) use ($enrollmentsTable, $lmsProductItemTable, $lmsProductTable) {
+                $query->where("{$enrollmentsTable}.entity_type", $lmsProductItemTable)
+                    ->whereNotNull("{$lmsProductItemTable}.id")
+                    ->orWhere(function ($query) use ($enrollmentsTable, $lmsProductTable) {
+                        $query->where("{$enrollmentsTable}.entity_type", $lmsProductTable)
+                            ->whereNotNull("$lmsProductTable.id");
+                    });
+            })
+            ->where("{$enrollmentsTable}.user_id", '=', $userId)
+            ->whereNull("{$enrollmentsTable}.deleted_at")
+            ->orderByDesc("{$enrollmentsTable}.created_at")
             ->get()
         ;
 
@@ -198,5 +221,18 @@ class FollowupManager
             ->toArray();
 
         return $this;
+    }
+
+    private function findUserId(): ?int
+    {
+        $userId = $this->task->user_id;
+        if (null !== $userId) {
+            return $userId;
+        }
+
+        return TaskUtility::findUser(
+            $this->task->mobile,
+            $this->task->email
+        )?->id;
     }
 }

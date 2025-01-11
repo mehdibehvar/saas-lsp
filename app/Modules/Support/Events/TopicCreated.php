@@ -20,7 +20,7 @@ namespace App\Modules\Support\Events;
 use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Topic;
 
-class TopicCreated extends SupportEvent
+final class TopicCreated extends SupportEvent
 {
     public function __construct(
         public Topic $topic,

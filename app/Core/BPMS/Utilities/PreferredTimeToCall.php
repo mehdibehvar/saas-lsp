@@ -55,7 +55,7 @@ class PreferredTimeToCall
             return false;
         }
 
-        list($start, $end) = explode('-', $timeToCall);
+        [$start, $end] = explode('-', $timeToCall);
 
         foreach ($workflow->distribution_plan['hours'] as $day) {
             if (self::isTimeWithinRange($day, $start, $end)) {

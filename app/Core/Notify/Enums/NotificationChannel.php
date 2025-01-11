@@ -17,7 +17,7 @@ declare(strict_types=1);
 
 namespace App\Core\Notify\Enums;
 
-use App\Core\Notify\DTOs\NotificationContent;
+use App\Core\Notify\DTOs\NotifyContent;
 use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
 use App\Core\Notify\Services\Notification\Templates\GeneralEmailNotificationTemplate;
 use App\Core\Notify\Services\Notification\Templates\GeneralInAppNotificationTemplate;
@@ -88,7 +88,7 @@ enum NotificationChannel: string
     }
 
     public function getDefaultTemplate(
-        NotificationContent $content
+        NotifyContent $content
     ): BaseNotificationTemplate {
         $template = match ($this) {
             self::INAPP => new GeneralInAppNotificationTemplate(),

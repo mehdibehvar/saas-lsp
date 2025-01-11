@@ -26,10 +26,10 @@
                 <label>اهدا به کدام کاربر</label>
                 <select name="user_id_column" id="user_id_column">
                     <option value="">انتخاب کنید</option>
-                    @isset($columns)
-                        @foreach($columns as $column => $comment)
+                    @isset($targetUsers)
+                        @foreach($targetUsers as $column => $targetUserItem)
                             <option
-                                value="{{ $column }}" {{ isset($giftUnlockCondition) && $column == $giftUnlockCondition->user_id_column ? 'selected' : '' }}>{{ ! empty($comment) ? $comment : $column }}</option>
+                                value="{{ $column }}" {{ isset($giftUnlockCondition) && $column == $giftUnlockCondition->user_id_column ? 'selected' : '' }}>{{  $targetUserItem->label  }}</option>
                         @endforeach
                     @endisset
                 </select>

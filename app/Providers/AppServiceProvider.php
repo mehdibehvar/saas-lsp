@@ -26,6 +26,7 @@ use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Log;
@@ -33,6 +34,7 @@ use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
 use Nwidart\Modules\Contracts\ActivatorInterface;
 use Nwidart\Modules\Exceptions\InvalidActivatorClass;
+use Sentry\State\Scope;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -69,6 +71,19 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Bus::pipeThrough([
+            function ($job, $next) {
+                if (isset($job->queue)){
+                    app('sentry')->configureScope(
+                        function (Scope $scope) use ($job){
+                            $scope->setTag('queue_name', $job->queue);
+                        }
+                    );
+                }
+                $next($job);
+            }
+        ]);
+
         $this->loadMacro();
 
         if (!DBUtilities::isPlatformLoaded()) {

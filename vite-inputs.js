@@ -42,6 +42,7 @@ export const pagesInputs = [
   'resources/assets/js/pages/bpms/bpms-form.js',
   'resources/assets/js/pages/tabs-handler.js',
   'resources/assets/js/pages/pretty-json.js',
+  'resources/assets/js/pages/video-player-handler.js',
 ];
 
 export const chartsInputs = [

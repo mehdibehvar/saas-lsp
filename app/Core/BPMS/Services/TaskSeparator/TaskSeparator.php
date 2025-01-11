@@ -20,6 +20,7 @@ namespace App\Core\BPMS\Services\TaskSeparator;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Entities\WorkflowState;
+use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Services\TaskSearch\CRMSearchParams;
 use App\Core\BPMS\Services\TaskSearch\SearchService;
 use App\Modules\LMS\Product\Entities\Product;
@@ -103,8 +104,24 @@ class TaskSeparator
     private function loadRelations(Builder $baseQuery): Builder
     {
         return $baseQuery
-            ->withCount(['followups'])
-            ->with(['user', 'user.media', 'owner', 'owner.media', 'entity', 'entity.media', 'state'])
+            ->withCount(
+                [
+                    'followups' => fn($query) => $query->where('type', '=', FollowupType::Followup),
+                    'followups as requests_count' => fn($query) => $query->where('type', '=', FollowupType::Request),
+                ]
+            )
+            ->with(
+                [
+                    'user',
+                    'user.media',
+                    'owner',
+                    'owner.media',
+                    'entity',
+                    'entity.media',
+                    'state',
+                    'source',
+                ]
+            )
         ;
     }
 

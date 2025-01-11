@@ -33,27 +33,33 @@ Route::prefix('salesflow/invoice')
                     'search' => 'type:2,3;',
                     'searchFields' => 'type:in;',
                     'searchJoin' => 'and',
-                    'includes' => 'creator,user,coupon,items.entity,payments.comments',
+                    'includes' => 'creator,user,coupon,items.entity,payments.comments,comment,checkedBy',
                     'withCount' => 'items',
                     'orderBy' => 'created_at',
                     'sortedBy' => 'desc'
                 ];
 
-                if (request()->filled('date')) {
-                    $filter = request('date');
-                    if ($filter === 'today') {
-                        $filters['orderBy'] = 'payments|due_date';
-                        $filters['search'] .= 'payments.due_date:today';
-                        $filters['searchFields'] .= 'payments.due_date:between';
+                if (request()->filled('s')) {
+                    $search = request('s');
+                    $filters['search'] .= "user.mobile:$search;user.email:$search;user.national_code:$search;user.username:$search;user.real_name:$search;user.display_name:$search;";
+                    $filters['searchFields'] .= "user.mobile:like;user.email:like;user.national_code:like;user.username:like;user.real_name:like;user.display_name:like;";
+                }
+
+                request()->mergeIfMissing(['tab' => 'waiting']);
+                if (request()->filled('tab')) {
+                    $filter = request('tab', 'waiting');
+                    if ($filter === 'waiting') {
+                        $filters['search'] = 'type:2;status:draft;';
+                        $filters['searchFields'] = 'type:=;status:=;';
+                    } elseif ($filter === 'today') {
+                        $filters['orderBy'] = 'payments|due_date;';
+                        $filters['search'] .= 'payments.due_date:today;';
+                        $filters['searchFields'] .= 'payments.due_date:between;';
                     } elseif ($filter === 'delayed') {
-                        $filters['orderBy'] = 'payments|due_date';
+                        $filters['orderBy'] = 'payments|due_date;';
                         $filters['sortedBy'] = 'asc';
-                        $filters['search'] .= 'payments.due_date:'.now()->startOfDay()->toDateTimeLocalString();
-                        $filters['searchFields'] .= 'payments.due_date:<';
-                    } elseif ($filter === 'new') {
-                        $filters['orderBy'] = 'created_at';
-                        $filters['search'] .= 'created_at:'.now()->subDay()->toDateTimeLocalString();
-                        $filters['searchFields'] .= 'created_at:>';
+                        $filters['search'] .= 'payments.due_date:'.now()->startOfDay()->toDateTimeLocalString().';';
+                        $filters['searchFields'] .= 'payments.due_date:<;';
                     }
                 }
 

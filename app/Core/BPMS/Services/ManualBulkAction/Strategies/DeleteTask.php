@@ -21,8 +21,8 @@ use App\Core\BPMS\Services\ManualBulkAction\Strategies\Actions\ActionInterface;
 use App\Core\BPMS\Services\ManualBulkAction\Strategies\Actions\DeleteTaskAction;
 use App\Core\BPMS\Services\ManualBulkAction\Strategies\Mappers\DeleteTaskMapper;
 use App\Core\BPMS\Services\ManualBulkAction\Strategies\Mappers\MapperContract;
-use App\Core\BPMS\Services\ManualBulkAction\Strategies\Validations\DeleteTaskValidation;
 use App\Core\BPMS\Services\ManualBulkAction\Strategies\Validations\AbstractValidation;
+use App\Core\BPMS\Services\ManualBulkAction\Strategies\Validations\DeleteTaskValidation;
 
 class DeleteTask extends AbstractManualBulkActionStrategies
 {

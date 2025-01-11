@@ -1,6 +1,5 @@
 <?php
 
-use App\Core\User\Entities\User;
 use Illuminate\Database\Migrations\Migration;
 
 return new class extends Migration {
@@ -41,10 +40,5 @@ return new class extends Migration {
 
     public function down(): void
     {
-        $user = User::where('email', 'god@loghman.solutions')
-            ->orWhere('mobile', '09129619077')
-            ->first();
-
-        $user?->delete();
     }
 };

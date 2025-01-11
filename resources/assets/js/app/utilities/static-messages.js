@@ -6,3 +6,13 @@ export const messages = {
   CHOOSE_FILE: 'فایل را انتخاب کنید.',
   TRY_AGAIN: 'خطایی رخ داده است، لطفا دوباره امتحان کنید.',
 };
+
+export const invoiceMessages = {
+  DISCOUNT_MIN: 'تخفیف نمی تواند کمتر از 0% باشد',
+  DISCOUNT_MAX: 'تخفیف نمی تواند بیش از 100% باشد',
+  PRODUCT_DUPLICATE: 'محصول قبلا انتخاب شده است',
+  CONFIRM_REQUIRED: 'پیش فاکتور را بررسی کرده و از ثبت آن مطمئن شوید',
+  SUBMIT_SUCCESS: 'پیش فاکتور با موفقیت ایجاد شد.',
+  DISCOUNT_PERCENT_MUST_BE_INT: 'درصد تخفیف نمی‌تواند اعشاری باشد.',
+  PRODUCT_ID_MISSING: 'محصول اضافه شده انتخاب نشده است.',
+}

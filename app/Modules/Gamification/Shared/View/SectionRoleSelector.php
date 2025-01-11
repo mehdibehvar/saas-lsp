@@ -14,7 +14,7 @@ class SectionRoleSelector extends Component
 
     public function render()
     {
-        $roles = Role::query()->pluck('name_fa', 'name_en');
+        $roles = Role::query()->pluck('name_en', 'name_en');
 
         return WebResponse::view('modules.gamification.shared.section-role-selector', [
             'selectedRoles' => $this->selectedRoles,

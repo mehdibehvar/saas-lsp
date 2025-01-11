@@ -17,37 +17,110 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Tests;
 
+use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
-use App\Core\BPMS\Enums\StatePosition;
+use App\Core\User\Entities\User;
 
 trait WorkflowProvider
 {
-    protected function workflowProvider(
-        int $clientVariablesCount = 2,
-        string $variableValidation = 'nullable'
+    protected function provideWorkflow(
+        int   $stateCount = 0,
+        int   $taskCount = 0,
+        int   $clientVariablesCount = 0,
+        int   $followupCount = 0,
+        array $workflowData = [],
+        array $taskData = [],
+        \Closure|array $stateData = [],
+        \Closure|array $followupData = [],
     ): Workflow {
-        return Workflow::factory()
+        $workflow = Workflow::factory()
             ->forCreator()
+            ->state($workflowData)
             ->hasVariables(
                 $clientVariablesCount,
                 [
                     'display_in_client_form' => true,
-                    'validation'             => $variableValidation,
+                    'validation' => 'nullable',
                 ]
             )
             ->hasVariables(
-                2,
+                1,
                 [
                     'display_in_client_form' => false,
                 ]
             )
-            ->hasStates(
-                1,
-                [
-                    'position' => StatePosition::Start,
-                ]
-            )
-            ->create()
-        ;
+            ->hasStates($stateCount, $stateData)
+            ->create();
+
+        if ($taskCount > 0) {
+            Task::factory()
+                ->state(fn() => array_merge(
+                    [
+                        'workflow_id' => $workflow->id,
+                        'state_id' => $workflow->states->random()->id ?? null,
+                    ],
+                    $taskData
+                ))
+                ->hasFollowups($followupCount, $followupData)
+                ->count($taskCount)
+                ->create();
+        }
+
+        return $workflow;
+    }
+
+    protected function setDistributionPlan(Workflow $workflow): void
+    {
+        $workflow->distribution_plan = [
+            "hours" => [
+                "friday" => [
+                    "end" => null,
+                    "start" => null,
+                ],
+                "monday" => [
+                    "end" => "17",
+                    "start" => "9",
+                    "status" => "1",
+                ],
+                "sunday" => [
+                    "end" => "17",
+                    "start" => "9",
+                    "status" => "1",
+                ],
+                "tuesday" => [
+                    "end" => "17",
+                    "start" => "9",
+                    "status" => "1",
+                ],
+                "saturday" => [
+                    "end" => "17",
+                    "start" => "9",
+                    "status" => "1",
+                ],
+                "thursday" => [
+                    "end" => "14",
+                    "start" => "9",
+                    "status" => "1",
+                ],
+                "wednesday" => [
+                    "end" => "17",
+                    "start" => "9",
+                    "status" => "1",
+                ],
+            ],
+            "owner_selector" => "manual",
+            "max_hourly_task" => "0",
+            "datetime_selector" => "in_the_moment",
+            "propagation_delay" => "0",
+            "redistribution_per_hour" => "0",
+        ];
+    }
+
+    protected function createOwner(): User
+    {
+        return User::factory()
+            ->verified()
+            ->withPosition('crm_expert')
+            ->create();
     }
 }

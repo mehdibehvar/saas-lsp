@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\Http\Controllers;
 
 use App\Core\BPMS\Entities\Task;
+use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Services\Timeline\TimelineService;
 use App\Core\BPMS\Services\Timeline\TimelineStats;
@@ -34,8 +35,23 @@ class WorkflowTimelineController
         $timelineStats = (new TimelineStats($type, $currentUser))->prepareData();
         $dataRange     = $timeline->currentLevel()->dateRange();
         $tasks         = Task::query()
-            ->withCount(['followups'])
-            ->with(['user', 'owner', 'entity', 'state', 'workflow', 'workflow.primaryVariable'])
+            ->withCount(
+                [
+                    'followups' => fn($query) => $query->where('type', '=', FollowupType::Followup),
+                    'followups as requests_count' => fn($query) => $query->where('type', '=', FollowupType::Request),
+                ]
+            )
+            ->with(
+                [
+                    'user',
+                    'owner',
+                    'entity',
+                    'state',
+                    'workflow',
+                    'workflow.primaryVariable',
+                    'source',
+                ]
+            )
             ->where('owner_id', '=', $currentUser->id)
             ->whereHas('state', static function (Builder $query): void {
                 $query->whereNotIn('position', StatePosition::finals());

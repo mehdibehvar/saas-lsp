@@ -17,12 +17,12 @@ declare(strict_types=1);
 
 namespace App\Core\BPMS\Entities;
 
+use App\Core\BPMS\Enums\ManualBulkAction as ManualBulkActionEnum;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use App\Core\BPMS\Enums\ManualBulkAction as ManualBulkActionEnum;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 /**

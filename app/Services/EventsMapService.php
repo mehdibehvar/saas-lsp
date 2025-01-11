@@ -15,6 +15,7 @@ class EventsMapService
     private function __construct(
         private readonly Filesystem $files,
         private readonly FetchBusinessEventService $fetchBusinessEventService,
+        private readonly string $basePath,
     ) {
         $result = $this->setMap();
         if (!$result) {
@@ -31,12 +32,13 @@ class EventsMapService
         throw new \Exception('Cannot unserialize a BalanceState.');
     }
 
-    public static function getInstance(): self
+    public static function getInstance(?string $basePath = null): self
     {
         if (! isset(self::$instance) || empty(self::$instance)) {
             self::$instance = new self(
                 new Filesystem(),
-                new FetchBusinessEventService()
+                new FetchBusinessEventService(),
+                $basePath ?? base_path(),
             );
 
             return self::$instance;
@@ -62,7 +64,7 @@ class EventsMapService
             }
         }
 
-        $this->events = $this->fetchBusinessEventService->handle();
+        $this->events = $this->fetchBusinessEventService->handle($this->basePath);
 
         $this->files->put(
             $cached,
@@ -95,6 +97,6 @@ class EventsMapService
 
     private function getCachedMapPath(): string
     {
-        return base_path('bootstrap/cache/events_map.php');
+        return $this->basePath . '/bootstrap/cache/events_map.php';
     }
 }

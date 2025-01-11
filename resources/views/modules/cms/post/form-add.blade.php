@@ -100,7 +100,11 @@
                                     <label>نویسنده</label>
                                     <select data-placeholder="نویسنده" name="author_id" class="select2-template"
                                         data-template="simple-users"
-                                        data-ajax_url="{{ safe_route('core.user.getForSelect') }}" data-class="sm b-0"
+                                        data-data_path="result"
+                                        data-searchable-fields="id,mobile,email,display_name,real_name,slug,city"
+                                        data-ajax_url="{{ safe_route('core.user.api.admin.v3.user.index',
+                                        ['module' => 'cms' , 'permission_type' => 'create'])}}"
+                                        data-class="sm b-0"
                                         data-dropdown-class="b-0">
                                     </select>
                                     {{-- <select name="author_id" class="select2_user_avatar"></select> --}}

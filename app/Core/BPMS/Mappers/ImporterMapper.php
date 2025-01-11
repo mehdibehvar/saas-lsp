@@ -31,7 +31,7 @@ class ImporterMapper
         Workflow $workflow,
         array $rows
     ): TaskImporterDTO {
-        list($entityType, $entityId) = explode(',', $request->get('related_product'));
+        [$entityType, $entityId] = explode(',', $request->get('related_product'));
 
         return new TaskImporterDTO(
             currentUser       : $currentUser,

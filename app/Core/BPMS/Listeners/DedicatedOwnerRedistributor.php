@@ -62,7 +62,7 @@ class DedicatedOwnerRedistributor implements ShouldQueue
                             new ManualDispatchDTO(
                                 task            : $task,
                                 owners          : $event->ownerIds,
-                                dispatcher      : $event->actor,
+                                dispatcher      : $event->user,
                                 ownerSelector   : OwnerSelectorMap::Random,
                                 datetimeSelector: DatetimeSelectorMap::MostIdle
                             )
