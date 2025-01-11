@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Http\Controllers;
 
+use App\Core\BPMS\Entities\Source;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\TaskPriority;
@@ -45,10 +46,17 @@ class TaskController
     {
         $currentUser  = Auth::user();
         $taskPriority = TaskPriority::cases();
+        $sources = Source::query()->where('is_manually', '=', true)->get();
         $user         = User::query()->find($request->get('user'));
         $html         = WebResponse::viewRender(
             'modules.bpms.components._task-form',
-            compact('workflow', 'user', 'currentUser', 'taskPriority')
+            compact(
+                'workflow',
+                'user',
+                'currentUser',
+                'taskPriority',
+                'sources'
+            )
         );
 
         return JsonResponse::success(

@@ -84,7 +84,18 @@ class TaskModalController
                     'followups as requests_count' => fn($query) => $query->where('type', '=', FollowupType::Request),
                 ]
             )
-            ->with(['user', 'user.media', 'owner', 'owner.media', 'entity', 'state', 'workflow'])
+            ->with(
+                [
+                    'user',
+                    'user.media',
+                    'owner',
+                    'owner.media',
+                    'entity',
+                    'state',
+                    'workflow',
+                    'source',
+                ]
+            )
             ->has('workflow')
             ->whereNot('id', $task->id)
             ->orderBy('next_followup_date')

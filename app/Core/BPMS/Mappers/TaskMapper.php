@@ -62,13 +62,18 @@ class TaskMapper
         $taskData->stateId          = OrNull::intOrNull($request->get('state'));
         $taskData->ownerId          = OrNull::intOrNull($request->get('owner'));
         $nextFollowupDate           = $request->get('next_followup_date');
-        $taskData->nextFollowupDate = null !== $nextFollowupDate ? Carbon::parse($request->get('next_followup_date')) : null;
+        $taskData->nextFollowupDate = null !== $nextFollowupDate
+            ? Carbon::parse($request->get('next_followup_date'))
+            : null;
         $priority                   = $request->get('priority');
-        $taskData->priority         = null !== $priority ? TaskPriority::from($request->get('priority')) : TaskPriority::default();
+        $taskData->priority         = null !== $priority
+            ? TaskPriority::from($request->get('priority'))
+            : TaskPriority::default();
         $taskData->description      = html_anti_xss($request->get('description'));
         $source                     = $request->get('source');
-        $taskData->sourceTitle      = SourceReader::extractTitle($source);
-        $taskData->pinned      = $request->filled('pinned');
+        $taskData->sourceTitle      = $request->get('source_title')
+            ?? SourceReader::extractTitle($source);
+        $taskData->pinned           = $request->filled('pinned');
 
         [$taskData->sourceType, $taskData->sourceId] = SourceReader::extractEntity($source);
         $taskData->payload

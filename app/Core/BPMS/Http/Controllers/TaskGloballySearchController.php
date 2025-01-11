@@ -43,7 +43,18 @@ class TaskGloballySearchController
                 ]
             )
             ->has('workflow')
-            ->with(['user', 'user.media', 'owner', 'owner.media', 'entity', 'state', 'workflow'])
+            ->with(
+                [
+                    'user',
+                    'user.media',
+                    'owner',
+                    'owner.media',
+                    'entity',
+                    'state',
+                    'workflow',
+                    'source',
+                ]
+            )
             ->orderBy('state_id')
             ->orderByDesc('priority')
             ->orderBy('next_followup_date')

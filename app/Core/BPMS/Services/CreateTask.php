@@ -25,9 +25,9 @@ use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Events\DuplicateTaskRequested;
 use App\Core\BPMS\Exceptions\DuplicateTaskException;
-use App\Core\BPMS\Mappers\SourceMapper;
 use App\Core\BPMS\Mappers\TaskMapper;
 use App\Core\BPMS\Repositories\SourceEntityRepository;
+use App\Core\BPMS\Repositories\SourceRepository;
 use App\Core\BPMS\Repositories\TaskRepository;
 use App\Core\BPMS\Services\OwnerConflictResolution\TaskAssignmentGuard;
 use Illuminate\Contracts\Events\Dispatcher;
@@ -38,7 +38,7 @@ class CreateTask
         private readonly Dispatcher $dispatcher,
         private readonly TaskRepository $taskRepository,
         private readonly TaskAssignmentGuard $taskAssignmentGuard,
-        private readonly StoreSource $storeSource,
+        private readonly SourceRepository $sourceRepository,
         private readonly SourceEntityRepository $sourceEntityRepo,
         private readonly CreateFollowup $createFollowup,
     ) {
@@ -54,9 +54,10 @@ class CreateTask
             $this->duplicateHandler($taskData, $duplicatedTask, $requestDescription);
         }
 
-        $source = $this->storeSource->execute(
-            SourceMapper::createDTO($taskData->sourceTitle)
-        );
+        $source = $this->sourceRepository
+            ->where('title', '=', $taskData->sourceTitle)
+            ->first()
+        ;
 
         $task = TaskMapper::entityMap(
             task    : new Task(),

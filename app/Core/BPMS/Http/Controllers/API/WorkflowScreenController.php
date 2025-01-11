@@ -32,7 +32,17 @@ class WorkflowScreenController
                     'followups as requests_count' => fn($query) => $query->where('type', '=', FollowupType::Request),
                 ]
             )
-            ->with(['user', 'user.media', 'owner', 'owner.media', 'entity', 'state'])
+            ->with(
+                [
+                    'user',
+                    'user.media',
+                    'owner',
+                    'owner.media',
+                    'entity',
+                    'state',
+                    'source',
+                ]
+            )
             ->orderByDesc('priority')
             ->orderBy(
                 $isFinal ? 'last_followup_date' : 'next_followup_date',

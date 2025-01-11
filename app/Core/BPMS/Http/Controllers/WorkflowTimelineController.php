@@ -41,7 +41,17 @@ class WorkflowTimelineController
                     'followups as requests_count' => fn($query) => $query->where('type', '=', FollowupType::Request),
                 ]
             )
-            ->with(['user', 'owner', 'entity', 'state', 'workflow', 'workflow.primaryVariable'])
+            ->with(
+                [
+                    'user',
+                    'owner',
+                    'entity',
+                    'state',
+                    'workflow',
+                    'workflow.primaryVariable',
+                    'source',
+                ]
+            )
             ->where('owner_id', '=', $currentUser->id)
             ->whereHas('state', static function (Builder $query): void {
                 $query->whereNotIn('position', StatePosition::finals());

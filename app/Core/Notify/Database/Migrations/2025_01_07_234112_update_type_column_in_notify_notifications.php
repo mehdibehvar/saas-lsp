@@ -16,11 +16,12 @@ declare(strict_types = 1);
  */
 
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Support\Facades\DB;
 
 return new class() extends Migration {
     public function up(): void
     {
-        \Illuminate\Support\Facades\DB::statement("
+        DB::statement("
                 ALTER TABLE `notify_notifications` CHANGE `type` `type` ENUM('custom','mass','event_base','support','followup')
                 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL;
             ");
@@ -28,7 +29,10 @@ return new class() extends Migration {
 
     public function down(): void
     {
-        \Illuminate\Support\Facades\DB::statement("
+        DB::table('notify_notifications')
+            ->where('type', '=', 'followup')
+            ->update(['type' => 'custom']);
+        DB::statement("
                 ALTER TABLE `notify_notifications` CHANGE `type` `type` ENUM('custom','mass','event_base','support')
                 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL;
             ");

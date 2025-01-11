@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\Http\Controllers;
 
 use App\Core\BPMS\Criteria\WaitingForDistribution;
+use App\Core\BPMS\Entities\Source;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\StatePosition;
@@ -90,6 +91,7 @@ class WorkflowScreenController
             ->relatedWorkflows($workflow->type, $params)
         ;
         $workflow->load(['variables', 'states', 'failureReasons']);
+        $sources = Source::query()->where('is_manually', '=', true)->get();
         $separatedTasks = resolve(TaskSeparator::class)->separate($workflow, $params);
         $owner          = $request->filled('owner') ? User::query()->find($request->get('owner')) : null;
         $baseQuery      = resolve(SearchService::class)
@@ -127,7 +129,8 @@ class WorkflowScreenController
             delayedTasksCount: $delayedTasksCount,
             emergencyTasksCount: $emergencyTasksCount,
             taskScopes: TaskScopeFilter::cases(),
-            taskScopeValue: TaskScopeFilterUtility::getValue($request)
+            taskScopeValue: TaskScopeFilterUtility::getValue($request),
+            sources: $sources
         );
     }
 }
