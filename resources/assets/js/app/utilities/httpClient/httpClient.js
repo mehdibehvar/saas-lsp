@@ -36,7 +36,8 @@ const showErrorMessage = (error, errorMessage) => {
     if (isNonEmptyString(apiErrorMessage)) {
       toast(apiErrorMessage, type, duration, '', offset);
     } else {
-      toast(messages.SOMETHING_WENT_WRONG, type, duration, '', offset);
+      const firstError =error?.errors?.[0];
+      toast(firstError?firstError:messages.SOMETHING_WENT_WRONG, type, duration, '', offset);
     }
   } catch (error) {
     console.error('Error in showErrorMessage:', error);
@@ -52,11 +53,14 @@ const showErrorMessage = (error, errorMessage) => {
 
 // نمایش خطاهای فرم
 const handleFormErrors = (errors, form) => {
-  console.log('this form', form);
-  if (!form) return;
+  if (!form) {
+    errors.forEach((err, index) => {
+      toast(err.message, 'danger', 5000, 'top-left', (index + 1) * 70 + 40);
+    });
+    return;
+  };
   try {
     if (!Array.isArray(errors)) return;
-
     errors.forEach((err, index) => {
       const fieldError = form.find(
         `input[name="${err.field}"], select[name="${err.field}"], textarea[name="${err.field}"]`,
@@ -66,7 +70,7 @@ const handleFormErrors = (errors, form) => {
       if (fieldError.length > 0) {
         $(errorMessageElement).insertAfter($(fieldError).parent());
       } else {
-        toast(err.message, 'danger', 5000, 'top-left', index * 70 + 40);
+        toast(err.message, 'danger', 5000, 'top-left', (index + 1) * 70 + 40);
       }
     });
   } catch (error) {
