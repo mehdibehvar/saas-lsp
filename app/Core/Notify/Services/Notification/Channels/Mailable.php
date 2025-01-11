@@ -65,11 +65,11 @@ class Mailable extends BaseMailable
 
         return new Content(
             view: $this->template->getTheme()->getView(),
-            with: [
+            with: array_merge([
                 'level'      => null,
                 'introLines' => $lines,
                 'outroLines' => [],
-            ]
+            ], $this->template->getVars())
         );
     }
 

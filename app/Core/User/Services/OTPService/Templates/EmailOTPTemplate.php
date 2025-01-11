@@ -25,11 +25,11 @@ class EmailOTPTemplate extends EmailTemplateAbstract
 {
     protected const TEMPLATE_NAME = 'OTPTemplate';
 
-    protected null|string $templateIdentifier = null;
+    protected ?string $templateIdentifier = null;
 
     protected string $mailSubject = 'کد یکبار مصرف';
 
-    protected EmailTheme $theme = EmailTheme::Default;
+    protected EmailTheme $theme = EmailTheme::OTP;
 
     public function __construct(
         protected string $token
@@ -50,9 +50,6 @@ class EmailOTPTemplate extends EmailTemplateAbstract
 
     public function getTemplate(): string
     {
-        return sprintf(
-            '%s: <span style="font-weight: bold;font-size:18px;font-family:Roboto !important">{{token}}</span>',
-            'کدیکبار مصرف'
-        );
+        return (string) $this->token;
     }
 }
