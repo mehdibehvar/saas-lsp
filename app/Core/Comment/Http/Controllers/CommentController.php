@@ -1,17 +1,33 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Comment\Http\Controllers;
 
+use App\Core\Comment\Entities\Comment;
+use App\Core\Comment\Enums\CommentStatus;
 use App\Core\Comment\Events\CommentApproved;
 use App\Core\Comment\Events\CommentCreated;
 use App\Core\Comment\Events\CommentDeleted;
 use App\Core\Comment\Events\CommentUpdated;
+use App\Core\Comment\Http\Filters\CommentFilter;
 use App\Core\Comment\Validators\CreateCommentValidator;
 use App\Core\Comment\Validators\PartialUpdateCommentValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\Comment\Entities\Comment;
-use App\Core\Comment\Http\Filters\CommentFilter;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
@@ -22,29 +38,50 @@ class CommentController extends Controller
 {
     public function list(Request $request)
     {
-        $paginateComments = (new CommentFilter)
+        $paginateComments = (new CommentFilter())
             ->search($request->get('s'))
             ->byStatus($request->get('status'))
             ->byEntityType($request->get('et'))
             ->byEntityId($request->get('ei'))
             ->with('commentable')
             ->latest()
-            ->paginate();
+            ->paginate()
+        ;
 
+        $commentsCount = Comment::query();
 
-        $commentsCount = Comment::groupBy('status')->select('status', DB::raw('count(*) as total'));
-        if (!empty($request->get('et')))
+        if (!empty($request->get('et'))) {
             $commentsCount->where('entity_type', 'LIKE', $request->get('et'));
-        if (!empty($request->get('ei')))
+        }
+        if (!empty($request->get('ei'))) {
             $commentsCount->where('entity_id', $request->get('ei'));
-        $commentsCount = $commentsCount->get();
-        $allCommentsCount = $commentsCount->where('status', '!=', 'trash')->where('status', '!=', 'spam')->pluck('total', 'status');
-        $commentsCount = $commentsCount->pluck('total', 'status');
+        }
+
+        // Get counts for all statuses
+        $statusCounts = $commentsCount->clone()
+            ->groupBy('status')
+            ->select('status', DB::raw('count(*) as total'))
+            ->get()
+            ->mapWithKeys(static fn ($item) => [
+                $item->status->value => $item->total,
+            ])
+        ;
+
+        // Calculate total count
+        $allCount = $commentsCount->clone()
+            ->whereIn('status', [CommentStatus::Approved, CommentStatus::Pending])
+            ->count()
+        ;
+
+        // Combine all counts
+        $commentsCount        = $statusCounts->all();
+        $commentsCount['all'] = $allCount;
+
         $currentUser = Auth::user();
 
         $currentUserCommentCounts = Comment::where('author_id', $currentUser->id)->orWhere('author_email', $currentUser->email)->count();
 
-        return WebResponse::view('modules.core.comment.list', compact('paginateComments', 'allCommentsCount', 'commentsCount', 'currentUser', 'currentUserCommentCounts'));
+        return WebResponse::view('modules.core.comment.list', compact('paginateComments', 'commentsCount', 'currentUser', 'currentUserCommentCounts'));
     }
 
     public function create(Request $request)
@@ -52,8 +89,8 @@ class CommentController extends Controller
         CreateCommentValidator::validateOrFail($request->all());
         $comment = Comment::create(
             array_merge($request->all(), [
-                'entity_id' => $request->get('ei'),
-                'entity_type' => $request->get('et')
+                'entity_id'   => $request->get('ei'),
+                'entity_type' => $request->get('et'),
             ])
         );
 
@@ -69,7 +106,9 @@ class CommentController extends Controller
 
         event(new CommentUpdated($comment, Auth::user()));
 
-        if ($comment->status == 'approved') event(new CommentApproved($comment, Auth::user()));
+        if ('approved' === $comment->status) {
+            event(new CommentApproved($comment, Auth::user()));
+        }
 
         return JsonResponse::json('کامنت با موفقیت بروز شد!', Response::HTTP_ACCEPTED);
     }

@@ -26,7 +26,7 @@
                                @endif "
                                href="{{ safe_route('core.comment.list', ['et' => request()->get('et'), 'ei' => request()->get('ei'), 'menu' => request()->get('menu')]) }}">
                                 همه
-                                <span>({{ $allCommentsCount->sum() }})</span>
+                                <span>({{ $commentsCount['all'] }})</span>
                             </a>
                             <a class="fa-number @if(request()->get('status') == 'mine') current
                                @endif "
