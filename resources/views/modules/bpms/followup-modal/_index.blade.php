@@ -33,11 +33,7 @@
                 @relativeInclude('notice._index')
                 @relativeInclude('task-data._index')
                 @relativeInclude('task-edit._index')
-                <div class="tab-content received-sms-codes h-100" id="received-sms-codes">
-                    <div class="d-flex h-100">
-                        <span class="spinner lg m-auto text-center"></span>
-                    </div>
-                </div>
+                @relativeInclude('received-sms._loading')
                 @relativeInclude('coupon._index')
                 @if(null !== $task->user)
                     @relativeInclude('user-edit._index')

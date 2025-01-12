@@ -60,7 +60,7 @@
         <i data-tooltip="ویرایش اطلاعات تسک"
            class="item si-edit-3 px-2 cursor-pointer {{ isset($currentTab) && $currentTab == 'edit-task' ? 'active' : '' }}"></i>
         <i data-tooltip="پیامک های ارسالی کاربر" data-jsc="ajax-request" data-method="get"
-           data-after-success="replace" data-target="#received-sms-codes"
+           data-after-success="replace" data-target="#received-sms-codes" data-stable="true"
            data-ajax='{"route": "{{ safe_route('bpms.workflow.task.received-sms.list', ['search' => $task->mobile]) }}"}'
            class="item si-comment-text px-2 cursor-pointer"></i>
         <i data-tooltip="صدور کدتخفیف"
