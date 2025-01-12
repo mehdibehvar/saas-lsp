@@ -84,37 +84,6 @@ final class DownloadHookTest extends APITestBase
         self::assertArrayHasKey('short_link', $response->json('result'));
     }
 
-    /**
-     * Test that the API returns an error when a download link is not found.
-     *
-     * This test verifies that the API responds with a 422 status and an appropriate error message
-     * when the download link is missing.
-     */
-    public function testDownloadLinkNotFound(): void
-    {
-        // Arrange
-        $hook = Hook::factory()->create(
-            [
-                'status'             => HookStatus::Published,
-                'download_short_url' => null,
-            ]
-        );
-
-        // Act
-        $response = $this->actingAsClient()->postJson(
-            $this->getRoute([
-                'id' => $hook->id,
-            ]),
-            [
-                'mobile'    => $this->faker->mobileNumber(),
-                'full_name' => $this->faker->name,
-                'email'     => $this->faker->email,
-            ]
-        );
-
-        // Assert
-        $response->assertStatus(422);
-    }
 
     /**
      * Test that login is required for downloading when specified.

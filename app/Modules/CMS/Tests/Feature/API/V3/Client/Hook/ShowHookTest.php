@@ -55,6 +55,9 @@ final class ShowHookTest extends APITestBase
 
         // Assert
         $this->assertSuccessAPIResponse($response);
+        $result = $response->json('result');
+        self::assertSame($hook->id, $result['id']);
+        self::assertSame($hook->slug, $result['slug']);
     }
 
     /**
