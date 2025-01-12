@@ -618,7 +618,11 @@ if (!function_exists('html_anti_xss')) {
         $purifierConfig->set('Attr.EnableID', true);
         $purifierConfig->set(
             'HTML.Allowed',
-            'a[href|title],img[src|alt],em,strong,cite,blockquote,code,ul,ol,li,dl,dt,dd,p,br,h1,h2,h3,h4,h5,h6,span,*[style],*[id],*[class],pre,div,table,thead,tbody,tr,td,th'
+            'a[href|title],img[src|alt],em,strong,cite,blockquote,code,ul,ol,li,dl,dt,dd,p,br,h1,h2,h3,h4,h5,h6,span,*[style],*[id],*[class],pre,div,table,thead,tbody,tr,td,th,video[width|height|controls|src],source[src]'
+        );
+        $purifierConfig->set(
+            'HTML.AllowedAttributes',
+            'a.href,img.src,img.alt,div.class,div.style,video.width,video.height,video.controls,video.src,source.src,source.type'
         );
         $purifierConfig->set(
             'URI.AllowedSchemes',
@@ -630,6 +634,25 @@ if (!function_exists('html_anti_xss')) {
             ]
         );
         $purifierConfig->set('Cache.DefinitionImpl', null);
+        // Set some HTML5 properties
+        $purifierConfig->set('HTML.DefinitionID', 'html5-definitions');
+        $purifierConfig->set('HTML.DefinitionRev', 1);
+        if ($def = $purifierConfig->maybeGetRawHTMLDefinition()) {
+            // http://developers.whatwg.org/the-video-element.html#the-video-element
+            $def->addElement('video', 'Block', 'Optional: (source, Flow) | (Flow, source) | Flow', 'Common', array(
+                'src' => 'URI',
+                'type' => 'Text',
+                'width' => 'Length',
+                'height' => 'Length',
+                'poster' => 'URI',
+                'preload' => 'Enum#auto,metadata,none',
+                'controls' => 'Bool',
+            ));
+            $def->addElement('source', 'Block', 'Flow', 'Common', array(
+                'src' => 'URI',
+                'type' => 'Text',
+            ));
+        }
         $purifier = new HTMLPurifier($purifierConfig);
 
         // Purify the HTML
