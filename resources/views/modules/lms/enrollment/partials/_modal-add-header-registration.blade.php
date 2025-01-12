@@ -1,3 +1,4 @@
+{{--deprecated--}}
 <form class="modal sm" id="modal-chapter-enrollment" method="POST"
       action="{{ safe_route('lms.enrollment.enroll-chapter-freely') }}"
       data-jsc="ajax-form" data-after-success="refresh">
