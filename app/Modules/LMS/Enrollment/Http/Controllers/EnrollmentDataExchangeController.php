@@ -14,6 +14,7 @@ use Illuminate\Http\Request;
 use League\Csv\Exception;
 use League\Csv\UnavailableStream;
 
+/*deprecated*/
 class EnrollmentDataExchangeController
 {
     /**

@@ -79,6 +79,7 @@ class FreeEnrollmentController extends Controller
         );
     }
 
+    /*deprecated*/
     public function enrollChapterFreely($userId, $chapterIds)
     {
         $enrolledChapterCount = 0;
