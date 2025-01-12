@@ -154,7 +154,7 @@ class TaskImporter
     private function handleFailedCreateTask(\Throwable $exception, int $key): void
     {
         DB::rollBack();
-        Log::error($exception->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
+        Log::error($exception->getMessage(), compact('exception'));
         $this->response->incrementFailedCount();
         $this->response->addFailedRecord($key);
     }
