@@ -49,8 +49,8 @@ Route::prefix('salesflow/invoice')
                 if (request()->filled('tab')) {
                     $filter = request('tab', 'waiting');
                     if ($filter === 'waiting') {
-                        $filters['search'] = 'type:2;status:draft;';
-                        $filters['searchFields'] = 'type:=;status:=;';
+                        $filters['search'] .= 'type:2;status:draft;';
+                        $filters['searchFields'] .= 'type:=;status:=;';
                     } elseif ($filter === 'today') {
                         $filters['orderBy'] = 'payments|due_date;';
                         $filters['search'] .= 'payments.due_date:today;';
