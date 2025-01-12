@@ -1,6 +1,19 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
 
 namespace App\Modules\CMS\Tests\Feature\API\V3\Admin\Post;
 
@@ -12,11 +25,16 @@ use Tests\APITestBase;
  * Tests authorization, successful deletion, and error cases.
  *
  * @author Behnam Moradi
+ *
+ * @internal
+ *
+ * @coversNothing
  */
-class DeletePostTest extends APITestBase
+final class DeletePostTest extends APITestBase
 {
-    /** 
-     * @var Post The test post instance used across test cases 
+    /**
+     * @var Post The test post instance used across test cases
+     *
      * @author Behnam Moradi
      */
     private Post $post;
@@ -51,11 +69,12 @@ class DeletePostTest extends APITestBase
         $response->assertOk()
             ->assertJson([
                 'status' => true,
-                'result' => []
-            ]);
-            
+                'result' => [],
+            ])
+        ;
+
         $this->assertSoftDeleted('cms_posts', [
-            'id' => $this->post->id
+            'id' => $this->post->id,
         ]);
     }
 
@@ -84,7 +103,7 @@ class DeletePostTest extends APITestBase
     {
         // Arrange
         $this->actingAsAdmin();
-        $nonExistentId = 99999;
+        $nonExistentId = 0;
 
         // Act
         $response = $this->deleteJson($this->getRoute($nonExistentId));
@@ -116,11 +135,15 @@ class DeletePostTest extends APITestBase
      * Get the API route for post deletion.
      *
      * @param int $id The ID of the post to delete
+     *
      * @return string The fully qualified URL for the delete endpoint
+     *
      * @author Behnam Moradi
      */
     private function getRoute(int $id): string
     {
-        return route('cms.api.admin.v3.post.delete', ['id' => $id]);
+        return route('cms.api.admin.v3.post.delete', [
+            'id' => $id,
+        ]);
     }
 }

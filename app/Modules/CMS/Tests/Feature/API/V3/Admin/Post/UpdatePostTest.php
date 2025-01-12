@@ -29,6 +29,9 @@ use Tests\APITestBase;
  * It covers various scenarios including successful updates, authorization checks,
  * validation rules, and error cases.
  *
+ * @internal
+ *
+ * @coversNothing
  */
 final class UpdatePostTest extends APITestBase
 {
@@ -56,6 +59,7 @@ final class UpdatePostTest extends APITestBase
         // Arrange
         $this->actingAsAdmin();
         $data = $this->getDefaultUpdateData();
+        $originalId = $this->post->id;
 
         // Act
         $response = $this->putJson($this->getRoute($this->post->id), $data);
@@ -63,8 +67,13 @@ final class UpdatePostTest extends APITestBase
         // Assert
         $this->assertSuccessAPIResponse($response);
 
+        // Check that the ID hasn't changed
+        $updatedPost = Post::find($originalId);
+        $this->assertNotNull($updatedPost, 'Post should still exist with the same ID');
+        $this->assertEquals($originalId, $updatedPost->id, 'Post ID should not change after update');
+
         $this->assertDatabaseHas('cms_posts', [
-            'id'         => $this->post->id,
+            'id'         => $originalId,
             'title'      => $data['title'],
             'slug'       => $data['slug'],
             'content'    => $data['content'],
@@ -112,7 +121,7 @@ final class UpdatePostTest extends APITestBase
         $response = $this->putJson($this->getRoute($this->post->id), $data);
 
         // Assert
-        $response->assertStatus(500);
+        $response->assertStatus(422);
     }
 
     /**
@@ -124,7 +133,7 @@ final class UpdatePostTest extends APITestBase
     {
         // Arrange
         $this->actingAsAdmin();
-        $nonExistentId = 99999;
+        $nonExistentId = 0;
         $data          = $this->getDefaultUpdateData();
 
         // Act
