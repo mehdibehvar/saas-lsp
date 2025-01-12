@@ -29,6 +29,7 @@ use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class EnrollmentService
 {
@@ -130,14 +131,20 @@ class EnrollmentService
             ->get();
 
         foreach ($giftNotEnrolled as $gitProduct) {
-            $data = $this->prepareDataForGiftEnrollment(
-                $mainEnrollment,
-                $gitProduct,
-                EnrollmentType::Product
-            );
-            $this
-                ->setGift()
-                ->enroll($data);
+            try {
+                $data = $this->prepareDataForGiftEnrollment(
+                    $mainEnrollment,
+                    $gitProduct,
+                    EnrollmentType::Product
+                );
+                $this
+                    ->setGift()
+                    ->enroll($data);
+            } catch (\Exception $exception) {
+                Log::error($exception->getMessage(), compact('exception'));
+
+                continue;
+            }
         }
     }
 
