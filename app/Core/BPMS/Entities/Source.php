@@ -37,6 +37,8 @@ class Source extends BaseModel
 
     protected $guarded = ['id'];
 
+    public $timestamps = false;
+
     public function tasks(): HasMany
     {
         return $this->hasMany(Task::class, 'source_id');

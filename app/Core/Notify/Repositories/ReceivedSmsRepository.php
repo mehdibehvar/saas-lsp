@@ -23,24 +23,14 @@ use App\Repositories\BaseRepository;
 class ReceivedSmsRepository extends BaseRepository
 {
     protected $fieldSearchable = [
-        'id'      => '=',
+        'id'   => '=',
+        'code_id' => '=',
+        'sender' => 'like',
         'message' => 'like',
-        'sender'  => 'like',
     ];
 
     public function model()
     {
         return ReceivedSms::class;
-    }
-
-    public function isReceivedSmsDuplicated(ReceivedSms $receivedSms): bool
-    {
-        return (bool) $this
-            ->newQuery()
-            ->where('id', '!=', $receivedSms->id)
-            ->where('code_id', '=', $receivedSms->code_id)
-            ->where('sender', '=', $receivedSms->sender)
-            ->first()
-        ;
     }
 }

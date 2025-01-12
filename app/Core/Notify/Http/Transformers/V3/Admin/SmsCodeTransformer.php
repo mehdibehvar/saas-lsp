@@ -17,20 +17,45 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Http\Transformers\V3\Admin;
 
-use App\Core\BPMS\Entities\Task;
+use App\Core\BPMS\Http\Transformers\V3\Admin\TaskTransformer;
+use App\Core\Notify\Entities\SmsCodeConfig;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Item;
 
 class SmsCodeTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
-        'entity',
+        'tasks',
+        'receivedMessages',
+        'smsCodes',
     ];
 
-    public function includeEntity(Task $task): Item
+    public function includeTasks(SmsCodeConfig $codeConfig): Item
     {
-        $entity = $task->entity;
+        $tasks = $codeConfig->tasks;
 
-        return $this->item($entity, new self($this->request), 'entity');
+        return $this->collection($tasks, new TaskTransformer($this->request), 'tasks');
+    }
+
+    public function includeReceivedMessages(SmsCodeConfig $codeConfig): Item
+    {
+        $receivedMessages = $codeConfig->receivedMessages;
+
+        return $this->collection(
+            $receivedMessages,
+            new ReceivedSmsTransformer($this->request),
+            'receivedMessages'
+        );
+    }
+
+    public function includeSmsCodes(SmsCodeConfig $codeConfig): Item
+    {
+        $smsCodes = $codeConfig->smsCodes;
+
+        return $this->collection(
+            $smsCodes,
+            new ReceivedSmsTransformer($this->request),
+            'smsCodes'
+        );
     }
 }

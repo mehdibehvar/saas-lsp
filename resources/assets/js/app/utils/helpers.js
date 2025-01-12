@@ -21,7 +21,11 @@ export const handleReplace = (response, targetTag, isVThree) => {
   if (isVThree && targetTag.attr('id') === '#gallery-file-section') {
     prependGallery(response.data);
   } else {
-    targetTag.html(response.data.html ?? response.data.data.html);
+    if (typeof response.data === "string" && response.message === undefined) {
+        targetTag.html(response.data);
+    } else {
+        targetTag.html(response.data.html ?? response.data.data.html);
+    }
   }
 
   targetTag.trigger('change');
