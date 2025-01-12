@@ -77,6 +77,7 @@ class CoreRouteServiceProvider extends ServiceProvider
             'Translator/Routes/web.php',
             'RelatedEntity/Routes/web.php',
             'BPMS/Routes/web.php',
+            'BPMS/Routes/mg_route.php',
             'CustomStatus/Routes/web.php',
             'Brand/Routes/web.php',
             'AutoAction/Routes/web.php',

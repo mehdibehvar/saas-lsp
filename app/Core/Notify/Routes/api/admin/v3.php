@@ -19,6 +19,7 @@ use App\Core\Notify\Http\Controllers\API\V3\Admin\EventNotifyConfigController;
 use App\Core\Notify\Http\Controllers\API\V3\Admin\NotificationController;
 use App\Core\Notify\Http\Controllers\API\V3\Admin\NotificationTemplateController;
 use App\Core\Notify\Http\Controllers\API\V3\Admin\NotificationUserController;
+use App\Core\Notify\Http\Controllers\API\V3\Admin\ReceivedSmsController;
 use App\Core\Notify\Http\Controllers\API\V3\Admin\SmsCodeConfigController;
 use App\Core\Notify\Http\Controllers\API\V3\Admin\UserTelegramController;
 use Illuminate\Support\Facades\Route;
@@ -76,6 +77,17 @@ Route::prefix('sms-code')
         Route::post('/', [SmsCodeConfigController::class, 'store'])->name('store');
         Route::put('/{id}', [SmsCodeConfigController::class, 'update'])->name('update');
         Route::delete('/{id}', [SmsCodeConfigController::class, 'delete'])->name('delete');
+    })
+;
+
+Route::prefix('received-sms')
+    ->name('received-sms.')
+    ->middleware('auth:api')
+    ->group(static function (): void {
+        Route::get('/', [ReceivedSmsController::class, 'index'])->name('index');
+        Route::get('/key-val-list/{field}', [ReceivedSmsController::class, 'keyValList'])->name('keyValList');
+        Route::get('/{id}/{field?}', [ReceivedSmsController::class, 'show'])->name('show');
+        Route::patch('/{id}', [ReceivedSmsController::class, 'signal'])->name('signal');
     })
 ;
 

@@ -117,14 +117,20 @@ export const crmTasknitializeHandlers = () => {
 
   $(document).on('click', SELECTOR_TABS_MODAL, function (e) {
     e.preventDefault();
-    const parent = $(this).closest('[data-jsc=tabs-modal]');
+    const _this = $(this);
+    const parent = _this.closest('[data-jsc=tabs-modal]');
     parent.find('.board-tabs-vertical .item').removeClass('active');
-    $(this).addClass('active');
+    _this.addClass('active');
     parent.find('.tab-contents > .tab-content').removeClass('active');
+
+    let tabContentIndex = _this.index() - 1;
+    if (_this.is('i')) {
+        tabContentIndex = tabContentIndex + (_this.parent().index());
+    }
     parent
-      .find('.tab-contents > .tab-content:eq(' + ($(this).index() - 1) + ')')
+      .find('.tab-contents > .tab-content:eq(' + tabContentIndex + ')')
       .addClass('active');
-    if ($(this).attr('id') === 'proforma-invoice-tab') {
+    if (_this.attr('id') === 'proforma-invoice-tab') {
       mountApp(currentTaskMobile);
     }
   });
