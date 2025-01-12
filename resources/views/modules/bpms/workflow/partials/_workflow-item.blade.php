@@ -75,9 +75,15 @@
                 data-jsc="modal#action-modal"
                 data-modal='{"action":"{{ safe_route('bpms.workflow.toggleDefault', $workflow->id) }}","header":"انتخاب به عنوان پیشفرض","message":"آیا قصد دارید این ورکفلو را به عنوان ورکفلو پیشفرض در تایپ {{ $workflow->type->toPersian() }} انتخاب کنید؟","btn":"ذخیره"}'
             >
+
+            <a data-tooltip="دریافت کد امبد" data-slug="{{ $workflow->name_en }}"
+               class="btn-export-embed row-icon btn-circle sm si-code-r">
+            </a>
+
             <a href="{{ safe_route('bpms.manualBulkAction.index', $workflow->id) }}" data-tooltip="حذف، انتقال و خروجی گرفتن از تسک‌ها"
                class="row-icon btn-circle sm si-wrench">
             </a>
+
 {{--            <a href="{{ safe_route('bpms.workflow.screen', $workflow->id) }}" target="_blank"--}}
 {{--               class="row-icon btn-circle sm si-chart-column"></a>--}}
             <a href="{{ safe_route('bpms.workflow.edit', $workflow->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
