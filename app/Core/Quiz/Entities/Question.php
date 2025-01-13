@@ -214,14 +214,14 @@ class Question extends BaseModel implements HasCoreMedia
     public function question(): Attribute
     {
         return Attribute::make(
-            get: static fn (?string $value = null) => $value ? html_anti_xss($value) : null,
+            set: static fn ($value) => html_anti_xss($value),
         );
     }
 
     public function answerDescription(): Attribute
     {
         return Attribute::make(
-            get: static fn (?string $value = null) => $value ? html_anti_xss($value) : null,
+            set: static fn ($value) => html_anti_xss($value),
         );
     }
 
