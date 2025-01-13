@@ -34,10 +34,18 @@ class RegisterFollowupDuplicatedRequest
 
     public function handle(DuplicateTaskRequested $event): void
     {
-        $task = TaskMapper::entityMap(new Task(), $event->taskData);
+        $task = TaskMapper::entityMap(
+            new Task(),
+            $event->taskData
+        );
 
-        $followupData                                 = new FollowupDTO($event->duplicatedTask, FollowupType::AutoAction);
-        $followupData->payload->duplicatedRequestData = array_filter(
+        $followupData = new FollowupDTO(
+            $event->duplicatedTask,
+            FollowupType::Request
+        );
+        $followupData
+            ->payload
+            ->duplicatedRequestData = array_filter(
             TaskUtility::toArray($task)
         );
         $followupData->result = $event->description;

@@ -1,5 +1,5 @@
 const toggleTerminologyOptions = (e) => {
-  const type =e.target.value;
+  const type = e.target.value;
   const terminologyOptionEl = $('#terminology_options');
   if (type === 'terminology' || type === 'encyclopedia') {
     terminologyOptionEl.removeClass('d-none');
@@ -10,5 +10,6 @@ const toggleTerminologyOptions = (e) => {
   }
 };
 export const initEditCmsPost = () => {
-  $('.article-type').length && $('.article-type').on('change',(e)=>toggleTerminologyOptions(e)); 
+  $('.article-type').length &&
+    $('.article-type').on('change', (e) => toggleTerminologyOptions(e));
 };

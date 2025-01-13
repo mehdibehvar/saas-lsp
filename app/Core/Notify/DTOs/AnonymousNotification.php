@@ -29,8 +29,8 @@ class AnonymousNotification
     private array $templates = [];
 
     public function __construct(
-        private readonly NotificationContent $content,
-        private readonly array $inputs,
+        private readonly NotifyContent $content,
+        private readonly array         $inputs,
     ) {
     }
 
@@ -46,7 +46,7 @@ class AnonymousNotification
         return $this->templates[$channel->value] ?? $channel->getDefaultTemplate($this->getContent());
     }
 
-    public function getContent(): NotificationContent
+    public function getContent(): NotifyContent
     {
         return $this->content;
     }

@@ -68,7 +68,7 @@ use Illuminate\Support\Carbon;
  * @property null|Carbon     $closed_at
  * @property null|int        $closed_by
  * @property null|Carbon     $resolved_at
- * @property null|Carbon     $resolved_by
+ * @property null|int        $resolved_by
  * @property null|Carbon     $first_replied_at
  * @property null|Carbon     $first_replied_by
  * @property null|Carbon     $last_replied_at
@@ -81,6 +81,8 @@ use Illuminate\Support\Carbon;
  * @property User            $creator
  * @property Community       $community
  * @property null|User       $lastReplier
+ * @property null|User       $firstReplier
+ * @property null|User       $deleteByUser
  * @property BaseModel       $entity
  *
  * @method static Builder search(?string $searchKey, bool $inClient = false)
@@ -218,6 +220,16 @@ class Topic extends BaseModel implements HasCoreMedia
         return $this->belongsTo(User::class, 'last_replied_by');
     }
 
+    public function firstReplier(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'first_replied_by');
+    }
+
+    public function deleteByUser(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'deleted_by');
+    }
+
     public function resolver(): BelongsTo
     {
         return $this->belongsTo(User::class, 'resolved_by');
@@ -253,7 +265,7 @@ class Topic extends BaseModel implements HasCoreMedia
     protected function content(): Attribute
     {
         return Attribute::make(
-            get: fn(string $value) => html_anti_xss($value),
+            set: fn($value) => html_anti_xss($value),
         );
     }
 

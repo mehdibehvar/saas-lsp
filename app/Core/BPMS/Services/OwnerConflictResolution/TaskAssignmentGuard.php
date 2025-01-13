@@ -23,10 +23,10 @@ use App\Core\BPMS\Services\OwnerFinder\MainOwnerFinder;
 use App\Core\BPMS\Services\OwnerFinder\OwnerFinderResponse;
 use App\Core\BPMS\Utilities\DedicatedOwner;
 use App\Core\BPMS\Utilities\UserIdentifier;
-use App\Services\EntitiesMapService;
 use App\Core\User\Entities\User;
 use App\Core\User\Repositories\UserRepository;
 use App\Models\Contracts\BaseModelContract;
+use App\Services\EntitiesMapService;
 use Illuminate\Support\Facades\Auth;
 
 class TaskAssignmentGuard

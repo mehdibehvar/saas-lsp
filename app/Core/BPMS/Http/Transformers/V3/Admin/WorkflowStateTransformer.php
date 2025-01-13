@@ -19,7 +19,7 @@ namespace App\Core\BPMS\Http\Transformers\V3\Admin;
 
 use App\Core\AutoAction\Http\Transformers\V3\Admin\AutoActionTransformer;
 use App\Core\BPMS\Entities\WorkflowState;
-use App\Core\Notify\Http\Transformers\V3\Admin\EventNotificationTransformer;
+use App\Core\Notify\Http\Transformers\V3\Admin\EventNotifyConfigTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
@@ -31,7 +31,7 @@ class WorkflowStateTransformer extends BaseTransformer
         'tasks',
         'variables',
         'autoActions',
-        'eventNotifications',
+        'eventNotifyConfigs',
     ];
 
     /** You can un-comment fields that want never present:
@@ -73,14 +73,14 @@ class WorkflowStateTransformer extends BaseTransformer
         return $this->collection($autoActions, new AutoActionTransformer($this->request), 'autoActions');
     }
 
-    public function includeEventNotifications(WorkflowState $workflowState): Collection
+    public function includeEventNotifyConfigs(WorkflowState $workflowState): Collection
     {
-        $eventNotifications = $workflowState->eventNotifications;
+        $eventNotifyConfigs = $workflowState->eventNotifyConfigs;
 
         return $this->collection(
-            $eventNotifications,
-            new EventNotificationTransformer($this->request),
-            'eventNotifications'
+            $eventNotifyConfigs,
+            new EventNotifyConfigTransformer($this->request),
+            'eventNotifyConfigs'
         );
     }
 }

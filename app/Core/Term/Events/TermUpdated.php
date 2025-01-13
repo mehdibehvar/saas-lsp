@@ -23,9 +23,4 @@ class TermUpdated extends BaseBusinessEvent
     {
         return 'term';
     }
-
-    public static function conditions(): array
-    {
-        return [];
-    }
 }

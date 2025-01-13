@@ -10,13 +10,14 @@ use App\Core\User\Entities\User;
 
 class ChangedTaskWorkflowState extends BaseBusinessEvent
 {
+    use TaskAvailableUsers;
+
     public function __construct(
         public Task $task,
         public Workflow $workflow,
         public WorkflowState $state,
         public ?User $user
-    )
-    {
+    ) {
     }
 
     public static function toPersian(): string

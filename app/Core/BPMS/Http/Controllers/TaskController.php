@@ -17,10 +17,10 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Http\Controllers;
 
+use App\Core\BPMS\Entities\Source;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\TaskPriority;
-use App\Core\BPMS\Events\ManuallyCreatedTask;
 use App\Core\BPMS\Events\TaskUpdated;
 use App\Core\BPMS\Exceptions\DuplicateTaskException;
 use App\Core\BPMS\Exceptions\InvalidOwnerException;
@@ -46,10 +46,17 @@ class TaskController
     {
         $currentUser  = Auth::user();
         $taskPriority = TaskPriority::cases();
+        $sources = Source::query()->where('is_manually', '=', true)->get();
         $user         = User::query()->find($request->get('user'));
         $html         = WebResponse::viewRender(
             'modules.bpms.components._task-form',
-            compact('workflow', 'user', 'currentUser', 'taskPriority')
+            compact(
+                'workflow',
+                'user',
+                'currentUser',
+                'taskPriority',
+                'sources'
+            )
         );
 
         return JsonResponse::success(
@@ -96,11 +103,7 @@ class TaskController
     ) {
         /** @var User $currentUser */
         $currentUser = Auth::user();
-        $description = trans('bpms::followup-messages.created_task_manually', [
-            'date'    => nice_date(now()),
-            'creator' => $currentUser->full_name,
-        ]);
-        $taskData = TaskMapper::requestMap($workflow, $request, $description, $currentUser);
+        $taskData = TaskMapper::requestMap($workflow, $request, $currentUser);
 
         try {
             $guardResponse = $taskAssignmentGuard->validate($taskData);
@@ -114,7 +117,16 @@ class TaskController
         }
 
         try {
-            $task = $createTask->execute($taskData);
+            $task = $createTask->execute(
+                $taskData,
+                trans(
+                    'bpms::followup-messages.created_task_manually',
+                    [
+                        'creator' => $currentUser->full_name,
+                        'source' => $taskData->sourceTitle ?? ''
+                    ]
+                )
+            );
         } catch (DuplicateTaskException $exception) {
             $duplicatedTask = $exception->duplicatedTask;
             $htmlMessage    = WebResponse::viewRender(
@@ -123,10 +135,13 @@ class TaskController
             );
 
             return JsonResponse::unprocessableEntity($htmlMessage);
-        }
+        } catch (\Throwable $exception) {
+            Log::error($exception->getMessage(), compact('exception'));
 
-        $followupDescription = html_anti_xss($request->get('description', ''));
-        event(new ManuallyCreatedTask($task, $currentUser, $followupDescription));
+            return JsonResponse::error(
+                'در فرآیند ذخیره سازی تسک مشکلی رخ داده است، لطفا مجددا تلاش کنید'
+            );
+        }
 
         return JsonResponse::success(
             trans('bpms::success-messages.task_stored')
@@ -144,7 +159,6 @@ class TaskController
         $taskData     = TaskMapper::requestMap(
             workflow: $workflow,
             request: $request,
-            description: $request->get('description', $task->description),
             creator: $currentUser
         );
         $taskData->payload = $task->payload;

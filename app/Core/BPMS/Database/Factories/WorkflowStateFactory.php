@@ -45,6 +45,15 @@ class WorkflowStateFactory extends Factory
         ];
     }
 
+    public function withFailedPosition(): Factory
+    {
+        return $this->state(
+            fn (array $attributes) => [
+                'position' => StatePosition::FinalFailed,
+            ]
+        );
+    }
+
     public function withMiddleStatePosition(): Factory
     {
         return $this->state(

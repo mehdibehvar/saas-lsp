@@ -1,9 +1,6 @@
 <div class="in-play-display-form card-enrollment p-2 secondary">
-    <video controls class="border-radius-base" preload="auto" data-setup='{}' data-start-time="{{ $question->payload['inplay_second'] ?? 0 }}">
+    <video controls class="border-radius-base" preload="auto"  data-start-time="{{ $question->payload['inplay_second'] ?? 0 }}">
         <source src="{{ $media['url'] ?? '' }}" type="video/mp4"/>
-        <p class="vjs-no-js">
-            جاوا‌اسکریپت غیرفعال می‌باشد
-        </p>
     </video>
     <div class="footer px-2 pb-2">
         <label>

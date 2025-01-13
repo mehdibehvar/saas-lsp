@@ -2,8 +2,13 @@
 
 namespace App\Core\Platform\Event\Entities;
 
+use App\Core\General\Contracts\Events\BusinessEvent;
+use App\Core\Platform\Event\Database\Factories\EventFactory;
 use App\Models\BaseModel;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\QueryException;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Cache;
 
 /**
  * @property-read  int $id
@@ -19,6 +24,8 @@ use Illuminate\Support\Carbon;
  */
 class Event extends BaseModel
 {
+    use HasFactory;
+
     protected $table = 'core_events';
 
     protected $guarded = ['id'];
@@ -26,4 +33,9 @@ class Event extends BaseModel
     protected $casts = [
         'payload' => 'array',
     ];
+
+    public static function newFactory(): EventFactory
+    {
+        return EventFactory::new();
+    }
 }

@@ -23,7 +23,7 @@ class ByteConverter
 {
     public static function toReadable(float|int $bytes, int $decimals = 2): Byte
     {
-        list($value, $unit) = self::calculator($bytes, $decimals);
+        [$value, $unit] = self::calculator($bytes, $decimals);
 
         return new Byte($unit, $value);
     }

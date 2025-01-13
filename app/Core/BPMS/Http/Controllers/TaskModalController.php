@@ -21,6 +21,7 @@ use App\Core\Access\Enums\RoleLevel;
 use App\Core\BPMS\Criteria\RelatedTaskCriteria;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Enums\FollowupChannel;
+use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\SuccessProbability;
 use App\Core\BPMS\Enums\TaskPriority;
@@ -30,6 +31,7 @@ use App\Core\BPMS\Services\FollowupManager\FollowupManager;
 use App\Core\BPMS\Services\FollowupManager\FollowupManagerTransformer;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Notify\Utilities\NotificationVariables;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 
@@ -76,8 +78,24 @@ class TaskModalController
 
         $userTasks = $this->taskRepository
             ->pushCriteria(new RelatedTaskCriteria($task->user_id, $task->mobile, $task->email))
-            ->withCount(['followups'])
-            ->with(['user', 'user.media', 'owner', 'owner.media', 'entity', 'state', 'workflow'])
+            ->withCount(
+                [
+                    'followups' => fn($query) => $query->where('type', '=', FollowupType::Followup),
+                    'followups as requests_count' => fn($query) => $query->where('type', '=', FollowupType::Request),
+                ]
+            )
+            ->with(
+                [
+                    'user',
+                    'user.media',
+                    'owner',
+                    'owner.media',
+                    'entity',
+                    'state',
+                    'workflow',
+                    'source',
+                ]
+            )
             ->has('workflow')
             ->whereNot('id', $task->id)
             ->orderBy('next_followup_date')
@@ -94,6 +112,7 @@ class TaskModalController
         $taskInfo       = TaskFormTransformer::make($request, $task);
 
         $userHaveMinAccessSupervisor = has_min_access(RoleLevel::Supervisor, 'bpms');
+        $customVariableKeys = array_keys(NotificationVariables::getAll());
         $html                        = WebResponse::viewRender(
             'modules.bpms.followup-modal._index',
             compact(
@@ -109,6 +128,7 @@ class TaskModalController
                 'taskInfo',
                 'followupManager',
                 'nextTask',
+                'customVariableKeys',
             )
         );
         $mobile = $task->mobile;

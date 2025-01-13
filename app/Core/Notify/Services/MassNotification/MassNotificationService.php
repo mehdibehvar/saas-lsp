@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -18,17 +18,15 @@ declare(strict_types=1);
 namespace App\Core\Notify\Services\MassNotification;
 
 use App\Core\Notify\DTOs\MassNotificationData;
-use App\Core\Notify\DTOs\NotificationContent;
+use App\Core\Notify\DTOs\NotifyContent;
 use App\Core\Notify\DTOs\NotificationData;
 use App\Core\Notify\DTOs\NotificationRecipientDto;
 use App\Core\Notify\Entities\MassNotification as MassNotificationModel;
-use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Notify\Enums\NotificationType;
 use App\Core\Notify\Enums\TimingType;
 use App\Core\Notify\Repositories\MassNotificationRepository;
 use App\Core\Notify\Services\MassNotification\Exceptions\MassException;
 use App\Core\Notify\Services\Notification\NotificationCreator;
-use App\Core\Notify\Utilities\NotificationChannelChecker;
 use Illuminate\Support\Facades\Auth;
 
 /**
@@ -38,7 +36,7 @@ class MassNotificationService
 {
     public function __construct(
         private readonly MassNotificationData $massData,
-        private readonly NotificationContent $content,
+        private readonly NotifyContent        $content,
     ) {
     }
 
@@ -54,21 +52,25 @@ class MassNotificationService
         );
         $userInfo = $userFinder->getRecipientsInfo();
 
-        if (\count($userInfo) === 0) {
+        if (0 === \count($userInfo)) {
             throw MassException::noRecipientFound();
         }
-        $channels = $this->content->getChannels();
-        $recipients = $this->getRecipients($userInfo, $channels);
 
-        $notificationData = (new NotificationData($this->content, $recipients, NotificationType::Mass))
-            ->setTiming($this->massData->getTiming());
+        $notificationData = new NotificationData(
+            $this->content,
+            $this->getRecipients($userInfo),
+            NotificationType::Mass
+        );
+        $notificationData->setTiming($this->massData->getTiming());
 
         if ($massNotification->exists) {
             $notification = $massNotification->notification;
         }
 
+        $notificationData->getContent()->setNotificationId($notification->id ?? null);
         $notificationModel = resolve(NotificationCreator::class)
-            ->handle($notificationData, $notification ?? null);
+            ->handle($notificationData)
+        ;
 
         return $this->store($notificationModel, $massNotification);
     }
@@ -76,16 +78,16 @@ class MassNotificationService
     protected function store($notificationModel, MassNotificationModel $massNotification): MassNotificationModel
     {
         $massRepo = resolve(MassNotificationRepository::class);
-        $bundle = $this->massData->getTiming()?->getBundle();
-        $data = [
-            'creator_id' => $massNotification->creator_id ?? Auth::id(),
-            'notification_id' => $notificationModel->id,
-            'send_to' => $this->massData->getSendTo()->toArray(),
-            'reject_for' => $this->massData->getRejectFor()?->toArray(),
-            'type' => $this->massData->getTiming()->getType() ?? TimingType::Now,
-            'send_group_count' => $bundle->getSize() ?? 100,
-            'send_group_delay' => $bundle->getDelay() ?? 0,
-            'start_at' => $this->massData->getTiming()->getSendAt() ?? now(),
+        $bundle   = $this->massData->getTiming()?->getBundle();
+        $data     = [
+            'creator_id'       => $massNotification->creator_id ?? Auth::id(),
+            'notification_id'  => $notificationModel->id,
+            'send_to'          => $this->massData->getSendTo()->toArray(),
+            'reject_for'       => $this->massData->getRejectFor()?->toArray(),
+            'type'             => $this->massData->getTiming()->getType()       ?? TimingType::Now,
+            'send_group_count' => $bundle->getSize()                ?? 100,
+            'send_group_delay' => $bundle->getDelay()               ?? 0,
+            'start_at'         => $this->massData->getTiming()->getSendAt() ?? now(),
         ];
 
         if ($massNotification->exists) {
@@ -95,39 +97,13 @@ class MassNotificationService
         return $massRepo->create($data);
     }
 
-    private function getRecipients(array $userInfo, array $channels): array
+    private function getRecipients(array $userInfo): array
     {
         $recipients = [];
         foreach ($userInfo as $data) {
-            $inputs = $this->getInputs($data, $channels);
-
-            if (!empty($inputs)) {
-                $inputs['user_id'] = $data['id'] ?? null;
-                $inputs['username'] = $data['username'] ?? null;
-                $inputs['full_name'] = $data['full_name'] ?? null;
-                $recipients[] = new NotificationRecipientDto($this->content, $inputs);
-            }
+            $recipients[] = new NotificationRecipientDto($this->content, $data);
         }
 
         return $recipients;
-    }
-
-    private function getInputs(array $recipientData, array $channels): array
-    {
-        $inputs = [];
-        if (NotificationChannelChecker::canEmailBeSent($recipientData, $channels)) {
-            $inputs[NotificationChannel::EMAIL->value] = $recipientData['email'];
-        }
-        if (NotificationChannelChecker::canSmsBeSent($recipientData, $channels)) {
-            $inputs[NotificationChannel::SMS->value] = $recipientData['mobile'];
-        }
-        if (NotificationChannelChecker::canTelegramMessageBeSent($recipientData, $channels)) {
-            $inputs[NotificationChannel::TELEGRAM->value] = $recipientData['telegram_chat_id'];
-        }
-        if (NotificationChannelChecker::canInAppNotificationBeSent($recipientData, $channels)) {
-            $inputs[NotificationChannel::INAPP->value] = true;
-        }
-
-        return $inputs;
     }
 }

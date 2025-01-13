@@ -24,6 +24,7 @@ use App\Modules\CMS\Entities\Post;
 class PostUpdated extends BaseBusinessEvent
 {
     use PostCustomVariables;
+    use PostAvailableUsers;
 
     public function __construct(
         public Post $post,
@@ -39,10 +40,5 @@ class PostUpdated extends BaseBusinessEvent
     public static function entityVarName(): string
     {
         return 'post';
-    }
-
-    public static function conditions(): array
-    {
-        return [];
     }
 }

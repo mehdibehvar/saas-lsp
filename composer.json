@@ -78,6 +78,7 @@
         "mockery/mockery": "^1.4.4",
         "nunomaduro/collision": "^6.1",
         "phpmetrics/phpmetrics": "^2.8",
+        "phpoffice/phpspreadsheet": "^1.29",
         "phpunit/php-code-coverage": "^9.2",
         "phpunit/phpunit": "^9.5.10",
         "spatie/laravel-ignition": "^1.0"

@@ -26,8 +26,6 @@ use Illuminate\Support\Carbon;
  * @property int                                  $id
  * @property string                               $title
  * @property string                               $description
- * @property Carbon                               $created_at
- * @property Carbon                               $updated_at
  * @property Carbon                               $deleted_at
  * @property \Illuminate\Support\Collection<Task> $tasks
  */
@@ -38,6 +36,8 @@ class Source extends BaseModel
     protected $table = 'bpms_task_sources';
 
     protected $guarded = ['id'];
+
+    public $timestamps = false;
 
     public function tasks(): HasMany
     {

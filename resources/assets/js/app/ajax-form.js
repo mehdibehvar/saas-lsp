@@ -41,7 +41,11 @@ class AjaxForm {
         headers: headers,
       });
 
-      if ((response.status && (response.status === true || response.status === 200)) || response?.data?.success === true) {
+      if (
+        (response.status &&
+          (response.status === true || response.status === 200)) ||
+        response?.data?.success === true
+      ) {
         this.onSuccessHandler(response);
         submitBtn.removeClass('spinner-left');
       } else {
@@ -60,7 +64,6 @@ class AjaxForm {
   onError(callback) {
     this.onErrorHandler = callback;
   }
-
 }
 
 $(function () {
@@ -78,8 +81,8 @@ $(function () {
         $(form.data('target')).css('opacity', 0.4);
       }
       if (checkVThree(form.attr('action'))) {
-        handleSubmitForm(form)
-      }else{
+        handleSubmitForm(form);
+      } else {
         let ajaxForm = new AjaxForm(form);
         Utils.handleAjaxForm(ajaxForm);
       }
@@ -89,14 +92,5 @@ $(function () {
   $(document).on('change', '[data-jsc=ajax-form-onChange]', function (e) {
     e.preventDefault();
     $(this).trigger('submit');
-  });
-  const onchangeFormCheckBox = $('[data-jsc=ajax-form-onChange]').find(
-    'input[type="checkbox"]',
-  );
-  onchangeFormCheckBox.on('change', function () {
-    const hiddenInputVal = this.checked == true ? 1 : 0;
-    $(this)
-      .prev('input[type="hidden"]:not([name="_token"]')
-      .val(hiddenInputVal);
   });
 });

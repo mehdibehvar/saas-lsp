@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\SalesFlow\Cart\Entities;
 
+use App\Core\Comment\Entities\Comment;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use App\Modules\SalesFlow\Cart\Database\Factories\CartFactory;
@@ -29,6 +30,7 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 
@@ -48,6 +50,8 @@ use Illuminate\Support\Carbon;
  * @property bool             $is_installment
  * @property CartSourceDevice $source_device
  * @property Carbon           $expires_at
+ * @property int              $checked_by
+ * @property Carbon           $checked_at
  * @property Carbon           $created_at
  * @property Carbon           $updated_at
  *
@@ -127,6 +131,16 @@ class Cart extends BaseModel
     public function payments(): HasMany
     {
         return $this->hasMany(Payment::class, 'cart_id');
+    }
+
+    public function comment(): MorphOne
+    {
+        return $this->morphOne(Comment::class, 'entity');
+    }
+
+    public function checkedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'checked_by');
     }
 
     protected static function newFactory(): CartFactory

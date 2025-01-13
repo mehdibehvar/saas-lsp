@@ -21,16 +21,4 @@ class SurveyCompleted extends BaseBusinessEvent
     {
         return 'survey';
     }
-
-    public static function conditions(): array
-    {
-        return [
-
-        ];
-    }
-
-    public static function customVariables(): array
-    {
-        return [];
-    }
 }

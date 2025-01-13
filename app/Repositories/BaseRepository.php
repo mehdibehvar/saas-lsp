@@ -23,11 +23,13 @@ use Doctrine\DBAL\Query\QueryBuilder as DBALQueryBuilder;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Prettus\Repository\Contracts\CriteriaInterface;
 use Prettus\Repository\Eloquent\BaseRepository as BaseRepo;
 use Prettus\Repository\Exceptions\RepositoryException;
 use Spatie\QueryBuilder\QueryBuilder;
+use function Aws\is_associative;
 
 /**
  * @property Builder $model
@@ -180,6 +182,12 @@ abstract class BaseRepository extends BaseRepo
 
         if (\is_string($relations)) {
             $relations = [$relations];
+        }
+
+        if (Arr::isAssoc($relations)) {
+            $this->model = $this->model->withCount($relations);
+
+            return $this;
         }
 
         foreach ($relations as $relation) {

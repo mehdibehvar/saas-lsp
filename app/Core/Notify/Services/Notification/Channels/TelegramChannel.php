@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -27,6 +27,7 @@ use App\Core\Notify\Services\Notification\Exceptions\MissingIdentifierOnlineTemp
 use App\Core\Notify\Services\Telegram\Exceptions\TelegramSenderException;
 use App\Core\Notify\Services\Telegram\Exceptions\UserDoesNotHasTelegramAccountException;
 use App\Core\Notify\Services\Telegram\Telegram;
+use App\Core\Notify\Utilities\Recipient;
 
 class TelegramChannel implements NotificationChannelInterface, TelegramChannelInterface
 {
@@ -39,10 +40,12 @@ class TelegramChannel implements NotificationChannelInterface, TelegramChannelIn
      * @throws MissingIdentifierOnlineTemplateException|TelegramSenderException|UserDoesNotHasTelegramAccountException
      */
     public function send(
-        NotificationRecipientDto|NotificationRecipient $notification,
-        BaseNotificationTemplate                       $template
+        NotificationRecipient|NotificationRecipientDto $notification,
+        BaseNotificationTemplate $template
     ): bool {
-        $template->setRecipientData($notification->getAllRecipientData());
+        $template->setRecipientData(
+            Recipient::getRecipientData($notification)
+        );
 
         if ($notification instanceof NotificationRecipient) {
             return $this->sendTelegram($notification, $template);
@@ -59,10 +62,10 @@ class TelegramChannel implements NotificationChannelInterface, TelegramChannelIn
      * @throws MissingIdentifierOnlineTemplateException
      */
     public function sendTelegram(
-        NotificationRecipientDto|NotificationRecipient $notification,
-        TelegramTemplateInterface                   $template
+        NotificationRecipient|NotificationRecipientDto $notification,
+        TelegramTemplateInterface $template
     ): bool {
-        if ($notification->telegram_chat_id === null) {
+        if (null === $notification->telegram_chat_id) {
             throw new UserDoesNotHasTelegramAccountException(
                 __('Notification::telegram-webhook-handler.user_has_not_telegram_account')
             );

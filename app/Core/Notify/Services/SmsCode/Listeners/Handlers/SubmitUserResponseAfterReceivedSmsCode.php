@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -18,7 +18,7 @@ declare(strict_types=1);
 namespace App\Core\Notify\Services\SmsCode\Listeners\Handlers;
 
 use App\Core\General\Utilities\TextVariableInjector;
-use App\Core\Notify\DTOs\NotificationContent;
+use App\Core\Notify\DTOs\NotifyContent;
 use App\Core\Notify\DTOs\NotificationRecipientDto;
 use App\Core\Notify\Entities\ReceivedSms;
 use App\Core\Notify\Entities\SmsCodeConfig;
@@ -33,27 +33,16 @@ class SubmitUserResponseAfterReceivedSmsCode implements SmsCodeHandler
 {
     public function __construct(
         private readonly ReceivedSmsRepository $receivedSmsRepo,
-        private readonly NewSmsCodeReceived    $event,
+        private readonly NewSmsCodeReceived $event,
     ) {
     }
 
     public function handle(
         SmsCodeConfig $smsCodeConfig,
-        ReceivedSms   $receivedSms,
-        ?User         $sender,
+        ReceivedSms $receivedSms,
+        ?User $sender,
     ): void {
         if ($this->event->withoutUserResponse) {
-            return;
-        }
-
-        if ($this->receivedSmsRepo->isReceivedSmsDuplicated($receivedSms)) {
-            $this->send(
-                $receivedSms->sender,
-                'Duplicate SMS Code',
-                setting('duplicate_reply_sms_code_text'),
-                $sender
-            );
-
             return;
         }
 
@@ -65,15 +54,27 @@ class SubmitUserResponseAfterReceivedSmsCode implements SmsCodeHandler
         );
     }
 
+    public function getRecipientData(string $mobile, ?User $user): array
+    {
+        $data = compact('mobile');
+        if (null === $user) {
+            return $data;
+        }
+
+        return array_unique(
+            array_merge(
+                $user->toArray(),
+                $data
+            )
+        );
+    }
+
     private function send(
         string $mobile,
         string $title,
         string $text,
-        ?User  $user
+        ?User $user
     ): void {
-        $inputs = [
-            NotificationChannel::SMS->value => $mobile,
-        ];
         $variables = [
             '#user.full_name#' => static fn (User $user) => $user->full_name,
         ];
@@ -86,9 +87,11 @@ class SubmitUserResponseAfterReceivedSmsCode implements SmsCodeHandler
         $channels = [
             NotificationChannel::SMS->value,
         ];
-        $content = (new NotificationContent($channels, $title))
-            ->setSmsContent($text);
-        $notifyData = (new NotificationRecipientDto($content, $inputs));
+        $content = (new NotifyContent($channels, $title))
+            ->setSmsContent($text)
+        ;
+        $recipientData = $this->getRecipientData($mobile, $user);
+        $notifyData    = new NotificationRecipientDto($content, $recipientData);
         AnonymousNotification::send($notifyData);
     }
 }

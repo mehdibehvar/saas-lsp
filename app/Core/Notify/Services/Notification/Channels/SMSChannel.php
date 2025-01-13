@@ -26,6 +26,7 @@ use App\Core\Notify\Services\Notification\Contracts\Channels\NotificationChannel
 use App\Core\Notify\Services\Notification\Contracts\Channels\SMSChannelInterface;
 use App\Core\Notify\Services\Notification\Contracts\SMSTemplateInterface;
 use App\Core\Notify\Services\SmsServiceProvider\SmsServiceProvider;
+use App\Core\Notify\Utilities\Recipient;
 
 class SMSChannel implements NotificationChannelInterface, SMSChannelInterface
 {
@@ -40,7 +41,9 @@ class SMSChannel implements NotificationChannelInterface, SMSChannelInterface
         NotificationRecipient|NotificationRecipientDto $notification,
         BaseNotificationTemplate $template
     ): bool {
-        $template->setRecipientData($notification->getAllRecipientData());
+        $template->setRecipientData(
+            Recipient::getRecipientData($notification)
+        );
 
         return $this->sendSMS($notification, $template);
     }

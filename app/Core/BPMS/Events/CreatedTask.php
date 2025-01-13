@@ -10,13 +10,17 @@ use App\Core\User\Entities\User;
 
 class CreatedTask extends BaseBusinessEvent implements BroadcastEvent
 {
-    public function __construct(public Task $task, public ?User $user = null)
-    {
+    use TaskAvailableUsers;
+
+    public function __construct(
+        public Task  $task,
+        public ?User $user = null
+    ) {
     }
 
     public static function toPersian(): string
     {
-        return 'ایجاد تسک CRM جدید';
+        return 'ایجاد تسک جدید';
     }
 
     public static function entityVarName(): string

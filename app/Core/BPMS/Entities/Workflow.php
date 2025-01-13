@@ -61,7 +61,6 @@ use Illuminate\Support\Carbon;
  * Relations
  * @property User                         $creator
  * @property User                         $manager
- * @property User                         $distribution_manager
  * @property Collection<WorkflowState>    $states
  * @property Collection<WorkflowVariable> $variables
  * @property Collection<Task>             $tasks

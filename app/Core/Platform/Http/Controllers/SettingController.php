@@ -26,39 +26,23 @@ use App\Core\Platform\Repositories\PlatformRepository;
 use App\Core\Platform\Repositories\SettingRepository;
 use App\Core\Platform\Services\StoreSettingService;
 use App\Core\Platform\Services\TabService;
-use App\Core\Platform\Transformers\SettingTransformer;
+use App\Core\Platform\Transformers\CustomSettingTransformer;
 use App\Core\Platform\Validators\CreateSettingValidator;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Artisan;
-use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\Response;
 
 class SettingController extends Controller
 {
-    public PlatformRepository $platformRepository;
-
-    public SettingRepository $settingRepository;
-
-    public SettingTransformer $settingTransformer;
-
-    public TabService $tabService;
-    protected StoreSettingService $storeSettingService;
-
     public function __construct(
-        PlatformRepository $platformRepository,
-        SettingRepository $settingRepository,
-        SettingTransformer $settingTransformer,
-        TabService $tabService,
-        StoreSettingService $storeSettingService
+        private readonly PlatformRepository $platformRepository,
+        private readonly SettingRepository $settingRepository,
+        private readonly CustomSettingTransformer $settingTransformer,
+        private readonly TabService $tabService,
+        private readonly StoreSettingService $storeSettingService,
     ) {
-        $this->platformRepository = $platformRepository;
-        $this->settingRepository  = $settingRepository;
-        $this->settingTransformer = $settingTransformer;
-        $this->tabService         = $tabService;
-        $this->storeSettingService = $storeSettingService;
     }
 
     public function moduleSettings(string $module): View
@@ -101,7 +85,10 @@ class SettingController extends Controller
         $settings     = json_encode(Setting::all());
         $settingTypes = SettingType::cases();
 
-        return WebResponse::view('modules.core.platform.setting.manage', compact('modules', 'settings', 'settingTypes'));
+        return WebResponse::view(
+            'modules.core.platform.setting.manage',
+            compact('modules', 'settings', 'settingTypes')
+        );
     }
 
     public function store(Request $request)

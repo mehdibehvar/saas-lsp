@@ -17,7 +17,12 @@ declare(strict_types = 1);
 
 return [
     'coupon_followup_registered'        => 'کد تخفیف :label برای کاربر ثبت شد.',
-    'created_task_manually'             => 'این تسک در تاریخ :date توسط :creator بصورت دستی ایجاد شد.',
+    'created_task_manually'             => 'درخواست کاربر به صورت دستی از سورس :source توسط :creator ثبت شد.',
+    'created_task_by_importer'          => 'درخواست کاربر با ایمپورت فایل اکسل توسط :creator ثبت شد.',
+    'created_task_by_user'              => 'درخواست کاربر از طریق فرم درون سایت ثبت شد.',
+    'created_task_for_sms_code'         => 'درخواست کاربر با ارسال کد :codeId به شماره :receptor ثبت شد.',
+    'created_task_for_abandoned_cart'   => 'برای سبد رها شده کاربر، درخواست پیگیری توسط سیستم ثبت شد.',
+    'automatic_created_task'            => 'درخواست ایجاد تسک بصورت خودکار ثبت شد.',
     'task_description'                  => 'این تسک در تاریخ :date توسط :creator بصورت دستی ایجاد شد.',
     'task_changes_followup_description' => 'این تسک توسط :editor در تاریخ :date بروزرسانی شد.',
     'duplicated_task'                   => ':user در فرم :form مجددا برای این تسک با اطلاعات زیر درخواست داده است.',

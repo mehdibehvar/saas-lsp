@@ -75,7 +75,7 @@ enum ProductItemType: int
             self::Chapter => 'سرفصل',
             self::Video => 'ویدیو',
             self::Podcast => 'صوت',
-            self::Text => 'متن',
+            self::Text => 'متنی/ترکیبی',
             self::Quiz => 'آزمون',
             self::Webinar => 'وبینار',
             self::Kata => 'تمرین',

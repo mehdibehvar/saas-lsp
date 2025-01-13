@@ -15,50 +15,54 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-use App\Core\Notify\Entities\EventNotification;
+use App\Core\Notify\Entities\EventNotifyConfig;
 use App\Core\Notify\Entities\MassNotification;
 use App\Core\Notify\Entities\SmsCodeConfig;
-use App\Core\Notify\Http\Controllers\EventNotificationController;
+use App\Core\Notify\Http\Controllers\EventNotifyConfigController;
 use App\Core\Notify\Http\Controllers\MassNotificationController;
 use App\Core\Notify\Http\Controllers\SmsCodeController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('core/event-notifications')
-    ->name('core.eventNotification.')
+Route::prefix('core/event-notify-config')
+    ->name('core.eventNotifyConfig.')
     ->group(static function (): void {
-        Route::get('list', [EventNotificationController::class, 'list'])
-            ->can('viewAny', EventNotification::class)
+        Route::get('list', [EventNotifyConfigController::class, 'list'])
+            ->can('viewAny', EventNotifyConfig::class)
             ->name('list')
         ;
 
-        Route::get('add', [EventNotificationController::class, 'add'])
-            ->can('create', EventNotification::class)
-            ->name('add')
-        ;
-
-        Route::post('add', [EventNotificationController::class, 'createOrUpdate'])
-            ->can('create', EventNotification::class)
-            ->name('store')
-        ;
-
-        Route::post('update-form', [EventNotificationController::class, 'updateForm'])
-            ->can('create', EventNotification::class)
+        Route::post('update-form', [EventNotifyConfigController::class, 'updateForm'])
+            ->can('create', EventNotifyConfig::class)
             ->name('updateForm')
         ;
 
-        Route::get('{eventNotification}/edit', [EventNotificationController::class, 'edit'])
-            ->can('update', 'eventNotification')
+        Route::get('add', [EventNotifyConfigController::class, 'add'])
+            ->can('create', EventNotifyConfig::class)
+            ->name('add')
+        ;
+
+        Route::post('add', [EventNotifyConfigController::class, 'create'])
+            ->can('create', EventNotifyConfig::class)
+            ->name('store')
+        ;
+
+        Route::get('{eventNotifyConfig}/edit', [EventNotifyConfigController::class, 'edit'])
+            ->can('update', 'eventNotifyConfig')
             ->name('edit')
         ;
 
-        Route::post('{eventNotification}/edit', [EventNotificationController::class, 'createOrUpdate'])
-            ->can('update', 'eventNotification')
+        Route::post('{eventNotifyConfig}/edit', [EventNotifyConfigController::class, 'update'])
+            ->can('update', 'eventNotifyConfig')
             ->name('update')
         ;
 
-        Route::post('{eventNotification}/delete', [EventNotificationController::class, 'delete'])
-            ->can('delete', 'eventNotification')
+        Route::post('{eventNotifyConfig}/delete', [EventNotifyConfigController::class, 'delete'])
+            ->can('delete', 'eventNotifyConfig')
             ->name('delete')
+        ;
+
+        Route::post('bulk-store', [EventNotifyConfigController::class, 'bulkStore'])
+            ->name('bulkStore')
         ;
     })
 ;
@@ -93,9 +97,9 @@ Route::prefix('core/mass-notifications')
         Route::get('get-for-select/entities', [MassNotificationController::class, 'getForSelect'])
             ->name('getForSelect')
         ;
-    });
+    })
+;
 
 Route::get('core/marketing/sms-codes', [SmsCodeController::class, 'screen'])
     ->can('screen', SmsCodeConfig::class)
-    ->name('core.notify.sms-code-config')
-;
+    ->name('core.notify.sms-code-config');

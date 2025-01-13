@@ -96,7 +96,7 @@ export const crmTasknitializeHandlers = () => {
 
   $(document).on('click', SELECTOR_TASK_ITEM, function () {
     const target = $(this).data('target');
-    $(target).addClass('show').show();    
+    $(target).addClass('show').show();
   });
 
   $(document).on('click', SELECTOR_COUPON_FORM, function (e) {
@@ -117,14 +117,20 @@ export const crmTasknitializeHandlers = () => {
 
   $(document).on('click', SELECTOR_TABS_MODAL, function (e) {
     e.preventDefault();
-    const parent = $(this).closest('[data-jsc=tabs-modal]');
+    const _this = $(this);
+    const parent = _this.closest('[data-jsc=tabs-modal]');
     parent.find('.board-tabs-vertical .item').removeClass('active');
-    $(this).addClass('active');
+    _this.addClass('active');
     parent.find('.tab-contents > .tab-content').removeClass('active');
+
+    let tabContentIndex = _this.index() - 1;
+    if (_this.is('i')) {
+        tabContentIndex = tabContentIndex + (_this.parent().index());
+    }
     parent
-      .find('.tab-contents > .tab-content:eq(' + ($(this).index() - 1) + ')')
+      .find('.tab-contents > .tab-content:eq(' + tabContentIndex + ')')
       .addClass('active');
-    if ($(this).attr('id') === 'proforma-invoice-tab') {
+    if (_this.attr('id') === 'proforma-invoice-tab') {
       mountApp(currentTaskMobile);
     }
   });
@@ -244,7 +250,7 @@ export const crmTasknitializeHandlers = () => {
       'crm_scope_filter=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
     window.location.href = this.href;
   });
-  $('#task-details').on('click', function (e) {
+  $('#task-details').on('mousedown', function (e) {
     if (e.target.id === 'task-details') {
       unmountApp();
     }
@@ -263,13 +269,10 @@ const afterLoadTaskModal = (data) => {
   $('form.coupon-form.new input[name=label]').each(function (index, elm) {
     $(elm).val(generateCouponCode($(elm).data('name')));
   });
-  
-  $('.open-task').find('.task-item').on('click', function (e) {
-    unmountApp();
-  });
 };
 
 const taskModalLoading = (data) => {
+  unmountApp();
   const tag = data.tag,
     target = $(tag.data('target'));
 

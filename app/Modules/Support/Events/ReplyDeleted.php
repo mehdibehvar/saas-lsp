@@ -2,11 +2,15 @@
 
 namespace App\Modules\Support\Events;
 
+use App\Core\General\Contracts\Events\AsAntiAction;
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
+use App\Core\General\Services\BusinessEvent\AntiAction;
+use App\Core\General\Services\BusinessEvent\TargetUserItem;
+use App\Core\General\Services\BusinessEvent\TargetUsers;
 use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Reply;
 
-class ReplyDeleted extends BaseBusinessEvent
+final class ReplyDeleted extends BaseBusinessEvent implements AsAntiAction
 {
     public function __construct(public Reply $reply, public User $user)
     {
@@ -22,11 +26,26 @@ class ReplyDeleted extends BaseBusinessEvent
         return 'reply';
     }
 
-    public static function conditions(): array
+    public static function targetUsers(): TargetUsers
     {
-        return [
-            'antiAction' => ReplyCreated::class,
-            'label' => 'در صورت حذف پاسخ تاپیک واحدهای اختصاص داده شده مرتبط حذف خواهند شد.',
-        ];
+        return parent::targetUsers()
+            ->put(
+                'support_replies.replier_id',
+                new TargetUserItem(
+                    label: 'ایجاد کننده رپلای',
+                    callback: static function (self $event) {
+                        return $event->reply->replier;
+                    },
+                )
+            )
+        ;
+    }
+
+    public static function getAntiAction(): AntiAction
+    {
+        return new AntiAction(
+            label: 'در صورت حذف پاسخ تاپیک واحدهای اختصاص داده شده مرتبط حذف خواهند شد.',
+            event: ReplyCreated::class
+        );
     }
 }

@@ -48,14 +48,13 @@ class WorkflowFormController
         CreateTask $createTask,
         TaskDispatcher $taskDispatcher
     ) {
-        $taskData = TaskMapper::requestMap(
-            $workflow,
-            $request,
-            html_anti_xss($request->get('description', ''))
-        );
+        $taskData = TaskMapper::requestMap($workflow, $request);
 
         try {
-            $task = $createTask->execute($taskData);
+            $task = $createTask->execute(
+                $taskData,
+                trans('bpms::followup-messages.created_task_by_user')
+            );
         } catch (DuplicateTaskException $exception) {
             return JsonResponse::unprocessableEntity(
                 trans('bpms::error-messages.task_data_duplicated')

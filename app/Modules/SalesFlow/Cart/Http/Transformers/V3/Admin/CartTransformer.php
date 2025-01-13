@@ -17,10 +17,12 @@ declare(strict_types=1);
 
 namespace App\Modules\SalesFlow\Cart\Http\Transformers\V3\Admin;
 
+use App\Core\Comment\Http\Transformers\V3\Admin\CommentTransformer;
 use App\Core\User\Http\Transformers\V3\Admin\UserTransformer;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Payment\Http\Transformers\V3\Admin\PaymentTransformer;
 use App\Transformers\BaseTransformer;
+use App\Transformers\DateTimeTransformer;
 use App\Transformers\PriceTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
@@ -33,11 +35,14 @@ class CartTransformer extends BaseTransformer
         'coupon',
         'items',
         'payments',
+        'comment',
+        'checkedBy',
     ];
 
     protected array $fieldsTransformer = [
         'final_price' => PriceTransformer::class,
         'total_price' => PriceTransformer::class,
+        'checked_at'  => DateTimeTransformer::class,
     ];
 
     public function includeUser(Cart $cart): Item
@@ -73,5 +78,19 @@ class CartTransformer extends BaseTransformer
         $payments = $cart->payments;
 
         return $this->collection($payments, new PaymentTransformer($this->request), 'payments');
+    }
+
+    public function includeComment(Cart $cart): Item
+    {
+        $comment = $cart->comment;
+
+        return $this->item($comment, new CommentTransformer($this->request), 'comment');
+    }
+
+    public function includeCheckedBy(Cart $cart): Item
+    {
+        $checkedBy = $cart->checkedBy;
+
+        return $this->item($checkedBy, new UserTransformer($this->request), 'checkedBy');
     }
 }

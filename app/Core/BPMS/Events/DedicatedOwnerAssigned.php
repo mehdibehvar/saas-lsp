@@ -24,7 +24,7 @@ use App\Models\Contracts\BaseModelContract;
 class DedicatedOwnerAssigned extends BaseBusinessEvent
 {
     public function __construct(
-        public readonly User $actor,
+        public readonly User $user,
         public readonly int $workflowId,
         public readonly BaseModelContract $entity,
         public readonly array $ownerIds,
@@ -38,6 +38,6 @@ class DedicatedOwnerAssigned extends BaseBusinessEvent
 
     public static function entityVarName(): string
     {
-        return 'actor';
+        return 'user';
     }
 }

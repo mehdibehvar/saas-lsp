@@ -17,10 +17,7 @@ declare (strict_types=1);
 
 namespace App\Exceptions;
 
-use App\Core\General\Contracts\Exceptions\ValidateException;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\Media\Exceptions\MediaExceptions;
-use App\Core\Media\Exceptions\MediaSecurityExceptions;
 use App\Helpers\ResponseBuilder;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
@@ -33,6 +30,7 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Http\Response as ResponseAlias;
 use Illuminate\Validation\ValidationException;
 use Sentry\Laravel\Integration;
+use Sentry\State\Scope;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Throwable;
@@ -76,9 +74,19 @@ class Handler extends ExceptionHandler
     {
         $this->reportable(function (Throwable $exception): void {
             if (app()->runningInConsole()) {
+                app('sentry')->configureScope(
+                    function (Scope $scope){
+                        $scope->setTag('execution_mode', 'cli');
+                    }
+                );
                 Integration::captureUnhandledException($exception);
             } else {
                 dispatch(function () use ($exception): void {
+                    app('sentry')->configureScope(
+                        function (Scope $scope){
+                            $scope->setTag('execution_mode', 'http');
+                        }
+                    );
                     Integration::captureUnhandledException($exception);
                 })->afterResponse();
             }
@@ -93,12 +101,9 @@ class Handler extends ExceptionHandler
         $debugInfo = config('app.debug') ? [$e->getMessage(), $e->getTrace()] : [];
 
         return match (true) {
-            $e instanceof LSPInvalidData => $this->handleLSPInvalidDataException($request, $e),
-            $e instanceof ValidateException => $this->handleValidateException($request, $e),
+            $e instanceof BaseException => $e->render($request),
             $e instanceof ValidationException => $this->handleValidationException($request, $e),
             $e instanceof ThrottleRequestsException => $this->handleThrottleException($request, $e),
-            $e instanceof MediaExceptions
-            || $e instanceof MediaSecurityExceptions => $this->handleMediaException($request, $e),
             $e instanceof NotFoundHttpException
             && $request->is('api/*') => $this->handleHttpNotFoundException(),
             $e instanceof ModelNotFoundException
@@ -109,29 +114,13 @@ class Handler extends ExceptionHandler
         };
     }
 
-    protected function handleLSPInvalidDataException(
-        Request $request,
-        LSPInvalidData $exception
-    ): HttpJsonResponse | AnonymousResourceCollection | RedirectResponse {
-        if ($request->ajax() || $request->is('api/*')) {
-            return JsonResponse::unprocessableEntity($exception->getMessage());
+    public function report(Throwable $e)
+    {
+        if ($e instanceof BaseException) {
+            $e->report();
+            return;
         }
-
-        return back()->withErrors($exception->getMessage());
-    }
-
-    protected function handleValidateException(
-        Request $request,
-        ValidateException $exception
-    ): HttpJsonResponse | RedirectResponse {
-        if ($request->ajax() || $request->is('api/*')) {
-            $response = $this->isApiV3($request) ? resolve(ResponseBuilder::class) : new JsonResponse();
-            $response->setStatus($exception->getStatusCode());
-
-            return $response->setError($exception->firstError());
-        }
-
-        return back()->withErrors($exception->getErrors());
+        return parent::report($e);
     }
 
     protected function handleValidationException(
@@ -142,19 +131,6 @@ class Handler extends ExceptionHandler
             $response = $this->isApiV3($request) ? resolve(ResponseBuilder::class) : new JsonResponse();
 
             return $response->unprocessableEntity($exception->getMessage());
-        }
-
-        return back()->withErrors($exception->getMessage());
-    }
-
-    protected function handleMediaException(
-        Request $request,
-        MediaExceptions | MediaSecurityExceptions $exception
-    ): HttpJsonResponse | RedirectResponse {
-
-        if ($request->ajax() || $request->is('api/*')) {
-            $response = resolve(ResponseBuilder::class);
-            return $response->failed($exception->getMessage(), $exception->getCode());
         }
 
         return back()->withErrors($exception->getMessage());

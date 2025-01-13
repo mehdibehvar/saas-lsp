@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Core\General\Commands\Module;
 
+use App\Models\BaseModel;
 use Illuminate\Console\Command;
 use Illuminate\Contracts\Filesystem\FileNotFoundException;
-use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Facades\DB;

@@ -12,7 +12,9 @@ export const handleSuccessAjaxRequest = (tag, response, isVThree) => {
   let target = findTargetTag(tag);
 
   tag.removeClass('spinner-left');
-  dumpSuccessMessages(response);
+  if (typeof response.data !== "string" && response.message === undefined) {
+    dumpSuccessMessages(response);
+  }
 
   tag.css('opacity', 1);
   switch (action) {

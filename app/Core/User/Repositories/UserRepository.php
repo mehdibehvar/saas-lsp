@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -22,6 +22,17 @@ use App\Repositories\BaseRepository;
 
 class UserRepository extends BaseRepository
 {
+
+    protected $fieldSearchable = [
+        'id' => '=',
+        'mobile' => 'like',
+        'email' => 'in',
+        'slug' => 'like',
+        'display_name' => '=',
+        'real_name' => '=',
+        'city' => '=',
+    ];
+
     public function model(): string
     {
         return User::class;
@@ -31,7 +42,6 @@ class UserRepository extends BaseRepository
     {
         return $this->queryWithAppliesAndWithoutFilters()
             ->where('mobile', '=', $mobile)
-            ->first()
-        ;
+            ->first();
     }
 }

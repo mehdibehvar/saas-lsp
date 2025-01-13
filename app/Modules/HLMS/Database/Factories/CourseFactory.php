@@ -2,6 +2,7 @@
 
 namespace App\Modules\HLMS\Database\Factories;
 
+use App\Core\User\Entities\User;
 use App\Modules\HLMS\Enums\CourseStatus;
 use App\Modules\HLMS\Entities\Course;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -15,7 +16,7 @@ class CourseFactory extends Factory
         $fakerFa = \Faker\Factory::create('fa_IR');
 
         return [
-            'created_by' => 0,
+            'created_by' => User::factory()->create()->id,
             'slug' => $this->faker->unique()->slug,
             'name_en' => $this->faker->realText(rand(20, 40)),
             'name_fa' => $fakerFa->realText(rand(35, 50)),

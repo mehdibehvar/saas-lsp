@@ -23,6 +23,7 @@ use App\Core\User\Services\OTPService\Generators\FakeGenerator;
 use App\Core\User\Services\OTPService\OTPService;
 use App\Core\User\Tests\AuthTestBase;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
 
 /**
  * @internal
@@ -127,6 +128,8 @@ final class LoginOrRegisterAPITest extends AuthTestBase
     ): void {
         // Arrange
         $this->app->bind(OTPGenerator::class, FakeGenerator::class);
+        Mail::fake();
+        config()->set('services.sms.provider', 'fake_sms');
         setting()->set(
             [
                 'user_login_fields' => json_encode($loginFields),
@@ -168,6 +171,8 @@ final class LoginOrRegisterAPITest extends AuthTestBase
     ): void {
         // Arrange
         $this->app->bind(OTPGenerator::class, FakeGenerator::class);
+        Mail::fake();
+        config()->set('services.sms.provider', 'fake_sms');
         setting()->set(
             [
                 'user_login_fields' => json_encode($loginFields),

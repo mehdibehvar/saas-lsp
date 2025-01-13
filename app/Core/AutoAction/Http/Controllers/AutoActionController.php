@@ -4,9 +4,10 @@ namespace App\Core\AutoAction\Http\Controllers;
 
 use App\Core\AutoAction\Entities\AutoAction;
 use App\Core\AutoAction\Validators\AutoActionValidator;
+use App\Core\General\Services\BusinessEvent\ActionConditions;
+use App\Core\General\Services\BusinessEvent\EventFetcher;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\Platform\Event\Entities\Event;
-use App\Core\Platform\Event\Utilities\BusinessEventUtil;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -18,7 +19,7 @@ class AutoActionController
         $data = $validator->only(['entity_type', 'entity_id', 'event', 'target_actions']);
 
         $event = Event::query()->find($data['event']);
-        if (!BusinessEventUtil::eventIsValid($event)) {
+        if (!EventFetcher::isValid($event)) {
             return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
         }
 
@@ -27,7 +28,7 @@ class AutoActionController
         $action->entity_type = $data['entity_type'];
         $action->entity_id = $data['entity_id'];
         $action->target_actions = $data['target_actions'];
-        $action->condition = BusinessEventUtil::getConditionProperties($event, $request->all());
+        $action->condition = ActionConditions::getEventProperties($event, $request);
         $action->save();
 
         return JsonResponse::success('اقدام اتوماتیک با موفقیت ذخیره شد.');

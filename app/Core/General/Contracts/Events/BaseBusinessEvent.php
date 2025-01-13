@@ -1,14 +1,47 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\General\Contracts\Events;
 
-use App\Core\Platform\Event\Utilities\BusinessEventUtil;
+use App\Core\General\Services\BusinessEvent\ActionConditions;
+use App\Core\General\Services\BusinessEvent\TargetUserItem;
+use App\Core\General\Services\BusinessEvent\TargetUsers;
+use App\Core\General\Services\BusinessEvent\EventActorExtractor;
 
 abstract class BaseBusinessEvent implements BusinessEvent
 {
-    public static function conditions(): array
+    public static function actionConditions(): ActionConditions
     {
-        return [];
+        return new ActionConditions();
+    }
+
+    public static function targetUsers(): TargetUsers
+    {
+        return (new TargetUsers())
+            ->put(
+                'users.id',
+                new TargetUserItem(
+                    'کاربر اقدام کننده',
+                    static function (self $event) {
+                        return $event->user ?? null;
+                    }
+                ),
+            )
+        ;
     }
 
     public static function customVariables(): array
@@ -19,17 +52,17 @@ abstract class BaseBusinessEvent implements BusinessEvent
     public static function actorVariables(): array
     {
         return [
-            'actor.id' => function (self $event) {
-                return BusinessEventUtil::getActor($event)?->id;
+            '#actor.id#' => static function (self $event) {
+                return EventActorExtractor::getActor($event)?->id;
             },
-            'actor.display_name' => function (self $event) {
-                return BusinessEventUtil::getActor($event)?->display_name;
+            '#actor.display_name#' => static function (self $event) {
+                return EventActorExtractor::getActor($event)?->full_name;
             },
-            'actor.email' => function (self $event) {
-                return BusinessEventUtil::getActor($event)?->email;
+            '#actor.email#' => static function (self $event) {
+                return EventActorExtractor::getActor($event)?->email;
             },
-            'actor.mobile' => function (self $event) {
-                return BusinessEventUtil::getActor($event)?->mobile;
+            '#actor.mobile#' => static function (self $event) {
+                return EventActorExtractor::getActor($event)?->mobile;
             },
         ];
     }

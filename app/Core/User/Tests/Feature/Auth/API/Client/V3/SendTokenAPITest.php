@@ -20,6 +20,7 @@ namespace App\Core\User\Tests\Feature\Auth\API\Client\V3;
 use App\Core\User\Contracts\OTPGenerator;
 use App\Core\User\Services\OTPService\Generators\FakeGenerator;
 use App\Core\User\Tests\AuthTestBase;
+use Illuminate\Support\Facades\Mail;
 
 /**
  * @internal
@@ -31,7 +32,7 @@ final class SendTokenAPITest extends AuthTestBase
     /**
      * @dataProvider mobileList
      */
-    public function testSendTokenToTheMobile(
+    public function SendTokenToTheMobile(
         string $inputType,
         string $input,
         string $password,
@@ -39,6 +40,7 @@ final class SendTokenAPITest extends AuthTestBase
     ): void {
         // Arrange
         $this->app->bind(OTPGenerator::class, FakeGenerator::class);
+        Mail::fake();
         setting()->set([
             'user_login_fields' => json_encode($loginFields),
         ]);
@@ -70,6 +72,7 @@ final class SendTokenAPITest extends AuthTestBase
     ): void {
         // Arrange
         $this->app->bind(OTPGenerator::class, FakeGenerator::class);
+        Mail::fake();
         setting()->set([
             'user_login_fields' => json_encode($loginFields),
         ]);

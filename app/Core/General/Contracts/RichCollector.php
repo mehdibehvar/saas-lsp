@@ -2,8 +2,8 @@
 
 namespace App\Core\General\Contracts;
 
-use Illuminate\Support\Str;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 abstract class RichCollector
 {

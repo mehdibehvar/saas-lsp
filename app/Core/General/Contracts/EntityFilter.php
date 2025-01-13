@@ -2,8 +2,8 @@
 
 namespace App\Core\General\Contracts;
 
-use Illuminate\Database\Eloquent\Builder;
 use App\Models\BaseModel;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Str;
 
 abstract class EntityFilter

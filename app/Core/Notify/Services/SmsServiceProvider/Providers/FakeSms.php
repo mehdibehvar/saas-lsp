@@ -30,7 +30,7 @@ class FakeSms implements SmsProvider
 
     public function send(string $phoneNumber, string $message): void
     {
-        $this->logger->info($message, compact('phoneNumber'));
+        $this->logger->warning($message, compact('phoneNumber'));
     }
 
     public function bulk(array $phoneNumbers, string $message): void
@@ -42,7 +42,7 @@ class FakeSms implements SmsProvider
 
     public function verify(string $phoneNumber, array $tokens, int|string $identifier): void
     {
-        $this->logger->info(
+        $this->logger->warning(
             'Template message:',
             compact('phoneNumber', 'tokens', 'identifier')
         );

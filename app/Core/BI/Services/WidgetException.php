@@ -2,7 +2,7 @@
 
 namespace App\Core\BI\Services;
 
-use App\Core\General\Contracts\Exceptions\BusinessException;
+use App\Exceptions\BusinessException;
 
 class WidgetException extends BusinessException
 {

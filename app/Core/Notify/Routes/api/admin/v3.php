@@ -15,10 +15,11 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-use App\Core\Notify\Http\Controllers\API\V3\Admin\EventNotificationController;
+use App\Core\Notify\Http\Controllers\API\V3\Admin\EventNotifyConfigController;
 use App\Core\Notify\Http\Controllers\API\V3\Admin\NotificationController;
 use App\Core\Notify\Http\Controllers\API\V3\Admin\NotificationTemplateController;
 use App\Core\Notify\Http\Controllers\API\V3\Admin\NotificationUserController;
+use App\Core\Notify\Http\Controllers\API\V3\Admin\ReceivedSmsController;
 use App\Core\Notify\Http\Controllers\API\V3\Admin\SmsCodeConfigController;
 use App\Core\Notify\Http\Controllers\API\V3\Admin\UserTelegramController;
 use Illuminate\Support\Facades\Route;
@@ -79,6 +80,17 @@ Route::prefix('sms-code')
     })
 ;
 
+Route::prefix('received-sms')
+    ->name('received-sms.')
+    ->middleware('auth:api')
+    ->group(static function (): void {
+        Route::get('/', [ReceivedSmsController::class, 'index'])->name('index');
+        Route::get('/key-val-list/{field}', [ReceivedSmsController::class, 'keyValList'])->name('keyValList');
+        Route::get('/{id}/{field?}', [ReceivedSmsController::class, 'show'])->name('show');
+        Route::patch('/{id}', [ReceivedSmsController::class, 'signal'])->name('signal');
+    })
+;
+
 Route::prefix('notification-template')
     ->name('notification-template.')
     ->middleware('auth:api')
@@ -97,11 +109,11 @@ Route::prefix('notification-message')
     ->name('notification-message.')
     ->middleware('auth:api')
     ->group(static function (): void {
-        Route::get('/', [EventNotificationController::class, 'index'])->name('index');
-        Route::get('/key-val-list/{field}', [EventNotificationController::class, 'keyValList'])->name('keyValList');
-        Route::get('/{id}/{field?}', [EventNotificationController::class, 'show'])->name('show');
-        Route::patch('/{id}', [EventNotificationController::class, 'signal'])->name('signal');
-        Route::post('/', [EventNotificationController::class, 'store'])->name('store');
-        Route::put('/{id}', [EventNotificationController::class, 'update'])->name('update');
-        Route::delete('/{id}', [EventNotificationController::class, 'delete'])->name('delete');
+        Route::get('/', [EventNotifyConfigController::class, 'index'])->name('index');
+        Route::get('/key-val-list/{field}', [EventNotifyConfigController::class, 'keyValList'])->name('keyValList');
+        Route::get('/{id}/{field?}', [EventNotifyConfigController::class, 'show'])->name('show');
+        Route::patch('/{id}', [EventNotifyConfigController::class, 'signal'])->name('signal');
+        Route::post('/', [EventNotifyConfigController::class, 'store'])->name('store');
+        Route::put('/{id}', [EventNotifyConfigController::class, 'update'])->name('update');
+        Route::delete('/{id}', [EventNotifyConfigController::class, 'delete'])->name('delete');
     });

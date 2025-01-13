@@ -2,24 +2,19 @@
 
 namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 
-use App\Core\General\Contracts\Exceptions\BusinessException;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Exceptions\BusinessException;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Services\ProductItemLockService;
 use App\Modules\LMS\Product\Services\ProductItemSortService;
 use App\Modules\LMS\Product\Services\UserProductService;
+use App\Modules\LMS\Product\Validators\ProductItem\UpdateProductItemValidator;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use App\Modules\LMS\Product\Validators\ProductItem\UpdateProductItemValidator;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
-/**
- * @OA\Info(
- *     version="1.0",
- *     title="APIs"
- * )
- */
 class ProductItemController extends Controller
 {
     private UserProductService $userProductService;
@@ -28,40 +23,6 @@ class ProductItemController extends Controller
         $this->userProductService = new UserProductService();
     }
 
-    /**
-     * @OA\Put(
-     *     path="/api/v1/lms/product-item/{productItem:id}/update",
-     *     summary="Update item",
-     *     tags={"Product item"},
-     *     @OA\RequestBody(
-     *         @OA\MediaType(
-     *             mediaType="application/json",
-     *             @OA\Schema(
-     *                 @OA\Property(
-     *                     property="title",
-     *                     type="string"
-     *                 ),
-     *                 @OA\Property(
-     *                     property="description",
-     *                     type="string"
-     *                 ),
-     *                 @OA\Property(
-     *                     property="is_demo",
-     *                     type="boolearn"
-     *                 ),
-     *                 example={"title": "test", "description": "a test description", "is_demo": false}
-     *             )
-     *         )
-     *     ),
-     *     @OA\Response(
-     *         response=200,
-     *         description="OK",
-     *         @OA\JsonContent(
-     *             @OA\Examples(example="result", value={"success": true, "message": "جلسه با موفقیت به روز رسانی شد", "data": ""}, summary="An result object."),
-     *         )
-     *     )
-     * )
-     */
     public function update(Request $request, ProductItem $productItem)
     {
         $updateProductItemValidator = UpdateProductItemValidator::fromRequest($request->all());
@@ -79,32 +40,6 @@ class ProductItemController extends Controller
         ]);
     }
 
-    /**
-     * @OA\Delete(
-     *     path="/api/v1/lms/product-item/{productItem:id}/delete",
-     *     summary="Delete item",
-     *     tags={"Product item"},
-     *     @OA\RequestBody(
-     *         @OA\MediaType(
-     *             mediaType="application/json",
-     *             @OA\Schema(
-     *                 @OA\Property(
-     *                     property="confirmation_text",
-     *                     type="string"
-     *                 ),
-     *                 example={"confirmation_text": "imsure"}
-     *             )
-     *         )
-     *     ),
-     *     @OA\Response(
-     *         response=200,
-     *         description="OK",
-     *         @OA\JsonContent(
-     *             @OA\Examples(example="result", value={"success": true, "message": "جلسه حذف شد", "data": ""}, summary="An result object."),
-     *         )
-     *     )
-     * )
-     */
     public function delete(Request $request, ProductItem $productItem)
     {
         $confirmationText = $request->get('confirmation_text');
@@ -113,26 +48,22 @@ class ProductItemController extends Controller
             return JsonResponse::unprocessableEntity('تیک تاییده حذف را بزنید');
         }
 
-        $productItem->remove();
-        resolve(ProductItemSortService::class)->sort($productItem->product);
+        try {
+            DB::beginTransaction();
+            $productItem->remove();
+            resolve(ProductItemSortService::class)->sort($productItem->product);
+            DB::commit();
+        } catch (Exception $exception) {
+            DB::rollBack();
+            throw $exception;
+        }
 //        Enrollment::updateMainItemsCount($productItem->product);
 
         return JsonResponse::success('جلسه حذف شد', [
-            'stats' => (new ProductEditorController())->getAllItems($productItem->product)['stats']
+            'stats' => resolve(ProductEditorController::class)->getAllItems($productItem->product)['stats']
         ]);
     }
 
-    /**
-     * @OA\Put(
-     *     path="/api/v1/lms/product-item/{productItem:id}/toggle",
-     *     summary="Toggle the publish status",
-     *     tags={"Product item"},
-     *     @OA\Response(
-     *         response=200,
-     *         description="OK"
-     *     )
-     * )
-     */
     public function toggle(Request $request, ProductItem $productItem)
     {
         try {
@@ -147,17 +78,6 @@ class ProductItemController extends Controller
         return JsonResponse::success(sprintf("جلسه %s شد", $productItem->is_published ? "منتشر" : "پیش نویس"));
     }
 
-    /**
-     * @OA\Put(
-     *     path="/api/v1/lms/product-item/{productItem:id}/schedule",
-     *     summary="Schedule item",
-     *     tags={"Product item"},
-     *     @OA\Response(
-     *         response=200,
-     *         description="OK"
-     *     )
-     * )
-     */
     public function schedule(Request $request, ProductItem $productItem)
     {
         try {

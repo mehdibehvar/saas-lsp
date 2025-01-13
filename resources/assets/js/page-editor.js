@@ -86,5 +86,3 @@ $(document).on('click', '.data-e', function (e) {
   });
 });
 
-// import './plugins/ckeditor/ckeditor.js'
-// import './plugins/highlight/highlight.js'

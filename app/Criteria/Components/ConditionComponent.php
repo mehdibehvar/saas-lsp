@@ -17,16 +17,17 @@ declare(strict_types = 1);
 
 namespace App\Criteria\Components;
 
-use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Prettus\Repository\Contracts\RepositoryInterface;
 
 class ConditionComponent implements CriteriaComponentInterface
 {
     public function __construct(
-        private Request $request
+        private ?string $search,
+        private ?string $searchFields,
+        private ?string $searchJoin,
     ) {
     }
 
@@ -34,37 +35,48 @@ class ConditionComponent implements CriteriaComponentInterface
     {
         $fieldsSearchable = $repository->getFieldsSearchable();
 
-        if ($this->request->filled('search') && \is_array($fieldsSearchable) && \count($fieldsSearchable)) {
-            $model = $this->applySearchConditions($model, $fieldsSearchable);
+        if (! $this->search || \count($fieldsSearchable) === 0) {
+            return $model;
         }
 
-        return $model;
+        return $this->applySearchConditions($model, $fieldsSearchable);
     }
 
     private function applySearchConditions(Builder|Model $model, array $fieldsSearchable)
     {
-        $search       = $this->request->get(config('repository.criteria.params.search', 'search'));
-        $searchFields = $this->request->get(config('repository.criteria.params.searchFields', 'searchFields'));
-        $searchJoin   = $this->request->get(config('repository.criteria.params.searchJoin', 'searchJoin'));
-
-        if (null !== $searchFields) {
-            $searchFields = \is_string($searchFields) ? html_entity_decode($searchFields, ENT_QUOTES | ENT_HTML5) : $searchFields;
+        $searchFields = null;
+        if (null !== $this->searchFields) {
+            $searchFields = \is_string($this->searchFields) ? html_entity_decode($this->searchFields, ENT_QUOTES | ENT_HTML5) : $this->searchFields;
             $searchFields = \is_array($searchFields) ? $searchFields : explode(';', $searchFields);
             $searchFields = array_filter($searchFields);
         }
 
-        $searchData   = $this->parserSearchData($search);
+        $searchData   = $this->parserSearchData($this->search);
         $fields       = ParserFieldSearch::parse($fieldsSearchable, $searchFields, array_keys($searchData));
 
-        $modelForceAndWhere = $searchJoin && 'and' === strtolower($searchJoin);
+        $modelForceAndWhere = $this->searchJoin && 'and' === strtolower($this->searchJoin);
 
-        return $model->where(fn ($query) => $this->applySearchQuery($query, $fields, $search, $searchData, $modelForceAndWhere));
+        return $model->where(fn ($query) => $this->applySearchQuery($query, $fields, $this->search, $searchData, $modelForceAndWhere));
     }
 
     private function applySearchQuery(Builder $query, array $fields, ?string $search, array $searchData, bool $modelForceAndWhere): void
     {
         $isFirstField = true;
-        foreach ($fields as $field => $condition) {
+
+        foreach (Arr::undot($fields) as $field => $condition) {
+            if (is_array($condition)) {
+                $search = str($search)->replace("$field.", '')->value();
+                foreach ($searchData as $key => $value) {
+                    $newKey = str_replace("$field.", '', $key);
+                    $searchData[$newKey] = $value;
+                }
+                // TODO fix $modelForceAndWhere
+                $query->whereHas($field, fn ($query) => $this->applySearchQuery($query, $condition, $search, $searchData, false));
+                continue;
+            }
+
+            $method = $isFirstField || $modelForceAndWhere ? 'where' : 'orWhere';
+
             $not = false;
             if (str_starts_with($condition, 'not_')) {
                 $not       = true;
@@ -72,7 +84,7 @@ class ConditionComponent implements CriteriaComponentInterface
             }
             $value = $this->getSearchValue($field, $condition, $search, $searchData);
             if (null !== $value) {
-                $this->applyCondition($query, $field, $condition, $value, $modelForceAndWhere, $isFirstField, $not);
+                $this->applyCondition($query, $method, $field, $condition, $value, $not);
                 $isFirstField = false;
             }
         }
@@ -121,48 +133,11 @@ class ConditionComponent implements CriteriaComponentInterface
 
     private function applyCondition(
         Builder $query,
-        string $field,
-        string $condition,
-        mixed $value,
-        bool $modelForceAndWhere,
-        bool $isFirstField,
-        bool $not,
-    ): void {
-        $relation  = $this->getRelation($field);
-        $method    = $isFirstField || $modelForceAndWhere ? 'where' : 'orWhere';
-        $condition = trim(strtolower($condition));
-
-        if ($relation) {
-            $query->{$method . 'Has'}(
-                $relation,
-                fn ($query) => $this->applyFieldCondition($query, $field, $condition, $value, $method, $not)
-            );
-
-            return;
-        }
-
-        $this->applyFieldCondition($query, $field, $condition, $value, $method, $not);
-    }
-
-    private function getRelation(&$field): ?string
-    {
-        if (stripos($field, '.')) {
-            $explode = explode('.', $field);
-            $field   = array_pop($explode);
-
-            return implode('.', $explode);
-        }
-
-        return null;
-    }
-
-    private function applyFieldCondition(
-        Builder $query,
-        string $field,
-        string $condition,
-        mixed $value,
         string $method,
-        bool $not
+        string $field,
+        string $condition,
+        mixed $value,
+        bool $not,
     ): void {
         $modelTableName = $query->getModel()->getTable();
 

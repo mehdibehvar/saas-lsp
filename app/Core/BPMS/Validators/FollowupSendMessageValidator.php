@@ -10,12 +10,15 @@ class FollowupSendMessageValidator extends EntityValidator
     public function rules(): array
     {
         return [
-            'channel' => 'required|string|in:'. implode(',', array_column(FollowupChannel::cases(), 'value')),
-            'content_sms' => 'nullable|string',
-            'content_mail' => 'nullable|string',
-            'mail_title' => 'nullable|string',
-            'content_app' => 'nullable|string',
-            'content_telegram' => 'nullable|string',
+            'channel' => [
+                'required',
+                'string',
+                'in:'. implode(
+                    ',',
+                    array_column(FollowupChannel::cases(), 'value')
+                ),
+            ],
+            'content' => 'required|string',
         ];
     }
 }

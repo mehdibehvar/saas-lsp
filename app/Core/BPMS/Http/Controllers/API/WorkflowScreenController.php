@@ -4,6 +4,7 @@ namespace App\Core\BPMS\Http\Controllers\API;
 
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
+use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Http\Requests\LoadMoreTaskRequest;
 use App\Core\BPMS\Mappers\SearchParamMapper;
 use App\Core\BPMS\Services\TaskSearch\SearchService;
@@ -25,8 +26,23 @@ class WorkflowScreenController
         $tasks   = $searchService->execute(Task::query(), $params)
             ->where('workflow_id', '=', $workflow->id)
             ->whereIn('state_id', json_decode($states))
-            ->withCount(['followups'])
-            ->with(['user', 'user.media', 'owner', 'owner.media', 'entity', 'state'])
+            ->withCount(
+                [
+                    'followups' => fn($query) => $query->where('type', '=', FollowupType::Followup),
+                    'followups as requests_count' => fn($query) => $query->where('type', '=', FollowupType::Request),
+                ]
+            )
+            ->with(
+                [
+                    'user',
+                    'user.media',
+                    'owner',
+                    'owner.media',
+                    'entity',
+                    'state',
+                    'source',
+                ]
+            )
             ->orderByDesc('priority')
             ->orderBy(
                 $isFinal ? 'last_followup_date' : 'next_followup_date',

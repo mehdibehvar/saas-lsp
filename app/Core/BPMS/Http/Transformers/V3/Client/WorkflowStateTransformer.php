@@ -75,12 +75,12 @@ class WorkflowStateTransformer extends BaseTransformer
 
     public function includeEventNotifications(WorkflowState $workflowState): Collection
     {
-        $eventNotifications = $workflowState->eventNotifications;
+        $eventNotifyConfigs = $workflowState->eventNotifyConfigs;
 
         return $this->collection(
-            $eventNotifications,
+            $eventNotifyConfigs,
             new NotificationMessageTransformer($this->request),
-            'eventNotifications'
+            'eventNotifyConfigs'
         );
     }
 }

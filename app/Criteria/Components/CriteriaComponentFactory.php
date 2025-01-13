@@ -24,7 +24,11 @@ class CriteriaComponentFactory
 {
     public static function createConditionComponent(Request $request): CriteriaComponentInterface
     {
-        return new ConditionComponent($request);
+        $search       = $request->get(config('repository.criteria.params.search', 'search'));
+        $searchFields = $request->get(config('repository.criteria.params.searchFields', 'searchFields'));
+        $searchJoin   = $request->get(config('repository.criteria.params.searchJoin', 'searchJoin'));
+
+        return new ConditionComponent($search, $searchFields, $searchJoin);
     }
 
     public static function createWithComponent(

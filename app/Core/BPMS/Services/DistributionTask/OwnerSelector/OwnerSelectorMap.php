@@ -49,6 +49,17 @@ enum OwnerSelectorMap: string
         ];
     }
 
+    public static function forManualDispatcher(): array
+    {
+        return [
+            self::Random,
+            self::LastFollower,
+            self::LeastLead,
+            self::MostIdle,
+            self::Balance,
+        ];
+    }
+
     public function isDefault(): bool
     {
         return self::default() === $this;

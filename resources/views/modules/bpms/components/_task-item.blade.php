@@ -37,21 +37,31 @@
         @if(! empty($task->description))
             <p class="paragraph">{!! str_replace(PHP_EOL, '<br />', $task->description) !!}</p>
         @endif
-        @if(! empty($task->mobile))
-            <div class="sm ltr mb-1">
-                <i class="si-copy-r cursor-pointer" style="vertical-align:middle"
-                   data-jsc="copy" data-value="{{ $task->mobile }}"></i>
-                <span class="truncate text-secondary-50 fw-300 fs-13 ms-1">
-                    <span>{{ $task->mobile }}</span>
-                </span>
+        @if(! empty($task->mobile) || $task->source)
+            <div class="sm ltr mb-1 d-flex align-items-center">
+                @if(! empty($task->mobile))
+                    <i class="si-copy-r cursor-pointer" style="vertical-align:middle"
+                       data-jsc="copy" data-value="{{ $task->mobile }}"></i>
+                    <span class="truncate text-secondary-50 fw-300 fs-13 ms-1">
+                        <span>{{ $task->mobile }}</span>
+                    </span>
+                @endif
+                @if($task->source)
+                    <span class="text-secondary-50 fw-300 fs-13 ms-auto">{{ $task->source->title }}</span>
+                @endif
             </div>
         @endif
         <div class="d-flex align-items-center justify-content-between gap-2">
             <div class="board-badge bg-secondary-7 text-secondary-85">
-                <span class="pe-1 text-secondary-70">{{ to_persian($task->followups_count) }}</span>
-                <i class="si-call-calling-r"></i>
+                <span class="pe-1 text-secondary-70" data-tooltip="تعداد درخواست های کاربر"
+                      style="margin-left: -4px;top: 1px;position: relative;font-size: 14px">{{ $task->requests_count }}</span>
+                <i class="si-user-arrow-bl-r fs-14"></i>
+                <span class="pe-1 text-secondary-70" data-tooltip="تعداد پیگیری"
+                      style="margin-left: -4px;top: 1px;position: relative;font-size: 14px">{{ $task->followups_count }}</span>
+                <i class="si-call-calling-r fs-14"></i>
                 @if(null !== $task->current_success_probability)
-                    <img src="{{ $task->current_success_probability->toImage() }}" alt="{{ $task->current_success_probability->toPersian() }}">
+                    <img src="{{ $task->current_success_probability->toImage() }}" class="me-2"
+                         data-tooltip="احتمال تبدیل: {{ $task->current_success_probability->toPersian() }}">
                 @endif
             </div>
             <div class="board-badge {{ $task->priority->bgColor().' '.$task->priority->textColor() }}">

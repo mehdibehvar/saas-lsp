@@ -1,7 +1,8 @@
-import { toast } from '../toast';
-document.addEventListener('DOMContentLoaded', function () {
+export const initInPlayDisplayForm = () => {
   const inPlayDisplayForms = document.querySelectorAll('.in-play-display-form');
-
+  if (inPlayDisplayForms.length === 0) {
+    return;
+  }
   inPlayDisplayForms.forEach(function (displayElement) {
     const inPlayDisplayFormVideo = displayElement.querySelector('video');
     const inPlayDisplayFormTimeDisplayResult =
@@ -115,4 +116,19 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     }
   });
-});
+};
+
+export const initFormCheckBox = () => {
+  const onchangeFormCheckBox = $('[data-jsc=ajax-form-onChange]').find(
+    'input[type="checkbox"]',
+  );
+  if (onchangeFormCheckBox.length === 0) {
+    return;
+  }
+  onchangeFormCheckBox.on('change', function () {
+    const hiddenInputVal = this.checked == true ? 1 : 0;
+    $(this)
+      .prev('input[type="hidden"]:not([name="_token"]')
+      .val(hiddenInputVal);
+  });
+};

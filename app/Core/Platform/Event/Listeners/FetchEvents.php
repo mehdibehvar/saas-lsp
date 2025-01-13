@@ -25,6 +25,10 @@ class FetchEvents
         EventsMapService::getInstance()->reset();
 
         $events = EventsMapService::getInstance()->getEvents();
+        Event::query()
+            ->whereNotIn('event', $events)
+            ->delete()
+        ;
         foreach ($events as $event) {
             $explode = explode('\\', $event);
             $name = class_basename($event);

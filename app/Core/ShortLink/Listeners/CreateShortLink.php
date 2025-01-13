@@ -18,7 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\ShortLink\Listeners;
 
 use App\Core\General\Contracts\Events\BusinessEvent;
-use App\Core\Platform\Event\Utilities\BusinessEventUtil;
+use App\Core\General\Services\BusinessEvent\EventFetcher;
 use App\Core\ShortLink\Entities\AddShortLinkToEntity;
 use App\Core\ShortLink\Services\LinkShortener\DTOs\LinkData;
 use App\Core\ShortLink\Services\LinkShortener\LinkShortener;
@@ -35,6 +35,7 @@ use App\Modules\HLMS\Events\CourseUpdated;
 use App\Modules\LMS\Product\Events\ProductCreated;
 use App\Modules\LMS\Product\Events\ProductUpdated;
 use App\Modules\Support\Events\TopicCreated;
+use App\Core\General\Services\BusinessEvent\EventEntityExtractor;
 use Illuminate\Contracts\Queue\ShouldQueue;
 
 class CreateShortLink implements ShouldQueue
@@ -53,7 +54,7 @@ class CreateShortLink implements ShouldQueue
 
         $this->validateEvent($event);
 
-        $entity = BusinessEventUtil::getEntity($event);
+        $entity = EventEntityExtractor::getEntity($event);
         if (EntitiesUtility::haveShortLink($entity)) {
             return;
         }

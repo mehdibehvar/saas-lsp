@@ -3,8 +3,8 @@
 namespace App\Core\General\DTOs;
 
 use App\Core\General\Contracts\EntityFilter;
-use Illuminate\Http\Request;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\Request;
 
 class APIDTO
 {

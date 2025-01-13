@@ -115,6 +115,9 @@ class CreateProforma
 
     private function registerCashPayment(Cart $proforma, ProformaDTO $data): Payment
     {
+        if ($proforma->final_price !== $data->finalPrice) {
+            throw ProformaException::totalPriceMismatch();
+        }
         $payment = new Payment();
         $payment->cart()->associate($proforma);
         $payment->gateway()->associate($this->getDefaultGateway());
@@ -123,7 +126,7 @@ class CreateProforma
         $payment->ip     = $data->userIp;
         // TODO: redirect user to proforma page in client
         $payment->redirect_url   = client_url('payment/###payment_id###');
-        $payment->is_installment = true;
+        $payment->is_installment = $proforma->is_installment;
         $payment->due_date       = $data->expiresAt;
         $payment->save();
 
@@ -151,7 +154,7 @@ class CreateProforma
             $payment->ip     = $data->userIp;
             // TODO: redirect user to proforma page in client
             $payment->redirect_url   = client_url('payment/###payment_id###');
-            $payment->is_installment = true;
+            $payment->is_installment = $proforma->is_installment;
             $payment->due_date       = $installmentData['date'];
             $payment->save();
             $payments->push($payment);

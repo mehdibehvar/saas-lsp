@@ -2,7 +2,7 @@
 
 namespace App\Core\WpImporter\Exceptions;
 
-use App\Core\General\Contracts\Exceptions\TechnicalException;
+use App\Exceptions\TechnicalException;
 
 class WpImporterException extends TechnicalException
 {

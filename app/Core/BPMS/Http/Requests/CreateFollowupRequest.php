@@ -2,11 +2,13 @@
 
 namespace App\Core\BPMS\Http\Requests;
 
+use App\Core\BPMS\Entities\FailureReason;
 use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\BPMS\Enums\FollowupChannel;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\SuccessProbability;
 use App\Core\BPMS\Enums\TaskPriority;
+use App\Core\User\Entities\User;
 use App\Http\Requests\BaseRequest;
 use Illuminate\Validation\Rules\RequiredIf;
 
@@ -16,14 +18,40 @@ class CreateFollowupRequest extends BaseRequest
     {
         /** @var WorkflowState $state */
         $state = WorkflowState::query()->find($this->get('state'));
+        $stateTable = (new WorkflowState())->getTable();
+        $usersTable = (new User())->getTable();
+        $failureReasonTable = (new FailureReason())->getTable();
 
         return [
-            'channel' => 'required|string|in:'.implode(',', array_column(FollowupChannel::cases(), 'value')),
-            'state' => 'required|numeric|exists:bpms_workflow_states,id',
+            'channel' => [
+                'required',
+                'string',
+                'in:'.implode(
+                    ',',
+                    array_column(FollowupChannel::cases(), 'value')
+                )
+            ],
+            'state' => [
+                'required',
+                'numeric',
+                "exists:{$stateTable},id"
+            ],
             'result' => 'required|string',
-            'refer_to_id' => 'required|numeric|exists:users,id',
-            'success_probability' => 'required|in:'.implode(',', array_column(SuccessProbability::cases(), 'value')),
-            'priority' => 'required|in:'.implode(',', array_column(TaskPriority::cases(), 'value')),
+            'refer_to_id' => "required|numeric|exists:{$usersTable},id",
+            'success_probability' => [
+                'required',
+                'in:'.implode(
+                    ',',
+                    array_column(SuccessProbability::cases(), 'value')
+                ),
+            ],
+            'priority' => [
+                'required',
+                'in:'.implode(
+                    ',',
+                    array_column(TaskPriority::cases(), 'value')
+                ),
+            ],
             'next_followup_date' => [
                 'nullable',
                 new RequiredIf(fn () => ! in_array(
@@ -34,9 +62,11 @@ class CreateFollowupRequest extends BaseRequest
             ],
             'failureReason' => [
                 'nullable',
-                new RequiredIf(fn () => in_array($state->position, StatePosition::finalFailed())),
+                new RequiredIf(
+                    fn () => in_array($state->position, StatePosition::finalFailed())
+                ),
                 'numeric',
-                'exists:bpms_workflow_failure_reasons,id',
+                "exists:{$failureReasonTable},id",
             ],
         ];
     }

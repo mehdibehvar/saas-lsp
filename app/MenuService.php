@@ -101,7 +101,7 @@ class MenuService
                     [
                         'title'      => 'نوتیفیکیشن',
                         'icon'       => 'si-megaphone-r',
-                        'url'        => safe_route('core.eventNotification.list'),
+                        'url'        => safe_route('core.eventNotifyConfig.list'),
                         'module'     => 'notify',
                         'min_access' => RoleLevel::Reader,
                     ],

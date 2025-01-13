@@ -18,12 +18,16 @@ export const mountApp = (currentTaskMobile) => {
 };
 
 export const unmountApp = () => {
-  const vueAppContainer = document.getElementById('second-app');
+  try {
+    const vueAppContainer = document.getElementById('second-app');
 
-  if (mountedFlag && secondAppInstance) {
-    secondAppInstance.unmount();
-    vueAppContainer.innerHTML = '';
-    mountedFlag = false;
-    secondAppInstance = null;
+    if (mountedFlag && secondAppInstance) {
+      secondAppInstance.unmount();
+      vueAppContainer.innerHTML = '';
+      mountedFlag = false;
+      secondAppInstance = null;
+    }
+  } catch (error) {
+    console.log(error);
   }
 };

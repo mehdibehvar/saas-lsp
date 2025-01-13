@@ -26,7 +26,7 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Media\DTOs\AssignMediaToModelDTO;
 use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\Notify\DTOs\MassNotificationData;
-use App\Core\Notify\DTOs\NotificationContent;
+use App\Core\Notify\DTOs\NotifyContent;
 use App\Core\Notify\DTOs\NotificationTiming;
 use App\Core\Notify\DTOs\RecipientSelectorDto;
 use App\Core\Notify\Entities\MassNotification;
@@ -91,7 +91,7 @@ class MassNotificationController extends Controller
     public function createOrUpdate(Request $request, MassNotificationModel $massNotification)
     {
         $validator = MassNotificationValidator::validateOrFail($request->all());
-        $content   = (new NotificationContent($validator->get('channels'), $validator->get('title')))
+        $content   = (new NotifyContent($validator->get('channels'), $validator->get('title')))
             ->setSubject($validator->get('payload')['mail_title'] ?? null)
             ->setMailTheme($validator->get('payload')['mail_theme'] ?? null)
             ->setMailContent($validator->get('content_mail'))
@@ -149,7 +149,7 @@ class MassNotificationController extends Controller
     public function testSend(Request $request, MassNotificationModel $massNotification)
     {
         $validator      = TestMassNotificationValidator::validateOrFail($request->all());
-        $content        = (new NotificationContent($validator->get('channels'), $validator->get('title')))
+        $content        = (new NotifyContent($validator->get('channels'), $validator->get('title')))
             ->setSubject($validator->get('payload')['mail_title'] ?? null)
             ->setMailTheme($validator->get('payload')['mail_theme'] ?? null)
             ->setMailContent($validator->get('content_mail'))
