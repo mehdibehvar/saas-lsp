@@ -46,17 +46,6 @@ class SubmitUserResponseAfterReceivedSmsCode implements SmsCodeHandler
             return;
         }
 
-        if ($this->receivedSmsRepo->isReceivedSmsDuplicated($receivedSms)) {
-            $this->send(
-                $receivedSms->sender,
-                'Duplicate SMS Code',
-                setting('duplicate_reply_sms_code_text'),
-                $sender
-            );
-
-            return;
-        }
-
         $this->send(
             $receivedSms->sender,
             'Check Sms Code Reply',
