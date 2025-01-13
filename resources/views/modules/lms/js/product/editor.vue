@@ -15,7 +15,7 @@
         >
           <span>
             <i class="si-align-left-r"></i>
-            {{ fields.stats.headings_count }} سرفصل
+            {{ fields.stats.chapters_count }} سرفصل
           </span>
           <span>
             <i class="si-play"></i>
@@ -32,7 +32,7 @@
         </div>
       </div>
       <div class="col-xl-2 col-sm-4">
-        <a href="#" class="btn-primary sm w-100">
+        <a :href="fields.product_slug ? route('course.start', {'product': fields.product_slug}) : '#'" class="btn-primary sm w-100">
           <i class="si-tv-r"></i>
           مشاهده دوره
         </a>
@@ -403,6 +403,7 @@ import DatePicker from 'vue3-persian-datetime-picker';
 import ConfirmDialog from 'primevue/confirmdialog';
 import draggable from 'vuedraggable';
 import AutoComplete from 'primevue/autocomplete';
+import {route} from "ziggy-js";
 
 export default {
   components: {
@@ -434,6 +435,7 @@ export default {
         type: '',
       },
       fields: {
+        product_slug: null,
         items: [],
         storage_api_key: '',
         stats: {
@@ -483,6 +485,7 @@ export default {
       );
   },
   methods: {
+    route,
     showModal(refName) {
       this.$refs[refName + '-modal'].forceRender();
       this.$refs[refName + '-modal'].show();

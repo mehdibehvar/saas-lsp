@@ -25,7 +25,8 @@
           <VueCkeditor
             v-if="showEditor"
             :entity-id="productId"
-            entity-type="lms_products"
+            entity-type="lms_product_items"
+            :description="fields.description"
             @update:description="updateDescription"
           ></VueCkeditor>
         </div>
