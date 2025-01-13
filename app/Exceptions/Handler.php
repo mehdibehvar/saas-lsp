@@ -116,7 +116,7 @@ class Handler extends ExceptionHandler
 
     public function report(Throwable $e)
     {
-        if ($e instanceof BaseException) {
+        if ($e instanceof BaseException && $this->shouldReport($e)) {
             $e->report();
             return;
         }
