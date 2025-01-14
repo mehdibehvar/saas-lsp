@@ -75,7 +75,7 @@ class CreateFollowupRequest extends BaseRequest
                 ),
                 'in:sms'
             ],
-            'notice_message' => [
+            'notice_content' => [
                 new RequiredIf(
                     fn () => (bool) $this->get('notice-toggle'),
                 ),
