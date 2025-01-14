@@ -68,6 +68,19 @@ class CreateFollowupRequest extends BaseRequest
                 'numeric',
                 "exists:{$failureReasonTable},id",
             ],
+            'notice_toggle' => 'nullable|in:on',
+            'notice_channel' => [
+                new RequiredIf(
+                    fn () => (bool) $this->get('notice-toggle'),
+                ),
+                'in:sms'
+            ],
+            'notice_message' => [
+                new RequiredIf(
+                    fn () => (bool) $this->get('notice-toggle'),
+                ),
+                'string',
+            ]
         ];
     }
 

@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Core\BPMS\Validators;
+namespace App\Core\BPMS\Http\Requests;
 
 use App\Core\BPMS\Enums\FollowupChannel;
-use App\Core\General\Contracts\EntityValidator;
+use App\Http\Requests\BaseRequest;
 
-class FollowupSendMessageValidator extends EntityValidator
+class FollowupSendMessageRequest extends BaseRequest
 {
     public function rules(): array
     {

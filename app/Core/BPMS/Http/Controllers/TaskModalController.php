@@ -31,6 +31,8 @@ use App\Core\BPMS\Services\FollowupManager\FollowupManager;
 use App\Core\BPMS\Services\FollowupManager\FollowupManagerTransformer;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Notify\Entities\PredefinedMessage;
+use App\Core\Notify\Http\Transformers\V3\Admin\PredefinedMessageTransformer;
 use App\Core\Notify\Utilities\NotificationVariables;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
@@ -113,6 +115,15 @@ class TaskModalController
 
         $userHaveMinAccessSupervisor = has_min_access(RoleLevel::Supervisor, 'bpms');
         $customVariableKeys = array_keys(NotificationVariables::getAll());
+        $predefinedMessages = PredefinedMessage::query()
+            ->where('entity_type', '=', $workflow->getMorphClass())
+            ->where('entity_id', '=', $workflow->getKey())
+            ->get()
+        ;
+        $predefinedMessages = (new PredefinedMessageTransformer($request))
+            ->transformMany($predefinedMessages)
+            ->toArray()
+        ;
         $html                        = WebResponse::viewRender(
             'modules.bpms.followup-modal._index',
             compact(
@@ -129,11 +140,15 @@ class TaskModalController
                 'followupManager',
                 'nextTask',
                 'customVariableKeys',
+                'predefinedMessages',
             )
         );
         $mobile = $task->mobile;
 
-        return JsonResponse::success('', compact('html', 'mobile'));
+        return JsonResponse::success(
+            '',
+            compact('html', 'mobile')
+        );
 
     }
 }
