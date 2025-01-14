@@ -48,10 +48,10 @@
         <i class="si-credit-card-r"></i>
         <span class="title">خریدها و اقدامات کاربر</span>
     </li>
-    <li class="item {{ isset($currentTab) && $currentTab == 'notices' ? 'active' : '' }}">
+{{--    <li class="item {{ isset($currentTab) && $currentTab == 'notices' ? 'active' : '' }}">
         <i class="si-comment-text-r"></i>
         <span class="title">ارسال پیام</span>
-    </li>
+    </li>--}}
     <li class="item {{ isset($currentTab) && $currentTab == 'task-data' ? 'active' : '' }}">
         <i class="si-info-r"></i>
         <span class="title">اطلاعات تسک</span>
