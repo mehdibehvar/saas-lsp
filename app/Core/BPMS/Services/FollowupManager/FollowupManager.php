@@ -178,17 +178,17 @@ class FollowupManager
         $this->enrollments = Enrollment::query()
             ->select("{$enrollmentsTable}.*")
             ->with(['user', 'user.media', 'entity', 'entity.media'])
-            ->join($lmsProductItemTable, function ($join) use ($enrollmentsTable, $lmsProductItemTable) {
+            ->leftJoin($lmsProductItemTable, function ($join) use ($enrollmentsTable, $lmsProductItemTable) {
                 $join->on("{$enrollmentsTable}.entity_type", '=', DB::raw("'{$lmsProductItemTable}'"))
                     ->on("{$enrollmentsTable}.entity_id", '=', "{$lmsProductItemTable}.id")
                     ->whereNull("{$lmsProductItemTable}.deleted_at");
             })
-            ->join($lmsProductTable, function ($join) use ($enrollmentsTable, $lmsProductItemTable, $lmsProductTable) {
+            ->leftJoin($lmsProductTable, function ($join) use ($enrollmentsTable, $lmsProductItemTable, $lmsProductTable) {
                 $join->on("{$enrollmentsTable}.entity_type", '=', DB::raw("'{$lmsProductTable}'"))
                     ->on("{$enrollmentsTable}.entity_id", '=', "{$lmsProductTable}.id")
                     ->whereNull("{$lmsProductTable}.deleted_at");
             })
-            ->join($usersTable, function ($join) use ($enrollmentsTable, $lmsProductItemTable, $usersTable) {
+            ->leftJoin($usersTable, function ($join) use ($enrollmentsTable, $lmsProductItemTable, $usersTable) {
                 $join->on("{$enrollmentsTable}.user_id", '=', 'users.id')
                     ->whereNull("{$usersTable}.deleted_at");
             })
