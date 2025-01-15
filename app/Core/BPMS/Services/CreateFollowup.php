@@ -25,7 +25,7 @@ class CreateFollowup
 {
     public function execute(FollowupDTO $followupData): Followup
     {
-        $followup = FollowupMapper::entityMap(new Followup(), $followupData);
+        $followup = FollowupMapper::mapDtoToEntity(new Followup(), $followupData);
         $followup->save();
 
         return $followup;

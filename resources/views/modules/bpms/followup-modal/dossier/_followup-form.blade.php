@@ -50,6 +50,28 @@
                                 data-jsc="replace-value" data-target="#result-textarea"
                                 data-value="شرایط مناسب نبود، درخواست تماس در زمان دیگری داشتند">درخواست تماس در روز دیگر</button>
                     </div>
+                    <div class="d-flex align-items-center row mt-3">
+                        <input type="hidden" name="notice_channel" value="sms">
+                        <div class="col-12">
+                            <div class="input-group">
+                                <label class="btn sm">
+                                    <input name="notice_toggle" type="checkbox" class="switch show-message-form">
+                                    ارسال پیامک
+                                </label>
+                                <select name="predefined_message" id="predefined-message" class="select2" disabled="disabled"
+                                        data-variables="{{ json_encode(['#full_name#' => $task->full_name ?? $task->user->full_name ?? '', '#product_name#' => $task->entity_title]) }}">
+                                    <option value="">انتخاب پیام آماده</option>
+                                    @foreach($predefinedMessages as $predefinedMessage)
+                                        <option value="{{ $predefinedMessage['body'] }}">{{ $predefinedMessage['title'] }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-12 d-none">
+                            <textarea name="notice_content" id="notice-message"
+                                      rows="3" placeholder="پیغام ..."></textarea>
+                        </div>
+                    </div>
                 </div>
                 <div class="col-xxl-5 col-xl-7 col-lg-8">
                     <div class="row">
