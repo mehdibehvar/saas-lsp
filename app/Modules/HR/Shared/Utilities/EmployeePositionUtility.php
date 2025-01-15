@@ -33,15 +33,7 @@ class EmployeePositionUtility
             return false;
         }
 
-        return Employee::active()
-            ->whereHas('position', static function (Builder $query): void {
-                $query->where('name_en', '=', 'user')
-                    ->orWhere('name_en', '=', 'employee')
-                ;
-            })
-            ->where('user_id', $user->id)
-            ->exists()
-        ;
+        return self::userIsSimple($user);
     }
 
     public static function isUserAnOfficialUser(?User $user): bool
@@ -50,31 +42,12 @@ class EmployeePositionUtility
             return false;
         }
 
-        return Employee::active()
-            ->whereHas('position', static function (Builder $query): void {
-                $query
-                    ->where('name_en', '!=', 'user')
-                    ->where('name_en', '!=', 'employee')
-                ;
-            })
-            ->where('user_id', $user->id)
-            ->exists()
-        ;
+        return !self::userIsSimple($user);
     }
 
     public static function isCurrentUserAnSimpleUser(): bool
     {
-        $user               = Auth::user();
-        $key = self::generateKey((int) $user->id);
-        $isUserAnSimpleUser = Cache::get($key);
-        if (null !== $isUserAnSimpleUser) {
-            return $isUserAnSimpleUser;
-        }
-
-        $isUserAnSimpleUser = EmployeePositionUtility::isUserAnSimpleUser($user);
-        $isUserAnSimpleUser && Cache::put($key, true, now()->addHour());
-
-        return $isUserAnSimpleUser;
+        return self::userIsSimple(Auth::user());
     }
 
     public static function clearSimpleUserCache(int $userId): void
@@ -85,5 +58,28 @@ class EmployeePositionUtility
     private static function generateKey(int $userId): string
     {
         return sprintf(self::SIMPLE_USER_KEY, $userId);
+    }
+
+    private static function userIsSimple(User $user): bool
+    {
+        $key = self::generateKey($user->id);
+        $isSimple = Cache::get($key);
+        if (null !== $isSimple) {
+            return $isSimple;
+        }
+
+        $isSimple = Employee::active()
+            ->whereHas('position', static function (Builder $query): void {
+                $query->where('name_en', '=', 'user')
+                    ->orWhere('name_en', '=', 'employee')
+                ;
+            })
+            ->where('user_id', $user->id)
+            ->exists()
+        ;
+
+        Cache::put($key, $isSimple, now()->addHour());
+
+        return $isSimple;
     }
 }
