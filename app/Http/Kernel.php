@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Http;
 
 use App\Http\Middleware\AccessControl;
+use App\Http\Middleware\AdminAccessMiddleware;
 use App\Http\Middleware\AntiXssMiddleware;
 use App\Http\Middleware\Authenticate;
 use App\Http\Middleware\Authorize;
@@ -98,6 +99,7 @@ class Kernel extends HttpKernel
             TrackLastActiveAt::class,
             AccessControl::class,
             AntiXssMiddleware::class,
+            AdminAccessMiddleware::class
         ],
     ];
 
