@@ -11,7 +11,7 @@
             <div class="header p-0 card-info sticky-header d-flex justify-content-between" style="overflow:unset;">
                 <div class="d-flex">
                 <a href="{{ safe_route('salesflow.invoice.list', ['tab' => 'waiting']) }}"
-                   class="item {{ request('tab') === 'waiting' ? 'active' : '' }}">
+                   class="item {{ request('tab', 'waiting') === 'waiting' ? 'active' : '' }}">
                         <div class="d-flex gap-2">
                             <span class="title">در انتظار تایید</span>
                             <div class="xs badge-primary bg-primary-40 rounded" style="width: 24px;height:24px">

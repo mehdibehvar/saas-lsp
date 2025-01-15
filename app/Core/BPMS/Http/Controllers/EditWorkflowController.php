@@ -31,6 +31,8 @@ use App\Core\General\Services\BusinessEvent\EventFetcher;
 use App\Core\General\Services\BusinessEvent\EventVariableExtractor;
 use App\Core\General\Services\BusinessEvent\TargetUsers;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Notify\Entities\PredefinedMessage;
+use App\Core\Notify\Http\Transformers\V3\Admin\PredefinedMessageTransformer;
 use App\Core\Platform\Event\Entities\Event;
 use App\Core\User\Events\UserRegistered;
 use App\Modules\HLMS\Events\EnrolledHLMSCourse;
@@ -75,6 +77,15 @@ class EditWorkflowController
             ->groupBy(['entity_type', 'entity_id'])
         ;
         $dedicatedOwners = DedicatedOwnerTransformer::collection($request, $dedicatedOwners);
+        $predefinedMessages = PredefinedMessage::query()
+            ->where('entity_type', '=', $workflow->getMorphClass())
+            ->where('entity_id', '=', $workflow->getKey())
+            ->get()
+        ;
+        $predefinedMessages = (new PredefinedMessageTransformer($request))
+            ->transformMany($predefinedMessages)
+            ->toArray()
+        ;
 
         return WebResponse::view(
             'modules.bpms.workflow.form',
@@ -90,6 +101,7 @@ class EditWorkflowController
                 'variableTypes',
                 'delayedActionTypes',
                 'dedicatedOwners',
+                'predefinedMessages',
             )
         );
     }

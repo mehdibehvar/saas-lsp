@@ -15,7 +15,7 @@
         <i class="icon si-calendar-note-r"></i>
         <span class="title">برنامه توزیع</span>
     </div>
-    <div class="item cursor-pointer {{ $tab == 'preparedMessages' ? 'active' : '' }}">
+    <div class="item cursor-pointer {{ $tab == 'predefined-message' ? 'active' : '' }}">
         <i class="icon si-comment-text-r"></i>
         <span class="title">پیام‌های آماده</span>
     </div>

@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Modules\CMS\Database\Factories;
 
 use App\Modules\CMS\Entities\Hook;
+use App\Modules\CMS\Enums\HookDownloadType;
 use App\Modules\CMS\Enums\HookStatus;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -40,6 +41,27 @@ class HooksFactory extends Factory
             'banner'      => 'examples/banner.jpg',
             'persona_id'  => null,
             'status'      => $this->faker->randomElement(HookStatus::cases())->value,
+            'fields'      => [
+                'conditions' => [
+                    'required_login'      => $this->faker->boolean(),
+                    'hook_download_type'  => $this->faker->randomElement(HookDownloadType::cases())->value,
+                    'hook_download_count' => $this->faker->numberBetween(1, 10),
+                ],
+                'inputs' => [
+                    'full_name' => [
+                        'active'   => $this->faker->boolean(),
+                        'required' => $this->faker->boolean(),
+                    ],
+                    'mobile' => [
+                        'active'   => $this->faker->boolean(),
+                        'required' => $this->faker->boolean(),
+                    ],
+                    'email' => [
+                        'active'   => $this->faker->boolean(),
+                        'required' => $this->faker->boolean(),
+                    ],
+                ],
+            ],
         ];
     }
 }
