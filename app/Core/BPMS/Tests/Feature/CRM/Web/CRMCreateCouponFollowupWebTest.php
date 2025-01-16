@@ -106,6 +106,22 @@ class CRMCreateCouponFollowupWebTest extends WebTestBase
             ]
         );
         self::assertDatabaseHas(
+            (new Followup)->getTable(),
+            [
+                'task_id' => $task->id,
+                'type' => FollowupType::Notice,
+                'created_by' => $owner->id,
+                'result' => trans(
+                    'bpms::followup-messages.coupon_followup_notice_message',
+                    [
+                        'full_name' => $task->full_name ?? $task->user->full_name ?? '',
+                        'label'     => $label,
+                        'product'   => $task->entity_title
+                    ]
+                ),
+            ]
+        );
+        self::assertDatabaseHas(
             (new Coupon)->getTable(),
             [
                 'creator_id' => $owner->id,

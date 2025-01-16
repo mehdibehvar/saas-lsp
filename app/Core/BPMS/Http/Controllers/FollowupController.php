@@ -41,17 +41,15 @@ class FollowupController
         CreateFollowupRequest $request,
         CreateFollowup $createFollowup
     ) {
-        $referId = (int) $request->get('refer_to_id');
-        $type = $task->owner_id !== $referId ? FollowupType::Refer : FollowupType::Followup;
         $priority = $request->get('priority');
 
         DB::beginTransaction();
         try {
-            $followupData = FollowupMapper::mapRequestToFollowup($request, $task, $type);
+            $followupData = FollowupMapper::mapRequestToFollowup($request, $task);
             $createFollowup->execute($followupData);
 
             $task->priority          = $priority ? TaskPriority::from($priority) : $task->priority;
-            $task->owner_id          = $referId;
+            $task->owner_id          = (int) $request->get('refer_to_id');
             $task->failure_reason_id = OrNull::intOrNull($request->get('failureReason'));
             if (FollowupType::Refer === $followupData->type) {
                 $task->pinned = true;

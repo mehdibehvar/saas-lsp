@@ -50,9 +50,9 @@ class FollowupMapper
     public static function mapRequestToFollowup(
         Request $request,
         Task $task,
-        FollowupType $type = FollowupType::Followup
     ): FollowupDTO {
         $referId                          = (int) $request->get('refer_to_id');
+        $type = $task->owner_id !== $referId ? FollowupType::Refer : FollowupType::Followup;
         $followupData                     = new FollowupDTO($task, $type);
         $followupData->creatorId          = $request->user()->id;
         $followupData->stateId            = OrNull::intOrNull($request->get('state'));
@@ -111,9 +111,9 @@ class FollowupMapper
         $noticeData->result    = trans(
             'bpms::followup-messages.coupon_followup_notice_message',
             [
-                'full_name' => $coupon->label,
-                'label'     => $task->full_name ?? $task->user->full_name ?? '',
-                'product'   => $task->entity_title
+                'label'     => $coupon->label,
+                'full_name' => $task->full_name ?? $task->user->full_name ?? '',
+                'product'   => $task->entity_title,
             ]
         );
         $noticeData->channel   = FollowupChannel::Sms;
