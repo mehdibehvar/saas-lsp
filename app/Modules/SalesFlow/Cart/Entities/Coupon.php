@@ -107,25 +107,6 @@ class Coupon extends BaseModel implements HasCoreMedia
         return $label;
     }
 
-    public function prepareCoupon(CouponData $couponData)
-    {
-        $this->creator_id = $couponData->creatorId;
-        $this->label = $couponData->label;
-        $this->type = $couponData->type;
-        $this->value = $couponData->value;
-        $this->capacity = $couponData->capacity;
-        $this->available_count = $couponData->availableCount;
-        $this->min_cart_price = $couponData->minCartPrice;
-        $this->expires_at = $couponData->expiresAt;
-        $this->must_have_entities = $couponData->mustHaveEntities;
-        $this->apply_separately_to_all = $couponData->applySeparatelyToAll;
-        $this->limit_per_user = $couponData->limitPerUser;
-        $this->owner_type = $couponData->ownerType;
-        $this->owner_id = $couponData->ownerId;
-
-        return $this;
-    }
-
     public function isActive()
     {
         return (! $this->expires_at || $this->expires_at > now()) && $this->available_count > 0;

@@ -23,15 +23,14 @@ use App\Core\User\Repositories\UserRepository;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\SalesFlow\Cart\DTOs\CartItemDTO;
 use App\Modules\SalesFlow\Cart\DTOs\CouponData;
-use App\Modules\SalesFlow\Cart\DTOs\CouponEntitiesDTO;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
-use App\Modules\SalesFlow\Cart\Entities\CouponEntity;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Enums\CartType;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use App\Modules\SalesFlow\Cart\Services\CartService;
 use App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplier;
+use App\Modules\SalesFlow\Cart\Services\CouponService;
 use App\Modules\SalesFlow\Payment\Entities\Gateway;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
@@ -88,14 +87,9 @@ class CreateProforma
             type          : CouponType::PERCENT,
             value         : $discountPercentage,
             capacity      : 1,
-            availableCount: 1,
         );
-
-        $coupon = (new Coupon())->prepareCoupon($couponData);
-        $coupon->save();
-        $couponEntitiesData = new CouponEntitiesDTO($coupon->id, [$proforma->user->id], []);
-        CouponEntity::sync($coupon, $couponEntitiesData);
-
+        $couponData->applicableUsers = [$proforma->user->id];
+        $coupon = resolve(CouponService::class)->create($couponData);
         (new CouponApplier($proforma, $coupon->label, $proforma->user))->apply();
 
         return $coupon;
@@ -115,7 +109,7 @@ class CreateProforma
 
     private function registerCashPayment(Cart $proforma, ProformaDTO $data): Payment
     {
-        if ($proforma->final_price !== $data->finalPrice) {
+        if ((int) $proforma->final_price !== $data->finalPrice) {
             throw ProformaException::totalPriceMismatch();
         }
         $payment = new Payment();

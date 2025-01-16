@@ -6,6 +6,7 @@ use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Cart\DTOs\CouponData;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
+use App\Modules\SalesFlow\Cart\Services\CouponService;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Validator;
 use InvalidArgumentException;
@@ -46,9 +47,9 @@ class CouponGenerator extends Command
         $creator = $this->getCreator($options['creator']);
         $this->progressBar->start($count);
         while ($count > 0) {
-            (new Coupon)
-                ->prepareCoupon($this->getCouponData($options, $creator->id))
-                ->save();
+            resolve(CouponService::class)->create(
+                $this->getCouponData($options, $creator->id)
+            );
             --$count;
             $this->progressBar->advance();
         }
@@ -110,7 +111,6 @@ class CouponGenerator extends Command
             Coupon::newLabel($arguments['prefix'], $arguments['max_label_len'] ?? null),
             $type,
             $arguments['value'],
-            1,
             1,
         );
 

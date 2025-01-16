@@ -24,6 +24,7 @@ use App\Core\BPMS\Enums\FollowupChannel;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Enums\SuccessProbability;
 use App\Core\General\Utilities\OrNull;
+use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
@@ -79,6 +80,23 @@ class FollowupMapper
         $followupDTO->channel   = FollowupChannel::from($channel);
         $followupDTO->payload->addItem('content', $content);
         $followupDTO->payload->addItem('email_title', $request->get('email_title'));
+
+        return $followupDTO;
+    }
+
+    public static function mapRequestToCoupon(
+        Request $request,
+        Task    $task,
+        Coupon $coupon,
+    ): FollowupDTO {
+        $followupDTO            = new FollowupDTO($task, FollowupType::Coupon);
+        $followupDTO->creatorId = $request->user()->id;
+        $followupDTO->result    = trans(
+            'bpms::followup-messages.coupon_followup_registered',
+            [
+                'label' => $coupon->label,
+            ]
+        );
 
         return $followupDTO;
     }
