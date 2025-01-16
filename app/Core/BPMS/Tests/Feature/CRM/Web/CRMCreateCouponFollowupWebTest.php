@@ -76,7 +76,7 @@ final class CRMCreateCouponFollowupWebTest extends WebTestBase
             taskData    : [
                 'owner_id' => $owner->id,
             ],
-            stateData   : static fn () => [
+            stateData   : fn () => [
                 'position' => Arr::random([StatePosition::Start, StatePosition::Middle]),
             ],
         );

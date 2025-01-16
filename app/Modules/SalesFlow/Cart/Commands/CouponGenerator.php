@@ -123,11 +123,14 @@ class CouponGenerator extends Command
     {
         $type = CouponType::from($arguments['type']);
         $data = new CouponData(
-            $creatorId,
-            Coupon::newLabel($arguments['prefix'], $arguments['max_label_len'] ?? null),
-            $type,
-            $arguments['value'],
-            1,
+            creatorId: $creatorId,
+            label: Coupon::newLabel(
+                           $arguments['prefix'],
+                           $arguments['max_label_len'] ?? null
+                       ),
+            type: $type,
+            value: $arguments['value'],
+            capacity: 1,
         );
 
         return $data->setMinCartPrice($arguments['min_cart_price'] ?? 0);

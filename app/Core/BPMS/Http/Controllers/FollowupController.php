@@ -116,8 +116,8 @@ class FollowupController
 
         try {
             $noticeData = FollowupMapper::mapRequestToNotice($request, $task);
-            $followup   = $createFollowup->execute($noticeData);
-            resolve(FollowupNoticeSender::class)->send($followup);
+            $notice     = $createFollowup->execute($noticeData);
+            resolve(FollowupNoticeSender::class)->send($notice);
             DB::commit();
         } catch (\Throwable $exception) {
             DB::rollBack();

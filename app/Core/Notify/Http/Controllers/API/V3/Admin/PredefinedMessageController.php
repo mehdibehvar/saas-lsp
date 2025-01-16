@@ -8,7 +8,6 @@ use App\Core\Notify\Http\Transformers\V3\Admin\PredefinedMessageTransformer;
 use App\Core\Notify\Repositories\PredefinedMessageRepository;
 use App\Http\Controllers\BaseAdminAPIController;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Support\Facades\Auth;
 
 class PredefinedMessageController extends BaseAdminAPIController
 {

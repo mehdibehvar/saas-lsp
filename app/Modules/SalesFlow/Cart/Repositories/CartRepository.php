@@ -20,7 +20,6 @@ namespace App\Modules\SalesFlow\Cart\Repositories;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Enums\CartType;
 use App\Repositories\BaseRepository;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 class CartRepository extends BaseRepository
