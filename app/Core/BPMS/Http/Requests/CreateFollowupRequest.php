@@ -70,12 +70,14 @@ class CreateFollowupRequest extends BaseRequest
             ],
             'notice_toggle' => 'nullable|in:on',
             'notice_channel' => [
+                'nullable',
                 new RequiredIf(
                     fn () => (bool) $this->get('notice-toggle'),
                 ),
                 'in:sms'
             ],
             'notice_content' => [
+                'nullable',
                 new RequiredIf(
                     fn () => (bool) $this->get('notice-toggle'),
                 ),
@@ -91,6 +93,8 @@ class CreateFollowupRequest extends BaseRequest
             'failureReason' => 'دلیل شکست',
             'refer_to_id' => 'همکار',
             'result' => 'نتیجه پیگیری',
+            'notice_channel' => 'چنل ارسال',
+            'notice_content' => 'محتوای پیغام',
         ];
     }
 }

@@ -18,7 +18,6 @@ declare(strict_types = 1);
 namespace Database\Seeders;
 
 use App\Core\BI\Database\Seeders\BiDatabaseSeeder;
-use App\Core\BPMS\Database\Seeders\BPMSSettingsSeeder;
 use App\Core\CustomStatus\Database\Seeders\CustomStatusTableSeeder;
 use App\Core\Platform\Database\Seeders\MonitoringSettingsSeeder;
 use App\Core\Platform\Database\Seeders\ServicesSettingsSeeder;
@@ -62,7 +61,6 @@ class ProductionSeeder extends Seeder
             GatewaySeeder::class,
             SeoSettingsSeeder::class,
             MonitoringSettingsSeeder::class,
-            BPMSSettingsSeeder::class,
             CustomStatusTableSeeder::class,
             IconSeeder::class,
         ]);
