@@ -41,6 +41,7 @@ class CouponData implements Arrayable
     public ?string $ownerType = null;
 
     public array $applicableEntities = [];
+
     public array $applicableUsers = [];
 
     public function __construct(

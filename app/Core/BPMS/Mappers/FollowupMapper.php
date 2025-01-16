@@ -52,7 +52,7 @@ class FollowupMapper
         Task $task,
     ): FollowupDTO {
         $referId                          = (int) $request->get('refer_to_id');
-        $type = $task->owner_id !== $referId ? FollowupType::Refer : FollowupType::Followup;
+        $type                             = $task->owner_id !== $referId ? FollowupType::Refer : FollowupType::Followup;
         $followupData                     = new FollowupDTO($task, $type);
         $followupData->creatorId          = $request->user()->id;
         $followupData->stateId            = OrNull::intOrNull($request->get('state'));
@@ -71,10 +71,10 @@ class FollowupMapper
 
     public static function mapRequestToNotice(
         Request $request,
-        Task    $task,
+        Task $task,
     ): FollowupDTO {
-        $channel = $request->get('notice_channel') ?? $request->get('channel');
-        $content = $request->get('notice_content') ?? $request->get('content');
+        $channel                 = $request->get('notice_channel') ?? $request->get('channel');
+        $content                 = $request->get('notice_content') ?? $request->get('content');
         $followupData            = new FollowupDTO($task, FollowupType::Notice);
         $followupData->creatorId = $request->user()->id;
         $followupData->channel   = FollowupChannel::from($channel);
@@ -86,7 +86,7 @@ class FollowupMapper
 
     public static function mapRequestToCouponFollowup(
         Request $request,
-        Task    $task,
+        Task $task,
         Coupon $coupon,
     ): FollowupDTO {
         $followupData            = new FollowupDTO($task, FollowupType::Coupon);
@@ -103,7 +103,7 @@ class FollowupMapper
 
     public static function mapRequestToCouponNotice(
         Request $request,
-        Task    $task,
+        Task $task,
         Coupon $coupon,
     ): FollowupDTO {
         $noticeData            = new FollowupDTO($task, FollowupType::Notice);
@@ -116,7 +116,7 @@ class FollowupMapper
                 'product'   => $task->entity_title,
             ]
         );
-        $noticeData->channel   = FollowupChannel::Sms;
+        $noticeData->channel = FollowupChannel::Sms;
         $noticeData->payload->addItem('content', $noticeData->result);
 
         return $noticeData;

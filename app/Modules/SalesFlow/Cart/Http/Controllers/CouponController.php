@@ -58,13 +58,13 @@ class CouponController
 
     public function createOrUpdate(Request $request, Coupon $coupon)
     {
-        $validator      = CouponValidator::validateOrFail($request->all());
+        $validator = CouponValidator::validateOrFail($request->all());
 
         $ownerEntity = EntitiesMapService::getEntity(
             $validator->get('owner_type'),
             $validator->get('owner_id')
         );
-        $data = CouponMapper::mapRequestToDTO($request, $ownerEntity);
+        $data          = CouponMapper::mapRequestToDTO($request, $ownerEntity);
         $couponService = resolve(CouponService::class);
 
         if ($coupon->exists) {

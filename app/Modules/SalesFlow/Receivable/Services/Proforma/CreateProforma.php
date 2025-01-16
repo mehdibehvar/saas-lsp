@@ -30,6 +30,7 @@ use App\Modules\SalesFlow\Cart\Enums\CartType;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use App\Modules\SalesFlow\Cart\Services\CartService;
 use App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplier;
+use App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplierException;
 use App\Modules\SalesFlow\Cart\Services\CouponService;
 use App\Modules\SalesFlow\Payment\Entities\Gateway;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
@@ -49,14 +50,14 @@ class CreateProforma
 
     /**
      * @throws ProformaException
-     * @throws \App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplierException
+     * @throws CouponApplierException
      */
     public function create(ProformaDTO $data): Cart
     {
         if ($this->hasDuplicateEntity($data->items)) {
             throw ProformaException::existsDuplicatedEntity();
         }
-        $user = $this->getUserByMobile($data->mobile);
+        $user  = $this->getUserByMobile($data->mobile);
         $items = $this->normalizeItems($data->items);
         $this->checkHaveAlreadyEnrolled($user, $items);
         $this->cancelCartsOfUser($user);
@@ -65,7 +66,7 @@ class CreateProforma
         $proforma->save();
 
         $this->itemsAddToCart($items, $proforma);
-        $coupon = $this->createCoupon($proforma, $data->discountPercentage);
+        $coupon   = $this->createCoupon($proforma, $data->discountPercentage);
         $payments = $this->registerPayments($data, $proforma);
         $proforma->refresh();
 
@@ -73,11 +74,11 @@ class CreateProforma
     }
 
     /**
-     * @throws \App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplierException
+     * @throws CouponApplierException
      */
     private function createCoupon(Cart $proforma, int $discountPercentage): ?Coupon
     {
-        if ($discountPercentage === 0) {
+        if (0 === $discountPercentage) {
             return null;
         }
 
@@ -89,7 +90,7 @@ class CreateProforma
             capacity      : 1,
         );
         $couponData->applicableUsers = [$proforma->user->id];
-        $coupon = resolve(CouponService::class)->create($couponData);
+        $coupon                      = resolve(CouponService::class)->create($couponData);
         (new CouponApplier($proforma, $coupon->label, $proforma->user))->apply();
 
         return $coupon;
@@ -100,7 +101,7 @@ class CreateProforma
      */
     private function registerPayments(ProformaDTO $data, Cart $proforma): Collection
     {
-        if ($data->isInstallment && ! empty($data->installments)) {
+        if ($data->isInstallment && !empty($data->installments)) {
             return $this->registerInstallments($proforma, $data);
         }
 
@@ -132,7 +133,7 @@ class CreateProforma
      */
     private function registerInstallments(Cart $proforma, ProformaDTO $data): Collection
     {
-        $payments = collect();
+        $payments           = collect();
         $installmentsAmount = array_sum(
             array_column($data->installments, 'amount')
         );
@@ -178,7 +179,7 @@ class CreateProforma
 
     private function getUserByMobile(string $mobile): User
     {
-        if (! is_valid_mobile($mobile)) {
+        if (!is_valid_mobile($mobile)) {
             throw ProformaException::invalidMobile();
         }
 
@@ -188,17 +189,20 @@ class CreateProforma
         if (!$user) {
             $task = resolve(TaskRepository::class)
                 ->where('mobile', $mobile)
-                ->first();
+                ->first()
+            ;
 
             $fullName = null;
             if ($task) {
                 $fullName = $task->full_name;
             }
             $user = $userRepository->create([
-                'mobile' => $mobile,
+                'mobile'       => $mobile,
                 'display_name' => $fullName,
-                'real_name' => $fullName,
-                'meta' => ['mobile_verified' => true]
+                'real_name'    => $fullName,
+                'meta'         => [
+                    'mobile_verified' => true,
+                ],
             ]);
         }
 
@@ -229,7 +233,7 @@ class CreateProforma
                 throw ProformaException::selectedEntityNotFound();
             }
             $item['entity'] = $entity;
-            $item['quantity'] = $item['quantity'] ?? 1;
+            $item['quantity'] ??= 1;
             $data[] = $item;
         }
 

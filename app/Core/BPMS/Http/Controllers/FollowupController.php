@@ -44,6 +44,7 @@ class FollowupController
         $priority = $request->get('priority');
 
         DB::beginTransaction();
+
         try {
             $followupData = FollowupMapper::mapRequestToFollowup($request, $task);
             $createFollowup->execute($followupData);
@@ -58,7 +59,7 @@ class FollowupController
 
             if ($request->has('notice_toggle')) {
                 $noticeData = FollowupMapper::mapRequestToNotice($request, $task);
-                $notice = $createFollowup->execute($noticeData);
+                $notice     = $createFollowup->execute($noticeData);
                 resolve(FollowupNoticeSender::class)->send($notice);
             }
             DB::commit();
@@ -82,15 +83,16 @@ class FollowupController
         CouponValidator::validateOrFail($request->all());
 
         DB::beginTransaction();
+
         try {
             $couponData = CouponMapper::mapRequestToDTO($request, $task);
-            $coupon = resolve(CouponService::class)->create($couponData);
+            $coupon     = resolve(CouponService::class)->create($couponData);
 
             $followupData = FollowupMapper::mapRequestToCouponFollowup($request, $task, $coupon);
             $createFollowup->execute($followupData);
 
             $noticeData = FollowupMapper::mapRequestToCouponNotice($request, $task, $coupon);
-            $notice = $createFollowup->execute($noticeData);
+            $notice     = $createFollowup->execute($noticeData);
             resolve(FollowupNoticeSender::class)->send($notice);
             DB::commit();
         } catch (\Throwable $exception) {
@@ -106,17 +108,18 @@ class FollowupController
     }
 
     public function sendMessage(
-        Task           $task,
+        Task $task,
         FollowupSendMessageRequest $request,
         CreateFollowup $createFollowup
     ) {
         DB::beginTransaction();
+
         try {
             $noticeData = FollowupMapper::mapRequestToNotice($request, $task);
-            $followup = $createFollowup->execute($noticeData);
+            $followup   = $createFollowup->execute($noticeData);
             resolve(FollowupNoticeSender::class)->send($followup);
             DB::commit();
-        }catch (\Throwable $exception) {
+        } catch (\Throwable $exception) {
             DB::rollBack();
             Log::error($exception->getMessage(), compact('exception'));
 
