@@ -14,7 +14,7 @@ use Illuminate\Http\Request;
 
 class CouponMapper
 {
-    public static function mapRequestToDTo(
+    public static function mapRequestToDTO(
         Request            $request,
         ?BaseModelContract $ownerEntity = null,
     ): CouponData {

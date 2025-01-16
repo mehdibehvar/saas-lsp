@@ -64,7 +64,7 @@ class CouponController
             $validator->get('owner_type'),
             $validator->get('owner_id')
         );
-        $data = CouponMapper::mapRequestToDTo($request, $ownerEntity);
+        $data = CouponMapper::mapRequestToDTO($request, $ownerEntity);
         $couponService = resolve(CouponService::class);
 
         if ($coupon->exists) {

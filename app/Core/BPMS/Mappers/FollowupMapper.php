@@ -75,29 +75,50 @@ class FollowupMapper
     ): FollowupDTO {
         $channel = $request->get('notice_channel') ?? $request->get('channel');
         $content = $request->get('notice_content') ?? $request->get('content');
-        $followupDTO            = new FollowupDTO($task, FollowupType::Notice);
-        $followupDTO->creatorId = $request->user()->id;
-        $followupDTO->channel   = FollowupChannel::from($channel);
-        $followupDTO->payload->addItem('content', $content);
-        $followupDTO->payload->addItem('email_title', $request->get('email_title'));
+        $followupData            = new FollowupDTO($task, FollowupType::Notice);
+        $followupData->creatorId = $request->user()->id;
+        $followupData->channel   = FollowupChannel::from($channel);
+        $followupData->payload->addItem('content', $content);
+        $followupData->payload->addItem('email_title', $request->get('email_title'));
 
-        return $followupDTO;
+        return $followupData;
     }
 
-    public static function mapRequestToCoupon(
+    public static function mapRequestToCouponFollowup(
         Request $request,
         Task    $task,
         Coupon $coupon,
     ): FollowupDTO {
-        $followupDTO            = new FollowupDTO($task, FollowupType::Coupon);
-        $followupDTO->creatorId = $request->user()->id;
-        $followupDTO->result    = trans(
+        $followupData            = new FollowupDTO($task, FollowupType::Coupon);
+        $followupData->creatorId = $request->user()->id;
+        $followupData->result    = trans(
             'bpms::followup-messages.coupon_followup_registered',
             [
                 'label' => $coupon->label,
             ]
         );
 
-        return $followupDTO;
+        return $followupData;
+    }
+
+    public static function mapRequestToCouponNotice(
+        Request $request,
+        Task    $task,
+        Coupon $coupon,
+    ): FollowupDTO {
+        $noticeData            = new FollowupDTO($task, FollowupType::Notice);
+        $noticeData->creatorId = $request->user()->id;
+        $noticeData->result    = trans(
+            'bpms::followup-messages.coupon_followup_notice_message',
+            [
+                'full_name' => $coupon->label,
+                'label'     => $task->full_name ?? $task->user->full_name ?? '',
+                'product'   => $task->entity_title
+            ]
+        );
+        $noticeData->channel   = FollowupChannel::Sms;
+        $noticeData->payload->addItem('content', $noticeData->result);
+
+        return $noticeData;
     }
 }

@@ -85,11 +85,15 @@ class FollowupController
 
         DB::beginTransaction();
         try {
-            $couponData = CouponMapper::mapRequestToDTo($request, $task);
+            $couponData = CouponMapper::mapRequestToDTO($request, $task);
             $coupon = resolve(CouponService::class)->create($couponData);
 
-            $followupDTO = FollowupMapper::mapRequestToCoupon($request, $task, $coupon);
-            $createFollowup->execute($followupDTO);
+            $followupData = FollowupMapper::mapRequestToCouponFollowup($request, $task, $coupon);
+            $createFollowup->execute($followupData);
+
+            $noticeData = FollowupMapper::mapRequestToCouponNotice($request, $task, $coupon);
+            $notice = $createFollowup->execute($noticeData);
+            resolve(FollowupNoticeSender::class)->send($notice);
             DB::commit();
         } catch (\Throwable $exception) {
             DB::rollBack();
@@ -110,8 +114,8 @@ class FollowupController
     ) {
         DB::beginTransaction();
         try {
-            $followupDTO = FollowupMapper::mapRequestToNotice($request, $task);
-            $followup = $createFollowup->execute($followupDTO);
+            $noticeData = FollowupMapper::mapRequestToNotice($request, $task);
+            $followup = $createFollowup->execute($noticeData);
             resolve(FollowupNoticeSender::class)->send($followup);
             DB::commit();
         }catch (\Throwable $exception) {
