@@ -67,6 +67,8 @@ class Mailable extends BaseMailable
             view: $this->template->getTheme()->getView(),
             with: array_merge([
                 'level'      => null,
+                'mainTitle'  => $this->template->getMainTitle(),
+                'action'     => $this->template->getAction(),
                 'introLines' => $lines,
                 'outroLines' => [],
             ], $this->template->getVars())

@@ -23,14 +23,12 @@ enum EmailTheme: string
     case Simple   = 'simple';
     case Common   = 'common';
     case Advanced = 'advanced';
-    case OTP      = 'otp';
 
     public function getView(): string
     {
         return match ($this) {
             self::Simple => 'vendor.notifications.email',
-            self::Default, self::Common, self::Advanced => 'emails.normal',
-            self::OTP => 'emails.otp',
+            self::Default, self::Common, self::Advanced => 'emails.default'
         };
     }
 
@@ -40,8 +38,7 @@ enum EmailTheme: string
             self::Default  => 'پیشفرض',
             self::Simple   => 'ساده',
             self::Common   => 'معمولی',
-            self::Advanced => 'پیشرفته',
-            self::OTP      => 'کدیکبار مصرف',
+            self::Advanced => 'پیشرفته'
         };
     }
 }

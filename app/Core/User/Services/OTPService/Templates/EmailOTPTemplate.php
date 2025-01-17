@@ -29,11 +29,13 @@ class EmailOTPTemplate extends EmailTemplateAbstract
 
     protected string $mailSubject = 'کد یکبار مصرف';
 
-    protected EmailTheme $theme = EmailTheme::OTP;
+    protected EmailTheme $theme = EmailTheme::Default;
 
     public function __construct(
         protected string $token
     ) {
+        $this->setMainTitle('کد ورود و تایید شما');
+        $this->setAction($this->token, '#', '000');
     }
 
     public function getVars(): array
@@ -50,6 +52,6 @@ class EmailOTPTemplate extends EmailTemplateAbstract
 
     public function getTemplate(): string
     {
-        return (string) $this->token;
+        return 'لطفا کد زیر رو در صفحه تاییدیه ایمیل وارد کنید';
     }
 }

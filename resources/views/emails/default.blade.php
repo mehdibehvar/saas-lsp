@@ -94,6 +94,7 @@
         h1,
         h2,
         h3,
+        a,
         p {
             min-width: 100% !important;
             width: 100% !important;
@@ -243,18 +244,18 @@
                                                                                     cellspacing="0" width="100%"
                                                                                     style="width:100%;">
                                                                                     <tr>
-                                                                                        @if(!empty($logo = setting('png_logo_url')))
-                                                                                        <td class="t1"><a
-                                                                                                href="#"
-                                                                                                style="font-size:0px;"
-                                                                                                target="_blank"><img
-                                                                                                    class="t0"
-                                                                                                    style="display:block;border:0;height:auto;width:100%;Margin:0;max-width:100%;"
-                                                                                                    width="76"
-                                                                                                    height="76"
-                                                                                                    alt="{{ setting('site_title') }}"
-                                                                                                    src="{{ $logo }}" /></a>
-                                                                                        </td>
+                                                                                        @if (!empty(($logo = setting('png_logo_url'))))
+                                                                                            <td class="t1"><a
+                                                                                                    href="#"
+                                                                                                    style="font-size:0px;"
+                                                                                                    target="_blank"><img
+                                                                                                        class="t0"
+                                                                                                        style="display:block;border:0;height:auto;width:100%;Margin:0;max-width:100%;"
+                                                                                                        width="76"
+                                                                                                        height="76"
+                                                                                                        alt="{{ setting('site_title') }}"
+                                                                                                        src="{{ $logo }}" /></a>
+                                                                                            </td>
                                                                                         @endif
                                                                                     </tr>
                                                                                 </table>
@@ -291,7 +292,12 @@
                                                                                         <td class="t7">
                                                                                             <h1 class="t6"
                                                                                                 style="margin:0;Margin:0;font-family:Vazirmatn,BlinkMacSystemFont,Segoe UI,Helvetica Neue,Arial,sans-serif;line-height:28px;font-weight:600;font-style:normal;font-size:24px;text-decoration:none;text-transform:none;letter-spacing:-1.2px;direction:ltr;color:#111111;text-align:center;mso-line-height-rule:exactly;mso-text-raise:1px;">
-                                                                                                کد ورود و تایید شما</h1>
+                                                                                                @if (isset($mainTitle))
+                                                                                                    {{ $mainTitle }}
+                                                                                                @else
+                                                                                                    {{ setting('site_title') }}
+                                                                                                @endif
+                                                                                            </h1>
                                                                                         </td>
                                                                                     </tr>
                                                                                 </table>
@@ -328,8 +334,9 @@
                                                                                         <td class="t13">
                                                                                             <p class="t11"
                                                                                                 style="margin:0;Margin:0;font-family:Vazirmatn,BlinkMacSystemFont,Segoe UI,Helvetica Neue,Arial,sans-serif;line-height:22px;font-weight:400;font-style:normal;font-size:15px;text-decoration:none;text-transform:none;letter-spacing:-0.6px;direction:ltr;color:#84828E;text-align:center;mso-line-height-rule:exactly;mso-text-raise:2px;">
-                                                                                                لطفا کد زیر رو در صفحه
-                                                                                                تاییدیه ایمیل وارد کنید
+                                                                                                @foreach ($introLines as $line)
+                                                                                                    {!! $line !!}
+                                                                                                @endforeach
                                                                                             </p>
                                                                                         </td>
                                                                                     </tr>
@@ -364,12 +371,16 @@
                                                                                     width="100%"
                                                                                     style="width:100%;">
                                                                                     <tr>
+                                                                                        @isset($action)
                                                                                         <td class="t19">
-                                                                                            <h1 class="t17"
-                                                                                                style="margin:0;Margin:0;font-family:Vazirmatn,BlinkMacSystemFont,Segoe UI,Helvetica Neue,Arial,sans-serif;line-height:28px;font-weight:900;font-style:normal;font-size:40px;text-decoration:none;text-transform:none;letter-spacing:1px;direction:ltr;color:#111111;text-align:center;mso-line-height-rule:exactly;mso-text-raise:-4px;">
-                                                                                                {{ $token }}
-                                                                                            </h1>
+                                                                                            <a
+                                                                                            href="{{ $action['url'] }}"
+                                                                                            class="t17"
+                                                                                                style="margin:0;Margin:0;font-family:Vazirmatn,BlinkMacSystemFont,Segoe UI,Helvetica Neue,Arial,sans-serif;line-height:28px;font-weight:900;font-style:normal;font-size:40px;text-decoration:none;text-transform:none;letter-spacing:1px;direction:ltr;color:#{{ $action['color'] }};text-align:center;mso-line-height-rule:exactly;mso-text-raise:-4px;">
+                                                                                                {{ $action['text'] }}
+                                                                                            </a>
                                                                                         </td>
+                                                                                        @endisset
                                                                                     </tr>
                                                                                 </table>
                                                                             </td>
@@ -384,6 +395,11 @@
                                                                         &nbsp;&nbsp;</div>
                                                                 </td>
                                                             </tr>
+                                                            <div class="content">
+                                                                @foreach ($outroLines as $line)
+                                                                    {!! $line !!}
+                                                                @endforeach
+                                                            </div>
                                                             <tr>
                                                                 <td align="center">
                                                                     <table class="t28" role="presentation"
@@ -423,6 +439,15 @@
                                                                     <div class="t30"
                                                                         style="mso-line-height-rule:exactly;mso-line-height-alt:17px;line-height:17px;font-size:1px;display:block;">
                                                                         &nbsp;&nbsp;</div>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>
+                                                                    <div class="content">
+                                                                        @foreach ($outroLines as $line)
+                                                                            {!! $line !!}
+                                                                        @endforeach
+                                                                    </div>
                                                                 </td>
                                                             </tr>
                                                             <tr>
