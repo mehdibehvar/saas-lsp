@@ -1,30 +1,38 @@
 <script setup>
 import { onMounted, ref } from 'vue';
-import { salesflowApi, lmsProductApi } from '../../../../assets/js/app/utilities/apiPath';
+import {
+  salesflowApi,
+  lmsProductApi,
+} from '../../../../assets/js/app/utilities/apiPath';
 import {
   get,
   post,
 } from '../../../../assets/js/app/utilities/httpClient/httpClient';
 import {
-  API_CONFIG, DATE_FORMAT,
+  API_CONFIG,
+  DATE_FORMAT,
   FORM_DEFAULTS,
   formatNumberWithCommas,
-  incrementDate, INITIAL_STATES,
-  LOADING_CONFIG, SEARCH_PARAMS,
+  incrementDate,
+  INITIAL_STATES,
+  LOADING_CONFIG,
+  SEARCH_PARAMS,
   TABLE_CONFIG,
-  useInvoice
+  useInvoice,
 } from './useInvoice';
 import Installment from './Installment.vue';
 import Proforma from './Proforma.vue';
 import Loading from 'vue-loading-overlay';
 import { toastErrorMessages } from '../../../../assets/js/app/utilities/v3-errorHandler';
 import DatePicker from 'vue3-persian-datetime-picker';
-import {invoiceMessages} from "../../../../assets/js/app/utilities/static-messages";
+import { invoiceMessages } from '../../../../assets/js/app/utilities/static-messages';
+import { watch } from 'vue';
+import Vselect2 from '../common/vue-select2/Vselect2.vue';
 
 const props = defineProps({
   mobile: {
     type: String,
-    required: true
+    required: true,
   },
 });
 const invoicesData = ref(INITIAL_STATES.INVOICE_DATA);
@@ -38,7 +46,6 @@ const proformaLoading = ref(false);
 const isSure = ref(FORM_DEFAULTS.IS_SURE_FALSE);
 const installmentData = ref([]);
 const expiresAt = ref('');
-
 const { totalSum, totalQuantities } = useInvoice(rows);
 const isInstallment = ref(FORM_DEFAULTS.IS_INSTALLMENT_FALSE);
 const addRow = () => {
@@ -61,50 +68,60 @@ const handleUpdateInstallmentMode = (data) => {
 const handleUpdateInstallment = (data) => {
   installmentData.value = data;
 };
-const handleSelectProduct = (event, rowIndex) => {
-  const selectedProduct = JSON.parse(event.target.value);
+const handleSelectProduct = (selectedOption, rowIndex) => {
+  console.log(selectedOption, rowIndex);
+  console.log(rows.value[0]);
+
   const isAlreadySelected = rows.value.some(
-    (row, index) => row.product.id === selectedProduct.id && index !== rowIndex,
+    (row, index) => index !== rowIndex && row.product?.id == selectedOption,
   );
   if (isAlreadySelected) {
-    event.target.value = JSON.stringify(INITIAL_STATES.EMPTY_PRODUCT);
+    // event.target.value = JSON.stringify(INITIAL_STATES.EMPTY_PRODUCT);
     toast(invoiceMessages.PRODUCT_DUPLICATE, 'warning');
   } else {
-    rows.value[rowIndex].product = selectedProduct;
+    rows.value[rowIndex].product = products.value.find(
+      (product) => product.id == selectedOption,
+    );
   }
 };
+
 const loadProducts = async (event) => {
-    const response = await get(
-      lmsProductApi.GET_PRODUCT_INDEX+`?per_page=${API_CONFIG.PER_PAGE}&orderBy=${API_CONFIG.ORDER_BY}
+  const response = await get(
+    lmsProductApi.GET_PRODUCT_INDEX +
+      `?per_page=${API_CONFIG.PER_PAGE}&orderBy=${API_CONFIG.ORDER_BY}
       &sortedBy=${API_CONFIG.SORT_DIRECTION}`,
-    );
-    if (response.status === true) {
-      products.value = response.result;
-      filteredProducts.value = products.value;
-    } else {
-      toastErrorMessages(response)
-    }
+  );
+  if (response.status === true) {
+    products.value = response.result;
+    filteredProducts.value = products.value;
+  } else {
+    toastErrorMessages(response);
+  }
 };
 
 const loadProforma = async () => {
   proformaLoading.value = true;
 
-  const url =
+  try {
+    const url =
       salesflowApi.GET_PROFORMA_INDEX +
       `?search=${SEARCH_PARAMS.PROFORMA_TYPES};user.mobile:${props.mobile}&searchFields=${SEARCH_PARAMS.SEARCH_FIELDS}
       &searchJoin=${SEARCH_PARAMS.SEARCH_JOIN}&withCount=${SEARCH_PARAMS.WITH_COUNT}&orderBy=${SEARCH_PARAMS.ORDER_BY}
       &sortedBy=${SEARCH_PARAMS.SORT_DIRECTION}`;
 
-  const response = await get(url);
+    const response = await get(url);
 
-  if (response.status === true) {
-    proformaIndex.value = response.result;
-  } else {
-    toastErrorMessages(response);
+    if (response.status === true) {
+      proformaIndex.value = response.result;
+    } else {
+      toastErrorMessages(response);
+    }
+  } catch (error) {
+    console.error(error);
+  } finally {
+    proformaLoading.value = false;
   }
-
-  proformaLoading.value = false;
-}
+};
 
 const validateDiscount = () => {
   if (discountPercent.value < 0) {
@@ -116,30 +133,28 @@ const validateDiscount = () => {
   }
 };
 onMounted(async () => {
-  expiresAt.value = incrementDate(new Date(), 0, 2)
+  expiresAt.value = incrementDate(new Date(), 0, 2);
   loading.value = true;
 
-    loadProducts();
-    loadProforma();
+  loadProducts();
+  loadProforma();
 
-    const response = await get(salesflowApi.GET_PROFORMA_SUGGESTED_ITEMS(props.mobile));
-    if (response.status === true) {
-      invoicesData.value = response.result;
-      rows.value = invoicesData.value.products.map((product) => {
-        return {
-          product: {
-            id: product.id,
-            title: product.title,
-            price: product.price,
-          },
-          quantity: FORM_DEFAULTS.INITIAL_QUANTITY,
-        };
-      });
-    } else {
-      toastErrorMessages(response);
-    }
+  const response = await get(
+    salesflowApi.GET_PROFORMA_SUGGESTED_ITEMS(props.mobile),
+  );
+  if (response.status === true) {
+    invoicesData.value = response.result;
+    rows.value = invoicesData.value.products.map((product) => {
+      return {
+        product: product,
+        quantity: FORM_DEFAULTS.INITIAL_QUANTITY,
+      };
+    });
+  } else {
+    toastErrorMessages(response);
+  }
 
-    loading.value = false;
+  loading.value = false;
 });
 
 const validateEntities = (rows) => {
@@ -150,7 +165,7 @@ const validateEntities = (rows) => {
     }
   }
   return true;
-}
+};
 
 async function handleSubmit() {
   if (isSure.value === FORM_DEFAULTS.IS_SURE_FALSE) {
@@ -171,10 +186,16 @@ async function handleSubmit() {
     type: 2,
     entities: entitiesData,
     mobile: props.mobile,
-    installments: isInstallment.value === FORM_DEFAULTS.IS_INSTALLMENT_TRUE ? installmentData.value : null,
-    discount_percentage: discountPercent.value ? discountPercent.value : FORM_DEFAULTS.DEFAULT_DISCOUNT,
+    installments:
+      isInstallment.value === FORM_DEFAULTS.IS_INSTALLMENT_TRUE
+        ? installmentData.value
+        : null,
+    discount_percentage: discountPercent.value
+      ? discountPercent.value
+      : FORM_DEFAULTS.DEFAULT_DISCOUNT,
     total_price: totalSum.value,
-    final_price: totalSum.value - (discountPercent.value / 100) * totalSum.value,
+    final_price:
+      totalSum.value - (discountPercent.value / 100) * totalSum.value,
     expires_at: expiresAt.value,
     is_installment: isInstallment.value,
     is_sure: isSure.value,
@@ -226,33 +247,39 @@ async function handleSubmit() {
           <tr>
             <td class="row-num">{{ TABLE_CONFIG.COLUMNS.ROW_NUMBER }}</td>
             <td>{{ TABLE_CONFIG.COLUMNS.PRODUCT }}</td>
-            <td :style="{'width': TABLE_CONFIG.STYLES.WIDTH.QUANTITY}">{{ TABLE_CONFIG.COLUMNS.QUANTITY }}</td>
-            <td :style="{'width': TABLE_CONFIG.STYLES.WIDTH.UNIT_PRICE}">{{ TABLE_CONFIG.COLUMNS.UNIT_PRICE }}</td>
-            <td :style="{'width': TABLE_CONFIG.STYLES.WIDTH.VAT}">{{ TABLE_CONFIG.COLUMNS.VAT }}</td>
-            <td :style="{'width': TABLE_CONFIG.STYLES.WIDTH.TOTAL}">{{ TABLE_CONFIG.COLUMNS.TOTAL_PRICE }}</td>
-            <td :style="{'width': TABLE_CONFIG.STYLES.WIDTH.ACTION}">{{ TABLE_CONFIG.COLUMNS.ACTIONS }}</td>
+            <td :style="{ width: TABLE_CONFIG.STYLES.WIDTH.QUANTITY }">
+              {{ TABLE_CONFIG.COLUMNS.QUANTITY }}
+            </td>
+            <td :style="{ width: TABLE_CONFIG.STYLES.WIDTH.UNIT_PRICE }">
+              {{ TABLE_CONFIG.COLUMNS.UNIT_PRICE }}
+            </td>
+            <td :style="{ width: TABLE_CONFIG.STYLES.WIDTH.VAT }">
+              {{ TABLE_CONFIG.COLUMNS.VAT }}
+            </td>
+            <td :style="{ width: TABLE_CONFIG.STYLES.WIDTH.TOTAL }">
+              {{ TABLE_CONFIG.COLUMNS.TOTAL_PRICE }}
+            </td>
+            <td :style="{ width: TABLE_CONFIG.STYLES.WIDTH.ACTION }">
+              {{ TABLE_CONFIG.COLUMNS.ACTIONS }}
+            </td>
           </tr>
         </thead>
         <tbody>
           <tr v-for="(row, index) in rows" :key="index">
             <td class="row-num">{{ index + 1 }}</td>
             <td class="product-td">
-              <select
-                class="select2 select2-standard"
-                @change="handleSelectProduct($event, index)"
-              >
-                <option :value="JSON.stringify(row.product)" selected>
-                  {{ row.product.title || 'انتخاب محصول' }}
-                </option>
-                <option
-                  v-if="products"
-                  v-for="product in products"
-                  :key="product.id"
-                  :value="JSON.stringify(product)"
-                >
-                  {{ product.title }}
-                </option>
-              </select>
+              <Vselect2
+                placeholder="انتخاب محصول"
+                :selectedValue="row.product"
+                :ajaxUrl="
+                  lmsProductApi.GET_PRODUCT_INDEX +
+                  `?per_page=${API_CONFIG.PER_PAGE}&orderBy=${API_CONFIG.ORDER_BY}
+                   &sortedBy=${API_CONFIG.SORT_DIRECTION}`
+                "
+                @update:value="
+                  (selectedOption) => handleSelectProduct(selectedOption, index)
+                "
+              ></Vselect2>
             </td>
             <td>
               <input
@@ -264,14 +291,16 @@ async function handleSubmit() {
             </td>
             <td>
               <span class="text-primary">{{
-                formatNumberWithCommas(row.product.price.main)
+                formatNumberWithCommas(row.product?.price.main)
               }}</span>
             </td>
             <td>
               <span>0</span>
             </td>
             <td>
-              {{ formatNumberWithCommas(row.product.price.main * row.quantity) }}
+              {{
+                formatNumberWithCommas(row.product?.price.main * row.quantity)
+              }}
             </td>
             <td>
               <button
@@ -365,7 +394,9 @@ async function handleSubmit() {
           بررسی کردم و از ثبت آن مطمئن هستم.
         </label>
       </div>
-      <button type="submit" class="btn btn-success" :disabled="proformaLoading">صدور پیش فاکتور</button>
+      <button type="submit" class="btn btn-success" :disabled="proformaLoading">
+        صدور پیش فاکتور
+      </button>
     </div>
   </form>
   <div class="table-responsive pb-3">
@@ -392,5 +423,8 @@ async function handleSubmit() {
 }
 .vpd-year-label {
   height: 36px !important;
+}
+.select2-container{
+  width: auto!important;
 }
 </style>

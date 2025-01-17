@@ -5,7 +5,7 @@ export const formatNumberWithCommas = (number) => {
 };
 export const useInvoice = (rows) => {
   const totalSum = computed(() =>
-    rows.value.reduce((sum, row) => sum + row.product.price.main, 0)
+    rows.value.reduce((sum, row) => sum + row.product?.price.main, 0)
   );
   const totalQuantities = computed(() =>
     rows.value.reduce((sum, row) => sum + row.quantity, 0)
