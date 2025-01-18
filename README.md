@@ -43,9 +43,6 @@
 - [mg_route](#mg_route)
 
 # Up and Running
-
-  
-
 7learn project is dockerized and for running on your machine you need to install docker first and run the command below
 
 to be able to work on the project
@@ -64,9 +61,6 @@ docker: >=20.10.0
 ````
 
 ## Install docker
-
-  
-
 As mentioned previously you need to install docker, in the following content you will find links that guids you to
 
 install docker on your prefer machine:           
@@ -76,85 +70,93 @@ install docker on your prefer machine:
 [Install on mac](https://docs.docker.com/desktop/install/mac-install)
 
 Install on windows - wait! واقعا میخوای روی ویندوز داکر نصب کنی؟!! برنامه‌نویس باید لینوکس باشه
-  
 
-## Install docker compose
+## Installation and Setup Guide
+To set up and run the project locally, follow the steps below. Ensure you have Docker and the necessary dependencies installed on your system before proceeding.
 
-[Install on ubuntu](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-compose-on-ubuntu-20-04)
+### Clone the Project and Navigate to Its Directory
+   Replace /your-path/project with the actual path where you want to clone the project.
 
-
-## Install project
-To install the project you need to run the command below in the root of your project
-
-```docker
-make up
+```shell
+cd /your-path/project
 ```
 
-The command above will install the project and all the dependencies that are needed to run the project.
+### Set Up the Environment File
 
-After running the command above you need to run the command below to install the composer dependencies.
+Copy the example .env file to create the required configuration file.
 
-```php
-cp .env.example .env && docker-compose exec app composer install
+```shell
+copy .env.example .env
 ```
 
-After running the command above you need to run the command below to initialize the project.
+### Build and Start Docker Containers
 
-Important:
-Before running this code, make sure you have filled the `.env` file with the correct values & also you have created the `telescope` database.
+Use the following commands to build and start the Docker containers:
 
-```php
-make init-project
-````
-
-You are done!
-### Run the project
-
-  
-
-by entering the command below in your root of your project the project starts running
-
-  
-
-```docker
-
-make up
-
+```shell
+docker compose build
+docker compose up -d 
 ```
 
-  
+Verify all services are running properly:
 
-### Down the project
-
-  
-
-by entering the command below your running container will be down and stop working
-
-  
-
-```docker
-
-make down
-
+```shell
+docker compose ps # check all services are OK
 ```
 
-  
+### Install PHP Dependencies
+
+Run the following command inside the lsp_app container to install PHP dependencies:
+
+```shell
+docker exec -it -u root lsp_app composer install
+```
+
+Note: When prompted for a GitHub token, provide your token here. Tokens are required to install specific dependencies.
+
+### Install Node.js Dependencies and Build Assets
+
+Install Node.js dependencies and build the frontend assets using the following commands:
+
+```shell
+docker exec -it lsp_node npm install
+docker exec -it lsp_node npm run build
+```
+
+### Initialize the Project 
+ 
+Run the initialization command to set up the project:
+
+```shell
+php artisan init:project
+```
+
+### Access the Project
+The project should now be accessible at: `http://localhost:8080`
+
+The web server's HTTP port is configured in the .env file. Adjust it as necessary.
+
+### Use the Default User Seed File
+   Default user data is included in the seed file. You can find it at:
+
+```shell
+less database/seeders/UsersSeeder.php
+```
+
+### Summary
+By completing these steps, the project will be fully set up and ready for use. For any issues during the installation process, please refer to the project's documentation or contact the maintainer.
 
 ### Run the artisan commands
 
-  
-
 For running your artisan command you need to add some extra prefix to your commands that you used to enter.
 
-  
+```shell
 
-```php
-
-docker-compose exec app php artisan route:list
+docker exec lsp_app php artisan route:list
 
 ```
 
-as it's clear you need to add ``docker-compose exec app`` at the beginning of your command because we are using docker!
+as it's clear you need to add ``docker exec lsp_app`` at the beginning of your command because we are using docker!
 
   
 

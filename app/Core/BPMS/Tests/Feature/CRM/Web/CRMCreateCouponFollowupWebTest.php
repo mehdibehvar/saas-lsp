@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\BPMS\Tests\Feature\CRM\Web;
 
 use App\Core\BPMS\Entities\Followup;
@@ -15,66 +30,77 @@ use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Arr;
 use Tests\WebTestBase;
 
-class CRMCreateCouponFollowupWebTest extends WebTestBase
+/**
+ * @internal
+ *
+ * @coversNothing
+ */
+final class CRMCreateCouponFollowupWebTest extends WebTestBase
 {
-    use WorkflowProvider;
     use WithFaker;
+    use WorkflowProvider;
 
-    public static function followupCouponDataProvider(): iterable
+    public static function provideCouponFollowupCreationCases(): iterable
     {
         return [
             'percent_coupon' => [
-                'type' => CouponType::PERCENT->value,
+                'type'  => CouponType::PERCENT->value,
                 'value' => 50,
             ],
             'amount_coupon' => [
-                'type' => CouponType::AMOUNT->value,
+                'type'  => CouponType::AMOUNT->value,
                 'value' => 2_000_000,
             ],
         ];
     }
 
     /**
-     * @dataProvider followupCouponDataProvider
+     * @dataProvider provideCouponFollowupCreationCases
      */
-    public function test_coupon_followup_creation(
+    public function testCouponFollowupCreation(
         string $type,
-        int    $value,
+        int $value,
     ): void {
         // Arrange
         $owner = User::factory()
             ->verified()
             ->withPosition('crm_expert')
-            ->create();
+            ->create()
+        ;
         $workflow = $this->provideWorkflow(
             stateCount  : 1,
             taskCount   : 1,
-            workflowData: ['type' => WorkflowType::Crm],
-            taskData    : ['owner_id' => $owner->id],
-            stateData   : fn() => [
+            workflowData: [
+                'type' => WorkflowType::Crm,
+            ],
+            taskData    : [
+                'owner_id' => $owner->id,
+            ],
+            stateData   : fn () => [
                 'position' => Arr::random([StatePosition::Start, StatePosition::Middle]),
             ],
         );
-        $task = $workflow->tasks->first();
-        $label = $this->faker->word;
-        $capacity = 50;
+        $task         = $workflow->tasks->first();
+        $label        = $this->faker->word;
+        $capacity     = 50;
         $limitPerUser = 1;
         $minCartPrice = 1_000_000;
-        $expiresAt = $this->faker->dateTimeBetween('+1 day', '+30 days')
-            ->format('Y-m-d H:i:s');
+        $expiresAt    = $this->faker->dateTimeBetween('+1 day', '+30 days')
+            ->format('Y-m-d H:i:s')
+        ;
 
         // Act
         $response = $this->actingAsAdmin($owner)
             ->post(
                 $this->getRoute($task),
                 [
-                    'label' => $label,
-                    'type' => $type,
-                    'value' => $value,
-                    'capacity' => $capacity,
-                    'limit_per_user' => $limitPerUser,
-                    'min_cart_price' => $minCartPrice,
-                    'expires_at' => $expiresAt,
+                    'label'               => $label,
+                    'type'                => $type,
+                    'value'               => $value,
+                    'capacity'            => $capacity,
+                    'limit_per_user'      => $limitPerUser,
+                    'min_cart_price'      => $minCartPrice,
+                    'expires_at'          => $expiresAt,
                     'applicable_entities' => [
                         "{$task->entity->getMorphClass()},{$task->entity->getKey()}",
                     ],
@@ -82,22 +108,23 @@ class CRMCreateCouponFollowupWebTest extends WebTestBase
                         $owner->id,
                     ],
                 ]
-            );
+            )
+        ;
 
         // Asserts
         $response->assertOk();
         self::assertTrue($response->json('success'));
-        self::assertEquals(
+        self::assertSame(
             trans('bpms::success-messages.followup_created'),
             $response->json('message')
         );
         self::assertDatabaseHas(
-            (new Followup)->getTable(),
+            (new Followup())->getTable(),
             [
-                'task_id' => $task->id,
-                'type' => FollowupType::Coupon,
+                'task_id'    => $task->id,
+                'type'       => FollowupType::Coupon,
                 'created_by' => $owner->id,
-                'result' => trans(
+                'result'     => trans(
                     'bpms::followup-messages.coupon_followup_registered',
                     [
                         'label' => $label,
@@ -106,16 +133,32 @@ class CRMCreateCouponFollowupWebTest extends WebTestBase
             ]
         );
         self::assertDatabaseHas(
-            (new Coupon)->getTable(),
+            (new Followup())->getTable(),
             [
-                'creator_id' => $owner->id,
-                'label' => $label,
-                'type' => $type,
-                'value' => $value,
-                'capacity' => $capacity,
+                'task_id'    => $task->id,
+                'type'       => FollowupType::Notice,
+                'created_by' => $owner->id,
+                'result'     => trans(
+                    'bpms::followup-messages.coupon_followup_notice_message',
+                    [
+                        'full_name' => $task->full_name ?? $task->user->full_name ?? '',
+                        'label'     => $label,
+                        'product'   => $task->entity_title,
+                    ]
+                ),
+            ]
+        );
+        self::assertDatabaseHas(
+            (new Coupon())->getTable(),
+            [
+                'creator_id'     => $owner->id,
+                'label'          => $label,
+                'type'           => $type,
+                'value'          => $value,
+                'capacity'       => $capacity,
                 'limit_per_user' => $limitPerUser,
                 'min_cart_price' => $minCartPrice,
-                'expires_at' => $expiresAt,
+                'expires_at'     => $expiresAt,
             ]
         );
     }
@@ -124,7 +167,9 @@ class CRMCreateCouponFollowupWebTest extends WebTestBase
     {
         return route(
             'bpms.workflow.followup.coupon',
-            ['task' => $task->id]
+            [
+                'task' => $task->id,
+            ]
         );
     }
 }

@@ -24,13 +24,13 @@ class CouponEntities extends MustHaveEntities
     public static function fromArray(?array $data): self
     {
         if (null === $data) {
-            return self::empty();
+            return static::empty();
         }
 
         $result = [];
         foreach ($data as $entity) {
             $explodedEntity              = explode(',', $entity);
-            list($entityType, $entityId) = $explodedEntity;
+            [$entityType, $entityId] = $explodedEntity;
             if (!\in_array($entityType, self::validEntityTypes(), true)) {
                 throw new LSPInvalidData('پارامتر ارسال شده معتبر نمی باشد.');
             }

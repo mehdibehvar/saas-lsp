@@ -6,7 +6,6 @@ use App\Modules\SalesFlow\Cart\Enums\CartType;
 use App\Modules\SalesFlow\Cart\Repositories\CartRepository;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
-use App\Modules\SalesFlow\Payment\Exceptions\Business\PaymentException;
 use App\Modules\SalesFlow\Payment\Repositories\PaymentRepository;
 
 class PaymentService

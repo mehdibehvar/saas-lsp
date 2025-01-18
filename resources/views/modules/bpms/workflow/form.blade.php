@@ -15,7 +15,7 @@
             @relativeInclude('partials.variable._index')
             @relativeInclude('partials.state._index')
             @relativeInclude('partials.distribution-plan._index')
-            @relativeInclude('partials.prepared-messages._index')
+            @relativeInclude('partials.predefined-messages._index')
             @relativeInclude('partials.failure-reason._index')
             @relativeInclude('partials.landing._index')
         </section>

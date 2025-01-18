@@ -12,7 +12,6 @@ use App\Core\BPMS\Services\FollowupNoticeSender;
 use App\Core\BPMS\Tests\WorkflowProvider;
 use App\Core\Notify\Entities\Notification;
 use App\Core\Notify\Enums\NotificationType;
-use App\Core\User\Entities\User;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Mail;

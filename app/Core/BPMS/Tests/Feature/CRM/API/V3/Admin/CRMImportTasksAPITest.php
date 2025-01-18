@@ -5,7 +5,6 @@ namespace App\Core\BPMS\Tests\Feature\CRM\API\V3\Admin;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\TaskPriority;
-use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\BPMS\Tests\WorkflowProvider;
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Product\Entities\Product;

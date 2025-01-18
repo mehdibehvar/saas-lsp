@@ -19,16 +19,14 @@ namespace App\Modules\SalesFlow\Cart\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Modules\SalesFlow\Cart\DTOs\CouponData;
-use App\Modules\SalesFlow\Cart\DTOs\CouponEntitiesDTO;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
-use App\Modules\SalesFlow\Cart\Entities\CouponEntity;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use App\Modules\SalesFlow\Cart\Http\Filters\CouponFilter;
+use App\Modules\SalesFlow\Cart\Mappers\CouponMapper;
+use App\Modules\SalesFlow\Cart\Services\CouponService;
 use App\Modules\SalesFlow\Cart\Validators\CouponValidator;
+use App\Services\EntitiesMapService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Auth;
 
 class CouponController
 {
@@ -60,39 +58,22 @@ class CouponController
 
     public function createOrUpdate(Request $request, Coupon $coupon)
     {
-        $validator      = CouponValidator::validateOrFail($request->all());
-        $expiresAt      = $validator->get('expires_at');
-        $expiresAt      = $expiresAt ? Carbon::parse($expiresAt) : null;
-        $capacity       = (int) $validator->get('capacity');
-        $availableCount = max($capacity - ($coupon->paidCarts()->count() + $coupon->paidItems()->count()), 0);
+        $validator = CouponValidator::validateOrFail($request->all());
 
-        $data = new CouponData(
-            Auth::user()->id,
-            $validator->get('label'),
-            CouponType::from($validator->get('type')),
-            (int) $validator->get('value'),
-            (int) $validator->get('capacity'),
-            $availableCount
+        $ownerEntity = EntitiesMapService::getEntity(
+            $validator->get('owner_type'),
+            $validator->get('owner_id')
         );
-        $data
-            ->setExpiresAt($expiresAt)
-            ->setMustHaveEntities($validator->get('must_have_entities'))
-            ->setMinCartPrice((int) $validator->get('min_cart_price'))
-            ->setLimitPerUser($validator->get('limit_per_user'))
-            ->setApplySeparatelyToAll((bool) $validator->get('apply_separately_to_all'))
-            ->setOwnerType($validator->get('owner_type'))
-            ->setOwnerId($validator->get('owner_id'))
-        ;
+        $data          = CouponMapper::mapRequestToDTO($request, $ownerEntity);
+        $couponService = resolve(CouponService::class);
 
-        $couponData = $data->toArray();
-        $coupon     = Coupon::query()->updateOrCreate(
-            [
-                'label' => $data->label,
-            ],
-            $couponData
-        );
-        $couponEntitiesData = CouponEntitiesDTO::fromRequest($request, $coupon->id);
-        CouponEntity::sync($coupon, $couponEntitiesData);
+        if ($coupon->exists) {
+            $couponService->update($coupon, $data);
+
+            return JsonResponse::success('کوپن با موفقیت ذخیره شد.');
+        }
+
+        $couponService->create($data);
 
         return JsonResponse::success('کوپن با موفقیت ذخیره شد.');
     }

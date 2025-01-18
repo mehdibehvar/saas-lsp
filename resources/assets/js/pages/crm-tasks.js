@@ -37,6 +37,7 @@ const REMOVE_FILTER_BTN = 'a.remove-filters';
 
 let currentTaskMobile;
 const initializeSelect2 = () => {
+  $('#create_task .select2').select2();
   select2Template();
   select2Standard();
 };
@@ -251,7 +252,30 @@ export const crmTasknitializeHandlers = () => {
       'crm_scope_filter=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
     window.location.href = this.href;
   });
+ 
   unmountAppByClosingTaskDetailsModal();
+
+  $(document).on('change', '#predefined-message', function () {
+      const _this = $(this),
+          variables = _this.data('variables');
+      let message = _this.val();
+
+      for (const key in variables) {
+          const value = variables[key];
+          message = message.replace(key, value)
+      }
+
+      $('#notice-message').val(message)
+  });
+
+    $(document).on('change', '.show-message-form', function () {
+        const predefinedMessage = $('#predefined-message');
+        const noticeMessageParent = $('#notice-message').parent();
+        const isChecked = this.checked;
+
+        predefinedMessage.prop('disabled', !isChecked);
+        noticeMessageParent.toggleClass('d-none', !isChecked);
+    });
 };
 
 const afterLoadTaskModal = (data) => {

@@ -354,7 +354,7 @@
                             <div class="col-xl-4 col-md-4">
                                 <div class="input-group">
                                     <label class="min-w-fit">قیمت به تومان</label>
-                                    <input class="ltr" type="number" name="price" id="price"
+                                    <input class="ltr" type="number" name="price" id="price" min="0"
                                            placeholder="مثلا: 2500000" autocomplete="off"
                                            value="{{ $productTransformer['product']['price'] }}">
                                 </div>

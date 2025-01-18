@@ -30,7 +30,7 @@
                 @relativeInclude('proforma-invoice._index')
                 @relativeInclude('open-tasks._index')
                 @relativeInclude('purchases-and-actions._index')
-                @relativeInclude('notice._index')
+                {{--@relativeInclude('notice._index')--}}
                 @relativeInclude('task-data._index')
                 @relativeInclude('task-edit._index')
                 @relativeInclude('received-sms._loading')

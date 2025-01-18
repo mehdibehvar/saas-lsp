@@ -41,6 +41,7 @@ class ProductEditorController extends Controller
         ];
         $allItems['upload_types'] = AttachmentType::caseWithPersianName();
         $allItems['storage_api_key'] = generateStorageJWTToken(auth()->id());
+        $allItems['product_slug'] = $product->slug;
 
         return JsonResponse::success('', $allItems);
     }

@@ -45,7 +45,6 @@ Route::prefix('salesflow/invoice')
                     $filters['searchFields'] .= "user.mobile:like;user.email:like;user.national_code:like;user.username:like;user.real_name:like;user.display_name:like;";
                 }
 
-                request()->mergeIfMissing(['tab' => 'waiting']);
                 if (request()->filled('tab')) {
                     $filter = request('tab', 'waiting');
                     if ($filter === 'waiting') {

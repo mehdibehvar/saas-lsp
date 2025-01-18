@@ -39,7 +39,7 @@ class MustHaveEntities
 
         $result = [];
         foreach ($data as $entity) {
-            list($entityType, $entityId) = explode(',', $entity);
+            [$entityType, $entityId] = explode(',', $entity);
             if (!\in_array($entityType, self::validEntityTypes(), true)) {
                 throw new LSPInvalidData('پارامتر ارسال شده معتبر نمی باشد.');
             }
@@ -52,7 +52,7 @@ class MustHaveEntities
     // Construct name
     public static function empty(): self
     {
-        return new self([]);
+        return new static([]);
     }
 
     public function isEmpty(): bool
