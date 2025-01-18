@@ -3,6 +3,11 @@
 namespace App\Core\User\Console;
 
 use App\Core\User\Entities\User;
+use App\Modules\HR\Shared\Entities\Employee;
+use App\Modules\HR\Shared\Entities\Position;
+use App\Modules\HR\Shared\Enums\EmployeeContractType;
+use App\Modules\HR\Shared\Enums\EmployeeStatus;
+use App\Modules\HR\Shared\Services\EmployeeService;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -26,9 +31,16 @@ class ImportUsersCommand extends Command
     ];
 
     private ?ProgressBar $progressBar = null;
+    private ?Position $defaultPosition = null;
 
     public function handle(): int
     {
+        // TODO: this module must not lock to Employee! AND HR
+        $this->defaultPosition = Position::query()
+            ->where('name_en', '=', 'user') // TODO: hardcode position name!
+            ->first()
+        ;
+
         if (!$this->validateAndPrepare()) {
             return 1;
         }
@@ -163,7 +175,7 @@ class ImportUsersCommand extends Command
             $checker['email'] = $userData['email'];
         }
 
-        return User::query()
+        $user = User::query()
             ->updateOrCreate(
                 $checker,
                 [
@@ -189,6 +201,26 @@ class ImportUsersCommand extends Command
                     'deleted_at'     => $userData['deleted'] ? $createdAt : null,
                 ]
             );
+
+        Employee::query()
+            ->firstOrCreate(
+                [
+                    'user_id' => $user->id,
+                ],
+                [
+                    'full_name'     => $user->real_name ?? 'نامشخص',
+                    'user_id'       => $user->id,
+                    'salary'        => 0,
+                    'contract_type' => EmployeeContractType::FullTime->value,
+                    'status'        => EmployeeStatus::Hired->value,
+                    'position_id'   => $this->defaultPosition->id,
+                ]
+            )
+        ;
+
+        (new EmployeeService($user))->assignPermissions($this->defaultPosition->id);
+
+        return $user;
     }
 
     private function generateUniqueSlug(string $displayName): string

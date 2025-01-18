@@ -257,33 +257,46 @@ class ImportElmsazCourses extends Command
 
         $created = isset($courseData['created_at']) ? DateTime::jalaliToGregorian($courseData['created_at']) : Carbon::now();
 
+        $mainData = [
+            'type'           => $type,
+            'age_range'      => 'all',
+            'support_type'   => 'forum',
+            'slug'           => $slug,
+            'title'          => $title,
+            'description'    => '',
+            'category_id'    => $category->id,
+            'pre_reqs'       => '',
+            'tags'           => '',
+            'estimated_time' => 0,
+            'price'          => 0,
+            'status'         => isset($courseData['status']) && $courseData['status'] == 'published' ? ProductStatus::Completed : ProductStatus::InProgress,
+            'creator_id'     => 1,
+            'meta'           => [
+                'original_id'   => $courseData['id'],
+                'original_link' => $this->sanitizeString($courseData['link']),
+                'instructor'    => $courseData['instructor'] ?? [],
+            ],
+            'starts_at'      => $created,
+            'created_at'     => $created,
+        ];
+
         $product = Product::query()
             ->updateOrCreate(
                 [
-                    'slug' => $slug,
+                    'title' => $mainData['title'],
                 ],
-                [
-                    'type'           => $type,
-                    'age_range'      => 'all',
-                    'support_type'   => 'forum',
-                    'slug'           => $slug,
-                    'title'          => $title,
-                    'description'    => '',
-                    'category_id'    => $category->id,
-                    'pre_reqs'       => '',
-                    'tags'           => '',
-                    'estimated_time' => 0,
-                    'price'          => 0,
-                    'status'         => isset($courseData['status']) && $courseData['status'] == 'published' ? ProductStatus::Completed : ProductStatus::InProgress,
-                    'creator_id'     => 1,
-                    'meta'           => [
-                        'original_id'   => $courseData['id'],
-                        'original_link' => $this->sanitizeString($courseData['link']),
-                        'instructor'    => $courseData['instructor'] ?? [],
+                $mainData
+            );
+
+        if (!$product) {
+            $product = Product::query()
+                ->updateOrCreate(
+                    [
+                        'slug' => $slug,
                     ],
-                    'starts_at'      => $created,
-                    'created_at'     => $created,
-                ]);
+                    $mainData
+                );
+        }
 
         $product->terms()->sync($category);
         if (isset($courseData['instructor'])) {
