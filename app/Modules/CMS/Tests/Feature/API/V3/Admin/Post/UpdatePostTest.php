@@ -58,7 +58,7 @@ final class UpdatePostTest extends APITestBase
     {
         // Arrange
         $this->actingAsAdmin();
-        $data = $this->getDefaultUpdateData();
+        $data       = $this->getDefaultUpdateData();
         $originalId = $this->post->id;
 
         // Act
@@ -69,8 +69,8 @@ final class UpdatePostTest extends APITestBase
 
         // Check that the ID hasn't changed
         $updatedPost = Post::find($originalId);
-        $this->assertNotNull($updatedPost, 'Post should still exist with the same ID');
-        $this->assertEquals($originalId, $updatedPost->id, 'Post ID should not change after update');
+        self::assertNotNull($updatedPost, 'Post should still exist with the same ID');
+        self::assertSame($originalId, $updatedPost->id, 'Post ID should not change after update');
 
         $this->assertDatabaseHas('cms_posts', [
             'id'         => $originalId,
@@ -90,7 +90,6 @@ final class UpdatePostTest extends APITestBase
     public function testUnauthorizedUserCannotUpdatePost(): void
     {
         // Arrange
-        $this->actingAsClient();
         $data = $this->getDefaultUpdateData();
 
         // Act
@@ -206,8 +205,8 @@ final class UpdatePostTest extends APITestBase
             'content'    => 'Updated test content for the post',
             'excerpt'    => 'Updated test excerpt',
             'wp_slug'    => 'updated-test-post',
-            'creator_id' => $this->user->id,
-            'author_id'  => $this->user->id,
+            'creator_id' => $this->user->id ?? null,
+            'author_id'  => $this->user->id ?? null,
             'status'     => PostStatus::Published,
         ], $overrides);
     }

@@ -1,26 +1,48 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
 
 namespace App\Modules\CMS\Tests\Feature\API\V3\Admin\Series;
 
 use App\Modules\CMS\Entities\Series;
 use Tests\APITestBase;
 
-class StoreSeriesTest extends APITestBase
+/**
+ * Test cases for the series creation endpoint in CMS Admin API V3.
+ * Tests validation, authorization, and successful creation scenarios.
+ *
+ * @author Behnam Moradi
+ *
+ * @internal
+ *
+ * @coversNothing
+ */
+final class StoreSeriesTest extends APITestBase
 {
+    /**
+     * Test successful series creation by an admin user.
+     * Verifies both API response and database state.
+     *
+     * @author Behnam Moradi
+     */
     public function testAdminCanSuccessfullyCreateSeries(): void
     {
         // Arrange
         $this->actingAsAdmin();
-        $data = [
-            'title_fa' => 'سری تست فارسی',
-            'title_en' => 'Test Series EN',
-            'slug' => 'test-series',
-            'type' => 'general',
-            'status' => 'draft',
-            'description' => 'Test Description'
-        ];
+        $data = $this->getDefaultSeriesData();
 
         // Act
         $response = $this->postJson($this->getRoute(), $data);
@@ -28,23 +50,25 @@ class StoreSeriesTest extends APITestBase
         // Assert
         $this->assertSuccessAPIResponse($response);
         $this->assertDatabaseHas('cms_series', [
-            'title_fa' => $data['title_fa'],
-            'title_en' => $data['title_en'],
-            'slug' => $data['slug'],
-            'created_by' => $this->user->id
+            'title_fa'   => $data['title_fa'],
+            'title_en'   => $data['title_en'],
+            'slug'       => $data['slug'],
+            'created_by' => $this->user->id,
+            'type'       => $data['type'],
+            'status'     => $data['status'],
         ]);
     }
 
+    /**
+     * Test that unauthorized users cannot create series.
+     * Verifies that non-admin users cannot access the series creation endpoint.
+     *
+     * @author Behnam Moradi
+     */
     public function testUnauthorizedUserCannotCreateSeries(): void
     {
         // Arrange
-        $data = [
-            'title_fa' => 'سری تست فارسی',
-            'title_en' => 'Test Series EN',
-            'slug' => 'test-series',
-            'type' => 'general',
-            'status' => 'draft'
-        ];
+        $data = $this->getDefaultSeriesData();
 
         // Act
         $response = $this->postJson($this->getRoute(), $data);
@@ -53,18 +77,20 @@ class StoreSeriesTest extends APITestBase
         $response->assertForbidden();
     }
 
+    /**
+     * Test validation for duplicate slug entries.
+     * Verifies that series with duplicate slugs are rejected.
+     *
+     * @author Behnam Moradi
+     */
     public function testSeriesCreationFailsWithDuplicateSlug(): void
     {
         // Arrange
         $this->actingAsAdmin();
-        Series::factory()->create(['slug' => 'test-series']);
-        $data = [
-            'title_fa' => 'سری تست فارسی',
-            'title_en' => 'Test Series EN',
+        Series::factory()->create([
             'slug' => 'test-series',
-            'type' => 'general',
-            'status' => 'draft'
-        ];
+        ]);
+        $data = $this->getDefaultSeriesData();
 
         // Act
         $response = $this->postJson($this->getRoute(), $data);
@@ -74,12 +100,18 @@ class StoreSeriesTest extends APITestBase
         $response->assertJson([
             'errors' => [
                 [
-                    'field' => 'slug'
-                ]
-            ]
+                    'field' => 'slug',
+                ],
+            ],
         ]);
     }
 
+    /**
+     * Test validation for required fields.
+     * Verifies that all mandatory fields are properly validated.
+     *
+     * @author Behnam Moradi
+     */
     public function testSeriesCreationRequiresAllMandatoryFields(): void
     {
         // Arrange
@@ -92,13 +124,40 @@ class StoreSeriesTest extends APITestBase
         $response->assertStatus(422);
         $response->assertJson([
             'errors' => [
-                ['field' => 'slug'],
-                ['field' => 'title_fa'],
-                ['field' => 'title_en'],
-                ['field' => 'type'],
-                ['field' => 'status']
-            ]
+                [
+                    'field' => 'slug',
+                ],
+                [
+                    'field' => 'title_fa',
+                ],
+                [
+                    'field' => 'title_en',
+                ],
+                [
+                    'field' => 'type',
+                ],
+                [
+                    'field' => 'status',
+                ],
+            ],
         ]);
+    }
+
+    /**
+     * Get default test data for creating a series.
+     *
+     * @return array<string, string>
+     */
+    private function getDefaultSeriesData(): array
+    {
+        return [
+            'title_fa'    => 'سری تست فارسی',
+            'title_en'    => 'Test Series EN',
+            'slug'        => 'test-series',
+            'type'        => 'general',
+            'status'      => 'draft',
+            'description' => 'Test Description',
+        ];
     }
 
     private function getRoute(): string
