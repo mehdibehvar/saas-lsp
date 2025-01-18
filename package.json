@@ -123,7 +123,6 @@
     "vue-toastification": "^2.0.0-rc.5",
     "vue3-apexcharts": "^1.5.2",
     "vue3-persian-datetime-picker": "^1.2.2",
-    "vue3-select2-component": "^0.1.7",
     "vuedraggable": "^4.1.0",
     "yup": "^1.4.0",
     "ziggy-js": "^2.2.1"
