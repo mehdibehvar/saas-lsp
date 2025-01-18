@@ -46,9 +46,6 @@ const select = ref(null);
 const { proccessResult, optionsList, vSelect2Templates } = useVSelect2();
 const setInitialValue=(selectedValue)=> {  
   if (props.ajaxUrl) {
-    // $(select.value).val(selectedValue.id).trigger('change');
-
-    // Handle AJAX case: Add the selected option if it's not already loaded
     const newOption = new Option(selectedValue.title, selectedValue.id, true, true);
     $(select.value).append(newOption);
   } else if (props.options) {
@@ -57,7 +54,6 @@ const setInitialValue=(selectedValue)=> {
   }
 }
 onMounted(() => {
-  // Initialize Select2
   const templateData = vSelect2Templates[props.template];
 
   $(select.value)
@@ -89,12 +85,12 @@ onMounted(() => {
       emit('update:value', val);
     });
 
-  // Sync initial value
   if (props.selectedValue) {    
     setInitialValue(props.selectedValue);
   }
+
 });
-onUnmounted(() => {
+onUnmounted(() => {  
   $(select.value).select2('destroy');
 });
 

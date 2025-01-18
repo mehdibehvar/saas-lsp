@@ -6,6 +6,7 @@ import { request } from '../app/utilities/httpClient/httpClient';
 import InfiniteScroll from '../app/utils/infinite-scroll';
 import { v3handleError } from '../app/utilities/v3-errorHandler.js';
 import { mountApp, unmountApp } from '../app/vuejs/themes/second-vue-app.js';
+import { unmountAppByClosingTaskDetailsModal } from '../../../views/components/vue/invoice/useInvoice.js';
 
 const TOOLTIP_SHOW_TASKS = 'نمایش همه تسک‌ها';
 const TOOLTIP_HIDE_TASKS = 'بستن همه تسک‌ها';
@@ -250,11 +251,7 @@ export const crmTasknitializeHandlers = () => {
       'crm_scope_filter=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
     window.location.href = this.href;
   });
-  $('#task-details').on('mousedown', function (e) {
-    if (e.target.id === 'task-details') {
-      unmountApp();
-    }
-  });
+  unmountAppByClosingTaskDetailsModal();
 };
 
 const afterLoadTaskModal = (data) => {
