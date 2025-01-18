@@ -38,11 +38,14 @@ const props = defineProps({
     default: '',
     type: String,
   },
+  searchableFields: {
+    default: '',
+    type: String,
+  },
 });
 
 const emit = defineEmits(['update:value']);
 const select = ref(null);
-const searchableFields = ref(null);
 const { proccessResult, optionsList, vSelect2Templates,buildSearchParams } = useVSelect2();
 const setInitialValue = (selectedValue) => {
   if (props.ajaxUrl) {
@@ -80,7 +83,7 @@ onMounted(() => {
             data: function (params) {
               const searchValue = params.term ? params.term.trim() : null;
 
-              return buildSearchParams(searchableFields.value, searchValue);
+              return buildSearchParams(props.searchableFields, searchValue);
             },
             processResults: (data) => proccessResult(data, props.dataPath),
             cache: true,

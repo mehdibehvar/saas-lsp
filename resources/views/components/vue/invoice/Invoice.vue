@@ -258,6 +258,7 @@ async function handleSubmit() {
                   placeholder="انتخاب محصول"
                   :selectedValue="row.product"
                   :ajaxUrl="getProductsApiUrl"
+                  searchableFields="id,title,slug,price"
                   @update:value="
                     (selectedOption) =>
                       handleSelectProduct(selectedOption, index)

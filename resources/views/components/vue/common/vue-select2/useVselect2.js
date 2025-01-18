@@ -55,11 +55,11 @@ export const useVSelect2 = () => {
   };
   const buildSearchParams = (searchableFields, searchValue) => {
     if (!searchValue) return {};
-    console.log({ s: searchValue.trim() });
   
     if (!searchableFields) return { s: searchValue.trim() };
   
     const fieldsArray = searchableFields.split(',').map((field) => field.trim());
+
     return {
       search: fieldsArray.map((field) => `${field}:${searchValue}`).join(';'),
       searchFields: `;${fieldsArray.map((field) => `${field}:like`).join(';')}`,
