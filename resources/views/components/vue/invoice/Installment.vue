@@ -16,7 +16,7 @@ const installmentCount = ref(2);
 const startDate = ref(new Date().toISOString().split('T')[0]);
 const installments = ref([{ step: 1, date: '', amount: 0 }]);
 const reservedInstallment = ref([]);
-const totalAmount = computed(() => props.finalPrice);
+const totalAmount = ref(props.finalPrice);
 
 const calculateInstallments = () => {
     const totalInThousands = Math.round(totalAmount.value / 1000);
@@ -43,6 +43,7 @@ const handleChangeMode = () => {
 const handleAmountChange = (index) => {
   const amount= installments.value[index].amount?installments.value[index].amount.toString():'0';
   const input = convertPersianToEnglishNumbers(amount);
+  
   installments.value[index].amount = parseInt(input, 10);  
 };
 watch(installmentCount, calculateInstallments);
