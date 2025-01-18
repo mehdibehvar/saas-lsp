@@ -129,7 +129,7 @@ class CouponGenerator extends Command
                            $arguments['max_label_len'] ?? null
                        ),
             type: $type,
-            value: $arguments['value'],
+            value: (int) $arguments['value'],
             capacity: 1,
         );
 

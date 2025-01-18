@@ -46,10 +46,17 @@ final class CRMCreateCouponFollowupWebTest extends WebTestBase
             'percent_coupon' => [
                 'type'  => CouponType::PERCENT->value,
                 'value' => 50,
+                'capacity' => 145,
             ],
             'amount_coupon' => [
                 'type'  => CouponType::AMOUNT->value,
                 'value' => 2_000_000,
+                'capacity' => 15,
+            ],
+            'string_value' => [
+                'type'  => CouponType::PERCENT->value,
+                'value' => '50',
+                'capacity' => '12',
             ],
         ];
     }
@@ -59,7 +66,8 @@ final class CRMCreateCouponFollowupWebTest extends WebTestBase
      */
     public function testCouponFollowupCreation(
         string $type,
-        int $value,
+        int|string $value,
+        int|string $capacity
     ): void {
         // Arrange
         $owner = User::factory()
@@ -82,7 +90,6 @@ final class CRMCreateCouponFollowupWebTest extends WebTestBase
         );
         $task         = $workflow->tasks->first();
         $label        = $this->faker->word;
-        $capacity     = 50;
         $limitPerUser = 1;
         $minCartPrice = 1_000_000;
         $expiresAt    = $this->faker->dateTimeBetween('+1 day', '+30 days')
