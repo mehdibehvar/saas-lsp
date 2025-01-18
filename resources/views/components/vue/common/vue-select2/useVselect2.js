@@ -10,7 +10,8 @@ export const useVSelect2 = () => {
 
     },
     withIcon: {
-      selection: (result) => {        
+      selection: (result) => { 
+               
         if (!result.id) return result.text; // Ensure placeholder works
         return `
           <div class='select2-selection with-icon'>
