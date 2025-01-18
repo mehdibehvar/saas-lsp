@@ -5,7 +5,6 @@ namespace App\Modules\SalesFlow\Payment\Gateways\Snap\Actions;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\SalesFlow\Payment\Events\GatewayResponseReceived;
 use App\Modules\SalesFlow\Payment\Gateways\Snap\Exceptions\SnapPayException;
-use App\Modules\SalesFlow\Payment\Gateways\Snap\SnapPay;
 use Carbon\Carbon;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;

@@ -36,6 +36,7 @@ const REMOVE_FILTER_BTN = 'a.remove-filters';
 
 let currentTaskMobile;
 const initializeSelect2 = () => {
+  $('#create_task .select2').select2();
   select2Template();
   select2Standard();
 };

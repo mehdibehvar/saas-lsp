@@ -40,13 +40,16 @@ class CouponData implements Arrayable
 
     public ?string $ownerType = null;
 
+    public array $applicableEntities = [];
+
+    public array $applicableUsers = [];
+
     public function __construct(
         public int $creatorId,
         public string $label,
         public CouponType $type,
         public int $value,
         public int $capacity,
-        public int $availableCount,
     ) {
         $this->label            = strtolower($label);
         $this->mustHaveEntities = MustHaveEntities::empty();
@@ -116,7 +119,6 @@ class CouponData implements Arrayable
             'type'                    => $this->type,
             'value'                   => $this->value,
             'capacity'                => $this->capacity,
-            'available_count'         => $this->availableCount,
             'min_cart_price'          => $this->minCartPrice,
             'expires_at'              => $this->expiresAt,
             'must_have_entities'      => $this->mustHaveEntities,

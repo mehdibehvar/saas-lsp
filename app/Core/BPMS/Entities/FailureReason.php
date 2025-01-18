@@ -18,7 +18,6 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\Entities;
 
 use App\Core\BPMS\Database\Factories\FailureReasonFactory;
-use App\Core\BPMS\Database\Factories\TaskFactory;
 use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;

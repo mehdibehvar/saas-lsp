@@ -53,12 +53,16 @@
         @endif
         <div class="d-flex align-items-center justify-content-between gap-2">
             <div class="board-badge bg-secondary-7 text-secondary-85">
-                <span class="pe-1 text-secondary-70" data-tooltip="تعداد درخواست های کاربر"
-                      style="margin-left: -4px;top: 1px;position: relative;font-size: 14px">{{ $task->requests_count }}</span>
-                <i class="si-user-arrow-bl-r fs-14"></i>
-                <span class="pe-1 text-secondary-70" data-tooltip="تعداد پیگیری"
-                      style="margin-left: -4px;top: 1px;position: relative;font-size: 14px">{{ $task->followups_count }}</span>
-                <i class="si-call-calling-r fs-14"></i>
+                <span class="d-flex align-items-center" data-tooltip="تعداد درخواست های کاربر">
+                    <span class="text-secondary-70 fs-14"
+                        style="margin-left: 2px;margin-top: 2px">{{ $task->requests_count }}</span>
+                    <i class="si-user-arrow-bl-r fs-14"></i>
+                </span>
+                <span class="d-flex align-items-center pe-1" data-tooltip="تعداد پیگیری">
+                    <span class="text-secondary-70 fs-14"
+                          style="margin-left: 2px;margin-top: 2px">{{ $task->followups_count }}</span>
+                    <i class="si-call-calling-r fs-14"></i>
+                </span>
                 @if(null !== $task->current_success_probability)
                     <img src="{{ $task->current_success_probability->toImage() }}" class="me-2"
                          data-tooltip="احتمال تبدیل: {{ $task->current_success_probability->toPersian() }}">

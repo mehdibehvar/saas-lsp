@@ -2,15 +2,14 @@
 
 namespace App\Modules\SalesFlow\Cart\Http\Resources\API\V1;
 
+use App\Core\Attribute\Http\Resources\Api\V1\AttributeResource;
+use App\Core\Attribute\Http\Resources\Api\V1\AttributeValueResource;
 use App\Core\Media\DTOs\LoadMediaCollectionDTO;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Models\BaseModel;
-use App\Core\Attribute\Http\Resources\Api\V1\AttributeResource;
-use App\Core\Attribute\Http\Resources\Api\V1\AttributeValueResource;
-use App\Core\GalleryImage\Http\Resources\Api\V1\GalleryImageResource;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class CartScreenResource extends JsonResource
