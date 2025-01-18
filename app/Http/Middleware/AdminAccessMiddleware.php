@@ -4,63 +4,81 @@ namespace App\Http\Middleware;
 
 use App\Core\Access\Enums\PermissionType;
 use App\Core\User\Entities\User;
+use App\Exceptions\AdminAccessDeniedException;
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
 class AdminAccessMiddleware
 {
+    /**
+     * @throws AdminAccessDeniedException
+     */
     public function handle(Request $request, Closure $next)
     {
-        $this->checkUserAuthentication(auth()->user());
-
-        if ($this->isAdminRoute($request->route()?->getName()))
-            $this->checkAdminAccess($request);
+        if ($this->isAdminRoute($request)) {
+            $this->ensureUserIsAuthenticated();
+            $this->validateAdminAccess($request);
+        }
 
         return $next($request);
     }
 
-    private function checkUserAuthentication(?User $user): void
+    private function ensureUserIsAuthenticated(): void
     {
-        if (!$user) throw new AccessDeniedHttpException('Unauthenticated.');
+        if (!Auth::user()) throw new AccessDeniedHttpException('Unauthenticated.');
     }
 
-    private function isAdminRoute(?string $routeName): bool
+    private function isAdminRoute(Request $request): bool
     {
-        return $routeName && Str::contains($routeName, ['.admin.', '.v3.']);
+        $routeName = $request->route()?->getName();
+        return $routeName &&
+            Str::containsAll($routeName, ['.admin.', '.v3.']);
     }
 
-    private function checkAdminAccess(Request $request): void
+    private function validateAdminAccess(Request $request): void
     {
-        $module = $this->extractModuleFromUrl($request->getRequestUri());
-        $requiredRoleLevel = $this->getRequiredRoleLevel($request->method());
+        $user = Auth::user();
+        $module = $this->extractModuleFromUri($request);
+        $requiredPermission = $this->getRequiredPermission($request->method());
 
-        if (!has_access($requiredRoleLevel->value, $module))
-            throw new AccessDeniedHttpException('Insufficient permissions.');
+        if (!$this->hasAdminAccess($user, $module, $requiredPermission)) {
+            throw new AdminAccessDeniedException();
+        }
     }
 
-    private function getRequiredRoleLevel(string $method): PermissionType
+    private function hasAdminAccess(User $user, string $module, PermissionType $requiredPermission): bool
+    {
+        return $user->hasPosition("employee") || has_access($requiredPermission->value, $module);
+    }
+
+    private function getRequiredPermission(string $method): PermissionType
     {
         $methodAccessMap = config("admin_access_control");
 
-        if (!isset($methodAccessMap[$method]))
-            throw new \InvalidArgumentException(
+        if (!isset($methodAccessMap[$method])) {
+            throw new InvalidArgumentException(
                 "Access level not defined for method: {$method}"
             );
+        }
 
         return $methodAccessMap[$method];
     }
 
-    private function extractModuleFromUrl(string $requestUri): string
+    private function extractModuleFromUri(Request $request): string
     {
-        $parts = explode('/', $requestUri);
+        $parts = $this->parseRequestUri($request->getRequestUri());
 
-        if (empty($parts[4])) throw new InvalidArgumentException(
-            'Module not found in the request URI.'
-        );
+        if (!isset($parts[3])) throw new InvalidArgumentException('Module not found in the request URI.');
 
-        return $parts[4];
+        return $parts[3];
+    }
+
+    private function parseRequestUri(string $uri): array
+    {
+        return array_values(array_filter(explode('/', $uri)));
     }
 }
