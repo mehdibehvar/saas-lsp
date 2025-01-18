@@ -1,6 +1,6 @@
 <script setup>
 import {ref, computed, watch, onMounted} from 'vue';
-import {  incrementMonths } from "./useInvoice";
+import {  incrementMonths,convertPersianToEnglishNumbers } from "./useInvoice";
 import { toast } from '../../../../assets/js/app/toast';
 import DatePicker from 'vue3-persian-datetime-picker';
 import { DATE_FORMAT } from './constants';
@@ -40,11 +40,15 @@ onMounted( async () => {
 const handleChangeMode = () => {
   emit('updateInstallmentMode', paymentMode.value);
 };
-
+const handleAmountChange = (index) => {
+  const amount= installments.value[index].amount?installments.value[index].amount.toString():'0';
+  const input = convertPersianToEnglishNumbers(amount);
+  installments.value[index].amount = parseInt(input, 10);  
+};
 watch(installmentCount, calculateInstallments);
 
 const adjustInstallments = (changedIndex) => {
-
+    handleAmountChange(changedIndex);
     if (!reservedInstallment.value.includes(changedIndex)) {
         reservedInstallment.value = [...reservedInstallment.value, changedIndex];
     }

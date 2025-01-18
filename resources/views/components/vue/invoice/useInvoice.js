@@ -1,9 +1,8 @@
 import { computed, ref } from 'vue';
 import { get } from '../../../../assets/js/app/utilities/httpClient/httpClient';
 import { getProductsApiUrl } from './constants';
-import {  unmountApp } from '../../../../assets/js/app/vuejs/themes/second-vue-app';
+import { unmountApp } from '../../../../assets/js/app/vuejs/themes/second-vue-app';
 export const useInvoice = (rows) => {
-
   const products = ref([]);
   const error = ref(false);
 
@@ -31,17 +30,17 @@ export const useInvoice = (rows) => {
     totalQuantities,
     products,
     loadProducts,
-    error
+    error,
   };
 };
-export const  incrementMonths=(date, incrementBy = 1)=>{
+export const incrementMonths = (date, incrementBy = 1) => {
   if (!date) {
     return '';
   }
   const newDate = new Date(date);
-  newDate.setMonth(newDate.getMonth() + incrementBy);  
+  newDate.setMonth(newDate.getMonth() + incrementBy);
   return newDate.toISOString().split('T')[0];
-}
+};
 export const incrementDate = (date, incrementMonths = 0, incrementDays = 0) => {
   if (!date) {
     return '';
@@ -65,4 +64,17 @@ export const unmountAppByClosingTaskDetailsModal = () => {
 
 export const formatNumberWithCommas = (number) => {
   return number ? number.toLocaleString('en-US') : 0;
+};
+
+export const convertPersianToEnglishNumbers = (str) => {
+  const persianNumbers = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+  const englishNumbers = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+
+  return str
+    .split('')
+    .map((char) => {
+      const index = persianNumbers.indexOf(char);
+      return index !== -1 ? englishNumbers[index] : char;
+    })
+    .join('');
 };
