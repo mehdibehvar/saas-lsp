@@ -1,16 +1,38 @@
-import { computed } from "vue";
-
-export const formatNumberWithCommas = (number) => {
-  return number ? number.toLocaleString('en-US') : 0;
-};
+import { computed, ref } from 'vue';
+import { get } from '../../../../assets/js/app/utilities/httpClient/httpClient';
+import { getProductsApiUrl } from './constants';
+import {  unmountApp } from '../../../../assets/js/app/vuejs/themes/second-vue-app';
 export const useInvoice = (rows) => {
+
+  const products = ref([]);
+  const error = ref(false);
+
+  const loadProducts = async () => {
+    try {
+      const response = await get(getProductsApiUrl);
+      if (response.status === true) {
+        products.value = response.result;
+      } else {
+        toastErrorMessages(response);
+        error.value = true;
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  };
   const totalSum = computed(() =>
-    rows.value.reduce((sum, row) => sum + row.product.price.main, 0)
+    rows.value.reduce((sum, row) => sum + row.product?.price.main, 0),
   );
   const totalQuantities = computed(() =>
-    rows.value.reduce((sum, row) => sum + row.quantity, 0)
+    rows.value.reduce((sum, row) => sum + row.quantity, 0),
   );
-  return { totalSum, totalQuantities };
+  return {
+    totalSum,
+    totalQuantities,
+    products,
+    loadProducts,
+    error
+  };
 };
 
 export const incrementDate = (date, incrementMonths = 0, incrementDays = 0) => {
@@ -23,83 +45,17 @@ export const incrementDate = (date, incrementMonths = 0, incrementDays = 0) => {
   newDate.setDate(newDate.getDate() + incrementDays);
   return newDate.toISOString().split('T')[0];
 };
-
-// API Config
-export const API_CONFIG = {
-  PER_PAGE: 500,
-  ORDER_BY: 'created_at',
-  SORT_DIRECTION: 'asc'
-};
-
-// Form Defaults
-export const FORM_DEFAULTS = {
-  INITIAL_QUANTITY: 1,
-  MIN_DISCOUNT: 0,
-  MAX_DISCOUNT: 100,
-  DEFAULT_DISCOUNT: 0,
-  EXPIRES_AT_DAYS: 2,
-  IS_SURE_FALSE: '0',
-  IS_INSTALLMENT_FALSE: '0',
-  IS_INSTALLMENT_TRUE: '1'
-};
-
-// Table Config
-export const TABLE_CONFIG = {
-  COLUMNS: {
-    ROW_NUMBER: 'ردیف',
-    PRODUCT: 'محصول',
-    QUANTITY: 'تعداد',
-    UNIT_PRICE: 'قیمت واحد (تومان)',
-    VAT: 'ارزش افزوده',
-    TOTAL_PRICE: 'مبلغ کل',
-    ACTIONS: 'حذف'
-  },
-  STYLES: {
-    WIDTH: {
-      UNIT_PRICE: '160px',
-      VAT: '100px',
-      TOTAL: '100px',
-      PRODUCT: '150px',
-      ACTION: '60px',
-      QUANTITY: '60px',
+///unmount app with 500 ms delay(this delay is for closing select2 dropdown) by closing the task-details modal
+export const unmountAppByClosingTaskDetailsModal = () => {
+  $('#task-details').on('mousedown', function (e) {
+    if (e.target.id === 'task-details') {
+      setTimeout(() => {
+        unmountApp();
+      }, 500);
     }
-  }
+  });
 };
 
-// Loading Config
-export const LOADING_CONFIG = {
-  CAN_CANCEL: false,
-  IS_FULL_PAGE: true,
-  BACKGROUND_COLOR: 'var(--primary)',
-  COLOR: 'var(--primary)'
-};
-
-// Date Format Config
-export const DATE_FORMAT = {
-  VALUE_FORMAT: 'YYYY-MM-DD',
-  DISPLAY_FORMAT: 'jYYYY/jMM/jDD'
-};
-
-// Search Query Parameters
-export const SEARCH_PARAMS = {
-  PROFORMA_TYPES: 'type:2,3',
-  SEARCH_FIELDS: 'type:in',
-  SEARCH_JOIN: 'and',
-  WITH_COUNT: 'payments',
-  ORDER_BY: 'created_at',
-  SORT_DIRECTION: 'asc'
-};
-
-// Initial States
-export const INITIAL_STATES = {
-  INVOICE_DATA: {
-    mobile: '',
-    products: [],
-    full_name: ''
-  },
-  EMPTY_PRODUCT: {
-    price: 0,
-    title: '',
-    id: null
-  }
+export const formatNumberWithCommas = (number) => {
+  return number ? number.toLocaleString('en-US') : 0;
 };
