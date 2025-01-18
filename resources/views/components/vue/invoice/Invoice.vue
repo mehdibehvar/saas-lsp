@@ -62,7 +62,7 @@ const handleUpdateInstallmentMode = (data) => {
 };
 
 const handleUpdateInstallment = (data) => {
-  installmentData.value = data;
+  installmentData.value = data.installments;
 };
 const handleSelectProduct = (selectedOption, rowIndex) => {
   const isAlreadySelected = rows.value.some(

@@ -34,7 +34,14 @@ export const useInvoice = (rows) => {
     error
   };
 };
-
+export const  incrementMonths=(date, incrementBy = 1)=>{
+  if (!date) {
+    return '';
+  }
+  const newDate = new Date(date);
+  newDate.setMonth(newDate.getMonth() + incrementBy);  
+  return newDate.toISOString().split('T')[0];
+}
 export const incrementDate = (date, incrementMonths = 0, incrementDays = 0) => {
   if (!date) {
     return '';
