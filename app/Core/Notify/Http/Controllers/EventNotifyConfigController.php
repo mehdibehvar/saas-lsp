@@ -35,7 +35,7 @@ use App\Core\Notify\Http\Requests\UpdateEventNotifyConfigRequest;
 use App\Core\Notify\Http\Transformers\EventNotifyConfigTransformer;
 use App\Core\Notify\Mappers\EventNotifyConfigMapper;
 use App\Core\Notify\Mappers\NotifyContentMapper;
-use App\Core\Notify\Services\EventNotifyConfig\EventNotifyConfigBulkStoreAction;
+use App\Core\Notify\Services\EventNotifyConfig\EventNotifyConfigBulkStoreService;
 use App\Core\Notify\Services\EventNotifyConfig\EventNotifyConfigService;
 use App\Core\Platform\Event\Entities\Event;
 use App\Core\Platform\Event\Http\Transformers\EventTransformer;
@@ -200,7 +200,7 @@ class EventNotifyConfigController extends Controller
         }
 
         try {
-            resolve(EventNotifyConfigBulkStoreAction::class)
+            resolve(EventNotifyConfigBulkStoreService::class)
                 ->execute($notifications, Auth::user())
             ;
         } catch (ConfigBulkStoreException $exception) {
