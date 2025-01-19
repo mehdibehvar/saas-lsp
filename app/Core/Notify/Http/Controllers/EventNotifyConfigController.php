@@ -81,7 +81,7 @@ class EventNotifyConfigController extends Controller
         if (!EventFetcher::isValid($event)) {
             return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
         }
-        $targetUsers          =  TargetUsers::getEventTargetUsers($event);
+        $targetUsers          = TargetUsers::getEventTargetUsers($event);
         $conditions           = ActionConditions::getEventConditions($event);
         $customVariableKeys   = EventVariableExtractor::extractKeys($event);
         $notificationChannels = (new EnumTransformer($request))
@@ -110,7 +110,7 @@ class EventNotifyConfigController extends Controller
 
     public function create(
         CreateEventNotifyConfigRequest $request,
-        EventNotifyConfigService       $eventNotifyConfigService,
+        EventNotifyConfigService $configService,
     ) {
         /** @var Event $event */
         $event = Event::query()->find($request->get('event'));
@@ -119,13 +119,13 @@ class EventNotifyConfigController extends Controller
         }
 
         try {
-            $content = NotifyContentMapper::fromRequest($request);
-            $eventNotifyConfigData = EventNotifyConfigMapper::requestMap(
+            $content    = NotifyContentMapper::fromRequest($request);
+            $configData = EventNotifyConfigMapper::requestMap(
                 request: $request,
                 creator: Auth::user(),
                 event: $event
             );
-            $eventNotifyConfigService->create($eventNotifyConfigData, $content);
+            $configService->create($configData, $content);
         } catch (\Throwable $exception) {
             Log::error($exception->getMessage(), compact('exception'));
 
@@ -136,9 +136,9 @@ class EventNotifyConfigController extends Controller
     }
 
     public function update(
-        EventNotifyConfig              $eventNotifyConfig,
+        EventNotifyConfig $eventNotifyConfig,
         UpdateEventNotifyConfigRequest $request,
-        EventNotifyConfigService       $eventNotifyConfigService,
+        EventNotifyConfigService $configService,
     ) {
         /** @var Event $event */
         $event = Event::query()->find($request->get('event'));
@@ -147,15 +147,15 @@ class EventNotifyConfigController extends Controller
         }
 
         try {
-            $content = NotifyContentMapper::fromRequest($request);
-            $eventNotifyConfigData = EventNotifyConfigMapper::requestMap(
+            $content    = NotifyContentMapper::fromRequest($request);
+            $configData = EventNotifyConfigMapper::requestMap(
                 request: $request,
                 creator: Auth::user(),
                 event: $event
             );
-            $eventNotifyConfigService->update(
+            $configService->update(
                 $eventNotifyConfig,
-                $eventNotifyConfigData,
+                $configData,
                 $content
             );
         } catch (\Throwable $exception) {
@@ -195,7 +195,7 @@ class EventNotifyConfigController extends Controller
         BulkEventNotifyConfigRequest $request,
     ) {
         $notifications = $request->get('notifications');
-        if(empty($notifications)) {
+        if (empty($notifications)) {
             return JsonResponse::unprocessableEntity('وارد کردن مشخصات اطلاعیه الزامی می باشد');
         }
 

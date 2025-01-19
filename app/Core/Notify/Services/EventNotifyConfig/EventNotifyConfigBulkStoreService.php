@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Notify\Services\EventNotifyConfig;
 
 use App\Core\General\Services\BusinessEvent\EventFetcher;
@@ -18,24 +33,25 @@ use Illuminate\Support\Facades\Log;
 class EventNotifyConfigBulkStoreService
 {
     public function __construct(
-        private readonly EventNotifyConfigService $eventNotifyConfigService
+        private readonly EventNotifyConfigService $configService
     ) {
     }
 
     /**
-     * @throws \App\Core\Notify\Exceptions\ConfigBulkStoreException
+     * @throws ConfigBulkStoreException
      */
     public function execute(array $notifyConfigsData, User $actor): bool
     {
         $eventNotifyConfigs = $this->preloadEventConfigs($notifyConfigsData);
-        $events = $this->preloadEvents($notifyConfigsData);
+        $events             = $this->preloadEvents($notifyConfigsData);
 
         DB::beginTransaction();
+
         try {
             foreach ($notifyConfigsData as $eventNotifyName => $data) {
                 /** @var EventNotifyConfig $eventNotifyConfig */
                 $eventNotifyConfig = $eventNotifyConfigs->get($eventNotifyName);
-                $event = $events->get($data['event']);
+                $event             = $events->get($data['event']);
 
                 if (!EventFetcher::isValid($event)) {
                     continue;
@@ -43,13 +59,14 @@ class EventNotifyConfigBulkStoreService
 
                 if ($this->shouldDeactivateEventConfig($eventNotifyConfig, $data['channels'])) {
                     $this->deactivateEventConfig($eventNotifyConfig);
+
                     continue;
                 }
 
                 $this->disableUnselectedChannels($eventNotifyConfig, $data['channels']);
 
-                $content = NotifyContentMapper::fromRequest($data);
-                $eventNotifyConfigData = EventNotifyConfigMapper::requestMap(
+                $content    = NotifyContentMapper::fromRequest($data);
+                $configData = EventNotifyConfigMapper::requestMap(
                     request: $data,
                     creator: $actor,
                     event: $event,
@@ -58,7 +75,7 @@ class EventNotifyConfigBulkStoreService
 
                 $this->createOrUpdateEventNotifyConfig(
                     $eventNotifyConfig,
-                    $eventNotifyConfigData,
+                    $configData,
                     $content
                 );
             }
@@ -110,7 +127,7 @@ class EventNotifyConfigBulkStoreService
     }
 
     private function shouldDeactivateEventConfig(
-        null|EventNotifyConfig $eventNotifyConfig,
+        ?EventNotifyConfig $eventNotifyConfig,
         array $channels
     ): bool {
         if (null === $eventNotifyConfig) {
@@ -121,26 +138,26 @@ class EventNotifyConfigBulkStoreService
     }
 
     private function createOrUpdateEventNotifyConfig(
-        ?EventNotifyConfig   $eventNotifyConfig,
-        EventNotifyConfigDTO $eventNotifyConfigData,
-        NotifyContent        $content
+        ?EventNotifyConfig $eventNotifyConfig,
+        EventNotifyConfigDTO $configData,
+        NotifyContent $content
     ): void {
         if (null === $eventNotifyConfig) {
-            $this->eventNotifyConfigService->create($eventNotifyConfigData, $content);
+            $this->configService->create($configData, $content);
 
             return;
         }
 
-        $this->eventNotifyConfigService->update(
+        $this->configService->update(
             $eventNotifyConfig,
-            $eventNotifyConfigData,
+            $configData,
             $content
         );
     }
 
     private function disableUnselectedChannels(
         ?EventNotifyConfig $eventNotifyConfig,
-        array              $channels
+        array $channels
     ): void {
         $eventNotifyConfig
             ?->channels()
