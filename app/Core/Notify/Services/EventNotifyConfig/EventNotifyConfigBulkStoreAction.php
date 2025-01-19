@@ -1,0 +1,150 @@
+<?php
+
+namespace App\Core\Notify\Services\EventNotifyConfig;
+
+use App\Core\General\Services\BusinessEvent\EventFetcher;
+use App\Core\Notify\DTOs\EventNotifyConfigDTO;
+use App\Core\Notify\DTOs\NotifyContent;
+use App\Core\Notify\Entities\EventNotifyConfig;
+use App\Core\Notify\Exceptions\ConfigBulkStoreException;
+use App\Core\Notify\Mappers\EventNotifyConfigMapper;
+use App\Core\Notify\Mappers\NotifyContentMapper;
+use App\Core\Platform\Event\Entities\Event;
+use App\Core\User\Entities\User;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+
+class EventNotifyConfigBulkStoreAction
+{
+    public function __construct(
+        private readonly EventNotifyConfigService $eventNotifyConfigService
+    ) {
+    }
+
+    /**
+     * @throws \App\Core\Notify\Exceptions\ConfigBulkStoreException
+     */
+    public function execute(array $notifyConfigsData, User $actor): bool
+    {
+        $eventNotifyConfigs = $this->preloadEventConfigs($notifyConfigsData);
+        $events = $this->preloadEvents($notifyConfigsData);
+
+        DB::beginTransaction();
+        try {
+            foreach ($notifyConfigsData as $eventNotifyName => $data) {
+                /** @var EventNotifyConfig $eventNotifyConfig */
+                $eventNotifyConfig = $eventNotifyConfigs->get($eventNotifyName);
+                $event = $events->get($data['event']);
+
+                if (!EventFetcher::isValid($event)) {
+                    continue;
+                }
+
+                if ($this->shouldDeactivateEventConfig($eventNotifyConfig, $data['channels'])) {
+                    $this->deactivateEventConfig($eventNotifyConfig);
+                    continue;
+                }
+
+                $this->disableUnselectedChannels($eventNotifyConfig, $data['channels']);
+
+                $content = NotifyContentMapper::fromRequest($data);
+                $eventNotifyConfigData = EventNotifyConfigMapper::requestMap(
+                    request: $data,
+                    creator: $actor,
+                    event: $event,
+                    name: $eventNotifyName
+                );
+
+                $this->createOrUpdateEventNotifyConfig(
+                    $eventNotifyConfig,
+                    $eventNotifyConfigData,
+                    $content
+                );
+            }
+
+            DB::commit();
+        } catch (\Throwable $exception) {
+            DB::rollBack();
+            Log::error($exception->getMessage(), compact('exception'));
+
+            throw ConfigBulkStoreException::processFailed();
+        }
+
+        return true;
+    }
+
+    private function preloadEventConfigs(array $notifyConfigsData): Collection
+    {
+        return EventNotifyConfig::query()
+            ->whereIn('name', array_keys($notifyConfigsData))
+            ->get()
+            ->keyBy('name')
+        ;
+    }
+
+    private function extractAllEventIds(array $notifyConfigsData): array
+    {
+        return collect($notifyConfigsData)
+            ->pluck('event')
+            ->filter()
+            ->unique()
+            ->toArray()
+        ;
+    }
+
+    private function preloadEvents(array $notifyConfigsData): Collection
+    {
+        return Event::query()
+            ->whereIn('id', $this->extractAllEventIds($notifyConfigsData))
+            ->get()
+            ->keyBy('id')
+        ;
+    }
+
+    private function deactivateEventConfig(EventNotifyConfig $eventNotifyConfig): void
+    {
+        $eventNotifyConfig->is_active = false;
+        $eventNotifyConfig->save();
+        $eventNotifyConfig->channels()->delete();
+    }
+
+    private function shouldDeactivateEventConfig(
+        null|EventNotifyConfig $eventNotifyConfig,
+        array $channels
+    ): bool {
+        if (null === $eventNotifyConfig) {
+            return false;
+        }
+
+        return empty($channels);
+    }
+
+    private function createOrUpdateEventNotifyConfig(
+        ?EventNotifyConfig   $eventNotifyConfig,
+        EventNotifyConfigDTO $eventNotifyConfigData,
+        NotifyContent        $content
+    ): void {
+        if (null === $eventNotifyConfig) {
+            $this->eventNotifyConfigService->create($eventNotifyConfigData, $content);
+
+            return;
+        }
+
+        $this->eventNotifyConfigService->update(
+            $eventNotifyConfig,
+            $eventNotifyConfigData,
+            $content
+        );
+    }
+
+    private function disableUnselectedChannels(
+        ?EventNotifyConfig $eventNotifyConfig,
+        array              $channels
+    ): void {
+        $eventNotifyConfig
+            ?->channels()
+            ->whereNotIn('channel', $channels)
+            ->delete();
+    }
+}
