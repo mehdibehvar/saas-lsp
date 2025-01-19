@@ -66,9 +66,9 @@ class CreateProforma
         $proforma->save();
 
         $this->itemsAddToCart($items, $proforma);
-        $coupon   = $this->createCoupon($proforma, $data->discountPercentage);
-        $payments = $this->registerPayments($data, $proforma);
+        $coupon = $this->createCoupon($proforma, $data->discountPercentage);
         $proforma->refresh();
+        $payments = $this->registerPayments($data, $proforma);
 
         return $proforma;
     }
