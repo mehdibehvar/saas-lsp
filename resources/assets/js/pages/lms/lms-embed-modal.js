@@ -1,24 +1,77 @@
 $(function () {
+  const SELECTORS = {
+    MODAL: '#modal-embed',
+    FORM_INPUT: '#form-input',
+    FORM_PREVIEW: '#form-preview',
+    FORM_COPY: '#form-copy',
+    INPUT_FIELDS: '#input-fields input[type="checkbox"]',
+    INPUT_GATEWAY: '#input-gateway input[type="radio"]'
+  };
+
+  const safeGetElement = (selector) => {
+    const element = $(selector);
+    if (!element.length) {
+      console.warn(`Element not found: ${selector}`);
+      return null;
+    }
+    return element;
+  };
+
+  const sanitizeHTML = (str) => {
+    return String(str).replace(/[&<>"']/g, (match) => {
+      const escape = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      };
+      return escape[match];
+    });
+  };
+
+
   $(document).on('click', '.btn-export-embed', function (e) {
-    let modal = $('#modal-embed');
-    modal.css('display', 'flex');
+    try {
+      const modal = safeGetElement(SELECTORS.MODAL);
+      if (!modal) return;
 
-    const formElement = initBaseForm(modal.data('domain')+'/qpay');
+      const domain = modal.data('domain');
+      if (!domain) {
+        console.error('Domain data attribute is missing');
+        return;
+      }
 
-    addInputToForm(formElement, createInput('entity_type', $(this).data('entityType'), null, 'hidden'));
-    addInputToForm(formElement, createInput('entity_id', $(this).data('entityId'), null, 'hidden'));
+      modal.css('display', 'flex');
 
-    updateTextarea(formElement.outerHTML);
+      const entityType = $(this).data('entityType');
+      const entityId = $(this).data('entityId');
 
-    $('#input-fields input[type="checkbox"]:checked').each(function () {
-      $(this).trigger('change');
-    });
-    $('#input-gateway input[type="radio"]:checked').each(function () {
-      $(this).trigger('change');
-    });
+      if (!entityType || !entityId) {
+        console.error('Missing required data attributes');
+        return;
+      }
+
+      const formElement = initBaseForm(`${domain}/qpay`, 'post');
+
+      addInputToForm(formElement, createInput('entity_type', sanitizeHTML(entityType), null, 'hidden'));
+      addInputToForm(formElement, createInput('entity_id', sanitizeHTML(entityId), null, 'hidden'));
+
+      updateTextarea(formElement.outerHTML);
+
+      $(SELECTORS.INPUT_FIELDS + ':checked').each(function() {
+        $(this).trigger('change');
+      });
+
+      $(SELECTORS.INPUT_GATEWAY + ':checked').each(function() {
+        $(this).trigger('change');
+      });
+    } catch (error) {
+      console.error('Error in export button handler:', error);
+    }
   });
 
-  $(document).on('change', '#input-fields input[type="checkbox"]', function () {
+  $(document).on('change', SELECTORS.INPUT_FIELDS, function () {
     let formElement = document.createElement('div');
     formElement.innerHTML = $('#form-input').val();
 
@@ -33,7 +86,7 @@ $(function () {
     updateTextarea(form.outerHTML)
   });
 
-  $(document).on('change', '#input-gateway input[type="radio"]', function () {
+  $(document).on('change', SELECTORS.INPUT_GATEWAY, function () {
     let formElement = document.createElement('div');
     formElement.innerHTML = $('#form-input').val();
 
@@ -47,10 +100,17 @@ $(function () {
   });
 
   function addInputToForm(form, input) {
+    if (!form || !input) return;
+
     const button = form.querySelector('button');
+    if (!button) {
+      console.warn('Button not found in form');
+      form.appendChild(input);
+      return;
+    }
+
     form.insertBefore(input, button);
-    const lineBreak = document.createTextNode('\n');
-    form.insertBefore(lineBreak, button);
+    form.insertBefore(document.createTextNode('\n'), button);
   }
 
   function removeInputFromForm(form, name) {
@@ -78,9 +138,10 @@ $(function () {
     return input;
   }
 
-  function initBaseForm(action) {
+  function initBaseForm(action, method) {
     const formElement = document.createElement('form');
     formElement.setAttribute('action', action);
+    formElement.setAttribute('method', method);
 
     const lineBreak = document.createTextNode('\n');
     formElement.appendChild(lineBreak);
@@ -93,12 +154,21 @@ $(function () {
   }
 
   function updateTextarea(value) {
-    $('#form-copy').attr('data-value', value);
-    $('#form-input').val(value).trigger('input');
+    try {
+      const formCopy = safeGetElement(SELECTORS.FORM_COPY);
+      const formInput = safeGetElement(SELECTORS.FORM_INPUT);
+
+      if (!formCopy || !formInput) return;
+
+      formCopy.attr('data-value', value);
+      formInput.val(value).trigger('input');
+    } catch (error) {
+      console.error('Error updating textarea:', error);
+    }
   }
 
   $(document).on('input', '#form-input', function (e) {
-    $('#form-preview').empty()
-    $('#form-preview').append(e.target.value)
+    $(SELECTORS.FORM_PREVIEW).empty()
+    $(SELECTORS.FORM_PREVIEW).append(e.target.value)
   });
 });
