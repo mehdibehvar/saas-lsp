@@ -7,11 +7,14 @@ use Illuminate\Validation\Rule;
 
 class NotificationContentRules
 {
-    public static function rules(array $channels, string $prefix = ''): array
-    {
+    public static function rules(
+        array  $channels,
+        string $prefix = '',
+        string $channelValidation = 'required|array'
+    ): array {
         return [
             "{$prefix}title" => 'required|string|max:255',
-            "{$prefix}channels" => 'required|array',
+            "{$prefix}channels" => $channelValidation,
             "{$prefix}channels.*" => [
                 'string',
                 'in:' . implode(',', array_column(NotificationChannel::cases(), 'value')),
