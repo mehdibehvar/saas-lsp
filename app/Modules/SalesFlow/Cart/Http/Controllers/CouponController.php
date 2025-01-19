@@ -21,12 +21,14 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
+use App\Modules\SalesFlow\Cart\Exceptions\Business\CouponException;
 use App\Modules\SalesFlow\Cart\Http\Filters\CouponFilter;
 use App\Modules\SalesFlow\Cart\Mappers\CouponMapper;
 use App\Modules\SalesFlow\Cart\Services\CouponService;
 use App\Modules\SalesFlow\Cart\Validators\CouponValidator;
 use App\Services\EntitiesMapService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class CouponController
 {
@@ -58,8 +60,7 @@ class CouponController
 
     public function createOrUpdate(Request $request, Coupon $coupon)
     {
-        $validator = CouponValidator::validateOrFail($request->all());
-
+        $validator   = CouponValidator::validateOrFail($request->all());
         $ownerEntity = EntitiesMapService::getEntity(
             $validator->get('owner_type'),
             $validator->get('owner_id')
@@ -67,15 +68,23 @@ class CouponController
         $data          = CouponMapper::mapRequestToDTO($request, $ownerEntity);
         $couponService = resolve(CouponService::class);
 
-        if ($coupon->exists) {
-            $couponService->update($coupon, $data);
+        try {
+            if ($coupon->exists) {
+                $couponService->update($coupon, $data);
+
+                return JsonResponse::success('کوپن با موفقیت ذخیره شد.');
+            }
+
+            $couponService->create($data);
 
             return JsonResponse::success('کوپن با موفقیت ذخیره شد.');
+        } catch (CouponException $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
+        } catch (\Throwable $exception) {
+            Log::error($exception->getMessage(), compact('exception'));
+
+            return JsonResponse::error('کدتخفیف مورد نظر ذخیره نشد، لطفا بعدا تلاش کنید');
         }
-
-        $couponService->create($data);
-
-        return JsonResponse::success('کوپن با موفقیت ذخیره شد.');
     }
 
     public function edit(Coupon $coupon)
