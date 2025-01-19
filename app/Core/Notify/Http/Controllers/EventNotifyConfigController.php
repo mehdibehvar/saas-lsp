@@ -27,6 +27,7 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Notify\Entities\EventNotifyConfig;
 use App\Core\Notify\Enums\EmailTheme;
 use App\Core\Notify\Enums\NotificationChannel;
+use App\Core\Notify\Exceptions\ConfigBulkStoreException;
 use App\Core\Notify\Http\Filters\EventNotifyConfigFilter;
 use App\Core\Notify\Http\Requests\BulkEventNotifyConfigRequest;
 use App\Core\Notify\Http\Requests\CreateEventNotifyConfigRequest;
@@ -34,6 +35,7 @@ use App\Core\Notify\Http\Requests\UpdateEventNotifyConfigRequest;
 use App\Core\Notify\Http\Transformers\EventNotifyConfigTransformer;
 use App\Core\Notify\Mappers\EventNotifyConfigMapper;
 use App\Core\Notify\Mappers\NotifyContentMapper;
+use App\Core\Notify\Services\EventNotifyConfig\EventNotifyConfigBulkStoreAction;
 use App\Core\Notify\Services\EventNotifyConfig\EventNotifyConfigService;
 use App\Core\Platform\Event\Entities\Event;
 use App\Core\Platform\Event\Http\Transformers\EventTransformer;
@@ -191,40 +193,18 @@ class EventNotifyConfigController extends Controller
 
     public function bulkStore(
         BulkEventNotifyConfigRequest $request,
-        EventNotifyConfigService       $eventNotifyConfigService,
     ) {
-        $allData = $request->get('notifications');
-        foreach ($allData as $eventNotifyName => $data) {
-            /** @var Event $event */
-            $event = Event::query()->find($data['event']);
-            if (!EventFetcher::isValid($event)) {
-                continue;
-            }
+        $notifications = $request->get('notifications');
+        if(empty($notifications)) {
+            return JsonResponse::unprocessableEntity('وارد کردن مشخصات اطلاعیه الزامی می باشد');
+        }
 
-            $eventNotifyConfig = EventNotifyConfig::query()
-                ->where('name', $eventNotifyName)
-                ->first()
+        try {
+            resolve(EventNotifyConfigBulkStoreAction::class)
+                ->execute($notifications, Auth::user())
             ;
-
-            $content = NotifyContentMapper::fromRequest($data);
-            $eventNotifyConfigData = EventNotifyConfigMapper::requestMap(
-                request: $data,
-                creator: Auth::user(),
-                event: $event,
-                name: $eventNotifyName
-            );
-
-            if (!$eventNotifyConfig) {
-                $eventNotifyConfigService->create($eventNotifyConfigData, $content);
-
-                continue;
-            }
-
-            $eventNotifyConfigService->update(
-                $eventNotifyConfig,
-                $eventNotifyConfigData,
-                $content
-            );
+        } catch (ConfigBulkStoreException $exception) {
+            return JsonResponse::error($exception->getMessage());
         }
 
         return JsonResponse::success('اطلاعیه ها با موفقیت ذخیره شدند.');
