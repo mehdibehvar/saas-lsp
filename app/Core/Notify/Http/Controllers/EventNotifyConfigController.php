@@ -34,11 +34,11 @@ use App\Core\Notify\Http\Requests\CreateEventNotifyConfigRequest;
 use App\Core\Notify\Http\Requests\UpdateEventNotifyConfigRequest;
 use App\Core\Notify\Http\Transformers\EventNotifyConfigTransformer;
 use App\Core\Notify\Mappers\EventNotifyConfigMapper;
-use App\Core\Notify\Mappers\NotifyContentMapper;
 use App\Core\Notify\Services\EventNotifyConfig\EventNotifyConfigBulkStoreService;
 use App\Core\Notify\Services\EventNotifyConfig\EventNotifyConfigService;
 use App\Core\Platform\Event\Entities\Event;
 use App\Core\Platform\Event\Http\Transformers\EventTransformer;
+use App\Core\Platform\Event\Repositories\EventRepository;
 use App\Transformers\EnumTransformer;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -119,13 +119,12 @@ class EventNotifyConfigController extends Controller
         }
 
         try {
-            $content    = NotifyContentMapper::fromRequest($request);
             $configData = EventNotifyConfigMapper::requestMap(
                 request: $request,
                 creator: Auth::user(),
                 event: $event
             );
-            $configService->create($configData, $content);
+            $configService->create($configData);
         } catch (\Throwable $exception) {
             Log::error($exception->getMessage(), compact('exception'));
 
@@ -147,17 +146,12 @@ class EventNotifyConfigController extends Controller
         }
 
         try {
-            $content    = NotifyContentMapper::fromRequest($request);
             $configData = EventNotifyConfigMapper::requestMap(
                 request: $request,
                 creator: Auth::user(),
                 event: $event
             );
-            $configService->update(
-                $eventNotifyConfig,
-                $configData,
-                $content
-            );
+            $configService->update($eventNotifyConfig, $configData);
         } catch (\Throwable $exception) {
             Log::error($exception->getMessage(), compact('exception'));
 
@@ -191,17 +185,26 @@ class EventNotifyConfigController extends Controller
         return JsonResponse::success('', compact('html'));
     }
 
-    public function bulkStore(
-        BulkEventNotifyConfigRequest $request,
-    ) {
+    public function bulkStore(BulkEventNotifyConfigRequest $request)
+    {
         $notifications = $request->get('notifications');
         if (empty($notifications)) {
             return JsonResponse::unprocessableEntity('وارد کردن مشخصات اطلاعیه الزامی می باشد');
         }
 
         try {
+            $events = resolve(EventRepository::class)
+                ->findByIds(
+                    collect($notifications)
+                        ->pluck('event')
+                        ->filter()
+                        ->unique()
+                        ->toArray()
+                )
+            ;
+            $dataCollection = EventNotifyConfigMapper::requestMapToCollection($request, $events);
             resolve(EventNotifyConfigBulkStoreService::class)
-                ->execute($notifications, Auth::user())
+                ->execute($dataCollection)
             ;
         } catch (ConfigBulkStoreException $exception) {
             return JsonResponse::error($exception->getMessage());
