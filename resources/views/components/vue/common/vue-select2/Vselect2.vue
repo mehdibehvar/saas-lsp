@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted, watch } from 'vue';
 import $ from 'jquery';
-import {useVSelect2} from './useVselect2';
+import { useVSelect2 } from './useVselect2';
 
 const props = defineProps({
   selectedValue: null,
@@ -19,7 +19,7 @@ const props = defineProps({
     type: Boolean,
   },
   class: {
-    default: 'select2',
+    default: '',
     type: String,
   },
   placeholder: {
@@ -38,21 +38,30 @@ const props = defineProps({
     default: '',
     type: String,
   },
+  searchableFields: {
+    default: '',
+    type: String,
+  },
 });
 
 const emit = defineEmits(['update:value']);
 const select = ref(null);
-
-const { proccessResult, optionsList, vSelect2Templates } = useVSelect2();
-const setInitialValue=(selectedValue)=> {  
+const { proccessResult, optionsList, vSelect2Templates,buildSearchParams } = useVSelect2();
+const setInitialValue = (selectedValue) => {
   if (props.ajaxUrl) {
-    const newOption = new Option(selectedValue.title, selectedValue.id, true, true);
+    const newOption = new Option(
+      selectedValue.title,
+      selectedValue.id,
+      true,
+      true,
+    );
     $(select.value).append(newOption);
   } else if (props.options) {
     // Handle static options: Just set the value
     $(select.value).val(selectedValue.id);
   }
-}
+};
+
 onMounted(() => {
   const templateData = vSelect2Templates[props.template];
 
@@ -70,41 +79,34 @@ onMounted(() => {
         ? {
             url: props.ajaxUrl,
             dataType: 'json',
-            delay: 250, // Delay for debounce
-            data: (params) => ({
-              s: params.term, // Search query parameter
-            }),
-            processResults: (data) =>proccessResult(data,props.dataPath),
+            delay: 500, // Delay for debounce
+            data: function (params) {
+              const searchValue = params.term ? params.term.trim() : null;
+
+              return buildSearchParams(props.searchableFields, searchValue);
+            },
+            processResults: (data) => proccessResult(data, props.dataPath),
             cache: true,
           }
         : null,
       data: props.ajaxUrl ? undefined : props.options, // Use static options if no ajaxUrl
     })
     .on('change', () => {
-      const val = $(select.value).val(); 
+      const val = $(select.value).val();
       emit('update:value', val);
     });
 
-  if (props.selectedValue) {    
+  if (props.selectedValue) {
     setInitialValue(props.selectedValue);
   }
-
 });
-onUnmounted(() => {  
+onUnmounted(() => {
   $(select.value).select2('destroy');
 });
-
 </script>
 
 <template>
-  <select
-    ref="select"
-    :class="class"
-     class="select2 select2-standard"
-    :multiple="multiple"
-  >
+  <select ref="select" :class="class" class="select2 select2-standard" :multiple="multiple">
     <slot></slot>
   </select>
 </template>
-
-

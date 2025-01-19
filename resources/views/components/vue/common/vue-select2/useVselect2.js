@@ -53,10 +53,22 @@ export const useVSelect2 = () => {
       
     return results;
   };
+  const buildSearchParams = (searchableFields, searchValue) => {
+    if (!searchValue) return {};
+  
+    if (!searchableFields) return { s: searchValue.trim() };
+  
+    const fieldsArray = searchableFields.split(',').map((field) => field.trim());
 
+    return {
+      search: fieldsArray.map((field) => `${field}:${searchValue}`).join(';'),
+      searchFields: `;${fieldsArray.map((field) => `${field}:like`).join(';')}`,
+    };
+  };
   return {
     proccessResult,
     optionsList,
     vSelect2Templates,
+    buildSearchParams
   };
 };

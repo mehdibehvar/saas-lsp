@@ -1,4 +1,4 @@
-import { select2Standard, select2Template } from '../configs/select2-config';
+import { afterLoadModalInitSelect2, select2Standard, select2Template } from '../configs/select2-config';
 import { generateCouponCode } from '../app/randoms';
 import { initDatepicker } from '../plugins/datepicker/datepicker';
 import { toFaNumber } from '../app/number-formatters.js';
@@ -286,7 +286,7 @@ const afterLoadTaskModal = (data) => {
     $(target).fadeIn(200).css('display', 'flex');
   }
   initDatepicker();
-  initializeSelect2();
+  afterLoadModalInitSelect2('#task-details');
   $('form.coupon-form.new input[name=label]').each(function (index, elm) {
     $(elm).val(generateCouponCode($(elm).data('name')));
   });

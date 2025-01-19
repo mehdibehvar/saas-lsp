@@ -43,6 +43,7 @@ const select2Elements = [
 ];
 
 export const select2Base = function (selector, templateName = null) {
+    
     $(selector).each(function () {
         templateName = templateName ?? 'default';
         let currentTemplate = $(this).data('template'),
@@ -142,3 +143,9 @@ export const initAllSelect2 = function () {
         select2Dropdown.addClass($(this).data('dropdown-css-class'));
     });
 };
+
+export const afterLoadModalInitSelect2 = (modal) => {
+ $(`${modal} .select2`).select2();
+ select2Base(`${modal} .select2-template`);
+ select2Base(`${modal} .select2-standard`, 'default');
+}
