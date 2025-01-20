@@ -29,6 +29,7 @@ class ProductDTO
     private int $isOnSale;
     private int $dontList;
     private ?string $customLanding;
+    private int $landingType;
     private array $interviewerIds;
     private bool $isProtected;
     private ?array $freeAccess;
@@ -66,6 +67,7 @@ class ProductDTO
         $updateProduct->isOnSale = isset($data['is_on_sale']);
         $updateProduct->dontList = isset($data['dont_list']);
         $updateProduct->customLanding = $data['custom_landing'];
+        $updateProduct->landingType = $data['landing_type'];
         $updateProduct->isProtected = isset($data['is_protected']);
         $updateProduct->freeAccess = $data['free_access'] ?? [];
         $updateProduct->streamService = $data['stream_service'] ?? null;
@@ -201,6 +203,11 @@ class ProductDTO
     public function getCustomLanding(): ?string
     {
         return $this->customLanding;
+    }
+
+    public function getLandingType(): int
+    {
+        return $this->landingType;
     }
 
     public function getInterviewerIds(): array

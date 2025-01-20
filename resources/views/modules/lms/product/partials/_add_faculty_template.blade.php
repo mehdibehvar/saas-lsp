@@ -5,7 +5,8 @@
     <div class="col-sm-6">
         <div class="input-group">
             <label for="faculty_id">کاربر</label>
-            <select data-placeholder="مدرس، منتور" name="faculty_id[]" class="select2-template"
+            <select data-placeholder="مدرس، منتور" name="faculty_id[]"
+                    class="{{!isset($id) ? 'user-faculty-temp' : 'user-faculty'}}"
                     data-template="simple-users"
                     data-data_path="result"
                     data-searchable-fields="id,mobile,email,display_name,real_name,slug,city"

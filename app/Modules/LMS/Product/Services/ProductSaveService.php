@@ -131,6 +131,7 @@ class ProductSaveService
             'is_on_sale'         => $this->productDTO->getIsOnSale(),
             'dont_list'          => $this->productDTO->getDontList(),
             'custom_landing'     => $this->productDTO->getCustomLanding(),
+            'landing_type'       => $this->productDTO->getLandingType(),
             'interviewer_ids'    => $this->productDTO->getInterviewerIds(),
             'free_access'        => $this->productDTO->getFreeAccess(),
             'required_interview' => $this->productDTO->getIsRequiredInterview(),
