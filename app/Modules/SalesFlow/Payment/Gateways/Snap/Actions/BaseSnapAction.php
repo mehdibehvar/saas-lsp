@@ -23,7 +23,7 @@ class BaseSnapAction
     {
         return Gateway::query()
             ->where('is_active', '=', true)
-            ->where('driver', '=', 'snappay')
+            ->where('driver', '=', SnapPay::DRIVER_NAME)
             ->first();
     }
 
