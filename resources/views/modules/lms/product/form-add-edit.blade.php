@@ -58,13 +58,6 @@
                                         <label>slug</label>
                                     </div>
                                 </div>
-                                <div class="col-xl-12">
-                                    <div class="input ltr">
-                                        <input type="text" name="custom_landing"
-                                               value="{{ $productTransformer['product']['custom_landing'] }}">
-                                        <label>آدرس لندینگ جایگزین</label>
-                                    </div>
-                                </div>
                                 <div class="col-lg-6">
                                     <div class="input-group">
                                         <label for="ms-categories">دسته بندی</label>
@@ -237,31 +230,28 @@
                                 </div>
 
                                 <div class="col-xl-12">
-                                    <label>
-                                        <input class="switch" type="checkbox" name="required_adviser"
-                                                {{ ($productTransformer['product']['required_adviser']== 1 ||
-                                                    is_null($productTransformer['product']['required_adviser'])) ? 'checked' : '' }}>
-                                        نیازمند مشاوره
-                                    </label>
-                                </div>
-
-                                <div class="col-xl-4">
-                                    <label>
-                                        <input class="switch" type="checkbox" name="required_interview"
-                                                {{ $productTransformer['product']['required_interview'] == 1 ? 'checked' : '' }}>
-                                        نیازمند مصاحبه ورودی
-                                    </label>
-                                </div>
-                                <div class="col-xl-8">
                                     <div class="input-group">
+                                        <label>
+                                            <input class="switch" type="checkbox" name="required_adviser"
+                                                    {{ ($productTransformer['product']['required_adviser']== 1 ||
+                                                        is_null($productTransformer['product']['required_adviser'])) ? 'checked' : '' }}>
+                                            نیازمند مشاوره
+                                        </label>
+
+                                        <label>
+                                            <input class="switch" type="checkbox" name="required_interview"
+                                                    {{ $productTransformer['product']['required_interview'] == 1 ? 'checked' : '' }}>
+                                            نیازمند مصاحبه ورودی
+                                        </label>
+
                                         <label>مصاحبه کنندگان اختصاصی</label>
                                         <select name="interviewer_ids[]" class="select2">
-                                            <option></option>
-                                            @foreach ($productTransformer['interviewers'] as $interviewer)
-                                                <option value="{{ $interviewer->id }}">{{ $interviewer->display_name }}
-                                                </option>
-                                            @endforeach
-                                        </select>
+                                                <option></option>
+                                                @foreach ($productTransformer['interviewers'] as $interviewer)
+                                                    <option value="{{ $interviewer->id }}">{{ $interviewer->display_name }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
                                     </div>
                                 </div>
                                 <div class="col-12">
@@ -366,36 +356,63 @@
                                 وضعیت محصول
                             </div>
                         </div>
-                        <div class="mt-4 row">
-                            <div class="col-xl-4 col-md-4">
-                                <div class="input-group">
-                                    <label class="min-w-fit">وضعیت محصول</label>
-                                    <select name="status" id="">
-                                        @foreach ($productTransformer['productStatuses'] as $key => $value)
-                                            <option value="{{ $key }}"
-                                                    {{ $key == $productTransformer['product']['status']?->value ? 'selected' : '' }}>
-                                                {{ $value }}</option>
-                                        @endforeach
-                                    </select>
+                        <div class="col-xl-12">
+                            <div class="input-group">
+                                <label>آدرس لندینگ جایگزین</label>
+                                <input type="text" name="custom_landing" class="ltr"
+                                       value="{{ $productTransformer['product']['custom_landing'] }}">
+                            </div>
+                        </div>
+                        <div class="col-xl-12 mt-4">
+                            <div class="input-group">
+                                <label>نوع لندینگ پیش‌فرض</label>
+
+                                <div class="d-flex justify-content-end">
+                                    @foreach($productTransformer['landingTypes'] as $landingType)
+                                        <?php
+                                            $default = $productTransformer['product']['landing_type'];
+                                            if (! $default) {
+                                                $default = \App\Modules\LMS\Product\Enums\ProductLandingType::Full;
+                                                if (in_array($productTransformer['product']['type'], [\App\Modules\LMS\Product\Enums\ProductType::Webinar, \App\Modules\LMS\Product\Enums\ProductType::Conference])) {
+                                                    $default = \App\Modules\LMS\Product\Enums\ProductLandingType::Event;
+                                                }
+                                            }
+                                        ?>
+                                        <label class="me-3" data-tooltip="{{ $landingType->tooltip() }}">
+                                            <input type="radio" name="landing_type" value="{{ $landingType->value }}"
+                                                {{ $landingType === $default ? 'checked' : '' }}>
+                                            {{ $landingType->name() }}
+                                        </label>
+                                    @endforeach
                                 </div>
                             </div>
-                            <div class="col-xl-4 col-sm-6">
+                        </div>
+                        <div class="col-xl-12 mt-4">
+                            <div class="input-group">
+                                <label class="min-w-fit">وضعیت محصول</label>
+                                <select name="status" id="">
+                                    @foreach ($productTransformer['productStatuses'] as $key => $value)
+                                        <option value="{{ $key }}"
+                                                {{ $key == $productTransformer['product']['status']?->value ? 'selected' : '' }}>
+                                            {{ $value }}</option>
+                                    @endforeach
+                                </select>
+
                                 <label>
                                     <input class="switch" type="checkbox" name="is_on_sale" id="is_on_sale"
                                             {{ $productTransformer['product']['is_on_sale'] == 1 ? 'checked' : '' }}>
                                     فعال بودن وضعیت فروش
                                 </label>
-                            </div>
-                            <div class="col-xl-4 col-sm-6">
+
                                 <label>
                                     <input class="switch" type="checkbox" name="dont_list" id="dont_list"
                                             {{ $productTransformer['product']['dont_list'] == 1 ? 'checked' : '' }}>
                                     عدم نمایش در سایت
                                 </label>
                             </div>
-                            <div class="col-12 mt-4">
-                                <button type="submit" class="btn-primary px-5 w-100 w-sm-fit">ذخیره و ارسال</button>
-                            </div>
+                        </div>
+                        <div class="col-12 mt-4">
+                            <button type="submit" class="btn-primary px-5 w-100 w-sm-fit">ذخیره و ارسال</button>
                         </div>
                         <div class="ajax-response mt-4"></div>
                     </div>

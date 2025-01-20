@@ -18,6 +18,7 @@ use App\Modules\HR\Shared\Enums\Positions;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
+use App\Modules\LMS\Product\Enums\ProductLandingType;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
@@ -166,6 +167,7 @@ class ProductController extends Controller
         $productTransformer->setTeachers($teachers);
         $productTransformer->setCommunities($communities);
         $productTransformer->setProducts($products);
+        $productTransformer->setLandingTypes(ProductLandingType::cases());
 
         $productTransformer = $productTransformer->transform();
 
