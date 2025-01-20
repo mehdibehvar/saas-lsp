@@ -27,6 +27,7 @@ use App\Core\BPMS\Services\CreateFollowup;
 use App\Core\BPMS\Services\FollowupNoticeSender;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\OrNull;
+use App\Modules\SalesFlow\Cart\Exceptions\Business\CouponException;
 use App\Modules\SalesFlow\Cart\Mappers\CouponMapper;
 use App\Modules\SalesFlow\Cart\Services\CouponService;
 use App\Modules\SalesFlow\Cart\Validators\CouponValidator;
@@ -95,6 +96,10 @@ class FollowupController
             $notice     = $createFollowup->execute($noticeData);
             resolve(FollowupNoticeSender::class)->send($notice);
             DB::commit();
+        } catch (CouponException $exception) {
+            DB::rollBack();
+
+            return JsonResponse::unprocessableEntity($exception->getMessage());
         } catch (\Throwable $exception) {
             DB::rollBack();
             Log::error($exception->getMessage(), compact('exception'));
