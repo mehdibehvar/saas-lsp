@@ -35,7 +35,8 @@ class SmsCodeUpdateRequest extends BaseRequest
                 'required',
                 'numeric',
                 Rule::unique($smsCodeConfigTable, 'code')
-                    ->ignore($this->id),
+                    ->whereNull('deleted_at')
+                    ->ignore($this->route('id')),
             ],
             'target_event'      => 'required|string|in:' . implode(',', array_column(SmsCodeTargetEvent::cases(), 'value')),
             'description'       => 'nullable|string|max:200',
