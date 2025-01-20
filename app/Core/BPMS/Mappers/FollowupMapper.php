@@ -76,6 +76,7 @@ class FollowupMapper
         $content = $request->get('notice_content') ?? $request->get('content');
         $followupDTO            = new FollowupDTO($task, FollowupType::Notice);
         $followupDTO->creatorId = $request->user()->id;
+        $followupDTO->stateId  = OrNull::intOrNull($request->get('state'));
         $followupDTO->channel   = FollowupChannel::from($channel);
         $followupDTO->payload->addItem('content', $content);
         $followupDTO->payload->addItem('email_title', $request->get('email_title'));

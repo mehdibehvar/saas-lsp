@@ -53,23 +53,15 @@ class BalanceState
         if ($selectedOwnerId === null) {
             $selectedOwnerId = (int) Arr::random($availableOwnerIds);
         }
-        $this->updateOwnerState($selectedOwnerId, $availableOwnerIds);
+        $this->updateOwnerState($selectedOwnerId);
 
         return $selectedOwnerId;
     }
 
-    public function updateOwnerState(int $selectedOwnerId, array $availableOwnerIds = []): void
+    public function updateOwnerState(int $selectedOwnerId): void
     {
         $currentTaskCount                    = (int) ($this->ownersState[$selectedOwnerId] ?? 0);
         $this->ownersState[$selectedOwnerId] = $currentTaskCount + 1;
-
-        foreach ($availableOwnerIds as $ownerId) {
-            if (isset($this->ownersState[$ownerId])) {
-                continue;
-            }
-
-            $this->ownersState[$ownerId] = 0;
-        }
     }
 
     private function getOwnerIdWithFewestTasks(array $availableOwners): ?int
@@ -78,16 +70,14 @@ class BalanceState
             return null;
         }
 
-        $minOwnerId = null;
-        $minValue   = PHP_INT_MAX;
-
-        foreach ($this->ownersState as $ownerId => $taskCount) {
-            if (\in_array($ownerId, $availableOwners, true) && $taskCount < $minValue) {
-                $minOwnerId = $ownerId;
-                $minValue   = $taskCount;
-            }
+        $ownersWithoutAnyTasks = array_diff($availableOwners, array_keys($this->ownersState));
+        if (! empty($ownersWithoutAnyTasks)) {
+            return (int) Arr::random($ownersWithoutAnyTasks);
         }
 
-        return $minOwnerId;
+        asort($this->ownersState);
+
+        // Return first
+        return (int) array_key_first($this->ownersState);
     }
 }
