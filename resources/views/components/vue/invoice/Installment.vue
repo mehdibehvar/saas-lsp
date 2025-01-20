@@ -87,12 +87,12 @@ const adjustInstallments = (changedIndex) => {
   const dividedDifference =
     difference / (installments.value.length - reservedInstallment.value.length);
   const adjustAmount = Math.floor(dividedDifference);
-  const floorAmount = dividedDifference - adjustAmount;
+  const floorAmount = (dividedDifference - adjustAmount)*(installments.value.length - reservedInstallment.value.length);
 
   installments.value.forEach((inst, index) => {
     if (!reservedInstallment.value.includes(index)) {
       if (index === installments.value.length - 1) {
-        inst.amount += adjustAmount + Math.ceil(floorAmount);
+        inst.amount += (adjustAmount + Math.ceil(floorAmount));
       } else {
         inst.amount += adjustAmount;
       }
