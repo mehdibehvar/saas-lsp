@@ -28,6 +28,7 @@ class AddAndEditProductFormResourceTransformer extends BaseResourceTransformer
     private Collection $teachers;
     private Collection $communities;
     private Collection $products;
+    private array $landingTypes;
 
     public function __construct(
         protected Request $request,
@@ -63,7 +64,8 @@ class AddAndEditProductFormResourceTransformer extends BaseResourceTransformer
             'communities' => $this->communities,
             'streaming_config' => $this->streamingServiceConfig(),
             'page_title' => $this->product->id ? 'ویرایش محصول' : 'افزودن محصول',
-            'products' => $this->products
+            'products' => $this->products,
+            'landingTypes' => $this->landingTypes,
         ];
     }
 
@@ -120,6 +122,11 @@ class AddAndEditProductFormResourceTransformer extends BaseResourceTransformer
     public function setProducts(Collection $products): void
     {
         $this->products = $products;
+    }
+
+    public function setLandingTypes(array $landingTypes): void
+    {
+        $this->landingTypes = $landingTypes;
     }
 
     private function streamingServiceConfig(): array
@@ -238,6 +245,7 @@ class AddAndEditProductFormResourceTransformer extends BaseResourceTransformer
             'creator_id' => $this->product->creator_id,
             'faculty' => $faculty,
             'custom_landing' => $this->product->custom_landing,
+            'landing_type' => $this->product->landing_type,
             'created_at' => $this->product->created_at,
             'updated_at' => $this->product->updated_at,
         ];

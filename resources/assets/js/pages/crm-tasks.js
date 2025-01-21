@@ -1,4 +1,4 @@
-import { select2Standard, select2Template } from '../configs/select2-config';
+import { afterLoadModalInitSelect2, select2Standard, select2Template } from '../configs/select2-config';
 import { generateCouponCode } from '../app/randoms';
 import { initDatepicker } from '../plugins/datepicker/datepicker';
 import { toFaNumber } from '../app/number-formatters.js';
@@ -6,6 +6,7 @@ import { request } from '../app/utilities/httpClient/httpClient';
 import InfiniteScroll from '../app/utils/infinite-scroll';
 import { v3handleError } from '../app/utilities/v3-errorHandler.js';
 import { mountApp, unmountApp } from '../app/vuejs/themes/second-vue-app.js';
+import { unmountAppByClosingTaskDetailsModal } from '../../../views/components/vue/invoice/useInvoice.js';
 
 const TOOLTIP_SHOW_TASKS = 'نمایش همه تسک‌ها';
 const TOOLTIP_HIDE_TASKS = 'بستن همه تسک‌ها';
@@ -36,6 +37,7 @@ const REMOVE_FILTER_BTN = 'a.remove-filters';
 
 let currentTaskMobile;
 const initializeSelect2 = () => {
+  $('#create_task .select2').select2();
   select2Template();
   select2Standard();
 };
@@ -250,11 +252,8 @@ export const crmTasknitializeHandlers = () => {
       'crm_scope_filter=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
     window.location.href = this.href;
   });
-  $('#task-details').on('mousedown', function (e) {
-    if (e.target.id === 'task-details') {
-      unmountApp();
-    }
-  });
+ 
+  unmountAppByClosingTaskDetailsModal();
 
   $(document).on('change', '#predefined-message', function () {
       const _this = $(this),
@@ -287,7 +286,7 @@ const afterLoadTaskModal = (data) => {
     $(target).fadeIn(200).css('display', 'flex');
   }
   initDatepicker();
-  initializeSelect2();
+  afterLoadModalInitSelect2('#task-details');
   $('form.coupon-form.new input[name=label]').each(function (index, elm) {
     $(elm).val(generateCouponCode($(elm).data('name')));
   });

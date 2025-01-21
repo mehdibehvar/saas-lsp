@@ -1,10 +1,11 @@
 <?php
 
-use App\Modules\SalesFlow\Cart\Http\Controllers\API\V3\Client\CartItemController;
 use App\Modules\SalesFlow\Cart\Http\Controllers\API\V3\Client\CartController;
+use App\Modules\SalesFlow\Cart\Http\Controllers\API\V3\Client\CartItemController;
+use Illuminate\Support\Facades\Route;
+
 //use App\Modules\SalesFlow\Cart\Http\Controllers\API\V3\Client\AdditiveController;
 //use App\Modules\SalesFlow\Cart\Http\Controllers\API\V3\Client\CouponController;
-use Illuminate\Support\Facades\Route;
 
 Route::prefix('cart-item')->name('cart-item.')->middleware('auth:api')->group(function () {
     Route::get('/', [CartItemController::class, 'index'])->name('index');

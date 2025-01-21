@@ -26,6 +26,10 @@ use Tests\APITestBase;
  * Tests validation, authorization, and successful creation scenarios.
  *
  * @author Behnam Moradi
+ *
+ * @internal
+ *
+ * @coversNothing
  */
 final class StorePostTest extends APITestBase
 {
@@ -62,7 +66,6 @@ final class StorePostTest extends APITestBase
     public function testUnauthorizedUserCannotCreatePost(): void
     {
         // Arrange
-        $this->actingAsClient();
         $data = $this->getDefaultPostData();
 
         // Act
@@ -104,7 +107,7 @@ final class StorePostTest extends APITestBase
     /**
      * Test validation for required fields.
      * Verifies that all mandatory fields are properly validated.
-     * Required fields: slug, wp_slug, content, type, creator_id, author_id, title
+     * Required fields: slug, wp_slug, content, type, creator_id, author_id, title.
      *
      * @author Behnam Moradi
      */
@@ -150,7 +153,9 @@ final class StorePostTest extends APITestBase
      * Provides a base set of valid post data that can be overridden.
      *
      * @param array $overrides Optional array of fields to override default values
+     *
      * @return array Complete post data with any provided overrides
+     *
      * @author Behnam Moradi
      */
     private function getDefaultPostData(array $overrides = []): array
@@ -162,8 +167,8 @@ final class StorePostTest extends APITestBase
             'content'    => 'Test content for the post',
             'excerpt'    => 'Test excerpt',
             'wp_slug'    => 'test-post',
-            'creator_id' => $this->user->id,
-            'author_id'  => $this->user->id,
+            'creator_id' => $this->user->id ?? null,
+            'author_id'  => $this->user->id  ?? null,
         ], $overrides);
     }
 
@@ -171,6 +176,7 @@ final class StorePostTest extends APITestBase
      * Get the API route for post creation.
      *
      * @return string The fully qualified URL for the store endpoint
+     *
      * @author Behnam Moradi
      */
     private function getRoute(): string

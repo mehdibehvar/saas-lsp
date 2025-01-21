@@ -7,6 +7,7 @@ use App\Core\SuperType\Entities\SuperType;
 use App\Modules\LMS\Faculty\Enums\FacultyLevel;
 use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\Enums\ProductCycleDays;
+use App\Modules\LMS\Product\Enums\ProductLandingType;
 use App\Modules\LMS\Product\Enums\ProductStreamService;
 use App\Modules\LMS\Product\DTOs\ProductDTO;
 use App\Modules\LMS\Product\Enums\ProductStatus;
@@ -18,6 +19,7 @@ class UpdateOrCreateProductValidator extends EntityValidator
     {
         $facultyLevels = implode(',', array_column(FacultyLevel::cases(), 'value'));
         $facultyTypes = implode(',', array_column(FacultyType::cases(), 'value'));
+        $landingTypes = implode(',', array_column(ProductLandingType::cases(), 'value'));
 
         return [
             'product_id' => 'nullable|numeric|exists:lms_products,id',
@@ -29,6 +31,7 @@ class UpdateOrCreateProductValidator extends EntityValidator
             'supertype' => 'nullable|numeric',
             'slug' => 'required|string',
             'custom_landing' => 'nullable|string',
+            'landing_type' => 'required|in:'.$landingTypes,
             'starts_at' => 'required|date',
             'free_access' => 'nullable|array',
             'categories' => 'required|numeric',

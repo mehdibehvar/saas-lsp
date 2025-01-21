@@ -3,10 +3,10 @@
 namespace App\Modules\SalesFlow\Cart\Http\Controllers\API\V3\Admin;
 
 use App\Http\Controllers\BaseAdminAPIController;
-use App\Modules\SalesFlow\Cart\Repositories\CouponRepository;
-use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Admin\CouponTransformer;
 use App\Modules\SalesFlow\Cart\Http\Requests\V3\Admin\CouponStoreRequest;
 use App\Modules\SalesFlow\Cart\Http\Requests\V3\Admin\CouponUpdateRequest;
+use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Admin\CouponTransformer;
+use App\Modules\SalesFlow\Cart\Repositories\CouponRepository;
 use Illuminate\Http\JsonResponse;
 
 class CouponController extends BaseAdminAPIController

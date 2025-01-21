@@ -2,9 +2,9 @@
 
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
+use App\Modules\SalesFlow\Cart\Http\Controllers\API\CartController;
 use App\Modules\SalesFlow\Cart\Http\Controllers\API\CouponController;
 use Illuminate\Support\Facades\Route;
-use App\Modules\SalesFlow\Cart\Http\Controllers\API\CartController;
 
 Route::prefix('cart')
     ->middleware('auth:sanctum')
