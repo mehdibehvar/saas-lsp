@@ -147,6 +147,7 @@ watch(
         اقساطی
       </label>
     </div>
+    <!-- date picker -->
     <div class="content">
       <div v-if="paymentMode !== '0'" class="input-group sm w-fit">
         <label>تعداد اقساط:</label>
