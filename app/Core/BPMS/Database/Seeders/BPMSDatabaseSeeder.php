@@ -19,8 +19,6 @@ class BPMSDatabaseSeeder extends Seeder
 {
     public function run()
     {
-        $this->call([BPMSSettingsSeeder::class]);
-
         $owner_id = SevenGuysSeeder::getOwner()->id;
         $positions = Position::query()->limit(10)->pluck('name_en')->toArray();
 

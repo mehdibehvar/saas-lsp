@@ -73,15 +73,16 @@ class FollowupMapper
         Request $request,
         Task $task,
     ): FollowupDTO {
-        $channel                 = $request->get('notice_channel') ?? $request->get('channel');
-        $content                 = $request->get('notice_content') ?? $request->get('content');
-        $followupData            = new FollowupDTO($task, FollowupType::Notice);
-        $followupData->creatorId = $request->user()->id;
-        $followupData->channel   = FollowupChannel::from($channel);
-        $followupData->payload->addItem('content', $content);
-        $followupData->payload->addItem('email_title', $request->get('email_title'));
+        $channel = $request->get('notice_channel') ?? $request->get('channel');
+        $content = $request->get('notice_content') ?? $request->get('content');
+        $followupDTO            = new FollowupDTO($task, FollowupType::Notice);
+        $followupDTO->creatorId = $request->user()->id;
+        $followupDTO->stateId  = OrNull::intOrNull($request->get('state'));
+        $followupDTO->channel   = FollowupChannel::from($channel);
+        $followupDTO->payload->addItem('content', $content);
+        $followupDTO->payload->addItem('email_title', $request->get('email_title'));
 
-        return $followupData;
+        return $followupDTO;
     }
 
     public static function mapRequestToCouponFollowup(
