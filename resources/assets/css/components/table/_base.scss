@@ -255,3 +255,23 @@ table,
     width: calc(100% + 48px);
   }
 }
+.invoice-table{
+  // &-parent{
+  //   display: flex;
+  //   flex-direction: column;
+  // }
+  // thead{
+  //   background: var(--primary-10);
+  //   :first-child{
+  //     border-radius: 0 var(--base-radius) var(--base-radius) 0;
+  //   }
+  //   :last-child{
+  //     border-radius: var(--base-radius) 0 0 var(--base-radius);
+  //   }
+  // }
+  .actions{
+    display: none;
+    position: absolute;
+    left: 0;
+  }
+}

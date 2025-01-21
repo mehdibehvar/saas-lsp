@@ -15,57 +15,72 @@ const props = defineProps({
 const list = ref([]);
 
 const titles = computed(() =>
-    list.value.map(item =>
-        item.is_installment
-            ? `${item.items_count} محصول (اقساطی ${item.payments_count} مرحله)`
-            : `${item.items_count} محصول (نقدی)`
-    )
+  list.value.map((item) =>
+    item.is_installment
+      ? `${item.items_count} محصول (اقساطی ${item.payments_count} مرحله)`
+      : `${item.items_count} محصول (نقدی)`,
+  ),
 );
 
 const expirationStatuses = computed(() =>
-    list.value.map(item => {
-      if (item.expires_at === null) {
-        return '';
-      }
-      const date = new Date(item.expires_at.main).getTime();
-      const today = new Date().setHours(0, 0, 0, 0);
-      const isExpired = date < today;
+  list.value.map((item) => {
+    if (item.expires_at === null) {
+      return '';
+    }
+    const date = new Date(item.expires_at.main).getTime();
+    const today = new Date().setHours(0, 0, 0, 0);
+    const isExpired = date < today;
 
-      if (item.type.name === 'invoice') {
-        return `<p><span class="text-success">پرداخت شده</span> تا ${item.expires_at.jalali.human}</p>`;
-      }
-      return `<p>${isExpired ? '<span class="text-danger"> منقضی شده</span>' : '<span class="text-success">فعال</span>'} تا <span>${item.expires_at.jalali.human}</span></p>`;
-    })
+    if (item.type.name === 'invoice') {
+      return `<p><span class="text-success">پرداخت شده</span> تا ${item.expires_at.jalali.human}</p>`;
+    }
+    return `<p>${isExpired ? '<span class="text-danger"> منقضی شده</span>' : '<span class="text-success">فعال</span>'} تا <span>${item.expires_at.jalali.human}</span></p>`;
+  }),
 );
 
 onMounted(() => {
   list.value = props.proformaList;
 });
-watch(() => props.proformaList, (newValue) => {
-  list.value = newValue;
-});
+watch(
+  () => props.proformaList,
+  (newValue) => {
+    list.value = newValue;
+  },
+);
 </script>
 
 <template>
   <div>
-    <table v-if="list.length > 0" class="text-center bordered striped item-padding">
-      <thead>
-      <tr>
-        <th>پیش فاکتورهای قبلی</th>
-        <th></th>
-        <th></th>
-      </tr>
-      </thead>
-      <tbody>
-      <tr v-for="(item, index) in list" :key="index">
-        <td>{{ titles[index] }}</td>
-        <td v-html="expirationStatuses[index]"></td>
-        <td>{{ item.final_price.readable }} تومان</td>
-      </tr>
-      </tbody>
-    </table>
+    <div v-if="list.length > 0" class="d-flex flex-column gap-3">
+      <span class="t-text fw-700">پیش فاکتورهای قبلی</span>
+      <div>
+        <div class="list-row grid" v-for="(item, index) in list" :key="index">
+          <div class="content">
+            <div class="scrollable">
+              <div class="list-col">
+                <span class="title">
+                  {{ titles[index] }}
+                </span>
+              </div>
+              <div class="separator si-call-calling-r"></div>
+              <div class="list-col lg">
+                <span
+                  class="subtitle"
+                  v-html="expirationStatuses[index]"
+                ></span>
+              </div>
+            </div>
+
+            <span class="subtitle">{{ item.final_price.readable }} تومان</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div v-else class="text-center">
-      <p class="text-warning">هیچ پیش فاکتوری ایجاد نشده است</p>
+      <span class="t-text fw-700 text-warning"
+        >هیچ پیش فاکتوری ایجاد نشده است</span
+      >
     </div>
   </div>
 </template>
