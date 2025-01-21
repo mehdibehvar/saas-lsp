@@ -14,18 +14,15 @@
                 <i class="separator"></i>
                 <div
                         class="list-col sm fs-14 fw-700 text-secondary">
-                    <span class="text-secondary-20">انتخاب محصول: </span>
+                    <span class="text-secondary-20">ماژول : </span>
                     {{ $term->module->toPersian() }}
                 </div>
+                @if($hasChildren)
                 <i class="separator"></i>
-                @if($term->relation_children_count !== null)
                     <div
                             class="list-col md fs-14 fw-700 text-secondary">
-                        <span class="text-secondary-20">تعداد آیتم ها : </span>
-                        <a class="text-primary" onclick="event.stopPropagation()"
-                           href="{{$term->relation_children_link}}">
-                            {{ $term->relation_children_count }}
-                            آیتم </a>
+                        <span class="text-secondary-20">تعداد زیرمجموعه ها : </span>
+                        {{ $term->childrenNodes()->count()}}
                     </div>
                 @endif
             </div>
@@ -40,13 +37,15 @@
                     <a href="{{ safe_route('core.attribute.list', ['entity' => request('module'), 'category_id' => $term->id, 'menu' => request('module'),'template'=> 'additive']) }}"
                        class="row-icon btn-circle sm si-filter-r" data-tooltip="افزودنی ها"></a>
                 @endif
+                @if($hasChildren)
                 <a href="" class="row-icon ha-show btn-circle sm si-trash-2" data-tooltip="حدف با زیرمجموعه ها"
                    data-jsc="modal#action-modal"
-                   data-modal='{"action":"{{ safe_route('core.term.delete', $term->id) }}","header":"حذف دسته/برچسب","deleteChildren":"true", "message":"آیا قصد دارید این دسته/برچسب را با تمام زیرمجموعه هایش حذف کنید؟","btn":"حذف با زیرمجموعه"}'>
+                   data-modal='{"action":"{{ safe_route('core.term.api.admin.v3.term.delete', ['id' => $term->id, 'deleteChildren' => true]) }}","method":"DELETE","header":"حذف دسته/برچسب","deleteChildren":"true", "message":"آیا قصد دارید این دسته/برچسب را با تمام زیرمجموعه هایش حذف کنید؟","btn":"حذف با زیرمجموعه"}'>
                 </a>
+                @endif
                 <a href="" class="row-icon ha-show btn-circle sm si-trash" data-tooltip="حدف تنها"
                    data-jsc="modal#action-modal"
-                   data-modal='{"action":"{{ safe_route('core.term.delete', $term->id) }}","header":"حذف دسته/برچسب","message":"آیا قصد دارید این دسته/برچسب را حذف کنید؟","btn":"حذف"}'>
+                   data-modal='{"action":"{{ safe_route('core.term.api.admin.v3.term.delete', $term->id) }}","method":"DELETE","header":"حذف دسته/برچسب","message":"آیا قصد دارید این دسته/برچسب را حذف کنید؟","btn":"حذف"}'>
                 </a>
             </div>
         </div>
