@@ -15,14 +15,12 @@ import ErrorMsg from '@assets/js/app/vuejs/components/auth/common/ErrorMsg.vue';
 import Proforma from './Proforma.vue';
 import Loading from 'vue-loading-overlay';
 import { toastErrorMessages } from '../../../../assets/js/app/utilities/v3-errorHandler';
-import DatePicker from 'vue3-persian-datetime-picker';
 import { invoiceMessages } from '../../../../assets/js/app/utilities/static-messages';
 import Vselect2 from '../common/vue-select2/Vselect2.vue';
 import {
   FORM_DEFAULTS,
   TABLE_CONFIG,
   LOADING_CONFIG,
-  DATE_FORMAT,
   SEARCH_PARAMS,
   INITIAL_STATES,
   getProductsApiUrl,
@@ -140,11 +138,12 @@ onMounted(async () => {
   loading.value = false;
 });
 
-const handleUpdateIsSure = (value) => {
-  console.log('value: ',value);
-  isSure.value = value === '0' ? '1':'0';
+const handleUpdateIsSure = (checked) => {
+  isSure.value = checked === true ? '1' : '0';
 };
-
+const handleUpdateExpiresAt = (date) => {
+  expiresAt.value = date;
+};
 const validateEntities = (rows) => {
   for (let row of rows) {
     if (!row.product || !row.product.id) {
@@ -358,18 +357,7 @@ async function handleSubmit() {
               </td>
             </tr>
             <tr class="bg-secondary-3">
-              <td colspan="4">
-                <div>
-                  <date-picker
-                    placeholder="مهلت پرداخت"
-                    name="expires_at"
-                    :format="DATE_FORMAT.VALUE_FORMAT"
-                    :display-format="DATE_FORMAT.DISPLAY_FORMAT"
-                    v-model="expiresAt"
-                  >
-                  </date-picker>
-                </div>
-              </td>
+              <td colspan="4"></td>
               <td class="fw-700">مبلغ نهایی</td>
               <td class="fw-700">
                 {{
@@ -389,6 +377,8 @@ async function handleSubmit() {
           @updateInstallment="handleUpdateInstallment"
           @updateInstallmentMode="handleUpdateInstallmentMode"
           @updateIsSure="handleUpdateIsSure"
+          @updateExpiresAt="handleUpdateExpiresAt"
+          :proformaLoading="proformaLoading"
         />
       </div>
     </form>

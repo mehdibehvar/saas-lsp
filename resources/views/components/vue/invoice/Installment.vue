@@ -7,12 +7,14 @@ import { DATE_FORMAT } from './constants';
 const props = defineProps({
   finalPrice: { type: Number, required: true },
   expiresAt: { type: String, required: true },
+  proformaLoading: { type: Boolean, required: true },
 });
 
 const emit = defineEmits([
   'updateInstallment',
   'updateInstallmentMode',
   'updateIsSure',
+  'updateExpiresAt'
 ]);
 
 const paymentMode = ref('0');
@@ -22,6 +24,8 @@ const installments = ref([{ step: 1, date: '', amount: 0 }]);
 const reservedInstallment = ref([]);
 const totalAmount = ref(props.finalPrice);
 const isSure = ref(false);
+const expiresAt = ref(null);
+const handleDateChange = () => { emit('updateExpiresAt', expiresAt.value); };
 
 const calculateInstallments = () => {
   const totalInThousands = Math.round(totalAmount.value / 1000);
@@ -96,9 +100,10 @@ const validateInstallmentCount = () => {
 };
 
 const handleUpdateIsSure = () => {
-  console.log("installment: ",isSure.value)
+  console.log('installment: ', isSure.value);
   emit('updateIsSure', isSure.value);
 };
+
 onMounted(() => {
   totalAmount.value = props.finalPrice;
   if (props.expiresAt) {
@@ -147,7 +152,17 @@ watch(
         اقساطی
       </label>
     </div>
-    <!-- date picker -->
+    <div>
+      <date-picker
+        placeholder="مهلت پرداخت"
+        name="expires_at"
+        :format="DATE_FORMAT.VALUE_FORMAT"
+        :display-format="DATE_FORMAT.DISPLAY_FORMAT"
+        v-model="expiresAt"
+        @change="handleDateChange"
+      >
+      </date-picker>
+    </div>
     <div class="content">
       <div v-if="paymentMode !== '0'" class="input-group sm w-fit">
         <label>تعداد اقساط:</label>
@@ -192,7 +207,7 @@ watch(
             <label class="t-subtitle cursor-pointer">
               <input
                 @change="handleUpdateIsSure"
-                :v-modal="isSure"
+                v-model="isSure"
                 type="checkbox"
                 name="isSure"
               />
@@ -251,7 +266,7 @@ watch(
               <input
                 type="checkbox"
                 name="isSure"
-                :v-modal="isSure"
+                v-model="isSure"
                 @change="handleUpdateIsSure"
               />
               پیش فاکتور را بررسی کردم و از ثبت آن مطمئن هستم.
