@@ -70,7 +70,7 @@ class PayRequestHandler
             return $this->payFlowUtils->managePaidRequest($redirectUrl, 'پرداخت شما قبلا انجام شده است');
         }
 
-        if ($this->payFlowUtils->isCartAlreadyPaid()) {
+        if ($this->payFlowUtils->isCartFullyPaid()) {
             return $this->handleCartPaid($redirectUrl);
         }
 

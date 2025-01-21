@@ -36,6 +36,7 @@ use App\Modules\SalesFlow\Cart\Services\CouponService;
 use App\Modules\SalesFlow\Payment\Entities\Gateway;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
+use App\Modules\SalesFlow\Payment\Gateways\Snap\SnapPay;
 use App\Modules\SalesFlow\Receivable\DTOs\ProformaDTO;
 use App\Modules\SalesFlow\Receivable\Exceptions\ProformaException;
 use App\Modules\SalesFlow\Receivable\Mappers\ProformaMapper;
@@ -172,7 +173,7 @@ class CreateProforma
         $defaultGateway = Gateway::query()
             ->where('is_default', '=', true)
             ->where('is_active', '=', true)
-            ->where('driver', '!=', 'snappay')
+            ->where('driver', '!=', SnapPay::DRIVER_NAME)
             ->first()
         ;
 

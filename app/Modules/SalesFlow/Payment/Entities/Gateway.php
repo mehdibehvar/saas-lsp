@@ -21,6 +21,7 @@ use App\Core\General\Services\KeyValueStandard\KeyValueCast;
 use App\Models\BaseModel;
 use App\Modules\SalesFlow\Payment\Database\Factories\GatewayFactory;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\GatewayException;
+use App\Modules\SalesFlow\Payment\Gateways\Snap\SnapPay;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -82,7 +83,7 @@ class Gateway extends BaseModel
 
     public function isSnapPay(): bool
     {
-        return $this->driver === 'snappay';
+        return $this->driver === SnapPay::DRIVER_NAME;
     }
 
     public function payments(): HasMany

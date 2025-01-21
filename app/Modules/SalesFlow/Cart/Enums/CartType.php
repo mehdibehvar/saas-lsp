@@ -23,6 +23,21 @@ enum CartType: int
     case PROFORMA = 2;
     case INVOICE  = 3;
 
+    public function isCart(): bool
+    {
+        return $this === self::CART;
+    }
+
+    public function isProforma(): bool
+    {
+        return $this === self::PROFORMA;
+    }
+
+    public function isInvoice(): bool
+    {
+        return $this === self::INVOICE;
+    }
+
     public function toPersian(): string
     {
         return match($this) {

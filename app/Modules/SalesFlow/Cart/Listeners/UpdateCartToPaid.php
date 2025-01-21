@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -30,8 +30,12 @@ class UpdateCartToPaid
      */
     public function handle(PaymentPaid $event): void
     {
-        $cart       = $event->payment->cart;
-        $cart       = (new CartStatusManager($cart))->paid();
+        $cart = $event->payment->cart;
+        if ($cart->status->isPaid()) {
+            return;
+        }
+
+        (new CartStatusManager($cart))->paid();
         $cart->type = CartType::INVOICE;
         $cart->save();
 

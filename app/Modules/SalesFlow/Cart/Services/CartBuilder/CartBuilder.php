@@ -24,6 +24,7 @@ use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Enums\CartSourceDevice;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
+use App\Modules\SalesFlow\Cart\Enums\CartType;
 use App\Modules\SalesFlow\Cart\Events\AddedItemToCart;
 use App\Modules\SalesFlow\Cart\Events\CartCreated;
 use App\Modules\SalesFlow\Cart\Repositories\CartItemRepository;
@@ -93,6 +94,7 @@ class CartBuilder
         return $this->cartRepository
             ->where('user_id', $this->cartData->getUser()->id)
             ->where('hidden', $this->cartData->isHidden())
+            ->where('type', '=', CartType::CART)
             ->whereIn('status', [CartStatus::DRAFT, CartStatus::PENDING])
             ->first()
         ;
@@ -105,6 +107,7 @@ class CartBuilder
                 'user_id'       => $this->cartData->getUser()->id,
                 'ip'            => $this->cartData->getUserIp(),
                 'status'        => CartStatus::DRAFT,
+                'type'          => CartType::CART,
                 'hidden'        => $this->cartData->isHidden(),
                 'source_device' => RequestUserAgent::isMobile() ? CartSourceDevice::APP : CartSourceDevice::WEB,
             ])

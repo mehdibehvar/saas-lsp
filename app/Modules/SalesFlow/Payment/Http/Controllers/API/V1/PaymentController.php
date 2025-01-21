@@ -47,6 +47,11 @@ class PaymentController
                 'hash'    => $hasher->makeHash($payment),
             ]
         );
+        $link = str_replace(
+            'http://host.docker.internal',
+            config('app.url'),
+            $link
+        );
 
         return JsonResponse::success(
             'لینک پرداخت ارسال شد.',
