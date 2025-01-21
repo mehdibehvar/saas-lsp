@@ -62,7 +62,7 @@ watch(
                   {{ titles[index] }}
                 </span>
               </div>
-              <div class="separator si-call-calling-r"></div>
+              <div class="separator si-calendar-dates-r"></div>
               <div class="list-col lg">
                 <span
                   class="subtitle"

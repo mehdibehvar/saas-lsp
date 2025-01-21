@@ -243,7 +243,8 @@ async function handleSubmit() {
               <td class="row-num text-secondary">
                 {{ TABLE_CONFIG.COLUMNS.ROW_NUMBER }}
               </td>
-              <td class="text-secondary">
+              <td class="text-secondary"
+                :style="{ minWidth: TABLE_CONFIG.STYLES.WIDTH.PRODUCT }">
                 {{ TABLE_CONFIG.COLUMNS.PRODUCT }}
               </td>
               <td

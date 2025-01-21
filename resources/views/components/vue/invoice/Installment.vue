@@ -14,7 +14,7 @@ const emit = defineEmits([
   'updateInstallment',
   'updateInstallmentMode',
   'updateIsSure',
-  'updateExpiresAt'
+  'updateExpiresAt',
 ]);
 
 const paymentMode = ref('0');
@@ -25,7 +25,9 @@ const reservedInstallment = ref([]);
 const totalAmount = ref(props.finalPrice);
 const isSure = ref(false);
 const expiresAt = ref(null);
-const handleDateChange = () => { emit('updateExpiresAt', expiresAt.value); };
+const handleDateChange = () => {
+  emit('updateExpiresAt', expiresAt.value);
+};
 
 const calculateInstallments = () => {
   const totalInThousands = Math.round(totalAmount.value / 1000);
@@ -100,7 +102,6 @@ const validateInstallmentCount = () => {
 };
 
 const handleUpdateIsSure = () => {
-  console.log('installment: ', isSure.value);
   emit('updateIsSure', isSure.value);
 };
 
@@ -128,6 +129,16 @@ watch(
   },
 );
 </script>
+<style>
+.performa-date-picker-absolute {
+  max-width: 200px;
+}
+@media (max-width: 575.98px) {
+  .performa-date-picker-absolute {
+    max-width: 130px;
+  }
+}
+</style>
 <template>
   <div class="tab-connected mt-4">
     <div class="header">
@@ -151,17 +162,18 @@ watch(
         />
         اقساطی
       </label>
-    </div>
-    <div>
-      <date-picker
-        placeholder="مهلت پرداخت"
-        name="expires_at"
-        :format="DATE_FORMAT.VALUE_FORMAT"
-        :display-format="DATE_FORMAT.DISPLAY_FORMAT"
-        v-model="expiresAt"
-        @change="handleDateChange"
-      >
-      </date-picker>
+      <div class="start-0 position-absolute mb-2 performa-date-picker-absolute">
+        <date-picker
+          placeholder="مهلت پرداخت"
+          name="expires_at"
+          :format="DATE_FORMAT.VALUE_FORMAT"
+          :display-format="DATE_FORMAT.DISPLAY_FORMAT"
+          v-model="expiresAt"
+          @change="handleDateChange"
+          class="sm"
+        >
+        </date-picker>
+      </div>
     </div>
     <div class="content">
       <div v-if="paymentMode !== '0'" class="input-group sm w-fit">
@@ -176,44 +188,46 @@ watch(
       </div>
 
       <div v-if="paymentMode === '0'">
-        <table class="text-center bordered header-sm header-nowrap-fix">
-          <thead>
-            <tr>
-              <th class="row-num">مرحله</th>
-              <th>نوع</th>
-              <th style="width: 200px">تاریخ</th>
-              <th style="width: 200px">مبلغ</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="px-1">۱</td>
-              <td>پرداخت نقدی</td>
-              <td class="px-1">
-                <date-picker
-                  :format="DATE_FORMAT.VALUE_FORMAT"
-                  :display-format="DATE_FORMAT.DISPLAY_FORMAT"
-                  v-model="startDate"
-                  disabled
-                  class="sm"
-                ></date-picker>
-              </td>
-              <td class="px-1">{{ totalAmount }} تومان</td>
-            </tr>
-          </tbody>
-        </table>
-        <div class="d-flex justify-content-between align-items-center mt-4">
-          <div>
-            <label class="t-subtitle cursor-pointer">
-              <input
-                @change="handleUpdateIsSure"
-                v-model="isSure"
-                type="checkbox"
-                name="isSure"
-              />
-              پیش فاکتور را بررسی کردم و از ثبت آن مطمئن هستم.
-            </label>
-          </div>
+        <div class="table-responsive">
+          <table class="text-center bordered header-sm header-nowrap-fix">
+            <thead>
+              <tr>
+                <th class="row-num">مرحله</th>
+                <th style="min-width: 200px">نوع</th>
+                <th style="width: 200px; min-width: 200px">تاریخ</th>
+                <th style="width: 200px; min-width: 200px">مبلغ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="px-1">۱</td>
+                <td>پرداخت نقدی</td>
+                <td class="px-1">
+                  <date-picker
+                    :format="DATE_FORMAT.VALUE_FORMAT"
+                    :display-format="DATE_FORMAT.DISPLAY_FORMAT"
+                    v-model="startDate"
+                    disabled
+                    class="sm"
+                  ></date-picker>
+                </td>
+                <td class="px-1">{{ totalAmount }} تومان</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div
+          class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mt-4"
+        >
+          <label class="t-subtitle cursor-pointer">
+            <input
+              @change="handleUpdateIsSure"
+              v-model="isSure"
+              type="checkbox"
+              name="isSure"
+            />
+            پیش فاکتور را بررسی کردم و از ثبت آن مطمئن هستم.
+          </label>
           <button
             type="submit"
             class="btn sm btn-success"
@@ -225,53 +239,57 @@ watch(
       </div>
 
       <div v-else>
-        <table class="text-center bordered header-sm striped header-nowrap-fix">
-          <thead>
-            <tr>
-              <th class="text-end">مرحله</th>
-              <th style="width: 200px">تاریخ</th>
-              <th style="width: 200px">مبلغ</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="(installment, index) in installments" :key="index">
-              <td class="text-end">
-                {{
-                  installment.step === 1
-                    ? 'پیش پرداخت'
-                    : `قسط ${installment.step}`
-                }}
-              </td>
-              <td class="px-1">
-                <date-picker
-                  :display-format="DATE_FORMAT.DISPLAY_FORMAT"
-                  :format="DATE_FORMAT.VALUE_FORMAT"
-                  v-model="installment.date"
-                  class="sm"
-                ></date-picker>
-              </td>
-              <td class="px-1">
-                <input
-                  class="ltr sm"
-                  v-model.number="installment.amount"
-                  @input="adjustInstallments(index)"
-                />
-              </td>
-            </tr>
-          </tbody>
-        </table>
-        <div class="d-flex justify-content-between align-items-center mt-4">
-          <div>
-            <label class="t-subtitle cursor-pointer">
-              <input
-                type="checkbox"
-                name="isSure"
-                v-model="isSure"
-                @change="handleUpdateIsSure"
-              />
-              پیش فاکتور را بررسی کردم و از ثبت آن مطمئن هستم.
-            </label>
-          </div>
+        <div class="table-responsive">
+          <table
+            class="text-center bordered header-sm striped header-nowrap-fix"
+          >
+            <thead>
+              <tr>
+                <th style="min-width: 200px" class="text-end">مرحله</th>
+                <th style="width: 200px; min-width: 200px">تاریخ</th>
+                <th style="width: 200px; min-width: 200px">مبلغ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="(installment, index) in installments" :key="index">
+                <td class="text-end">
+                  {{
+                    installment.step === 1
+                      ? 'پیش پرداخت'
+                      : `قسط ${installment.step}`
+                  }}
+                </td>
+                <td class="px-1">
+                  <date-picker
+                    :display-format="DATE_FORMAT.DISPLAY_FORMAT"
+                    :format="DATE_FORMAT.VALUE_FORMAT"
+                    v-model="installment.date"
+                    class="sm"
+                  ></date-picker>
+                </td>
+                <td class="px-1">
+                  <input
+                    class="ltr sm"
+                    v-model.number="installment.amount"
+                    @input="adjustInstallments(index)"
+                  />
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div
+          class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mt-4"
+        >
+          <label class="t-subtitle cursor-pointer">
+            <input
+              type="checkbox"
+              name="isSure"
+              v-model="isSure"
+              @change="handleUpdateIsSure"
+            />
+            پیش فاکتور را بررسی کردم و از ثبت آن مطمئن هستم.
+          </label>
           <button
             type="submit"
             class="btn sm btn-success"
