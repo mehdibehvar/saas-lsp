@@ -59,16 +59,36 @@ class PayFlowUtils
 
     public function cartPaidHasSuccessfulPayment(): bool
     {
-        return $this->isCartAlreadyPaid()
+        return $this->isCartFullyPaid()
             && $this->payment->cart->payments()
                 ->where('status', '=', PaymentStatus::PAID)
                 ->exists()
         ;
     }
 
-    public function isCartAlreadyPaid(): bool
+    public function isCartFullyPaid(): bool
     {
-        return $this->payment->cart->status->isPaid();
+        $cart = $this->payment->cart;
+        if ($cart->type->isCart()) {
+            return $cart->status->isPaid();
+        }
+
+        if ($cart->type->isInvoice()) {
+            return $this->isInvoiceFullyPaid();
+        }
+
+        return false;
+    }
+
+    private function isInvoiceFullyPaid(): bool
+    {
+        $cart = $this->payment->cart;
+        $totalPaidAmount = (int) $cart->payments()
+            ->where('is_installment', '=', true)
+            ->where('status', '=', PaymentStatus::PAID)
+            ->sum('amount');
+
+        return $cart->final_price === $totalPaidAmount;
     }
 
     public function isHashValid(string $hash): bool
@@ -122,10 +142,8 @@ class PayFlowUtils
 
         try {
             DB::beginTransaction();
-            if (!$this->payment->cart->status->isPaid()) {
-                event(new PaymentPaid($this->payment, $user));
-                event(new SalesFlowCompleted($this->payment->cart, $user));
-            }
+            event(new PaymentPaid($this->payment, $user));
+            event(new SalesFlowCompleted($this->payment->cart, $user));
             DB::commit();
         } catch (\Exception $exception) {
             DB::rollBack();

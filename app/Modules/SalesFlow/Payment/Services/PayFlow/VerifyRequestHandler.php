@@ -196,7 +196,28 @@ class VerifyRequestHandler
 
     private function checkConflictPrice(): bool
     {
-        return $this->payment->amount !== $this->payment->cart->final_price;
+        $cart = $this->payment->cart;
+        if ($cart->type->isCart()) {
+            return $this->payment->amount !== $cart->final_price;
+        }
+
+        if ($cart->type->isProforma()) {
+            if (false === $cart->is_installment) {
+                return true;
+            }
+
+            if ($cart->final_price !== $this->payment->amount) {
+                return true;
+            }
+
+            $totalAmount = (int) $cart->payments()
+                ->where('is_installment', '=', true)
+                ->sum('amount');
+
+            return $totalAmount !== $cart->final_price;
+        }
+
+        return true;
     }
 
     private function updateToPaid(ReceiptInterface $receipt, array $params = []): void
