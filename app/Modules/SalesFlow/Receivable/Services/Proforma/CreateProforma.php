@@ -28,6 +28,7 @@ use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Enums\CartType;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
+use App\Modules\SalesFlow\Cart\Exceptions\Business\CouponException;
 use App\Modules\SalesFlow\Cart\Services\CartService;
 use App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplier;
 use App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplierException;
@@ -51,6 +52,7 @@ class CreateProforma
     /**
      * @throws ProformaException
      * @throws CouponApplierException
+     * @throws CouponException
      */
     public function create(ProformaDTO $data): Cart
     {
@@ -66,15 +68,16 @@ class CreateProforma
         $proforma->save();
 
         $this->itemsAddToCart($items, $proforma);
-        $coupon   = $this->createCoupon($proforma, $data->discountPercentage);
-        $payments = $this->registerPayments($data, $proforma);
+        $coupon = $this->createCoupon($proforma, $data->discountPercentage);
         $proforma->refresh();
+        $payments = $this->registerPayments($data, $proforma);
 
         return $proforma;
     }
 
     /**
      * @throws CouponApplierException
+     * @throws CouponException
      */
     private function createCoupon(Cart $proforma, int $discountPercentage): ?Coupon
     {
@@ -108,6 +111,9 @@ class CreateProforma
         return collect($this->registerCashPayment($proforma, $data));
     }
 
+    /**
+     * @throws ProformaException
+     */
     private function registerCashPayment(Cart $proforma, ProformaDTO $data): Payment
     {
         if ((int) $proforma->final_price !== $data->finalPrice) {

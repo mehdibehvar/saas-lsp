@@ -36,6 +36,7 @@ use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\Enums\ProductAccessType;
 use App\Modules\LMS\Product\Enums\ProductItemType;
+use App\Modules\LMS\Product\Enums\ProductLandingType;
 use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
@@ -169,6 +170,7 @@ class Product extends BaseModel implements HasCoreMedia
         'pre_reqs'         => 'array',
         'status'           => ProductStatus::class,
         'type'             => ProductType::class,
+        'landing_type'     => ProductLandingType::class,
         'tags'             => 'array',
         'interviewer_ids'  => 'array',
         'gift_products'    => 'array',
@@ -196,7 +198,7 @@ class Product extends BaseModel implements HasCoreMedia
         'price', 'max_discount_percent', 'status', 'demo_items', 'persona_ids', 'sale_days',
         'is_on_sale', 'dont_list', 'interviewer_ids', 'use_streaming',
         'requires_crm', 'created_at', 'updated_at', 'free_access', 'required_interview',
-        'required_adviser', 'seo', 'community_id', 'creator_id', 'custom_landing',
+        'required_adviser', 'seo', 'community_id', 'creator_id', 'custom_landing', 'landing_type'
     ];
 
     public static function getOnSaleProducts($type = 'all'): Collection

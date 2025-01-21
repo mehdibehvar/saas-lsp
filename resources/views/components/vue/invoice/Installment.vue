@@ -30,9 +30,19 @@ const handleDateChange = () => {
 };
 
 const calculateInstallments = () => {
-  const totalInThousands = Math.round(totalAmount.value / 1000);
-  const baseAmount = Math.floor(totalInThousands / installmentCount.value);
-  const remainder = totalInThousands % installmentCount.value;
+  // محاسبه دقیق مبلغ هر قسط بدون رند کردن اولیه
+  const exactInstallmentAmount = Math.floor(
+    totalAmount.value / installmentCount.value,
+  );
+
+  // رند کردن مبلغ هر قسط به هزار تومان پایین‌تر (برای همه اقساط به جز آخری)
+  const roundedInstallmentAmount =
+    Math.floor(exactInstallmentAmount / 1000) * 1000;
+
+  // محاسبه مبلغ باقیمانده برای قسط آخر
+  const totalRoundedAmount =
+    roundedInstallmentAmount * (installmentCount.value - 1);
+  const lastInstallmentAmount = totalAmount.value - totalRoundedAmount;
 
   installments.value = Array.from(
     { length: installmentCount.value },
@@ -40,10 +50,14 @@ const calculateInstallments = () => {
       return {
         step: i + 1,
         date: incrementMonths(startDate.value, i),
-        amount: i === 0 ? (baseAmount + remainder) * 1000 : baseAmount * 1000,
+        amount:
+          i === installmentCount.value - 1
+            ? lastInstallmentAmount
+            : roundedInstallmentAmount,
       };
     },
   );
+
   emit('updateInstallment', { installments: installments.value });
 };
 
@@ -81,13 +95,20 @@ const adjustInstallments = (changedIndex) => {
     0,
   );
   const difference = totalAmount.value - totalCurrent;
-  const adjustAmount = Math.floor(
-    difference / (installments.value.length - reservedInstallment.value.length),
-  );
+  const dividedDifference =
+    difference / (installments.value.length - reservedInstallment.value.length);
+  const adjustAmount = Math.floor(dividedDifference);
+  const floorAmount =
+    (dividedDifference - adjustAmount) *
+    (installments.value.length - reservedInstallment.value.length);
 
   installments.value.forEach((inst, index) => {
     if (!reservedInstallment.value.includes(index)) {
-      inst.amount += adjustAmount;
+      if (index === installments.value.length - 1) {
+        inst.amount += adjustAmount + Math.ceil(floorAmount);
+      } else {
+        inst.amount += adjustAmount;
+      }
     }
   });
 };

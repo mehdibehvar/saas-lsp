@@ -37,8 +37,8 @@ class CouponMapper
             creatorId: $request->user()->id,
             label: $request->get('label'),
             type: CouponType::from($request->get('type')),
-            value: $request->get('value'),
-            capacity: $request->get('capacity'),
+            value: (int) $request->get('value'),
+            capacity: (int) $request->get('capacity'),
         );
 
         $expiresAt              = $request->get('expires_at');

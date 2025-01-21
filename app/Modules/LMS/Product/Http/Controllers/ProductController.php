@@ -7,6 +7,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\General\Services\VideoStream\VideoStream;
 use App\Core\Persona\Entities\Persona;
+use App\Core\Platform\Entities\Setting;
 use App\Core\SuperType\Entities\SuperType;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
@@ -17,6 +18,7 @@ use App\Modules\HR\Shared\Enums\Positions;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
+use App\Modules\LMS\Product\Enums\ProductLandingType;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
@@ -32,6 +34,7 @@ use App\Modules\LMS\Product\Validators\Product\QuickPayProductValidator;
 use App\Modules\LMS\Product\Validators\Product\SetColorValidator;
 use App\Modules\LMS\Product\Validators\Product\UploadBannerValidator;
 use App\Modules\LMS\Product\Validators\Product\UploadCatalogueValidator;
+use App\Modules\SalesFlow\Payment\Entities\Gateway;
 use App\Modules\Support\Entities\Community;
 use Exception;
 use Illuminate\Http\Request;
@@ -95,7 +98,16 @@ class ProductController extends Controller
             ]);
         }
 
-        return WebResponse::view('modules.lms.product.list', compact('products', 'menus'));
+        $registerSetting = Setting::query()
+            ->where('key', 'registration_fields')
+            ->first();
+        $gateways = Gateway::query()
+            ->where('is_active', true)
+            ->get(['name_en', 'name_fa', 'is_default']);
+
+        return WebResponse::view('modules.lms.product.list',
+            compact('products', 'menus', 'registerSetting', 'gateways')
+        );
     }
 
     public function search(Request $request)
@@ -155,6 +167,7 @@ class ProductController extends Controller
         $productTransformer->setTeachers($teachers);
         $productTransformer->setCommunities($communities);
         $productTransformer->setProducts($products);
+        $productTransformer->setLandingTypes(ProductLandingType::cases());
 
         $productTransformer = $productTransformer->transform();
 

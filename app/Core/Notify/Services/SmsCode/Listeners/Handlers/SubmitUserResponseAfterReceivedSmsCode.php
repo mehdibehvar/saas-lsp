@@ -27,6 +27,7 @@ use App\Core\Notify\Repositories\ReceivedSmsRepository;
 use App\Core\Notify\Services\Notification\AnonymousNotification;
 use App\Core\Notify\Services\SmsCode\Contracts\SmsCodeHandler;
 use App\Core\Notify\Services\SmsCode\Events\NewSmsCodeReceived;
+use App\Core\Notify\Utilities\Recipient;
 use App\Core\User\Entities\User;
 
 class SubmitUserResponseAfterReceivedSmsCode implements SmsCodeHandler
@@ -61,12 +62,7 @@ class SubmitUserResponseAfterReceivedSmsCode implements SmsCodeHandler
             return $data;
         }
 
-        return array_unique(
-            array_merge(
-                $user->toArray(),
-                $data
-            )
-        );
+        return Recipient::getRecipientDataFromUser($user);
     }
 
     private function send(
