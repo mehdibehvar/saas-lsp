@@ -1,5 +1,5 @@
 <script setup>
-import { ref, watch, onMounted } from 'vue';
+import { ref, computed, watch, onMounted } from 'vue';
 import { incrementMonths, convertPersianToEnglishNumbers } from './useInvoice';
 import { toast } from '../../../../assets/js/app/toast';
 import DatePicker from 'vue3-persian-datetime-picker';
@@ -7,9 +7,15 @@ import { DATE_FORMAT } from './constants';
 const props = defineProps({
   finalPrice: { type: Number, required: true },
   expiresAt: { type: String, required: true },
+  proformaLoading: { type: Boolean, required: true },
 });
 
-const emit = defineEmits(['updateInstallment', 'updateInstallmentMode']);
+const emit = defineEmits([
+  'updateInstallment',
+  'updateInstallmentMode',
+  'updateIsSure',
+  'updateExpiresAt',
+]);
 
 const paymentMode = ref('0');
 const installmentCount = ref(2);
@@ -17,6 +23,11 @@ const startDate = ref(new Date().toISOString().split('T')[0]);
 const installments = ref([{ step: 1, date: '', amount: 0 }]);
 const reservedInstallment = ref([]);
 const totalAmount = ref(props.finalPrice);
+const isSure = ref(false);
+const expiresAt = ref(null);
+const handleDateChange = () => {
+  emit('updateExpiresAt', expiresAt.value);
+};
 
 const calculateInstallments = () => {
   // محاسبه دقیق مبلغ هر قسط بدون رند کردن اولیه
@@ -87,12 +98,14 @@ const adjustInstallments = (changedIndex) => {
   const dividedDifference =
     difference / (installments.value.length - reservedInstallment.value.length);
   const adjustAmount = Math.floor(dividedDifference);
-  const floorAmount = (dividedDifference - adjustAmount)*(installments.value.length - reservedInstallment.value.length);
+  const floorAmount =
+    (dividedDifference - adjustAmount) *
+    (installments.value.length - reservedInstallment.value.length);
 
   installments.value.forEach((inst, index) => {
     if (!reservedInstallment.value.includes(index)) {
       if (index === installments.value.length - 1) {
-        inst.amount += (adjustAmount + Math.ceil(floorAmount));
+        inst.amount += adjustAmount + Math.ceil(floorAmount);
       } else {
         inst.amount += adjustAmount;
       }
@@ -107,6 +120,10 @@ const validateInstallmentCount = () => {
     toast('حداقل تعداد اقساط 1 است.', 'warning');
     installmentCount.value = 1;
   }
+};
+
+const handleUpdateIsSure = () => {
+  emit('updateIsSure', isSure.value);
 };
 
 onMounted(() => {
@@ -133,11 +150,22 @@ watch(
   },
 );
 </script>
+<style>
+.performa-date-picker-absolute {
+  max-width: 200px;
+}
+@media (max-width: 575.98px) {
+  .performa-date-picker-absolute {
+    max-width: 130px;
+  }
+}
+</style>
 <template>
-  <div>
-    <div class="d-flex gap-2">
-      <label>
+  <div class="tab-connected mt-4">
+    <div class="header">
+      <label class="item" :class="{ active: paymentMode === '0' }">
         <input
+          class="d-none"
           type="radio"
           @change="handleChangeMode"
           v-model="paymentMode"
@@ -145,8 +173,9 @@ watch(
         />
         نقدی
       </label>
-      <label>
+      <label class="item" :class="{ active: paymentMode !== '0' }">
         <input
+          class="d-none"
           type="radio"
           @change="handleChangeMode"
           v-model="paymentMode"
@@ -154,38 +183,21 @@ watch(
         />
         اقساطی
       </label>
+      <div class="start-0 position-absolute mb-2 performa-date-picker-absolute">
+        <date-picker
+          placeholder="مهلت پرداخت"
+          name="expires_at"
+          :format="DATE_FORMAT.VALUE_FORMAT"
+          :display-format="DATE_FORMAT.DISPLAY_FORMAT"
+          v-model="expiresAt"
+          @change="handleDateChange"
+          class="sm"
+        >
+        </date-picker>
+      </div>
     </div>
-
-    <div v-if="paymentMode === '0'">
-      <table class="text-center bordered striped item-padding">
-        <thead>
-          <tr>
-            <th>مرحله</th>
-            <th></th>
-            <th>تاریخ</th>
-            <th>مبلغ</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>1</td>
-            <td>پرداخت نقدی</td>
-            <td>
-              <date-picker
-                :format="DATE_FORMAT.VALUE_FORMAT"
-                :display-format="DATE_FORMAT.DISPLAY_FORMAT"
-                v-model="startDate"
-                disabled
-              ></date-picker>
-            </td>
-            <td>{{ totalAmount }} تومان</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div v-else>
-      <div class="input-group mb-3">
+    <div class="content">
+      <div v-if="paymentMode !== '0'" class="input-group sm w-fit">
         <label>تعداد اقساط:</label>
         <input
           type="number"
@@ -196,40 +208,118 @@ watch(
         />
       </div>
 
-      <table class="text-center bordered striped item-padding">
-        <thead>
-          <tr>
-            <th>مرحله</th>
-            <th>تاریخ</th>
-            <th>مبلغ</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="(installment, index) in installments" :key="index">
-            <td>
-              {{
-                installment.step === 1
-                  ? 'پیش پرداخت'
-                  : `قسط ${installment.step}`
-              }}
-            </td>
-            <td>
-              <date-picker
-                :display-format="DATE_FORMAT.DISPLAY_FORMAT"
-                :format="DATE_FORMAT.VALUE_FORMAT"
-                v-model="installment.date"
-              ></date-picker>
-            </td>
-            <td>
-              <input
-                class="ltr"
-                v-model.number="installment.amount"
-                @input="adjustInstallments(index)"
-              />
-            </td>
-          </tr>
-        </tbody>
-      </table>
+      <div v-if="paymentMode === '0'">
+        <div class="table-responsive">
+          <table class="text-center bordered header-sm header-nowrap-fix">
+            <thead>
+              <tr>
+                <th class="row-num">مرحله</th>
+                <th style="min-width: 200px">نوع</th>
+                <th style="width: 200px; min-width: 200px">تاریخ</th>
+                <th style="width: 200px; min-width: 200px">مبلغ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="px-1">۱</td>
+                <td>پرداخت نقدی</td>
+                <td class="px-1">
+                  <date-picker
+                    :format="DATE_FORMAT.VALUE_FORMAT"
+                    :display-format="DATE_FORMAT.DISPLAY_FORMAT"
+                    v-model="startDate"
+                    disabled
+                    class="sm"
+                  ></date-picker>
+                </td>
+                <td class="px-1">{{ totalAmount }} تومان</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div
+          class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mt-4"
+        >
+          <label class="t-subtitle cursor-pointer">
+            <input
+              @change="handleUpdateIsSure"
+              v-model="isSure"
+              type="checkbox"
+              name="isSure"
+            />
+            پیش فاکتور را بررسی کردم و از ثبت آن مطمئن هستم.
+          </label>
+          <button
+            type="submit"
+            class="btn sm btn-success"
+            :disabled="proformaLoading"
+          >
+            صدور پیش فاکتور
+          </button>
+        </div>
+      </div>
+
+      <div v-else>
+        <div class="table-responsive">
+          <table
+            class="text-center bordered header-sm striped header-nowrap-fix"
+          >
+            <thead>
+              <tr>
+                <th style="min-width: 200px" class="text-end">مرحله</th>
+                <th style="width: 200px; min-width: 200px">تاریخ</th>
+                <th style="width: 200px; min-width: 200px">مبلغ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="(installment, index) in installments" :key="index">
+                <td class="text-end">
+                  {{
+                    installment.step === 1
+                      ? 'پیش پرداخت'
+                      : `قسط ${installment.step}`
+                  }}
+                </td>
+                <td class="px-1">
+                  <date-picker
+                    :display-format="DATE_FORMAT.DISPLAY_FORMAT"
+                    :format="DATE_FORMAT.VALUE_FORMAT"
+                    v-model="installment.date"
+                    class="sm"
+                  ></date-picker>
+                </td>
+                <td class="px-1">
+                  <input
+                    class="ltr sm"
+                    v-model.number="installment.amount"
+                    @input="adjustInstallments(index)"
+                  />
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div
+          class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mt-4"
+        >
+          <label class="t-subtitle cursor-pointer">
+            <input
+              type="checkbox"
+              name="isSure"
+              v-model="isSure"
+              @change="handleUpdateIsSure"
+            />
+            پیش فاکتور را بررسی کردم و از ثبت آن مطمئن هستم.
+          </label>
+          <button
+            type="submit"
+            class="btn sm btn-success"
+            :disabled="proformaLoading"
+          >
+            صدور پیش فاکتور
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 </template>

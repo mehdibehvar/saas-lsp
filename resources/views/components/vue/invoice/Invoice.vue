@@ -15,14 +15,12 @@ import ErrorMsg from '@assets/js/app/vuejs/components/auth/common/ErrorMsg.vue';
 import Proforma from './Proforma.vue';
 import Loading from 'vue-loading-overlay';
 import { toastErrorMessages } from '../../../../assets/js/app/utilities/v3-errorHandler';
-import DatePicker from 'vue3-persian-datetime-picker';
 import { invoiceMessages } from '../../../../assets/js/app/utilities/static-messages';
 import Vselect2 from '../common/vue-select2/Vselect2.vue';
 import {
   FORM_DEFAULTS,
   TABLE_CONFIG,
   LOADING_CONFIG,
-  DATE_FORMAT,
   SEARCH_PARAMS,
   INITIAL_STATES,
   getProductsApiUrl,
@@ -42,13 +40,14 @@ const proformaLoading = ref(false);
 const isSure = ref(FORM_DEFAULTS.IS_SURE_FALSE);
 const installmentData = ref([]);
 const expiresAt = ref('');
-const { totalSum, totalQuantities, products, loadProducts,error } = useInvoice(rows);
+const { totalSum, totalQuantities, products, loadProducts, error } =
+  useInvoice(rows);
 const isInstallment = ref(FORM_DEFAULTS.IS_INSTALLMENT_FALSE);
 const addRow = () => {
   rows.value = [
     ...rows.value,
     {
-      product: { price: { main: 0 }, title: '',id: null },
+      product: { price: { main: 0 }, title: '', id: null },
       quantity: FORM_DEFAULTS.INITIAL_QUANTITY,
     },
   ];
@@ -69,12 +68,12 @@ const handleSelectProduct = (selectedOption, rowIndex) => {
     (row, index) => index !== rowIndex && row.product?.id == selectedOption,
   );
   if (isAlreadySelected) {
-    rows.value[rowIndex].product={
+    rows.value[rowIndex].product = {
       price: { main: 0 },
       title: '',
       id: null,
-    }
-    toast(invoiceMessages.PRODUCT_DUPLICATE, 'warning');    
+    };
+    toast(invoiceMessages.PRODUCT_DUPLICATE, 'warning');
   } else {
     rows.value[rowIndex].product = products.value.find(
       (product) => product.id == selectedOption,
@@ -139,6 +138,12 @@ onMounted(async () => {
   loading.value = false;
 });
 
+const handleUpdateIsSure = (checked) => {
+  isSure.value = checked === true ? '1' : '0';
+};
+const handleUpdateExpiresAt = (date) => {
+  expiresAt.value = date;
+};
 const validateEntities = (rows) => {
   for (let row of rows) {
     if (!row.product || !row.product.id) {
@@ -193,8 +198,11 @@ async function handleSubmit() {
 }
 </script>
 <template>
-  <div v-if="error" class="d-flex justify-content-center align-items-center p-4">
-    <ErrorMsg  />
+  <div
+    v-if="error"
+    class="d-flex justify-content-center align-items-center p-4"
+  >
+    <ErrorMsg />
   </div>
   <div v-else>
     <div class="py-5 d-flex justify-content-center" v-if="loading">
@@ -206,58 +214,87 @@ async function handleSubmit() {
         :color="LOADING_CONFIG.COLOR"
       />
     </div>
-    <form v-else @submit.prevent="handleSubmit" class="p-4">
-      <div class="table-responsive pb-3">
-        <table class="text-center bordered striped item-padding">
+    <form v-else @submit.prevent="handleSubmit" class="py-4">
+      <div class="table-responsive pb-3 invoice-table-parent">
+        <table class="invoice-table text-center bordered header-sm">
           <thead>
             <tr>
-              <th colspan="12">
-                <div
-                  class="d-flex justify-content-between flex-shrink-0 border w-100 fw-500"
-                >
-                  <span>
-                    <i
-                      class="si-checkbox-square-r fs-20 text-success font-weight-bold ms-2"
-                    ></i>
+              <th colspan="6" class="text-secondary pe-3 ps-2">
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="fw-700">
                     {{ invoicesData.full_name }} ({{ invoicesData.mobile }})
                   </span>
-                  <span>
-                    {{ invoicesData.enrollments_count }} دوره،
-                    {{ invoicesData.days_with_us }} روز با ما
+                  <span class="d-flex align-items-center gap-2">
+                    <span class="badge-primary-light sm">
+                      <i class="si-video-queue"></i>
+                      {{ invoicesData.enrollments_count }} دوره</span
+                    >
+                    <span class="badge-danger-light sm">
+                      <i class="si-heart"></i>
+                      {{ invoicesData.days_with_us }} روز با ما</span
+                    >
                   </span>
                 </div>
               </th>
             </tr>
           </thead>
-          <thead>
+          <thead class="bg-secondary-3">
             <tr>
-              <td class="row-num">{{ TABLE_CONFIG.COLUMNS.ROW_NUMBER }}</td>
-              <td>{{ TABLE_CONFIG.COLUMNS.PRODUCT }}</td>
-              <td :style="{ width: TABLE_CONFIG.STYLES.WIDTH.QUANTITY }">
+              <td class="row-num text-secondary">
+                {{ TABLE_CONFIG.COLUMNS.ROW_NUMBER }}
+              </td>
+              <td class="text-secondary"
+                :style="{ minWidth: TABLE_CONFIG.STYLES.WIDTH.PRODUCT }">
+                {{ TABLE_CONFIG.COLUMNS.PRODUCT }}
+              </td>
+              <td
+                class="text-secondary"
+                :style="{ width: TABLE_CONFIG.STYLES.WIDTH.QUANTITY }"
+              >
                 {{ TABLE_CONFIG.COLUMNS.QUANTITY }}
               </td>
-              <td :style="{ width: TABLE_CONFIG.STYLES.WIDTH.UNIT_PRICE }">
+              <td
+                class="text-secondary"
+                :style="{ width: TABLE_CONFIG.STYLES.WIDTH.UNIT_PRICE }"
+              >
                 {{ TABLE_CONFIG.COLUMNS.UNIT_PRICE }}
               </td>
-              <td :style="{ width: TABLE_CONFIG.STYLES.WIDTH.VAT }">
+              <td
+                class="text-secondary"
+                :style="{ width: TABLE_CONFIG.STYLES.WIDTH.VAT }"
+              >
                 {{ TABLE_CONFIG.COLUMNS.VAT }}
               </td>
-              <td :style="{ width: TABLE_CONFIG.STYLES.WIDTH.TOTAL }">
+              <td
+                class="text-secondary"
+                :style="{ width: TABLE_CONFIG.STYLES.WIDTH.TOTAL }"
+              >
                 {{ TABLE_CONFIG.COLUMNS.TOTAL_PRICE }}
-              </td>
-              <td :style="{ width: TABLE_CONFIG.STYLES.WIDTH.ACTION }">
-                {{ TABLE_CONFIG.COLUMNS.ACTIONS }}
               </td>
             </tr>
           </thead>
           <tbody>
             <tr v-for="(row, index) in rows" :key="index">
-              <td class="row-num">{{ index + 1 }}</td>
-              <td class="product-td">
+              <td class="row-num position-relative">
+                {{ index + 1 }}
+                <div
+                  class="position-absolute inset-0 w-100 h-100 d-flex align-items-center justify-content-center"
+                >
+                  <button
+                    @click="removeRow(index)"
+                    type="button"
+                    class="btn btn-circle btn-light-secondary xs border-radius-base position-absolute"
+                  >
+                    <i class="si-trash-r"></i>
+                  </button>
+                </div>
+              </td>
+              <td class="product-td px-1">
                 <Vselect2
                   placeholder="انتخاب محصول"
                   :selectedValue="row.product"
                   :ajaxUrl="getProductsApiUrl"
+                  selectionCssClass="sm w-not-important"
                   searchableFields="id,title,slug,price"
                   @update:value="
                     (selectedOption) =>
@@ -265,100 +302,71 @@ async function handleSubmit() {
                   "
                 ></Vselect2>
               </td>
-              <td>
+              <td class="px-1">
                 <input
                   disabled
                   v-model.number="row.quantity"
                   @input="updateTotal(row)"
-                  class="input text-center p-0"
+                  class="convert-to-text text-center"
                 />
               </td>
               <td>
-                <span class="text-primary">{{
+                <span>{{
                   formatNumberWithCommas(row.product?.price.main)
                 }}</span>
               </td>
               <td>
                 <span>0</span>
               </td>
-              <td>
+              <td class="fw-700">
                 {{
                   formatNumberWithCommas(row.product?.price.main * row.quantity)
                 }}
               </td>
-              <td>
-                <button
-                  @click="removeRow(index)"
-                  type="button"
-                  class="btn btn-circle btn-outline-danger xs"
-                >
-                  <i class="si-minus-r"></i>
-                </button>
-              </td>
             </tr>
             <tr>
-              <td class="row-num">
+              <td class="row-num p-1 position-relative">
                 <button
                   @click="addRow"
                   type="button"
-                  class="btn btn-circle btn-success xs"
+                  class="btn btn-success sm btn-circle border-radius-base"
                 >
                   <i class="si-plus-r"></i>
                 </button>
               </td>
-              <td>مجموع</td>
-              <td>{{ totalQuantities }}</td>
+              <td class="fw-700">مجموع</td>
+              <td class="fw-700">{{ totalQuantities }}</td>
               <td></td>
               <td></td>
-              <td>{{ formatNumberWithCommas(totalSum) }}</td>
-              <td></td>
+              <td class="fw-700">{{ formatNumberWithCommas(totalSum) }}</td>
             </tr>
             <tr>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td style="min-width: 170px">
+              <td colspan="4"></td>
+              <td class="px-1" style="min-width: 170px">
                 <input
                   type="number"
                   v-model.number="discountPercent"
                   :min="FORM_DEFAULTS.MIN_DISCOUNT"
                   :max="FORM_DEFAULTS.MAX_DISCOUNT"
                   @input="validateDiscount"
-                  class="input"
+                  class="input sm"
                   placeholder="درصد تخفیف"
                 />
               </td>
-              <td>
+              <td class="fw-700">
                 {{ formatNumberWithCommas((discountPercent / 100) * totalSum) }}
               </td>
-              <td></td>
             </tr>
-            <tr>
-              <td></td>
-              <td style="min-width: 300px">
-                <div>
-                  <date-picker
-                    placeholder="مهلت پرداخت"
-                    name="expires_at"
-                    :format="DATE_FORMAT.VALUE_FORMAT"
-                    :display-format="DATE_FORMAT.DISPLAY_FORMAT"
-                    v-model="expiresAt"
-                  >
-                  </date-picker>
-                </div>
-              </td>
-              <td></td>
-              <td></td>
-              <td>مبلغ نهایی</td>
-              <td class="text-left">
+            <tr class="bg-secondary-3">
+              <td colspan="4"></td>
+              <td class="fw-700">مبلغ نهایی</td>
+              <td class="fw-700">
                 {{
                   formatNumberWithCommas(
                     totalSum - (discountPercent / 100) * totalSum,
                   )
                 }}
               </td>
-              <td></td>
             </tr>
           </tbody>
         </table>
@@ -369,22 +377,10 @@ async function handleSubmit() {
           :expiresAt="expiresAt"
           @updateInstallment="handleUpdateInstallment"
           @updateInstallmentMode="handleUpdateInstallmentMode"
+          @updateIsSure="handleUpdateIsSure"
+          @updateExpiresAt="handleUpdateExpiresAt"
+          :proformaLoading="proformaLoading"
         />
-      </div>
-      <div class="footer d-flex justify-content-between mt-2">
-        <div>
-          <label class="bg-transparent flex-grow-1 min-w-fit cursor-pointer">
-            <input v-model="isSure" type="checkbox" name="isSure" /> پیش فاکتور
-            را بررسی کردم و از ثبت آن مطمئن هستم.
-          </label>
-        </div>
-        <button
-          type="submit"
-          class="btn btn-success"
-          :disabled="proformaLoading"
-        >
-          صدور پیش فاکتور
-        </button>
       </div>
     </form>
     <div class="table-responsive pb-3">
@@ -407,13 +403,7 @@ async function handleSubmit() {
   padding-left: 5px;
   width: 50px;
 }
-.product-td {
-  width: 150px;
-}
 .vpd-year-label {
   height: 36px !important;
-}
-.select2-container {
-  width: auto !important;
 }
 </style>

@@ -32,10 +32,10 @@ export const TABLE_CONFIG = {
   },
   STYLES: {
     WIDTH: {
+      PRODUCT: '200px',
       UNIT_PRICE: '160px',
-      VAT: '100px',
-      TOTAL: '100px',
-      PRODUCT: '150px',
+      VAT: '160px',
+      TOTAL: '160px',
       ACTION: '60px',
       QUANTITY: '60px',
     },
