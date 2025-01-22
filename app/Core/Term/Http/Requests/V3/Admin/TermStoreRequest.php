@@ -46,8 +46,8 @@ class TermStoreRequest extends BaseRequest
                 'required',
                 Rule::in(array_column(TermType::cases(), 'value')),
             ],
-            'name_en' => 'required|min:2',
-            'name_fa' => 'required|min:2',
+            'name_en' => 'required|string|min:2',
+            'name_fa' => 'required|string|min:2',
             'module'  => [
                 'required',
                 Rule::in(array_column(TermModule::cases(), 'value')),
@@ -84,5 +84,23 @@ class TermStoreRequest extends BaseRequest
         $this->merge([
             'is_featured' => filter_var($this->is_featured ?? false, FILTER_VALIDATE_BOOLEAN),
         ]);
+    }
+
+    public function messages(): array
+    {
+        return [
+            'slug.unique' => 'نامک باید منحصر به فرد باشد',
+            'type.required' => 'نوع ترم الزامی است',
+            'type.in' => 'نوع ترم انتخاب شده معتبر نیست',
+            'name_en.required' => 'نام انگلیسی الزامی است',
+            'name_en.string' => 'نام انگلیسی باید یک متن باشد',
+            'name_en.min' => 'نام انگلیسی باید حداقل ۲ کاراکتر باشد',
+            'name_fa.required' => 'نام فارسی الزامی است',
+            'name_fa.string' => 'نام فارسی باید یک متن باشد',
+            'name_fa.min' => 'نام فارسی باید حداقل ۲ کاراکتر باشد',
+            'module.required' => 'ماژول الزامی است',
+            'module.in' => 'ماژول انتخاب شده معتبر نیست',
+            'slug.required' => 'نامک الزامی است',
+        ];
     }
 }
