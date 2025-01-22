@@ -29,6 +29,9 @@ class UpdateCartToDraft
     public function handle(PaymentFailed $event): void
     {
         $cart = $event->payment->cart;
+        if (! $cart->type->isCart()) {
+            return;
+        }
         resolve(CartStatusManager::class, [
             'cart' => $cart,
         ])

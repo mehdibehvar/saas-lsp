@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Models;
 
 use App\Models\Contracts\BaseModelContract;
@@ -11,21 +26,13 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * @property-read ?string $hash_id
+ * @property ?string $hash_id
  */
 abstract class BaseModel extends Model implements BaseModelContract
 {
     use CustomRelations;
 
     public array $protectedFields = [];
-
-    protected function asJson($value)
-    {
-        return json_encode(
-            $value,
-            JSON_PRESERVE_ZERO_FRACTION | JSON_UNESCAPED_UNICODE
-        );
-    }
 
     public function hashId(): Attribute
     {
@@ -51,5 +58,20 @@ abstract class BaseModel extends Model implements BaseModelContract
 
             return $this->getTable();
         }
+    }
+
+    protected function getArrayableAppends()
+    {
+        $this->appends = array_merge($this->appends, ['hash_id']);
+
+        return parent::getArrayableAppends();
+    }
+
+    protected function asJson($value)
+    {
+        return json_encode(
+            $value,
+            JSON_PRESERVE_ZERO_FRACTION | JSON_UNESCAPED_UNICODE
+        );
     }
 }
