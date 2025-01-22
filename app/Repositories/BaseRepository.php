@@ -19,12 +19,15 @@ namespace App\Repositories;
 
 use App\Criteria\WhereCriteria;
 use App\Criteria\WhereInCriteria;
+use App\Services\HashId\Contracts\HashIdService;
 use Doctrine\DBAL\Query\QueryBuilder as DBALQueryBuilder;
+use Hashids\Hashids;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Prettus\Repository\Contracts\CriteriaInterface;
 use Prettus\Repository\Eloquent\BaseRepository as BaseRepo;
 use Prettus\Repository\Exceptions\RepositoryException;
@@ -104,6 +107,14 @@ abstract class BaseRepository extends BaseRepo
     public function whereUnique(string $column, mixed $value): self
     {
         $table = $this->model->getModel()->getTable();
+        try {
+            if ($column === 'id' && is_string($value)) {
+                $service = new Hashids(config('hashid.global.salt'), 5);
+                $value = $service->decode($value)[0];
+            }
+        } catch (\Throwable $exception) {
+            Log::error($exception->getMessage(), compact('exception'));
+        }
 
         $unique = $this->checkExistUniqueField($this->getModel()->getConnection()->getDatabaseName(), $table, $column);
 
