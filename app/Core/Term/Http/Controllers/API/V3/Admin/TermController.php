@@ -1,19 +1,54 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Term\Http\Controllers\API\V3\Admin;
 
-use App\Http\Controllers\BaseAdminAPIController;
-use App\Core\Term\Repositories\TermRepository;
-use App\Core\Term\Http\Transformers\V3\Admin\TermTransformer;
+use App\Core\Term\Http\Requests\V3\Admin\TermDeleteRequest;
 use App\Core\Term\Http\Requests\V3\Admin\TermStoreRequest;
 use App\Core\Term\Http\Requests\V3\Admin\TermUpdateRequest;
+use App\Core\Term\Http\Transformers\V3\Admin\TermTransformer;
+use App\Core\Term\Repositories\TermRepository;
+use App\Core\Term\Services\Contracts\TermService;
+use App\Http\Controllers\BaseAdminAPIController;
 use Illuminate\Http\JsonResponse;
 
+/**
+ * Term Controller for managing term operations in API V3.
+ *
+ * This controller handles CRUD operations for terms including categories and tags
+ * with support for soft deletes and unique constraint handling.
+ *
+ * @author Behnam Moradi
+ */
 class TermController extends BaseAdminAPIController
 {
-    public function __construct()
+    private TermService $termService;
+
+    /**
+     * TermController constructor.
+     *
+     * @param TermService $termService The term service implementation
+     *
+     * @author Behnam Moradi
+     */
+    public function __construct(TermService $termService)
     {
         parent::__construct(resolve(TermRepository::class), resolve(TermTransformer::class));
+        $this->termService = $termService;
     }
 
     /* // in base controller we have index method
@@ -43,33 +78,67 @@ class TermController extends BaseAdminAPIController
     }
     */
 
+    /**
+     * Store a newly created term in storage.
+     *
+     * @param TermStoreRequest $request The validated request
+     *
+     * @return JsonResponse Response with the created term data
+     *
+     * @author Behnam Moradi
+     */
     public function store(TermStoreRequest $request): JsonResponse
     {
-        $model = $this->repository->create($request->validated());
+        $model = $this->termService->create($request->validated());
 
-        return $this->response->success($this->transformer->transformOne($model)->toArray());
+        return $this->response->success(
+            $this->transformer->transformOne($model)->toArray(),
+            \sprintf('ترم %s با موفقیت ایجاد شد', $model->name_fa)
+        );
     }
 
+    /**
+     * Update the specified term in storage.
+     *
+     * @param int               $id      The ID of the term to update
+     * @param TermUpdateRequest $request The validated request
+     *
+     * @return JsonResponse Response with the updated term data
+     *
+     * @author Behnam Moradi
+     */
     public function update(int $id, TermUpdateRequest $request): JsonResponse
     {
-        $model = $this->repository->update($request->validated(), $id);
+        $term = $this->repository->findOrFail($id);
 
-        return $this->response->success($this->transformer->transformOne($model)->toArray());
+        $model = $this->termService->update($term, $request->validated());
+
+        return $this->response->success(
+            $this->transformer->transformOne($model)->toArray(),
+            \sprintf('ترم %s با موفقیت بروزرسانی شد', $model->name_fa)
+        );
     }
 
-    public function delete(int $id): JsonResponse
+    /**
+     * Remove the specified term from storage.
+     *
+     * @param int               $id      The ID of the term to delete
+     * @param TermDeleteRequest $request The validated request
+     *
+     * @return JsonResponse Response indicating success
+     *
+     * @author Behnam Moradi
+     */
+    public function delete(int $id, TermDeleteRequest $request): JsonResponse
     {
-        $this->repository->delete($id);
+        $term = $this->repository->findOrFail($id);
+        $name = $term->name_fa;
 
-        return $this->response->success();
-    }
+        $this->termService->delete($term, true === $request->get('deleteChildren'));
 
-    /* // in base controller we have signal method
-       // If you want to overwrite signal method un-comment it:
-    public function signal(int $id, string $type): JsonResponse
-    {
-       // You can get response and work on it by un-comment:
-       // $response = parent::signal($id, $type);
+        return $this->response->success(
+            [],
+            \sprintf('ترم %s با موفقیت حذف شد', $name)
+        );
     }
-    */
 }
