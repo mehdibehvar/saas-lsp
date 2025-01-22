@@ -22,6 +22,7 @@ use App\Core\Term\Entities\Term;
 use App\Core\Term\Enums\TermModule;
 use App\Core\Term\Enums\TermType;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Collection;
 
 class TermFilter extends EntityFilter
 {
@@ -82,34 +83,18 @@ class TermFilter extends EntityFilter
      */
     public function byMaxDepth(int $maxDepth = 1): static
     {
-        $rootIds = Term::whereNull('parent_id')->pluck('id');
+        // Start with root terms
+        $terms = collect([Term::whereNull('parent_id')->pluck('id')]);
 
-        if ($maxDepth < 1) {
-            $this->query->whereIn('id', $rootIds);
-
-            return $this;
+        // Add children up to max depth
+        for ($i = 0; $i < $maxDepth; ++$i) {
+            $terms->push(
+                Term::whereIn('parent_id', $terms[$i])->pluck('id')
+            );
         }
 
-        $level1Ids = Term::whereIn('parent_id', $rootIds)->pluck('id');
-
-        if ($maxDepth < 2) {
-            $this->query->where(static function ($q) use ($rootIds, $level1Ids): void {
-                $q->whereIn('id', $rootIds)
-                    ->orWhereIn('id', $level1Ids)
-                ;
-            });
-
-            return $this;
-        }
-
-        $level2Ids = Term::whereIn('parent_id', $level1Ids)->pluck('id');
-
-        $this->query->where(static function ($q) use ($rootIds, $level1Ids, $level2Ids): void {
-            $q->whereIn('id', $rootIds)
-                ->orWhereIn('id', $level1Ids)
-                ->orWhereIn('id', $level2Ids)
-            ;
-        });
+        // Combine all levels and filter
+        $this->query->whereIn('id', $terms->flatten());
 
         return $this;
     }
@@ -124,19 +109,31 @@ class TermFilter extends EntityFilter
             return $this;
         }
 
-        // Get all descendant IDs recursively
-        $firstLevelIds  = Term::where('parent_id', $termId)->pluck('id')->toArray();
-        $secondLevelIds = empty($firstLevelIds) ? [] :
-            Term::whereIn('parent_id', $firstLevelIds)->pluck('id')->toArray();
+        // Get the term with all its descendants using the childrenNodes relationship
+        $term = Term::with('childrenNodes')->find($termId);
 
-        // Combine all IDs to exclude (term itself, children, and grandchildren)
-        $excludeIds = array_merge([$termId], $firstLevelIds, $secondLevelIds);
-
-        // Exclude all collected IDs
-        if (!empty($excludeIds)) {
-            $this->query->whereNotIn('id', $excludeIds);
+        if (!$term) {
+            return $this;
         }
 
+        // Collect all descendant IDs recursively
+        $excludeIds = collect([$termId]);
+        $this->collectDescendantIds($term, $excludeIds);
+
+        // Exclude all collected IDs
+        $this->query->whereNotIn('id', $excludeIds);
+
         return $this;
+    }
+
+    /**
+     * Helper method to collect all descendant IDs recursively.
+     */
+    private function collectDescendantIds(Term $term, Collection &$ids): void
+    {
+        foreach ($term->childrenNodes as $child) {
+            $ids->push($child->id);
+            $this->collectDescendantIds($child, $ids);
+        }
     }
 }

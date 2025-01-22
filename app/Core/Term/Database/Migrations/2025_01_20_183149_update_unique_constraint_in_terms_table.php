@@ -17,7 +17,6 @@ declare(strict_types = 1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration {
@@ -26,27 +25,13 @@ return new class extends Migration {
      */
     public function up(): void
     {
-        // First check if the index exists
-        $sm      = Schema::getConnection()->getDoctrineSchemaManager();
-        $indexes = $sm->listTableIndexes('core_terms');
+        Schema::table('core_terms', static function (Blueprint $table): void {
+            $table->dropIndex('core_terms_type_slug_module_unique');
+        });
 
-        // Find and drop any existing unique index on these columns
-        foreach ($indexes as $index) {
-            if ($index->isUnique()
-                && 0 === count(array_diff(['type', 'slug', 'module'], $index->getColumns()))) {
-                Schema::table('core_terms', static function (Blueprint $table) use ($index): void {
-                    $table->dropIndex($index->getName());
-                });
-            }
-        }
-
-        // Add a virtual column that will be 1 for non-deleted records and NULL for deleted ones
-        if (!Schema::hasColumn('core_terms', 'active_flag')) {
-            DB::statement('ALTER TABLE core_terms ADD active_flag TINYINT AS (IF(deleted_at IS NULL, 1, NULL)) STORED');
-        }
-
-        // Add unique index including the active_flag
-        DB::statement('ALTER TABLE core_terms ADD UNIQUE INDEX core_terms_type_slug_module_unique (type, slug, module, active_flag)');
+        Schema::table('core_terms', static function (Blueprint $table): void {
+            $table->uniqueSoftDeleteBy(['type', 'slug', 'module']);
+        });
     }
 
     /**
@@ -54,17 +39,10 @@ return new class extends Migration {
      */
     public function down(): void
     {
-        // Drop the unique index
         Schema::table('core_terms', static function (Blueprint $table): void {
             $table->dropIndex('core_terms_type_slug_module_unique');
         });
 
-        // Drop the active_flag column if it exists
-        if (Schema::hasColumn('core_terms', 'active_flag')) {
-            DB::statement('ALTER TABLE core_terms DROP COLUMN active_flag');
-        }
-
-        // Restore the original unique constraint
         Schema::table('core_terms', static function (Blueprint $table): void {
             $table->unique(['type', 'slug', 'module']);
         });

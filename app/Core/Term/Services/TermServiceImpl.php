@@ -19,15 +19,12 @@ namespace App\Core\Term\Services;
 
 use App\Core\Media\DTOs\AssignMediaToModelDTO;
 use App\Core\Media\Services\Contracts\MediaService;
-use App\Core\Term\DTOs\CreateTermDTO;
-use App\Core\Term\DTOs\UpdateTermDTO;
 use App\Core\Term\Entities\Term;
 use App\Core\Term\Events\TermCreated;
 use App\Core\Term\Events\TermDeleted;
 use App\Core\Term\Events\TermUpdated;
 use App\Core\Term\Exceptions\CircularReferenceException;
 use App\Core\Term\Exceptions\MaxDepthExceededException;
-use App\Core\Term\Mappers\TermMapper;
 use App\Core\Term\Services\Contracts\TermService;
 use Illuminate\Support\Facades\Auth;
 
@@ -68,28 +65,18 @@ class TermServiceImpl implements TermService
      */
     public function create(array $data): Term
     {
-        $dto = new CreateTermDTO(
-            nameEn: $data['name_en'],
-            nameFa: $data['name_fa'],
-            type: $data['type'],
-            module: $data['module'],
-            parentId: isset($data['parent_id']) ? (int) $data['parent_id'] : null,
-            uniqueId: $data['unique_id'] ?? null,
-            slug: $data['slug']          ?? null,
-            isFeatured: filter_var($data['is_featured'] ?? false, FILTER_VALIDATE_BOOLEAN),
-            content: $data['content'] ?? null
-        );
-
-        if (null !== $dto->getParentId()) {
-            $this->validateTermDepth($dto->getParentId());
+        if (isset($data['parent_id'])) {
+            $this->validateTermDepth((int) $data['parent_id']);
         }
 
-        $data = TermMapper::createDTOToArray($dto);
+        $uniqueId = $data['unique_id'] ?? null;
+        unset($data['unique_id']);
+
         $term = Term::create($data);
 
-        if ($dto->getUniqueId()) {
+        if (isset($uniqueId)) {
             $this->mediaService->assignToModel(new AssignMediaToModelDTO(
-                uniqueId: $dto->getUniqueId(),
+                uniqueId: $uniqueId,
                 entityId: $term->getKey(),
                 entityType: $term->getMorphClass(),
             ));
@@ -115,26 +102,12 @@ class TermServiceImpl implements TermService
      */
     public function update(Term $term, array $data): Term
     {
-        $dto = new UpdateTermDTO(
-            id: $term->id,
-            nameEn: $data['name_en'],
-            nameFa: $data['name_fa'],
-            type: $data['type'],
-            module: $data['module'],
-            parentId: isset($data['parent_id']) ? (int) $data['parent_id'] : null,
-            uniqueId: $data['unique_id'] ?? null,
-            slug: $data['slug']          ?? null,
-            isFeatured: filter_var($data['is_featured'] ?? false, FILTER_VALIDATE_BOOLEAN),
-            content: $data['content'] ?? null
-        );
-
-        if (null !== $dto->getParentId() && $dto->getParentId() !== $term->parent_id) {
-            $this->validateTermDepth($dto->getParentId());
-            $this->validateNoCircularReference($term->id, $dto->getParentId());
+        if (isset($data['parent_id']) && $data['parent_id'] !== $term->parent_id) {
+            $this->validateTermDepth((int) $data['parent_id']);
+            $this->validateNoCircularReference($term->id, (int) $data['parent_id']);
             $this->validateTermHasNoDeepHierarchy($term);
         }
 
-        $data = TermMapper::updateDTOToArray($dto);
         $term->update($data);
 
         event(new TermUpdated($term, Auth::user()));

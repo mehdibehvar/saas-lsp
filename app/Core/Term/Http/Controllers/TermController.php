@@ -24,7 +24,6 @@ use App\Core\Term\Entities\Term;
 use App\Core\Term\Enums\TermModule;
 use App\Core\Term\Enums\TermType;
 use App\Core\Term\Http\Filters\TermFilter;
-use App\Core\Term\Mappers\TermMapper;
 use App\Core\Term\Services\Contracts\TermService;
 use App\Core\Term\Utilities\TermUtility;
 use App\Core\Term\Validators\CreateTermValidator;
@@ -96,13 +95,12 @@ class TermController extends Controller
     public function create(Request $request)
     {
         CreateTermValidator::validateOrFail($request->all());
-        $dto  = TermMapper::requestToCreateDTO($request);
-        $term = $this->termService->create($dto);
+        $term = $this->termService->create($request->all());
 
         return JsonResponse::json('عملیات ایجاد با موفیت انجام شد', Response::HTTP_ACCEPTED, [
             'backUrl' => route('core.term.list', [
-                'type'   => $dto->getType(),
-                'module' => $dto->getModule(),
+                'type'   => $request->get('type'),
+                'module' => $request->get('module'),
             ]),
         ]);
     }
@@ -118,8 +116,7 @@ class TermController extends Controller
     public function update(Term $term, Request $request)
     {
         UpdateTermValidator::validateOrFail($request->all());
-        $dto = TermMapper::requestToUpdateDTO($request, $term);
-        $this->termService->update($term, $dto);
+        $this->termService->update($term, $request->all());
 
         return JsonResponse::json('بروزرسانی با موفیت انجام شد', Response::HTTP_ACCEPTED);
     }

@@ -52,11 +52,10 @@ class TermStoreRequest extends BaseRequest
                 'required',
                 Rule::in(array_column(TermModule::cases(), 'value')),
             ],
-            'related_keywords' => 'nullable',
-            'content'          => 'nullable',
-            'is_featured'      => 'boolean',
-            'unique_id'        => 'nullable|string|size:32',
-            'parent_id'        => [
+            'content'     => 'nullable',
+            'is_featured' => 'boolean',
+            'unique_id'   => 'nullable|string|size:32',
+            'parent_id'   => [
                 'nullable',
                 Rule::exists('core_terms', 'id')->where(function ($query) {
                     return $query->where('type', $this->type);

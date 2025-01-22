@@ -52,11 +52,9 @@ class TermUpdateRequest extends BaseRequest
                 'required',
                 Rule::in(array_column(TermModule::cases(), 'value')),
             ],
-            'related_keywords' => 'nullable',
-            'content'          => 'nullable',
-            'is_featured'      => 'boolean',
-            'unique_id'        => 'nullable|string|size:32',
-            'parent_id'        => [
+            'content'     => 'nullable',
+            'is_featured' => 'boolean',
+            'parent_id'   => [
                 'nullable',
                 Rule::exists('core_terms', 'id')->where(function ($query) {
                     return $query->where('type', $this->input('type'))
@@ -69,7 +67,8 @@ class TermUpdateRequest extends BaseRequest
                 Rule::unique('core_terms', 'slug')->where(function ($query) {
                     return $query->where('type', $this->input('type'))
                         ->where('module', $this->input('module'))
-                        ->where('id', '!=', $this->route('id')) // Ignore current record
+                        ->where('id', '!=', $this->route('id'))
+                        ->whereNull('deleted_at')
                     ;
                 }),
             ],

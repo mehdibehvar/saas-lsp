@@ -25,7 +25,6 @@ use App\Core\Term\Repositories\TermRepository;
 use App\Core\Term\Services\Contracts\TermService;
 use App\Http\Controllers\BaseAdminAPIController;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 
 /**
  * Term Controller for managing term operations in API V3.
@@ -92,7 +91,10 @@ class TermController extends BaseAdminAPIController
     {
         $model = $this->termService->create($request->validated());
 
-        return $this->response->success($this->transformer->transformOne($model)->toArray(), 'با موفقیت ایجاد شد');
+        return $this->response->success(
+            $this->transformer->transformOne($model)->toArray(),
+            \sprintf('ترم %s با موفقیت ایجاد شد', $model->name_fa)
+        );
     }
 
     /**
@@ -111,7 +113,10 @@ class TermController extends BaseAdminAPIController
 
         $model = $this->termService->update($term, $request->validated());
 
-        return $this->response->success($this->transformer->transformOne($model)->toArray(), 'بروزرسانی با موفقیت انجام شد');
+        return $this->response->success(
+            $this->transformer->transformOne($model)->toArray(),
+            \sprintf('ترم %s با موفقیت بروزرسانی شد', $model->name_fa)
+        );
     }
 
     /**
@@ -127,18 +132,13 @@ class TermController extends BaseAdminAPIController
     public function delete(int $id, TermDeleteRequest $request): JsonResponse
     {
         $term = $this->repository->findOrFail($id);
+        $name = $term->name_fa;
 
         $this->termService->delete($term, true === $request->get('deleteChildren'));
 
-        return $this->response->success([], 'با موفقیت حذف شد');
+        return $this->response->success(
+            [],
+            \sprintf('ترم %s با موفقیت حذف شد', $name)
+        );
     }
-
-    /* // in base controller we have signal method
-       // If you want to overwrite signal method un-comment it:
-    public function signal(int $id, string $type): JsonResponse
-    {
-       // You can get response and work on it by un-comment:
-       // $response = parent::signal($id, $type);
-    }
-    */
 }
