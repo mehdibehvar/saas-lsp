@@ -5,6 +5,7 @@ namespace App\Modules\LMS\Console;
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
+use App\Modules\LMS\Enrollment\Utilities\EnrollmentHashGenerator;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Carbon\Carbon;
@@ -186,15 +187,17 @@ class ImportElmsazEnrollsCommand extends Command
         // Find course
         $course = $this->findCourse($rowData);
         if (!$course) {
+            $this->warn('course not found');
             $this->stats['errors']['course_not_found']++;
             return false;
         }
 
         // Check for existing enrollment
-        if ($this->enrollmentExists($user->id, $course->id)) {
-            $this->stats['errors']['duplicate']++;
-            return false;
-        }
+        // if ($this->enrollmentExists($user->id, $course->id)) {
+        //     echo 'ex-';
+        //     $this->stats['errors']['duplicate']++;
+        //     return false;
+        // }
 
         // Create enrollment
         $enrollment = $this->createEnrollment($user, $course, $rowData);
@@ -293,13 +296,14 @@ class ImportElmsazEnrollsCommand extends Command
 
     private function findCourse(array $rowData): ?Product
     {
-        return Product::whereRaw("JSON_EXTRACT(meta, '$.original_id') = ?", [$rowData['course_original_id']])
+        return Product::whereRaw("JSON_EXTRACT(meta, '$.original_id') = ?", [(int) $rowData['course_original_id']])
+        // ->orWhere('title', 'LIKE', trim($rowData['course_title']))
             ->first();
     }
 
     private function findLastItem(string $originalId): ?ProductItem
     {
-        return ProductItem::whereRaw("JSON_EXTRACT(payload, '$.original_id') = ?", [$originalId])
+        return ProductItem::whereRaw("JSON_EXTRACT(payload, '$.id') = ?", [(int) $originalId])
             ->first();
     }
 
@@ -313,8 +317,16 @@ class ImportElmsazEnrollsCommand extends Command
 
     private function createEnrollment(User $user, Product $course, array $rowData): Enrollment
     {
-        $enrollmentDate = $this->parseDate($rowData['enrollment_date']);
-        $completionDate = $this->parseDate($rowData['completion_date']);
+        $enrollmentDate = Carbon::now();
+        $completionDate = null;
+        
+        if(!isset($rowData['enrollment_date']) || strlen($rowData['enrollment_date']) < 8) {
+            $enrollmentDate = $this->parseDate($rowData['enrollment_date']);
+        }
+
+        if(isset($rowData['completion_date']) && strlen($rowData['completion_date']) > 6) {
+            $completionDate = $this->parseDate($rowData['completion_date']);
+        }
 
         return Enrollment::firstOrCreate(
             [
@@ -323,12 +335,14 @@ class ImportElmsazEnrollsCommand extends Command
                 'entity_id'   => $course->id,
             ],
             [
-                // 'hash' => Str::random(64),
+                'hash'             => EnrollmentHashGenerator::generate(),
                 'user_id'          => $user->id,
                 'brand_id'         => $this->brandId,
                 'created_by'       => $this->createdBy,
                 'entity_type'      => self::ENTITY_TYPE,
                 'entity_id'        => $course->id,
+                'description'      => 'انتقال یافته از سیستم قبلی',
+                'access_percent'   => 100,
                 'progress_percent' => $this->calculateProgressPercent($course, $rowData),
                 'payload'          => [
                     'imported_at'   => now()->toDateTimeString(),
