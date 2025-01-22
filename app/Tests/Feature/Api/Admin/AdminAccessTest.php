@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Tests\Feature\Api\Admin;
 
 use App\Core\Access\Enums\PermissionType;
@@ -68,8 +83,12 @@ class AdminAccessTest extends APITestBase
     private function createUserWithAccess(?array $permissions = null, ?string $position = null): User
     {
         return User::factory()
-            ->when($permissions !== null, fn($factory) => $factory->withPermissions($permissions))
-            ->when($position !== null, fn($factory) => $factory->withPosition($position))
+            ->when($permissions !== null, function($factory) use ($permissions) {
+                return $factory->withPermissions($permissions);
+            })
+            ->when($position !== null, function($factory) use ($position) {
+                return $factory->withPosition($position);
+            })
             ->create();
     }
 

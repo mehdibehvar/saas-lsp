@@ -39,13 +39,13 @@ class UserFactory extends Factory
             'mobile'       => $fakerFa->mobileNumber(),
             'username'     => $this->faker->userName,
             'password'     => $this->faker->password,
-            'slug'         => $this->faker->word
+            'slug'         => $this->faker->word,
         ];
     }
 
     public function verified(): Factory
     {
-        return $this->state(function (array $attributes) {
+        return $this->state( function (array $attributes) {
             return [
                 'meta' => [
                     'mobile_verified' => true,
