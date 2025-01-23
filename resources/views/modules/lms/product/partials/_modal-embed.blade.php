@@ -44,7 +44,7 @@
                     <div id="input-gateway">
                         @foreach($gateways as $gateway)
                             <label class="btn sm mt-2 w-100 justify-content-between">
-                                <input type="radio" name="gateway" class="switch show-all-task" value="{{ $gateway->name_en }}"
+                                <input type="radio" name="gateway" class="switch show-all-task" value="{{ $gateway->id }}"
                                         {{ $gateway->is_default ? 'checked' : '' }}>
                                 {{ $gateway->name_fa }}
                             </label>
