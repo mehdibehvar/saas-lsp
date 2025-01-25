@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\SalesFlow\Cart\Http\Controllers\API\V3\Client;
 
 use App\Http\Controllers\BaseClientAPIController;
@@ -18,10 +33,10 @@ class CartController extends BaseClientAPIController
         parent::__construct(resolve(CartRepository::class), resolve(CartTransformer::class));
     }
 
-
     public function index(Request $request): JsonResponse
     {
-        $this->repository->where("user_id", Auth::user()->id);
+        $this->repository->where('user_id', Auth::user()->id);
+
         return parent::index(request: $request);
     }
 
@@ -33,13 +48,6 @@ class CartController extends BaseClientAPIController
        // $response = parent::keyValList($field, $request);
     }
     */
-
-
-    public function show(int|string $identifier, Request $request, ?string $field = 'id'): JsonResponse
-    {
-      $this->repository->where("user_id", Auth::user()->id);
-      return parent::show(identifier: $identifier, request: $request, field: $field);
-    }
 
     public function store(CartStoreRequest $request): JsonResponse
     {

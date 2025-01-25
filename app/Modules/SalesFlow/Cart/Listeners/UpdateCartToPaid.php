@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -36,9 +36,16 @@ class UpdateCartToPaid
         }
 
         (new CartStatusManager($cart))->paid();
-        $cart->type = CartType::INVOICE;
+        $cart->type       = CartType::INVOICE;
+        $cart->expires_at = null;
         $cart->save();
 
-        event(new CartPaid($cart, $event->user, $event->payment));
+        event(
+            new CartPaid(
+                cart: $cart,
+                user: $event->user,
+                payment: $event->payment
+            )
+        );
     }
 }

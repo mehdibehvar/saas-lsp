@@ -62,8 +62,17 @@ class PayRequestHandler
 
     private function validatePayment(string $hash, string $redirectUrl): ?PaymentTransferObject
     {
-        if (empty($this->payment->cart)) {
+        $cart = $this->payment->cart;
+        if (empty($cart)) {
             return $this->payFlowUtils->handleDeletedCart($redirectUrl);
+        }
+
+        if ($this->payFlowUtils->cartIsExpired()) {
+            return $this->payFlowUtils->handleExpiredCart($redirectUrl);
+        }
+
+        if ($this->payFlowUtils->checkSnappayGatewayForInstallment()) {
+            return $this->payFlowUtils->handleSnappayInstallmentError($redirectUrl);
         }
 
         if ($this->payFlowUtils->isPaymentAlreadyPaid()) {
