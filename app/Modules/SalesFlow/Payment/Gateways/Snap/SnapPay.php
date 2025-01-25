@@ -19,6 +19,8 @@ class SnapPay extends Driver
 {
     protected object $client;
 
+    public const DRIVER_NAME = 'snappay';
+
     public function __construct(Invoice $invoice, $settings)
     {
         $this->invoice($invoice);

@@ -3,6 +3,7 @@
 namespace App\Modules\SalesFlow\Payment\Commands;
 
 use App\Modules\SalesFlow\Payment\Entities\Gateway;
+use App\Modules\SalesFlow\Payment\Gateways\Snap\SnapPay;
 use Illuminate\Console\Command;
 
 class ActivateSnapGateway extends Command
@@ -19,7 +20,7 @@ class ActivateSnapGateway extends Command
         $authInfo = $this->getAuthInfo();
         $snapGateway = Gateway::query()
             ->firstOrCreate(
-                ['driver' => 'snappay'],
+                ['driver' => SnapPay::DRIVER_NAME],
                 [
                     'name_fa' => 'اسنپ',
                     'name_en' => 'snap',

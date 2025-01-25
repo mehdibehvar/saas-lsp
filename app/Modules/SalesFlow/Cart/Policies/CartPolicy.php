@@ -26,6 +26,7 @@ use App\Modules\LMS\Product\Entities\Product as LMSProduct;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
+use App\Modules\SalesFlow\Cart\Enums\CartType;
 use Illuminate\Database\Eloquent\Builder;
 
 // TODO: develop CartPolicy.
@@ -74,7 +75,7 @@ class CartPolicy
         return AccessResponse::allow();
     }
 
-    public function existsPaidItem(User $user, BaseModel $entity): bool
+    private function existsPaidItem(User $user, BaseModel $entity): bool
     {
         return CartItem::query()
             ->whereHas('cart', static function (Builder $query) use ($user): void {
@@ -88,11 +89,12 @@ class CartPolicy
         ;
     }
 
-    public function existsItem(User $user, BaseModel $entity): bool
+    private function existsItem(User $user, BaseModel $entity): bool
     {
         return CartItem::query()
             ->whereHas('cart', static function (Builder $query) use ($user): void {
                 $query->where('user_id', '=', $user->id)
+                    ->where('type', '=', CartType::CART)
                     ->whereIn('status', [CartStatus::PENDING, CartStatus::DRAFT, CartStatus::PAID])
                 ;
             })
