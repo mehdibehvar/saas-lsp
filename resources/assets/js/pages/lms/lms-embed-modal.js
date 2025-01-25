@@ -78,7 +78,7 @@ $(function () {
     const form = formElement.querySelector('form');
 
     if ($(this).is(':checked')) {
-      addInputToForm(form, createInput($(this).attr('name'), null, $(this).data('placeholder'), 'text'));
+      addInputToForm(form, createInput($(this).attr('name'), null, $(this).data('title'), 'text', true));
     } else {
       removeInputFromForm(form, $(this).attr('name'));
     }
@@ -94,7 +94,7 @@ $(function () {
 
       const key = $(this).attr('name');
       removeInputFromForm(form, key);
-      addInputToForm(form, createInput(key, $(this).val(), $(this).data('placeholder'), 'hidden'));
+      addInputToForm(form, createInput(key, $(this).val(), $(this).data('title'), 'hidden'));
 
     updateTextarea(form.outerHTML)
   });
@@ -125,15 +125,20 @@ $(function () {
     }
   }
 
-  function createInput(name, value, placeholder, type) {
+  function createInput(name, value, title, type, required = false) {
     const input = document.createElement('input');
     input.setAttribute('type', type);
     input.setAttribute('name', name);
     if (value !== null) {
       input.setAttribute('value', value);
     }
-    if (placeholder) {
-      input.setAttribute('placeholder', placeholder);
+    if (title) {
+      input.setAttribute('placeholder', title);
+    }
+    if (required) {
+      input.setAttribute('required', '');
+      input.setAttribute("oninvalid", `this.setCustomValidity('لطفاً ${title} را وارد کنید.')`);
+      input.setAttribute("oninput", "this.setCustomValidity('')");
     }
     return input;
   }
@@ -155,20 +160,32 @@ $(function () {
 
   function updateTextarea(value) {
     try {
-      const formCopy = safeGetElement(SELECTORS.FORM_COPY);
       const formInput = safeGetElement(SELECTORS.FORM_INPUT);
 
-      if (!formCopy || !formInput) return;
+      if (!formInput) return;
 
-      formCopy.attr('data-value', value);
+      changeCopyValue(value)
       formInput.val(value).trigger('input');
     } catch (error) {
       console.error('Error updating textarea:', error);
     }
   }
 
+  function changeCopyValue(value) {
+    try {
+      const formCopy = safeGetElement(SELECTORS.FORM_COPY);
+
+      if (!formCopy) return;
+
+      formCopy.attr('data-value', value);
+    } catch (error) {
+      console.error('Error updating copy value:', error);
+    }
+  }
+
   $(document).on('input', '#form-input', function (e) {
     $(SELECTORS.FORM_PREVIEW).empty()
     $(SELECTORS.FORM_PREVIEW).append(e.target.value)
+    changeCopyValue(e.target.value)
   });
 });
