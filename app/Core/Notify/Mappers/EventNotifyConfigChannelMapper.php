@@ -37,6 +37,7 @@ class EventNotifyConfigChannelMapper
         $notifyConfigChannel->email_subject = $content->getSubject();
         $notifyConfigChannel->email_theme = $content->getMailTheme();
         $notifyConfigChannel->notification_template_id = null;
+        $notifyConfigChannel->is_active = true;
 
         return $notifyConfigChannel;
     }
