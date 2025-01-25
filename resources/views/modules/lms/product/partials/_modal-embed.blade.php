@@ -31,7 +31,7 @@
                             <label class="btn sm mt-2 w-100 justify-content-between"
                                    data-tooltip="{{ $isChecked ? 'این فیلد در تنظیمات ثبت‌نام اجباری و غیرقابل تغییر است .' : null }}">
                                 <input type="checkbox" class="switch show-all-task" name="{{ $key }}"
-                                        data-placeholder="{{ $value }}" {{ $isChecked ? 'checked disabled' : ''}}>
+                                        data-title="{{ $value }}" {{ $isChecked ? 'checked disabled' : ''}}>
                                 {{ $value }}
                             </label>
                         @endforeach
