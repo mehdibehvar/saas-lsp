@@ -33,6 +33,7 @@ use Illuminate\Support\Carbon;
  * @property EmailTheme $email_theme
  * @property NotificationChannel $channel
  * @property string $message
+ * @property bool $is_active
  *
  * @property Carbon $created_at
  * @property Carbon $updated_at
@@ -52,6 +53,7 @@ class EventNotifyConfigChannel extends BaseModel
     protected $casts = [
         'email_theme' => EmailTheme::class,
         'channel' => NotificationChannel::class,
+        'is_active' => 'boolean',
     ];
 
     public static function newFactory(): EventNotifyConfigChannelFactory
