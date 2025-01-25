@@ -12,7 +12,7 @@
                         <label class="rtl w-100 justify-content-between">کد فرم ثبت‌نام سریع
                             <i class="si-copy-r cursor-pointer" data-jsc="copy" id="form-copy"></i>
                         </label>
-                        <textarea id="form-input" rows="10" data-jsc="copy" class="copy-toast"></textarea>
+                        <textarea id="form-input" rows="10"></textarea>
                     </div>
 
                     <hr class="line-separator mt-2">
