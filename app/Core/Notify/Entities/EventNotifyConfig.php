@@ -60,6 +60,7 @@ use Illuminate\Support\Carbon;
  * @property Event        $event
  * @property Model        $entity
  * @property EventNotifyConfigChannel[] $channels
+ * @property EventNotifyConfigChannel[] $activeChannels
  * @property Notification $notification
  * @property User         $creator
  */
@@ -106,12 +107,19 @@ class EventNotifyConfig extends BaseModel
         );
     }
 
+    public function activeChannels(): HasMany
+    {
+        return $this->channels()
+            ->where('is_active', '=', true)
+        ;
+    }
+
     public function channelsValue(): Attribute
     {
         return new Attribute(
             get: function () {
                 return array_column(
-                    $this->channels->pluck('channel')->toArray(),
+                    $this->activeChannels->pluck('channel')->toArray(),
                     'value'
                 );
             },
