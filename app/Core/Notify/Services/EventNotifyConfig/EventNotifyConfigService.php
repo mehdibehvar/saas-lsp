@@ -103,7 +103,7 @@ class EventNotifyConfigService
         $eventNotifyConfig
             ->channels()
             ->whereNotIn('channel', $channels)
-            ->delete()
+            ->update(['is_active' => false])
         ;
     }
 
@@ -111,6 +111,6 @@ class EventNotifyConfigService
     {
         $eventNotifyConfig->is_active = false;
         $eventNotifyConfig->save();
-        $eventNotifyConfig->channels()->delete();
+        $eventNotifyConfig->channels()->update(['is_active' => false]);
     }
 }
