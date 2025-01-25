@@ -129,7 +129,7 @@ class SuggestedItems
         $collect = collect();
 
         foreach ($entities as $entity) {
-            if (! $collect->where('id', $entity->entity->id)->first()) {
+            if ($entity->entity && ! $collect->where('id', $entity->entity->id)->first()) {
                 $collect->push($this->productTransformer->transformOne($entity->entity)->toArray());
             }
         }
