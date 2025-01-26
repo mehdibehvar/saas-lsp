@@ -20,20 +20,21 @@ namespace App\Repositories;
 use App\Criteria\WhereCriteria;
 use App\Criteria\WhereInCriteria;
 use Doctrine\DBAL\Query\QueryBuilder as DBALQueryBuilder;
+use Hashids\Hashids;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Prettus\Repository\Contracts\CriteriaInterface;
 use Prettus\Repository\Eloquent\BaseRepository as BaseRepo;
 use Prettus\Repository\Exceptions\RepositoryException;
 use Spatie\QueryBuilder\QueryBuilder;
-use function Aws\is_associative;
 
 /**
  * @property Builder $model
-*/
+ */
 abstract class BaseRepository extends BaseRepo
 {
     private array $filters = [];
@@ -105,10 +106,22 @@ abstract class BaseRepository extends BaseRepo
     {
         $table = $this->model->getModel()->getTable();
 
-        $unique = $this->checkExistUniqueField($this->getModel()->getConnection()->getDatabaseName(), $table, $column);
-
-        if (! $unique) {
+        $unique = $this->checkExistUniqueField(
+            database: $this->getModel()->getConnection()->getDatabaseName(),
+            table: $table,
+            column: $column
+        );
+        if (!$unique) {
             throw new RepositoryException("This {$column} is not unique for this table: {$table}");
+        }
+
+        try {
+            if ('id' === $column && \is_string($value)) {
+                $service = new Hashids(config('hashid.global.salt'), 5);
+                $value   = $service->decode($value)[0];
+            }
+        } catch (\Throwable $exception) {
+            Log::error($exception->getMessage(), compact('exception'));
         }
 
         $this->where($column, '=', $value);
@@ -269,6 +282,17 @@ abstract class BaseRepository extends BaseRepo
         return $this->parserResult($model);
     }
 
+    public function checkExistUniqueField(string $database, string $table, string $column): bool
+    {
+        return DB::table('information_schema.STATISTICS')
+            ->where('TABLE_SCHEMA', $database)
+            ->where('TABLE_NAME', $table)
+            ->where('COLUMN_NAME', $column)
+            ->where('NON_UNIQUE', 0)
+            ->exists()
+        ;
+    }
+
     /**
      * Apply criteria in current Query.
      *
@@ -344,15 +368,5 @@ abstract class BaseRepository extends BaseRepo
         }
 
         return $query;
-    }
-
-    public function checkExistUniqueField(string $database, string $table, string $column): bool
-    {
-        return DB::table('information_schema.STATISTICS')
-            ->where('TABLE_SCHEMA', $database)
-            ->where('TABLE_NAME', $table)
-            ->where('COLUMN_NAME', $column)
-            ->where('NON_UNIQUE', 0)
-            ->exists();
     }
 }

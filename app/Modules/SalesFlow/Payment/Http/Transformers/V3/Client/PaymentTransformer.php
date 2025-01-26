@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\SalesFlow\Payment\Http\Transformers\V3\Client;
 
 use App\Core\BPMS\Http\Transformers\V3\Client\TaskTransformer;
@@ -13,41 +28,15 @@ use League\Fractal\Resource\Item;
 class PaymentTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
-		'cart',
-		'gateway',
-		'documents',
-		'tasks',
-	];
+        'cart',
+        'gateway',
+        'documents',
+        'tasks',
+    ];
 
-    /** You can un-comment fields that want never present:
-     protected array $hiddenFieldsInTransformMany = [
-		'id',
-		'cart_id',
-		'gateway_id',
-		'amount',
-		'source_device',
-		'ip',
-	];*/
-
-    /** You can un-comment fields that want never present:
-    protected array $hiddenFieldsInTransformOne = [
-		'id',
-		'cart_id',
-		'gateway_id',
-		'amount',
-		'source_device',
-		'ip',
-	];*/
-
-    /** You can un-comment fields that want never present:
-    protected array $blackListFields = [
-		'id',
-		'cart_id',
-		'gateway_id',
-		'amount',
-		'source_device',
-		'ip',
-	];*/
+    protected array $additionalFields = [
+        'payment_link',
+    ];
 
     public function includeCart(Payment $payment): Item
     {
@@ -77,4 +66,8 @@ class PaymentTransformer extends BaseTransformer
         return $this->collection($tasks, new TaskTransformer($this->request), 'tasks');
     }
 
+    public function addPaymentLink(Payment $payment): ?string
+    {
+        return $payment->payment_link;
+    }
 }

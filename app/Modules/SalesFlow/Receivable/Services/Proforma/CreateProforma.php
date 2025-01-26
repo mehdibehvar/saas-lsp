@@ -127,7 +127,7 @@ class CreateProforma
         $payment->amount = $data->finalPrice;
         $payment->ip     = $data->userIp;
         // TODO: redirect user to proforma page in client
-        $payment->redirect_url   = client_url('payment/###payment_id###');
+        $payment->redirect_url   = client_url("payment/invoice/{$proforma->hash_id}");
         $payment->is_installment = $proforma->is_installment;
         $payment->due_date       = $data->expiresAt;
         $payment->save();
@@ -155,7 +155,7 @@ class CreateProforma
             $payment->amount = $installmentData['amount'];
             $payment->ip     = $data->userIp;
             // TODO: redirect user to proforma page in client
-            $payment->redirect_url   = client_url('payment/###payment_id###');
+            $payment->redirect_url   = client_url("payment/invoice/{$proforma->hash_id}");
             $payment->is_installment = $proforma->is_installment;
             $payment->due_date       = $installmentData['date'];
             $payment->save();

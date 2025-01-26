@@ -51,7 +51,7 @@ class VerifyRequestHandler
             return $this->payFlowUtils->handleInvalidHash($redirectUrl);
         }
 
-        if ($this->checkConflictPrice()) {
+        if ($this->payFlowUtils->checkConflictPrice()) {
             return $this->handleConflictPrice($redirectUrl);
         }
 
@@ -192,32 +192,6 @@ class VerifyRequestHandler
             $errorMessage ?? 'سبد خرید ویرایش شده است. لطفا مجددا پرداخت کنید.',
             $this->payment->source_device
         );
-    }
-
-    private function checkConflictPrice(): bool
-    {
-        $cart = $this->payment->cart;
-        if ($cart->type->isCart()) {
-            return $this->payment->amount !== $cart->final_price;
-        }
-
-        if ($cart->type->isProforma()) {
-            if (false === $cart->is_installment) {
-                return true;
-            }
-
-            if ($cart->final_price !== $this->payment->amount) {
-                return true;
-            }
-
-            $totalAmount = (int) $cart->payments()
-                ->where('is_installment', '=', true)
-                ->sum('amount');
-
-            return $totalAmount !== $cart->final_price;
-        }
-
-        return true;
     }
 
     private function updateToPaid(ReceiptInterface $receipt, array $params = []): void

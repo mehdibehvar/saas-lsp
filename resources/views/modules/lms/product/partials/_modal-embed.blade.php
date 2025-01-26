@@ -12,7 +12,7 @@
                         <label class="rtl w-100 justify-content-between">کد فرم ثبت‌نام سریع
                             <i class="si-copy-r cursor-pointer" data-jsc="copy" id="form-copy"></i>
                         </label>
-                        <textarea id="form-input" rows="10" data-jsc="copy" class="copy-toast"></textarea>
+                        <textarea id="form-input" rows="10"></textarea>
                     </div>
 
                     <hr class="line-separator mt-2">
@@ -31,7 +31,7 @@
                             <label class="btn sm mt-2 w-100 justify-content-between"
                                    data-tooltip="{{ $isChecked ? 'این فیلد در تنظیمات ثبت‌نام اجباری و غیرقابل تغییر است .' : null }}">
                                 <input type="checkbox" class="switch show-all-task" name="{{ $key }}"
-                                        data-placeholder="{{ $value }}" {{ $isChecked ? 'checked disabled' : ''}}>
+                                        data-title="{{ $value }}" {{ $isChecked ? 'checked disabled' : ''}}>
                                 {{ $value }}
                             </label>
                         @endforeach
@@ -44,7 +44,7 @@
                     <div id="input-gateway">
                         @foreach($gateways as $gateway)
                             <label class="btn sm mt-2 w-100 justify-content-between">
-                                <input type="radio" name="gateway" class="switch show-all-task" value="{{ $gateway->name_en }}"
+                                <input type="radio" name="gateway" class="switch show-all-task" value="{{ $gateway->id }}"
                                         {{ $gateway->is_default ? 'checked' : '' }}>
                                 {{ $gateway->name_fa }}
                             </label>

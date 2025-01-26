@@ -1,19 +1,30 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tests;
 
 #[\AllowDynamicProperties]
 class V3Filter
 {
-    private string $includes = '';
-    private string $excludes = '';
-    private string $withCount = '';
-    private string $search = '';
-    private string $searchFields = '';
+    private ?string $includes = null;
+
+    private ?string $excludes = null;
+
+    private ?string $withCount = null;
+
+    private ?string $search = null;
+
+    private ?string $searchFields = null;
+
     private string $searchJoin = 'and';
-    private string $orderBy = '';
+
+    private ?string $orderBy = null;
+
     private string $sortedBy;
+
     private int $page;
+
     private int $per_page;
 
     public static function new()
@@ -21,7 +32,7 @@ class V3Filter
         return new self();
     }
 
-    public function includes(... $relations): self
+    public function includes(...$relations): self
     {
         foreach ($relations as $relation) {
             $this->includes = $this->concat($this->includes, $relation);
@@ -30,7 +41,7 @@ class V3Filter
         return $this;
     }
 
-    public function excludes(... $relations): self
+    public function excludes(...$relations): self
     {
         foreach ($relations as $relation) {
             $this->excludes = $this->concat($this->excludes, $relation);
@@ -39,7 +50,7 @@ class V3Filter
         return $this;
     }
 
-    public function withCounts(... $relations): self
+    public function withCounts(...$relations): self
     {
         foreach ($relations as $relation) {
             $this->withCount = $this->concat($this->withCount, $relation);
@@ -50,8 +61,8 @@ class V3Filter
 
     public function search(string $column, mixed $value, string $operator = '='): self
     {
-        $this->search = $this->concat($this->search, "$column:$value", ';');
-        $this->searchFields = $this->concat($this->searchFields, "$column:$operator", ';');
+        $this->search = $this->concat($this->search, "{$column}:{$value}", ';');
+        $this->searchFields = $this->concat($this->searchFields, "{$column}:{$operator}", ';');
 
         return $this;
     }
@@ -63,7 +74,7 @@ class V3Filter
         return $this;
     }
 
-    public function orderBy(... $orderBys): self
+    public function orderBy(...$orderBys): self
     {
         foreach ($orderBys as $orderBy) {
             $this->orderBy = $this->concat($this->orderBy, $orderBy, ';');
@@ -100,6 +111,13 @@ class V3Filter
         return $this;
     }
 
+    public function all(): array
+    {
+        return array_filter(get_object_vars($this), function ($value) {
+            return $value !== null;
+        });
+    }
+
     private function concat(string $string, string $concat, string $separator = ','): string
     {
         if (empty($string)) {
@@ -107,10 +125,5 @@ class V3Filter
         }
 
         return $string.$separator.$concat;
-    }
-
-    public function all(): array
-    {
-        return array_filter(get_object_vars($this));
     }
 }
