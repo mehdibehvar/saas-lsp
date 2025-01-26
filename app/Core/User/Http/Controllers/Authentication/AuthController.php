@@ -116,6 +116,7 @@ class AuthController
         return JsonResponse::success(
             trans('user::success-messages.registered'),
             [
+                'user_id' => $authResponse->user->id,
                 'token'   => $authResponse->token->token,
                 'backUrl' => AuthRefererUtility::getBackUrl(),
             ]
