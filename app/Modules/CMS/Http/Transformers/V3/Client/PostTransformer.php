@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -17,10 +17,10 @@ declare(strict_types=1);
 
 namespace App\Modules\CMS\Http\Transformers\V3\Client;
 
-use App\Core\Comment\Http\Transformers\V3\Client\CommentTransformer;
 use App\Core\Term\Http\Transformers\V3\Client\TermTransformer;
 use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 use App\Modules\CMS\Entities\Post;
+use App\Modules\CMS\Repositories\PostRepository;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
@@ -29,11 +29,10 @@ class PostTransformer extends BaseTransformer
 {
     protected array $additionalFields = [
         'views',
+        'related_posts',
     ];
 
     protected array $availableIncludes = [
-        'comments',
-        'approved_comments',
         'user',
         'mainCategory',
         'categories',
@@ -46,11 +45,27 @@ class PostTransformer extends BaseTransformer
         'article',
     ];
 
+    /**
+     * @deprecated TODO: use author instead then remove this
+     * @see PostTransformer::includeAuthor()
+     */
     public function includeUser(Post $post): Item
     {
         $user = $post->user;
 
         return $this->item($user, new SafeUserTransformer($this->request), 'user');
+    }
+
+    /**
+     * Include post author.
+     *
+     * @author Behnam Moradi
+     */
+    public function includeAuthor(Post $post): Item
+    {
+        $author = $post->author;
+
+        return $this->item($author, new SafeUserTransformer($this->request), 'author');
     }
 
     public function includeCategories(Post $post): Collection
@@ -64,7 +79,7 @@ class PostTransformer extends BaseTransformer
     {
         $category = $post->mainCategory;
 
-        return $category === null
+        return null === $category
             ? $this->null() :
             $this->item($category, new TermTransformer($this->request), 'mainCategory');
     }
@@ -76,22 +91,23 @@ class PostTransformer extends BaseTransformer
         return $this->collection($tags, new TermTransformer($this->request), 'tags');
     }
 
-    public function includeComments(Post $post): Collection
-    {
-        $comments = $post->comments;
-
-        return $this->collection($comments, new CommentTransformer($this->request), 'comments');
-    }
-
-    public function includeApprovedComments(Post $post): Collection
-    {
-        $comments = $post->approvedComments;
-
-        return $this->collection($comments, new CommentTransformer($this->request), 'approvedComments');
-    }
-
     public function addViews(Post $post)
     {
         return $post->views;
+    }
+
+    /**
+     * Get related posts based on categories and tags.
+     *
+     * @return Collection
+     *
+     * @author Behnam Moradi
+     */
+    public function addRelatedPosts(Post $post)
+    {
+        $repository = app(PostRepository::class);
+        $limit      = config('cms.related-posts-limit', 5);
+
+        return $repository->getRelatedPosts($post, $limit);
     }
 }
