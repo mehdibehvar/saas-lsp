@@ -40,7 +40,8 @@ return new class extends Migration {
     public function down(): void
     {
         Schema::table('core_terms', static function (Blueprint $table): void {
-            $table->dropIndex('core_terms_type_slug_module_unique');
+            $table->dropIndex('core_terms_type_slug_module_deleted_at_unix_unique');
+            $table->dropColumn('deleted_at_unix');
         });
 
         Schema::table('core_terms', static function (Blueprint $table): void {
