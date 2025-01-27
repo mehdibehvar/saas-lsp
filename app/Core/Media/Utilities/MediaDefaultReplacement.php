@@ -27,7 +27,8 @@ class MediaDefaultReplacement
             name: $fileDetails['name'],
             metaData: $fileDetails['meta_data'],
             mediumThumbnail: $fileDetails['medium_thumbnail'],
-            smallThumbnail: $fileDetails['small_thumbnail']
+            smallThumbnail: $fileDetails['small_thumbnail'],
+            dimension: $fileDetails['dimension'],
         );
     }
 
@@ -54,6 +55,7 @@ class MediaDefaultReplacement
                     'original_height' => (int) $imageSize[1] ?? 0,
                     'duration' => 0,
                 ],
+                'dimension' => resolve(DimensionUtility::class)->calculate((int) $imageSize[0],(int) $imageSize[1]),
                 'small_thumbnail' => self::getConversion($filePath, 'small'),
                 'medium_thumbnail' => self::getConversion($filePath, 'medium'),
             ];
@@ -84,4 +86,6 @@ class MediaDefaultReplacement
 
         return $filePath;
     }
+
+
 }

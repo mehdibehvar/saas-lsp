@@ -21,7 +21,8 @@ class MediaValueObjectResponseDTO
         private readonly array   $user = [],
         private readonly array   $metaData = [],
         private readonly array   $mediumThumbnail = [],
-        private readonly array   $smallThumbnail = []
+        private readonly array   $smallThumbnail = [],
+        private readonly array   $dimension = [],
     )
     {
 
@@ -102,6 +103,11 @@ class MediaValueObjectResponseDTO
         return $this->smallThumbnail;
     }
 
+    public function getDimension(): array
+    {
+        return $this->dimension;
+    }
+
     public function getHumanReadableSize(): string
     {
         return $this->humanReadableSize;
@@ -115,7 +121,7 @@ class MediaValueObjectResponseDTO
     public function toArray(): array
     {
         $array = [
-            'id' => $this->getId(),
+            'id'              => $this->getId(),
             'collection_name' => $this->getCollectionName(),
             'url'             => $this->getUrl(),
             'mime_type'       => $this->getMimeType(),
@@ -126,8 +132,9 @@ class MediaValueObjectResponseDTO
             'stream_id'       => $this->getStreamId(),
             'stream_service'  => $this->getStreamService(),
             'status'          => $this->getStatus(),
-            'name'   => $this->getName(),
+            'name'            => $this->getName(),
             'meta_data'       => $this->getMetaData(),
+            'dimension'       => $this->getDimension(),
         ];
 
         if (!empty($this->getMediumThumbnail())) {

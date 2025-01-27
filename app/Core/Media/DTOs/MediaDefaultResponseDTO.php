@@ -13,7 +13,8 @@ class MediaDefaultResponseDTO
         private readonly string $name,
         private readonly array  $metaData = [],
         private readonly array  $mediumThumbnail = [],
-        private readonly array  $smallThumbnail = []
+        private readonly array  $smallThumbnail = [],
+        private readonly array  $dimension = [],
     )
     {
     }
@@ -61,5 +62,10 @@ class MediaDefaultResponseDTO
     public function getExtension(): string
     {
         return $this->extension;
+    }
+
+    public function getDimension(): array
+    {
+        return $this->dimension;
     }
 }

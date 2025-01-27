@@ -32,7 +32,8 @@ class MediaObjectGenerator
             user: self::getUser($media),
             metaData: self::getMetaData($media),
             mediumThumbnail: self::getMediumThumbnail($media),
-            smallThumbnail: self::getSmallThumbnail($media)
+            smallThumbnail: self::getSmallThumbnail($media),
+            dimension: self::getDimension($media),
         );
     }
 
@@ -80,7 +81,8 @@ class MediaObjectGenerator
             user: [],
             metaData: $defaultMedia->getMetaData(),
             mediumThumbnail: $defaultMedia->getMediumThumbnail(),
-            smallThumbnail: $defaultMedia->getSmallThumbnail()
+            smallThumbnail: $defaultMedia->getSmallThumbnail(),
+            dimension: $defaultMedia->getDimension(),
         );
     }
 
@@ -103,6 +105,14 @@ class MediaObjectGenerator
             'original_height' => (int) $media->custom_properties['height'] ?? 0,
             'duration'        => (int) $media->custom_properties['duration'] ?? 0,
         ];
+    }
+
+    private static function getDimension($media): array
+    {
+        $width  = (int) $media->custom_properties['width'] ?? 0;
+        $height  = (int) $media->custom_properties['height'] ?? 0;
+
+        return resolve(DimensionUtility::class)->calculate($width, $height);
     }
 
     private static function getMediumThumbnail($media): array
