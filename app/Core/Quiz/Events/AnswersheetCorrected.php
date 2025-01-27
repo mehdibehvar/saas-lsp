@@ -43,17 +43,20 @@ class AnswersheetCorrected extends BaseBusinessEvent
 
     public static function customVariables(): array
     {
-        return [
-            '#answersheet.score#' => static function (self $event) {
-                return $event->answersheet->point;
-            },
-            '#answersheet.status#' => static function (self $event) {
-                return $event->answersheet->status->toPersian();
-            },
-            '#course.title#' => static function (self $event) {
-                return $event->answersheet->quiz->productItem->title;
-            },
-        ];
+        return array_merge(
+            parent::customVariables(),
+            [
+                '#answersheet.score#' => static function (self $event) {
+                    return $event->answersheet->point;
+                },
+                '#answersheet.status#' => static function (self $event) {
+                    return $event->answersheet->status->toPersian();
+                },
+                '#course.title#' => static function (self $event) {
+                    return $event->answersheet->quiz->productItem->title;
+                },
+            ]
+        );
     }
 
     public static function targetUsers(): TargetUsers

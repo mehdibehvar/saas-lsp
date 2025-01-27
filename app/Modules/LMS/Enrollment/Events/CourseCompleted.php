@@ -45,10 +45,13 @@ class CourseCompleted extends BaseBusinessEvent
 
     public static function customVariables(): array
     {
-        return [
-            '#course.title#' => static function (self $event) {
-                return $event->enrollment->entity->title;
-            },
-        ];
+        return array_merge(
+            parent::customVariables(),
+            [
+                '#course.title#' => static function (self $event) {
+                    return $event->enrollment->entity->title;
+                },
+            ]
+        );
     }
 }

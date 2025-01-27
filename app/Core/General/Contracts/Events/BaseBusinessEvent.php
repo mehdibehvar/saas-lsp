@@ -46,7 +46,11 @@ abstract class BaseBusinessEvent implements BusinessEvent
 
     public static function customVariables(): array
     {
-        return [];
+        return [
+            '#site_title#' => function (self $event) {
+                return setting('site_title');
+            },
+        ];
     }
 
     public static function actorVariables(): array

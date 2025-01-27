@@ -62,11 +62,14 @@ final class ReplyLiked extends BaseBusinessEvent
 
     public static function customVariables(): array
     {
-        return [
-            '#reply.topic.title#' => function (self $event) {
-                return $event->reply->topic->title;
-            },
-        ];
+        return array_merge(
+            parent::customVariables(),
+            [
+                '#reply.topic.title#' => function (self $event) {
+                    return $event->reply->topic->title;
+                },
+            ]
+        );
     }
 
     public static function targetUsers(): TargetUsers
@@ -81,6 +84,6 @@ final class ReplyLiked extends BaseBusinessEvent
                     },
                 )
             )
-            ;
+        ;
     }
 }

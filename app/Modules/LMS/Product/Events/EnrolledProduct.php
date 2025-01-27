@@ -69,10 +69,13 @@ class EnrolledProduct extends BaseBusinessEvent
 
     public static function customVariables(): array
     {
-        return [
-            '#product.title#' => static function (self $event) {
-                return $event->product->title;
-            },
-        ];
+        return array_merge(
+            parent::customVariables(),
+            [
+                '#product.title#' => static function (self $event) {
+                    return $event->product->title;
+                },
+            ]
+        );
     }
 }
