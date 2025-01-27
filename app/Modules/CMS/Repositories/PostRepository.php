@@ -18,7 +18,9 @@ declare(strict_types = 1);
 namespace App\Modules\CMS\Repositories;
 
 use App\Modules\CMS\Entities\Post;
+use App\Modules\CMS\Enums\PostStatus;
 use App\Repositories\BaseRepository;
+use Illuminate\Database\Eloquent\Collection;
 
 /**
  * Repository class for handling Post entity operations.
@@ -68,6 +70,44 @@ class PostRepository extends BaseRepository
     public function model()
     {
         return Post::class;
+    }
+
+    /**
+     * Get related posts based on categories and tags.
+     *
+     * @return Collection
+     *
+     * @author Behnam Moradi
+     */
+    public function getRelatedPosts(Post $post)
+    {
+        // Get IDs first for better performance
+        $categoryIds = $post->categories()->pluck('core_terms.id')->toArray();
+        $tagIds      = $post->tags()->pluck('core_terms.id')->toArray();
+        $limit = (int) setting('cms_related_posts_count', 5);
+
+        if (empty($categoryIds) && empty($tagIds)) {
+            return collect();
+        }
+
+        return $this->model
+            // ->select('cms_posts.id', 'cms_posts.title', 'cms_posts.slug', 'cms_posts.thumbnail', 'cms_posts.created_at', 'cms_posts.meta')
+            ->where('cms_posts.id', '!=', $post->id)
+            ->where('status', PostStatus::Published)
+            ->when($categoryIds, static function ($query) use ($categoryIds): void {
+                $query->whereHas('categories', static function ($q) use ($categoryIds): void {
+                    $q->whereIn('core_terms.id', $categoryIds);
+                });
+            })
+            ->when($tagIds, static function ($query) use ($tagIds): void {
+                $query->orWhereHas('tags', static function ($q) use ($tagIds): void {
+                    $q->whereIn('core_terms.id', $tagIds);
+                });
+            })
+            ->latest()
+            ->limit($limit)
+            ->get()
+        ;
     }
 
     /**

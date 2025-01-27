@@ -1,70 +1,58 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\CMS\Http\Transformers\V3\Admin;
 
+use App\Core\Comment\Http\Transformers\V3\Admin\CommentTransformer;
 use App\Core\Media\Http\Transformers\V3\Admin\MediaTransformer;
+use App\Core\Term\Http\Transformers\V3\Admin\TermTransformer;
+use App\Core\User\Http\Transformers\V3\Admin\UserTransformer;
+use App\Modules\CMS\Entities\Post;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
-use App\Modules\CMS\Entities\Post;
-use App\Core\Term\Http\Transformers\V3\Admin\TermTransformer;
-use App\Core\Comment\Http\Transformers\V3\Admin\CommentTransformer;
-use App\Core\User\Http\Transformers\V3\Admin\UserTransformer;
 
 class PostTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
-		'terms',
-		'categories',
-		'tags',
-		'mainCategories',
-		'mainCategory',
-		'comments',
-		'approvedComments',
-		'user',
+        'terms',
+        'categories',
+        'tags',
+        'mainCategories',
+        'mainCategory',
+        'comments',
+        'approvedComments',
+        'author',
+        'creator',
         'media',
-		'reactions',
-	];
+        'reactions',
+    ];
 
     /** You can un-comment fields that want never present:
-     protected array $hiddenFieldsInTransformMany = [
-		'id',
-		'slug',
-		'type',
-		'creator_id',
-		'author_id',
-		'title',
-		'status',
-		'created_at',
-		'updated_at',
-	];*/
+     * 'updated_at',
+     * ];*/
 
     /** You can un-comment fields that want never present:
-    protected array $hiddenFieldsInTransformOne = [
-		'id',
-		'slug',
-		'type',
-		'creator_id',
-		'author_id',
-		'title',
-		'status',
-		'created_at',
-		'updated_at',
-	];*/
+     * 'updated_at',
+     * ];*/
 
     /** You can un-comment fields that want never present:
-    protected array $blackListFields = [
-		'id',
-		'slug',
-		'type',
-		'creator_id',
-		'author_id',
-		'title',
-		'status',
-		'created_at',
-		'updated_at',
-	];*/
-
+     * 'updated_at',
+     * ];*/
     public function includeTerms(Post $post): Collection
     {
         $terms = $post->terms;
@@ -114,11 +102,39 @@ class PostTransformer extends BaseTransformer
         return $this->collection($approvedComments, new CommentTransformer($this->request), 'approvedComments');
     }
 
+    /**
+     * @deprecated TODO: use author instead then remove this
+     * @see PostTransformer::includeAuthor()
+     */
     public function includeUser(Post $post): Item
     {
         $user = $post->user;
 
         return $this->item($user, new UserTransformer($this->request), 'user');
+    }
+
+    /**
+     * Include post author.
+     *
+     * @author Behnam Moradi
+     */
+    public function includeAuthor(Post $post): Item
+    {
+        $user = $post->author;
+
+        return $this->item($user, new UserTransformer($this->request), 'author');
+    }
+
+    /**
+     * Include post creator.
+     *
+     * @author Behnam Moradi
+     */
+    public function includeCreator(Post $post): Item
+    {
+        $user = $post->creator;
+
+        return $this->item($user, new UserTransformer($this->request), 'creator');
     }
 
     public function includeMedia(Post $post): Collection
@@ -128,11 +144,10 @@ class PostTransformer extends BaseTransformer
         return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
 
-//    public function includeReactions(Post $post): Collection
-//    {
-//        $reactions = $post->reactions;
-//
-//        return $this->collection($reactions, new ReactionTransformer($this->request), 'reactions');
-//    }
-
+    //    public function includeReactions(Post $post): Collection
+    //    {
+    //        $reactions = $post->reactions;
+    //
+    //        return $this->collection($reactions, new ReactionTransformer($this->request), 'reactions');
+    //    }
 }
