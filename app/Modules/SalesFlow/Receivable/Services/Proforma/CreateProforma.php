@@ -38,15 +38,18 @@ use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use App\Modules\SalesFlow\Payment\Gateways\Snap\SnapPay;
 use App\Modules\SalesFlow\Receivable\DTOs\ProformaDTO;
+use App\Modules\SalesFlow\Receivable\Events\ProformaCreated;
 use App\Modules\SalesFlow\Receivable\Exceptions\ProformaException;
 use App\Modules\SalesFlow\Receivable\Mappers\ProformaMapper;
 use App\Services\EntitiesMapService;
+use Illuminate\Contracts\Events\Dispatcher;
 use Illuminate\Support\Collection;
 
 class CreateProforma
 {
     public function __construct(
         private readonly CartService $cartService,
+        private readonly Dispatcher $dispatcher,
     ) {
     }
 
@@ -72,6 +75,9 @@ class CreateProforma
         $coupon = $this->createCoupon($proforma, $data->discountPercentage);
         $proforma->refresh();
         $payments = $this->registerPayments($data, $proforma);
+        $this->dispatcher->dispatch(
+            new ProformaCreated($proforma, $data->creator)
+        );
 
         return $proforma;
     }
@@ -126,7 +132,6 @@ class CreateProforma
         $payment->status = PaymentStatus::UNPAID;
         $payment->amount = $data->finalPrice;
         $payment->ip     = $data->userIp;
-        // TODO: redirect user to proforma page in client
         $payment->redirect_url   = client_url("payment/invoice/{$proforma->hash_id}");
         $payment->is_installment = $proforma->is_installment;
         $payment->due_date       = $data->expiresAt;
@@ -154,7 +159,6 @@ class CreateProforma
             $payment->status = PaymentStatus::UNPAID;
             $payment->amount = $installmentData['amount'];
             $payment->ip     = $data->userIp;
-            // TODO: redirect user to proforma page in client
             $payment->redirect_url   = client_url("payment/invoice/{$proforma->hash_id}");
             $payment->is_installment = $proforma->is_installment;
             $payment->due_date       = $installmentData['date'];
