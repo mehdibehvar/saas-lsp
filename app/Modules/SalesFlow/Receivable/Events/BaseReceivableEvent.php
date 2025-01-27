@@ -24,7 +24,7 @@ abstract class BaseReceivableEvent extends BaseBusinessEvent
 
                     return $entity?->hash_id;
                 },
-                '#invoice.checker_name#' => function (self $event) {
+                '#invoice.approver_name#' => function (self $event) {
                     $entity = $event->invoice ?? $event->proforma ?? null;
 
                     return $entity?->checker->full_name;
