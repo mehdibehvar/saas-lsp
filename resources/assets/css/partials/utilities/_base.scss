@@ -120,7 +120,7 @@
 .sticky-bottom {
   bottom: 0;
 }
-.inset-0{
+.inset-0 {
   inset: 0 !important;
 }
 .position-absolute {
@@ -131,6 +131,15 @@
 }
 .position-sticky {
   position: sticky !important;
+}
+.position-inherit {
+  position: inherit !important;
+}
+.position-fixed {
+  position: fixed !important;
+}
+.position-static {
+  position: static !important;
 }
 .start-0 {
   left: 0 !important;
@@ -193,6 +202,9 @@ $i: 100;
 .hover-action {
   .ha-show {
     opacity: 0 !important;
+    &.d-none-to-flex {
+      display: none !important;
+    }
   }
 }
 
@@ -258,6 +270,9 @@ $i: 100;
   }
 }
 
+.gap-base {
+  gap: var(--base-gutter) !important;
+}
 .gap-0 {
   gap: 0 !important;
 }
@@ -307,9 +322,9 @@ $class_name: 0;
 }
 
 @for $i from 8 through 42 {
-    .lh-#{$i} {
-        line-height: #{$i}px !important;
-    }
+  .lh-#{$i} {
+    line-height: #{$i}px !important;
+  }
 }
 
 .overflow-x-scroll {
@@ -381,6 +396,9 @@ $class_name: 0;
     &:hover {
       .ha-show {
         opacity: 1 !important;
+        &.d-none-to-flex {
+          display: flex !important;
+        }
       }
       .ha-d-none {
         display: none !important;
