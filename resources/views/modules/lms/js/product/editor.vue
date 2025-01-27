@@ -113,11 +113,11 @@
                   <span class="title lg">{{ wrapperItem.title }}</span>
                   <a
                     @click="edit('chapter', wrapperItem, wrapperIndex)"
-                    class="row-icon btn-circle sm si-edit-3 si-edit-3 me-auto"
+                    class="row-icon btn-circle sm si-edit-3 me-auto"
                   ></a>
                   <a
                     @click="remove('chapter', wrapperItem, wrapperIndex)"
-                    class="row-icon btn-circle sm si-edit-3 si-trash-2"
+                    class="row-icon btn-circle sm si-trash-2"
                   ></a>
                 </div>
                 <div
