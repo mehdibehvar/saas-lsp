@@ -1,4 +1,10 @@
 @mixin utility-max-mixin($media) {
+  .flex-1#{$media} {
+    flex: 1 !important;
+  }
+  .flex-inherit#{$media} {
+    flex: inherit !important;
+  }
   .h-100#{$media} {
     height: 100% !important;
   }
@@ -34,5 +40,23 @@
   }
   .flex-none#{$media} {
     flex: none !important;
+  }
+  .position-absolute#{$media} {
+    position: absolute !important;
+  }
+  .position-relative#{$media} {
+    position: relative !important;
+  }
+  .position-sticky #{$media}{
+    position: sticky !important;
+  }
+  .position-inherit #{$media}{
+    position: inherit !important;
+  }
+  .position-fixed #{$media}{
+    position: fixed !important;
+  }
+  .position-static #{$media}{
+    position: static !important;
   }
 }
