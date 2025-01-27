@@ -29,9 +29,11 @@ class PostTransformer extends BaseTransformer
 {
     protected array $additionalFields = [
         'views',
-        'related_posts',
+        'related_posts'
     ];
-
+    protected array $defaultIncludes = [
+        'author',
+    ];
     protected array $availableIncludes = [
         'user',
         'mainCategory',
@@ -106,8 +108,7 @@ class PostTransformer extends BaseTransformer
     public function addRelatedPosts(Post $post)
     {
         $repository = app(PostRepository::class);
-        $limit      = config('cms.related-posts-limit', 5);
 
-        return $repository->getRelatedPosts($post, $limit);
+        return $repository->getRelatedPosts($post);
     }
 }
