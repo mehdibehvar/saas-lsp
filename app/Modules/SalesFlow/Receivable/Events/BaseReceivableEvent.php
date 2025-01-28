@@ -27,12 +27,12 @@ abstract class BaseReceivableEvent extends BaseBusinessEvent
                 '#invoice.approver_name#' => function (self $event) {
                     $entity = $event->invoice ?? $event->proforma ?? null;
 
-                    return $entity?->checker->full_name;
+                    return $entity?->checker->full_name ?? null;
                 },
                 '#invoice.creator_name#' => function (self $event) {
                     $entity = $event->invoice ?? $event->proforma ?? null;
 
-                    return $entity?->creator->full_name;
+                    return $entity?->creator->full_name  ?? null;
                 },
             ]
         );

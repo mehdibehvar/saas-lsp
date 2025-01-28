@@ -76,7 +76,7 @@ class CreateProforma
         $proforma->refresh();
         $payments = $this->registerPayments($data, $proforma);
         $this->dispatcher->dispatch(
-            new ProformaCreated($proforma, $data->creator)
+            new ProformaCreated($proforma, $proforma->user)
         );
 
         return $proforma;

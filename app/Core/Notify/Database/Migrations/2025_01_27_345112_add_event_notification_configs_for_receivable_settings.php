@@ -91,7 +91,7 @@ return new class() extends Migration {
                         NotificationChannel::SMS->value,
                         "پیش فاکتور شما به شماره #invoice.number# تایید مالی را دریافت کرد و از لینک زیر قابل پرداخت است
 #invoice.link#
-#site_title#",
+#brand_name#",
                         'پیش فاکتور با شماره #invoice.number# تایید شد',
                     ),
                 ]
@@ -132,7 +132,7 @@ return new class() extends Migration {
                         NotificationChannel::SMS->value,
                         'پرداخت شما با موفقیت برای فاکتور شماره #invoice.number# انجام شد
 #invoice.link#
-#site_title#',
+#brand_name#',
                         'پرداخت فاکتور نقدی',
                     ),
                 ]

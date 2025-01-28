@@ -35,6 +35,7 @@ use App\Modules\SalesFlow\Payment\Events\PaymentFailed;
 use App\Modules\SalesFlow\Payment\Events\PaymentPaid;
 use App\Modules\SalesFlow\Payment\Listeners\StoreGatewayResponses;
 use App\Modules\SalesFlow\Payment\Observers\PaymentObserver;
+use App\Modules\SalesFlow\Receivable\Listeners\InvoiceEventDispatcher;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider;
 
 class SalesFlowEventsServiceProvider extends EventServiceProvider
@@ -44,7 +45,7 @@ class SalesFlowEventsServiceProvider extends EventServiceProvider
         CartItemDeleted::class         => [UpdateCart::class],
         CouponApplied::class           => [UpdateCart::class],
         CouponUnapplied::class         => [UpdateCart::class],
-        PaymentPaid::class             => [UpdateCartToPaid::class],
+        PaymentPaid::class             => [UpdateCartToPaid::class, InvoiceEventDispatcher::class],
         PaymentFailed::class           => [UpdateCartToDraft::class, IncrementCartTryPayCount::class],
         CartPaid::class                => [
             UpdateCouponAvailableCount::class,

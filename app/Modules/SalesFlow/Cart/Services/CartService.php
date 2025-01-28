@@ -71,7 +71,7 @@ class CartService
             'checked_by' => $checker->id,
             'checked_at' => now()
         ]);
-        event(new ProformaApproved($cart, $checker));
+        event(new ProformaApproved($cart, $cart->user));
 
         return $cart;
     }

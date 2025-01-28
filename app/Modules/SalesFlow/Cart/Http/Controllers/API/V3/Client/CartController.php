@@ -25,6 +25,7 @@ use App\Modules\SalesFlow\Cart\Repositories\CartRepository;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 class CartController extends BaseClientAPIController
 {
@@ -40,14 +41,25 @@ class CartController extends BaseClientAPIController
         return parent::index(request: $request);
     }
 
-    /* // in base controller we have keyValList method
-       // If you want to overwrite keyValList method un-comment it:
-    public function keyValList(string $field, Request $request): JsonResponse
+    public function show(int|string $identifier, Request $request, ?string $field = 'id'): JsonResponse
     {
-       // You can get response and work on it by un-comment:
-       // $response = parent::keyValList($field, $request);
+        try {
+            $unHashed = $this->repository->decodeHashId($field, $identifier);
+            if ($identifier === $unHashed) {
+                return $this->response->notFound();
+            }
+        } catch (\Throwable $exception) {
+            Log::error($exception->getMessage(), compact('exception'));
+
+            return $this->response->notFound();
+        }
+
+        return parent::show(
+            identifier: $identifier,
+            request: $request,
+            field: $field
+        );
     }
-    */
 
     public function store(CartStoreRequest $request): JsonResponse
     {

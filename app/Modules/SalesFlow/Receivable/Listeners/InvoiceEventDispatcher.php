@@ -29,7 +29,7 @@ class InvoiceEventDispatcher
                 new CashInvoicePaid(
                     invoice: $cart,
                     payment: $event->payment,
-                    user   : $event->user,
+                    user   : $cart->user,
                 )
             );
 
@@ -40,7 +40,7 @@ class InvoiceEventDispatcher
             new InvoiceInstallmentPaid(
                 invoice: $cart,
                 payment: $event->payment,
-                user   : $event->user,
+                user   : $cart->user,
             )
         );
 
@@ -48,7 +48,7 @@ class InvoiceEventDispatcher
             $this->dispatcher->dispatch(
                 new InvoiceInstallmentsTotallyPaid(
                     invoice: $cart,
-                    user: $event->user,
+                    user: $cart->user,
                 )
             );
         }

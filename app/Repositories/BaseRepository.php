@@ -116,10 +116,7 @@ abstract class BaseRepository extends BaseRepo
         }
 
         try {
-            if ('id' === $column && \is_string($value)) {
-                $service = new Hashids(config('hashid.global.salt'), 5);
-                $value   = $service->decode($value)[0];
-            }
+            $value = $this->decodeHashId($column, $value);
         } catch (\Throwable $exception) {
             Log::error($exception->getMessage(), compact('exception'));
         }
@@ -280,6 +277,21 @@ abstract class BaseRepository extends BaseRepo
         $this->resetModel();
 
         return $this->parserResult($model);
+    }
+
+    public function decodeHashId(string $column, mixed $value): mixed
+    {
+        if ('id' !== $column) {
+            return $value;
+        }
+
+        $service = new Hashids(config('hashid.global.salt'), 5);
+        $decoded = $service->decode($value);
+        if (! empty($decoded)) {
+            $value = $decoded[0];
+        }
+
+        return $value;
     }
 
     public function checkExistUniqueField(string $database, string $table, string $column): bool

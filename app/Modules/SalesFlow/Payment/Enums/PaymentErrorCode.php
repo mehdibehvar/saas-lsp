@@ -27,6 +27,7 @@ enum PaymentErrorCode: int
     case DELETED_CART        = 5;
     case EXPIRED_CART        = 6;
     case SNAPPAY_INSTALLMENT = 7;
+    case DISAPPROVED_CART    = 8;
 
     public function toPersian()
     {
@@ -39,6 +40,7 @@ enum PaymentErrorCode: int
             self::DELETED_CART        => 'سبد پرداخت شما حذف شده است، لطفا دوباره سبد خرید خود را تشکیل دهید.',
             self::EXPIRED_CART        => 'سبد پرداخت شما منقضی شده است، لطفا دوباره سبد خرید خود را تشکیل دهید.',
             self::SNAPPAY_INSTALLMENT => 'پرداخت شما با درگاه اسنپ پی به صورت قسطی انجام شده است، لطفا برای اطلاعات بیشتر به صفحه پرداخت خود مراجعه کنید.',
+            self::DISAPPROVED_CART    => 'پیش فاکتور پرداخت شما هنوز تایید نشده است، بعد از تایید به شما اطلاع خواهیم داد.',
         };
     }
 }

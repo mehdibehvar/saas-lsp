@@ -63,6 +63,7 @@ use Illuminate\Support\Carbon;
  *
  * Relations
  * @property User                  $user
+ * @property User                  $checker
  * @property User                  $creator
  * @property Coupon                $coupon
  * @property CartItem[]|Collection $items
@@ -104,6 +105,11 @@ class Cart extends BaseModel
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'creator_id');
+    }
+
+    public function checker(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'checked_by');
     }
 
     public function coupon(): BelongsTo
