@@ -27,10 +27,13 @@ class CashInvoicePaid extends BaseReceivableEvent
 
     public static function customVariables(): array
     {
-        return [
-            'payment.transaction_id' => function (self $event) {
-                return $event->payment->transaction_id;
-            },
-        ];
+        return array_merge(
+            parent::customVariables(),
+            [
+                '#payment.transaction_id#' => function (self $event) {
+                    return $event->payment->transaction_id;
+                },
+            ]
+        );
     }
 }

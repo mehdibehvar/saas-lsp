@@ -131,6 +131,10 @@ class PayFlowUtils
     {
         $cart = $this->payment->cart;
 
+        if ($cart->status->isCanceled()) {
+            return true;
+        }
+
         return $cart->type->isProforma() && null === $cart->checked_at;
     }
 
