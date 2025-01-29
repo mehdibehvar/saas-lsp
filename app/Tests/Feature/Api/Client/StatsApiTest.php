@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Tests\Feature\Api\Client;
 
 use App\Exceptions\StatsException;
@@ -8,20 +23,23 @@ use App\ValueObjects\Stat;
 use Illuminate\Testing\TestResponse;
 use Tests\APITestBase;
 
-class StatsApiTest extends APITestBase
+/**
+ * @internal
+ *
+ * @coversNothing
+ */
+final class StatsApiTest extends APITestBase
 {
     use StatServiceTestTrait;
 
-    private function makeRequest(array $keys = []): TestResponse
-    {
-        return $this->json('GET', route('client.v3.stats'), ['keys' => $keys]);
-    }
-
-    public function test_stats_api_returns_successful_response()
+    public function testStatsApiReturnsSuccessfulResponse(): void
     {
         // Arrange
         $this->prepareStatService([
-            'ServiceOne' => ['key1' => 'value1', 'key2' => 'value2'],
+            'ServiceOne' => [
+                'key1' => 'value1',
+                'key2' => 'value2',
+            ],
         ]);
 
         // Act
@@ -32,23 +50,24 @@ class StatsApiTest extends APITestBase
             ->assertJson([
                 'status' => true,
                 'result' => [
-                    "key1" => [
+                    'key1' => [
                         'id'    => md5('key1'),
                         'title' => 'key1',
                         'value' => 'value1',
-                        'icon'  => Stat::DEFAULT_ICON
+                        'icon'  => Stat::DEFAULT_ICON,
                     ],
-                    "key2" => [
+                    'key2' => [
                         'id'    => md5('key2'),
                         'title' => 'key2',
                         'value' => 'value2',
-                        'icon'  => Stat::DEFAULT_ICON
-                    ]
+                        'icon'  => Stat::DEFAULT_ICON,
+                    ],
                 ],
-            ]);
+            ])
+        ;
     }
 
-    public function test_stats_api_returns_validation_error_when_keys_missing()
+    public function testStatsApiReturnsValidationErrorWhenKeysMissing(): void
     {
         // Act
         $response = $this->makeRequest();
@@ -56,20 +75,23 @@ class StatsApiTest extends APITestBase
         // Assert
         $response->assertStatus(422)
             ->assertJson([
-                'status' => false,
+                'status'  => false,
                 'message' => 'اطلاعات وارد شده نامعتبر است',
             ])
             ->assertJsonFragment([
-                'field' => 'keys',
+                'field'   => 'keys',
                 'message' => 'برای دریافت آمار و اطلاعات، ارسال کلیدها الزامی است.',
-            ]);
+            ])
+        ;
     }
 
-    public function test_stats_api_returns_empty_data_for_nonexistent_keys()
+    public function testStatsApiReturnsEmptyDataForNonexistentKeys(): void
     {
         // Arrange
         $this->prepareStatService([
-            'ServiceOne' => ['key_stats' => 'value1'],
+            'ServiceOne' => [
+                'key_stats' => 'value1',
+            ],
         ]);
 
         // Act
@@ -80,16 +102,24 @@ class StatsApiTest extends APITestBase
             ->assertJsonStructure([
                 'status',
                 'message',
-                'errors'
+                'errors',
             ])
             ->assertJson([
-                'status' => false,
+                'status'  => false,
                 'message' => str_replace(
                     ':keys',
                     'unavailable_key',
                     StatsException::KEYS_NOT_FOUND
                 ),
-                'errors' => []
-            ]);
+                'errors' => [],
+            ])
+        ;
+    }
+
+    private function makeRequest(array $keys = []): TestResponse
+    {
+        return $this->json('GET', route('client.v3.stats'), [
+            'keys' => $keys,
+        ]);
     }
 }
