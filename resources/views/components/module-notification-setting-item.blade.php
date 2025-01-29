@@ -46,9 +46,9 @@
         <div class="footer">
             <span class="ms-auto t-subtitle">متغیرهای قابل استفاده در متن:</span>
             @foreach($data->custom_variable_keys as $key)
-                <div data-jsc="copy" data-value="#{{$key}}#" data-tooltip="برای کپی کلیک کنید"
+                <div data-jsc="copy" data-value="{{$key}}" data-tooltip="برای کپی کلیک کنید"
                      class="badge-primary-light rounded sm ltr hoverable cursor-pointer copy-toast">
-                    #{{$key}}#
+                    {{$key}}
                 </div>
             @endforeach
         </div>

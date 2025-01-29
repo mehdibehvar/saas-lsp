@@ -49,6 +49,15 @@ abstract class BaseBusinessEvent implements BusinessEvent
         return [];
     }
 
+    public static function globalVariables(): array
+    {
+        return [
+            '#brand_name#' => function (self $event) {
+                return setting('brand_name_fa');
+            },
+        ];
+    }
+
     public static function actorVariables(): array
     {
         return [

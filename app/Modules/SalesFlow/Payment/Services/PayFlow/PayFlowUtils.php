@@ -122,9 +122,16 @@ class PayFlowUtils
 
     public function cartIsExpired(): bool
     {
+        $expiresAt = $this->payment->cart->expires_at;
+
+        return $expiresAt && $expiresAt->isPast();
+    }
+
+    public function cartIsDisapproved(): bool
+    {
         $cart = $this->payment->cart;
 
-        return $cart->expires_at && $cart->expires_at->isPast();
+        return $cart->type->isProforma() && null === $cart->checked_at;
     }
 
     public function checkSnappayGatewayForInstallment(): bool
@@ -140,6 +147,18 @@ class PayFlowUtils
             $redirectUrl,
             PaymentTransferObject::FAILED,
             'کاربر گرامی، پیش فاکتور مورد نظر منقضی شده است. در صورت لزوم برای صدور پیش‌فاکتور جدید با پشتیبانی تماس بگیرید',
+            $this->payment->source_device
+        );
+    }
+
+    public function handleDisapprovedCart(string $redirectUrl): PaymentTransferObject
+    {
+        $this->storeError(PaymentErrorCode::DISAPPROVED_CART);
+
+        return new PaymentTransferObject(
+            $redirectUrl,
+            PaymentTransferObject::FAILED,
+            'کاربر گرامی، پیش فاکتور مورد نظر هنوز تایید نشده است. در صورت لزوم برای پیگیری با پشتیبانی تماس بگیرید',
             $this->payment->source_device
         );
     }

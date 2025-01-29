@@ -11,6 +11,7 @@ use App\Modules\SalesFlow\Cart\Enums\CartType;
 use App\Modules\SalesFlow\Cart\Events\AddedItemToCart;
 use App\Modules\SalesFlow\Cart\Repositories\CartRepository;
 use App\Modules\SalesFlow\Cart\Utilities\CartItemPriceUtility;
+use App\Modules\SalesFlow\Receivable\Events\ProformaApproved;
 use App\Modules\SalesFlow\Receivable\Exceptions\ProformaException;
 use App\Modules\SalesFlow\Receivable\Mappers\ProformaMapper;
 use App\Modules\SalesFlow\Receivable\Services\Proforma\CreateProforma;
@@ -70,6 +71,7 @@ class CartService
             'checked_by' => $checker->id,
             'checked_at' => now()
         ]);
+        event(new ProformaApproved($cart, $cart->user));
 
         return $cart;
     }
