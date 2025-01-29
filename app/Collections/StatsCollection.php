@@ -17,17 +17,23 @@ declare(strict_types = 1);
 
 namespace App\Collections;
 
+use App\Contracts\BaseCustomCollection;
 use App\Exceptions\StatsException;
 use App\ValueObjects\Stat;
 use Illuminate\Contracts\Support\Arrayable;
-use Illuminate\Support\Collection;
 
-class StatsCollection extends Collection implements Arrayable
+class StatsCollection extends BaseCustomCollection implements Arrayable
 {
     private static ?StatsCollection $instance = null;
 
+    protected function setExpectedClass(): void
+    {
+        $this->expectedClass = Stat::class;
+    }
+
     private function __construct()
     {
+        parent::__construct();
     }
 
     private function __clone()
@@ -58,22 +64,19 @@ class StatsCollection extends Collection implements Arrayable
 
         return $result;
     }
-
     /**
-     * @param mixed $item
-     *
      * @throws StatsException
      */
-    public function add($item): void
+    public function add($value): static
     {
-        if (!$item instanceof Stat) {
-            throw StatsException::invalidStatType(\gettype($item));
-        }
+        $this->validateItem($value);
 
-        if ($this->has(key: $item->getKey())) {
-            throw StatsException::duplicateStatKey($item->getKey());
-        }
+        $exists = $this->first(function($item) use ($value) {
+            return $item->getKey() === $value->getKey();
+        });
 
-        $this->items[$item->getKey()] = $item;
+        if ($exists) throw StatsException::duplicateStatKey($value->getKey());
+
+        return parent::add($value);
     }
 }

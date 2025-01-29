@@ -31,7 +31,7 @@ trait StatServiceTestTrait
             ->andReturnUsing(function() use ($data) {
                 $statsCollection = StatsCollection::getInstance();
                 foreach ($data as $key => $value) {
-                    $statsCollection->add(item: new Stat($key, $value));
+                    $statsCollection->add(value: new Stat($key, $value));
                 }
                 return $statsCollection;
             });
