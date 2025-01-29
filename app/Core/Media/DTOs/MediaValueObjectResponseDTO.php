@@ -23,6 +23,8 @@ class MediaValueObjectResponseDTO
         private readonly string $collectionName,
         private readonly string $url,
         private readonly string $mimeType,
+        private readonly string $format,
+        private readonly string $type,
         private readonly string $extension,
         private readonly string $size,
         private readonly string $humanReadableSize,
@@ -131,6 +133,16 @@ class MediaValueObjectResponseDTO
         return $this->extension;
     }
 
+    public function getFormat(): string
+    {
+        return $this->format;
+    }
+
+    public function getType(): string
+    {
+        return $this->type;
+    }
+
     public function toArray(): array
     {
         $array = [
@@ -138,6 +150,8 @@ class MediaValueObjectResponseDTO
             'collection_name' => $this->getCollectionName(),
             'url'             => $this->getUrl(),
             'mime_type'       => $this->getMimeType(),
+            'type'            => $this->getType(),
+            'format'          => $this->getFormat(),
             'size'            => $this->getHumanReadableSize(),
             'title'           => $this->getTitle(),
             'key_name'        => $this->getKeyName(),

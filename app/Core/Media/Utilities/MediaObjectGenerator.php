@@ -29,10 +29,13 @@ class MediaObjectGenerator
 {
     public static function handleMedia(MediaEntityContract $media): MediaValueObjectResponseDTO
     {
+        list('type' => $type , 'format' => $format) = self::getTypeAndFormat($media->mime_type);
         return new MediaValueObjectResponseDTO(
             collectionName: $media->collection_name,
             url: $media->full_path_url,
             mimeType: $media->mime_type,
+            format: $format,
+            type: $type,
             extension: $media->extension,
             size: $media->size,
             humanReadableSize: $media->humanReadableSize,
@@ -77,11 +80,14 @@ class MediaObjectGenerator
         $entityDefaultMedia = $DTO->getModel()->getMediaDefaultReplacements();
         $defaultMediaKey    = $entityDefaultMedia[$DTO->getCollectionName()] ?? MediaDefaultsEnum::IMAGE1280x720->value;
         $defaultMedia       = MediaDefaultReplacement::handleDefaultMedia($defaultMediaKey);
+        list('type' => $type, 'format' => $format) = self::getTypeAndFormat($defaultMedia->getMimeType());
 
         return new MediaValueObjectResponseDTO(
             collectionName: $DTO->getCollectionName(),
             url: $defaultMedia->getUrl(),
             mimeType: $defaultMedia->getMimeType(),
+            format: $format,
+            type: $type,
             extension: $defaultMedia->getExtension(),
             size: $defaultMedia->getSize(),
             humanReadableSize: $defaultMedia->getHumanReadableSize(),
@@ -162,5 +168,15 @@ class MediaObjectGenerator
             'width'  => (int) $media->custom_properties['width']   ?? 0,
             'height' => (int) $media->custom_properties['height'] ?? 0,
         ];
+    }
+
+    private static function getTypeAndFormat($mime_type): array
+    {
+        if (empty($mime_type) || !str_contains($mime_type, '/')) {
+            return ['type' => '', 'format' =>''];
+        }
+
+        $parts = explode('/', $mime_type);
+        return ['type' => $parts[0], 'format' => $parts[1]];
     }
 }
