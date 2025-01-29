@@ -8,44 +8,84 @@ use App\Services\Stats\StatService;
 use App\ValueObjects\Stat;
 use Mockery;
 use ReflectionClass;
+use ReflectionException;
 
 trait StatServiceTestTrait
 {
-    private function prepareStatService(array $servicesData): StatService
+    /**
+     * @throws ReflectionException
+     */
+    protected function setUp(): void
     {
-        $this->resetStatServices();
+        parent::setUp();
+        $this->resetTestState();
+    }
+
+    protected function prepareStatService(array $servicesData): StatService
+    {
+        $this->resetTestState();
 
         $statService = new StatService();
-
-        foreach ($servicesData as $moduleName => $data) {
-            $service = $this->createTestService($data);
-            app()->instance($moduleName, $service);
-            StatService::addStatService($moduleName);
-        }
+        $this->registerStatServices($servicesData);
 
         return $statService;
     }
 
-    private function createTestService(array $data): StatsModuleInterface
+    /**
+     * Reset all singleton instances
+     * @throws ReflectionException
+     */
+    private function resetTestState(): void
+    {
+        $this->resetSingleton(StatService::class, 'statServices', []);
+        $this->resetSingleton(StatsCollection::class, 'instance', null);
+    }
+
+    private function registerStatServices(array $servicesData): void
+    {
+        foreach ($servicesData as $moduleName => $data) {
+            $this->registerSingleStatService($moduleName, $data);
+        }
+    }
+
+    private function registerSingleStatService(string $moduleName, array $data): void
+    {
+        $service = $this->createMockServiceWithData($data);
+        app()->instance($moduleName, $service);
+        StatService::addStatService($moduleName);
+    }
+
+    private function createMockServiceWithData(array $data): StatsModuleInterface
     {
         $mockService = Mockery::mock(StatsModuleInterface::class);
-
         $mockService->shouldReceive('getStats')
-            ->andReturnUsing(function() use ($data) {
-                $statsCollection = StatsCollection::getInstance();
-                foreach ($data as $key => $value) {
-                    $statsCollection->add(value: new Stat($key, $value));
-                }
-                return $statsCollection;
-            });
+            ->andReturnUsing(fn() => $this->createStatsCollectionWithData($data));
 
         return $mockService;
     }
 
-    private function resetStatServices(): void
+    private function createStatsCollectionWithData(array $data): StatsCollection
     {
-        $reflection = new ReflectionClass(StatService::class);
-        $property = $reflection->getProperty('statServices');
-        $property->setValue(null, []);
+        $statsCollection = StatsCollection::getInstance();
+        $this->populateStatsCollection($statsCollection, $data);
+
+        return $statsCollection;
+    }
+
+    private function populateStatsCollection(StatsCollection $collection, array $data): void
+    {
+        foreach ($data as $key => $value) {
+            $collection->add(new Stat($key, $value));
+        }
+    }
+
+    /**
+     * @throws ReflectionException
+     */
+    private function resetSingleton(string $class, string $property, mixed $defaultValue = null): void
+    {
+        $reflection = new ReflectionClass($class);
+        $property = $reflection->getProperty($property);
+        $property->setValue(null, $defaultValue);
     }
 }

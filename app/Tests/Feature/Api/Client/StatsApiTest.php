@@ -34,7 +34,7 @@ final class StatsApiTest extends APITestBase
 
     public function test_api_returns_successful_response_with_valid_stats(): void
     {
-        // Arrange
+        // arrange
         $this->prepareStatService([
             'ServiceOne' => [
                 'key1' => 'value1',
@@ -42,10 +42,12 @@ final class StatsApiTest extends APITestBase
             ],
         ]);
 
-        // Act
-        $response = $this->makeRequest(['key1', 'key2']);
+        // act
+        $data = ['keys' => ['key1', 'key2']];
+        $response = $this->actingAsGuess()
+            ->getJson($this->getRoute($data));
 
-        // Assert
+        // assert
         $response->assertStatus(200)
             ->assertJson([
                 'status' => true,
@@ -69,10 +71,11 @@ final class StatsApiTest extends APITestBase
 
     public function test_api_returns_validation_error_when_keys_missing(): void
     {
-        // Act
-        $response = $this->makeRequest();
+        // act
+        $response = $this->actingAsGuess()
+            ->getJson($this->getRoute());
 
-        // Assert
+        // assert
         $response->assertStatus(422)
             ->assertJson([
                 'status'  => false,
@@ -87,18 +90,21 @@ final class StatsApiTest extends APITestBase
 
     public function test_api_returns_error_for_nonexistent_keys(): void
     {
-        // Arrange
+        // arrange
         $this->prepareStatService([
             'ServiceOne' => [
                 'key_stats' => 'value1',
             ],
         ]);
 
-        // Act
-        $response = $this->makeRequest(['unavailable_key']);
+        // act
+        $data = ['keys' => ['unavailable_key']];
 
-        // Assert
-        $response->assertStatus(422)
+        $response = $this->actingAsGuess()
+            ->getJson($this->getRoute($data));
+
+        // assert
+        $response->assertStatus(404)
             ->assertJsonStructure([
                 'status',
                 'message',
@@ -116,10 +122,8 @@ final class StatsApiTest extends APITestBase
         ;
     }
 
-    private function makeRequest(array $keys = []): TestResponse
+    private function getRoute($data = null): string
     {
-        return $this->json('GET', route('client.v3.stats'), [
-            'keys' => $keys,
-        ]);
+        return route('client.v3.stats',$data);
     }
 }

@@ -21,6 +21,7 @@ use App\Exceptions\StatsException;
 use App\Services\Stats\StatService;
 use App\Tests\Traits\StatServiceTestTrait;
 use App\ValueObjects\Stat;
+use Mockery;
 use Tests\TestCase;
 
 /**
@@ -34,7 +35,7 @@ final class StatServiceTest extends TestCase
 
     protected function tearDown(): void
     {
-        \Mockery::close();
+        Mockery::close();
     }
 
     public function test_get_stats_returns_valid_data_from_custom_service(): void
@@ -79,7 +80,7 @@ final class StatServiceTest extends TestCase
             }
         };
 
-        $this->resetStatServices();
+        $this->resetTestState();
         app()->instance('InvalidService', $invalidService);
         StatService::addStatService('InvalidService');
 

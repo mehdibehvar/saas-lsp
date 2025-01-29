@@ -49,6 +49,6 @@ class StatsException extends TechnicalException
 
     protected function statusCode(): HttpStatusCodeEnum
     {
-        return HttpStatusCodeEnum::HTTP_UNPROCESSABLE_ENTITY;
+        return HttpStatusCodeEnum::HTTP_NOT_FOUND;
     }
 }
