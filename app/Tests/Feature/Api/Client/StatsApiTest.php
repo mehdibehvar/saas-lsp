@@ -2,7 +2,9 @@
 
 namespace App\Tests\Feature\Api\Client;
 
+use App\Exceptions\StatsException;
 use App\Tests\Traits\StatServiceTestTrait;
+use App\ValueObjects\Stat;
 use Illuminate\Testing\TestResponse;
 use Tests\APITestBase;
 
@@ -30,8 +32,18 @@ class StatsApiTest extends APITestBase
             ->assertJson([
                 'status' => true,
                 'result' => [
-                    'key1' => 'value1',
-                    'key2' => 'value2',
+                    "key1" => [
+                        'id'    => md5('key1'),
+                        'title' => 'key1',
+                        'value' => 'value1',
+                        'icon'  => Stat::DEFAULT_ICON
+                    ],
+                    "key2" => [
+                        'id'    => md5('key2'),
+                        'title' => 'key2',
+                        'value' => 'value2',
+                        'icon'  => Stat::DEFAULT_ICON
+                    ]
                 ],
             ]);
     }
@@ -64,10 +76,20 @@ class StatsApiTest extends APITestBase
         $response = $this->makeRequest(['unavailable_key']);
 
         // Assert
-        $response->assertStatus(422)
+        $response->assertStatus(428)
+            ->assertJsonStructure([
+                'status',
+                'message',
+                'errors'
+            ])
             ->assertJson([
                 'status' => false,
-                'message' => 'No stats available for the provided keys.',
+                'message' => str_replace(
+                    ':keys',
+                    'unavailable_key',
+                    StatsException::KEYS_NOT_FOUND
+                ),
+                'errors' => []
             ]);
     }
 }

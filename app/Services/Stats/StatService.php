@@ -3,27 +3,27 @@
 namespace App\Services\Stats;
 
 use App\Contracts\StatsModuleInterface;
+use App\Exceptions\StatsException;
 use Illuminate\Support\Collection;
-use Illuminate\Validation\ValidationException;
-use TypeError;
 
 class StatService
 {
+    /**
+     * @throws StatsException
+     */
     public function getStats(array $keys): array
     {
         $modules = $this->loadModules();
 
         $stats = $this->getStatsData($modules);
 
-        $filteredStats = array_filter(
+        $this->validateRequestedKeys($keys, $stats);
+
+        return array_filter(
             $stats,
             fn($key) => in_array($key, $keys, true),
             ARRAY_FILTER_USE_KEY
         );
-
-        return empty($filteredStats)
-            ? throw ValidationException::withMessages(['keys' => 'No stats available for the provided keys.'])
-            : $filteredStats;
     }
 
     private function loadModules(): Collection
@@ -34,7 +34,7 @@ class StatService
                 $module = app($moduleClass);
 
                 if (!$module instanceof StatsModuleInterface) {
-                    throw new TypeError("The module {$moduleClass} must implement StatsModuleInterface.");
+                    throw StatsException::invalidModule($moduleClass);
                 }
 
                 return $module;
@@ -52,4 +52,15 @@ class StatService
         return $allStats;
     }
 
+    /**
+     * @throws StatsException
+     */
+    private function validateRequestedKeys(array $requestedKeys, array $availableStats): void
+    {
+        $missingKeys = array_diff($requestedKeys, array_keys($availableStats));
+
+        if (!empty($missingKeys)) {
+            throw StatsException::keysNotFound($missingKeys);
+        }
+    }
 }

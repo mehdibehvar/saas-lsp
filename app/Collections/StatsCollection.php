@@ -2,11 +2,10 @@
 
 namespace App\Collections;
 
+use App\Exceptions\StatsException;
 use App\ValueObjects\Stat;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Support\Collection;
-use InvalidArgumentException;
-use RuntimeException;
 
 class StatsCollection extends Collection implements Arrayable
 {
@@ -28,21 +27,25 @@ class StatsCollection extends Collection implements Arrayable
         $result = [];
 
         foreach ($this->all() as $stat) {
-            $result[$stat->getKey()] = $stat->getValue();
+            $result[$stat->getKey()] = [
+                'id'    => $stat->getId(),
+                'title' => $stat->getKey(),
+                'value' => $stat->getValue(),
+                'icon'  => $stat->getIcon()
+            ];
         }
 
         return $result;
     }
 
+    /**
+     * @throws StatsException
+     */
     public function add($item): void
     {
-        if (!$item instanceof Stat) {
-            throw new InvalidArgumentException("The item must be an instance of Stat.");
-        }
+        if (!$item instanceof Stat) throw StatsException::invalidStatType(gettype($item));
 
-        if ($this->has($item->getKey())) {
-            throw new RuntimeException("Duplicate keys found in stats: {$item->getKey()}");
-        }
+        if ($this->has(key: $item->getKey())) throw StatsException::duplicateStatKey($item->getKey());
 
         $this->items[$item->getKey()] = $item;
     }
