@@ -98,7 +98,7 @@ final class StatsApiTest extends APITestBase
         $response = $this->makeRequest(['unavailable_key']);
 
         // Assert
-        $response->assertStatus(428)
+        $response->assertStatus(422)
             ->assertJsonStructure([
                 'status',
                 'message',

@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Exceptions;
 
-class StatsException extends BusinessException
+class StatsException extends TechnicalException
 {
     public const KEYS_NOT_FOUND = 'Stats not found for requested keys: :keys';
 
@@ -45,5 +45,10 @@ class StatsException extends BusinessException
     public static function invalidStatType(string $type): self
     {
         return new self(str_replace(':type', $type, self::INVALID_STAT_TYPE));
+    }
+
+    protected function statusCode(): HttpStatusCodeEnum
+    {
+        return HttpStatusCodeEnum::HTTP_UNPROCESSABLE_ENTITY;
     }
 }
