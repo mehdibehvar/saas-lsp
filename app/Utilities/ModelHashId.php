@@ -4,14 +4,17 @@ namespace App\Utilities;
 
 use Hashids\Hashids;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 
 class ModelHashId
 {
+    private const MIN_HASH_LENGTH = 4;
+
     public static function encode(int|string $key): string
     {
-        $service = new Hashids(config('hashid.global.salt'), 5);
+        $service = new Hashids(config('hashid.global.salt'), self::MIN_HASH_LENGTH);
 
-        return $service->encode($key);
+        return 'h' . $service->encode($key);
     }
 
     public static function decode(null|string $value): int|string|null
@@ -20,8 +23,17 @@ class ModelHashId
             return null;
         }
 
+        if (is_numeric($value)) {
+            return $value;
+        }
+
+        if (! Str::start($value, 'h')) {
+            return $value;
+        }
+
         try {
-            $service = new Hashids(config('hashid.global.salt'), 5);
+            $value = ltrim($value, 'h');
+            $service = new Hashids(config('hashid.global.salt'), self::MIN_HASH_LENGTH);
             $decoded = $service->decode($value);
             if (! empty($decoded)) {
                 $value = $decoded[0];
