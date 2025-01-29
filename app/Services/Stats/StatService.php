@@ -23,6 +23,15 @@ use Illuminate\Support\Collection;
 
 class StatService
 {
+    private static array $statServices = [];
+
+    public static function addStatService(string $serviceClass): void
+    {
+        if (!in_array($serviceClass, self::$statServices)) {
+            self::$statServices[] = $serviceClass;
+        }
+    }
+
     /**
      * @throws StatsException
      */
@@ -43,9 +52,7 @@ class StatService
 
     private function loadModules(): Collection
     {
-        $statServices = config('stats');
-
-        return collect($statServices)
+        return collect(self::$statServices)
             ->map(static function ($moduleClass) {
                 $module = app($moduleClass);
 

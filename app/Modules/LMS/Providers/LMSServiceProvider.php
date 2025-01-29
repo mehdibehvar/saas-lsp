@@ -25,9 +25,11 @@ use App\Modules\LMS\Console\ImportElmsazCourses;
 use App\Modules\LMS\Console\ImportElmsazEnrollsCommand;
 use App\Modules\LMS\Console\ImportStudentsFromExcel;
 use App\Modules\LMS\Enrollment\Listeners\EnrollLmsProductAfterReceivedSmsCode;
+use App\Modules\LMS\Enrollment\Services\Stat\LMSStatService;
 use App\Modules\LMS\Product\Commands\ProductItemSortCommand;
 use App\Modules\LMS\Product\Commands\ProductItemUpdateDurationCommand;
 use App\Providers\BaseServiceProvider as ServiceProvider;
+use App\Services\Stats\StatService;
 
 class LMSServiceProvider extends ServiceProvider
 {
@@ -78,5 +80,7 @@ class LMSServiceProvider extends ServiceProvider
         $this->registerOneTimeOperations(module_path($this->moduleName, 'Product/OneTimeOperations'));
 
         SmsCodeReceivedHandler::addHandler(EnrollLmsProductAfterReceivedSmsCode::class, 3);
+
+        StatService::addStatService(serviceClass: LMSStatService::class);
     }
 }

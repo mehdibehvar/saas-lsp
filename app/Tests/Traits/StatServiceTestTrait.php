@@ -7,20 +7,23 @@ use App\Contracts\StatsModuleInterface;
 use App\Services\Stats\StatService;
 use App\ValueObjects\Stat;
 use Mockery;
+use ReflectionClass;
 
 trait StatServiceTestTrait
 {
     private function prepareStatService(array $servicesData): StatService
     {
-        $serviceNames = [];
-        foreach ($servicesData as $moduleName => $data) {
-            $service = $this->createTestService($data, $moduleName);
-            $serviceNames[] = $moduleName;
-            app()->instance($moduleName, $service);
-        }
-        $this->updateStatsConfig($serviceNames);
+        $this->resetStatServices();
 
-        return new StatService();
+        $statService = new StatService();
+
+        foreach ($servicesData as $moduleName => $data) {
+            $service = $this->createTestService($data);
+            app()->instance($moduleName, $service);
+            StatService::addStatService($moduleName);
+        }
+
+        return $statService;
     }
 
     private function createTestService(array $data): StatsModuleInterface
@@ -39,8 +42,10 @@ trait StatServiceTestTrait
         return $mockService;
     }
 
-    private function updateStatsConfig(array $services): void
+    private function resetStatServices(): void
     {
-        config(['stats' => $services]);
+        $reflection = new ReflectionClass(StatService::class);
+        $property = $reflection->getProperty('statServices');
+        $property->setValue(null, []);
     }
 }

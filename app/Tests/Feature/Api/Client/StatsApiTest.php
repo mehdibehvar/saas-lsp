@@ -32,7 +32,7 @@ final class StatsApiTest extends APITestBase
 {
     use StatServiceTestTrait;
 
-    public function testStatsApiReturnsSuccessfulResponse(): void
+    public function test_api_returns_successful_response_with_valid_stats(): void
     {
         // Arrange
         $this->prepareStatService([
@@ -67,7 +67,7 @@ final class StatsApiTest extends APITestBase
         ;
     }
 
-    public function testStatsApiReturnsValidationErrorWhenKeysMissing(): void
+    public function test_api_returns_validation_error_when_keys_missing(): void
     {
         // Act
         $response = $this->makeRequest();
@@ -85,7 +85,7 @@ final class StatsApiTest extends APITestBase
         ;
     }
 
-    public function testStatsApiReturnsEmptyDataForNonexistentKeys(): void
+    public function test_api_returns_error_for_nonexistent_keys(): void
     {
         // Arrange
         $this->prepareStatService([

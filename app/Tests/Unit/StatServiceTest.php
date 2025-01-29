@@ -37,7 +37,7 @@ final class StatServiceTest extends TestCase
         \Mockery::close();
     }
 
-    public function testGetStatsReturnsKeysFromCustomService(): void
+    public function test_get_stats_returns_valid_data_from_custom_service(): void
     {
         // Arrange
         $statService = $this->prepareStatService([
@@ -67,7 +67,7 @@ final class StatServiceTest extends TestCase
         ], $result);
     }
 
-    public function testExceptionThrownIfServiceDoesNotImplementInterface(): void
+    public function test_throws_exception_when_service_does_not_implement_interface(): void
     {
         // Arrange
         $invalidService = new class {
@@ -78,8 +78,10 @@ final class StatServiceTest extends TestCase
                 ];
             }
         };
-        $this->updateStatsConfig(['InvalidService']);
+
+        $this->resetStatServices();
         app()->instance('InvalidService', $invalidService);
+        StatService::addStatService('InvalidService');
 
         $statService = new StatService();
 
@@ -88,7 +90,7 @@ final class StatServiceTest extends TestCase
         $statService->getStats(['key1']);
     }
 
-    public function testExceptionThrownForInvalidStatValues(): void
+    public function test_throws_exception_for_invalid_stat_value_type(): void
     {
         // Arrange
         $statService = $this->prepareStatService([
@@ -102,7 +104,7 @@ final class StatServiceTest extends TestCase
         $statService->getStats(['key1']);
     }
 
-    public function testExceptionThrownForDuplicateKeys(): void
+    public function test_throws_exception_for_duplicate_stat_keys(): void
     {
         // Arrange
         $statService = $this->prepareStatService([
