@@ -19,6 +19,7 @@ namespace App\Repositories;
 
 use App\Criteria\WhereCriteria;
 use App\Criteria\WhereInCriteria;
+use App\Utilities\ModelHashId;
 use Doctrine\DBAL\Query\QueryBuilder as DBALQueryBuilder;
 use Hashids\Hashids;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
@@ -115,13 +116,8 @@ abstract class BaseRepository extends BaseRepo
             throw new RepositoryException("This {$column} is not unique for this table: {$table}");
         }
 
-        try {
-            if ('id' === $column && \is_string($value)) {
-                $service = new Hashids(config('hashid.global.salt'), 5);
-                $value   = $service->decode($value)[0];
-            }
-        } catch (\Throwable $exception) {
-            Log::error($exception->getMessage(), compact('exception'));
+        if ('id' === $column) {
+            $value = ModelHashId::decode($value);
         }
 
         $this->where($column, '=', $value);
