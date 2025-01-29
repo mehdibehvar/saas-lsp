@@ -38,6 +38,7 @@ class MediaObjectGenerator
             type: $type,
             extension: $media->extension,
             size: $media->size,
+            sizeDeatails: self::getSizeDetails($media->size),
             humanReadableSize: $media->humanReadableSize,
             status: $media->status,
             name: $media->name_with_extension ?? $media->file_name,
@@ -90,6 +91,7 @@ class MediaObjectGenerator
             type: $type,
             extension: $defaultMedia->getExtension(),
             size: $defaultMedia->getSize(),
+            sizeDeatails: self::getSizeDetails($defaultMedia->getSize()),
             humanReadableSize: $defaultMedia->getHumanReadableSize(),
             status: MediaStatusEnum::ACTIVE->value,
             name: $defaultMedia->getName(),
@@ -178,5 +180,15 @@ class MediaObjectGenerator
 
         $parts = explode('/', $mime_type);
         return ['type' => $parts[0], 'format' => $parts[1]];
+    }
+
+    private static function getSizeDetails($size): array
+    {
+        return [
+            'bytes' => $size,
+            'human' => [
+                'default' => file_size_human_readable($size),
+            ]
+        ];
     }
 }

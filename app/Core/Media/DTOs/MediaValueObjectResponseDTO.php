@@ -27,6 +27,7 @@ class MediaValueObjectResponseDTO
         private readonly string $type,
         private readonly string $extension,
         private readonly string $size,
+        private readonly array $sizeDeatails,
         private readonly string $humanReadableSize,
         private readonly string $status,
         private readonly ?string $name,
@@ -142,6 +143,10 @@ class MediaValueObjectResponseDTO
     {
         return $this->type;
     }
+    public function getSizeDetails(): array
+    {
+        return $this->sizeDeatails;
+    }
 
     public function toArray(): array
     {
@@ -153,6 +158,7 @@ class MediaValueObjectResponseDTO
             'type'            => $this->getType(),
             'format'          => $this->getFormat(),
             'size'            => $this->getHumanReadableSize(),
+            'size_details'     => $this->getSizeDetails(),
             'title'           => $this->getTitle(),
             'key_name'        => $this->getKeyName(),
             'user'            => $this->getUser(),
