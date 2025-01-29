@@ -20,7 +20,7 @@ namespace App\Models;
 use App\Models\Contracts\BaseModelContract;
 use App\Models\Traits\CustomRelations;
 use App\Services\EntitiesMapService;
-use Hashids\Hashids;
+use App\Utilities\ModelHashId;
 use Illuminate\Database\ClassMorphViolationException;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
@@ -42,9 +42,8 @@ abstract class BaseModel extends Model implements BaseModelContract
                 if (null === $id) {
                     return null;
                 }
-                $service = new Hashids(config('hashid.global.salt'), 5);
 
-                return $service->encode($id);
+                return ModelHashId::encode($id);
             },
         );
     }

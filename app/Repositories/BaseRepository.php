@@ -19,14 +19,13 @@ namespace App\Repositories;
 
 use App\Criteria\WhereCriteria;
 use App\Criteria\WhereInCriteria;
+use App\Utilities\ModelHashId;
 use Doctrine\DBAL\Query\QueryBuilder as DBALQueryBuilder;
-use Hashids\Hashids;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
 use Prettus\Repository\Contracts\CriteriaInterface;
 use Prettus\Repository\Eloquent\BaseRepository as BaseRepo;
 use Prettus\Repository\Exceptions\RepositoryException;
@@ -115,10 +114,8 @@ abstract class BaseRepository extends BaseRepo
             throw new RepositoryException("This {$column} is not unique for this table: {$table}");
         }
 
-        try {
-            $value = $this->decodeHashId($column, $value);
-        } catch (\Throwable $exception) {
-            Log::error($exception->getMessage(), compact('exception'));
+        if ('id' === $column) {
+            $value = ModelHashId::decode($value);
         }
 
         $this->where($column, '=', $value);
@@ -277,21 +274,6 @@ abstract class BaseRepository extends BaseRepo
         $this->resetModel();
 
         return $this->parserResult($model);
-    }
-
-    public function decodeHashId(string $column, mixed $value): mixed
-    {
-        if ('id' !== $column) {
-            return $value;
-        }
-
-        $service = new Hashids(config('hashid.global.salt'), 5);
-        $decoded = $service->decode($value);
-        if (! empty($decoded)) {
-            $value = $decoded[0];
-        }
-
-        return $value;
     }
 
     public function checkExistUniqueField(string $database, string $table, string $column): bool
