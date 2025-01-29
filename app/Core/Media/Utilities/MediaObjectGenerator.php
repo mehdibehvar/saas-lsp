@@ -1,5 +1,19 @@
 <?php
 
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Media\Utilities;
 
 use App\Core\Media\DTOs\MediaValueObjectCollectionResponseDTO;
@@ -40,7 +54,7 @@ class MediaObjectGenerator
     public static function handleMediaCollection(Collection $mediaCollection): MediaValueObjectCollectionResponseDTO
     {
         $mediaValueObjects = [];
-        $mediaCollection->each(function ($media) use (&$mediaValueObjects) {
+        $mediaCollection->each(function ($media) use (&$mediaValueObjects): void {
             $mediaValueObjects[] = self::handleMedia($media);
         });
 
@@ -49,8 +63,8 @@ class MediaObjectGenerator
 
     public static function handleMediaWithDefault(MediaWithDefaultGeneratorDTO $DTO): MediaValueObjectResponseDTO
     {
-        $mediaCollection = is_array($DTO->getModel()->media) ? collect($DTO->getModel()->media) : $DTO->getModel()->media;
-        $media = $mediaCollection->firstWhere('collection_name', $DTO->getCollectionName());
+        $mediaCollection = \is_array($DTO->getModel()->media) ? collect($DTO->getModel()->media) : $DTO->getModel()->media;
+        $media           = $mediaCollection->firstWhere('collection_name', $DTO->getCollectionName());
         if (!$media) {
             return self::getDefaultMedia($DTO);
         }
@@ -61,8 +75,8 @@ class MediaObjectGenerator
     private static function getDefaultMedia(MediaWithDefaultGeneratorDTO $DTO): MediaValueObjectResponseDTO
     {
         $entityDefaultMedia = $DTO->getModel()->getMediaDefaultReplacements();
-        $defaultMediaKey = $entityDefaultMedia[$DTO->getCollectionName()] ?? MediaDefaultsEnum::IMAGE1280x720->value;
-        $defaultMedia = MediaDefaultReplacement::handleDefaultMedia($defaultMediaKey);
+        $defaultMediaKey    = $entityDefaultMedia[$DTO->getCollectionName()] ?? MediaDefaultsEnum::IMAGE1280x720->value;
+        $defaultMedia       = MediaDefaultReplacement::handleDefaultMedia($defaultMediaKey);
 
         return new MediaValueObjectResponseDTO(
             collectionName: $DTO->getCollectionName(),
@@ -101,52 +115,52 @@ class MediaObjectGenerator
     private static function getMetaData($media): array
     {
         return [
-            'original_width'  => (int) $media->custom_properties['width'] ?? 0,
+            'original_width'  => (int) $media->custom_properties['width']   ?? 0,
             'original_height' => (int) $media->custom_properties['height'] ?? 0,
-            'duration'        => (int) $media->custom_properties['duration'] ?? 0,
+            'duration'        => (int) $media->custom_properties['duration']      ?? 0,
         ];
     }
 
     private static function getDimension($media): array
     {
-        $width  = (int) $media->custom_properties['width'] ?? 0;
-        $height  = (int) $media->custom_properties['height'] ?? 0;
+        $width  = (int) $media->custom_properties['width']   ?? 0;
+        $height = (int) $media->custom_properties['height'] ?? 0;
 
         return resolve(DimensionUtility::class)->calculate($width, $height);
     }
 
     private static function getMediumThumbnail($media): array
     {
-        if (! $media->hasGeneratedConversion('medium_thumbnail')) {
+        if (!$media->hasGeneratedConversion('medium_thumbnail')) {
             return self::getDefaultConversionThumbnail($media);
         }
 
         return [
-            'url'      => $media->getFullUrl(MediaConversionEnum::MEDIUM_THUMBNAIL->value),
-            'width'    => $media->custom_properties['thumbnail_medium_width'],
-            'height'   => $media->custom_properties['thumbnail_medium_height'],
+            'url'    => $media->getFullUrl(MediaConversionEnum::MEDIUM_THUMBNAIL->value),
+            'width'  => $media->custom_properties['thumbnail_medium_width'],
+            'height' => $media->custom_properties['thumbnail_medium_height'],
         ];
     }
 
     private static function getSmallThumbnail($media): array
     {
-        if (! $media->hasGeneratedConversion('small_thumbnail')) {
+        if (!$media->hasGeneratedConversion('small_thumbnail')) {
             return self::getDefaultConversionThumbnail($media);
         }
 
         return [
-            'url'      => $media->getFullUrl(MediaConversionEnum::SMALL_THUMBNAIL->value),
-            'width'    => $media->custom_properties['thumbnail_small_width'],
-            'height'   => $media->custom_properties['thumbnail_small_height'],
+            'url'    => $media->getFullUrl(MediaConversionEnum::SMALL_THUMBNAIL->value),
+            'width'  => $media->custom_properties['thumbnail_small_width'],
+            'height' => $media->custom_properties['thumbnail_small_height'],
         ];
     }
 
     private static function getDefaultConversionThumbnail($media): array
     {
         return [
-            'url'      => $media->full_path_url,
-            'width'    => (int) $media->custom_properties['width'] ?? 0,
-            'height'   => (int) $media->custom_properties['height'] ?? 0,
+            'url'    => $media->full_path_url,
+            'width'  => (int) $media->custom_properties['width']   ?? 0,
+            'height' => (int) $media->custom_properties['height'] ?? 0,
         ];
     }
 }

@@ -1,31 +1,44 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Media\DTOs;
 
 class MediaValueObjectResponseDTO
 {
     public function __construct(
-        private readonly string  $collectionName,
-        private readonly string  $url,
-        private readonly string  $mimeType,
-        private readonly string  $extension,
-        private readonly string  $size,
-        private readonly string  $humanReadableSize,
-        private readonly string  $status,
+        private readonly string $collectionName,
+        private readonly string $url,
+        private readonly string $mimeType,
+        private readonly string $extension,
+        private readonly string $size,
+        private readonly string $humanReadableSize,
+        private readonly string $status,
         private readonly ?string $name,
         private readonly ?string $id = null,
         private readonly ?string $title = null,
         private readonly ?string $keyName = null,
         private readonly ?string $streamId = null,
         private readonly ?string $streamService = null,
-        private readonly array   $user = [],
-        private readonly array   $metaData = [],
-        private readonly array   $mediumThumbnail = [],
-        private readonly array   $smallThumbnail = [],
-        private readonly array   $dimension = [],
-    )
-    {
-
+        private readonly array $user = [],
+        private readonly array $metaData = [],
+        private readonly array $mediumThumbnail = [],
+        private readonly array $smallThumbnail = [],
+        private readonly array $dimension = [],
+    ) {
     }
 
     public function getCollectionName(): string
