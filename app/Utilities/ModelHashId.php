@@ -27,7 +27,7 @@ class ModelHashId
             return $value;
         }
 
-        if (! Str::start($value, 'h')) {
+        if (! Str::startsWith($value, 'h')) {
             return $value;
         }
 
