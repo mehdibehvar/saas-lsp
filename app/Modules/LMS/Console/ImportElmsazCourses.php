@@ -458,8 +458,14 @@ class ImportElmsazCourses extends Command
 
     private function processHeaders(Product $course, array $headers): array
     {
+        if(empty($headers)) {
+            return [];
+        }
+
+        $headers = collect($headers)->sortBy('order')->toArray();
         $results = [];
         foreach ($headers as $index => $headerData) {
+            // dump($cnt, $course->id);
             $result = $this->processSingleHeader($course, $headerData, $index);
             $this->progressBars['headers']->advance();
             $results[] = $result;
@@ -475,6 +481,20 @@ class ImportElmsazCourses extends Command
         }
 
         try {
+            // dd($headerData);
+            if(empty($headerData['topics']) && strlen($headerData['content']) > 0) {
+                $aparatId = $this->extractAparatId($headerData['content'] ?? '');
+                if($aparatId !== null) {
+                    $fakeHeader = new ProductItem([
+                        'id' => null,
+                        'product_id' => $course->id
+                    ]);
+
+                    $this->processTexts($fakeHeader, [$headerData]);
+                    return true;
+                }
+            }
+
             $header = $this->createHeader($course, $headerData, $index);
             $this->stats['headers']['success']++;
 
@@ -497,7 +517,7 @@ class ImportElmsazCourses extends Command
     private function createHeader(Product $course, array $headerData, int $index): ProductItem
     {
         // $slug = $this->extractSlugFromUrl($headerData['link']);
-
+        $cnt = ProductItem::query()->where('product_id', $course->id)->count() ?? 0;
         return ProductItem::query()
             ->updateOrCreate(
                 [
@@ -510,7 +530,7 @@ class ImportElmsazCourses extends Command
                     'title'        => $this->sanitizeString($headerData['title']),
                     'description'  => $this->sanitizeString($headerData['content']),
                     'is_wrapper'   => 1,
-                    'order'        => $index,
+                    'order'        => ++$cnt,
                     'creator_id'   => 1,
                     'published_at' => Carbon::now(),
                     'payload'      => $headerData,
@@ -519,6 +539,11 @@ class ImportElmsazCourses extends Command
 
     private function processTexts(ProductItem $header, array $texts): array
     {
+        if(empty($texts)) {
+            return [];
+        }
+
+        $texts = collect($texts)->sortBy('order')->toArray();
         $results = [];
         foreach ($texts as $index => $textData) {
             $result = $this->processSingleSession($header, $textData, $index);
@@ -559,6 +584,8 @@ class ImportElmsazCourses extends Command
         $aparatId = $this->extractAparatId($textData['content'] ?? '');
         $wrapedDesc = $this->wrapSpecificDiv($this->sanitizeString($textData['content']));
 
+        $cnt = ProductItem::query()->where('product_id', $header->product_id)->count() ?? 0;
+
         return ProductItem::query()
             ->updateOrCreate(
                 [
@@ -573,7 +600,7 @@ class ImportElmsazCourses extends Command
                     'title'        => $this->sanitizeString($textData['title']),
                     'description'  => $wrapedDesc,
                     'is_wrapper'   => 0,
-                    'order'        => $index,
+                    'order'        => ++$cnt,
                     'creator_id'   => 1,
                     'published_at' => Carbon::now(),
                     'payload'      => [
