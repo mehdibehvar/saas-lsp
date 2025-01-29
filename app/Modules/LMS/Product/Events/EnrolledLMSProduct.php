@@ -52,13 +52,10 @@ final class EnrolledLMSProduct extends BaseBusinessEvent
 
     public static function customVariables(): array
     {
-        return array_merge(
-            parent::customVariables(),
-            [
-                '#product.title#' => static function (self $event) {
-                    return $event->product->title;
-                },
-            ]
-        );
+        return [
+            '#product.title#' => static function (self $event) {
+                return $event->product->title;
+            },
+        ];
     }
 }

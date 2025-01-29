@@ -66,23 +66,20 @@ final class TopicVerified extends BaseBusinessEvent
 
     public static function customVariables(): array
     {
-        return array_merge(
-            parent::customVariables(),
-            [
-                '#topic.title#' => function (self $event) {
-                    return $event->reply->topic->title;
-                },
-                '#topic.creator.display_name#' => function (self $event) {
-                    return $event->reply->topic->creator->display_name;
-                },
-                '#reply.replier.display_name#' => function (self $event) {
-                    return $event->user->display_name;
-                },
-                '#topic.url#' => function (self $event) {
-                    return UrlParser::parse($event->reply->topic, setting('support_topic_url_variabled'));
-                }
-            ]
-        );
+        return [
+            '#topic.title#' => function (self $event) {
+                return $event->reply->topic->title;
+            },
+            '#topic.creator.display_name#' => function (self $event) {
+                return $event->reply->topic->creator->display_name;
+            },
+            '#reply.replier.display_name#' => function (self $event) {
+                return $event->user->display_name;
+            },
+            '#topic.url#' => function (self $event) {
+                return UrlParser::parse($event->reply->topic, setting('support_topic_url_variabled'));
+            },
+        ];
     }
 
     public static function targetUsers(): TargetUsers

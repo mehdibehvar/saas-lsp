@@ -45,16 +45,13 @@ class EnrollmentRegistered extends BaseBusinessEvent
 
     public static function customVariables(): array
     {
-        return array_merge(
-            parent::customVariables(),
-            [
-                '#enrollment.is_gift#' => static function (self $event) {
-                    return $event->isGift ? 'بله' : 'خیر';
-                },
-                '#course.title#' => static function (self $event) {
-                    return $event->enrollment?->entity->title ?? '';
-                },
-            ]
-        );
+        return [
+            '#enrollment.is_gift#' => static function (self $event) {
+                return $event->isGift ? 'بله' : 'خیر';
+            },
+            '#course.title#' => static function (self $event) {
+                return $event->enrollment?->entity->title ?? '';
+            },
+        ];
     }
 }

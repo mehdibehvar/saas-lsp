@@ -9,9 +9,9 @@ use App\Modules\SalesFlow\Payment\Entities\Payment;
 class CashInvoicePaid extends BaseReceivableEvent
 {
     public function __construct(
-        public readonly Cart $invoice,
+        public readonly Cart    $invoice,
         public readonly Payment $payment,
-        public readonly User $user,
+        public readonly User    $user,
     ) {
     }
 
@@ -27,13 +27,10 @@ class CashInvoicePaid extends BaseReceivableEvent
 
     public static function customVariables(): array
     {
-        return array_merge(
-            parent::customVariables(),
-            [
-                'payment.transaction_id' => function (self $event) {
-                    return $event->payment->transaction_id;
-                },
-            ],
-        );
+        return [
+            'payment.transaction_id' => function (self $event) {
+                return $event->payment->transaction_id;
+            },
+        ];
     }
 }
