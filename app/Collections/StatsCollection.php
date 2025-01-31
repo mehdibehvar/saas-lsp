@@ -77,6 +77,7 @@ class StatsCollection extends BaseCustomCollection implements Arrayable
 
         if ($exists) throw StatsException::duplicateStatKey($value->getKey());
 
-        return parent::add($value);
+        $this->items[] = $value;
+        return $this;
     }
 }

@@ -20,7 +20,6 @@ namespace App\Tests\Feature\Api\Client;
 use App\Exceptions\StatsException;
 use App\Tests\Traits\StatServiceTestTrait;
 use App\ValueObjects\Stat;
-use Illuminate\Testing\TestResponse;
 use Tests\APITestBase;
 
 /**
