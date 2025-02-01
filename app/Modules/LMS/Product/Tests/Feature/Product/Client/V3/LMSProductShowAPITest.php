@@ -10,7 +10,6 @@ use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Tests\APITestBase;
 use Tests\APITestInterface;
-use Tests\V3Filter;
 
 class LMSProductShowAPITest extends APITestBase implements APITestInterface
 {
@@ -70,38 +69,6 @@ class LMSProductShowAPITest extends APITestBase implements APITestInterface
         $this->assertEquals($response->json('result.resume_item.id'), $firstItem->id);
         $this->assertEquals($response->json('result.resume_item.locked'), false);
         $this->assertEquals($response->json('result.enrollment.id'), $enrollment->id);
-    }
-
-    public function testProductReturns404WhenDontListIsTrue()
-    {
-        // Arrange
-        $product = Product::factory()->create([
-            'dont_list' => true,
-        ]);
-
-        // Act
-        $response = $this->actingAsGuess()
-            ->getJson($this->getRoute('slug', $product->slug));
-
-        // Assert
-        $response->assertStatus(404);
-    }
-
-    public function testProductIgnoresDontListWhenKeyIsProvided()
-    {
-        // Arrange
-        $product = Product::factory()->create([
-            'dont_list' => true,
-        ]);
-        $filter = V3Filter::new()
-            ->otherParams('check_dont_list', false);
-
-        // Act
-        $response = $this->actingAsGuess()
-            ->getJson($this->getRoute('slug', $product->slug, $filter->all()));
-
-        // Assert
-        $this->assertSuccessAPIResponse($response);
     }
 
     private function getRoute(string $field, string $slug, array $filters = []): string

@@ -30,6 +30,7 @@ use App\Core\User\Services\Auth\Types\UniqueKey;
 use App\Core\User\Services\Auth\Validators\CodeRequest;
 use App\Core\User\Services\Auth\Validators\LoginRequest;
 use App\Core\User\Services\Auth\Validators\RegisterRequest;
+use App\Core\User\Services\Onboarding\OnboardingService;
 use App\Http\Controllers\BaseController;
 use ElfSundae\Laravel\Hashid\Facades\Hashid;
 use Illuminate\Http\Request;
@@ -100,6 +101,8 @@ class AuthController extends BaseController
                 $authResponse->message
             );
         }
+
+        (new OnboardingService())->handleOnboarding($request, $authResponse->user);
 
         return $this->response->success(
             $this->transformer->transformOne($authResponse)->toArray(),

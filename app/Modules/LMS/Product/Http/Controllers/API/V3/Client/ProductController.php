@@ -30,7 +30,6 @@ use App\Modules\Marketing\Campaign\Services\CampaignService;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 
 class ProductController extends BaseClientAPIController
@@ -60,17 +59,6 @@ class ProductController extends BaseClientAPIController
             ->pushCriteria((new RequestCriteria($this->transformer, $request))->offCondition())
             ->with(['currentUserEnrollment'])
             ->firstOrFail();
-
-        if ($model->custom_landing) {
-            return $this->response->clientRedirectTo($model->custom_landing, Response::HTTP_MOVED_PERMANENTLY);
-        }
-        if (
-            $request->get('check_dont_list', true) &&
-            $model->dont_list &&
-            (! Auth::check() || ! Auth::user()->hasPosition('employee'))
-        ) {
-            return $this->response->notFound('این دوره یافت نشد.');
-        }
 
         if ($model->relationLoaded('currentUserEnrollment') && $model->currentUserEnrollment) {
             $enrollment = $model->currentUserEnrollment;
