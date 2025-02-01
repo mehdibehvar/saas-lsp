@@ -71,6 +71,10 @@ class PayRequestHandler
             return $this->payFlowUtils->handleExpiredCart($redirectUrl);
         }
 
+        if ($this->payFlowUtils->cartIsDisapproved()) {
+            return $this->payFlowUtils->handleDisapprovedCart($redirectUrl);
+        }
+
         if ($this->payFlowUtils->checkSnappayGatewayForInstallment()) {
             return $this->payFlowUtils->handleSnappayInstallmentError($redirectUrl);
         }

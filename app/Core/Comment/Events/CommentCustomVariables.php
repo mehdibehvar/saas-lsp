@@ -2,8 +2,6 @@
 
 namespace App\Core\Comment\Events;
 
-use App\Core\Comment\Enums\CommentStatus;
-
 trait CommentCustomVariables
 {
     public static function customVariables(): array

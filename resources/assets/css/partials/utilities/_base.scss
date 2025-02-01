@@ -301,6 +301,10 @@ $i: 100;
   cursor: pointer !important;
 }
 
+.cursor-not-allowed {
+  cursor: not-allowed !important;
+}
+
 //Opacity
 $i: 0;
 $class_name: 0;
