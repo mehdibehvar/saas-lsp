@@ -336,7 +336,7 @@ class ProductController extends Controller
     public function prepareTerms(TermType $type, array $terms, string $mainTerm = null): void
     {
         foreach ($terms as $term) {
-            $this->terms[] = [
+            $this->terms[$term] = [
                 'term_id' => $term,
                 'term_type' => $type->value,
                 'is_main' => $mainTerm == $term
