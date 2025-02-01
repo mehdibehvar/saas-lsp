@@ -34,11 +34,6 @@ use Illuminate\Validation\Rule;
 class TermUpdateRequest extends BaseRequest
 {
     /**
-     * The term being updated.
-     */
-    protected ?Term $term = null;
-
-    /**
      * Get the validation rules that apply to the request.
      *
      * @return array<string, mixed> Array of validation rules
@@ -47,7 +42,8 @@ class TermUpdateRequest extends BaseRequest
      */
     public function rules(): array
     {
-        $term = $this->getTerm();
+        $term  = $this->getTerm();
+        $table = (new Term())->getTable();
 
         return [
             'type' => [
@@ -64,15 +60,16 @@ class TermUpdateRequest extends BaseRequest
             'is_featured' => 'sometimes|boolean',
             'parent_id'   => [
                 'nullable',
-                Rule::exists('core_terms', 'id')->where(function ($query) use ($term) {
+                Rule::exists($table, 'id')->where(function ($query) use ($term) {
                     return $query->where('type', $this->input('type', $term->type))
                         ->where('id', '!=', $this->route('id')) // Prevent self-reference
+                        ->whereNull('deleted_at')
                     ;
                 }),
             ],
             'slug' => [
                 'sometimes',
-                Rule::unique('core_terms', 'slug')->where(function ($query) use ($term) {
+                Rule::unique($table, 'slug')->where(function ($query) use ($term) {
                     return $query->where('type', $this->input('type', $term->type))
                         ->where('module', $this->input('module', $term->module))
                         ->where('id', '!=', $this->route('id'))
@@ -110,11 +107,7 @@ class TermUpdateRequest extends BaseRequest
      */
     protected function getTerm(): Term
     {
-        if (null === $this->term) {
-            $this->term = Term::findOrFail($this->route('id'));
-        }
-
-        return $this->term;
+        return Term::findOrFail($this->route('id'));
     }
 
     /**

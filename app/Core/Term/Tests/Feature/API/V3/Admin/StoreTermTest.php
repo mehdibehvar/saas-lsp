@@ -1,6 +1,19 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
 
 namespace App\Core\Term\Tests\Feature\API\V3\Admin;
 
@@ -24,35 +37,43 @@ final class StoreTermTest extends APITestBase
     /**
      * Test successful term creation by an admin user.
      * Verifies both API response and database state.
-     * 
+     *
      * @author Behnam Moradi
      */
     public function test_admin_can_successfully_create_term(): void
     {
         // Arrange
-        $this->actingAsAdmin();
         $data = $this->get_default_term_data();
 
         // Act
+        $this->actingAsAdmin();
         $response = $this->postJson($this->get_route(), $data);
 
         // Assert
-        $this->assertSuccessAPIResponse($response);
+        $response->assertOk()
+            ->assertJson([
+                'status'  => true,
+                'result'  => [],
+                'message' => trans('term::success-messages.created', [
+                    'name' => $data['name_fa'],
+                ]),
+            ])
+        ;
         $this->assertDatabaseHas('core_terms', [
             'name_en' => $data['name_en'],
             'name_fa' => $data['name_fa'],
-            'slug' => $data['slug'],
-            'type' => $data['type'],
+            'slug'    => $data['slug'],
+            'type'    => $data['type'],
         ]);
     }
 
     /**
-     * Test that unauthorized users cannot create terms.
+     * Test that guest users cannot create terms.
      * Verifies that clients cannot access the term creation endpoint.
-     * 
+     *
      * @author Behnam Moradi
      */
-    public function test_unauthorized_user_cannot_create_term(): void
+    public function test_guest_user_cannot_create_term(): void
     {
         // Arrange
         $data = $this->get_default_term_data();
@@ -62,35 +83,35 @@ final class StoreTermTest extends APITestBase
 
         // Assert
         $response->assertForbidden();
+        $response->assertJson([
+            'status'  => false,
+            'message' => trans('auth.not_logged_in'),
+        ]);
     }
 
     /**
      * Test validation for duplicate slug entries.
-     * Verifies that terms with duplicate slugs are rejected only when type and module match.
-     * 
+     * Verifies that terms with duplicate slugs are rejected when type and module match.
+     *
      * @author Behnam Moradi
      */
     public function test_term_creation_fails_with_duplicated_slug(): void
     {
         // Arrange
         $this->actingAsAdmin();
-        
-        // Create an existing term with specific type and module
-        Term::factory()->create([
-            'slug' => 'test-term',
-            'type' => TermType::Category->value,
-            'module' => TermModule::CMS->value,
-        ]);
 
-        // Case 1: Should fail - Same slug, type, and module
+        // Create first term
         $data = $this->get_default_term_data([
-            'slug' => 'test-term',
-            'type' => TermType::Category->value,
+            'slug'   => 'test-term',
+            'type'   => TermType::Category->value,
             'module' => TermModule::CMS->value,
         ]);
+        $this->postJson($this->get_route(), $data);
 
-        // Act & Assert Case 1
+        // Act - Try to create second term with same slug, type and module
         $response = $this->postJson($this->get_route(), $data);
+
+        // Assert
         $response->assertStatus(422);
         $response->assertJson([
             'errors' => [
@@ -99,68 +120,12 @@ final class StoreTermTest extends APITestBase
                 ],
             ],
         ]);
-
-        // Case 2: Should pass - Same slug but different type
-        $data['type'] = TermType::Tag->value;
-        $response = $this->postJson($this->get_route(), $data);
-        $this->assertSuccessAPIResponse($response);
-
-        // Case 3: Should pass - Same slug but different module
-        $data = $this->get_default_term_data([
-            'slug' => 'test-term',
-            'type' => TermType::Category->value,
-            'module' => TermModule::LMS->value,
-        ]);
-        $response = $this->postJson($this->get_route(), $data);
-        $this->assertSuccessAPIResponse($response);
-    }
-
-    /**
-     * Test validation for maximum depth constraint.
-     * Verifies that terms cannot exceed the maximum allowed depth of 2 levels.
-     * 
-     * @author Behnam Moradi
-     */
-    public function test_term_creation_fails_when_exceeding_max_depth(): void
-    {
-        // Arrange
-        $this->actingAsAdmin();
-        
-        // Create a root term
-        $rootTerm = Term::factory()->create([
-            'type' => TermType::Category->value,
-            'module' => TermModule::CMS->value,
-        ]);
-        // Create a child term
-        $childTerm = Term::factory()->create([
-            'parent_id' => $rootTerm->id,
-            'type' => TermType::Category->value,
-            'module' => TermModule::CMS->value,
-        ]);
-        // Create a grandchild term
-        $grandchildTerm = Term::factory()->create([
-            'parent_id' => $childTerm->id,
-            'type' => TermType::Category->value,
-            'module' => TermModule::CMS->value,
-        ]);
-        
-        $data = $this->get_default_term_data([
-            'parent_id' => $grandchildTerm->id,
-            'type' => TermType::Category->value,
-            'module' => TermModule::CMS->value,
-        ]);
-
-        // Act
-        $response = $this->postJson($this->get_route(), $data);
-
-        // Assert
-        $response->assertStatus(409);
     }
 
     /**
      * Test validation for required fields.
      * Verifies that all mandatory fields are properly validated.
-     * 
+     *
      * @author Behnam Moradi
      */
     public function test_term_creation_requires_all_mandatory_fields(): void
@@ -197,35 +162,35 @@ final class StoreTermTest extends APITestBase
     /**
      * Test validation for circular reference prevention.
      * Verifies that a term cannot be its own parent or child.
-     * 
+     *
      * @author Behnam Moradi
      */
     public function test_term_creation_fails_with_circular_reference(): void
     {
         // Arrange
         $this->actingAsAdmin();
-        
+
         // Create a term with children and grandchildren
         $parentTerm = Term::factory()->create([
-            'type' => TermType::Category->value,
+            'type'   => TermType::Category->value,
             'module' => TermModule::CMS->value,
         ]);
         $childTerm = Term::factory()->create([
             'parent_id' => $parentTerm->id,
-            'type' => TermType::Category->value,
-            'module' => TermModule::CMS->value,
+            'type'      => TermType::Category->value,
+            'module'    => TermModule::CMS->value,
         ]);
         $grandchildTerm = Term::factory()->create([
             'parent_id' => $childTerm->id,
-            'type' => TermType::Category->value,
-            'module' => TermModule::CMS->value,
+            'type'      => TermType::Category->value,
+            'module'    => TermModule::CMS->value,
         ]);
 
         // Try to create a new term with grandchild as parent
         $data = $this->get_default_term_data([
             'parent_id' => $grandchildTerm->id,
-            'type' => TermType::Category->value,
-            'module' => TermModule::CMS->value,
+            'type'      => TermType::Category->value,
+            'module'    => TermModule::CMS->value,
         ]);
 
         // Act
@@ -233,6 +198,68 @@ final class StoreTermTest extends APITestBase
 
         // Assert
         $response->assertStatus(409);
+    }
+
+    /**
+     * Test that term creation succeeds with same slug but different type.
+     * Verifies that terms with same slug can be created when they have different types.
+     *
+     * @author Behnam Moradi
+     */
+    public function test_term_creation_succeeds_with_same_slug_different_type(): void
+    {
+        // Arrange
+        $this->actingAsAdmin();
+
+        // Create first term
+        $data = $this->get_default_term_data([
+            'slug' => 'test-term',
+            'type' => TermType::Category->value,
+        ]);
+        $this->postJson($this->get_route(), $data);
+
+        // Act - Create second term with same slug but different type
+        $data['type'] = TermType::Tag->value;
+        $response     = $this->postJson($this->get_route(), $data);
+
+        // Assert
+        $this->assertSuccessAPIResponse($response);
+        $this->assertDatabaseHas('core_terms', [
+            'slug' => 'test-term',
+            'type' => TermType::Tag->value,
+        ]);
+    }
+
+    /**
+     * Test that term creation succeeds with same slug but different module.
+     * Verifies that terms with same slug can be created when they belong to different modules.
+     *
+     * @author Behnam Moradi
+     */
+    public function test_term_creation_succeeds_with_same_slug_different_module(): void
+    {
+        // Arrange
+        $this->actingAsAdmin();
+
+        // Create first term
+        $data = $this->get_default_term_data([
+            'slug'   => 'test-term',
+            'type'   => TermType::Category->value,
+            'module' => TermModule::CMS->value,
+        ]);
+        $this->postJson($this->get_route(), $data);
+
+        // Act - Create second term with same slug but different module
+        $data['module'] = TermModule::LMS->value;
+        $response       = $this->postJson($this->get_route(), $data);
+
+        // Assert
+        $this->assertSuccessAPIResponse($response);
+        $this->assertDatabaseHas('core_terms', [
+            'slug'   => 'test-term',
+            'type'   => TermType::Category->value,
+            'module' => TermModule::LMS->value,
+        ]);
     }
 
     /**
@@ -246,18 +273,19 @@ final class StoreTermTest extends APITestBase
     /**
      * Get default term data for testing.
      *
-     * @param array $overrides Values to override defaults
+     * @param array<string, mixed> $overrides Values to override defaults
+     *
+     * @return array<string, mixed>
      */
     private function get_default_term_data(array $overrides = []): array
     {
         return array_merge([
             'name_en' => 'Test Term',
             'name_fa' => 'ترم تست',
-            'slug' => 'test-term',
-            'type' => TermType::Category->value,
-            'content' => 'This is a test term content',
-            'is_featured' => false,
-            'module' => TermModule::CMS->value,
+            'slug'    => 'test-term',
+            'type'    => TermType::Category->value,
+            'module'  => TermModule::CMS->value,
+            'content' => 'This is a test term',
         ], $overrides);
     }
 }
