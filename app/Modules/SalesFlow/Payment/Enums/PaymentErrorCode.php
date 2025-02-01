@@ -28,6 +28,7 @@ enum PaymentErrorCode: int
     case EXPIRED_CART        = 6;
     case SNAPPAY_INSTALLMENT = 7;
     case DISAPPROVED_CART    = 8;
+    case CANCELED_CART    = 9;
 
     public function toPersian()
     {
