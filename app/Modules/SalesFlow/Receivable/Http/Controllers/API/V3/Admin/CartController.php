@@ -23,10 +23,14 @@ use App\Core\Comment\Services\CommentService;
 use App\Criteria\RequestCriteria;
 use App\Http\Controllers\BaseAdminAPIController;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
-use App\Modules\SalesFlow\Cart\Enums\CartType;
 use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Admin\CartTransformer;
 use App\Modules\SalesFlow\Cart\Repositories\CartRepository;
 use App\Modules\SalesFlow\Cart\Services\CartService;
+use App\Modules\SalesFlow\Receivable\Criteria\InvoiceAllCriteria;
+use App\Modules\SalesFlow\Receivable\Criteria\InvoiceDelayedCriteria;
+use App\Modules\SalesFlow\Receivable\Criteria\InvoiceNewCriteria;
+use App\Modules\SalesFlow\Receivable\Criteria\InvoiceTodayCriteria;
+use App\Modules\SalesFlow\Receivable\Criteria\InvoiceWaitingCriteria;
 use App\Modules\SalesFlow\Receivable\Http\Requests\V3\Admin\CartStoreRequest;
 use App\Modules\SalesFlow\Receivable\Http\Requests\V3\Admin\CartUpdateRequest;
 use App\Modules\SalesFlow\Receivable\Http\Requests\V3\Admin\SuggestedItemsRequest;
@@ -52,27 +56,19 @@ class CartController extends BaseAdminAPIController
         $collection = $this->repository->paginate($request->get('per_page'));
 
         $waiting = $this->repository->newQuery()
-            ->where('type', CartType::PROFORMA)
-            ->where('status', CartStatus::DRAFT)
+            ->pushCriteria(new InvoiceWaitingCriteria())
             ->count();
         $today = $this->repository->newQuery()
-            ->whereIn('type', [CartType::PROFORMA, CartType::INVOICE])
-            ->whereHas('payments', function ($query) {
-                $query->whereBetween('due_date', [now()->startOfDay(), now()->endOfDay()]);
-            })
+            ->pushCriteria(new InvoiceTodayCriteria())
             ->count();
         $delayed = $this->repository->newQuery()
-            ->whereIn('type', [CartType::PROFORMA, CartType::INVOICE])
-            ->whereHas('payments', function ($query) {
-                $query->where('due_date', '<', now()->startOfDay());
-            })
+            ->pushCriteria(new InvoiceDelayedCriteria())
             ->count();
         $new = $this->repository->newQuery()
-            ->whereIn('type', [CartType::PROFORMA, CartType::INVOICE])
-            ->where('created_at', '>', now()->subDay())
+            ->pushCriteria(new InvoiceNewCriteria())
             ->count();
         $all = $this->repository->newQuery()
-            ->whereIn('type', [CartType::PROFORMA, CartType::INVOICE])
+            ->pushCriteria(new InvoiceAllCriteria())
             ->count();
 
         return $this->response

@@ -92,7 +92,7 @@
                         data-tooltip="تاریخ انقضا: {{ $invoice->expires_at->jalali->human }} ساعت {{ $invoice->expires_at->jalali->hour }}">
                         معتبر تا {{ $invoice->expires_at->jalali->diff_for_human }}
                     </span>
-                @elseif($invoice->type->name === 'INVOICE' && $invoice->status->name === 'PAID')
+                @elseif((int) $paymentPercent === 100 && $invoice->type->name === 'INVOICE' && $invoice->status->name === 'PAID')
                     <span class="fs-14 d-block fw-700" style="color:#4CAF50">تکمیل شده</span>
                     <span class="fs-12 text-secondary-50">در {{ $invoice->updated_at->jalali->human }}</span>
                 @elseif($invoice->is_installment && $invoice->type->name === 'INVOICE' && $unpaidSortedPayments->count() > 0)
@@ -102,7 +102,7 @@
                     <span class="fs-14 d-block fw-700" style="color:#ffc107">پرداخت قسطی</span>
                     <span class="fs-12 text-secondary-50"
                         data-tooltip="سررسید پرداخت بعدی: {{ $pendingPayment->due_date->jalali->human }} ساعت {{ $pendingPayment->due_date->jalali->hour }}">
-                        قسط {{ convertNumberToPersianWord($paymentCount, true) }}:
+                        قسط {{ convertNumberToPersianWord($paymentPaidCount+1, true) }}:
                         {{ $pendingPayment->due_date->jalali->diff_for_human }}
                     </span>
                 @endif
@@ -113,11 +113,17 @@
                     'draft' => ['class'=>'si-newspaper','color'=>'#ec9a42','tooltip'=>'پیش فاکتور در انتظار تایید مالی'],
                     'pending' => ['class'=>'si-thumbs-up','color'=>'#1794e0','tooltip'=>'مورد تایید مالی و در انتظار پرداخت'],
                     'paid' => ['class'=>'si-verified','color'=>'#2bc48a','tooltip'=>'پرداخت شده'],
-                    'canceled' => ['class'=>'si-cross-circle','color'=>'#e76565','tooltip'=>'لغو شده'] 
+                    'canceled' => ['class'=>'si-cross-circle','color'=>'#e76565','tooltip'=>'لغو شده']
                 ];
             @endphp
-            <i class="{{$status_meta[$invoice->status->value]['class']}} row-icon btn-circle lg d-none d-md-flex"
-            data-tooltip="{{$status_meta[$invoice->status->value]['tooltip']}}" style="color: {{$status_meta[$invoice->status->value]['color']}} !important"></i>
+            @if((int) $paymentPercent !== 100 && $invoice->type->name === 'INVOICE' && $invoice->status->name === 'PAID')
+                <i class="si-list-unordered-3-r row-icon btn-circle lg d-none d-md-flex"
+                    style="color: rgb(255, 193, 7) !important;"></i>
+            @else
+                <i class="{{$status_meta[$invoice->status->value]['class']}} row-icon btn-circle lg d-none d-md-flex"
+                   data-tooltip="{{$status_meta[$invoice->status->value]['tooltip']}}"
+                   style="color: {{$status_meta[$invoice->status->value]['color']}} !important"></i>
+            @endif
 
             <a href="" target="_blank" data-jsc="footer.payments"
                 class="row-icon btn-circle lg si-invoice d-none d-md-flex" data-tooltip="پرداخت ها">
@@ -178,7 +184,7 @@
                         @if($payment->status->name === 'PAID')
                             <span class="title d-none d-xl-block text-center" style="min-width: 110px;">
                                 <span class="title text-success d-none d-md-flex">پرداخت شده</span>
-                                <span class="subtitle">{{ $payment->updated_at->jalali->human }}</span>
+                                <span class="subtitle">{{ $payment->verified_at->jalali->human }}</span>
                             </span>
                         @elseif($payment->status->name === 'UNPAID' && $payment->due_date && $payment->due_date->timestamp < now()->timestamp)
                             <span class="title d-none d-xl-block text-center" style="min-width: 110px;">
@@ -191,7 +197,7 @@
                         @elseif($payment->status->name === 'UNPAID')
                             <span class="title d-none d-xl-block text-center" style="min-width: 110px;">
                                 <span class="title d-none d-md-flex">پرداخت نشده</span>
-                                <span class="subtitle">{{ $payment->updated_at->jalali->human }}</span>
+                                <span class="subtitle">{{ str_replace('بعد', '', $payment->due_date->diff_for_human) }} تا سررسید</span>
                             </span>
                         @endif
                         <span class="row-icon btn-circle lg si-comment-plus" data-jsc="sub-footer.comment"></span>
