@@ -142,15 +142,15 @@ class Payment extends BaseModel
                     return null;
                 }
 
-                return route(
+                /*return route(
                     'payment.pay',
                     [
                         'payment' => $this->id,
                         'hash'    => resolve(PayHasher::class)->makeHash($this),
                     ]
-                );
+                );*/
 
-                /*$link = route(
+                $link = route(
                     'payment.pay',
                     [
                         'payment' => $this->id,
@@ -162,7 +162,7 @@ class Payment extends BaseModel
                     'http://host.docker.internal',
                     config('app.url'),
                     $link
-                );*/
+                );
             },
         );
     }

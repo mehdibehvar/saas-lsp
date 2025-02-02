@@ -70,7 +70,11 @@ class RegisterTaskPaymentInfoCommand extends Command
                     if (null === $cart) {
                         continue;
                     }
-                    $event = new SalesFlowCompleted($cart, $cart->user);
+                    $event = new SalesFlowCompleted(
+                        cart: $cart,
+                        payment: $cart->payments->where('status', '=', PaymentStatus::PAID)->first(),
+                        user: $cart->user,
+                    );
                     resolve(RegisterTaskPaymentInfo::class)->handle($event);
 
                     $this->progressBar->advance();

@@ -87,7 +87,13 @@ class RegisterTaskPaymentInfoTest extends TestCase
             ->create();
 
         // Action
-        event(new SalesFlowCompleted($cart, $user));
+        event(
+            new SalesFlowCompleted(
+                cart: $cart,
+                payment: $cart->payments->first(),
+                user: $user,
+            )
+        );
 
         $task->refresh();
 
@@ -154,7 +160,13 @@ class RegisterTaskPaymentInfoTest extends TestCase
             ->create();
 
         // Action
-        event(new SalesFlowCompleted($cart, $user));
+        event(
+            new SalesFlowCompleted(
+                cart: $cart,
+                payment: $cart->payments->first(),
+                user: $user,
+            )
+        );
 
         foreach ($tasks as $task) {
             /** @var Task $task */
@@ -222,7 +234,13 @@ class RegisterTaskPaymentInfoTest extends TestCase
             ->create();
 
         // Action
-        event(new SalesFlowCompleted($cart, $user));
+        event(
+            new SalesFlowCompleted(
+                cart: $cart,
+                payment: $cart->payments->first(),
+                user: $user,
+            )
+        );
 
         $task->refresh();
 
@@ -297,7 +315,13 @@ class RegisterTaskPaymentInfoTest extends TestCase
             ->create();
 
         // Action
-        event(new SalesFlowCompleted($cart, $user));
+        event(
+            new SalesFlowCompleted(
+                cart: $cart,
+                payment: $cart->payments->first(),
+                user: $user,
+            )
+        );
 
         $task->refresh();
         $finalSuccessState = WorkflowState::query()
@@ -387,7 +411,13 @@ class RegisterTaskPaymentInfoTest extends TestCase
             ->create();
 
         // Action
-        event(new SalesFlowCompleted($cart, $user));
+        event(
+            new SalesFlowCompleted(
+                cart: $cart,
+                payment: $cart->payments->first(),
+                user: $user,
+            )
+        );
 
         $task->refresh();
         $finalSuccessState = WorkflowState::query()
@@ -475,7 +505,13 @@ class RegisterTaskPaymentInfoTest extends TestCase
             ->create();
 
         // Action
-        event(new SalesFlowCompleted($cart, $user));
+        event(
+            new SalesFlowCompleted(
+                cart: $cart,
+                payment: $cart->payments->first(),
+                user: $user,
+            )
+        );
 
         $task->refresh();
         $finalSuccessState = WorkflowState::query()
@@ -575,7 +611,13 @@ class RegisterTaskPaymentInfoTest extends TestCase
         $followupCount = $ownerFollowups->count() + $otherFollowups->count();
 
         // Action
-        event(new SalesFlowCompleted($cart, $user));
+        event(
+            new SalesFlowCompleted(
+                cart: $cart,
+                payment: $cart->payments->first(),
+                user: $user,
+            )
+        );
 
         $task->refresh();
         $finalSuccessState = WorkflowState::query()
@@ -662,7 +704,13 @@ class RegisterTaskPaymentInfoTest extends TestCase
             ->create();
 
         // Action
-        event(new SalesFlowCompleted($cart, $user));
+        event(
+            new SalesFlowCompleted(
+                cart: $cart,
+                payment: $cart->payments->first(),
+                user: $user,
+            )
+        );
 
         $task->refresh();
         $finalSuccessState = WorkflowState::query()
@@ -777,7 +825,13 @@ class RegisterTaskPaymentInfoTest extends TestCase
             ->create();
 
         // Action
-        event(new SalesFlowCompleted($cart, $user));
+        event(
+            new SalesFlowCompleted(
+                cart: $cart,
+                payment: $cart->payments->first(),
+                user: $user,
+            )
+        );
 
         $task->refresh();
         $finalSuccessState = WorkflowState::query()

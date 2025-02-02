@@ -2,7 +2,6 @@
 
 namespace App\Modules\SalesFlow\Receivable\Criteria;
 
-use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Enums\CartType;
 use Prettus\Repository\Contracts\CriteriaInterface;
 use Prettus\Repository\Contracts\RepositoryInterface;
