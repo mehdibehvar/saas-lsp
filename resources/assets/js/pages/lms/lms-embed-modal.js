@@ -199,15 +199,13 @@ $(function () {
 
     const form = formElement.querySelector('form');
 
-    const activeFields = $(SELECTORS.INPUT_FIELDS + ':checked')
-        .filter((_, el) => uniqueKeys.includes(el.name))
-        .get();
-
-    $(SELECTORS.INPUT_FIELDS).each(function () {
-      if (uniqueKeys.includes(this.name)) {
-        $(this).prop('disabled', activeFields.length === 1 && !$(this).is(':checked'));
-      }
-    });
+    let disableInputs = uniqueKeys;
+    if (uniqueKeys.includes(this.name) && $(this).is(':checked')) {
+      disableInputs = uniqueKeys.filter(item => item !== this.name);
+    }
+    if (disableInputs.length > 0) {
+      disableInputs.map((name) => $(SELECTORS.INPUT_FIELDS+`[name="${name}"]`).prop('disabled', true))
+    }
 
     if ($(this).is(':checked')) {
       if ($(this).attr('name') !== 'gender') {
