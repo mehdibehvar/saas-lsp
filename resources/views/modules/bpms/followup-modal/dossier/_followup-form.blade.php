@@ -31,8 +31,8 @@
 
         <div class="col-12">
             <div class="row">
-                <div class="col-lg-4 col-xl-5 col-xxl-7 d-flex flex-column gap-1">
-                    <textarea name="result" rows="3" placeholder="نتیجه پیگیری ..." id="result-textarea"></textarea>
+                <div class="col-xxl-8 col-xl-5 col-lg-4 d-flex flex-column gap-1">
+                    <textarea class="solid" name="result" rows="3" placeholder="نتیجه پیگیری ..." id="result-textarea"></textarea>
                     <div class="d-flex flex-wrap gap-1">
                         <button type="button" class="btn-white xs si-replay-r"
                                 data-jsc="replace-value" data-target="#result-textarea"
@@ -50,11 +50,11 @@
                                 data-jsc="replace-value" data-target="#result-textarea"
                                 data-value="شرایط مناسب نبود، درخواست تماس در زمان دیگری داشتند">درخواست تماس در روز دیگر</button>
                     </div>
-                    <div class="d-flex align-items-center row mt-3">
+                    <div class="d-flex align-items-center row gy-half mt-2">
                         <input type="hidden" name="notice_channel" value="sms">
                         <div class="col-12">
-                            <div class="input-group">
-                                <label class="btn sm">
+                            <div class="input-group sm solid">
+                                <label class="sm cursor-pointer hoverable">
                                     <input name="notice_toggle" type="checkbox" class="switch show-message-form">
                                     ارسال پیامک
                                 </label>
@@ -68,17 +68,17 @@
                             </div>
                         </div>
                         <div class="col-12 d-none">
-                            <textarea name="notice_content" id="notice-message"
-                                      rows="3" placeholder="پیغام ..."></textarea>
+                            <textarea class="solid sm" name="notice_content" id="notice-message"
+                                      rows="5" placeholder="پیغام ..."></textarea>
                         </div>
                     </div>
                 </div>
-                <div class="col-xxl-5 col-xl-7 col-lg-8">
-                    <div class="row">
+                <div class="col-xxl-4 col-xl-7 col-lg-8">
+                    <div class="row g-half">
                         <div class="col-sm-6 col-lg-12">
-                            <div class="input-group">
+                            <div class="input-group sm solid">
                                 <label for="">کانال پیگیری</label>
-                                <select class="sm" name="channel">
+                                <select class="select2 sm" name="channel">
                                     @foreach($followupChannels as $case)
                                         <option value="{{ $case->value }}">{{ $case->toPersian() }}</option>
                                     @endforeach
@@ -86,7 +86,7 @@
                             </div>
                         </div>
                         <div class="col-sm-6 col-lg-12">
-                            <div class="input-group">
+                            <div class="input-group sm solid">
                                 <label>همکار</label>
                                 <select data-ajax_url="{{ safe_route('bpms.workflow.task.available.owners', $workflow->id) }}"
                                         name="refer_to_id" class="select2-template" data-template="users">
@@ -97,7 +97,7 @@
                             </div>
                         </div>
                         <div class="col-sm-6 col-lg-12">
-                            <div class="input-group">
+                            <div class="input-group sm solid">
                                 <label>اولویت</label>
                                 <select name="priority" class="select2">
                                     @foreach($taskPriority as $case)
@@ -107,12 +107,12 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-12 pb-2">
-                            <div class="input-group">
-                                <label class="fw-500">احتمال موفقیت</label>
-                                <div class="d-flex justify-content-center align-items-center gap-2">
+                        <div class="col-12">
+                            <div class="input-group sm solid">
+                                <label>احتمال موفقیت</label>
+                                <div class="d-flex justify-content-center align-items-center gap-1">
                                     @foreach($successProbability as $case)
-                                        <input type="radio" name="success_probability" class="radio-image"
+                                        <input type="radio" name="success_probability" class="radio-image sm"
                                                {{ $followupManager->lastFollowupTask?->success_probability == $case ? 'checked' : '' }}
                                                value="{{ $case->value }}" data-tooltip="{{ $case->toPersian() }}"
                                                style="background-image: url({{ $case->toImage() }}) !important;">
@@ -122,8 +122,8 @@
                         </div>
                         <div class="col-sm-8">
                             <input type="text" name="next_followup_date" placeholder="تاریخ پیگیری بعدی"
-                                   class="sm datepicker-end ltr {{ $task->state->position->isFinal() ? 'd-none' : '' }}"/>
-                            <select class="sm {{ !$task->state->position->isFinalFailed() ? 'd-none' : '' }}" name="failureReason">
+                                   class="solid sm datepicker-end ltr {{ $task->state->position->isFinal() ? 'd-none' : '' }}"/>
+                            <select class="sm solid {{ !$task->state->position->isFinalFailed() ? 'd-none' : '' }}" name="failureReason">
                                 <option value="" disabled selected>انتخاب دلیل شکست</option>
                                 @foreach($workflow->failureReasons as $failureReason)
                                     <option {{ $task->failure_reason_id == $failureReason->id ? 'selected' : '' }}

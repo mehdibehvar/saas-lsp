@@ -2,7 +2,7 @@
     <div class="board-list-header">
         <span class="title">
             <span>{{ $separatedTask->title }}</span>
-            <span class="t-subtitle text-primary-30 me-1 ps-2" style="font-size: 12px!important">
+            <span class="t-subtitle text-primary-30 me-1" style="font-size: 12px!important">
                 ({{ summary_nice_price($separatedTask->totalProductPrice) }})
             </span>
         </span>

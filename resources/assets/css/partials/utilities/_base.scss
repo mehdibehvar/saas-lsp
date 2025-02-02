@@ -301,6 +301,17 @@ $i: 100;
   cursor: pointer !important;
 }
 
+//transform scale
+$i: 0;
+$class_name: 0;
+@while $i <= 1 {
+  .scale-#{$class_name} {
+    transform: scale(#{$i}) !important;
+  }
+  $i: $i + 0.1;
+  $class_name: $class_name + 10;
+}
+
 //Opacity
 $i: 0;
 $class_name: 0;

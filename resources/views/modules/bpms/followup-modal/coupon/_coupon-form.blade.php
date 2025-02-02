@@ -10,7 +10,7 @@
     @endif
     <input type="hidden" name="source" value="task:{{ $task->id }}">
 
-    <div class="col-xxxl-4">
+    <div class="col-xxl-4">
         <div class="input-group">
             <label class="d-flex">
                 <span>کدتخفیف</span>
@@ -21,7 +21,7 @@
         </div>
     </div>
 
-    <div class="col-xxxl-4 col-xl-6 col-lg-12 col-md-6">
+    <div class="col-xxl-4 col-xl-6 col-lg-12 col-md-6">
         <div class="input-group">
             <label for="type">نوع</label>
             <select name="type" class="select2">
@@ -33,7 +33,7 @@
         </div>
     </div>
 
-    <div class="col-xxxl-4 col-xl-6 col-lg-12 col-md-6">
+    <div class="col-xxl-4 col-xl-6 col-lg-12 col-md-6">
         <div class="input-group">
             <label for="value">درصد یا مبلغ</label>
             <input type="number" name="value" class="ltr" value="{{ $coupon->value ?? '' }}">

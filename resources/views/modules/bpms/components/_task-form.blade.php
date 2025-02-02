@@ -68,7 +68,7 @@
         </div>
     </div>
 
-    @if(! isset($task))
+    @if(!isset($task))
         <div class="col-xxl-4 col-md-6">
             <div class="input-group">
                 <label>مسئول پیگیری</label>
@@ -84,7 +84,7 @@
         </div>
     @endif
 
-    @if(! isset($task))
+    @if(!isset($task))
         <div class="col-xxl-4 col-md-6">
             <div class="input-group">
                 <label>سورس تسک</label>
@@ -99,11 +99,11 @@
         </div>
     @endif
 
-    <div class="col-12">
-        <div class="col-12">
-            <p>توضیحات</p>
-            <textarea name="description" rows="2" style="height: auto"
-                      class="">{!! $taskInfo->description_for_textarea ?? '' !!}</textarea>
+    <div class="col-12 pb-3">
+        <div class="d-flex flex-column gap-2">
+            <label class="fw-700">توضیحات</label>
+            <textarea name="description" rows="2"
+                class="">{!! $taskInfo->description_for_textarea ?? '' !!}</textarea>
         </div>
     </div>
 
@@ -140,7 +140,7 @@
 
     <div class="col-12">
         <label>
-            <input type="checkbox" name="pinned" {{ ! isset($task) || $task->pinned ? 'checked' : '' }}>
+            <input type="checkbox" name="pinned" {{ !isset($task) || $task->pinned ? 'checked' : '' }}>
             <span>پین شدن تسک‌ها</span>
             <i data-tooltip="در صورتی که تسک پین شود الگوریتم های توزیع و تداخل پیگیری، تسک را نمی توانند از فرد بگیرد"
                class="si-info text-secondary-70"></i>
@@ -148,20 +148,24 @@
     </div>
 
     <div class="col-12">
-        <div class="line-separator first p-0 mt-0"></div>
+        <div class="line-separator empty first"></div>
     </div>
 
     @foreach($workflow->variables as $variable)
-        @relativeInclude('variable-inputs.'.$variable->type->value)
+        <div class="col-12">
+            @relativeInclude('variable-inputs.' . $variable->type->value)
+        </div>
     @endforeach
 
-    <div class="col-12 me-auto d-flex align-items-center">
+    <div class="col-12 d-flex align-items-center pt-3">
         @if(isset($task) && isset($userHaveMinAccessSupervisor) && $userHaveMinAccessSupervisor)
-            <span data-jsc="modal#action-modal" class="text-danger cursor-pointer fs-14"
-                  data-modal='{"action":"{{ safe_route('bpms.workflow.task.delete', $taskInfo->id) }}","method":"delete","backurl":"{{ safe_route('bpms.workflow.screen', $workflow->id) }}","header":"حذف تسک","message":"آیا قصد دارید این تسک را حذف کنید؟","btn":"حذف"}'>حذف تسک</span>
+            <span data-jsc="modal#action-modal" class="btn-danger"
+                  data-modal='{"action":"{{ safe_route('bpms.workflow.task.delete', $taskInfo->id) }}","method":"delete","backurl":"{{ safe_route('bpms.workflow.screen', $workflow->id) }}","header":"حذف تسک","message":"آیا قصد دارید این تسک را حذف کنید؟","btn":"حذف"}'>
+                  <i class="si-trash-r"></i>
+                  حذف تسک</span>
         @endif
-        <button type="submit" class="btn-primary px-5 me-auto"
-            {{ $workflow->fix_call_conflict && ! isset($taskInfo) ? 'disabled="disabled"' : '' }}>
+        <button type="submit" class="btn-primary me-auto"
+            {{ $workflow->fix_call_conflict && !isset($taskInfo) ? 'disabled="disabled"' : '' }}>
             <span>ذخیره</span><i class="si-arrow-left-r"></i>
         </button>
     </div>

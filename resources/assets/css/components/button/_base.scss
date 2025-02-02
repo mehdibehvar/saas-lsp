@@ -116,6 +116,11 @@ button,
     }
   }
 
+  &.icon-base-size i,
+  &.icon-base-size .icon  {
+    font-size: var(--btn-icon-font-size) !important;
+  }
+
   &.transparent-white {
     --btn-bg: transparent;
     --btn-bg-hover: white;

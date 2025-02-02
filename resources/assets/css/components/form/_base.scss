@@ -421,6 +421,11 @@ textarea:not(.select2-search__field, .editable),
   @include typography('lh', '35px !important');
   padding-top: calc(var(--input-padding-single) * 0.75) !important;
   padding-bottom: calc(var(--input-padding-single) * 0.75) !important;
+  &.sm {
+    height: inherit;
+    font-size: 14px;
+    line-height: 25px !important;
+  }
 }
 
 .vpd-input-group,
@@ -980,6 +985,10 @@ select.ltr {
   &:checked {
     opacity: 1 !important;
   }
+  &.sm {
+    width: 22px !important;
+    height: 22px !important;
+  }
 }
 
 .input-alternative {
@@ -1054,13 +1063,14 @@ input.convert-to-text:disabled {
     @include typography('fw', '');
     line-height: 34px;
     color: var(--secondary);
-    &:hover, &.p-focus {
+    &:hover,
+    &.p-focus {
       background: var(--secondary-5);
     }
     &.p-highlight {
       background: var(--primary-15);
       &:hover {
-      background: var(--secondary-5);
+        background: var(--secondary-5);
       }
     }
   }

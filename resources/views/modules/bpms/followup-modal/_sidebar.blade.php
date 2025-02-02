@@ -17,7 +17,7 @@
             <img class="avatar ms-2" alt="{{ $task->username }}"
                  src="{{ $task->user?->avatar_image['url'] ?? \App\Core\Media\Enums\MediaDefaultsEnum::USER->getViteUrl() }}">
             @if($task->current_success_probability)
-                <div data-tooltip="{{ $task->current_success_probability->toPersian() }}" class="radio-image info"
+                <div data-tooltip="{{ $task->current_success_probability->toPersian() }}" class="info bg-white"
                      style="background-image: url({{ $task->current_success_probability->toImage() }}) !important;opacity: 1 !important;"></div>
             @endif
             @if($task->pinned)
@@ -42,7 +42,7 @@
     </li>
     <li class="item {{ isset($currentTab) && $currentTab == 'open-tasks' ? 'active' : '' }}">
         <i class="si-book-open-r"></i>
-        <span class="title">تسک های باز</span>
+        <span class="title">تسک های کاربر</span>
     </li>
     <li class="item {{ isset($currentTab) && $currentTab == 'enrollments' ? 'active' : '' }}">
         <i class="si-credit-card-r"></i>
