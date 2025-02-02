@@ -46,6 +46,13 @@ abstract class BaseRepository extends BaseRepo
 
     private array $whiteListOperators = ['>=', '<=', '<', '>'];
 
+    protected array $customFilters = [];
+
+    public function getCustomFilters(): array
+    {
+        return $this->customFilters;
+    }
+
     public function queryWithAppliesAndFilter(): QueryBuilder
     {
         $this->applyCriteria();
