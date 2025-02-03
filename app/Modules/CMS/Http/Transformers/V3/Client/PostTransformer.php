@@ -28,6 +28,7 @@ use League\Fractal\Resource\Item;
 class PostTransformer extends BaseTransformer
 {
     protected array $additionalFields = [
+        'icon',
         'views',
         'related_posts'
     ];
@@ -110,5 +111,18 @@ class PostTransformer extends BaseTransformer
         $repository = app(PostRepository::class);
 
         return $repository->getRelatedPosts($post);
+    }
+
+    /**
+     *  Get the icon class name based on post type.
+     *
+     * @param Post $post
+     * @return string
+     *
+     * @author Mohammadrasoul Asghari
+     */
+    public function addIcon(Post $post): string
+    {
+      return $post->type->icon();
     }
 }
