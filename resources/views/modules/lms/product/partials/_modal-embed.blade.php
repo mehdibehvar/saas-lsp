@@ -68,12 +68,12 @@
                     <span class="d-block w-100 rtl text-end">فیلدها:</span>
                     <div id="input-fields">
                         @foreach($uniqueKeys as $key => $value)
-                            @php($isChecked = $uniqueKey === $key ? 1 : 0)
-                            <label class="btn sm mt-2 w-100 justify-content-between {{ $isChecked === 1 ? 'cursor-not-allowed' : '' }}"
+                            @php($isChecked = $uniqueKey === $key)
+                            <label class="btn sm mt-2 w-100 justify-content-between {{ $isChecked ? 'cursor-not-allowed' : '' }}"
                                    data-tooltip="{{ $isChecked ? 'این فیلد در تنظیمات ثبت‌نام اجباری و غیرقابل تغییر است .' : null }}">
                                 <input type="checkbox" class="switch show-all-task" name="{{ $key }}"
-                                       data-validate-required="{{ $isChecked }}"
-                                       data-active-default="{{ $isChecked }}"
+                                       data-validate-required="{{ $isChecked ? 1 : 0 }}"
+                                       data-active-default="{{ $isChecked ? 1 : 0 }}"
                                        data-title="{{ $value }}" {{ $isChecked ? 'checked disabled' : ''}}>
                                 {{ $value }}
                             </label>
@@ -82,11 +82,11 @@
                             @if(in_array($key, array_keys($uniqueKeys)))
                                 @continue
                             @endif
-                            @php($isChecked = in_array($key, $requiredRegisterField) ? 1 : 0)
-                            <label class="btn sm mt-2 w-100 justify-content-between {{ $isChecked === 1 ? 'cursor-not-allowed' : '' }}"
+                            @php($isChecked = in_array($key, $requiredRegisterField) )
+                            <label class="btn sm mt-2 w-100 justify-content-between {{ $isChecked ? 'cursor-not-allowed' : '' }}"
                                    data-tooltip="{{ $isChecked ? 'این فیلد در تنظیمات ثبت‌نام اجباری و غیرقابل تغییر است .' : null }}">
                                 <input type="checkbox" class="switch show-all-task" name="{{ $key }}"
-                                       data-active-default="{{ $isChecked }}"
+                                       data-active-default="{{ $isChecked ? 1 : 0 }}"
                                        data-title="{{ $value }}" {{ $isChecked ? 'checked disabled' : ''}}>
                                 {{ $value }}
                             </label>
