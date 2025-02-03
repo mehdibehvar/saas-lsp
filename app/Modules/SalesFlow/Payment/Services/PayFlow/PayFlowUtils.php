@@ -206,7 +206,7 @@ class PayFlowUtils
         try {
             DB::beginTransaction();
             event(new PaymentPaid($this->payment, $user));
-            event(new SalesFlowCompleted($this->payment->cart, $user));
+            event(new SalesFlowCompleted($this->payment->cart, $this->payment, $user));
             DB::commit();
         } catch (\Exception $exception) {
             DB::rollBack();
