@@ -94,10 +94,17 @@ class ImportElmsazCourses extends Command
 
     private function initializeStats(): array
     {
+        $baseStrc = [
+            'total' => 0,
+            'success' => 0,
+            'failed' => 0,
+            'ignored' => 0
+        ];
+
         return $this->stats = [
-            'courses' => ['total' => 0, 'success' => 0, 'failed' => 0, 'ignored' => 0],
-            'headers' => ['total' => 0, 'success' => 0, 'failed' => 0],
-            'texts'   => ['total' => 0, 'success' => 0, 'failed' => 0],
+            'courses' => $baseStrc,
+            'headers' => $baseStrc,
+            'texts'   => $baseStrc,
         ];
     }
 
@@ -159,12 +166,12 @@ class ImportElmsazCourses extends Command
     {
         $this->newLine();
         $this->info('Starting import process...');
-        $this->newLine(2);
+        $this->newLine(1);
 
         return $this->progressBars = [
             'courses' => $this->createProgressBar('Courses', $this->stats['courses']['total'], 0),
-            'headers' => $this->createProgressBar('Headers', $this->stats['headers']['total'], 2),
-            'texts'   => $this->createProgressBar('Texts', $this->stats['texts']['total'], 4),
+            'headers' => $this->createProgressBar('Headers', $this->stats['headers']['total'], 1),
+            'texts'   => $this->createProgressBar('Texts', $this->stats['texts']['total'], 3),
         ];
     }
 
@@ -209,8 +216,14 @@ class ImportElmsazCourses extends Command
 
     private function processCourseData(array $courseData): bool
     {
-        if (in_array($courseData['id'], self::IGNORE_COURSES)) {
+        if (in_array($courseData['course']['id'], self::IGNORE_COURSES)) {
             $this->stats['courses']['ignored']++;
+            $this->stats['headers']['ignored'] += count($courseData['lessons']);
+
+            foreach ($courseData['lessons'] as $chapter) {
+                $this->stats['texts']['ignored'] += count($chapter['topics']);
+            }
+
             return false;
         }
 
@@ -407,12 +420,25 @@ class ImportElmsazCourses extends Command
                 return $user;
             }
         }
+        
+        if(!isset($data['mobile'])) {
+            $data['mobile'] = null;
+        }
 
-        $data['mobile'] = null;
-        if (is_valid_mobile($data['username'])) {
+        if (!is_valid_mobile($data['mobile']) && is_valid_mobile($data['username'])) {
             $data['mobile'] = $data['username'];
         }
 
+        if(is_valid_mobile($data['mobile'])) {
+            $user = User::query()
+                ->where('mobile', $data['mobile'])
+                ->first();
+
+            if ($user) {
+                return $user;
+            }
+        }
+        
         return User::query()
             ->updateOrCreate(
                 [
@@ -432,8 +458,14 @@ class ImportElmsazCourses extends Command
 
     private function processHeaders(Product $course, array $headers): array
     {
+        if(empty($headers)) {
+            return [];
+        }
+
+        $headers = collect($headers)->sortBy('order')->toArray();
         $results = [];
         foreach ($headers as $index => $headerData) {
+            // dump($cnt, $course->id);
             $result = $this->processSingleHeader($course, $headerData, $index);
             $this->progressBars['headers']->advance();
             $results[] = $result;
@@ -449,6 +481,20 @@ class ImportElmsazCourses extends Command
         }
 
         try {
+            // dd($headerData);
+            if(empty($headerData['topics']) && strlen($headerData['content']) > 0) {
+                $aparatId = $this->extractAparatId($headerData['content'] ?? '');
+                if($aparatId !== null) {
+                    $fakeHeader = new ProductItem([
+                        'id' => null,
+                        'product_id' => $course->id
+                    ]);
+
+                    $this->processTexts($fakeHeader, [$headerData]);
+                    return true;
+                }
+            }
+
             $header = $this->createHeader($course, $headerData, $index);
             $this->stats['headers']['success']++;
 
@@ -470,8 +516,8 @@ class ImportElmsazCourses extends Command
 
     private function createHeader(Product $course, array $headerData, int $index): ProductItem
     {
-        $slug = $this->extractSlugFromUrl($headerData['link']);
-
+        // $slug = $this->extractSlugFromUrl($headerData['link']);
+        $cnt = ProductItem::query()->where('product_id', $course->id)->count() ?? 0;
         return ProductItem::query()
             ->updateOrCreate(
                 [
@@ -480,11 +526,11 @@ class ImportElmsazCourses extends Command
                 ],
                 [
                     'product_id'   => $course->id,
-                    'type'         => ProductItemType::Heading->value,
+                    'type'         => ProductItemType::Chapter->value,
                     'title'        => $this->sanitizeString($headerData['title']),
                     'description'  => $this->sanitizeString($headerData['content']),
                     'is_wrapper'   => 1,
-                    'order'        => $index,
+                    'order'        => ++$cnt,
                     'creator_id'   => 1,
                     'published_at' => Carbon::now(),
                     'payload'      => $headerData,
@@ -493,6 +539,11 @@ class ImportElmsazCourses extends Command
 
     private function processTexts(ProductItem $header, array $texts): array
     {
+        if(empty($texts)) {
+            return [];
+        }
+
+        $texts = collect($texts)->sortBy('order')->toArray();
         $results = [];
         foreach ($texts as $index => $textData) {
             $result = $this->processSingleSession($header, $textData, $index);
@@ -531,6 +582,9 @@ class ImportElmsazCourses extends Command
     {
         $slug     = $this->extractSlugFromUrl($textData['link']);
         $aparatId = $this->extractAparatId($textData['content'] ?? '');
+        $wrapedDesc = $this->wrapSpecificDiv($this->sanitizeString($textData['content']));
+
+        $cnt = ProductItem::query()->where('product_id', $header->product_id)->count() ?? 0;
 
         return ProductItem::query()
             ->updateOrCreate(
@@ -544,9 +598,9 @@ class ImportElmsazCourses extends Command
                     'parent_id'    => $header->id,
                     'type'         => ProductItemType::Text->value,
                     'title'        => $this->sanitizeString($textData['title']),
-                    'description'  => $this->sanitizeString($textData['content']),
+                    'description'  => $wrapedDesc,
                     'is_wrapper'   => 0,
-                    'order'        => $index,
+                    'order'        => ++$cnt,
                     'creator_id'   => 1,
                     'published_at' => Carbon::now(),
                     'payload'      => [
@@ -557,6 +611,19 @@ class ImportElmsazCourses extends Command
                         'slug'          => $slug,
                     ],
                 ]);
+    }
+
+    private function wrapSpecificDiv(string $input): string {
+        // الگوی منظم برای شناسایی تگ <div> مورد نظر
+        $pattern = '/<div id="\d+"><script type="text\/JavaScript" src="https:\/\/www\.aparat\.com\/embed\/[^"]+"><\/script><\/div>/';
+    
+        // تابع جایگزینی که تگ را با نسخه رپ‌شده جایگزین می‌کند
+        $replacement = '<div class="raw-html-embed">$0</div>';
+    
+        // استفاده از preg_replace برای جایگزینی
+        $output = preg_replace($pattern, $replacement, $input);
+    
+        return $output;
     }
 
     private function extractSlugFromUrl(?string $url): string
@@ -616,9 +683,7 @@ class ImportElmsazCourses extends Command
             $successRate = $total > 0 ? round(($success / $total) * 100, 2) : 0;
 
             $report[$type] = [
-                'total'   => $total,
-                'success' => $success,
-                'failed'  => $failed,
+                ...$this->stats[$type],
                 'rate'    => $successRate,
             ];
         }
@@ -633,11 +698,12 @@ class ImportElmsazCourses extends Command
 
         foreach ($report as $type => $stats) {
             $this->info(sprintf(
-                "%s:\n- Total: %d\n- Successful: %d (%s%%)\n- Failed: %d\n",
+                "%s:\n- Total: %d\n- Successful: %d (%s%%)\n- Ignored: %d\n- Failed: %d\n",
                 ucfirst($type),
                 $stats['total'],
                 $stats['success'],
                 $stats['rate'],
+                $stats['ignored'],
                 $stats['failed']
             ));
         }
