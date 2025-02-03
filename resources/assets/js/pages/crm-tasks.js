@@ -1,4 +1,8 @@
-import { afterLoadModalInitSelect2, select2Standard, select2Template } from '../configs/select2-config';
+import {
+  afterLoadModalInitSelect2,
+  select2Standard,
+  select2Template,
+} from '../configs/select2-config';
 import { generateCouponCode } from '../app/randoms';
 import { initDatepicker } from '../plugins/datepicker/datepicker';
 import { toFaNumber } from '../app/number-formatters.js';
@@ -46,24 +50,19 @@ const toggleCollapseTasks = (collapseState) => {
   if (collapseState === 'add-class') {
     $('.board-list-card').addClass('collapsed');
     return 'remove-class';
-  } else {
-    $('.board-list-card').removeClass('collapsed');
-    return 'add-class';
   }
+  $('.board-list-card').removeClass('collapsed');
+  return 'add-class';
 };
 
 const handleStateChange = (_this) => {
   const value = _this.val();
   const form = _this.closest('form');
   const isNeedToHideFollowupDate =
-    _this
-      .find('option[value=' + value + ']')
-      .hasClass('hidden-followup-date') ||
+    _this.find(`option[value=${value}]`).hasClass('hidden-followup-date') ||
     _this.hasClass('hidden-followup-date');
   const isNeedToReplaceFollowupDate =
-    _this
-      .find('option[value=' + value + ']')
-      .hasClass('replace-followup-date') ||
+    _this.find(`option[value=${value}]`).hasClass('replace-followup-date') ||
     _this.hasClass('replace-followup-date');
 
   if (isNeedToHideFollowupDate) {
@@ -127,10 +126,10 @@ export const crmTasknitializeHandlers = () => {
 
     let tabContentIndex = _this.index() - 1;
     if (_this.is('i')) {
-        tabContentIndex = tabContentIndex + (_this.parent().index());
+      tabContentIndex = tabContentIndex + _this.parent().index();
     }
     parent
-      .find('.tab-contents > .tab-content:eq(' + tabContentIndex + ')')
+      .find(`.tab-contents > .tab-content:eq(${tabContentIndex})`)
       .addClass('active');
     if (_this.attr('id') === 'proforma-invoice-tab') {
       mountApp(currentTaskMobile);
@@ -157,7 +156,7 @@ export const crmTasknitializeHandlers = () => {
     $(this).addClass('active');
 
     $('.all-progress .progress-level').addClass('d-none');
-    $('.all-progress .' + target).removeClass('d-none');
+    $(`.all-progress .${target}`).removeClass('d-none');
   });
 
   $(document).on('change', SELECTOR_USERS_REFER, function () {
@@ -165,7 +164,7 @@ export const crmTasknitializeHandlers = () => {
     $(this)
       .closest('form')
       .find('textarea[name=result]')
-      .val('انتقال به ' + name);
+      .val(`انتقال به ${name}`);
   });
 
   $(document).on('click', SELECTOR_USERS_EDIT, function () {
@@ -174,25 +173,19 @@ export const crmTasknitializeHandlers = () => {
 
   $(document).on(
     'change',
-    CREATE_TASK_USER_INPUT +
-      ',' +
-      CREATE_TASK_MOBILE_INPUT +
-      ',' +
-      CREATE_TASK_OWNER_INPUT +
-      ',' +
-      CREATE_TASK_EMAIL_INPUT +
-      ',' +
-      CREATE_TASK_NAME_INPUT +
-      ',' +
-      CREATE_TASK_ENTITY_INPUT,
+    `${CREATE_TASK_USER_INPUT},${CREATE_TASK_MOBILE_INPUT},${
+      CREATE_TASK_OWNER_INPUT
+    },${CREATE_TASK_EMAIL_INPUT},${CREATE_TASK_NAME_INPUT},${
+      CREATE_TASK_ENTITY_INPUT
+    }`,
     async function () {
-      let form = $(CREATE_TASK_FORM);
+      const form = $(CREATE_TASK_FORM);
       if (form.data('in-processing')) {
         return;
       }
       form.data('in-processing', true);
 
-      let user = $(CREATE_TASK_USER_INPUT).val(),
+      const user = $(CREATE_TASK_USER_INPUT).val(),
         mobile = $(CREATE_TASK_MOBILE_INPUT).val(),
         email = $(CREATE_TASK_EMAIL_INPUT).val(),
         owner = $(CREATE_TASK_OWNER_INPUT).val(),
@@ -226,11 +219,11 @@ export const crmTasknitializeHandlers = () => {
         response.success ||
         response.status === 200
       ) {
-        $('#response-message').html('');
+        $('#response-message .alert').addClass('d-none').html('');
         form.find('button[type=submit]').attr('disabled', false);
       } else {
-        let data = { response: response, tag: form };
-        taskAfterFailedAction(data);
+        const data = { response: response, tag: form };
+        manualTaskAfterFailedAction(data);
         form.find('button[type=submit]').attr('disabled', true);
       }
 
@@ -252,30 +245,30 @@ export const crmTasknitializeHandlers = () => {
       'crm_scope_filter=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
     window.location.href = this.href;
   });
- 
+
   unmountAppByClosingTaskDetailsModal();
 
   $(document).on('change', '#predefined-message', function () {
-      const _this = $(this),
-          variables = _this.data('variables');
-      let message = _this.val();
+    const _this = $(this),
+      variables = _this.data('variables');
+    let message = _this.val();
 
-      for (const key in variables) {
-          const value = variables[key];
-          message = message.replace(key, value)
-      }
+    for (const key in variables) {
+      const value = variables[key];
+      message = message.replace(key, value);
+    }
 
-      $('#notice-message').val(message)
+    $('#notice-message').val(message);
   });
 
-    $(document).on('change', '.show-message-form', function () {
-        const predefinedMessage = $('#predefined-message');
-        const noticeMessageParent = $('#notice-message').parent();
-        const isChecked = this.checked;
+  $(document).on('change', '.show-message-form', function () {
+    const predefinedMessage = $('#predefined-message');
+    const noticeMessageParent = $('#notice-message').parent();
+    const isChecked = this.checked;
 
-        predefinedMessage.prop('disabled', !isChecked);
-        noticeMessageParent.toggleClass('d-none', !isChecked);
-    });
+    predefinedMessage.prop('disabled', !isChecked);
+    noticeMessageParent.toggleClass('d-none', !isChecked);
+  });
 };
 
 const afterLoadTaskModal = (data) => {
@@ -317,7 +310,7 @@ const reloadCurrentTask = (data) => {
   let route = ajaxData.route;
 
   if (tab) {
-    route = route + '?tab=' + tab;
+    route = `${route}?tab=${tab}`;
     ajaxData.route = route;
     reloadBtn.attr('data-ajax', JSON.stringify(ajaxData));
   }
@@ -334,8 +327,17 @@ const taskAfterFailedAction = (data) => {
   v3handleError(form, response);
 };
 
+const manualTaskAfterFailedAction = (data) => {
+  const response = data.response;
+  data.tag
+    .find('#response-message .alert')
+    .removeClass('d-none')
+    .html(response.message.text ?? response.message);
+};
+
 window.reloadCurrentTask = reloadCurrentTask;
 window.taskAfterFailedAction = taskAfterFailedAction;
+window.manualTaskAfterFailedAction = manualTaskAfterFailedAction;
 window.afterLoadTaskModal = afterLoadTaskModal;
 window.afterSelectedUser = afterSelectedUser;
 window.taskModalLoading = taskModalLoading;
