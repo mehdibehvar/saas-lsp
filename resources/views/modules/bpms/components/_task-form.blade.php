@@ -1,6 +1,6 @@
 <form class="content row" method="post" data-jsc="ajax-form" enctype="multipart/form-data"
       action="{{ isset($taskInfo) ? safe_route('bpms.workflow.task.update', ['task' => $taskInfo->id, 'workflow' => $workflow->id]) : safe_route('bpms.workflow.task.store', ['workflow' => $workflow->id]) }}"
-      data-after-failed="taskAfterFailedAction" data-without-toast="true"
+      data-after-failed="manualTaskAfterFailedAction" data-without-toast="true"
       data-after-success="{{ $afterSuccess ?? 'refresh' }}" {{ $actionData ?? '' }}>
     @csrf
     <input type="hidden" name="validate_task_assignment_route"
@@ -11,7 +11,9 @@
     @if(isset($task))
         <input type="hidden" name="owner" value="{{ $task->owner_id }}">
     @endif
-    <div id="response-message"></div>
+    <div id="response-message">
+        <div class="alert bg-danger d-none" style="line-height:34px"></div>
+    </div>
 
     <div class="col-xxl-4 col-md-6">
         <div class="input-group">
