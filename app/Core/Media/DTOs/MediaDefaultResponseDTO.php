@@ -22,8 +22,11 @@ class MediaDefaultResponseDTO
     public function __construct(
         private readonly string $url,
         private readonly string $mimeType,
+        private readonly string $format,
+        private readonly string $type,
         private readonly string $extension,
         private readonly string $size,
+        private readonly array $sizeDetails = [],
         private readonly string $humanReadableSize,
         private readonly string $name,
         private readonly array $metaData = [],
@@ -81,5 +84,39 @@ class MediaDefaultResponseDTO
     public function getDimension(): array
     {
         return $this->dimension;
+    }
+
+    public function getFormat(): string
+    {
+        return $this->format;
+    }
+
+    public function getType(): string
+    {
+        return $this->type;
+    }
+
+    public function getSizeDetails(): array
+    {
+        return $this->sizeDetails;
+    }
+
+    public function toArray(): array
+    {
+        return [
+            'url' => $this->url,
+            'mime_type' => $this->mimeType,
+            'type' => $this->type,
+            'format' => $this->format,
+            'extension' => $this->extension,
+            'size' => $this->size,
+            'human_readable_size' => $this->humanReadableSize,
+            'name' => $this->name,
+            'meta_data' => $this->metaData,
+            'medium_thumbnail' => $this->mediumThumbnail,
+            'small_thumbnail' => $this->smallThumbnail,
+            'dimension' => $this->dimension,
+            'size_details' => $this->sizeDetails,
+        ];
     }
 }

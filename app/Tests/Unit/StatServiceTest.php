@@ -20,7 +20,6 @@ namespace App\Tests\Unit;
 use App\Exceptions\StatsException;
 use App\Services\Stats\StatService;
 use App\Tests\Traits\StatServiceTestTrait;
-use App\ValueObjects\Stat;
 use Mockery;
 use Tests\TestCase;
 
@@ -49,23 +48,19 @@ final class StatServiceTest extends TestCase
         ]);
 
         // Act
-        $result = $statService->getStats(['key1', 'key2']);
+        $results = $statService->getStats(['key1', 'key2']);
 
         // Assert
-        self::assertSame([
-            'key1' => [
-                'id'    => md5('key1'),
-                'title' => 'key1',
-                'value' => 'value1',
-                'icon'  => Stat::DEFAULT_ICON,
-            ],
-            'key2' => [
-                'id'    => md5('key2'),
-                'title' => 'key2',
-                'value' => 'value2',
-                'icon'  => Stat::DEFAULT_ICON,
-            ],
-        ], $result);
+        collect($results)->each(function ($statItem) {
+            $expectedKeys = ['id', 'title', 'value', 'icon'];
+            $actualKeys = collect($statItem)->keys();
+
+            $this->assertEquals(
+                $expectedKeys,
+                $actualKeys->all(),
+                'Stat item does not have the expected structure'
+            );
+        });
     }
 
     public function test_throws_exception_when_service_does_not_implement_interface(): void

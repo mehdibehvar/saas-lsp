@@ -4,6 +4,7 @@ namespace App\Modules\LMS\Enrollment\Services\Stat;
 
 use App\Collections\StatsCollection;
 use App\Contracts\StatsModuleInterface;
+use App\Core\Media\Entities\MediaLibrary;
 use App\Exceptions\StatsException;
 use App\Modules\LMS\Enrollment\Repositories\EnrollmentRepository;
 use App\Modules\LMS\Product\Repositories\ProductRepository;
@@ -25,11 +26,12 @@ class LMSStatService implements StatsModuleInterface
         $statsCollection = StatsCollection::getInstance();
 
         $statsCollection->add(
-            new Stat(
+            value: new Stat(
                 "total_enrollment",
-                $this->enrollmentRepository
+                value: $this->enrollmentRepository
                     ->whereNull('refunded_at')
-                    ->count()
+                    ->count(),
+                icon: MediaLibrary::get()->last()
             )
         );
 

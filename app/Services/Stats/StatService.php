@@ -43,11 +43,10 @@ class StatService
 
         $this->validateRequestedKeys($keys, $stats);
 
-        return array_filter(
+        return array_values(array_filter(
             $stats,
-            static fn ($key) => \in_array($key, $keys, true),
-            ARRAY_FILTER_USE_KEY
-        );
+            fn($stat) => in_array($stat['title'], $keys, true)
+        ));
     }
 
     private function loadModules(): Collection
@@ -81,7 +80,8 @@ class StatService
      */
     private function validateRequestedKeys(array $requestedKeys, array $availableStats): void
     {
-        $missingKeys = array_diff($requestedKeys, array_keys($availableStats));
+        $availableKeys = array_map(fn($stat) => $stat['title'], $availableStats);
+        $missingKeys = array_diff($requestedKeys, $availableKeys);
 
         if (!empty($missingKeys)) {
             throw StatsException::keysNotFound($missingKeys);

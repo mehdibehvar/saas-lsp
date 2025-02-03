@@ -12,6 +12,22 @@ use ReflectionException;
 
 trait StatServiceTestTrait
 {
+    public static array $iconStructureKeys = [
+        'url',
+        'mime_type',
+        'type',
+        'format',
+        'extension',
+        'size',
+        'human_readable_size',
+        'name',
+        'meta_data',
+        'medium_thumbnail',
+        'small_thumbnail',
+        'dimension' ,
+        'size_details'
+    ];
+
     /**
      * @throws ReflectionException
      */

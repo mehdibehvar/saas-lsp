@@ -29,7 +29,8 @@ class MediaObjectGenerator
 {
     public static function handleMedia(MediaEntityContract $media): MediaValueObjectResponseDTO
     {
-        list('type' => $type , 'format' => $format) = self::getTypeAndFormat($media->mime_type);
+        list('type' => $type, 'format' => $format) = MediaPropertyUtility::getTypeAndFormat($media->mime_type);
+
         return new MediaValueObjectResponseDTO(
             collectionName: $media->collection_name,
             url: $media->full_path_url,
@@ -38,7 +39,7 @@ class MediaObjectGenerator
             type: $type,
             extension: $media->extension,
             size: $media->size,
-            sizeDeatails: self::getSizeDetails($media->size),
+            sizeDetails: MediaPropertyUtility::getSizeDetails($media->size),
             humanReadableSize: $media->humanReadableSize,
             status: $media->status,
             name: $media->name_with_extension ?? $media->file_name,
@@ -68,7 +69,7 @@ class MediaObjectGenerator
     public static function handleMediaWithDefault(MediaWithDefaultGeneratorDTO $DTO): MediaValueObjectResponseDTO
     {
         $mediaCollection = \is_array($DTO->getModel()->media) ? collect($DTO->getModel()->media) : $DTO->getModel()->media;
-        $media           = $mediaCollection->firstWhere('collection_name', $DTO->getCollectionName());
+        $media = $mediaCollection->firstWhere('collection_name', $DTO->getCollectionName());
         if (!$media) {
             return self::getDefaultMedia($DTO);
         }
@@ -79,19 +80,18 @@ class MediaObjectGenerator
     private static function getDefaultMedia(MediaWithDefaultGeneratorDTO $DTO): MediaValueObjectResponseDTO
     {
         $entityDefaultMedia = $DTO->getModel()->getMediaDefaultReplacements();
-        $defaultMediaKey    = $entityDefaultMedia[$DTO->getCollectionName()] ?? MediaDefaultsEnum::IMAGE1280x720->value;
-        $defaultMedia       = MediaDefaultReplacement::handleDefaultMedia($defaultMediaKey);
-        list('type' => $type, 'format' => $format) = self::getTypeAndFormat($defaultMedia->getMimeType());
+        $defaultMediaKey = $entityDefaultMedia[$DTO->getCollectionName()] ?? MediaDefaultsEnum::IMAGE1280x720->value;
+        $defaultMedia = MediaDefaultReplacement::handleDefaultMedia($defaultMediaKey);
 
         return new MediaValueObjectResponseDTO(
             collectionName: $DTO->getCollectionName(),
             url: $defaultMedia->getUrl(),
             mimeType: $defaultMedia->getMimeType(),
-            format: $format,
-            type: $type,
+            format: $defaultMedia->getFormat(),
+            type:  $defaultMedia->getType(),
             extension: $defaultMedia->getExtension(),
             size: $defaultMedia->getSize(),
-            sizeDeatails: self::getSizeDetails($defaultMedia->getSize()),
+            sizeDetails: $defaultMedia->getSizeDetails(),
             humanReadableSize: $defaultMedia->getHumanReadableSize(),
             status: MediaStatusEnum::ACTIVE->value,
             name: $defaultMedia->getName(),
@@ -134,7 +134,7 @@ class MediaObjectGenerator
         $width  = (int) $media->custom_properties['width']   ?? 0;
         $height = (int) $media->custom_properties['height'] ?? 0;
 
-        return resolve(DimensionUtility::class)->calculate($width, $height);
+        return resolve(MediaPropertyUtility::class)->calculate($width, $height);
     }
 
     private static function getMediumThumbnail($media): array
@@ -169,26 +169,6 @@ class MediaObjectGenerator
             'url'    => $media->full_path_url,
             'width'  => (int) $media->custom_properties['width']   ?? 0,
             'height' => (int) $media->custom_properties['height'] ?? 0,
-        ];
-    }
-
-    private static function getTypeAndFormat($mime_type): array
-    {
-        if (empty($mime_type) || !str_contains($mime_type, '/')) {
-            return ['type' => '', 'format' =>''];
-        }
-
-        $parts = explode('/', $mime_type);
-        return ['type' => $parts[0], 'format' => $parts[1]];
-    }
-
-    private static function getSizeDetails($size): array
-    {
-        return [
-            'bytes' => $size,
-            'human' => [
-                'default' => file_size_human_readable($size),
-            ]
         ];
     }
 }

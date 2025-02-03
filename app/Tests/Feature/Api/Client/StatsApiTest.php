@@ -19,7 +19,6 @@ namespace App\Tests\Feature\Api\Client;
 
 use App\Exceptions\StatsException;
 use App\Tests\Traits\StatServiceTestTrait;
-use App\ValueObjects\Stat;
 use Tests\APITestBase;
 
 /**
@@ -47,23 +46,30 @@ final class StatsApiTest extends APITestBase
             ->getJson($this->getRoute($data));
 
         // assert
-        $response->assertStatus(200)
+        $response
+            ->assertOk()
+            ->assertJsonPath('status', true)
             ->assertJson([
                 'status' => true,
                 'result' => [
                     'key1' => [
-                        'id'    => md5('key1'),
+                        'id'    => "c2add694bf942dc77b376592d9c862cd",
                         'title' => 'key1',
                         'value' => 'value1',
-                        'icon'  => Stat::DEFAULT_ICON,
                     ],
                     'key2' => [
-                        'id'    => md5('key2'),
+                        'id'    => "78f825aaa0103319aaa1a30bf4fe3ada",
                         'title' => 'key2',
                         'value' => 'value2',
-                        'icon'  => Stat::DEFAULT_ICON,
                     ],
                 ],
+            ])
+            ->assertJsonStructure([
+                'result' => [
+                    '*' => [
+                        'icon' => self::$iconStructureKeys
+                    ]
+                ]
             ])
         ;
     }
