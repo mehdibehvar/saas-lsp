@@ -332,9 +332,11 @@ class ProductController extends Controller
     {
         $meta = $product->meta;
         $seo = $product->seo;
-        $meta['slogan'] = strip_tags($request->get('slogan'));
+        $meta['slogan'] = $request->get('slogan') ? strip_tags($request->get('slogan')) : null;
         $meta['short_description'] = $request->get('short_description');
-        $meta['demo_video_urls'] = array_filter(explode("\r\n", $request->get('demo_video_urls')), 'is_valid_url');
+        $meta['demo_video_urls'] = $request->get('demo_video_urls') ?
+            array_filter(explode("\r\n", $request->get('demo_video_urls')), 'is_valid_url') :
+            [];
 
         $seo['title'] = $request->get('seo_title');
         $seo['description'] = $request->get('seo_description');
