@@ -354,4 +354,12 @@
       padding: calc(var(--base-gutter) / 2.5) calc(var(--base-gutter) * 0.85);
     }
   }
+  &.xs {
+    > * {
+      font-size: 11px;
+      line-height: 11px;
+      font-weight: 500;
+      padding: calc(var(--base-gutter) / 3) calc(var(--base-gutter) * 0.65);
+    }
+  }
 }

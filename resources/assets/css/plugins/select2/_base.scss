@@ -288,3 +288,6 @@
   background: var(--primary-7) !important;
   color: var(--primary-30) !important;
 }
+.select2-container--open{
+  z-index: 100000000 !important;
+}

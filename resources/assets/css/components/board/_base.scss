@@ -16,7 +16,7 @@ $prefix: '.board';
     flex-direction: column;
     flex-shrink: 0;
     background-color: var(--primary-15);
-    border-radius: calc(var(--base-radius) * 1.5);
+    border-radius: var(--base-radius);
     box-sizing: border-box;
     height: fit-content;
     max-height: calc(100% - 2px);
@@ -78,9 +78,6 @@ $prefix: '.board';
     &-card {
       border-radius: 8px;
       background-color: #fff;
-      box-shadow:
-        0 1px 1px rgba(18, 115, 235, 0.2),
-        0 0 1px rgba(18, 115, 235, 0.075);
       color: var(--secondary);
       cursor: pointer;
       display: block;
@@ -210,9 +207,7 @@ $prefix: '.board';
           rgb(246, 236, 213) 29%,
           rgba(255, 255, 255, 1) 75%
         );
-        box-shadow:
-          0 0 1px rgba(252, 161, 32, 0.5),
-          0 1px 2px rgba(252, 161, 32, 0.5);
+        border: solid 1px var(--warning-50);
       }
       &:hover #{$prefix}-btn,
       #{$prefix}-btn.dropdown.show {

@@ -4,11 +4,9 @@
             <div class="row">
                 <div class="col-xxl-9 col-xl-8 col-lg-7 col-md-8 d-flex align-items-center gap-2">
                     <img class="avatar lg ms-2" data-tooltip="{{ $task->owner->display_name ?? 'سیستم' }}"
-                         style="border-radius: 7px;"
                          src="{{ $task->owner?->avatar_image['url'] ?? \App\Core\Media\Enums\MediaDefaultsEnum::USER->getViteUrl() }}">
                     <span>{{ $task->entity_title }}</span>
-                    <span class="text-secondary-30 d-none d-md-inline">/</span>
-                    <span class="badge-primary-light sm rounded">
+                    <span class="badge-primary-light sm">
                         {{ $task->created_by ? 'ثبت دستی' : 'ثبت سیستمی' }}
                     </span>
                 </div>
@@ -33,7 +31,7 @@
                 @if(!$workflow->variables->where('is_key', '=', true)->isEmpty())
                     @foreach($workflow->variables->where('is_key', '=', true) as $variable)
                         <p class="t-text text-secondary-70 d-flex gap-3">
-                            <span style="font-weight: bold">{{ $variable->name_fa }}</span>
+                            <span class="fw-700">{{ $variable->name_fa }}</span>
                             <span>{{ $task->getVariableValue($variable) }}</span>
                         </p>
                     @endforeach

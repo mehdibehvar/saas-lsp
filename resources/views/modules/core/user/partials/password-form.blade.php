@@ -17,14 +17,14 @@
                 </p>
             </div>
         </div>
-        <div class="col-12 col-md-4 col-xl-3 col-xxl-2">
+        <div class="col-12 col-md-4 col-xl-3 col-xxl-2 d-flex">
             <label class="lg icon-light"><i class="icon si-key"></i>تغیر رمز عبور :</label>
         </div>
         <div class="col-9 col-sm-7 col-md-4">
-            <div class="input">
+            <div class="input-group">
+                <label>رمز عبور</label>
                 <input type="text" name="password" class="ltr"
                        value="{{ \Illuminate\Support\Str::random(12) }}">
-                <label>رمز عبور</label>
             </div>
         </div>
         <div class="col-3 col-xl-2">
