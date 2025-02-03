@@ -12,9 +12,7 @@ class ModelHashId
 
     public static function encode(int|string $key): string
     {
-        $service = new Hashids(config('hashid.global.salt'), self::MIN_HASH_LENGTH);
-
-        return 'h' . $service->encode($key);
+        return 'h' . self::getHashidsService()->encode($key);
     }
 
     public static function decode(null|string $value): int|string|null
@@ -33,8 +31,7 @@ class ModelHashId
 
         try {
             $value = ltrim($value, 'h');
-            $service = new Hashids(config('hashid.global.salt'), self::MIN_HASH_LENGTH);
-            $decoded = $service->decode($value);
+            $decoded = self::getHashidsService()->decode($value);
             if (! empty($decoded)) {
                 $value = $decoded[0];
             }
@@ -57,5 +54,13 @@ class ModelHashId
         }
 
         return false;
+    }
+
+    private static function getHashidsService(): Hashids
+    {
+        return new Hashids(
+            config('hashid.global.salt'),
+            self::MIN_HASH_LENGTH
+        );
     }
 }
