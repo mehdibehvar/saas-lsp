@@ -15,6 +15,7 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
+use App\Modules\SalesFlow\Receivable\Http\Controllers\API\V3\Admin\CartController;
 use App\Utilities\V3RoutesAdaptor;
 use Illuminate\Support\Facades\Route;
 
@@ -25,7 +26,7 @@ Route::prefix('salesflow/invoice')
         V3RoutesAdaptor::createRoute(
             'GET',
             'list',
-            \App\Modules\SalesFlow\Receivable\Http\Controllers\API\V3\Admin\CartController::class,
+            CartController::class,
             'index',
             'modules.salesflow.invoice.list',
             function () {
@@ -33,7 +34,7 @@ Route::prefix('salesflow/invoice')
                     'search' => 'type:2,3;',
                     'searchFields' => 'type:in;',
                     'searchJoin' => 'and',
-                    'includes' => 'creator,user,coupon,items.entity,payments.comments,comment,checkedBy',
+                    'includes' => 'creator,user,user.media,coupon,items.entity,payments.comments,comment,checkedBy',
                     'withCount' => 'items',
                     'orderBy' => 'created_at',
                     'sortedBy' => 'desc'
@@ -41,17 +42,14 @@ Route::prefix('salesflow/invoice')
 
                 $filter = request('tab', 'waiting');
                 if ($filter === 'waiting') {
-                    $filters['search'] = 'type:2;status:draft;';
-                    $filters['searchFields'] = 'type:=;status:=;';
+                    $filters['customFilters'] = 'waiting';
                 } elseif ($filter === 'today') {
                     $filters['orderBy'] = 'payments|due_date;';
-                    $filters['search'] .= 'payments.due_date:today;';
-                    $filters['searchFields'] .= 'payments.due_date:between;';
+                    $filters['customFilters'] = 'today';
                 } elseif ($filter === 'delayed') {
                     $filters['orderBy'] = 'payments|due_date;';
                     $filters['sortedBy'] = 'asc';
-                    $filters['search'] .= 'payments.due_date:'.now()->startOfDay()->toDateTimeLocalString().';';
-                    $filters['searchFields'] .= 'payments.due_date:<;';
+                    $filters['customFilters'] = 'delayed';
                 }
 
                 if (request()->filled('s')) {

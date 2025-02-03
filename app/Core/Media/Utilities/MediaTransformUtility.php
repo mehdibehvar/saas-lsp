@@ -2,7 +2,9 @@
 
 namespace App\Core\Media\Utilities;
 
+use App\Core\Media\DTOs\MediaValueObjectResponseDTO;
 use App\Core\Media\DTOs\MediaWithDefaultGeneratorDTO;
+use App\Core\Media\Entities\Contracts\MediaEntityContract;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Http\Transformers\V3\Client\ImageTransformer;
@@ -72,10 +74,28 @@ class MediaTransformUtility
             collectionName: $collection->value,
         ))->toArray();
 
-        unset($mediaObject['user']);
-        unset($mediaObject['key_name']);
-        unset($mediaObject['stream_id']);
-        unset($mediaObject['stream_service']);
+        return self::cleanupMediaObject($mediaObject);
+    }
+
+    public static function transformSingleMedia(MediaEntityContract $media): array
+    {
+        $mediaObject = MediaObjectGenerator::handleMedia($media)->toArray();
+
+        return self::cleanupMediaObject($mediaObject);
+    }
+
+    private static function cleanupMediaObject(array $mediaObject): array
+    {
+        $fieldsToRemove = [
+            'user',
+            'key_name',
+            'stream_id',
+            'stream_service'
+        ];
+
+        foreach ($fieldsToRemove as $field) {
+            unset($mediaObject[$field]);
+        }
 
         return $mediaObject;
     }

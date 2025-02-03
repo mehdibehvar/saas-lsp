@@ -17,30 +17,29 @@ class AppInstallBoxesWidget extends BaseWidget
 
     public function card(): Card
     {
-        $totalAppInstall = User::query()
+        $todayAppInstall = User::query()
             ->whereDate('app_install_date', '>=', now()->startOfDay())
             ->count();
         $recent1MonthAppInstall = User::query()
             ->where('app_install_date', '>=', now()->subMonth()->startOfDay())
             ->count();
-        $recent3MonthAppInstall = User::query()
-            ->whereDate('app_install_date', '>=', now()->subMonths(3)->startOfDay())
-            ->count();
         $recent12MonthAppInstall = User::query()
             ->whereDate('app_install_date', '>=', now()->subMonths(12)->startOfDay())
+            ->count();
+        $totalAppInstall = User::query()
             ->count();
 
         return (new Card())
             ->addCard(
-                'تعداد کل نصب',
+                'تعداد نصب امروز',
                 [
-                    $totalAppInstall,
+                    $todayAppInstall,
                 ],
                 ColorEnum::Primary,
                 'si-chart-line'
             )
             ->addCard(
-                'تعداد نصب در یک ماه اخیر',
+                'تعداد نصب ۱ ماه اخیر',
                 [
                     $recent1MonthAppInstall,
                 ],
@@ -49,17 +48,17 @@ class AppInstallBoxesWidget extends BaseWidget
 
             )
             ->addCard(
-                'تعداد نصب در سه ماه اخیر',
+                'تعداد نصب ۱ سال اخیر',
                 [
-                    $recent3MonthAppInstall,
+                    $recent12MonthAppInstall,
                 ],
                 ColorEnum::Success,
                 'si-chart-line'
             )
             ->addCard(
-                'تعداد نصب در 12 ماه اخیر',
+                'تعداد نصب کل',
                 [
-                    $recent12MonthAppInstall,
+                    $totalAppInstall,
                 ],
                 ColorEnum::Danger,
                 'si-chart-line'

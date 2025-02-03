@@ -81,6 +81,6 @@ final class ReplyLiked extends BaseBusinessEvent
                     },
                 )
             )
-            ;
+        ;
     }
 }

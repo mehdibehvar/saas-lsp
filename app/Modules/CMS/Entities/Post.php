@@ -197,7 +197,23 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
         ;
     }
 
+    /**
+     * @deprecated TODO: use author instead then remove this
+     * @see Post::author()
+     *
+     * @author Behnam Moradi
+     */
     public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'author_id', 'id');
+    }
+
+    /**
+     * Get the author of the post.
+     *
+     * @author Behnam Moradi
+     */
+    public function author(): BelongsTo
     {
         return $this->belongsTo(User::class, 'author_id', 'id');
     }

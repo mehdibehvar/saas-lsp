@@ -78,7 +78,7 @@ final class TopicVerified extends BaseBusinessEvent
             },
             '#topic.url#' => function (self $event) {
                 return UrlParser::parse($event->reply->topic, setting('support_topic_url_variabled'));
-            }
+            },
         ];
     }
 

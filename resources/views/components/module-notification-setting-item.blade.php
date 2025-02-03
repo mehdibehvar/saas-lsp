@@ -43,12 +43,12 @@
                           rows="3">{{ $data->content_mail }}</textarea>
             </div>
         </div>
-        <div class="footer">
-            <span class="ms-auto t-subtitle">متغیرهای قابل استفاده در متن:</span>
+        <div class="footer" style="flex-wrap: wrap;justify-content: left;">
+            <span class="ms-auto t-subtitle" style="min-width: 200px">متغیرهای قابل استفاده در متن:</span>
             @foreach($data->custom_variable_keys as $key)
-                <div data-jsc="copy" data-value="#{{$key}}#" data-tooltip="برای کپی کلیک کنید"
+                <div data-jsc="copy" data-value="{{$key}}" data-tooltip="برای کپی کلیک کنید"
                      class="badge-primary-light rounded sm ltr hoverable cursor-pointer copy-toast">
-                    #{{$key}}#
+                    {{$key}}
                 </div>
             @endforeach
         </div>

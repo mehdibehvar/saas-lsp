@@ -1,10 +1,12 @@
 @include utility-max-mixin('--lg');
-.hover-action .ha-show {
-  opacity: 1 !important;
-}
-
 .hover-action {
   .ha-show {
     opacity: 1 !important;
+    &.d-none-to-flex {
+      display: flex !important;
+    }
+    &.d-none{
+      display: none !important;
+    }
   }
 }

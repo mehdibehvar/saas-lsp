@@ -123,8 +123,23 @@ class PayFlowUtils
     public function cartIsExpired(): bool
     {
         $cart = $this->payment->cart;
+        $expiresAt = $cart->expires_at;
 
-        return $cart->expires_at && $cart->expires_at->isPast();
+        return $cart->type->isProforma() && $expiresAt && $expiresAt->isPast();
+    }
+
+    public function cartIsDisapproved(): bool
+    {
+        $cart = $this->payment->cart;
+
+        return $cart->type->isProforma() && null === $cart->checked_at;
+    }
+
+    public function cartIsCanceled(): bool
+    {
+        $cart = $this->payment->cart;
+
+        return $cart->status->isCanceled();
     }
 
     public function checkSnappayGatewayForInstallment(): bool
@@ -140,6 +155,34 @@ class PayFlowUtils
             $redirectUrl,
             PaymentTransferObject::FAILED,
             'کاربر گرامی، پیش فاکتور مورد نظر منقضی شده است. در صورت لزوم برای صدور پیش‌فاکتور جدید با پشتیبانی تماس بگیرید',
+            $this->payment->source_device
+        );
+    }
+
+    public function handleDisapprovedCart(string $redirectUrl): PaymentTransferObject
+    {
+        $this->storeError(PaymentErrorCode::DISAPPROVED_CART);
+
+        return new PaymentTransferObject(
+            $redirectUrl,
+            PaymentTransferObject::FAILED,
+            'کاربر گرامی، پیش فاکتور مورد نظر هنوز تایید نشده است. در صورت لزوم برای پیگیری با پشتیبانی تماس بگیرید',
+            $this->payment->source_device
+        );
+    }
+
+    public function handleCanceledCart(string $redirectUrl): PaymentTransferObject
+    {
+        $cart = $this->payment->cart;
+        $this->storeError(PaymentErrorCode::CANCELED_CART);
+        $message = $cart->type->isCart()
+            ? 'کاربر گرامی، سبد خرید شما لغو شده است جهت خرید محصول مورد نظر لطفا مجددا اقدام کنید.'
+            : 'کاربر گرامی، فاکتور خرید شما لغو شده است لطفا جهت صدور مجدد فاکتور با تیم پشتیبانی تماس بگیرید.';
+
+        return new PaymentTransferObject(
+            $redirectUrl,
+            PaymentTransferObject::FAILED,
+            $message,
             $this->payment->source_device
         );
     }

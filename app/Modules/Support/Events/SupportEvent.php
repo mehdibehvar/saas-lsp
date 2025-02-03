@@ -20,7 +20,7 @@ abstract class SupportEvent extends BaseBusinessEvent
             },
             '#topic.url#' => function (self $event) {
                 return UrlParser::parse($event->topic, setting('support_topic_url_variabled'));
-            }
+            },
         ];
     }
 

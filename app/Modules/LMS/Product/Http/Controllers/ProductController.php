@@ -103,16 +103,13 @@ class ProductController extends Controller
             ]);
         }
 
-        $registerSetting = Setting::query()
-            ->where('key', 'required_registration_fields')
-            ->first();
         $gateways = Gateway::query()
             ->where('is_active', true)
             ->get(['id', 'name_fa', 'is_default']);
 
         return WebResponse::view(
             'modules.lms.product.list',
-            compact('products', 'menus', 'registerSetting', 'gateways')
+            compact('products', 'menus', 'gateways')
         );
     }
 

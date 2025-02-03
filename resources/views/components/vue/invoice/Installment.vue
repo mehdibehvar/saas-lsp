@@ -185,7 +185,7 @@ watch(
       </label>
       <div class="start-0 position-absolute mb-2 performa-date-picker-absolute">
         <date-picker
-          placeholder="مهلت پرداخت"
+          placeholder="تاریخ انقضای فاکتور"
           name="expires_at"
           :format="DATE_FORMAT.VALUE_FORMAT"
           :display-format="DATE_FORMAT.DISPLAY_FORMAT"

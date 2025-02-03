@@ -1,6 +1,6 @@
 <script setup>
 import { onMounted, ref, computed, watch } from 'vue';
-
+import {createClientUrl} from '@assets/js/app/utilities/common';
 const props = defineProps({
   proformaList: {
     type: Array,
@@ -11,7 +11,6 @@ const props = defineProps({
     required: true,
   },
 });
-
 const list = ref([]);
 
 const titles = computed(() =>
@@ -48,7 +47,6 @@ watch(
   },
 );
 </script>
-
 <template>
   <div>
     <div v-if="list.length > 0" class="d-flex flex-column gap-3">
@@ -72,6 +70,7 @@ watch(
             </div>
 
             <span class="subtitle">{{ item.final_price.readable }} تومان</span>
+            <a :href="createClientUrl('/payment/invoice/', item.hash_id)" class="icon si-external-link-r xs" target="_blank"></a>
           </div>
         </div>
       </div>

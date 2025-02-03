@@ -21,13 +21,11 @@ use App\Criteria\WhereCriteria;
 use App\Criteria\WhereInCriteria;
 use App\Utilities\ModelHashId;
 use Doctrine\DBAL\Query\QueryBuilder as DBALQueryBuilder;
-use Hashids\Hashids;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
 use Prettus\Repository\Contracts\CriteriaInterface;
 use Prettus\Repository\Eloquent\BaseRepository as BaseRepo;
 use Prettus\Repository\Exceptions\RepositoryException;
@@ -47,6 +45,13 @@ abstract class BaseRepository extends BaseRepo
     private array $includes = [];
 
     private array $whiteListOperators = ['>=', '<=', '<', '>'];
+
+    protected array $customFilters = [];
+
+    public function getCustomFilters(): array
+    {
+        return $this->customFilters;
+    }
 
     public function queryWithAppliesAndFilter(): QueryBuilder
     {
