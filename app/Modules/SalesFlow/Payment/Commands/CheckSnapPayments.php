@@ -88,7 +88,7 @@ class CheckSnapPayments extends Command
             $payment->save();
             $user = $payment->cart->user;
             event(new PaymentPaid($payment, $user));
-            event(new SalesFlowCompleted($payment->cart, $user));
+            event(new SalesFlowCompleted($payment->cart, $payment, $user));
             DB::commit();
         } catch (\Exception $exception) {
             DB::rollBack();

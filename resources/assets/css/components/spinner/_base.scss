@@ -50,6 +50,9 @@
 .spinner {
   width: var(--spinner-size);
   height: var(--spinner-size);
+  &:before{
+    right: 0;
+  }
 }
 .spinner-right {
   padding-right: var(--spinner-p) !important;

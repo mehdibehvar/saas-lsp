@@ -1,6 +1,6 @@
 <form class="ajax-form" method="post" action="{{ safe_route('core.user.update-mobile-directly') }}"
-      data-jsc="ajax-form">
-    <div class="row align-items-center gy-2">
+    data-jsc="ajax-form">
+    <div class="row align-items-center">
         @csrf
         @method('PUT')
         <input type="hidden" name="user_id" value="{{ $user->id }}">
@@ -13,16 +13,16 @@
 
             </p>
         </div>
-        <div class="col-12 col-md-4 col-xl-3">
+        <div class="col-12 col-md-4 col-xl-3 d-flex">
             <label class="lg icon-light">
                 <i class="icon si-smartphone"> </i>
                 تغییر شماره موبایل:
             </label>
         </div>
-        <div class="col-12 col-md-6 col-xl-4">
-            <div class="input">
-                <input type="text" name="mobile" class="ltr" value="{{ $user->mobile }}">
+        <div class="col-12 col-md-8 col-xl-5">
+            <div class="input-group">
                 <label>شماره موبایل</label>
+                <input type="text" name="mobile" class="ltr" value="{{ $user->mobile }}">
             </div>
         </div>
         <div class="col-12">

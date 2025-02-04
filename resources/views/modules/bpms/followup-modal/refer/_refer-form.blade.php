@@ -66,9 +66,9 @@
                     <div class="col-12 pb-2">
                         <div class="input-group">
                             <label class="fw-500">احتمال موفقیت</label>
-                            <div class="d-flex justify-content-center align-items-center gap-2">
+                            <div class="d-flex justify-content-center align-items-center gap-1">
                                 @foreach($successProbability as $case)
-                                    <input type="radio" name="success_probability" class="radio-image"
+                                    <input type="radio" name="success_probability" class="radio-image sm"
                                            {{ $followupManager->lastFollowupTask?->success_probability == $case ? 'checked' : '' }}
                                            value="{{ $case->value }}" data-tooltip="{{ $case->toPersian() }}"
                                            style="background-image: url({{ $case->toImage() }}) !important;">

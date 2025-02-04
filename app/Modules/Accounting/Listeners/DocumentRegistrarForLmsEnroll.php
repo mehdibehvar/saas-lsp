@@ -30,7 +30,6 @@ use App\Modules\LMS\Product\Entities\Product as LMSProduct;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Payment\Entities\Gateway;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
-use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use App\Modules\SalesFlow\Payment\Utilities\GatewayConfigs;
 use App\Services\Tax;
 use Carbon\Carbon;
@@ -43,13 +42,37 @@ class DocumentRegistrarForLmsEnroll
 
     public function __construct(
         protected CartItem $item,
-        protected User $user
+        protected Payment  $payment,
+        protected User     $user
     ) {
+        $this->payment->refresh();
+        if (null === $this->item->cart) {
+            throw new \InvalidArgumentException('Cart item not found in database');
+        }
+
+        if (! $this->item->cart->status->isPaid()) {
+            throw new \InvalidArgumentException('Cart is not paid yet');
+        }
+
+        if (! $this->payment->status->isPaid()) {
+            throw new \InvalidArgumentException('Payment is not paid yet');
+        }
+
+        if (null === $this->item->entity) {
+            throw new \InvalidArgumentException('Entity not found in database');
+        }
+
+        if (! $this->user->is($this->item->cart->user)) {
+            throw new \InvalidArgumentException('Current user is not equal to cart user');
+        }
     }
 
     public function handle(): void
     {
-        $amount = $this->item->final_price;
+        if ($this->isDocumentRegistered()) {
+            return;
+        }
+        $amount = $this->getAmount();
         if ($amount <= 0) {
             return;
         }
@@ -91,43 +114,65 @@ class DocumentRegistrarForLmsEnroll
             amount: $amount
         );
         $data->description1 = \sprintf('سند پرداخت %s', $this->item->entity_title);
-        $document           = DocumentMapper::entityMap(new AccountingDocument(), $data);
+        if ($this->item->cart->is_installment) {
+            $data->description2 = \sprintf(
+                'قسط پرداخت شده به مبلغ %s تومان مربوط به شماره فاکتور %s می باشد.',
+                number_format($this->payment->amount),
+                $this->item->cart->hash_id,
+            );
+        }
+        $document = DocumentMapper::entityMap(
+            document: new AccountingDocument,
+            data: $data,
+            payment: $this->payment
+        );
         $document->save();
 
         return $document;
     }
 
-    private function getUserMorphClass(): string
+    private function getGateway(): Gateway
     {
-        return (new User())->getMorphClass();
-    }
-
-    private function getSuccessPayment(): ?Payment
-    {
-        return $this->item->cart->payments
-            ->where('status', '=', PaymentStatus::PAID)
-            ->first()
-        ;
-    }
-
-    private function getGateway(): ?Gateway
-    {
-        return $this->getSuccessPayment()?->gateway;
+        return $this->payment->gateway;
     }
 
     private function getVerifiedAt(): ?Carbon
     {
-        return $this->getSuccessPayment()?->verified_at;
+        return $this->payment->verified_at;
+    }
+
+    private function getAmount(): float
+    {
+        if (! $this->item->cart->is_installment) {
+            return $this->item->final_price;
+        }
+
+        return $this->calculateInstallmentAmount();
+    }
+
+    private function calculateInstallmentAmount(): float
+    {
+        $percentage = $this->getItemPercentageOfTotal(
+            $this->item->cart->total_price,
+            $this->item->price
+        );
+
+        return $this->payment->amount * ($percentage / 100);
+    }
+
+    private function getItemPercentageOfTotal(float $totalPrice, float $itemPrice): float
+    {
+        return ($itemPrice / $totalPrice) * 100;
     }
 
     private function getVat(): float
     {
-        return (int) setting('tax_percentage', 9) / 100;
+        return setting('tax_percentage', 9) / 100;
     }
 
     private function getAmountVat(float $amount, float $vat): float
     {
-        return round(($amount / (1 + $vat)) * $vat);
+        return round(($amount / (1 + $vat)) * $vat, 1);
     }
 
     private function registrationPaymentGatewayDebtorRecord(
@@ -142,8 +187,8 @@ class DocumentRegistrarForLmsEnroll
             debtorAmount  : $amount
         );
         $data->paymentAt  = $this->getVerifiedAt();
-        $data->entityType = $this->getGateway()?->getMorphClass();
-        $data->entityId   = $this->getGateway()?->getKey();
+        $data->entityType = $this->getGateway()->getMorphClass();
+        $data->entityId   = $this->getGateway()->getKey();
         RecordMapper::entityMap(new AccountingRecord(), $data)
             ->save()
         ;
@@ -161,7 +206,7 @@ class DocumentRegistrarForLmsEnroll
             debtorAmount  : 0
         );
         $data->paymentAt  = $this->getVerifiedAt();
-        $data->entityType = $this->getUserMorphClass();
+        $data->entityType = $this->user->getMorphClass();
         $data->entityId   = $this->user->getKey();
         RecordMapper::entityMap(new AccountingRecord(), $data)
             ->save()
@@ -180,7 +225,7 @@ class DocumentRegistrarForLmsEnroll
             debtorAmount  : $amount
         );
         $data->paymentAt  = $this->getVerifiedAt();
-        $data->entityType = $this->getUserMorphClass();
+        $data->entityType = $this->user->getMorphClass();
         $data->entityId   = $this->user->getKey();
         RecordMapper::entityMap(new AccountingRecord(), $data)
             ->save()
@@ -199,7 +244,7 @@ class DocumentRegistrarForLmsEnroll
             debtorAmount  : 0
         );
         $data->paymentAt  = $this->getVerifiedAt();
-        $data->entityType = $this->item->entity->getMorphClass();
+        $data->entityType = $this->item->entity_type;
         $data->entityId   = $this->item->entity_id;
         RecordMapper::entityMap(new AccountingRecord(), $data)
             ->save()
@@ -235,8 +280,8 @@ class DocumentRegistrarForLmsEnroll
             debtorAmount  : 0
         );
         $data->paymentAt  = $this->getVerifiedAt();
-        $data->entityType = $this->getGateway()?->getMorphClass();
-        $data->entityId   = $this->getGateway()?->id;
+        $data->entityType = $this->getGateway()->getMorphClass();
+        $data->entityId   = $this->getGateway()->id;
         RecordMapper::entityMap(new AccountingRecord(), $data)
             ->save()
         ;
@@ -254,7 +299,7 @@ class DocumentRegistrarForLmsEnroll
         ;
     }
 
-    private function getTeacherShare(float $price, $teacher): float
+    private function getTeacherShare(float $price, User $teacher): float
     {
         return round($price * ((int) $teacher->pivot->share / 100));
     }
@@ -291,7 +336,7 @@ class DocumentRegistrarForLmsEnroll
             debtorAmount  : $teacherShare
         );
         $data->paymentAt  = $this->getVerifiedAt();
-        $data->entityType = $this->getUserMorphClass();
+        $data->entityType = $teacher->getMorphClass();
         $data->entityId   = $teacher->id;
         RecordMapper::entityMap(new AccountingRecord(), $data)
             ->save()
@@ -311,9 +356,19 @@ class DocumentRegistrarForLmsEnroll
             debtorAmount  : 0
         );
         $data->paymentAt  = $this->getVerifiedAt();
-        $data->entityType = $this->getUserMorphClass();
+        $data->entityType = $teacher->getMorphClass();
         $data->entityId   = $teacher->id;
         RecordMapper::entityMap(new AccountingRecord(), $data)
             ->save();
+    }
+
+    private function isDocumentRegistered(): bool
+    {
+        return AccountingDocument::query()
+            ->where('payment_id', '=', $this->payment->id)
+            ->where('entity_type', '=', $this->item->entity_type)
+            ->where('entity_id', '=', $this->item->entity_id)
+            ->exists()
+        ;
     }
 }

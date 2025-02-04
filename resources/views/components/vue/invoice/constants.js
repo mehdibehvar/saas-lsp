@@ -63,7 +63,7 @@ export const SEARCH_PARAMS = {
   SEARCH_JOIN: 'and',
   WITH_COUNT: 'payments',
   ORDER_BY: 'created_at',
-  SORT_DIRECTION: 'asc',
+  SORT_DIRECTION: 'desc',
 };
 
 // Initial States
