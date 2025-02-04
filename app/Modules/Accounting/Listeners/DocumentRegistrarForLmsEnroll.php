@@ -69,6 +69,9 @@ class DocumentRegistrarForLmsEnroll
 
     public function handle(): void
     {
+        if ($this->isDocumentRegistered()) {
+            return;
+        }
         $amount = $this->getAmount();
         if ($amount <= 0) {
             return;
@@ -357,5 +360,15 @@ class DocumentRegistrarForLmsEnroll
         $data->entityId   = $teacher->id;
         RecordMapper::entityMap(new AccountingRecord(), $data)
             ->save();
+    }
+
+    private function isDocumentRegistered(): bool
+    {
+        return AccountingDocument::query()
+            ->where('payment_id', '=', $this->payment->id)
+            ->where('entity_type', '=', $this->item->entity_type)
+            ->where('entity_id', '=', $this->item->entity_id)
+            ->exists()
+        ;
     }
 }
