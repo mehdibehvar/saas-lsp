@@ -35,6 +35,8 @@ const props = defineProps({
   },
 });
 
+const emit = defineEmits(['uploaded']);
+
 const fileChoosed = ref(false);
 const vtoast = useToast();
 const uploadUrl = ref('');
@@ -143,6 +145,7 @@ const uploadMedia = async (formData, uploadUrl) => {
     if (res.status === true || res.success === true || res.status === 200) {
       isLoading.value = false;
       fileChoosed.value = false;
+      emit('uploaded', JSON.parse(JSON.stringify(props.field)), res.result)
       await handleUpdateAttachmentsList(res.result);
     } else {
       isLoading.value = false;

@@ -7,7 +7,10 @@
 @endsection
 @section('content')
     <div class="dash-content position-relative">
-        <v-product-editor product-id='@json($product->id)'></v-product-editor>
+        @php
+            $unique_id = create_unique_id();
+        @endphp
+        <v-product-editor product-id='@json($product->id)' unique-id="{{ $unique_id }}"></v-product-editor>
     </div>
 @endsection
 

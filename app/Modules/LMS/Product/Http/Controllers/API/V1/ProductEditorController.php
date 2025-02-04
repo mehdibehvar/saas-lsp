@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 
 use App\Core\Attachment\Enums\AttachmentType;
@@ -19,161 +34,93 @@ use App\Modules\LMS\Product\Validators\Product\ImportChapterValidator;
 use App\Modules\LMS\Product\Validators\Product\UpdateOrdersValidator;
 use Illuminate\Http\Request;
 
+/** @deprecated */
 class ProductEditorController extends Controller
 {
     public function __construct(
         private readonly MediaService $mediaService
-    )
-    {
-
+    ) {
     }
+
     public function rich(Request $request, Product $product)
     {
-        $allItems = $this->getAllItemsAsFlat($product, false, ['media']);
-        $allItems['items_type'] = ProductItemType::casesWithName();
+        $allItems                          = $this->getAllItemsAsFlat($product, false, ['media']);
+        $allItems['items_type']            = ProductItemType::casesWithName();
         $allItems['items_type_in_persian'] = [
-            ProductItemType::Video->toPersian() => ProductItemType::Video->value,
+            ProductItemType::Video->toPersian()   => ProductItemType::Video->value,
             ProductItemType::Podcast->toPersian() => ProductItemType::Podcast->value,
-            ProductItemType::Text->toPersian() => ProductItemType::Text->value,
-            ProductItemType::Kata->toPersian() => ProductItemType::Kata->value,
-            ProductItemType::Quiz->toPersian() => ProductItemType::Quiz->value,
-            ProductItemType::Event->toPersian() => ProductItemType::Event->value,
+            ProductItemType::Text->toPersian()    => ProductItemType::Text->value,
+            ProductItemType::Kata->toPersian()    => ProductItemType::Kata->value,
+            ProductItemType::Quiz->toPersian()    => ProductItemType::Quiz->value,
+            ProductItemType::Event->toPersian()   => ProductItemType::Event->value,
         ];
-        $allItems['upload_types'] = AttachmentType::caseWithPersianName();
+        $allItems['upload_types']    = AttachmentType::caseWithPersianName();
         $allItems['storage_api_key'] = generateStorageJWTToken(auth()->id());
-        $allItems['product_slug'] = $product->slug;
+        $allItems['product_slug']    = $product->slug;
 
         return JsonResponse::success('', $allItems);
     }
 
-    /**
-     * @OA\Post(
-     *     path="/api/v1/lms/product/{product:id}/item",
-     *     summary="Adds a new item",
-     *     tags={"Product"},
-     *     @OA\RequestBody(
-     *         @OA\MediaType(
-     *             mediaType="application/json",
-     *             @OA\Schema(
-     *                 @OA\Property(
-     *                     property="chapter_id",
-     *                     type="int"
-     *                 ),
-     *                 @OA\Property(
-     *                     property="type",
-     *                     type="int"
-     *                 ),
-     *                 @OA\Property(
-     *                     property="title",
-     *                     type="int"
-     *                 ),
-     *                 example={"type": "2", "title": "New episode", "description": "This is a new episode"}
-     *             )
-     *         )
-     *     ),
-     *     @OA\Response(
-     *         response=201,
-     *         description="OK",
-     *         @OA\JsonContent(
-     *             @OA\Examples(example="result", value={"success": true, "message": "با موفقیت ایجاد گردید", "data": {"title": "", "description": "", "type": ""}}, summary="An result object."),
-     *         )
-     *     )
-     * )
-     */
     public function addItem(Request $request, Product $product)
     {
         $addItemValidator = AddItemValidator::fromRequest($request->all());
-        if ($addItemValidator->hasErrors() or $addItemValidator->hasCustomError()) {
+        if ($addItemValidator->hasErrors() || $addItemValidator->hasCustomError()) {
             throw new ValidateException($addItemValidator->errors());
         }
 
         $chapter = ProductItem::find($addItemValidator->get('chapter_id'));
-        if (in_array($chapter->type, [ProductItemType::Contest, ProductItemType::Assessment])) {
-            $nextItem = ProductItem::where('parent_id', $chapter->id)->orderByDesc('order')->first(['order']);
+        if (\in_array($chapter->type, [ProductItemType::Contest, ProductItemType::Assessment], true)) {
+            $nextItem      = ProductItem::where('parent_id', $chapter->id)->orderByDesc('order')->first(['order']);
             $nextItemOrder = $chapter->order + 1;
             if ($nextItem) {
                 $nextItemOrder = $nextItem->order + 1;
             }
             $productItem = new ProductItem([
-                'type' => ProductItemType::from($addItemValidator->get('type')),
-                'title' => $addItemValidator->get('title'),
-                'creator_id' => $request->user()->id,
-                'parent_id' => intval($chapter->id),
-                'published_at' => null,
+                'type'          => ProductItemType::from($addItemValidator->get('type')),
+                'title'         => $addItemValidator->get('title'),
+                'creator_id'    => $request->user()->id,
+                'parent_id'     => (int) $chapter->id,
+                'published_at'  => null,
                 'scheduled_for' => null,
-                'is_demo' => false,
-                'order' => $nextItemOrder,
-                'payload' => $request->payload
+                'is_demo'       => false,
+                'order'         => $nextItemOrder,
+                'payload'       => $request->payload,
             ]);
         } else {
-            $nextItem = ProductItem::where('parent_id', $chapter->id)->orderByDesc('order')->first(['order']);
+            $nextItem      = ProductItem::where('parent_id', $chapter->id)->orderByDesc('order')->first(['order']);
             $nextItemOrder = $chapter->order + 1;
             if ($nextItem) {
                 $nextItemOrder = $nextItem->order + 1;
             }
             $productItem = new ProductItem([
-                'type' => ProductItemType::from($addItemValidator->get('type')),
-                'title' => $addItemValidator->get('title'),
-                'creator_id' => $request->user()->id,
-                'published_at' => null,
+                'type'          => ProductItemType::from($addItemValidator->get('type')),
+                'title'         => $addItemValidator->get('title'),
+                'creator_id'    => $request->user()->id,
+                'published_at'  => null,
                 'scheduled_for' => null,
-                'is_demo' => false,
-                'parent_id' => intval($addItemValidator->get('chapter_id')),
-                'order' => $nextItemOrder,
-                'payload' => $request->payload
+                'is_demo'       => false,
+                'parent_id'     => (int) $addItemValidator->get('chapter_id'),
+                'order'         => $nextItemOrder,
+                'payload'       => $request->payload,
             ]);
         }
 
         $product->items()->save($productItem);
-//        Enrollment::updateMainItemsCount($product);
+        //        Enrollment::updateMainItemsCount($product);
 
         return JsonResponse::successfullyCreated('با موفقیت اضافه شد', [
-            'title' => $productItem->title,
-            'description' => $productItem->description,
-            'type' => $productItem->type->name,
+            'title'        => $productItem->title,
+            'description'  => $productItem->description,
+            'type'         => $productItem->type->name,
             'product_item' => $productItem,
-            'stats' => $this->getAllItems($product)['stats']
+            'stats'        => $this->getAllItems($product)['stats'],
         ]);
     }
 
-    /**
-     * @OA\Post(
-     *     path="/api/v1/lms/product/{product:id}/chapter",
-     *     summary="Adds a new chapter",
-     *     tags={"Product"},
-     *     @OA\RequestBody(
-     *         @OA\MediaType(
-     *             mediaType="application/json",
-     *             @OA\Schema(
-     *                 @OA\Property(
-     *                     property="type",
-     *                     type="int"
-     *                 ),
-     *                 @OA\Property(
-     *                     property="title",
-     *                     type="string"
-     *                 ),
-     *                 @OA\Property(
-     *                     property="description",
-     *                     type="string"
-     *                 ),
-     *                 example={"type": "1|8", "title": "New episode", "description": "This is a new episode"}
-     *             )
-     *         )
-     *     ),
-     *     @OA\Response(
-     *         response=201,
-     *         description="OK",
-     *         @OA\JsonContent(
-     *             @OA\Examples(example="result", value={"success": true, "message": "با موفقیت ایجاد گردید", "data": ""}, summary="An result object."),
-     *         )
-     *     )
-     * )
-     */
     public function addChapter(Request $request, Product $product)
     {
         $addChapterValidator = AddChapterValidator::fromRequest($request->all());
-        if ($addChapterValidator->hasErrors() or $addChapterValidator->hasCustomError()) {
+        if ($addChapterValidator->hasErrors() || $addChapterValidator->hasCustomError()) {
             throw new ValidateException($addChapterValidator->errors());
         }
 
@@ -185,48 +132,34 @@ class ProductEditorController extends Controller
                 ProductItemType::Chapter;
 
             $params = [
-                'type' => $type,
-                'title' => $addChapterValidator->get('title'),
-                'order' => $orderValue,
-                'creator_id' => $request->user()->id,
-                'description' => $addChapterValidator->get('description'),
-                'is_demo' => false,
-                'published_at' => null,
+                'type'          => $type,
+                'title'         => $addChapterValidator->get('title'),
+                'order'         => $orderValue,
+                'creator_id'    => $request->user()->id,
+                'description'   => $addChapterValidator->get('description'),
+                'is_demo'       => false,
+                'published_at'  => null,
                 'scheduled_for' => null,
-                'is_wrapper' => 1,
+                'is_wrapper'    => 1,
             ];
 
             $productItem = $product->items()->create($params);
             if ($productItem) {
                 return JsonResponse::successfullyCreated('با موفقیت ایجاد گردید', [
-                    'product_item' => $productItem
+                    'product_item' => $productItem,
                 ]);
             }
-
         } catch (\Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }
+
         return JsonResponse::serviceUnavailable('خطایی در ایجاد بخش اتفاق افتاده است');
     }
 
-    /**
-     * @OA\Get(
-     *     path="/api/v1/lms/product/{product:id}/sort",
-     *     summary="Sort product's items",
-     *     tags={"Product"},
-     *     @OA\Response(
-     *         response=200,
-     *         description="OK",
-     *         @OA\JsonContent(
-     *             @OA\Examples(example="result", value={"success": true, "message": "اطلاعات با موفقیت به روز رسانی شد", "data": ""}, summary="An result object."),
-     *         )
-     *     )
-     * )
-     */
     public function sort(Request $request, Product $product)
     {
         $updateOrdersValidator = UpdateOrdersValidator::fromRequest($request->all());
-        if ($updateOrdersValidator->hasErrors() or $updateOrdersValidator->hasCustomError()) {
+        if ($updateOrdersValidator->hasErrors() || $updateOrdersValidator->hasCustomError()) {
             return JsonResponse::unprocessableEntity($updateOrdersValidator->errorsForApi()[0]);
         }
 
@@ -235,20 +168,6 @@ class ProductEditorController extends Controller
         return JsonResponse::success('مرتب سازی انجام شد');
     }
 
-    /**
-     * @OA\Get(
-     *     path="/api/v1/lms/product/search-chapters",
-     *     summary="Search throgh all chapters",
-     *     tags={"Product"},
-     *     @OA\Response(
-     *         response=200,
-     *         description="OK",
-     *         @OA\JsonContent(
-     *             @OA\Examples(example="result", value={"success": true, "message": "", "data": ""}, summary="An result object."),
-     *         )
-     *     )
-     * )
-     */
     public function searchThroughTheChapters(Request $request, Product $product)
     {
         $productItemsFiler = new ProductItemsFilter();
@@ -259,40 +178,12 @@ class ProductEditorController extends Controller
             ->where('type', ProductItemType::Chapter)
             ->where('product_id', '!=', $product->id)
             ->get()
-            ->toArray();
+            ->toArray()
+        ;
 
         return JsonResponse::success('', $chapters);
     }
 
-    /**
-     * @OA\Post(
-     *     path="/api/v1/lms/product/{product:id}/import-chpater",
-     *     summary="Adds a new chapter",
-     *     tags={"Product"},
-     *     @OA\RequestBody(
-     *         @OA\MediaType(
-     *             mediaType="application/json",
-     *             @OA\Schema(
-     *                 @OA\Property(
-     *                     property="chapter_ids",
-     *                     type="array",
-     *                      @OA\Items(
-     *
-     *                      )
-     *                 ),
-     *                 example={"type": "[1,2,3]"}
-     *             )
-     *         )
-     *     ),
-     *     @OA\Response(
-     *         response=201,
-     *         description="OK",
-     *         @OA\JsonContent(
-     *             @OA\Examples(example="result", value={"success": true, "message": "", "data": ""}, summary="An result object."),
-     *         )
-     *     )
-     * )
-     */
     public function importChapter(Request $request, Product $product)
     {
         $importChapterValidator = ImportChapterValidator::fromRequest($request->all());
@@ -300,41 +191,41 @@ class ProductEditorController extends Controller
             return JsonResponse::unprocessableEntity($importChapterValidator->errorsForApi()[0]);
         }
 
-        $chapterIDs = $importChapterValidator->get('chapter_ids');
-        $chapters = ProductItem::whereIn('id', $chapterIDs)->get();
+        $chapterIDs  = $importChapterValidator->get('chapter_ids');
+        $chapters    = ProductItem::whereIn('id', $chapterIDs)->get();
         $newChapters = [];
         foreach ($chapters as $sourceChapter) {
             $params = [
-                'root_item' => $sourceChapter->id,
-                'type' => $sourceChapter->type,
-                'title' => $sourceChapter->title,
-                'order' => $product->items->max('order') + 1,
-                'creator_id' => $sourceChapter->creator_id,
-                'description' => $sourceChapter->description,
-                'published_at' => null,
+                'root_item'     => $sourceChapter->id,
+                'type'          => $sourceChapter->type,
+                'title'         => $sourceChapter->title,
+                'order'         => $product->items->max('order') + 1,
+                'creator_id'    => $sourceChapter->creator_id,
+                'description'   => $sourceChapter->description,
+                'published_at'  => null,
                 'scheduled_for' => null,
-                'is_demo' => false,
+                'is_demo'       => false,
             ];
             $newChapter = $product->items()->create($params);
 
-            # add items
+            // add items
             $i = 1;
             foreach ($sourceChapter->items as $sourceItem) {
                 $params = [
-                    'root_item' => $sourceItem->id,
-                    'parent_id' => $newChapter->id,
-                    'type' => $sourceItem->type,
-                    'title' => $sourceItem->title,
-                    'order' => $product->items->max('order') + ($i++),
-                    'creator_id' => $sourceItem->creator_id,
-                    'description' => $sourceItem->description,
-                    'published_at' => null,
+                    'root_item'     => $sourceItem->id,
+                    'parent_id'     => $newChapter->id,
+                    'type'          => $sourceItem->type,
+                    'title'         => $sourceItem->title,
+                    'order'         => $product->items->max('order') + ($i++),
+                    'creator_id'    => $sourceItem->creator_id,
+                    'description'   => $sourceItem->description,
+                    'published_at'  => null,
                     'scheduled_for' => null,
-                    'is_demo' => false,
+                    'is_demo'       => false,
                 ];
                 $newItem = $product->items()->create($params);
 
-                # add medias
+                // add medias
                 foreach ($sourceItem->media as $media) {
                     $this->mediaService->copy(
                         new CopyMediaToModelDTO($media->uuid, $newItem->getMorphClass(), $newItem->id)
@@ -352,26 +243,26 @@ class ProductEditorController extends Controller
     public function getAllItems(Product $product): array
     {
         $productItems = $product->items()->get();
-        $headings = ProductItem::query()->where('product_id', $product->id)->where('type', ProductItemType::Heading)->whereNull('root_item')->get()->toArray();
-        $nextHeading = null;
-        $items = [];
-        $stats = [
-            'headings_count' => count($headings),
+        $headings     = ProductItem::query()->where('product_id', $product->id)->where('type', ProductItemType::Heading)->whereNull('root_item')->get()->toArray();
+        $nextHeading  = null;
+        $items        = [];
+        $stats        = [
+            'headings_count' => \count($headings),
             'chapters_count' => 0,
-            'items_count' => 0,
-            'katas_count' => 0,
-            'quiz_count' => 0,
+            'items_count'    => 0,
+            'katas_count'    => 0,
+            'quiz_count'     => 0,
             'webinars_count' => 0,
-            'videos_count' => 0,
+            'videos_count'   => 0,
         ];
 
         foreach ($productItems as $item) {
-            if ($item->type == ProductItemType::Heading) {
-                $nextHeading = next($headings);
-                $item['chapters'] = $this->getChaptersOfHeading($product, $item, $nextHeading, $stats);
+            if (ProductItemType::Heading === $item->type) {
+                $nextHeading         = next($headings);
+                $item['chapters']    = $this->getChaptersOfHeading($product, $item, $nextHeading, $stats);
                 $items['headings'][] = $item;
 
-                $stats['chapters_count'] += count($item['chapters']);
+                $stats['chapters_count'] += \count($item['chapters']);
             }
         }
 
@@ -387,10 +278,10 @@ class ProductEditorController extends Controller
             $stats = [
                 'headings_count' => $product->items()->where('type', ProductItemType::Heading)->count(),
                 'chapters_count' => $product->items()->where('type', ProductItemType::Chapter)->count(),
-                'katas_count' => $product->items()->where('type', ProductItemType::Kata)->count(),
-                'quiz_count' => $product->items()->where('type', ProductItemType::Quiz)->count(),
+                'katas_count'    => $product->items()->where('type', ProductItemType::Kata)->count(),
+                'quiz_count'     => $product->items()->where('type', ProductItemType::Quiz)->count(),
                 'webinars_count' => $product->items()->where('type', ProductItemType::Webinar)->count(),
-                'videos_count' => $product->items()->where('type', ProductItemType::Video)->count(),
+                'videos_count'   => $product->items()->where('type', ProductItemType::Video)->count(),
             ];
         }
 
@@ -400,7 +291,8 @@ class ProductEditorController extends Controller
             ->items()
             ->with($with)
             ->whereIn('type', $defaultType)
-            ->orderBy('order');
+            ->orderBy('order')
+        ;
 
         if ($justPublished) {
             $items = $items->whereNotNull('published_at')->get();
@@ -408,9 +300,8 @@ class ProductEditorController extends Controller
             $items = $items->get();
         }
 
-
-        $items = $items->each(function ($item) use ($justPublished, $with, $product) {
-            if (in_array($item->type, [ProductItemType::Chapter, ProductItemType::Contest, ProductItemType::Assessment])) {
+        $items = $items->each(static function ($item) use ($justPublished, $with, $product): void {
+            if (\in_array($item->type, [ProductItemType::Chapter, ProductItemType::Contest, ProductItemType::Assessment], true)) {
                 $items = $item->items()->with($with)->orderBy('order');
                 if ($justPublished) {
                     $items = $items->whereNotNull('published_at')->get();
@@ -420,17 +311,16 @@ class ProductEditorController extends Controller
 
                 $firstItemOfChapter = $items->first();
 
-                $item->items = $items->each(function ($item) use ($with, $product, $firstItemOfChapter) {
-
-                    $item->chapter_url = is_null($item->parent_id) ?
+                $item->items = $items->each(static function ($item) use ($with, $product, $firstItemOfChapter): void {
+                    $item->chapter_url = null === $item->parent_id ?
                         route('course.chapter', [$product->slug, $item->id]) :
                         route('course.chapter', [$product->slug, $item->parent_id]);
-                    $item->item_url = is_null($item->parent_id)
+                    $item->item_url = null === $item->parent_id
                         ? route('course.item', [$product->slug, $item->id, $firstItemOfChapter?->id])
                         : route('course.item', [$product->slug, $item->parent_id, $item->id]);
 
-                    $item->watch_item_link = route('course.item', [$product->slug, $item->parent_id, $item->id]);
-                    $item->persian_scheduled_for = is_null($item->scheduled_for) ? null : nice_date($item->scheduled_for, 'Y-m-d H:i:s');
+                    $item->watch_item_link       = route('course.item', [$product->slug, $item->parent_id, $item->id]);
+                    $item->persian_scheduled_for = null === $item->scheduled_for ? null : nice_date($item->scheduled_for, 'Y-m-d H:i:s');
                     if (!empty($with)) {
                         $item->attachments_count = $item->media->groupBy('collection_name')->map->count();
                     }
@@ -440,7 +330,7 @@ class ProductEditorController extends Controller
 
         return [
             'stats' => $stats,
-            'items' => $items
+            'items' => $items,
         ];
     }
 
@@ -448,8 +338,9 @@ class ProductEditorController extends Controller
     {
         $chaptersOfHeading = ProductItem::where('product_id', $product->id)
             ->where('type', ProductItemType::Chapter)
-            ->where('order', '>', $item->order);
-        if (!is_bool($nextHeading)) {
+            ->where('order', '>', $item->order)
+        ;
+        if (!\is_bool($nextHeading)) {
             $chaptersOfHeading = $chaptersOfHeading->where('order', '<', $nextHeading['order'])->orderBy('order')->get()->toArray();
         } else {
             $chaptersOfHeading = $chaptersOfHeading->orderBy('order')->get()->toArray();
@@ -457,7 +348,7 @@ class ProductEditorController extends Controller
 
         foreach ($chaptersOfHeading as $key => $chapter) {
             $chaptersOfHeading[$key]['items'] = $this->getItemsOfChapter($product, $chapter);
-            $stats['items_count'] += count($chaptersOfHeading[$key]['items']);
+            $stats['items_count'] += \count($chaptersOfHeading[$key]['items']);
 
             $this->getDifferentItemsCount($chaptersOfHeading[$key]['items'], $stats);
         }
@@ -465,31 +356,38 @@ class ProductEditorController extends Controller
         return $chaptersOfHeading;
     }
 
-    private function getDifferentItemsCount(array $items, &$stats)
+    private function getDifferentItemsCount(array $items, &$stats): void
     {
         foreach ($items as $productItem) {
             switch ($productItem['type']) {
                 case ProductItemType::Webinar->value:
-                    $stats['webinars_count'] += 1;
+                    ++$stats['webinars_count'];
+
                     break;
-                case ProductItemType::Quiz->value :
-                    $stats['quiz_count'] += 1;
+
+                case ProductItemType::Quiz->value:
+                    ++$stats['quiz_count'];
+
                     break;
-                case ProductItemType::Kata->value :
-                    $stats['katas_count'] += 1;
+
+                case ProductItemType::Kata->value:
+                    ++$stats['katas_count'];
+
                     break;
-                case ProductItemType::Video->value :
-                    $stats['videos_count'] += 1;
+
+                case ProductItemType::Video->value:
+                    ++$stats['videos_count'];
+
                     break;
-            };
+            }
         }
     }
 
     private function getItemsOfChapter(Product $product, array $chapter): array
     {
-        return ProductItem::query()->with('media')->where('product_id', $product->id)->where('parent_id', $chapter['id'])->orderBy('order')->get()->each(function ($item) {
-            $item->persian_scheduled_for = is_null($item->scheduled_for) ? null : nice_date($item->scheduled_for, 'Y-m-d H:i:s');
-            $item->attachments_count = $item->media->groupBy('collection_name')->map->count();
+        return ProductItem::query()->with('media')->where('product_id', $product->id)->where('parent_id', $chapter['id'])->orderBy('order')->get()->each(static function ($item): void {
+            $item->persian_scheduled_for = null === $item->scheduled_for ? null : nice_date($item->scheduled_for, 'Y-m-d H:i:s');
+            $item->attachments_count     = $item->media->groupBy('collection_name')->map->count();
         })->toArray();
     }
 }

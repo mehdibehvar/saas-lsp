@@ -81,6 +81,6 @@ export const INITIAL_STATES = {
 };
 
 export const getProductsApiUrl =
-  lmsProductApi.GET_PRODUCT_INDEX +
+  lmsProductApi.PRODUCT_INDEX +
   `?per_page=${API_CONFIG.PER_PAGE}&orderBy=${API_CONFIG.ORDER_BY}
 &sortedBy=${API_CONFIG.SORT_DIRECTION}`;

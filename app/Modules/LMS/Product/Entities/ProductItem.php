@@ -17,7 +17,6 @@ declare(strict_types = 1);
 
 namespace App\Modules\LMS\Product\Entities;
 
-use App\Modules\LMS\Product\Database\Factories\ProductItemFactory;
 use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\General\Utilities\Lang;
@@ -37,6 +36,7 @@ use App\Modules\LMS\QC\Entities\Note;
 use App\Modules\LMS\QC\Entities\Review;
 use App\Modules\Support\Entities\Topic;
 use App\Traits\CacheableModel;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -95,7 +95,7 @@ class ProductItem extends BaseModel implements HasCoreMedia
             'cast'          => 'float',
         ],
         'item_count' => [
-            'relatedEntity' => ProductItem::class,
+            'relatedEntity' => self::class,
             'cast'          => 'int',
         ],
         'main_video' => [
@@ -120,10 +120,10 @@ class ProductItem extends BaseModel implements HasCoreMedia
     ];
 
     protected $appends = [
-        'is_published'
+        'is_published',
     ];
 
-    protected $guarded = [];
+    protected $guarded = ['id'];
 
     // Functions
     public function hasMainVideo(): bool
@@ -250,10 +250,11 @@ class ProductItem extends BaseModel implements HasCoreMedia
         return $this->userNotes(Auth::id());
     }
 
+    /** @deprecated */
     public function togglePublish(): void
     {
         $mainVideo = $this->main_video;
-        if (!$this->isPublished() && empty($mainVideo) && $this->type == ProductItemType::Video) {
+        if (!$this->isPublished() && empty($mainVideo) && ProductItemType::Video === $this->type) {
             throw ProductItemApplicationException::couldNotPublishProductItem();
         }
 
@@ -291,9 +292,10 @@ class ProductItem extends BaseModel implements HasCoreMedia
         $this->save();
     }
 
+    /** @deprecated */
     public function scheduleFor(string $date): void
     {
-        if ($this->type == ProductItemType::Video && empty($this->main_video)) {
+        if (ProductItemType::Video === $this->type && empty($this->main_video)) {
             throw ProductItemApplicationException::itemDoesNotHaveVideo();
         }
         $scheduleDate = Carbon::parse($date);
@@ -331,6 +333,7 @@ class ProductItem extends BaseModel implements HasCoreMedia
         $this->attributes['payload'] = $giftsAsArray;
     }
 
+    /** @deprecated */
     public function persianPublishDate(): string
     {
         if (!$this->published_at) {
@@ -340,6 +343,7 @@ class ProductItem extends BaseModel implements HasCoreMedia
         return Lang::toPersian($this->published_at, '%d %B %Y');
     }
 
+    /** @deprecated */
     public function persianScheduleDate(): string
     {
         if (!$this->scheduled_for) {
@@ -349,11 +353,7 @@ class ProductItem extends BaseModel implements HasCoreMedia
         return Lang::toPersian($this->scheduled_for, '%d %B %Y');
     }
 
-    public function isPublished(): bool
-    {
-        return null !== $this->published_at;
-    }
-
+    /** @deprecated */
     public function isScheduled(): bool
     {
         return null !== $this->scheduled_for;
@@ -419,11 +419,6 @@ class ProductItem extends BaseModel implements HasCoreMedia
     public function getShortUrlAttribute(): string
     {
         return site_url("i/{$this->id}");
-    }
-
-    public function getIsPublishedAttribute()
-    {
-        return null !== $this->published_at;
     }
 
     public function getTypeInPersianAttribute(): string
@@ -522,13 +517,14 @@ class ProductItem extends BaseModel implements HasCoreMedia
         return $this->belongsTo(self::class, 'parent_id');
     }
 
-    //TODO please don't use this relation anywhere. use against `currentUserEnrollmentLog`
+    // TODO please don't use this relation anywhere. use against `currentUserEnrollmentLog`
     public function log(): HasOne
     {
         Log::channel('sentry_and_default')->error('product item log relation', debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
+
         return $this->hasOne(EnrollmentLog::class, 'product_item_id', 'id')
             ->where('user_id', Auth::id())
-            ;
+        ;
     }
 
     public function currentUserEnrollmentLog(): HasOne
@@ -542,7 +538,7 @@ class ProductItem extends BaseModel implements HasCoreMedia
     {
         return $this->morphOne(Enrollment::class, 'entity')
             ->where('user_id', Auth::id())
-            ;
+        ;
     }
 
     public function rootItem(): BelongsTo
@@ -583,5 +579,12 @@ class ProductItem extends BaseModel implements HasCoreMedia
         return [
             MediaCollectionEnum::IMAGE->value => MediaDefaultsEnum::LMS_ITEM->value,
         ];
+    }
+
+    protected function isPublished(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => null !== $this->published_at,
+        );
     }
 }

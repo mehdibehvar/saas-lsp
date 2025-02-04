@@ -17,11 +17,13 @@ declare(strict_types = 1);
 
 namespace App\Modules\LMS\Product\Http\Transformers\V3\Admin;
 
+use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\Comment\Http\Transformers\V3\Admin\CommentTransformer;
 use App\Core\Media\Http\Transformers\V3\Admin\MediaTransformer;
 use App\Core\Term\Http\Transformers\V3\Admin\TermTransformer;
 use App\Modules\LMS\Enrollment\Http\Transformers\V3\Admin\EnrollmentTransformer;
 use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\Support\Http\Transformers\V3\Admin\CommunityTransformer;
 use App\Services\Tax;
 use App\Transformers\BaseTransformer;
@@ -32,9 +34,12 @@ use League\Fractal\Resource\Item;
 class ProductTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
-        'publishedItems',
-        'terms',
         'items',
+        'publishedItems',
+        'chapters',
+        'publishedChapters',
+        'chaptersAndHeadings',
+        'terms',
         'enrollments',
         'comments',
         'publishedDemoItems',
@@ -45,19 +50,17 @@ class ProductTransformer extends BaseTransformer
     protected array $additionalFields = [
         'tax_value',
         'price_with_tax',
+        'upload_types',
+        'item_types',
     ];
 
-    /** You can un-comment fields that want never present:
-     * 'creator_id',
-     * ];*/
+    public function includeItems(Product $product): Collection
+    {
+        $items = $product->items;
 
-    /** You can un-comment fields that want never present:
-     * 'creator_id',
-     * ];*/
+        return $this->collection($items, new ProductItemTransformer($this->request), 'items');
+    }
 
-    /** You can un-comment fields that want never present:
-     * 'creator_id',
-     * ];*/
     public function includePublishedItems(Product $product): Collection
     {
         $publishedItems = $product->publishedItems;
@@ -65,18 +68,32 @@ class ProductTransformer extends BaseTransformer
         return $this->collection($publishedItems, new ProductItemTransformer($this->request), 'publishedItems');
     }
 
+    public function includeChapters(Product $product): Collection
+    {
+        $chapters = $product->chapters;
+
+        return $this->collection($chapters, new ProductItemTransformer($this->request), 'chapters');
+    }
+
+    public function includePublishedChapters(Product $product): Collection
+    {
+        $publishedChapters = $product->publishedChapters;
+
+        return $this->collection($publishedChapters, new ProductItemTransformer($this->request), 'publishedChapters');
+    }
+
+    public function includeChaptersAndHeadings(Product $product): Collection
+    {
+        $chaptersAndHeadings = $product->chaptersAndHeadings;
+
+        return $this->collection($chaptersAndHeadings, new ProductItemTransformer($this->request), 'chaptersAndHeadings');
+    }
+
     public function includeTerms(Product $product): Collection
     {
         $terms = $product->terms;
 
         return $this->collection($terms, new TermTransformer($this->request), 'terms');
-    }
-
-    public function includeItems(Product $product): Collection
-    {
-        $items = $product->items;
-
-        return $this->collection($items, new ProductItemTransformer($this->request), 'items');
     }
 
     public function includeEnrollments(Product $product): Collection
@@ -127,5 +144,22 @@ class ProductTransformer extends BaseTransformer
         $priceWithTax = $product->price + $priceVat;
 
         return (new PriceTransformer($this->request))->transform($priceWithTax);
+    }
+
+    public function addUploadTypes(): array
+    {
+        return AttachmentType::caseWithPersianName();
+    }
+
+    public function addItemTypes(): array
+    {
+        return [
+            ProductItemType::Video->value   => ProductItemType::Video->toPersian(),
+            ProductItemType::Podcast->value => ProductItemType::Podcast->toPersian(),
+            ProductItemType::Text->value    => ProductItemType::Text->toPersian(),
+            ProductItemType::Kata->value    => ProductItemType::Kata->toPersian(),
+            ProductItemType::Quiz->value    => ProductItemType::Quiz->toPersian(),
+            ProductItemType::Event->value   => ProductItemType::Event->toPersian(),
+        ];
     }
 }

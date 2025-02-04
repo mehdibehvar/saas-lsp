@@ -25,6 +25,7 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 
+/** @deprecated */
 class UpdateChapterDurationJob implements ShouldQueue
 {
     use Dispatchable;
@@ -41,20 +42,22 @@ class UpdateChapterDurationJob implements ShouldQueue
     {
         $parentPayload = $this->chapter->payload ?? [];
 
-        if (is_string($parentPayload)) {
+        if (\is_string($parentPayload)) {
             $parentPayload = json_decode($parentPayload, true);
         }
 
         $productItems = ProductItem::query()
             ->with('media')
             ->where('parent_id', $this->chapter->id)
-            ->get();
+            ->get()
+        ;
 
         $attachmentDurationSum = 0;
-        $productItems->each(function ($productItem) use (&$attachmentDurationSum){
+        $productItems->each(static function ($productItem) use (&$attachmentDurationSum): void {
             $attachmentDurationSum += $productItem->media()
                 ->where('collection_name', MediaCollectionEnum::VIDEO->value)
-                ->sum('custom_properties->duration');
+                ->sum('custom_properties->duration')
+            ;
         });
 
         $parentPayload['attachment_duration_sum'] = $attachmentDurationSum;
