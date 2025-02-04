@@ -1,5 +1,7 @@
 <?php
 
+use App\Modules\HR\Shared\Entities\Employee;
+use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Support\Facades\Route;
 use App\Modules\HR\Shared\Http\Controllers\EmployeeController;
 use App\Modules\HR\Shared\Http\Controllers\CareerPositionController;
@@ -18,7 +20,9 @@ Route::prefix('hr/organizational-chart')->group(function () {
 Route::prefix('hr/employees')->name('hr.employees.')->group(function () {
     Route::get('list', [EmployeeController::class, 'index'])->name('list');
     Route::get('add', [EmployeeController::class, 'addOrEditForm'])->name('add');
-    Route::post('create-or-update', [EmployeeController::class, 'createOrUpdate'])->name('create-or-update');
+    Route::post('create-or-update', [EmployeeController::class, 'createOrUpdate'])
+        ->can('create', Employee::class)
+        ->name('create-or-update');
     Route::get('{employee:id?}/edit', [EmployeeController::class, 'addOrEditForm'])->name('edit');
     Route::get('select', [EmployeeController::class, 'getForSelect'])->name('getForSelect');
 });

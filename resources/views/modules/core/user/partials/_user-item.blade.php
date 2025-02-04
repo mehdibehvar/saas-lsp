@@ -12,15 +12,19 @@
             <a href="{{ safe_route('core.user.login-as', $user->id) }}" class="row-icon btn-circle sm si-user-arrow-right"
                 data-tooltip="ورود به اکانت {{ $user->real_name }}"></a>
         @endif
-        <span class="row-icon btn-circle sm si-shield-check" data-jsc="footer.collapse-content-role"
-            data-tooltip="نقش کاربر"></span>
+        @if(has_min_access(\App\Core\Access\Enums\RoleLevel::Manager, 'user'))
+            <span class="row-icon btn-circle sm si-shield-check" data-jsc="footer.collapse-content-role"
+                  data-tooltip="نقش کاربر"></span>
+        @endif
         <span class="row-icon btn-circle sm si-edit-3" data-jsc="footer.collapse-content-info"
             data-tooltip="ویرایش کاربر"></span>
         <a href="{{ safe_route('core.user.resume.form', $user->id) }}" class="row-icon btn-circle sm si-clipboard-check"
             data-tooltip="رزومه"></a>
     </div>
 
-    @relativeInclude('user-positions')
+    @if(has_min_access(\App\Core\Access\Enums\RoleLevel::Manager, 'user'))
+        @relativeInclude('user-positions')
+    @endif
     <div class="footer collapse-content-info">
         <div class="card-inline row justify-content-between align-items-start">
             @relativeInclude('user-info')
