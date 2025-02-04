@@ -59,6 +59,7 @@ class CreateFollowupRequest extends BaseRequest
                     array_merge(StatePosition::finalFailed(), [StatePosition::FinalSuccess])
                 )),
                 'date',
+                'after_or_equal:now'
             ],
             'failureReason' => [
                 'nullable',
@@ -95,6 +96,14 @@ class CreateFollowupRequest extends BaseRequest
             'result' => 'نتیجه پیگیری',
             'notice_channel' => 'چنل ارسال',
             'notice_content' => 'محتوای پیغام',
+            'now' => 'هم‌اکنون',
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'after_or_equal' => ':attribute باید تاریخی برابر یا بعد از هم‌اکنون باشد.',
         ];
     }
 }

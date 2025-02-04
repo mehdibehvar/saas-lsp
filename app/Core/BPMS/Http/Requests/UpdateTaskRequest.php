@@ -49,7 +49,7 @@ class UpdateTaskRequest extends BaseRequest
                     'string',
                     'in:' . implode(',', array_column(TaskPriority::cases(), 'value')),
                 ],
-                'next_followup_date' => 'required|date',
+                'next_followup_date' => 'required|date|after_or_equal:now',
                 'description'        => 'nullable|max:512',
                 'entity_type'        => [
                     'required',
