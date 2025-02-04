@@ -49,6 +49,7 @@ class ProductItemAttachmentController extends Controller
      */
     public function list(Request $request, ProductItem $productItem)
     {
+        deprecated_log();
         $attachments = $productItem->attachments()->get();
 
         return JsonResponse::success('', AttachmentResourceCollection::collection($attachments));
@@ -112,6 +113,7 @@ class ProductItemAttachmentController extends Controller
      */
     public function createOrUpdate(Request $request, ProductItem $productItem)
     {
+        deprecated_log();
         $createAttachmentValidator = CreateOrUpdateAttachmentValidator::fromRequest($request->all());
         if ($createAttachmentValidator->hasErrors() || $createAttachmentValidator->hasCustomError()) {
             return JsonResponse::unprocessableEntity('', $createAttachmentValidator->errors());
@@ -167,6 +169,7 @@ class ProductItemAttachmentController extends Controller
      */
     public function delete(Request $request, ProductItem $productItem)
     {
+        deprecated_log();
         if (!$request->has('attachment_id')) {
             return JsonResponse::unprocessableEntity('آیدی فایل ضمیمیه اجباری است');
         }

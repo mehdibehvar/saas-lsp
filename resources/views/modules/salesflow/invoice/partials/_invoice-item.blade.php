@@ -102,7 +102,7 @@
                     <span class="fs-14 d-block fw-700" style="color:#ffc107">پرداخت قسطی</span>
                     <span class="fs-12 text-secondary-50"
                         data-tooltip="سررسید پرداخت بعدی: {{ $pendingPayment->due_date->jalali->human }} ساعت {{ $pendingPayment->due_date->jalali->hour }}">
-                        قسط {{ convertNumberToPersianWord($paymentPaidCount+1, true) }}:
+                        قسط {{ convert_number_to_persian_word($paymentPaidCount+1, true) }}:
                         {{ $pendingPayment->due_date->jalali->diff_for_human }}
                     </span>
                 @endif
@@ -167,7 +167,7 @@
                                 <span
                                     class="numbox {{ str_replace('text-', '', $payment->status->to_class) }}">{{ $index + 1 }}</span>
                                 <div class="list-col"><span class="title">قسط
-                                        {{ convertNumberToPersianWord($index + 1, true) }}</span>
+                                        {{ convert_number_to_persian_word($index + 1, true) }}</span>
                                 </div>
                                 <div class="list-col">
                                     <span class="title">{{ $payment->amount->readable }} تومان</span>

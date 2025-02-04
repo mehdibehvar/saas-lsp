@@ -40,6 +40,7 @@ class UpdateProductDurationJob implements ShouldQueue
 
     public function handle(): void
     {
+        deprecated_log();
         $meta = $this->product->meta ?? [];
 
         if (\is_string($meta)) {

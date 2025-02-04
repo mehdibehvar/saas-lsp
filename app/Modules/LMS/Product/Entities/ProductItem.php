@@ -253,6 +253,7 @@ class ProductItem extends BaseModel implements HasCoreMedia
     /** @deprecated */
     public function togglePublish(): void
     {
+        deprecated_log();
         $mainVideo = $this->main_video;
         if (!$this->isPublished() && empty($mainVideo) && ProductItemType::Video === $this->type) {
             throw ProductItemApplicationException::couldNotPublishProductItem();
@@ -295,6 +296,7 @@ class ProductItem extends BaseModel implements HasCoreMedia
     /** @deprecated */
     public function scheduleFor(string $date): void
     {
+        deprecated_log();
         if (ProductItemType::Video === $this->type && empty($this->main_video)) {
             throw ProductItemApplicationException::itemDoesNotHaveVideo();
         }
@@ -336,6 +338,7 @@ class ProductItem extends BaseModel implements HasCoreMedia
     /** @deprecated */
     public function persianPublishDate(): string
     {
+        deprecated_log();
         if (!$this->published_at) {
             return 'نامشخص';
         }
@@ -346,6 +349,7 @@ class ProductItem extends BaseModel implements HasCoreMedia
     /** @deprecated */
     public function persianScheduleDate(): string
     {
+        deprecated_log();
         if (!$this->scheduled_for) {
             return 'نامشخص';
         }
@@ -356,6 +360,7 @@ class ProductItem extends BaseModel implements HasCoreMedia
     /** @deprecated */
     public function isScheduled(): bool
     {
+        deprecated_log();
         return null !== $this->scheduled_for;
     }
 

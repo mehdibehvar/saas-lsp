@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Modules\LMS\Product\Tests\Feature\Product\Admin\V3;
+
+use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\LMS\Product\Entities\ProductItem;
+use Tests\APITestBase;
+use Tests\APITestInterface;
+
+class LMSProductItemDeleteAPITest extends APITestBase implements APITestInterface
+{
+    public function test_delete_product_item_in_editor_successfully()
+    {
+        // Arrange
+        $product = Product::factory()->create();
+        $items = ProductItem::factory()
+            ->count(10)
+            ->sequence(...array_map(fn ($index) => ['order' => $index], range(1, 10)))
+            ->create([
+                'product_id' => $product->id,
+            ]);
+
+        $deletedItem = $items->slice(5)->first();
+
+        // Act
+        $response = $this->actingAsAdmin()
+            ->deleteJson($this->getRoute($deletedItem->id));
+
+        // Assert
+        $response->assertOk();
+        $this->assertEquals($product->items()->count(), 9);
+        $this->assertSoftDeleted($deletedItem->getTable(), ['id' => $deletedItem->id]);
+        foreach ($product->items as $index => $item) {
+            $this->assertDatabaseHas($item->getTable(), ['id' => $item->id, 'order' => $index + 1, 'deleted_at' => null]);
+        }
+    }
+
+    private function getRoute(int $id): string
+    {
+        return route('lms.product.api.admin.v3.product-item.delete', ['id' => $id]);
+    }
+}

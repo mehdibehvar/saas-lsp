@@ -40,6 +40,7 @@ class UpdateChapterDurationJob implements ShouldQueue
 
     public function handle(): void
     {
+        deprecated_log();
         $parentPayload = $this->chapter->payload ?? [];
 
         if (\is_string($parentPayload)) {

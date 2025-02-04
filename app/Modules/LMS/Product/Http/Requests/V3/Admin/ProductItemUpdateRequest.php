@@ -35,7 +35,7 @@ class ProductItemUpdateRequest extends BaseRequest
             'parent_id'     => ['sometimes', 'nullable', "exists:{$productItemTable},id"],
             'type'          => ['sometimes', 'required', Rule::enum(ProductItemType::class)],
             'title'         => ['sometimes', 'required', 'string', 'max:255'],
-            'description'   => ['sometimes', 'required', 'string'],
+            'description'   => ['sometimes', 'nullable', 'string'],
             'order'         => ['sometimes', 'required', 'numeric', 'min:1'],
             'payload'       => ['sometimes', 'required', 'array'],
             'is_demo'       => ['sometimes', 'required', 'boolean'],

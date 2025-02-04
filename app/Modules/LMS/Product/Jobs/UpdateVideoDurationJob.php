@@ -41,6 +41,7 @@ class UpdateVideoDurationJob implements ShouldQueue
 
     public function handle(): void
     {
+        deprecated_log();
         $payload = $this->productItem->payload ?? [];
 
         if (\is_string($payload)) {

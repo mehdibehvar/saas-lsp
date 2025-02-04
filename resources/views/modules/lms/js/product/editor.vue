@@ -26,13 +26,13 @@
         </a>
       </div>
       <div class="col-xl-2 col-sm-4 col-6">
-        <a @click="showModal(ProductItemType.Heading)" class="btn sm w-100">
+        <a @click="showModal(ElementAction.Store, ProductItemType.Heading)" class="btn sm w-100">
           <i class="si-list-unordered-3"></i>
           افزودن سرتیتر
         </a>
       </div>
       <div class="col-xl-2 col-sm-4 col-6">
-        <a @click="showModal(ProductItemType.Chapter)" class="btn sm w-100">
+        <a @click="showModal(ElementAction.Store, ProductItemType.Chapter)" class="btn sm w-100">
           <i class="si-playlist-plus"></i>
           افزودن سرفصل
         </a>
@@ -56,7 +56,7 @@
               <div @click="toggleChapterBox(chapter)" class="content overflow-x-scroll">
                 <i class="icon sm si-arrows-move-2-r handle"></i>
                 <input
-                    @change="toggle($event, chapter)"
+                    @click.stop="toggle($event, chapter)"
                     :checked="chapter.is_published"
                     type="checkbox"
                     class="switch ms-2 ms-sm-4 me-sm-2"
@@ -65,8 +65,9 @@
                       :class="{ 'text-secondary-15': chapter.type.name === ProductItemType.Heading.name }">
                   {{ chapter.title }}
                 </span>
-                <a @click.stop="edit(chapter)" class="row-icon btn-circle sm si-edit-3 me-auto"></a>
-                <a @click="remove(chapter)" class="row-icon btn-circle sm si-trash-2"></a>
+                <a @click.stop="showModal(ElementAction.Update, chapter.type, chapter)"
+                   class="row-icon btn-circle sm si-edit-3 me-auto"></a>
+                <a @click.stop="remove(chapter)" class="row-icon btn-circle sm si-trash-2"></a>
               </div>
               <div
                   v-if="chapter.type.name !== ProductItemType.Heading.name"
@@ -175,76 +176,75 @@
                                 >
                               </a>
                               <a
-                                  @click="edit(element)"
+                                  @click="showModal(ElementAction.Update, element.type, element)"
                                   class="ha-show d-none-to-flex btn-square btn-light-secondary xs si-edit-3 d-none d-lg-flex"
                               ></a>
                               <a
                                   @click="remove(element)"
                                   class="ha-show d-none-to-flex btn-square btn-light-secondary xs si-trash-2 d-none d-lg-flex"
                               ></a>
-                              <template v-if="element.media_count  > 0">
-                                  <span class="badge-success sm ha-d-none d-none d-lg-flex">
-                                    {{ element.media_count }}
-                                    <i class="si-play-circle"></i>
-                                  </span>
-                                <!--                                  <span-->
-                                <!--                                    v-if="-->
-                                <!--                                      item.attachments_count.audios !==-->
-                                <!--                                      undefined-->
-                                <!--                                    "-->
-                                <!--                                    class="badge-success sm ha-d-none d-none d-lg-flex"-->
-                                <!--                                  >-->
-                                <!--                                    {{ item.attachments_count.audios }}-->
-                                <!--                                    <i class="si-fast-forward"></i>-->
-                                <!--                                  </span>-->
-                                <!--                                  <span-->
-                                <!--                                    v-if="-->
-                                <!--                                      item.attachments_count.attachments !==-->
-                                <!--                                      undefined-->
-                                <!--                                    "-->
-                                <!--                                    class="badge-success sm ha-d-none d-none d-lg-flex"-->
-                                <!--                                  >-->
-                                <!--                                    {{ item.attachments_count.attachments }}-->
-                                <!--                                    <i class="si-paperclip-2-r"></i>-->
-                                <!--                                  </span>-->
-                                <!--                                  <span-->
-                                <!--                                    v-if="-->
-                                <!--                                      item.attachments_count.ANSWER !==-->
-                                <!--                                      undefined-->
-                                <!--                                    "-->
-                                <!--                                    class="badge-success sm ha-d-none d-none d-lg-flex"-->
-                                <!--                                  >-->
-                                <!--                                    {{ item.attachments_count.ANSWER }}-->
-                                <!--                                    <i class="si-book-open"></i>-->
-                                <!--                                  </span>-->
-                              </template>
+                              <span class="badge-success sm ha-d-none d-none d-lg-flex" v-if="element.media_count > 0">
+                                {{ element.media_count }}
+                                <i class="si-play-circle"></i>
+                              </span>
+                              <span v-if="element.type.name === ProductItemType.Kata.name && element.question_count > 0"
+                                    class="badge-success sm ha-d-none d-none d-lg-flex">
+                                {{ element.question_count }}
+                                <i :class="ProductItemType.Kata.icon"></i>
+                              </span>
+                              <span v-if="element.type.name === ProductItemType.Quiz.name && element.question_count > 0"
+                                    class="badge-success sm ha-d-none d-none d-lg-flex">
+                                {{ element.question_count }}
+                                <i :class="ProductItemType.Quiz.icon"></i>
+                              </span>
+                              <!--                                  <span-->
+                              <!--                                    v-if="-->
+                              <!--                                      item.attachments_count.audios !==-->
+                              <!--                                      undefined-->
+                              <!--                                    "-->
+                              <!--                                    class="badge-success sm ha-d-none d-none d-lg-flex"-->
+                              <!--                                  >-->
+                              <!--                                    {{ item.attachments_count.audios }}-->
+                              <!--                                    <i class="si-fast-forward"></i>-->
+                              <!--                                  </span>-->
+                              <!--                                  <span-->
+                              <!--                                    v-if="-->
+                              <!--                                      item.attachments_count.attachments !==-->
+                              <!--                                      undefined-->
+                              <!--                                    "-->
+                              <!--                                    class="badge-success sm ha-d-none d-none d-lg-flex"-->
+                              <!--                                  >-->
+                              <!--                                    {{ item.attachments_count.attachments }}-->
+                              <!--                                    <i class="si-paperclip-2-r"></i>-->
+                              <!--                                  </span>-->
                               <a
                                   :href="openItemPage(element)"
                                   target="_blank"
                                   class="ha-show d-none-to-flex btn-square btn-light-secondary xs si-eye d-none d-lg-flex"
                               ></a>
-                              <div
-                                  class="dropdown left border-radius-50 d-flex d-lg-none"
-                              >
-                                <button
-                                    class="btn-square btn-light-secondary xs si-more-vert"
-                                ></button>
+                              <div class="dropdown left border-radius-50 d-flex d-lg-none">
+                                <button class="btn-square btn-light-secondary xs si-more-vert"></button>
                                 <div class="menu">
-                                  <div class="d-flex flex-column align-items-stretch gap-2">
-                                    <template v-if="element.media_count > 0">
-                                      <!--                                        <span-->
-                                      <!--                                          v-if="-->
-                                      <!--                                            item.attachments_count.video !==-->
-                                      <!--                                            undefined-->
-                                      <!--                                          "-->
-                                      <!--                                          class="badge-success sm ps-3"-->
-                                      <!--                                        >-->
-                                      <!--                                          <i-->
-                                      <!--                                            class="si-play-circle text-white"-->
-                                      <!--                                          ></i>-->
-                                      <!--                                          {{ item.attachments_count.video }}-->
-                                      <!--                                          ویدیو-->
-                                      <!--                                        </span>-->
+                                  <div class="d-flex gap-2">
+                                    <span v-if="element.media_count > 0" class="badge-success sm ps-3">
+                                      <i class="si-play-circle text-white"></i>
+                                      {{ element.media_count }}
+                                      ویدیو
+                                    </span>
+                                    <span
+                                      v-if="element.type.name === ProductItemType.Kata.name && element.question_count > 0"
+                                      class="badge-success sm ps-3">
+                                        <i :class="ProductItemType.Kata.icon" class="text-white"></i>
+                                        {{ element.question_count }}
+                                        سوال
+                                    </span>
+                                    <span
+                                      v-if="element.type.name === ProductItemType.Quiz.name && element.question_count > 0"
+                                      class="badge-success sm ps-3">
+                                      <i :class="ProductItemType.Quiz.icon" class="text-white"></i>
+                                      {{ element.question_count }}
+                                      سوال
+                                    </span>
                                       <!--                                        <span-->
                                       <!--                                          v-if="-->
                                       <!--                                            item.attachments_count.audios !==-->
@@ -273,20 +273,6 @@
                                       <!--                                          }}-->
                                       <!--                                          پیوست-->
                                       <!--                                        </span>-->
-                                      <!--                                        <span-->
-                                      <!--                                          v-if="-->
-                                      <!--                                            item.attachments_count.ANSWER !==-->
-                                      <!--                                            undefined-->
-                                      <!--                                          "-->
-                                      <!--                                          class="badge-success sm ps-3"-->
-                                      <!--                                        >-->
-                                      <!--                                          <i-->
-                                      <!--                                            class="si-book-open text-white"-->
-                                      <!--                                          ></i>-->
-                                      <!--                                          {{ item.attachments_count.ANSWER }}-->
-                                      <!--                                          پاسخ‌نامه-->
-                                      <!--                                        </span>-->
-                                    </template>
                                   </div>
                                   <a @click="openQuestionPage(element)" class="sm">
                                     <i class="sm si-question"></i>
@@ -301,7 +287,7 @@
                                     <i class="sm si-export-r"></i>
                                     آپلود
                                   </a>
-                                  <a @click="edit(element)" class="sm">
+                                  <a @click="showModal(ElementAction.Update, element.type, element)" class="sm">
                                     <i class="sm si-edit-3"></i>
                                     ویرایش آیتم
                                   </a>
@@ -361,11 +347,11 @@
           <div
               class="col-12 d-flex flex-wrap flex-row-reverse align-items-center gap-base"
           >
-            <a @click="showModal(ProductItemType.Chapter)" class="btn sm flex-1--lg">
+            <a @click="showModal(ElementAction.Store, ProductItemType.Chapter)" class="btn sm flex-1--lg">
               <i class="si-playlist-plus icon"></i>
               افزودن سرفصل
             </a>
-            <a @click="showModal(ProductItemType.Heading)" class="btn sm flex-1--lg">
+            <a @click="showModal(ElementAction.Store, ProductItemType.Heading)" class="btn sm flex-1--lg">
               <i class="si-list-unordered-3 icon"></i>
               افزودن سرتیتر
             </a>
@@ -463,6 +449,9 @@ export default {
     };
   },
   computed: {
+    ElementAction() {
+      return ElementAction
+    },
     ProductItemType() {
       return ProductItemType
     },
@@ -489,7 +478,7 @@ export default {
       return counts;
     },
     lastOrder() {
-      return this.chapters.reduce((sum, chapter) => (sum + 1) + chapter.items.length ?? 0, 0) + 1;
+      return this.chapters.reduce((sum, chapter) => (sum + 1) + (chapter.items ? chapter.items.length : 0), 0) + 1;
     },
   },
   async mounted() {
@@ -501,16 +490,8 @@ export default {
 
       if (response.status === true) {
         this.product = response.result;
-        this.chapters = response.result.chaptersAndHeadings;
 
-        this.chapters.sort((a, b) => a.order - b.order);
-        this.chapters.forEach(chapter => {
-          chapter.items.sort((a, b) => a.order - b.order);
-          chapter = this.transformElement(chapter);
-          chapter.items.forEach(item => {
-            return this.transformElement(item)
-          })
-        });
+        this.insertElements(this.product.chaptersAndHeadings);
       } else {
         toastErrorMessages(response);
       }
@@ -521,12 +502,9 @@ export default {
     }
   },
   methods: {
-    showModal(type) {
-      let count = this.lastOrder;
-      this.$refs['modal'].render(ElementAction.Store, type, count);
-    },
-    edit(element) {
-      this.$refs['modal'].render(ElementAction.Update, element.type, element.order, element);
+    showModal(action, type, element) {
+      let order = element ? element.order : this.lastOrder;
+      this.$refs['modal'].render(action, type, order, element);
     },
     hideModal() {
       this.$refs['modal'].hide()
@@ -562,6 +540,10 @@ export default {
       })
     },
     remove(element) {
+      if (!element.parent_id && element.is_published) {
+        this.toast.error('سرفصل منتشر شده قابل حذف نیست.');
+        return;
+      }
       this.$confirm.require({
         message: 'آیا از حذف این آیتم مطمئنید ؟',
         header: 'تاییدیه حذف',
@@ -660,7 +642,7 @@ export default {
         });
 
         if (response.status === true) {
-          this.insertElement(response.result)
+          this.insertElements(response.result)
           this.importedChapters.selected = [];
           this.importedChapters.chapters = [];
           toastSuccessMessage(response)
@@ -677,21 +659,20 @@ export default {
       this.oldChapters = JSON.parse(JSON.stringify(this.chapters));
     },
     async sort() {
-      let items = [];
-      this.chapters.forEach((chapter) => {
-        items.push({id: chapter.id, parent_id: null})
-        if (chapter.items !== undefined) {
-          chapter.items.forEach((item) => {
-            items.push({id: item.id, parent_id: chapter.id})
-          });
-        }
+      const sortedItems = this.chapters.flatMap(chapter => {
+        const chapterItems = chapter.items ? chapter.items.map(item => ({id: item.id, parent_id: chapter.id})) : [];
+        return [{id: chapter.id, parent_id: null}, ...chapterItems];
       });
 
       try {
         this.isLoading = true;
-        const response = await put(lmsProductItemApi.PRODUCT_ITEM_SORT, {product_id: this.productId, items: items});
+        const response = await put(lmsProductItemApi.PRODUCT_ITEM_SORT, {
+          product_id: this.productId,
+          items: sortedItems
+        });
 
         if (response.status === true) {
+          this.reOrder();
           toastSuccessMessage(response);
         } else {
           toastErrorMessages(response);
@@ -705,21 +686,27 @@ export default {
       }
     },
     handle(action, type, order, element) {
-      let data = {
-        product_id: this.productId,
-        parent_id: element.parent_id ?? null,
-        type: type.value,
-        title: element.title,
-        description: element.description,
-        is_demo: element.is_demo,
-        order: order,
-      };
-
+      let data = [];
       if (action.value === ElementAction.Store.value) {
+        data = {
+          product_id: this.productId,
+          parent_id: element.parent_id ?? null,
+          type: type.value,
+          title: element.title,
+          description: element.description,
+          is_demo: element.is_demo,
+          order: order,
+        }
         this.store(data, () => {
           this.hideModal();
         });
         return;
+      }
+      data = {
+        title: element.title,
+        description: element.description,
+        is_demo: element.is_demo,
+        order: order,
       }
       this.update(element.id, data, () => {
         this.hideModal();
@@ -761,65 +748,108 @@ export default {
         this.isLoading = false;
       }
     },
-    insertElement(element) {
-      let elements = [];
-      if (Array.isArray(element)) {
-        elements = element;
-      } else {
-        elements = [element]
-      }
+    insertElements(elements) {
       elements.forEach((element) => {
-        element = this.transformElement(element);
-        if (!element.parent_id) {
-          this.chapters.push(element);
-        } else {
-          const chapter = this.chapters.find(ch => ch.id === element.parent_id);
-          if (chapter) {
-            chapter.items.push(element);
-          }
-        }
+        this.insertElement(element);
       });
-      return element;
+    },
+    insertElement(element) {
+      if (!element.parent_id) {
+        this.insertChapter(element);
+      } else {
+        this.insertItem(element);
+      }
+
+      this.sortChapters();
+    },
+    insertChapter(element) {
+      let transformedElement = this.transformElement(element);
+      this.chapters.push(transformedElement);
+    },
+    insertItem(element) {
+      const chapter = this.chapters.find(chapter => chapter.id === element.parent_id);
+      if (chapter) {
+        let transformedElement = this.transformElement(element);
+        chapter.items.push(transformedElement);
+      }
     },
     updateElement(element) {
-      element = this.transformElement(element);
       if (!element.parent_id) {
-        const chapterIndex = this.chapters.findIndex(chapter => chapter.id === element.id);
-        if (chapterIndex !== -1) {
-          this.chapters[chapterIndex] = element;
-        }
+        this.updateChapter(element);
       } else {
-        const chapter = this.chapters.find(ch => ch.id === element.parent_id);
-        if (chapter) {
-          const itemIndex = chapter.items.findIndex(item => item.id === element.id);
-          if (itemIndex !== -1) {
-            chapter.items[itemIndex] = element;
-          }
-        }
+        this.updateItem(element);
       }
+
+      this.sortChapters();
 
       return element;
     },
-    removeElement(element) {
-      if (!element.parent_id) {
+    updateChapter(element) {
+      const chapter = this.chapters.find(ch => ch.id === element.parent_id);
+      if (chapter) {
         const chapterIndex = this.chapters.findIndex(chapter => chapter.id === element.id);
         if (chapterIndex !== -1) {
-          this.chapters.splice(chapterIndex, 1);
+          chapter.items = element.items ?? [];
+          this.chapters[chapterIndex] = this.transformElement(element);
         }
+      }
+    },
+    updateItem(element) {
+      const chapter = this.chapters.find(ch => ch.id === element.parent_id);
+      if (chapter) {
+        const itemIndex = chapter.items.findIndex(item => item.id === element.id);
+        if (itemIndex !== -1) {
+          chapter.items[itemIndex] = this.transformElement(element);
+        }
+      }
+    },
+    removeElement(element) {
+      if (!element.parent_id) {
+        this.removeChapter(element);
       } else {
-        const chapter = this.chapters.find(ch => ch.id === element.parent_id);
-        if (chapter) {
-          const itemIndex = chapter.items.findIndex(item => item.id === element.id);
-          if (itemIndex !== -1) {
-            chapter.items.splice(itemIndex, 1);
-          }
+        this.removeItem(element);
+      }
+
+      this.sortChapters();
+    },
+    removeChapter(element) {
+      const chapterIndex = this.chapters.findIndex(chapter => chapter.id === element.id);
+      if (chapterIndex !== -1) {
+        this.chapters.splice(chapterIndex, 1);
+      }
+    },
+    removeItem(element) {
+      const chapter = this.chapters.find(chapter => chapter.id === element.parent_id);
+      if (chapter) {
+        const itemIndex = chapter.items.findIndex(item => item.id === element.id);
+        if (itemIndex !== -1) {
+          chapter.items.splice(itemIndex, 1);
         }
       }
     },
     transformElement(element) {
       element.description = element.description ? element.description.full : null;
       element.scheduled_for = element.scheduled_for ? element.scheduled_for.main : null;
+      element.items = element.items ? element.items : [];
       return element;
+    },
+    reOrder() {
+      let index = 0;
+      this.chapters.map((chapter) => {
+        chapter.order = ++index;
+
+          chapter.items.map((item) => {
+            item.order = ++index;
+          });
+      });
+    },
+    sortChapters() {
+      this.chapters.sort((a, b) => a.order - b.order);
+      this.chapters.forEach(chapter => {
+        if (chapter.items) {
+          chapter.items.sort((a, b) => a.order - b.order);
+        }
+      });
     },
     iconItem(element) {
       return Object.values(ProductItemType).find(item => item.value === element.type.value).icon;

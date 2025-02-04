@@ -44,6 +44,7 @@ class ProductEditorController extends Controller
 
     public function rich(Request $request, Product $product)
     {
+        deprecated_log();
         $allItems                          = $this->getAllItemsAsFlat($product, false, ['media']);
         $allItems['items_type']            = ProductItemType::casesWithName();
         $allItems['items_type_in_persian'] = [
@@ -63,6 +64,7 @@ class ProductEditorController extends Controller
 
     public function addItem(Request $request, Product $product)
     {
+        deprecated_log();
         $addItemValidator = AddItemValidator::fromRequest($request->all());
         if ($addItemValidator->hasErrors() || $addItemValidator->hasCustomError()) {
             throw new ValidateException($addItemValidator->errors());
@@ -119,6 +121,7 @@ class ProductEditorController extends Controller
 
     public function addChapter(Request $request, Product $product)
     {
+        deprecated_log();
         $addChapterValidator = AddChapterValidator::fromRequest($request->all());
         if ($addChapterValidator->hasErrors() || $addChapterValidator->hasCustomError()) {
             throw new ValidateException($addChapterValidator->errors());
@@ -158,6 +161,7 @@ class ProductEditorController extends Controller
 
     public function sort(Request $request, Product $product)
     {
+        deprecated_log();
         $updateOrdersValidator = UpdateOrdersValidator::fromRequest($request->all());
         if ($updateOrdersValidator->hasErrors() || $updateOrdersValidator->hasCustomError()) {
             return JsonResponse::unprocessableEntity($updateOrdersValidator->errorsForApi()[0]);
@@ -170,6 +174,7 @@ class ProductEditorController extends Controller
 
     public function searchThroughTheChapters(Request $request, Product $product)
     {
+        deprecated_log();
         $productItemsFiler = new ProductItemsFilter();
 
         $chapters = $productItemsFiler
@@ -186,6 +191,7 @@ class ProductEditorController extends Controller
 
     public function importChapter(Request $request, Product $product)
     {
+        deprecated_log();
         $importChapterValidator = ImportChapterValidator::fromRequest($request->all());
         if ($importChapterValidator->hasErrors()) {
             return JsonResponse::unprocessableEntity($importChapterValidator->errorsForApi()[0]);

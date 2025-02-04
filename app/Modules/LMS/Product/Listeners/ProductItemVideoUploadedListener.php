@@ -32,6 +32,7 @@ class ProductItemVideoUploadedListener
 
     public function handle(MediaUploadedEvent $event): void
     {
+        deprecated_log();
         $productItem = $event->media->model;
         UpdateVideoDurationJob::dispatch($productItem);
     }

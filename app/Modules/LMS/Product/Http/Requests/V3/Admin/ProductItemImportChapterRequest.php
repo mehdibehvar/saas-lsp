@@ -39,8 +39,8 @@ class ProductItemImportChapterRequest extends BaseRequest
     {
         return [
             'product_id' => 'شناسه‌ محصول',
-            'chapters'   => 'شناسه‌ها',
-            'chapters.*' => 'شناسه‌ها',
+            'chapters'   => 'سرفصل‌ها',
+            'chapters.*' => 'سرفصل‌ها',
         ];
     }
 }

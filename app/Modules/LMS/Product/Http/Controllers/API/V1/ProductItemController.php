@@ -41,6 +41,7 @@ class ProductItemController extends Controller
 
     public function update(Request $request, ProductItem $productItem)
     {
+        deprecated_log();
         $updateProductItemValidator = UpdateProductItemValidator::fromRequest($request->all());
         if ($updateProductItemValidator->hasErrors()) {
             return JsonResponse::unprocessableEntity('', $updateProductItemValidator->errors());
@@ -58,6 +59,7 @@ class ProductItemController extends Controller
 
     public function delete(Request $request, ProductItem $productItem)
     {
+        deprecated_log();
         $confirmationText = $request->get('confirmation_text');
 
         if ('imsure' !== $confirmationText) {
@@ -83,6 +85,7 @@ class ProductItemController extends Controller
 
     public function toggle(Request $request, ProductItem $productItem)
     {
+        deprecated_log();
         try {
             $productItem->togglePublish();
             resolve(ProductItemSortService::class)->sort($productItem->product);
@@ -97,6 +100,7 @@ class ProductItemController extends Controller
 
     public function schedule(Request $request, ProductItem $productItem)
     {
+        deprecated_log();
         try {
             if (!$request->has('schedule_date')) {
                 return JsonResponse::unprocessableEntity('تاریخ زمان بندی اجباری است');
@@ -114,6 +118,7 @@ class ProductItemController extends Controller
 
     public function isLocked(Request $request, ProductItem $productItem)
     {
+        deprecated_log();
         $chapter           = $productItem->parent()->first();
         $chapterEnrollment = $this->userProductService->getEnrollment($chapter, Auth::user());
         if ($chapterEnrollment) {

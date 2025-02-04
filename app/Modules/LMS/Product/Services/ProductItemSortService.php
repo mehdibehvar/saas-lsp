@@ -31,36 +31,50 @@ class ProductItemSortService
     public function sort(Product $product, array $productItemIdsSorted = []): void
     {
         if (empty($productItemIdsSorted)) {
-            $chapters = $this->productItemRepository
-                ->newQuery()
-                ->where('product_id', $product->id)
-                ->where('parent_id', null)
-                ->with([
-                    'items' => static fn ($query) => $query->select(['id', 'parent_id', 'product_id'])->orderBy('order')->orderBy('id'),
-                ])
-                ->orderBy('order')
-                ->orderBy('id')
-                ->get(['id', 'parent_id', 'product_id'])
-            ;
-
-            foreach ($chapters as $chapter) {
-                $productItemIdsSorted[] = [
-                    'id'        => $chapter->id,
-                    'parent_id' => null,
-                ];
-                foreach ($chapter->items as $publishedItem) {
-                    $productItemIdsSorted[] = [
-                        'id'        => $publishedItem->id,
-                        'parent_id' => $chapter->id,
-                    ];
-                }
-            }
+            $productItemIdsSorted = $this->getSortedProductItemIds($product->id);
         }
 
         if (empty($productItemIdsSorted)) {
             return;
         }
 
+        $this->updateProductItemOrder($productItemIdsSorted);
+    }
+
+    private function getSortedProductItemIds(int $productId): array
+    {
+        $productItemIdsSorted = [];
+
+        $chapters = $this->productItemRepository
+            ->newQuery()
+            ->where('product_id', $productId)
+            ->where('parent_id', null)
+            ->with([
+                'items' => static fn ($query) => $query->select(['id', 'parent_id', 'product_id'])->orderBy('order')->orderBy('id'),
+            ])
+            ->orderBy('order')
+            ->orderBy('id')
+            ->get(['id', 'parent_id', 'product_id'])
+        ;
+
+        foreach ($chapters as $chapter) {
+            $productItemIdsSorted[] = [
+                'id'        => $chapter->id,
+                'parent_id' => null,
+            ];
+            foreach ($chapter->items as $publishedItem) {
+                $productItemIdsSorted[] = [
+                    'id'        => $publishedItem->id,
+                    'parent_id' => $chapter->id,
+                ];
+            }
+        }
+
+        return $productItemIdsSorted;
+    }
+
+    private function updateProductItemOrder(array $productItemIdsSorted): void
+    {
         $ids         = [];
         $orderCases  = '';
         $parentCases = '';

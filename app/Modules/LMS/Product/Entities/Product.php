@@ -594,7 +594,7 @@ class Product extends BaseModel implements HasCoreMedia
     // TODO please don't use this relation anywhere, use against currentUserEnrollment
     public function log(): MorphOne
     {
-        Log::channel('sentry_and_default')->error('product log relation', debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
+        deprecated_log();
 
         return $this->morphOne(Enrollment::class, 'entity')
             ->where('user_id', Auth::id())

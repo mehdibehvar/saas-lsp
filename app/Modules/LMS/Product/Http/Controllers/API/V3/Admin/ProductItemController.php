@@ -70,7 +70,7 @@ class ProductItemController extends BaseAdminAPIController
 
         resolve(ProductItemSortService::class)->sort($model->product);
 
-        return $this->response->success([], 'با موفقیت حذف شد.');
+        return $this->response->success([], "{$model->title} با موفقیت حذف شد.");
     }
 
     public function sort(ProductItemSortRequest $request): JsonResponse
@@ -86,7 +86,12 @@ class ProductItemController extends BaseAdminAPIController
     {
         $model = $this->productRepository->findOrFail($request->product_id);
 
-        $newChapters = resolve(ProductChapterImporter::class)->handle($model, $request->chapters);
+        $newChapterIds = resolve(ProductChapterImporter::class)->handle($model, $request->chapters);
+
+        $newChapters = $this->repository
+            ->whereIn('id', $newChapterIds)
+            ->with(['items' => static fn ($query) => $query->withCount('media')])
+            ->get();
 
         return $this->response->success(
             $this->transformer->setDefaultIncludes(['items'])->transformMany($newChapters)->toArray(),
