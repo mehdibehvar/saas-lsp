@@ -9,18 +9,21 @@
             </div>
         </div>
         @if(!$user->hasPosition('platform_owner'))
-            <a href="{{ safe_route('core.user.login-as', $user->id) }}"
-               class="row-icon btn-circle sm si-user-arrow-right"
-               data-tooltip="ورود به اکانت {{ $user->real_name }}"></a>
+            <a href="{{ safe_route('core.user.login-as', $user->id) }}" class="row-icon btn-circle sm si-user-arrow-right"
+                data-tooltip="ورود به اکانت {{ $user->real_name }}"></a>
         @endif
-        <span class="row-icon btn-circle sm si-shield-check"
-              data-jsc="footer.collapse-content-role" data-tooltip="نقش کاربر"></span>
-        <span class="row-icon btn-circle sm si-edit-3"
-              data-jsc="footer.collapse-content-info" data-tooltip="ویرایش کاربر"></span>
-        <a href="{{ safe_route('core.user.resume.form', $user->id) }}"
-           class="row-icon btn-circle sm si-clipboard-check" data-tooltip="رزومه"></a>
+        <span class="row-icon btn-circle sm si-shield-check" data-jsc="footer.collapse-content-role"
+            data-tooltip="نقش کاربر"></span>
+        <span class="row-icon btn-circle sm si-edit-3" data-jsc="footer.collapse-content-info"
+            data-tooltip="ویرایش کاربر"></span>
+        <a href="{{ safe_route('core.user.resume.form', $user->id) }}" class="row-icon btn-circle sm si-clipboard-check"
+            data-tooltip="رزومه"></a>
     </div>
 
     @relativeInclude('user-positions')
-    @relativeInclude('user-info')
+    <div class="footer collapse-content-info">
+        <div class="card-inline row justify-content-between align-items-start">
+            @relativeInclude('user-info')
+        </div>
+    </div>
 </div>
