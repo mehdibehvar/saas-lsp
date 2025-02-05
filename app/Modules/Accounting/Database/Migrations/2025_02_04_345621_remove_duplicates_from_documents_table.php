@@ -6,29 +6,25 @@ use Illuminate\Support\Facades\DB;
 return new class () extends Migration {
     public function up()
     {
-        $duplicateDocuments = DB::table('accounting_documents')
-            ->select(
-                [
-                    'entity_type',
-                    'entity_id',
-                    'payment_id'
-                ]
-            )
-            ->selectRaw('COUNT(id) AS count')
-            ->selectRaw('GROUP_CONCAT(id) as ids')
-            ->groupBy('payment_id', 'entity_type', 'entity_id')
-            ->having('count', '>', 1)
-            ->get()
+        DB::table('accounting_documents')
+            ->whereIn('id', function ($query) {
+                $query->select('id')
+                    ->from(
+                        DB::raw('
+                            (
+                                SELECT
+                                    id,
+                                    ROW_NUMBER() OVER (
+                                        PARTITION BY payment_id, entity_type, entity_id
+                                        ORDER BY id
+                                    ) AS row_num FROM accounting_documents
+                            ) AS DuplicateRecords
+                        ')
+                    )
+                    ->where('row_num', '>', 1);
+            })
+            ->delete()
         ;
-
-        foreach ($duplicateDocuments as $duplicateDocument) {
-            $ids = explode(',', $duplicateDocument->ids);
-            unset($ids[0]);
-            DB::table('accounting_documents')
-                ->whereIn('id', $ids)
-                ->delete()
-            ;
-        }
     }
 
     public function down()
