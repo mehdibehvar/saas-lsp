@@ -26,7 +26,7 @@ return [
     'accepted'        => ':attribute باید پذیرفته شده باشد.',
     'active_url'      => ':attribute یک URL معتبر نیست.',
     'after'           => ':attribute باید تاریخی بعد از :date باشد.',
-    'after_or_equal'  => ':attribute باید تاریخی بعد از یا برابر با :date باشد.',
+    'after_or_equal'  => ':attribute باید تاریخی برابر یا بعد از :date باشد.',
     'alpha'           => ':attribute باید فقط شامل حروف باشد.',
     'alpha_dash'      => ':attribute باید فقط شامل حروف، اعداد، خط تیره و زیرخط باشد.',
     'alpha_num'       => ':attribute باید فقط شامل حروف و اعداد باشد.',
