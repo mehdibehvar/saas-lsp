@@ -80,7 +80,5 @@ class LMSServiceProvider extends ServiceProvider
         $this->registerOneTimeOperations(module_path($this->moduleName, 'Product/OneTimeOperations'));
 
         SmsCodeReceivedHandler::addHandler(EnrollLmsProductAfterReceivedSmsCode::class, 3);
-
-        StatService::addStatService(serviceClass: LMSStatService::class);
     }
 }

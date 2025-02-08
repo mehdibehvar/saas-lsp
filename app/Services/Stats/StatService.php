@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -23,15 +23,6 @@ use Illuminate\Support\Collection;
 
 class StatService
 {
-    private static array $statServices = [];
-
-    public static function addStatService(string $serviceClass): void
-    {
-        if (!in_array($serviceClass, self::$statServices)) {
-            self::$statServices[] = $serviceClass;
-        }
-    }
-
     /**
      * @throws StatsException
      */
@@ -45,23 +36,24 @@ class StatService
 
         return array_values(array_filter(
             $stats,
-            fn($stat) => in_array($stat['title'], $keys, true)
+            fn ($stat) => in_array($stat['title'], $keys, true)
         ));
     }
 
     private function loadModules(): Collection
     {
-        return collect(self::$statServices)
+        $statServices = config('stats');
+
+        return collect($statServices)
             ->map(static function ($moduleClass) {
                 $module = app($moduleClass);
 
-                if (!$module instanceof StatsModuleInterface) {
+                if (! $module instanceof StatsModuleInterface) {
                     throw StatsException::invalidModule($moduleClass);
                 }
 
                 return $module;
-            })
-        ;
+            });
     }
 
     private function getStatsData(Collection $modules): array
@@ -80,10 +72,10 @@ class StatService
      */
     private function validateRequestedKeys(array $requestedKeys, array $availableStats): void
     {
-        $availableKeys = array_map(fn($stat) => $stat['title'], $availableStats);
+        $availableKeys = array_map(fn ($stat) => $stat['title'], $availableStats);
         $missingKeys = array_diff($requestedKeys, $availableKeys);
 
-        if (!empty($missingKeys)) {
+        if (! empty($missingKeys)) {
             throw StatsException::keysNotFound($missingKeys);
         }
     }

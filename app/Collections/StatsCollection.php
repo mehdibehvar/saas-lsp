@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -26,11 +26,6 @@ class StatsCollection extends BaseCustomCollection implements Arrayable
 {
     private static ?StatsCollection $instance = null;
 
-    protected function setExpectedClass(): void
-    {
-        $this->expectedClass = Stat::class;
-    }
-
     private function __construct()
     {
         parent::__construct();
@@ -42,7 +37,7 @@ class StatsCollection extends BaseCustomCollection implements Arrayable
 
     public static function getInstance(): self
     {
-        if (null === self::$instance) {
+        if (self::$instance === null) {
             self::$instance = new self();
         }
 
@@ -55,15 +50,16 @@ class StatsCollection extends BaseCustomCollection implements Arrayable
 
         foreach ($this->all() as $stat) {
             $result[$stat->getKey()] = [
-                'id'    => $stat->getId(),
+                'id' => $stat->getId(),
                 'title' => $stat->getKey(),
                 'value' => $stat->getValue(),
-                'icon'  => $stat->getIcon(),
+                'icon' => $stat->getIcon(),
             ];
         }
 
         return $result;
     }
+
     /**
      * @throws StatsException
      */
@@ -71,13 +67,21 @@ class StatsCollection extends BaseCustomCollection implements Arrayable
     {
         $this->validateItem($value);
 
-        $exists = $this->first(function($item) use ($value) {
+        $exists = $this->first(function ($item) use ($value) {
             return $item->getKey() === $value->getKey();
         });
 
-        if ($exists) throw StatsException::duplicateStatKey($value->getKey());
+        if ($exists) {
+            throw StatsException::duplicateStatKey($value->getKey());
+        }
 
         $this->items[] = $value;
+
         return $this;
+    }
+
+    protected function setExpectedClass(): void
+    {
+        $this->expectedClass = Stat::class;
     }
 }

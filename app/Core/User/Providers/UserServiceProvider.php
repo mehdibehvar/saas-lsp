@@ -53,7 +53,5 @@ class UserServiceProvider extends ServiceProvider
         $this->commands([
             ImportUsersCommand::class
         ]);
-
-        StatService::addStatService(serviceClass: UserStatService::class);
     }
 }

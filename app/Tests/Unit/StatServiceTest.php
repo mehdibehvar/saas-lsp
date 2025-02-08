@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -19,8 +19,8 @@ namespace App\Tests\Unit;
 
 use App\Exceptions\StatsException;
 use App\Services\Stats\StatService;
+use App\Tests\Builders\StatServiceBuilder;
 use App\Tests\Traits\StatServiceTestTrait;
-use Mockery;
 use Tests\TestCase;
 
 /**
@@ -32,20 +32,16 @@ final class StatServiceTest extends TestCase
 {
     use StatServiceTestTrait;
 
-    protected function tearDown(): void
-    {
-        Mockery::close();
-    }
-
     public function test_get_stats_returns_valid_data_from_custom_service(): void
     {
         // Arrange
-        $statService = $this->prepareStatService([
-            'TestService' => [
+        $statService = StatServiceBuilder::aStatService()
+            ->withService('TestService')
+            ->withStats([
                 'key1' => 'value1',
                 'key2' => 'value2',
-            ],
-        ]);
+            ])
+            ->build();
 
         // Act
         $results = $statService->getStats(['key1', 'key2']);
@@ -63,11 +59,15 @@ final class StatServiceTest extends TestCase
         });
     }
 
+    /**
+     * @throws \ReflectionException
+     */
     public function test_throws_exception_when_service_does_not_implement_interface(): void
     {
         // Arrange
-        $invalidService = new class {
-            public function getStats()
+        $invalidService = new class()
+        {
+            public function getStats(): array
             {
                 return [
                     'key1' => 'value1',
@@ -77,7 +77,7 @@ final class StatServiceTest extends TestCase
 
         $this->resetTestState();
         app()->instance('InvalidService', $invalidService);
-        StatService::addStatService('InvalidService');
+        $this->appendToStatsConfig('InvalidService');
 
         $statService = new StatService();
 
@@ -89,11 +89,12 @@ final class StatServiceTest extends TestCase
     public function test_throws_exception_for_invalid_stat_value_type(): void
     {
         // Arrange
-        $statService = $this->prepareStatService([
-            'InvalidService' => [
+        $statService = StatServiceBuilder::aStatService()
+            ->withService('InvalidService')
+            ->withStats([
                 'key1' => new \stdClass(),
-            ],
-        ]);
+            ])
+            ->build();
 
         // Act & Assert
         $this->expectException(StatsException::class);
@@ -103,14 +104,16 @@ final class StatServiceTest extends TestCase
     public function test_throws_exception_for_duplicate_stat_keys(): void
     {
         // Arrange
-        $statService = $this->prepareStatService([
-            'ServiceOne' => [
+        $statService = StatServiceBuilder::aStatService()
+            ->withService('ServiceOne')
+            ->withStats([
                 'key1' => 'value1',
-            ],
-            'ServiceTwo' => [
+            ])
+            ->withService('ServiceTwo')
+            ->withStats([
                 'key1' => 'value2',
-            ],
-        ]);
+            ])
+            ->build();
 
         // Act & Assert
         $this->expectException(StatsException::class);
