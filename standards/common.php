@@ -12,6 +12,7 @@ use PhpCsFixer\Fixer\Phpdoc\PhpdocTrimConsecutiveBlankLineSeparationFixer;
 use PhpCsFixer\Fixer\Phpdoc\PhpdocTrimFixer;
 use PhpCsFixer\Fixer\Phpdoc\PhpdocTypesFixer;
 use PhpCsFixer\Fixer\Phpdoc\PhpdocVarWithoutNameFixer;
+use PhpCsFixer\Fixer\PhpUnit\PhpUnitMethodCasingFixer;
 use Symplify\CodingStandard\Fixer\Commenting\RemoveUselessDefaultCommentFixer;
 use Symplify\EasyCodingStandard\Config\ECSConfig;
 
@@ -24,6 +25,11 @@ return function (ECSConfig $ecsConfig): void {
     $ecsConfig->import('../vendor/symplify/easy-coding-standard/config/set/common/spaces.php');
     $ecsConfig->import('../vendor/symplify/easy-coding-standard/config/set/common/strict.php');
 
+    $ecsConfig->skip([
+        PhpUnitMethodCasingFixer::class => [
+            '**/{tests,Tests}/**',
+        ],
+    ]);
     //Customize Dockblock configs
     $ecsConfig->rules([
         PhpdocLineSpanFixer::class,
