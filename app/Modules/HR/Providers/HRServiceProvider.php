@@ -43,6 +43,7 @@ class HRServiceProvider extends ServiceProvider
     {
         $this->app->register(RouteServiceProvider::class);
         $this->app->register(EventServiceProvider::class);
+        $this->app->register(PoliciesServiceProvider::class);
     }
 
     /**
