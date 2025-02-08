@@ -263,7 +263,7 @@
                                 <div class="col-lg-6">
                                     <div class="input-group">
                                         <label>تاریخ شروع</label>
-                                        <input type="text" name="starts_at" class="datepicker ltr" autocomplete="off"
+                                        <input type="text" name="starts_at" class="datepicker-middle ltr" autocomplete="off"
                                                value="{{ $productTransformer['product']['starts_at_in_format'] }}">
 
                                     </div>
@@ -361,6 +361,13 @@
                                 <label>آدرس لندینگ جایگزین</label>
                                 <input type="text" name="custom_landing" class="ltr"
                                        value="{{ $productTransformer['product']['custom_landing'] }}">
+                            </div>
+                        </div>
+                        <div class="col-xl-12 mt-4">
+                            <div class="input-group">
+                                <label>صفحه نمایش دوره خارجی</label>
+                                <input type="text" name="external_screen_url" class="ltr"
+                                       value="{{ $productTransformer['product']['external_screen_url'] }}">
                             </div>
                         </div>
                         <div class="col-xl-12 mt-4">

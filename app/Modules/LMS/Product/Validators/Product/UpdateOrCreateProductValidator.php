@@ -32,6 +32,7 @@ class UpdateOrCreateProductValidator extends EntityValidator
             'slug' => 'required|string',
             'custom_landing' => 'nullable|string',
             'landing_type' => 'required|in:'.$landingTypes,
+            'external_screen_url' => 'nullable|string',
             'starts_at' => 'required|date',
             'free_access' => 'nullable|array',
             'categories' => 'required|numeric',
