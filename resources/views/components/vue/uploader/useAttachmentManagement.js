@@ -65,18 +65,15 @@ export default function useAttachmentManagement(
           const response = await del(
             uploadApi('core.media.api.admin.v3.media.delete', {
               uuid: mediaId,
-            }),
+            },{},{},{showMessage:true,successMessage:'آیتم مورد نظر حذف شد.'}),
           );
           if (response.status) {
             attachments.value = attachments.value.filter(
               (item) => item.id !== mediaId,
             );
-            vtoast.success('آیتم مورد نظر حذف شد.');
-          } else {
-            vtoast.error(response.message.text);
           }
         } catch (error) {
-          vtoast.error('خطایی رخ داده است');
+          console.error('خطایی رخ داده است');
         }
       },
     };
@@ -124,7 +121,7 @@ export default function useAttachmentManagement(
         uploadApi('core.media.api.admin.v3.media.update', {
           uuid: mediaId,
         }),
-        data,
+        data,{},{showMessage:false}
       );
       if (response.status) {
         updateSingleAttachment(response.result);
@@ -137,7 +134,7 @@ export default function useAttachmentManagement(
             : 'وضعیت غیر فعال شد.',
         );
       } else {
-        vtoast.error(response.message.text);
+        vtoast.error(response.message);
         currentIdLoading.value = currentIdLoading.value.filter(function (item) {
           return item !== mediaId;
         });
@@ -157,15 +154,13 @@ export default function useAttachmentManagement(
         uploadApi('core.media.api.admin.v3.media.update', {
           uuid: mediaId,
         }),
-        data,
+        data,{},{showMessage:true,successMessage:'به عنوان تصویر شاخص تعیین شد'}
       );
       if (response.status) {
         currentIdLoading.value = currentIdLoading.value.filter(function (item) {
           return item !== mediaId;
         });
-        vtoast.success('به عنوان تصویر شاخص تعیین شد');
       } else {
-        vtoast.error(response.message.text);
         currentIdLoading.value = currentIdLoading.value.filter(function (item) {
           return item !== mediaId;
         });

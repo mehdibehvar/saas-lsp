@@ -190,8 +190,6 @@ async function handleSubmit() {
   if (response.status === true) {
     toast(invoiceMessages.SUBMIT_SUCCESS);
     proformaIndex.value = [...proformaIndex.value, response.result];
-  } else {
-    toastErrorMessages(response);
   }
 
   proformaLoading.value = false;

@@ -1,8 +1,5 @@
 import Sortable from 'sortablejs';
 import { post } from '@assets/js/app/utilities/httpClient/httpClient';
-import { toastSuccessMessage } from '../utilities/v3-successHandler';
-import { toastErrorMessages } from '../utilities/v3-errorHandler';
-
 const handleSort = async (evt) => {
   const itemEl = evt.item; // dragged HTMLElement
   const route = itemEl.dataset.route;
@@ -18,11 +15,6 @@ const handleSort = async (evt) => {
         oldIndex: parseInt(itemEl.dataset.order, 10),
       });
 
-      if (response.status === true) {
-        toastSuccessMessage(response);
-      } else {
-        toastErrorMessages(response);
-      }
 
       // Update the dataset.order for the moved item
       itemEl.dataset.order = newIndex;

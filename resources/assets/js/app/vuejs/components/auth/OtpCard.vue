@@ -53,7 +53,7 @@ const handleSubmit = async () => {
   };
   try {
     startLoading(submitVerifFormBtn.value);
-    const response = await post(authApi.AUTH, data);
+    const response = await post(authApi.AUTH, data,{},{showMessage:false});
     if (response.status === true) {
       if (props.prevCard === 'onboarding_card') {
         goToCard('onboarding_card', '', uniqueKey);

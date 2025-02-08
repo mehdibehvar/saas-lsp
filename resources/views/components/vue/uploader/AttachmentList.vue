@@ -21,7 +21,7 @@ const handleChangeMediaStatus = async (attachment) => {
   try {
     const response = await put(
       uploadApi('core.media.api.admin.v3.media.update', { uuid: mediaId }),
-      data,
+      data,{},{showMessage:false}
     );
     if (response.status) {
       emit('updateSingleAttachment', response.result);

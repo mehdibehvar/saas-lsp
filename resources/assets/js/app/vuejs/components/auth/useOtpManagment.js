@@ -2,7 +2,6 @@ import { ref } from 'vue';
 import { post } from '../../../utilities/httpClient/httpClient';
 import { endLoading, startLoading } from '../../../utilities/loading';
 import { authApi } from '../../../utilities/apiPath';
-import { toastErrorMessages } from '../../../utilities/v3-errorHandler';
 
 export const useOtpManagment = () => {
   const countDownTimer = ref(120);
@@ -29,16 +28,14 @@ export const useOtpManagment = () => {
     resetOtpInputs.value = !resetOtpInputs.value;
     try {
       startLoading(reSendTokenBtnRef, 'spinner-left secondary');
-      const response = await post(authApi.SENDTOKEN, { unique_key: uniqueKey });
+      const response = await post(authApi.SENDTOKEN, { unique_key: uniqueKey },{},{showMessage:true,successMessage:'کد ورود، مجددا ارسال شد'});
       if (response.status === true) {
         endLoading(reSendTokenBtnRef, 'spinner-left secondary');
-        toast('کد ورود، مجددا ارسال شد');
         countDownTimer.value = 120;
         isBtnDisabled.value = true;
         startCountDown();
       } else {
         endLoading(reSendTokenBtnRef, 'spinner-left secondary');
-        toastErrorMessages(response);
       }
     } catch (error) {
       console.log(error);

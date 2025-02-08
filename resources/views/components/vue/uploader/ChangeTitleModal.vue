@@ -23,15 +23,13 @@ const handleChangeMediaTitle = async () => {
     // `/admin/v3/core/media/update/${mediaId}`
     const response = await put(
       uploadApi('core.media.api.admin.v3.media.update', { uuid: mediaId }),
-      data,
+      data,{},{showMessage:true,successMessage:'عنوان تغییر کرد'}
     );
     if (response.status) {
       emit('updateListTitle', response.result);
-      vtoast.success('عنوان تغییر کرد');
       formButton.value.classList.toggle('spinner-left');
       emit('close');
     } else {
-      vtoast.error(response.message.text);
       formButton.value.classList.toggle('spinner-left');
     }
   } catch (error) {
