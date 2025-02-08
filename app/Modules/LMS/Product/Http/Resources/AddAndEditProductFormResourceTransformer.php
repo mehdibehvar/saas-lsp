@@ -221,7 +221,7 @@ class AddAndEditProductFormResourceTransformer extends BaseResourceTransformer
             'stream_service' => $this->product->stream_service,
             'stream_id' => $this->product->stream_id,
             'starts_at' => $this->product->starts_at,
-            'starts_at_in_format' => $this->product->starts_at?->format('Y-m-d') ?? '',
+            'starts_at_in_format' => $this->product->starts_at?->format('Y-m-d H:i:s') ?? '',
             'category_id' => $this->product->category_id,
             'pre_reqs' => $this->product->pre_reqs,
             'tags' => $this->product->tags,
@@ -246,6 +246,7 @@ class AddAndEditProductFormResourceTransformer extends BaseResourceTransformer
             'faculty' => $faculty,
             'custom_landing' => $this->product->custom_landing,
             'landing_type' => $this->product->landing_type,
+            'external_screen_url' => $this->product->external_screen_url,
             'created_at' => $this->product->created_at,
             'updated_at' => $this->product->updated_at,
         ];

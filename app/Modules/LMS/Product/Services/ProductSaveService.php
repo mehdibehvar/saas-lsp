@@ -132,6 +132,7 @@ class ProductSaveService
             'dont_list'          => $this->productDTO->getDontList(),
             'custom_landing'     => $this->productDTO->getCustomLanding(),
             'landing_type'       => $this->productDTO->getLandingType(),
+            'external_screen_url'=> $this->productDTO->getExternalScreenUrl(),
             'interviewer_ids'    => $this->productDTO->getInterviewerIds(),
             'free_access'        => $this->productDTO->getFreeAccess(),
             'required_interview' => $this->productDTO->getIsRequiredInterview(),
