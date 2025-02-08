@@ -62,15 +62,32 @@ class PayRequestHandler
 
     private function validatePayment(string $hash, string $redirectUrl): ?PaymentTransferObject
     {
-        if (empty($this->payment->cart)) {
+        $cart = $this->payment->cart;
+        if (empty($cart)) {
             return $this->payFlowUtils->handleDeletedCart($redirectUrl);
+        }
+
+        if ($this->payFlowUtils->cartIsExpired()) {
+            return $this->payFlowUtils->handleExpiredCart($redirectUrl);
+        }
+
+        if ($this->payFlowUtils->cartIsDisapproved()) {
+            return $this->payFlowUtils->handleDisapprovedCart($redirectUrl);
+        }
+
+        if ($this->payFlowUtils->cartIsCanceled()) {
+            return $this->payFlowUtils->handleCanceledCart($redirectUrl);
+        }
+
+        if ($this->payFlowUtils->checkSnappayGatewayForInstallment()) {
+            return $this->payFlowUtils->handleSnappayInstallmentError($redirectUrl);
         }
 
         if ($this->payFlowUtils->isPaymentAlreadyPaid()) {
             return $this->payFlowUtils->managePaidRequest($redirectUrl, 'پرداخت شما قبلا انجام شده است');
         }
 
-        if ($this->payFlowUtils->isCartAlreadyPaid()) {
+        if ($this->payFlowUtils->isCartFullyPaid()) {
             return $this->handleCartPaid($redirectUrl);
         }
 
@@ -141,7 +158,7 @@ class PayRequestHandler
 
             $user = $this->payment->cart->user;
             event(new PaymentPaid($this->payment, $user));
-            event(new SalesFlowCompleted($this->payment->cart, $user));
+            event(new SalesFlowCompleted($this->payment->cart, $this->payment, $user));
 
             DB::commit();
         } catch (\Exception $exception) {

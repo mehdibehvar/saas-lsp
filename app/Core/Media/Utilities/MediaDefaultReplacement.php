@@ -1,5 +1,19 @@
 <?php
 
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Media\Utilities;
 
 use App\Core\Media\DTOs\MediaDefaultResponseDTO;
@@ -17,7 +31,6 @@ class MediaDefaultReplacement
         } catch (\Exception $e) {
             $fileDetails = self::getFileDetails(MediaDefaultsEnum::IMAGE1280x720->value);
         }
-
         return new MediaDefaultResponseDTO(
             url: $fileDetails['url'],
             mimeType: $fileDetails['mime_type'],
@@ -27,7 +40,8 @@ class MediaDefaultReplacement
             name: $fileDetails['name'],
             metaData: $fileDetails['meta_data'],
             mediumThumbnail: $fileDetails['medium_thumbnail'],
-            smallThumbnail: $fileDetails['small_thumbnail']
+            smallThumbnail: $fileDetails['small_thumbnail'],
+            dimension: $fileDetails['dimension'],
         );
     }
 
@@ -38,23 +52,25 @@ class MediaDefaultReplacement
 
     private static function getFileDetails(string $filePath): array
     {
-        return Cache::rememberForever('media_default_replacement:' . $filePath, function () use ($filePath) {
+        return Cache::rememberForever('media_default_replacement:' . $filePath, static function () use ($filePath) {
             $baseFilePath = base_path($filePath);
-            $imageSize = getimagesize($baseFilePath);
-            $fileSize = File::size($baseFilePath);
+            $imageSize    = getimagesize($baseFilePath);
+            $fileSize     = File::size($baseFilePath);
+
             return [
-                'url' => Vite::asset($filePath),
-                'mime_type' => File::mimeType($baseFilePath),
-                'extension' => File::extension($baseFilePath),
-                'size' => $fileSize,
+                'url'                 => Vite::asset($filePath),
+                'mime_type'           => File::mimeType($baseFilePath),
+                'extension'           => File::extension($baseFilePath),
+                'size'                => $fileSize,
                 'human_readable_size' => file_size_human_readable($fileSize),
-                'name' => File::name($baseFilePath),
-                'meta_data' => [
-                    'original_width' => (int) $imageSize[0] ?? 0,
+                'name'                => File::name($baseFilePath),
+                'meta_data'           => [
+                    'original_width'  => (int) $imageSize[0]  ?? 0,
                     'original_height' => (int) $imageSize[1] ?? 0,
-                    'duration' => 0,
+                    'duration'        => 0,
                 ],
-                'small_thumbnail' => self::getConversion($filePath, 'small'),
+                'dimension'        => resolve(DimensionUtility::class)->calculate((int) $imageSize[0], (int) $imageSize[1]),
+                'small_thumbnail'  => self::getConversion($filePath, 'small'),
                 'medium_thumbnail' => self::getConversion($filePath, 'medium'),
             ];
         });
@@ -63,17 +79,18 @@ class MediaDefaultReplacement
     private static function getConversion(string $filePath, string $conversion): array
     {
         $baseFilePath = self::getConversionPath($filePath, $conversion);
-        $imageSize = getimagesize(base_path($baseFilePath));
+        $imageSize    = getimagesize(base_path($baseFilePath));
+
         return [
-            'url' => Vite::asset($baseFilePath),
-            'width' => (int) $imageSize[0] ?? 0,
+            'url'    => Vite::asset($baseFilePath),
+            'width'  => (int) $imageSize[0]  ?? 0,
             'height' => (int) $imageSize[1] ?? 0,
         ];
     }
 
     private static function getConversionPath(string $filePath, string $conversion): string
     {
-        $directoryPath = dirname($filePath);
+        $directoryPath            = \dirname($filePath);
         $fileNameWithoutExtension = File::name(base_path($filePath));
         $fullPathWithoutExtension = $directoryPath . '/' . $fileNameWithoutExtension;
 

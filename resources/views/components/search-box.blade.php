@@ -1,6 +1,6 @@
 <form class="{{ $parent_class }} search-box-parent sm" action="{{ request()->url() }}" method="get">
     @foreach($_GET as $key => $value)
-        @if(!is_array($value))
+        @if(!is_array($value) && $key !== 's')
             <input type="hidden" name="{{ $key }}" value="{{ $value }}">
         @endif
     @endforeach

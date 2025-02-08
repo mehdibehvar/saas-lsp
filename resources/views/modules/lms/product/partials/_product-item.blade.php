@@ -32,7 +32,10 @@
             </div>
         </div>
         <span class="title text-success d-none d-md-inline-flex">{{ $product->status->toPersian() }}</span>
-        <a target="_blank" href="" class="row-icon btn-circle sm si-eye"></a>
+        <a data-tooltip="دریافت کد امبد" data-entity-id="{{ $product->id }}" data-entity-type="lms_products"
+           class="btn-export-embed row-icon btn-circle sm si-code-r">
+        </a>
+        <a target="_blank" href="{{ safe_route('course.start', ['product' => $product->slug]) }}" class="row-icon btn-circle sm si-eye"></a>
         <span class="dropdown left rtl border-radius-50 d-block">
             <button class="row-icon btn-circle sm si-file-download-r"></button>
             <div class="menu lg p-2 gap-2">

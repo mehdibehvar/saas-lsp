@@ -17,7 +17,7 @@
             <img class="avatar ms-2" alt="{{ $task->username }}"
                  src="{{ $task->user?->avatar_image['url'] ?? \App\Core\Media\Enums\MediaDefaultsEnum::USER->getViteUrl() }}">
             @if($task->current_success_probability)
-                <div data-tooltip="{{ $task->current_success_probability->toPersian() }}" class="radio-image info"
+                <div data-tooltip="{{ $task->current_success_probability->toPersian() }}" class="info bg-white"
                      style="background-image: url({{ $task->current_success_probability->toImage() }}) !important;opacity: 1 !important;"></div>
             @endif
             @if($task->pinned)
@@ -30,13 +30,8 @@
             <span>{{ $task->username }}</span>
             <a href="tel:{{ $task->mobile }}" class="subtitle pt-1 fs-16">{{ to_persian($task->mobile) }}</a>
         </span>
-        @if(null !== $task->user)
-            <i data-tooltip="ویرایش اطلاعات کاربر"
-               class="si-edit-r me-auto cursor-pointer
-                open-tab-user-edit {{ isset($currentTab) && $currentTab == 'edit-user' ? 'text-primary' : '' }}"></i>
-        @endif
     </li>
-    <li class="item {{ !isset($currentTab) || $currentTab == 'followups' ? 'active' : '' }}">
+    <li class="item {{ !isset($currentTab) || in_array($currentTab, ['waiting', 'followups']) ? 'active' : '' }}">
         <i class="si-clipboard-text-r"></i>
         <span class="title">پرونده کاربر</span>
     </li>
@@ -47,30 +42,38 @@
     </li>
     <li class="item {{ isset($currentTab) && $currentTab == 'open-tasks' ? 'active' : '' }}">
         <i class="si-book-open-r"></i>
-        <span class="title">تسک های باز</span>
+        <span class="title">تسک های کاربر</span>
     </li>
     <li class="item {{ isset($currentTab) && $currentTab == 'enrollments' ? 'active' : '' }}">
         <i class="si-credit-card-r"></i>
         <span class="title">خریدها و اقدامات کاربر</span>
     </li>
-    <li class="item {{ isset($currentTab) && $currentTab == 'coupons' ? 'active' : '' }}">
-        <i class="si-procent-circle-r"></i>
-        <span class="title">صدور کد تخفیف</span>
-    </li>
-    <li class="item {{ isset($currentTab) && $currentTab == 'notices' ? 'active' : '' }}">
+{{--    <li class="item {{ isset($currentTab) && $currentTab == 'notices' ? 'active' : '' }}">
         <i class="si-comment-text-r"></i>
         <span class="title">ارسال پیام</span>
-    </li>
+    </li>--}}
     <li class="item {{ isset($currentTab) && $currentTab == 'task-data' ? 'active' : '' }}">
         <i class="si-info-r"></i>
         <span class="title">اطلاعات تسک</span>
     </li>
-    <li class="item {{ isset($currentTab) && $currentTab == 'edit-task' ? 'active' : '' }}">
-        <i class="si-edit-3-r"></i>
-        <span class="title">ویرایش تسک</span>
-    </li>
-    <li class="item tab-user-edit d-none">
-        <i class="si-user"></i>
-        <span class="title">ویرایش اطلاعات کاربر</span>
+    <li class="d-flex justify-content-around" style="cursor: default">
+        <i data-tooltip="ویرایش اطلاعات تسک"
+           class="item si-edit-3 px-2 cursor-pointer {{ isset($currentTab) && $currentTab == 'edit-task' ? 'active' : '' }}"></i>
+        <i data-tooltip="پیامک های ارسالی کاربر" data-jsc="ajax-request" data-method="get"
+           data-after-success="replace" data-target="#received-sms-codes" data-stable="true"
+           data-ajax='{"route": "{{ safe_route('bpms.workflow.task.received-sms.list', ['search' => $task->mobile]) }}"}'
+           class="item si-comment-text px-2 cursor-pointer"></i>
+        <i data-tooltip="صدور کدتخفیف"
+           class="item si-procent-circle px-2 cursor-pointer {{ isset($currentTab) && $currentTab == 'coupons' ? 'active' : '' }}"></i>
+        @if(null !== $task->user)
+            <i data-tooltip="ویرایش اطلاعات کاربر"
+               class="item si-user-plus open-tab-user-edit px-2 cursor-pointer"></i>
+        @endif
     </li>
 </ul>
+
+<style>
+    .board-tabs-vertical > li > i.item.active {
+        color: var(--primary);
+    }
+</style>

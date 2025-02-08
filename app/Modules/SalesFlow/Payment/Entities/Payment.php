@@ -26,6 +26,7 @@ use App\Modules\SalesFlow\Payment\Database\Factories\PaymentFactory;
 use App\Modules\SalesFlow\Payment\Enums\PaymentErrorCode;
 use App\Modules\SalesFlow\Payment\Enums\PaymentSourceDevice;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
+use App\Modules\SalesFlow\Payment\Services\PayFlow\PayHasher;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -60,7 +61,8 @@ use Illuminate\Support\Collection;
  * @property Carbon              $updated_at
  *
  * Accessors
- * @property int $document_record_count
+ * @property int     $document_record_count
+ * @property ?string $payment_link
  *
  * Relations
  * @property Cart                           $cart
@@ -128,6 +130,39 @@ class Payment extends BaseModel
                 }
 
                 return $records;
+            },
+        );
+    }
+
+    public function paymentLink(): Attribute
+    {
+        return Attribute::make(
+            get: function (): ?string {
+                if (PaymentStatus::UNPAID !== $this->status) {
+                    return null;
+                }
+
+                /*return route(
+                    'payment.pay',
+                    [
+                        'payment' => $this->id,
+                        'hash'    => resolve(PayHasher::class)->makeHash($this),
+                    ]
+                );*/
+
+                $link = route(
+                    'payment.pay',
+                    [
+                        'payment' => $this->id,
+                        'hash'    => resolve(PayHasher::class)->makeHash($this),
+                    ]
+                );
+
+                return str_replace(
+                    'http://host.docker.internal',
+                    config('app.url'),
+                    $link
+                );
             },
         );
     }

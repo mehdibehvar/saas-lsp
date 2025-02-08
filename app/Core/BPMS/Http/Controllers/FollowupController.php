@@ -17,27 +17,21 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Http\Controllers;
 
-use App\Core\BPMS\DTOs\FollowupDTO;
 use App\Core\BPMS\Entities\Task;
-use App\Core\BPMS\Enums\FollowupChannel;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Http\Requests\CreateFollowupRequest;
+use App\Core\BPMS\Http\Requests\FollowupSendMessageRequest;
 use App\Core\BPMS\Mappers\FollowupMapper;
 use App\Core\BPMS\Services\CreateFollowup;
 use App\Core\BPMS\Services\FollowupNoticeSender;
-use App\Core\BPMS\Validators\FollowupSendMessageValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\OrNull;
-use App\Modules\SalesFlow\Cart\DTOs\CouponData;
-use App\Modules\SalesFlow\Cart\DTOs\CouponEntitiesDTO;
-use App\Modules\SalesFlow\Cart\Entities\Coupon;
-use App\Modules\SalesFlow\Cart\Entities\CouponEntity;
-use App\Modules\SalesFlow\Cart\Enums\CouponType;
+use App\Modules\SalesFlow\Cart\Exceptions\Business\CouponException;
+use App\Modules\SalesFlow\Cart\Mappers\CouponMapper;
+use App\Modules\SalesFlow\Cart\Services\CouponService;
 use App\Modules\SalesFlow\Cart\Validators\CouponValidator;
-use Carbon\Carbon;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
@@ -48,19 +42,34 @@ class FollowupController
         CreateFollowupRequest $request,
         CreateFollowup $createFollowup
     ) {
-        $referId = (int) $request->get('refer_to_id');
-        $type = $task->owner_id !== $referId ? FollowupType::Refer : FollowupType::Followup;
-        $followupData = FollowupMapper::requestMap($request, $task, Auth::user(), $type);
-        $createFollowup->execute($followupData);
+        $priority = $request->get('priority');
 
-        $priority                = $request->get('priority');
-        $task->priority          = $priority ? TaskPriority::from($priority) : $task->priority;
-        $task->owner_id          = $referId;
-        $task->failure_reason_id = OrNull::intOrNull($request->get('failureReason'));
-        if (FollowupType::Refer === $type) {
-            $task->pinned = true;
+        DB::beginTransaction();
+
+        try {
+            $followupData = FollowupMapper::mapRequestToFollowup($request, $task);
+            $createFollowup->execute($followupData);
+
+            $task->priority          = $priority ? TaskPriority::from($priority) : $task->priority;
+            $task->owner_id          = (int) $request->get('refer_to_id');
+            $task->failure_reason_id = OrNull::intOrNull($request->get('failureReason'));
+            if (FollowupType::Refer === $followupData->type) {
+                $task->pinned = true;
+            }
+            $task->save();
+
+            if ($request->has('notice_toggle')) {
+                $noticeData = FollowupMapper::mapRequestToNotice($request, $task);
+                $notice     = $createFollowup->execute($noticeData);
+                resolve(FollowupNoticeSender::class)->send($notice);
+            }
+            DB::commit();
+        } catch (\Throwable $exception) {
+            DB::rollBack();
+            Log::error($exception->getMessage(), compact('exception'));
+
+            return JsonResponse::error('پیگیری شما ثبت نشد، لطفا بعدا تلاش کنید.');
         }
-        $task->save();
 
         return JsonResponse::success(
             trans('bpms::success-messages.followup_created')
@@ -69,48 +78,34 @@ class FollowupController
 
     public function coupon(
         Task $task,
-        Coupon $coupon,
         Request $request,
         CreateFollowup $createFollowup
     ) {
-        $validator = CouponValidator::validateOrFail($request->all());
-        $user      = Auth::user();
-        $expiresAt = $validator->get('expires_at');
-        $expiresAt = $expiresAt ? Carbon::parse($expiresAt) : null;
-        $data      = new CouponData(
-            $user->id,
-            $validator->get('label'),
-            CouponType::from($validator->get('type')),
-            $validator->get('value'),
-            $validator->get('capacity'),
-            $coupon->available_count ?? $validator->get('capacity'),
-        );
-        $data
-            ->setExpiresAt($expiresAt)
-            ->setMinCartPrice($validator->get('min_cart_price'))
-            ->setOwnerType($task->getMorphClass())
-            ->setOwnerId($task->id)
-            ->setLimitPerUser($validator->get('limit_per_user'))
-        ;
+        CouponValidator::validateOrFail($request->all());
 
-        $couponData = $data->toArray();
-        $coupon     = Coupon::query()
-            ->updateOrCreate(
-                [
-                    'label' => $data->label,
-                ],
-                $couponData
-            )
-        ;
-        $couponEntitiesData = CouponEntitiesDTO::fromRequest($request, $coupon->id);
-        CouponEntity::sync($coupon, $couponEntitiesData);
+        DB::beginTransaction();
 
-        $followupDTO            = new FollowupDTO($task, FollowupType::Coupon);
-        $followupDTO->creatorId = $user->id;
-        $followupDTO->result    = trans('bpms::followup-messages.coupon_followup_registered', [
-            'label' => $coupon->label,
-        ]);
-        $createFollowup->execute($followupDTO);
+        try {
+            $couponData = CouponMapper::mapRequestToDTO($request, $task);
+            $coupon     = resolve(CouponService::class)->create($couponData);
+
+            $followupData = FollowupMapper::mapRequestToCouponFollowup($request, $task, $coupon);
+            $createFollowup->execute($followupData);
+
+            $noticeData = FollowupMapper::mapRequestToCouponNotice($request, $task, $coupon);
+            $notice     = $createFollowup->execute($noticeData);
+            resolve(FollowupNoticeSender::class)->send($notice);
+            DB::commit();
+        } catch (CouponException $exception) {
+            DB::rollBack();
+
+            return JsonResponse::unprocessableEntity($exception->getMessage());
+        } catch (\Throwable $exception) {
+            DB::rollBack();
+            Log::error($exception->getMessage(), compact('exception'));
+
+            return JsonResponse::error('اطلاعیه مورد نظر ارسال نشد، لطفا بعدا تلاش کنید');
+        }
 
         return JsonResponse::success(
             trans('bpms::success-messages.followup_created')
@@ -118,23 +113,18 @@ class FollowupController
     }
 
     public function sendMessage(
-        Task           $task,
-        Request        $request,
+        Task $task,
+        FollowupSendMessageRequest $request,
         CreateFollowup $createFollowup
     ) {
-        $validator              = FollowupSendMessageValidator::validateOrFail($request->all());
-        $followupDTO            = new FollowupDTO($task, FollowupType::Notice);
-        $followupDTO->creatorId = Auth::id();
-        $followupDTO->channel   = FollowupChannel::from($validator->get('channel'));
-        $followupDTO->payload->addItem('content', $validator->get('content'));
-        $followupDTO->payload->addItem('email_title', $validator->get('email_title'));
-
         DB::beginTransaction();
+
         try {
-            $followup = $createFollowup->execute($followupDTO);
-            resolve(FollowupNoticeSender::class)->send($followup);
+            $noticeData = FollowupMapper::mapRequestToNotice($request, $task);
+            $notice     = $createFollowup->execute($noticeData);
+            resolve(FollowupNoticeSender::class)->send($notice);
             DB::commit();
-        }catch (\Throwable $exception) {
+        } catch (\Throwable $exception) {
             DB::rollBack();
             Log::error($exception->getMessage(), compact('exception'));
 

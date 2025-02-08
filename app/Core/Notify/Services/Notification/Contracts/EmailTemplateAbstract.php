@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -26,6 +26,10 @@ abstract class EmailTemplateAbstract extends BaseNotificationTemplate
 {
     protected string $mailSubject;
 
+    protected string $mainTitle;
+
+    protected ?array $action = null;
+
     protected array $attachments;
 
     protected EmailTheme $theme = EmailTheme::Default;
@@ -33,6 +37,7 @@ abstract class EmailTemplateAbstract extends BaseNotificationTemplate
     public function setTheme(EmailTheme $theme): self
     {
         $this->theme = $theme;
+
         return $this;
     }
 
@@ -46,6 +51,24 @@ abstract class EmailTemplateAbstract extends BaseNotificationTemplate
     public function setMailSubject(string $subject): self
     {
         $this->mailSubject = $subject;
+
+        return $this;
+    }
+
+    public function setMainTitle(string $title): self
+    {
+        $this->mainTitle = $title;
+
+        return $this;
+    }
+
+    public function setAction(string $text, string $url, string $color = 'primary'): self
+    {
+        $this->action = [
+            'text'  => $text,
+            'url'   => $url,
+            'color' => $color,
+        ];
 
         return $this;
     }
@@ -67,6 +90,36 @@ abstract class EmailTemplateAbstract extends BaseNotificationTemplate
             $this->recipientData,
             $this->mailSubject
         );
+    }
+
+    public function getMainTitle(): string
+    {
+        return TextVariableInjector::inject(
+            NotificationVariables::getAll(),
+            $this->recipientData,
+            $this->mainTitle
+        );
+    }
+
+    public function getAction(): ?array
+    {
+        if (!$this->action) {
+            return null;
+        }
+
+        return [
+            'text' => TextVariableInjector::inject(
+                NotificationVariables::getAll(),
+                $this->recipientData,
+                $this->action['text']
+            ),
+            'url' => TextVariableInjector::inject(
+                NotificationVariables::getAll(),
+                $this->recipientData,
+                $this->action['url']
+            ),
+            'color' => $this->action['color'],
+        ];
     }
 
     public function getTheme(): EmailTheme

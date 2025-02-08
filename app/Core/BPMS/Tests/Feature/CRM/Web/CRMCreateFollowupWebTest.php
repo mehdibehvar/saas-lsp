@@ -13,10 +13,14 @@ use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\SuccessProbability;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Enums\WorkflowType;
+use App\Core\BPMS\Services\FollowupNoticeSender;
 use App\Core\BPMS\Tests\WorkflowProvider;
+use App\Core\Notify\Entities\Notification;
+use App\Core\Notify\Enums\NotificationType;
 use App\Core\User\Entities\User;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Mail;
 use Tests\WebTestBase;
 
 class CRMCreateFollowupWebTest extends WebTestBase
@@ -30,24 +34,19 @@ class CRMCreateFollowupWebTest extends WebTestBase
         $owner = $this->createOwner();
         $workflow = $this->createWorkflow($owner);
         $task = $workflow->tasks->first();
-        $channel = $this->faker->randomElement(FollowupChannel::cases())->value;
-        $successProbability = $this->faker->randomElement(SuccessProbability::cases())->value;
-        $priority = $this->faker->randomElement(TaskPriority::cases())->value;
-        $result = $this->faker->word;
-        $nextFollowupDate = $this->faker->date;
+        $followupData = $this->getFollowupData();
+
         // Act
         $response = $this->actingAsAdmin($owner)
             ->post(
                 $this->getRoute($task),
-                [
-                    'channel' => $channel,
-                    'state' => $workflow->states->random()->id,
-                    'result' => $result,
-                    'refer_to_id' => $owner->id,
-                    'success_probability' => $successProbability,
-                    'priority' => $priority,
-                    'next_followup_date' => $nextFollowupDate,
-                ]
+                array_merge(
+                    $followupData,
+                    [
+                        'state' => $workflow->states->random()->id,
+                        'refer_to_id' => $owner->id,
+                    ]
+                )
             );
 
         // Asserts
@@ -61,8 +60,8 @@ class CRMCreateFollowupWebTest extends WebTestBase
             (new Followup)->getTable(),
             [
                 'task_id' => $task->id,
-                'channel' => $channel,
-                'success_probability' => $successProbability,
+                'channel' => $followupData['channel'],
+                'success_probability' => $followupData['success_probability'],
                 'type' => FollowupType::Followup,
             ]
         );
@@ -70,8 +69,8 @@ class CRMCreateFollowupWebTest extends WebTestBase
             $task->getTable(),
             [
                 'id' => $task->id,
-                'next_followup_date' => $nextFollowupDate,
-                'priority' => $priority,
+                'next_followup_date' => $followupData['next_followup_date'],
+                'priority' => $followupData['priority'],
                 'owner_id' => $owner->id,
             ]
         );
@@ -84,24 +83,19 @@ class CRMCreateFollowupWebTest extends WebTestBase
         $referTo = $this->createOwner();
         $workflow = $this->createWorkflow($owner);
         $task = $workflow->tasks->first();
-        $channel = $this->faker->randomElement(FollowupChannel::cases())->value;
-        $successProbability = $this->faker->randomElement(SuccessProbability::cases())->value;
-        $priority = $this->faker->randomElement(TaskPriority::cases())->value;
-        $result = $this->faker->word;
-        $nextFollowupDate = $this->faker->date;
+        $followupData = $this->getFollowupData();
+
         // Act
         $response = $this->actingAsAdmin($owner)
             ->post(
                 $this->getRoute($task),
-                [
-                    'channel' => $channel,
-                    'state' => $workflow->states->random()->id,
-                    'result' => $result,
-                    'refer_to_id' => $referTo->id,
-                    'success_probability' => $successProbability,
-                    'priority' => $priority,
-                    'next_followup_date' => $nextFollowupDate,
-                ]
+                array_merge(
+                    $followupData,
+                    [
+                        'state' => $workflow->states->random()->id,
+                        'refer_to_id' => $referTo->id,
+                    ]
+                )
             );
 
         // Asserts
@@ -115,8 +109,8 @@ class CRMCreateFollowupWebTest extends WebTestBase
             (new Followup)->getTable(),
             [
                 'task_id' => $task->id,
-                'channel' => $channel,
-                'success_probability' => $successProbability,
+                'channel' => $followupData['channel'],
+                'success_probability' => $followupData['success_probability'],
                 'type' => FollowupType::Refer,
             ]
         );
@@ -124,8 +118,8 @@ class CRMCreateFollowupWebTest extends WebTestBase
             $task->getTable(),
             [
                 'id' => $task->id,
-                'next_followup_date' => $nextFollowupDate,
-                'priority' => $priority,
+                'next_followup_date' => $followupData['next_followup_date'],
+                'priority' => $followupData['priority'],
                 'owner_id' => $referTo->id,
             ]
         );
@@ -144,25 +138,22 @@ class CRMCreateFollowupWebTest extends WebTestBase
             ->withFailedPosition()
             ->create();
         $task = $workflow->tasks->first();
-        $channel = $this->faker->randomElement(FollowupChannel::cases())->value;
-        $successProbability = SuccessProbability::Low->value;
-        $priority = TaskPriority::Low->value;
-        $result = $this->faker->word;
-        $nextFollowupDate = $this->faker->date;
+        $followupData = $this->getFollowupData();
+        $followupData['success_probability'] = SuccessProbability::Low->value;
+        $followupData['priority'] = TaskPriority::Low->value;
+
         // Act
         $response = $this->actingAsAdmin($owner)
             ->post(
                 $this->getRoute($task),
-                [
-                    'channel' => $channel,
-                    'state' => $failedState->id,
-                    'result' => $result,
-                    'refer_to_id' => $owner->id,
-                    'success_probability' => $successProbability,
-                    'priority' => $priority,
-                    'next_followup_date' => $nextFollowupDate,
-                    'failureReason' => $failureReason->id,
-                ]
+                array_merge(
+                    $followupData,
+                    [
+                        'state' => $failedState->id,
+                        'refer_to_id' => $owner->id,
+                        'failureReason' => $failureReason->id,
+                    ]
+                )
             );
 
         // Asserts
@@ -176,8 +167,8 @@ class CRMCreateFollowupWebTest extends WebTestBase
             (new Followup)->getTable(),
             [
                 'task_id' => $task->id,
-                'channel' => $channel,
-                'success_probability' => $successProbability,
+                'channel' => $followupData['channel'],
+                'success_probability' => $followupData['success_probability'],
                 'type' => FollowupType::Followup,
             ]
         );
@@ -185,10 +176,81 @@ class CRMCreateFollowupWebTest extends WebTestBase
             $task->getTable(),
             [
                 'id' => $task->id,
-                'next_followup_date' => $nextFollowupDate,
-                'priority' => $priority,
+                'next_followup_date' => $followupData['next_followup_date'],
+                'priority' => $followupData['priority'],
                 'owner_id' => $owner->id,
-                'failure_reason_id' => $failureReason->id
+                'failure_reason_id' => $failureReason->id,
+            ]
+        );
+    }
+
+    public function test_followup_creation_with_notice_message(): void
+    {
+        // Arrange
+        config()->set('services.sms.provider', 'fake_sms');
+        Mail::fake();
+        $owner = $this->createOwner();
+        $workflow = $this->createWorkflow($owner);
+        $task = $workflow->tasks->first();
+        $followupData = $this->getFollowupData();
+        $noticeChannel = 'sms';
+        $noticeContent = 'تست ارسال پیام';
+
+        // Act
+        $response = $this->actingAsAdmin($owner)
+            ->post(
+                $this->getRoute($task),
+                array_merge(
+                    $followupData,
+                    [
+                        'state' => $workflow->states->random()->id,
+                        'refer_to_id' => $owner->id,
+                        'notice_toggle' => 'on',
+                        'notice_channel' => $noticeChannel,
+                        'notice_content' => $noticeContent,
+                    ]
+                )
+            );
+
+        // Asserts
+        $response->assertOk();
+        self::assertTrue($response->json('success'));
+        self::assertEquals(
+            trans('bpms::success-messages.followup_created'),
+            $response->json('message')
+        );
+        self::assertDatabaseHas(
+            (new Followup)->getTable(),
+            [
+                'task_id' => $task->id,
+                'channel' => $followupData['channel'],
+                'success_probability' => $followupData['success_probability'],
+                'type' => FollowupType::Followup,
+            ]
+        );
+        self::assertDatabaseHas(
+            $task->getTable(),
+            [
+                'id' => $task->id,
+                'next_followup_date' => $followupData['next_followup_date'],
+                'priority' => $followupData['priority'],
+                'owner_id' => $owner->id,
+            ]
+        );
+        self::assertDatabaseHas(
+            (new Followup)->getTable(),
+            [
+                'task_id' => $task->id,
+                'type' => FollowupType::Notice,
+                'created_by' => $owner->id,
+                'result' => null,
+            ]
+        );
+        self::assertDatabaseHas(
+            (new Notification)->getTable(),
+            [
+                'title' => FollowupNoticeSender::FOLLOWUP_NOTIFICATION_TITLE,
+                'type' => NotificationType::Followup,
             ]
         );
     }
@@ -220,5 +282,16 @@ class CRMCreateFollowupWebTest extends WebTestBase
                 'position' => Arr::random([StatePosition::Start, StatePosition::Middle]),
             ],
         );
+    }
+
+    private function getFollowupData(): array
+    {
+        return [
+            'channel' => $this->faker->randomElement(FollowupChannel::cases())->value,
+            'success_probability' => $this->faker->randomElement(SuccessProbability::cases())->value,
+            'priority' => $this->faker->randomElement(TaskPriority::cases())->value,
+            'result' => $this->faker->word,
+            'next_followup_date' => now()->addSeconds(random_int(9999, 99999))->format('Y-m-d H:i:s'),
+        ];
     }
 }

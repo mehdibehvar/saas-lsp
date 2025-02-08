@@ -81,6 +81,9 @@ class AnswersheetService
 
     public function correction(Answersheet $answersheet, ?User $corrector = null, ?string $note = null): void
     {
+        if (in_array($answersheet->status, [AnswersheetStatus::Passed, AnswersheetStatus::Failed])) {
+            return;
+        }
         $sumPoint = $answersheet->answers->sum('point');
         $status   = $this->getStatus($answersheet);
 
@@ -103,7 +106,9 @@ class AnswersheetService
 
         $answersheet = $this->answersheetRepository->update($data, $answersheet->id);
 
-        event(new AnswersheetCorrected($answersheet, $answersheet->user));
+        if ($answersheet->corrected_at) {
+            event(new AnswersheetCorrected($answersheet, $answersheet->user));
+        }
     }
 
     private function getStatus(Answersheet $answersheet): AnswersheetStatus

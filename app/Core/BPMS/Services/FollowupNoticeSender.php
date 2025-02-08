@@ -17,17 +17,17 @@ class FollowupNoticeSender
 {
     public const FOLLOWUP_NOTIFICATION_TITLE = 'Followup notice';
 
-    public function send(Followup $followup): Notification
+    public function send(Followup $notice): Notification
     {
-        if (! $followup->type->isNotice()) {
+        if (! $notice->type->isNotice()) {
             throw new \InvalidArgumentException(
                 'Followup type is not notice'
             );
         }
-        $notifyContent = $this->getNotifyContent($followup);
+        $notifyContent = $this->getNotifyContent($notice);
         $recipient = new NotificationRecipientDto(
             $notifyContent,
-            $this->getRecipientDataFromTask($followup->task),
+            $this->getRecipientDataFromTask($notice->task),
         );
 
         return resolve(NotificationCreator::class)
@@ -48,11 +48,11 @@ class FollowupNoticeSender
         );
     }
 
-    private function getNotifyContent(Followup $followup): NotifyContent
+    private function getNotifyContent(Followup $notice): NotifyContent
     {
-        $content = $followup->payload->get('content');
+        $content = $notice->payload->get('content');
         $notifyContent = new NotifyContent(
-            [$followup->channel->value],
+            [$notice->channel->value],
             self::FOLLOWUP_NOTIFICATION_TITLE,
         );
         $notifyContent
@@ -60,7 +60,7 @@ class FollowupNoticeSender
             ->setTelegramContent($content)
             ->setSmsContent($content)
             ->setAppContent($content)
-            ->setSubject($followup->payload->get('email_title'))
+            ->setSubject($notice->payload->get('email_title'))
             ->setMailTheme(EmailTheme::Default);
 
         return $notifyContent;

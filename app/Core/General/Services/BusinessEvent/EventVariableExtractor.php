@@ -14,7 +14,11 @@ class EventVariableExtractor
             return [];
         }
 
-        return array_merge($event::customVariables(), $event::actorVariables());
+        return array_merge(
+            $event::globalVariables(),
+            $event::actorVariables(),
+            $event::customVariables(),
+        );
     }
 
     public static function extractKeys(BusinessEvent|Event|string $event): array

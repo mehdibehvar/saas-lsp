@@ -50,28 +50,6 @@ class ProductController extends Controller
         return JsonResponse::success('', $this->productRichCollector->fromRequest($request)->result());
     }
 
-    /**
-     * @OA\Get(
-     *     path="/api/v1/lms/product/search",
-     *     summary="Search products",
-     *     tags={"Product"},
-     *     @OA\Property(
-     *            property="s",
-     *            type="string"
-     *        ),
-     *     @OA\Property(
-     *            property="supertype",
-     *            type="string"
-     *        ),
-     *     @OA\Response(
-     *         response=200,
-     *         description="OK",
-     *         @OA\JsonContent(
-     *             @OA\Examples(example="result", value={"success": true, "message": "", "data": {}}, summary="An result object."),
-     *         )
-     *     )
-     * )
-     */
     public function search(Request $request)
     {
         $products = (new ProductsFilter())
@@ -142,20 +120,6 @@ class ProductController extends Controller
         return JsonResponse::success('', $this->productRichCollector->result('param'));
     }
 
-    /**
-     * @OA\Get(
-     *     path="/api/v1/lms/product/{product:id}/chapters",
-     *     summary="Get product's chapters",
-     *     tags={"Product"},
-     *     @OA\Response(
-     *         response=200,
-     *         description="OK",
-     *         @OA\JsonContent(
-     *             @OA\Examples(example="result", value={"success": true, "message": "", "data": {{"stats": {"chapters_count": 1, "headings_count": 1}, "chapters": {{"title": "test", "description": "test description", "order": 1}}, "headings": {{"title": "test", "description": "test description", "order": 1}}}}}, summary="An result object."),
-     *         )
-     *     )
-     * )
-     */
     public function chapters(Request $request, Product $product)
     {
         $this->productRichCollector->chapters($request, [
@@ -248,128 +212,6 @@ class ProductController extends Controller
         return JsonResponse::success('', $this->productRichCollector->result('chapter_stats'));
     }
 
-    /**
-     * @OA\Post(
-     *     path="/api/v1/lms/product/{product:id}/save",
-     *     summary="Adds or update a product",
-     *     tags={"Product"},
-     *     @OA\RequestBody(
-     *         @OA\MediaType(
-     *             mediaType="application/json",
-     *             @OA\Schema(
-     *                 @OA\Property(
-     *                     property="type",
-     *                     type="int"
-     *                 ),
-     *                 @OA\Property(
-     *                     property="title",
-     *                     type="string"
-     *                 ),
-     *                 @OA\Property(
-     *                     property="age_range",
-     *                     type="string"
-     *                 ),
-     *                 @OA\Property(
-     *                     property="support_type",
-     *                     type="string"
-     *                 ),
-     *                 @OA\Property(
-     *                     property="supertype",
-     *                     type="string"
-     *                 ),
-     *                 @OA\Property(
-     *                     property="slug",
-     *                     type="string"
-     *                 ),
-     *                 @OA\Property(
-     *                     property="starts_at",
-     *                     type="date"
-     *                 ),
-     *                 @OA\Property(
-     *                     property="sale_starts_at",
-     *                     type="date"
-     *                 ),
-     *                 @OA\Property(
-     *                     property="access_type",
-     *                     type="int"
-     *                 ),
-     *                 @OA\Property(
-     *                     property="category_id",
-     *                     type="int"
-     *                 ),
-     *                 @OA\Property(
-     *                     property="pre_reqs",
-     *                     type="int"
-     *                 ),
-     *                 @OA\Property(
-     *                     property="tags",
-     *                     type="string"
-     *                 ),
-     *                 @OA\Property(
-     *                     property="gift_products",
-     *                     type="string"
-     *                 ),
-     *                 @OA\Property(
-     *                     property="estimated_time",
-     *                     type="int"
-     *                 ),
-     *                 @OA\Property(
-     *                     property="price",
-     *                     type="int"
-     *                 ),
-     *                 @OA\Property(
-     *                     property="banner_file",
-     *                     type="string"
-     *                 ),
-     *                 @OA\Property(
-     *                     property="catalogue_file",
-     *                     type="string"
-     *                 ),
-     *                 @OA\Property(
-     *                     property="status",
-     *                     type="int"
-     *                 ),
-     *                 @OA\Property(
-     *                     property="prepayment",
-     *                     type="int"
-     *                 ),
-     *                 @OA\Property(
-     *                     property="installment_count",
-     *                     type="int"
-     *                 ),
-     *                 @OA\Property(
-     *                     property="demo_items",
-     *                     type="string"
-     *                 ),
-     *                 @OA\Property(
-     *                     property="is_on_sale",
-     *                     type="bool"
-     *                 ),
-     *                 @OA\Property(
-     *                     property="interviewer_ids",
-     *                     type="string"
-     *                 ),
-     *                 @OA\Property(
-     *                     property="requires_crm",
-     *                     type="bool"
-     *                 ),
-     *                 @OA\Property(
-     *                     property="teachers",
-     *                     type="string"
-     *                 ),
-     *                 example={"type": "2", "title": "PHP Expert", "age_range": "all", "support_type": "forum", "supertype": "technical", "slug": "php-expert", "starts_at": "2023-01-01", "sale_starts_at": "2023-02-02", "access_type": 1, "category_id": 1, "pre_reqs": {{}}, "tags": {{}}, "gift_products": {{}}, "estimated_time": 2133213, "price": 1000000, "banner_file": "file-url", "catalogue_file": "file-url", "status":1, "prepayment": 500000, "installment_count": 2, "demo_items": {{}}, "is_on_sale": "true", "interviewer_ids": {{}}, "requires_crm": true, "teachers": {{}}, }
-     *             )
-     *         )
-     *     ),
-     *     @OA\Response(
-     *         response=200,
-     *         description="OK",
-     *         @OA\JsonContent(
-     *             @OA\Examples(example="result", value={"success": true, "message": "با موفقیت انجام شد", "data": ""}, summary="An result object."),
-     *         )
-     *     )
-     * )
-     */
     public function save(Request $request)
     {
         $addProductValidator = UpdateOrCreateProductValidator::fromRequest($request->all());
@@ -399,20 +241,6 @@ class ProductController extends Controller
         }
     }
 
-    /**
-     * @OA\Get(
-     *     path="/api/v1/lms/product/super-types",
-     *     summary="Get product super types",
-     *     tags={"Product"},
-     *     @OA\Response(
-     *         response=200,
-     *         description="OK",
-     *         @OA\JsonContent(
-     *             @OA\Examples(example="result", value={"success": true, "message": "", "data": {}}, summary="An result object."),
-     *         )
-     *     )
-     * )
-     */
     public function superTypes(Request $request)
     {
         try {
@@ -508,7 +336,7 @@ class ProductController extends Controller
     public function prepareTerms(TermType $type, array $terms, string $mainTerm = null): void
     {
         foreach ($terms as $term) {
-            $this->terms[] = [
+            $this->terms[$term] = [
                 'term_id' => $term,
                 'term_type' => $type->value,
                 'is_main' => $mainTerm == $term

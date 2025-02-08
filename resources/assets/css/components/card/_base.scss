@@ -64,6 +64,13 @@
     margin-top: calc(var(--base-gutter) * 0.75);
   }
 
+  @at-root a#{&} {
+    &:hover {
+      cursor: pointer;
+      background: var(--primary-10) !important;
+    }
+  }
+
   &-course {
     position: relative;
     width: 100%;
@@ -1498,8 +1505,10 @@
 
     > .title,
     > .subtitle,
+    > .child,
     .scrollable > .title,
-    .scrollable > .subtitle {
+    .scrollable > .subtitle,
+    .scrollable > .child {
       margin-left: 32px;
     }
 

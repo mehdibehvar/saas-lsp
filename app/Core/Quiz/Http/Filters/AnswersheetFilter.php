@@ -50,6 +50,9 @@ class AnswersheetFilter extends EntityFilter
 
     public function productItem(?int $productItemId): static
     {
+        if (! $productItemId) {
+            return $this;
+        }
         $this->query->whereHas('quiz', fn ($query) => $query->where('product_item_id', $productItemId));
 
         return $this;

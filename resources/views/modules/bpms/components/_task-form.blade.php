@@ -1,6 +1,6 @@
 <form class="content row" method="post" data-jsc="ajax-form" enctype="multipart/form-data"
       action="{{ isset($taskInfo) ? safe_route('bpms.workflow.task.update', ['task' => $taskInfo->id, 'workflow' => $workflow->id]) : safe_route('bpms.workflow.task.store', ['workflow' => $workflow->id]) }}"
-      data-after-failed="taskAfterFailedAction" data-without-toast="true"
+      data-after-failed="manualTaskAfterFailedAction" data-without-toast="true"
       data-after-success="{{ $afterSuccess ?? 'refresh' }}" {{ $actionData ?? '' }}>
     @csrf
     <input type="hidden" name="validate_task_assignment_route"
@@ -11,7 +11,9 @@
     @if(isset($task))
         <input type="hidden" name="owner" value="{{ $task->owner_id }}">
     @endif
-    <div id="response-message"></div>
+    <div id="response-message">
+        <div class="alert bg-danger d-none" style="line-height:34px"></div>
+    </div>
 
     <div class="col-xxl-4 col-md-6">
         <div class="input-group">
@@ -68,7 +70,7 @@
         </div>
     </div>
 
-    @if(! isset($task))
+    @if(!isset($task))
         <div class="col-xxl-4 col-md-6">
             <div class="input-group">
                 <label>مسئول پیگیری</label>
@@ -84,11 +86,12 @@
         </div>
     @endif
 
-    @if(! isset($task))
+    @if(!isset($task))
         <div class="col-xxl-4 col-md-6">
             <div class="input-group">
                 <label>سورس تسک</label>
-                <select name="source_title" class="select2">
+                <select name="source_title" class="select2" data-placeholder="انتخاب کنید">
+                    <option value=""></option>
                     @foreach($sources as $source)
                         <option value="{{ $source->title }}" {{ isset($taskInfo) && $taskInfo->source_id === $source->id ? 'selected' : '' }}
                         >{{ $source->title }}</option>
@@ -98,11 +101,11 @@
         </div>
     @endif
 
-    <div class="col-12">
-        <div class="col-12">
-            <p>توضیحات</p>
-            <textarea name="description" rows="2" style="height: auto"
-                      class="">{!! $taskInfo->description_for_textarea ?? '' !!}</textarea>
+    <div class="col-12 pb-3">
+        <div class="d-flex flex-column gap-2">
+            <label class="fw-700">توضیحات</label>
+            <textarea name="description" rows="2"
+                class="">{!! $taskInfo->description_for_textarea ?? '' !!}</textarea>
         </div>
     </div>
 
@@ -139,7 +142,7 @@
 
     <div class="col-12">
         <label>
-            <input type="checkbox" name="pinned" {{ ! isset($task) || $task->pinned ? 'checked' : '' }}>
+            <input type="checkbox" name="pinned" {{ !isset($task) || $task->pinned ? 'checked' : '' }}>
             <span>پین شدن تسک‌ها</span>
             <i data-tooltip="در صورتی که تسک پین شود الگوریتم های توزیع و تداخل پیگیری، تسک را نمی توانند از فرد بگیرد"
                class="si-info text-secondary-70"></i>
@@ -147,20 +150,24 @@
     </div>
 
     <div class="col-12">
-        <div class="line-separator first p-0 mt-0"></div>
+        <div class="line-separator empty first"></div>
     </div>
 
     @foreach($workflow->variables as $variable)
-        @relativeInclude('variable-inputs.'.$variable->type->value)
+        <div class="col-12">
+            @relativeInclude('variable-inputs.' . $variable->type->value)
+        </div>
     @endforeach
 
-    <div class="col-12 me-auto d-flex align-items-center">
+    <div class="col-12 d-flex align-items-center pt-3">
         @if(isset($task) && isset($userHaveMinAccessSupervisor) && $userHaveMinAccessSupervisor)
-            <span data-jsc="modal#action-modal" class="text-danger cursor-pointer fs-14"
-                  data-modal='{"action":"{{ safe_route('bpms.workflow.task.delete', $taskInfo->id) }}","method":"delete","backurl":"{{ safe_route('bpms.workflow.screen', $workflow->id) }}","header":"حذف تسک","message":"آیا قصد دارید این تسک را حذف کنید؟","btn":"حذف"}'>حذف تسک</span>
+            <span data-jsc="modal#action-modal" class="btn-danger"
+                  data-modal='{"action":"{{ safe_route('bpms.workflow.task.delete', $taskInfo->id) }}","method":"delete","backurl":"{{ safe_route('bpms.workflow.screen', $workflow->id) }}","header":"حذف تسک","message":"آیا قصد دارید این تسک را حذف کنید؟","btn":"حذف"}'>
+                  <i class="si-trash-r"></i>
+                  حذف تسک</span>
         @endif
-        <button type="submit" class="btn-primary px-5 me-auto"
-            {{ $workflow->fix_call_conflict && ! isset($taskInfo) ? 'disabled="disabled"' : '' }}>
+        <button type="submit" class="btn-primary me-auto"
+            {{ $workflow->fix_call_conflict && !isset($taskInfo) ? 'disabled="disabled"' : '' }}>
             <span>ذخیره</span><i class="si-arrow-left-r"></i>
         </button>
     </div>

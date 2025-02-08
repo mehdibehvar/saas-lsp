@@ -43,19 +43,56 @@ class CheckMagicTypeValidator implements CheckMagicTypeValidatorService
 
     private function isSafeFileMimeType(string $mimeType, string $magicType): bool
     {
-        $zipMimeTypes = ['application/x-zip-compressed', 'application/zip'];
-        if (
-            in_array($mimeType, $zipMimeTypes)
-            && in_array($magicType, $zipMimeTypes)
-        ) {
-            return true;
-        }
+        $zipMimeTypes = [
+            'application/x-zip-compressed',
+            'application/zip',
+            'multipart/x-zip',
+        ];
 
-        $rarMimeTypes = ['application/rar', 'application/x-rar', 'application/x-rar-compressed', 'application/x-compressed'];
-        if (
-            in_array($mimeType, $rarMimeTypes)
-            && in_array($magicType, $rarMimeTypes)
-        ) {
+        $rarMimeTypes = [
+            'application/rar',
+            'application/x-rar',
+            'application/x-rar-compressed',
+            'application/x-compressed',
+            'application/vnd.rar',
+        ];
+
+        $tarMimeTypes = [
+            'application/x-tar',
+            'application/x-gtar',
+        ];
+
+        $gzipMimeTypes = [
+            'application/gzip',
+            'application/x-gzip',
+            'application/x-gunzip',
+            'application/gzipped',
+        ];
+
+        $bzipMimeTypes = [
+            'application/x-bzip',
+            'application/x-bzip2',
+        ];
+
+        $sevenZipMimeTypes = [
+            'application/x-7z-compressed',
+        ];
+
+        $xzMimeTypes = [
+            'application/x-xz',
+        ];
+
+        $allMimeTypes = array_merge(
+            $zipMimeTypes,
+            $rarMimeTypes,
+            $tarMimeTypes,
+            $gzipMimeTypes,
+            $bzipMimeTypes,
+            $sevenZipMimeTypes,
+            $xzMimeTypes
+        );
+
+        if (in_array($mimeType, $allMimeTypes) && in_array($magicType, $allMimeTypes)) {
             return true;
         }
 

@@ -17,7 +17,6 @@ declare(strict_types = 1);
 
 namespace App\Modules\LMS\Product\Entities;
 
-use App\Modules\LMS\Product\Database\Factories\ProductFactory;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Comment\Entities\Comment;
 use App\Core\General\Utilities\Lang;
@@ -36,6 +35,7 @@ use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\Enums\ProductAccessType;
 use App\Modules\LMS\Product\Enums\ProductItemType;
+use App\Modules\LMS\Product\Enums\ProductLandingType;
 use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
@@ -69,7 +69,6 @@ use Illuminate\Support\Facades\Log;
  * @property string stream_service
  * @property string stream_id
  * @property Carbon starts_at
- * @property Carbon sale_starts_at
  * @property ProductAccessType access_type
  * @property int category_id
  * @property array pre_reqs
@@ -169,6 +168,7 @@ class Product extends BaseModel implements HasCoreMedia
         'pre_reqs'         => 'array',
         'status'           => ProductStatus::class,
         'type'             => ProductType::class,
+        'landing_type'     => ProductLandingType::class,
         'tags'             => 'array',
         'interviewer_ids'  => 'array',
         'gift_products'    => 'array',
@@ -181,7 +181,7 @@ class Product extends BaseModel implements HasCoreMedia
         'required_adviser' => 'boolean',
     ];
 
-    protected $dates = ['starts_at', 'sale_starts_at'];
+    protected $dates = ['starts_at'];
 
     protected $appends = [
         'title_short',
@@ -191,12 +191,12 @@ class Product extends BaseModel implements HasCoreMedia
     protected $fillable = [
         'type', 'supertype', 'age_range', 'support_type', 'slug',
         'title', 'description', 'stream_service', 'stream_id', 'starts_at',
-        'sale_starts_at', 'access_type', 'category_id', 'pre_reqs', 'cycle_days',
+        'access_type', 'category_id', 'pre_reqs', 'cycle_days',
         'tags', 'gift_products', 'estimated_time', 'meta',
         'price', 'max_discount_percent', 'status', 'demo_items', 'persona_ids', 'sale_days',
         'is_on_sale', 'dont_list', 'interviewer_ids', 'use_streaming',
         'requires_crm', 'created_at', 'updated_at', 'free_access', 'required_interview',
-        'required_adviser', 'seo', 'community_id', 'creator_id', 'custom_landing',
+        'required_adviser', 'seo', 'community_id', 'creator_id', 'custom_landing', 'landing_type', 'external_screen_url'
     ];
 
     public static function getOnSaleProducts($type = 'all'): Collection

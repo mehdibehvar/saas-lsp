@@ -58,3 +58,37 @@ export const sanitizeString = (str) => {
   if (!isNonEmptyString(str)) return '';
   return str.trim().replace(/[<>]/g, ''); // Basic XSS prevention
 };
+
+export const createUrl = (baseUrl, constPart, varPart) => {
+  // Ensure all parts are strings
+  baseUrl = baseUrl || '';
+  constPart = constPart || '';
+  varPart = varPart || '';
+
+  // Remove trailing slash from baseUrl if it exists
+  if (baseUrl.endsWith('/')) {
+    baseUrl = baseUrl.slice(0, -1);
+  }
+
+  // Normalize constPart by removing leading/trailing slashes
+  constPart = constPart.replace(/^\/|\/$/g, '');
+
+  // Remove leading slash from varPart
+  varPart = varPart.replace(/^\//, '');
+
+  // Construct the final URL
+  let finalUrl = baseUrl;
+  if (constPart) {
+    finalUrl += `/${constPart}`;
+  }
+  if (varPart) {
+    finalUrl += `/${varPart}`;
+  }
+
+  return finalUrl;
+};
+
+export const createClientUrl = (constPart, varPart) => {
+  const clientUrl = import.meta.env.CLIENT_URL || '';
+  return createUrl(clientUrl, constPart, varPart);
+};

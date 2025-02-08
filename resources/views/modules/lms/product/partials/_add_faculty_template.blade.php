@@ -5,11 +5,18 @@
     <div class="col-sm-6">
         <div class="input-group">
             <label for="faculty_id">کاربر</label>
-            <select name="faculty_id[]" class="{{!isset($id) ? 'user-faculty-temp' : 'user-faculty'}}" data-template="users"
-                    data-ajax_url="{{ safe_route('core.user.getForSelect') }}">
-                @if (isset($id))
-                    <option value="{{ $id }}" selected>{{ $name }}</option>
-                @endif
+            <select data-placeholder="مدرس، منتور" name="faculty_id[]"
+                    class="{{!isset($id) ? 'user-faculty-temp' : 'user-faculty'}}"
+                    data-template="simple-users"
+                    data-data_path="result"
+                    data-searchable-fields="id,mobile,email,display_name,real_name,slug,city"
+                    data-ajax_url="{{ safe_route('core.user.api.admin.v3.user.index',
+                                        ['module' => 'quiz' , 'permission_type' => 'create'])}}"
+                    data-class="sm b-0"
+                    data-dropdown-class="b-0">
+                    @if (isset($id))
+                        <option value="{{ $id }}" selected>{{ $name }}</option>
+                    @endif
             </select>
         </div>
     </div>

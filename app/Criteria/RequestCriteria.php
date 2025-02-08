@@ -37,9 +37,14 @@ class RequestCriteria implements CriteriaInterface
 
     public function apply($model, RepositoryInterface $repository)
     {
+        if ($this->request->has('customFilters')) {
+            $model = $this->applyCustomFilters($repository, $model);
+        }
+
         if (! $this->offCondition) {
             $this->components[] = CriteriaComponentFactory::createConditionComponent($this->request);
         }
+
         $this->components[] = CriteriaComponentFactory::createWithComponent($this->transformer, $this->request);
         $this->components[] = CriteriaComponentFactory::createOrderComponent($this->request);
         $this->components[] = CriteriaComponentFactory::createFilterComponent($this->request);
@@ -56,5 +61,24 @@ class RequestCriteria implements CriteriaInterface
         $this->offCondition = true;
 
         return $this;
+    }
+
+    private function applyCustomFilters(RepositoryInterface $repository, mixed $model): mixed
+    {
+        $customFilters = $this->request->get('customFilters');
+        $customFilters = is_array($customFilters) ? $customFilters : explode(',', $customFilters);
+
+        if (empty($customFilters)) {
+            return $model;
+        }
+
+        foreach ($customFilters as $customFilter) {
+            $criteriaFilter = $repository->getCustomFilters()[$customFilter] ?? null;
+            if (null !== $criteriaFilter && is_subclass_of($criteriaFilter, CriteriaInterface::class)) {
+                $model = (new $criteriaFilter)->apply($model, $repository);
+            }
+        }
+
+        return $model;
     }
 }

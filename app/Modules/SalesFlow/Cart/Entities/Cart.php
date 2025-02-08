@@ -20,11 +20,14 @@ namespace App\Modules\SalesFlow\Cart\Entities;
 use App\Core\Comment\Entities\Comment;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
+use App\Modules\HLMS\Entities\Course;
+use App\Modules\LMS\Product\Entities\Product as LMSProduct;
 use App\Modules\SalesFlow\Cart\Database\Factories\CartFactory;
 use App\Modules\SalesFlow\Cart\Enums\CartSourceDevice;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Enums\CartType;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
+use App\Modules\Shop\Entities\Product as ShopProduct;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -60,6 +63,7 @@ use Illuminate\Support\Carbon;
  *
  * Relations
  * @property User                  $user
+ * @property User                  $checker
  * @property User                  $creator
  * @property Coupon                $coupon
  * @property CartItem[]|Collection $items
@@ -103,6 +107,11 @@ class Cart extends BaseModel
         return $this->belongsTo(User::class, 'creator_id');
     }
 
+    public function checker(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'checked_by');
+    }
+
     public function coupon(): BelongsTo
     {
         return $this->belongsTo(Coupon::class, 'coupon_id');
@@ -115,17 +124,17 @@ class Cart extends BaseModel
 
     public function shopProductItems(): HasMany
     {
-        return $this->items()->where('entity_type', 'shop_products');
+        return $this->items()->where('entity_type', (new ShopProduct())->getTable());
     }
 
     public function lmsProductItems(): HasMany
     {
-        return $this->items()->where('entity_type', 'lms_products');
+        return $this->items()->where('entity_type', (new LMSProduct())->getTable());
     }
 
     public function hlmsCourseItems(): HasMany
     {
-        return $this->items()->where('entity_type', 'hlms_courses');
+        return $this->items()->where('entity_type', (new Course())->getTable());
     }
 
     public function payments(): HasMany

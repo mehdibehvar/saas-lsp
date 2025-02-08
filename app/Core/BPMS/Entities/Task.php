@@ -280,7 +280,8 @@ class Task extends BaseModel implements HasCoreMedia
     protected function description(): Attribute
     {
         return Attribute::make(
-            get: static fn (?string $value) => null !== $value ? html_anti_xss($value) : $value,
+            get: static fn ($value) => html_anti_xss($value),
+            set: static fn ($value) => html_anti_xss($value),
         );
     }
 

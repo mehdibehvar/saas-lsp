@@ -3,11 +3,11 @@
 namespace App\Modules\SalesFlow\Cart\Http\Transformers\V3\Admin;
 
 use App\Core\Media\Http\Transformers\V3\Admin\MediaTransformer;
+use App\Core\User\Http\Transformers\V3\Admin\UserTransformer;
+use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
-use App\Modules\SalesFlow\Cart\Entities\Coupon;
-use App\Core\User\Http\Transformers\V3\Admin\UserTransformer;
 
 class CouponTransformer extends BaseTransformer
 {

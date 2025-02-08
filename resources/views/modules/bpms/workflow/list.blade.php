@@ -34,7 +34,9 @@
 
 @section('modals')
     @include('Component::action-modal')
+    @relativeInclude('partials.partials._modal-embed')
 @endsection
 @push('scripts')
-@include('Script::date-picker')
+    <script src="{{ Vite::asset('resources/assets/js/pages/bpms/bpms-embed-modal.js') }}" type="module"></script>
+    @include('Script::date-picker')
 @endpush

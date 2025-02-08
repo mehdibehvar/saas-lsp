@@ -59,6 +59,7 @@ class CreateFollowupRequest extends BaseRequest
                     array_merge(StatePosition::finalFailed(), [StatePosition::FinalSuccess])
                 )),
                 'date',
+                'after_or_equal:now'
             ],
             'failureReason' => [
                 'nullable',
@@ -68,6 +69,21 @@ class CreateFollowupRequest extends BaseRequest
                 'numeric',
                 "exists:{$failureReasonTable},id",
             ],
+            'notice_toggle' => 'nullable|in:on',
+            'notice_channel' => [
+                'nullable',
+                new RequiredIf(
+                    fn () => (bool) $this->get('notice-toggle'),
+                ),
+                'in:sms'
+            ],
+            'notice_content' => [
+                'nullable',
+                new RequiredIf(
+                    fn () => (bool) $this->get('notice-toggle'),
+                ),
+                'string',
+            ]
         ];
     }
 
@@ -78,6 +94,16 @@ class CreateFollowupRequest extends BaseRequest
             'failureReason' => 'دلیل شکست',
             'refer_to_id' => 'همکار',
             'result' => 'نتیجه پیگیری',
+            'notice_channel' => 'چنل ارسال',
+            'notice_content' => 'محتوای پیغام',
+            'now' => 'هم‌اکنون',
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'after_or_equal' => ':attribute باید تاریخی برابر یا بعد از هم‌اکنون باشد.',
         ];
     }
 }

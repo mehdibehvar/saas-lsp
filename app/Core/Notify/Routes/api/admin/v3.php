@@ -19,6 +19,8 @@ use App\Core\Notify\Http\Controllers\API\V3\Admin\EventNotifyConfigController;
 use App\Core\Notify\Http\Controllers\API\V3\Admin\NotificationController;
 use App\Core\Notify\Http\Controllers\API\V3\Admin\NotificationTemplateController;
 use App\Core\Notify\Http\Controllers\API\V3\Admin\NotificationUserController;
+use App\Core\Notify\Http\Controllers\API\V3\Admin\PredefinedMessageController;
+use App\Core\Notify\Http\Controllers\API\V3\Admin\ReceivedSmsController;
 use App\Core\Notify\Http\Controllers\API\V3\Admin\SmsCodeConfigController;
 use App\Core\Notify\Http\Controllers\API\V3\Admin\UserTelegramController;
 use Illuminate\Support\Facades\Route;
@@ -79,6 +81,17 @@ Route::prefix('sms-code')
     })
 ;
 
+Route::prefix('received-sms')
+    ->name('received-sms.')
+    ->middleware('auth:api')
+    ->group(static function (): void {
+        Route::get('/', [ReceivedSmsController::class, 'index'])->name('index');
+        Route::get('/key-val-list/{field}', [ReceivedSmsController::class, 'keyValList'])->name('keyValList');
+        Route::get('/{id}/{field?}', [ReceivedSmsController::class, 'show'])->name('show');
+        Route::patch('/{id}', [ReceivedSmsController::class, 'signal'])->name('signal');
+    })
+;
+
 Route::prefix('notification-template')
     ->name('notification-template.')
     ->middleware('auth:api')
@@ -104,4 +117,17 @@ Route::prefix('notification-message')
         Route::post('/', [EventNotifyConfigController::class, 'store'])->name('store');
         Route::put('/{id}', [EventNotifyConfigController::class, 'update'])->name('update');
         Route::delete('/{id}', [EventNotifyConfigController::class, 'delete'])->name('delete');
+    });
+
+Route::prefix('predefined-message')
+    ->name('predefined-message.')
+    ->middleware('auth:api')
+    ->group(static function (): void {
+        Route::get('/', [PredefinedMessageController::class, 'index'])->name('index');
+        Route::get('/key-val-list/{field}', [PredefinedMessageController::class, 'keyValList'])->name('keyValList');
+        Route::get('/{id}/{field?}', [PredefinedMessageController::class, 'show'])->name('show');
+        Route::patch('/{id}', [PredefinedMessageController::class, 'signal'])->name('signal');
+        Route::post('/', [PredefinedMessageController::class, 'store'])->name('store');
+        Route::put('/{id}', [PredefinedMessageController::class, 'update'])->name('update');
+        Route::delete('/{id}', [PredefinedMessageController::class, 'delete'])->name('delete');
     });

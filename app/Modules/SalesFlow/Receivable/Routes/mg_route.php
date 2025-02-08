@@ -15,6 +15,7 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
+use App\Modules\SalesFlow\Receivable\Http\Controllers\API\V3\Admin\CartController;
 use App\Utilities\V3RoutesAdaptor;
 use Illuminate\Support\Facades\Route;
 
@@ -25,7 +26,7 @@ Route::prefix('salesflow/invoice')
         V3RoutesAdaptor::createRoute(
             'GET',
             'list',
-            \App\Modules\SalesFlow\Receivable\Http\Controllers\API\V3\Admin\CartController::class,
+            CartController::class,
             'index',
             'modules.salesflow.invoice.list',
             function () {
@@ -33,34 +34,28 @@ Route::prefix('salesflow/invoice')
                     'search' => 'type:2,3;',
                     'searchFields' => 'type:in;',
                     'searchJoin' => 'and',
-                    'includes' => 'creator,user,coupon,items.entity,payments.comments,comment,checkedBy',
+                    'includes' => 'creator,user,user.media,coupon,items.entity,payments.comments,comment,checkedBy',
                     'withCount' => 'items',
                     'orderBy' => 'created_at',
                     'sortedBy' => 'desc'
                 ];
 
+                $filter = request('tab', 'waiting');
+                if ($filter === 'waiting') {
+                    $filters['customFilters'] = 'waiting';
+                } elseif ($filter === 'today') {
+                    $filters['orderBy'] = 'payments|due_date;';
+                    $filters['customFilters'] = 'today';
+                } elseif ($filter === 'delayed') {
+                    $filters['orderBy'] = 'payments|due_date;';
+                    $filters['sortedBy'] = 'asc';
+                    $filters['customFilters'] = 'delayed';
+                }
+
                 if (request()->filled('s')) {
                     $search = request('s');
                     $filters['search'] .= "user.mobile:$search;user.email:$search;user.national_code:$search;user.username:$search;user.real_name:$search;user.display_name:$search;";
                     $filters['searchFields'] .= "user.mobile:like;user.email:like;user.national_code:like;user.username:like;user.real_name:like;user.display_name:like;";
-                }
-
-                request()->mergeIfMissing(['tab' => 'waiting']);
-                if (request()->filled('tab')) {
-                    $filter = request('tab', 'waiting');
-                    if ($filter === 'waiting') {
-                        $filters['search'] = 'type:2;status:draft;';
-                        $filters['searchFields'] = 'type:=;status:=;';
-                    } elseif ($filter === 'today') {
-                        $filters['orderBy'] = 'payments|due_date;';
-                        $filters['search'] .= 'payments.due_date:today;';
-                        $filters['searchFields'] .= 'payments.due_date:between;';
-                    } elseif ($filter === 'delayed') {
-                        $filters['orderBy'] = 'payments|due_date;';
-                        $filters['sortedBy'] = 'asc';
-                        $filters['search'] .= 'payments.due_date:'.now()->startOfDay()->toDateTimeLocalString().';';
-                        $filters['searchFields'] .= 'payments.due_date:<;';
-                    }
                 }
 
                 return $filters;

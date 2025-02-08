@@ -24,7 +24,6 @@ use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use App\Modules\SalesFlow\Payment\Http\Resources\PaymentResource;
 use App\Modules\SalesFlow\Payment\Services\PayFlow\PayFlowStarter;
-use App\Modules\SalesFlow\Payment\Services\PayFlow\PayHasher;
 use App\Modules\SalesFlow\Payment\Utilities\IsPaymentAccessible;
 use Illuminate\Http\Request;
 
@@ -34,24 +33,15 @@ class PaymentController
         Cart $cart,
         Gateway $gateway,
         Request $request,
-        PayHasher $hasher
     ): \Illuminate\Http\JsonResponse {
         $payment = resolve(PayFlowStarter::class, compact('cart', 'gateway'))
             ->init($request->ip(), $request->redirect_url)
         ;
 
-        $link = route(
-            'payment.pay',
-            [
-                'payment' => $payment->id,
-                'hash'    => $hasher->makeHash($payment),
-            ]
-        );
-
         return JsonResponse::success(
             'لینک پرداخت ارسال شد.',
             [
-                'link'       => $link,
+                'link'       => $payment->payment_link,
                 'payment_id' => $payment->id,
             ]
         );

@@ -54,21 +54,25 @@ class PayFlowUtils
 
     public function isPaymentAlreadyPaid(): bool
     {
-        return $this->payment->status->isPaid() || $this->cartPaidHasSuccessfulPayment();
+        return $this->payment->status->isPaid();
     }
 
-    public function cartPaidHasSuccessfulPayment(): bool
+    public function isCartFullyPaid(): bool
     {
-        return $this->isCartAlreadyPaid()
-            && $this->payment->cart->payments()
-                ->where('status', '=', PaymentStatus::PAID)
-                ->exists()
-        ;
+        $cart = $this->payment->cart;
+
+        return $cart->status->isPaid()
+            && $cart->final_price === $this->totalPaidAmount();
     }
 
-    public function isCartAlreadyPaid(): bool
+    public function checkConflictPrice(): bool
     {
-        return $this->payment->cart->status->isPaid();
+        $cart = $this->payment->cart;
+        if ($cart->type->isCart()) {
+            return $this->payment->amount !== $cart->final_price;
+        }
+
+        return $this->totalAmount() !== $cart->final_price;
     }
 
     public function isHashValid(string $hash): bool
@@ -111,6 +115,85 @@ class PayFlowUtils
         return new PaymentTransferObject(
             $redirectUrl,
             PaymentTransferObject::FAILED,
+            'کاربر گرامی، سبد خرید مورد نظر حذف شده است.',
+            $this->payment->source_device
+        );
+    }
+
+    public function cartIsExpired(): bool
+    {
+        $cart = $this->payment->cart;
+        $expiresAt = $cart->expires_at;
+
+        return $cart->type->isProforma() && $expiresAt && $expiresAt->isPast();
+    }
+
+    public function cartIsDisapproved(): bool
+    {
+        $cart = $this->payment->cart;
+
+        return $cart->type->isProforma() && null === $cart->checked_at;
+    }
+
+    public function cartIsCanceled(): bool
+    {
+        $cart = $this->payment->cart;
+
+        return $cart->status->isCanceled();
+    }
+
+    public function checkSnappayGatewayForInstallment(): bool
+    {
+        return $this->payment->is_installment && $this->payment->gateway->isSnapPay();
+    }
+
+    public function handleExpiredCart(string $redirectUrl): PaymentTransferObject
+    {
+        $this->storeError(PaymentErrorCode::EXPIRED_CART);
+
+        return new PaymentTransferObject(
+            $redirectUrl,
+            PaymentTransferObject::FAILED,
+            'کاربر گرامی، پیش فاکتور مورد نظر منقضی شده است. در صورت لزوم برای صدور پیش‌فاکتور جدید با پشتیبانی تماس بگیرید',
+            $this->payment->source_device
+        );
+    }
+
+    public function handleDisapprovedCart(string $redirectUrl): PaymentTransferObject
+    {
+        $this->storeError(PaymentErrorCode::DISAPPROVED_CART);
+
+        return new PaymentTransferObject(
+            $redirectUrl,
+            PaymentTransferObject::FAILED,
+            'کاربر گرامی، پیش فاکتور مورد نظر هنوز تایید نشده است. در صورت لزوم برای پیگیری با پشتیبانی تماس بگیرید',
+            $this->payment->source_device
+        );
+    }
+
+    public function handleCanceledCart(string $redirectUrl): PaymentTransferObject
+    {
+        $cart = $this->payment->cart;
+        $this->storeError(PaymentErrorCode::CANCELED_CART);
+        $message = $cart->type->isCart()
+            ? 'کاربر گرامی، سبد خرید شما لغو شده است جهت خرید محصول مورد نظر لطفا مجددا اقدام کنید.'
+            : 'کاربر گرامی، فاکتور خرید شما لغو شده است لطفا جهت صدور مجدد فاکتور با تیم پشتیبانی تماس بگیرید.';
+
+        return new PaymentTransferObject(
+            $redirectUrl,
+            PaymentTransferObject::FAILED,
+            $message,
+            $this->payment->source_device
+        );
+    }
+
+    public function handleSnappayInstallmentError(string $redirectUrl): PaymentTransferObject
+    {
+        $this->storeError(PaymentErrorCode::SNAPPAY_INSTALLMENT);
+
+        return new PaymentTransferObject(
+            $redirectUrl,
+            PaymentTransferObject::FAILED,
             'خطا در روند پرداخت',
             $this->payment->source_device
         );
@@ -122,10 +205,8 @@ class PayFlowUtils
 
         try {
             DB::beginTransaction();
-            if (!$this->payment->cart->status->isPaid()) {
-                event(new PaymentPaid($this->payment, $user));
-                event(new SalesFlowCompleted($this->payment->cart, $user));
-            }
+            event(new PaymentPaid($this->payment, $user));
+            event(new SalesFlowCompleted($this->payment->cart, $this->payment, $user));
             DB::commit();
         } catch (\Exception $exception) {
             DB::rollBack();
@@ -157,6 +238,21 @@ class PayFlowUtils
         $this->addErrorMessage($errorMessage ?? $errorCode->toPersian());
         $this->payment->error_code = $errorCode;
         $this->payment->save();
+    }
+
+    private function totalPaidAmount(): int
+    {
+        return (int) $this->payment->cart->payments()
+            ->where('status', '=', PaymentStatus::PAID)
+            ->sum('amount')
+        ;
+    }
+
+    private function totalAmount(): int
+    {
+        return (int) $this->payment->cart->payments()
+            ->sum('amount')
+        ;
     }
 
     private function addErrorMessage(string $message): void

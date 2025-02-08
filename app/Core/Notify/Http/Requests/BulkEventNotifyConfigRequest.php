@@ -31,7 +31,11 @@ class BulkEventNotifyConfigRequest extends BaseRequest
             $rules    = array_merge(
                 $rules,
                 array_merge(
-                    NotificationContentRules::rules($channels, "notifications.{$name}."),
+                    NotificationContentRules::rules(
+                        $channels,
+                        "notifications.{$name}.",
+                        'nullable|array'
+                    ),
                     [
                         "notifications.{$name}.event"          => 'required|exists:core_events,id',
                         "notifications.{$name}.user_id_column" => 'required|string|max:128',

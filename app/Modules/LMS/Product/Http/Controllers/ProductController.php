@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Modules\LMS\Product\Http\Controllers;
 
 use App\Core\Attachment\Entities\Attachment;
@@ -7,6 +9,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\General\Services\VideoStream\VideoStream;
 use App\Core\Persona\Entities\Persona;
+use App\Core\Platform\Entities\Setting;
 use App\Core\SuperType\Entities\SuperType;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
@@ -17,6 +20,7 @@ use App\Modules\HR\Shared\Enums\Positions;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
+use App\Modules\LMS\Product\Enums\ProductLandingType;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
@@ -32,6 +36,7 @@ use App\Modules\LMS\Product\Validators\Product\QuickPayProductValidator;
 use App\Modules\LMS\Product\Validators\Product\SetColorValidator;
 use App\Modules\LMS\Product\Validators\Product\UploadBannerValidator;
 use App\Modules\LMS\Product\Validators\Product\UploadCatalogueValidator;
+use App\Modules\SalesFlow\Payment\Entities\Gateway;
 use App\Modules\Support\Entities\Community;
 use Exception;
 use Illuminate\Http\Request;
@@ -42,14 +47,17 @@ use Illuminate\Support\Str;
 
 class ProductController extends Controller
 {
-    public function __construct(private ProductRepository $productRepository)
-    {
+    public function __construct(
+        private ProductRepository $productRepository
+    ) {
     }
 
     public function list(Request $request)
     {
-        if (!$request->filled('type')){
-            return redirect()->route('lms.product.list',['type'=> ProductType::Offline->value]);
+        if (! $request->filled('type')) {
+            return redirect()->route('lms.product.list', [
+                'type' => ProductType::Offline->value,
+            ]);
         }
 
         $productsFilter = new ProductsFilter();
@@ -69,7 +77,7 @@ class ProductController extends Controller
                     $query->where('type', ProductItemType::Chapter)
                         ->whereNotNull('published_at');
                 },
-                'enrollments'
+                'enrollments',
             ])
             ->with(['mainTeacherFaculty', 'media'])
             ->applyRequestFilters($request)
@@ -95,7 +103,14 @@ class ProductController extends Controller
             ]);
         }
 
-        return WebResponse::view('modules.lms.product.list', compact('products', 'menus'));
+        $gateways = Gateway::query()
+            ->where('is_active', true)
+            ->get(['id', 'name_fa', 'is_default']);
+
+        return WebResponse::view(
+            'modules.lms.product.list',
+            compact('products', 'menus', 'gateways')
+        );
     }
 
     public function search(Request $request)
@@ -121,7 +136,7 @@ class ProductController extends Controller
             'terms',
             'userFaculty' => fn ($query) => $query
                 ->orderByPivot('share', 'desc')
-                ->orderByPivot('is_main', 'desc')
+                ->orderByPivot('is_main', 'desc'),
         ]);
         $productCategories = $product->terms->where('type', 'category')->pluck('id')->toArray();
         $productTags = $product->terms->where('type', 'tag')->pluck('id')->toArray();
@@ -135,7 +150,7 @@ class ProductController extends Controller
             ->where(function ($query) use ($teacherPosition) {
                 $query
                     ->where('position_id', $teacherPosition)
-                    ->orWhereJsonContains('other_positions', "$teacherPosition");
+                    ->orWhereJsonContains('other_positions', "{$teacherPosition}");
             })
             ->get();
 
@@ -155,6 +170,7 @@ class ProductController extends Controller
         $productTransformer->setTeachers($teachers);
         $productTransformer->setCommunities($communities);
         $productTransformer->setProducts($products);
+        $productTransformer->setLandingTypes(ProductLandingType::cases());
 
         $productTransformer = $productTransformer->transform();
 
@@ -164,7 +180,7 @@ class ProductController extends Controller
     public function productItemsEditor(Request $request, $slug)
     {
         $product = Product::with('items')->whereSlug($slug)->first();
-        if (!$product) {
+        if (! $product) {
             throw ProductApplicationException::couldNotFindProduct();
         }
 
@@ -201,8 +217,16 @@ class ProductController extends Controller
 
         return WebResponse::view(
             'modules.lms.product.form-upload-catalogue-banner-sidebar',
-            compact('seo', 'meta', 'product', 'deleteCode', 'channels',
-                'uploadedVideosCountToStreamService', 'mainVideosCount', 'quickPayLinks')
+            compact(
+                'seo',
+                'meta',
+                'product',
+                'deleteCode',
+                'channels',
+                'uploadedVideosCountToStreamService',
+                'mainVideosCount',
+                'quickPayLinks'
+            )
         );
     }
 
@@ -211,15 +235,14 @@ class ProductController extends Controller
         $catalogueValidator = UploadCatalogueValidator::validateOrFail($request->all());
 
         try {
-//            if ($request->has('file')) {
-//                $catalogue = json_decode($catalogueValidator->get('file'), true);
-//                $attachmentCatalogue = Attachment::createOrUpdate($catalogue, $catalogueValidator->get('title'));
-//                $catalogueFullUrl = Storage::url($attachmentCatalogue->url);
-//
-//                $product->catalogue_url = ['url' => $catalogueFullUrl, 'title' => $catalogueValidator->get('title')];
-//                $product->save();
-//            }
-
+            //            if ($request->has('file')) {
+            //                $catalogue = json_decode($catalogueValidator->get('file'), true);
+            //                $attachmentCatalogue = Attachment::createOrUpdate($catalogue, $catalogueValidator->get('title'));
+            //                $catalogueFullUrl = Storage::url($attachmentCatalogue->url);
+            //
+            //                $product->catalogue_url = ['url' => $catalogueFullUrl, 'title' => $catalogueValidator->get('title')];
+            //                $product->save();
+            //            }
         } catch (Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }
@@ -231,16 +254,17 @@ class ProductController extends Controller
     {
         $bannerValidator = UploadBannerValidator::validateOrFail($request->all());
         try {
-
             if ($request->has('file')) {
                 $banner = json_decode($bannerValidator->get('file'), true);
                 $attachmentBanner = Attachment::createOrUpdate($banner, $bannerValidator->get('title'));
                 $bannerFullUrl = Storage::url($attachmentBanner->url);
 
-                $product->banner_url = ['url' => $bannerFullUrl, 'title' => $bannerValidator->get('title')];
+                $product->banner_url = [
+                    'url' => $bannerFullUrl,
+                    'title' => $bannerValidator->get('title'),
+                ];
                 $product->save();
             }
-
         } catch (Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }
@@ -268,8 +292,9 @@ class ProductController extends Controller
     {
         $DeleteProductValidator = DeleteProductValidator::validateOrFail($request->all());
         $product->delete();
+
         return JsonResponse::success('محصول با موفقیت حذف شد', [
-            'backUrl' => route('lms.product.list')
+            'backUrl' => route('lms.product.list'),
         ]);
     }
 
@@ -287,10 +312,10 @@ class ProductController extends Controller
             'creator_id' => auth()->id(),
             'published_at' => now(),
             'created_at' => now(),
-            'updated_at' => now()
+            'updated_at' => now(),
         ]);
 
-        $videosCount = sizeof($channelVideos);
+        $videosCount = count($channelVideos);
         foreach ($channelVideos as $round => $video) {
             ImportProductItem::dispatch($video, $product, $parent, auth()->id(), $videosCount - ++$round);
         }
@@ -299,7 +324,7 @@ class ProductController extends Controller
         $product->save();
 
         return JsonResponse::success(sprintf('%s جلسه با موفقیت ایمپورت شد!', $videosCount), [
-            'backUrl' => route('lms.product.editor', $product->slug)
+            'backUrl' => route('lms.product.editor', $product->slug),
         ]);
     }
 
@@ -307,9 +332,11 @@ class ProductController extends Controller
     {
         $meta = $product->meta;
         $seo = $product->seo;
-        $meta['slogan'] = strip_tags($request->get('slogan'));
+        $meta['slogan'] = $request->get('slogan') ? strip_tags($request->get('slogan')) : null;
         $meta['short_description'] = $request->get('short_description');
-        $meta['demo_video_urls'] = array_filter(explode("\r\n", $request->get('demo_video_urls')), 'is_valid_url');
+        $meta['demo_video_urls'] = $request->get('demo_video_urls') ?
+            array_filter(explode("\r\n", $request->get('demo_video_urls')), 'is_valid_url') :
+            [];
 
         $seo['title'] = $request->get('seo_title');
         $seo['description'] = $request->get('seo_description');
@@ -329,19 +356,21 @@ class ProductController extends Controller
         $meta = $product->meta;
         $meta['quick_pay_link'] = ProductQuickPayService::explode($request->quick_pay_link);
 
-        $product->update(['meta' => $meta]);
+        $product->update([
+            'meta' => $meta,
+        ]);
 
         return JsonResponse::success('اطلاعات با موفقیت ذخیره شد');
     }
 
     public function uploadToStreamService(Request $request, Product $product)
     {
-        if ($request->get('confirm') != 'true') {
+        if ($request->get('confirm') !== 'true') {
             return JsonResponse::unprocessableEntity('لطفا تیک اطمینان انتقال را بزنید');
         }
 
-        if(!$product->stream_id){
-           return JsonResponse::badRequest('محصول به سرویس استریم متصل نیست');
+        if (! $product->stream_id) {
+            return JsonResponse::badRequest('محصول به سرویس استریم متصل نیست');
         }
 
         try {
@@ -358,15 +387,14 @@ class ProductController extends Controller
     public function getForSelect(Request $request)
     {
         $searchKey = $request->get('s');
-        $key       = $request->get('key', 'id');
-        $value     = $request->get('value', 'title');
+        $key = $request->get('key', 'id');
+        $value = $request->get('value', 'title');
 
         $data = (new ProductsFilter())
             ->select(["{$key} as key", "{$value} as value"])
             ->search($searchKey)
             ->latest()
-            ->paginate($request->get('p', config('pagination.default_per_page')))
-        ;
+            ->paginate($request->get('p', config('pagination.default_per_page')));
 
         return JsonResponse::success('', compact('data'));
     }

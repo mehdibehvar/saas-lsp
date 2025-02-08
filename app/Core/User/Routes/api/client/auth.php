@@ -1,11 +1,12 @@
 <?php
 
+declare(strict_types=1);
 
+use App\Core\User\Http\Controllers\API\V3\Client\AccessTokenController;
 use App\Core\User\Http\Controllers\API\V3\Client\AccountSetupController;
 use App\Core\User\Http\Controllers\API\V3\Client\AuthController;
 use Illuminate\Session\Middleware\StartSession;
-use App\Core\User\Http\Controllers\API\V3\Client\AccessTokenController;
-
+use Illuminate\Support\Facades\Route;
 
 Route::prefix('auth')
     ->middleware([
@@ -34,12 +35,10 @@ Route::prefix('auth')
                 Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
 
                 Route::put('/onboarding', [AccountSetupController::class, 'onboarding'])->name('onboarding');
-            })
-        ;
+            });
 
         Route::post('/check-exists', [AccountSetupController::class, 'checkExists'])->name('checkExists');
-    })
-;
+    });
 
 Route::prefix('access-token')
     ->name('access-token.')

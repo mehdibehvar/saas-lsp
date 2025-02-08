@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Modules\LMS\Product\Tests\Feature\Product\Client\V3;
 
 use App\Core\User\Entities\User;
@@ -11,7 +13,7 @@ use Tests\APITestInterface;
 
 class LMSProductShowAPITest extends APITestBase implements APITestInterface
 {
-    public function test_view_product_for_guest_successfully()
+    public function testViewProductForGuestSuccessfully()
     {
         // Arrange
         $product = Product::factory()->create();
@@ -26,7 +28,7 @@ class LMSProductShowAPITest extends APITestBase implements APITestInterface
         $this->assertEquals($response->json('enrollment'), null);
     }
 
-    public function test_view_product_for_user_has_enrolled_successfully()
+    public function testViewProductForUserHasEnrolledSuccessfully()
     {
         // Arrange
         $user = User::factory()->create();
@@ -35,19 +37,23 @@ class LMSProductShowAPITest extends APITestBase implements APITestInterface
 
         $firstItem = null;
         for ($i = 0; $i < 6; $i++) {
-            if ($i%3 === 0) {
+            if ($i % 3 === 0) {
                 $chapter = ProductItem::factory()
                     ->for($product)
                     ->chapter()
-                    ->create(['order' => $i + 1]);
+                    ->create([
+                        'order' => $i + 1,
+                    ]);
             } else {
                 $item = ProductItem::factory()
                     ->for($product)
                     ->for($chapter, 'parent')
                     ->video()
-                    ->create(['order' => $i + 1]);
+                    ->create([
+                        'order' => $i + 1,
+                    ]);
 
-                if (!$firstItem) {
+                if (! $firstItem) {
                     $firstItem = $item;
                 }
             }
@@ -65,8 +71,10 @@ class LMSProductShowAPITest extends APITestBase implements APITestInterface
         $this->assertEquals($response->json('result.enrollment.id'), $enrollment->id);
     }
 
-    private function getRoute(string $field, string $slug): string
+    private function getRoute(string $field, string $slug, array $filters = []): string
     {
-        return route('lms.product.api.client.v3.product.show', [$field => $slug]);
+        return route('lms.product.api.client.v3.product.show', [
+            $field => $slug,
+        ] + $filters);
     }
 }

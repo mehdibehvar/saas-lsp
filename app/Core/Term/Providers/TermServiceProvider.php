@@ -17,14 +17,39 @@ declare(strict_types = 1);
 
 namespace App\Core\Term\Providers;
 
+use App\Core\Term\Services\Contracts\TermService;
+use App\Core\Term\Services\TermServiceImpl;
 use Illuminate\Support\ServiceProvider;
 
+/**
+ * Term Service Provider.
+ *
+ * Registers and bootstraps term-related services and their bindings
+ * in the service container.
+ *
+ * @author Behnam Moradi
+ */
 class TermServiceProvider extends ServiceProvider
 {
     protected string $moduleName = 'Term';
 
+    /**
+     * Register term-related services.
+     *
+     * @author Behnam Moradi
+     */
+    public function register(): void
+    {
+        $this->app->bind(TermService::class, TermServiceImpl::class);
+    }
+
+    /**
+     * Bootstrap term-related services.
+     *
+     * @author Behnam Moradi
+     */
     public function boot(): void
     {
-        
+        $this->loadTranslationsFrom(core_path('Term/Resources/lang/'), 'term');
     }
 }

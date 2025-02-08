@@ -8,6 +8,7 @@ use App\Modules\SalesFlow\Payment\Enums\PaymentErrorCode;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use App\Modules\SalesFlow\Payment\Events\PaymentPaid;
 use App\Modules\SalesFlow\Payment\Gateways\Snap\Actions\GetStatusPayment;
+use App\Modules\SalesFlow\Payment\Gateways\Snap\SnapPay;
 use App\Modules\SalesFlow\Payment\Services\PayFlow\PayFlowUtils;
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Builder;
@@ -41,7 +42,7 @@ class CheckSnapPayments extends Command
 
         $baseQuery = Payment::query()
             ->whereHas('gateway', function (Builder $query) {
-                $query->where('driver', '=', 'snappay');
+                $query->where('driver', '=', SnapPay::DRIVER_NAME);
             })
             ->where('status', '=', PaymentStatus::UNPAID)
         ;
@@ -87,7 +88,7 @@ class CheckSnapPayments extends Command
             $payment->save();
             $user = $payment->cart->user;
             event(new PaymentPaid($payment, $user));
-            event(new SalesFlowCompleted($payment->cart, $user));
+            event(new SalesFlowCompleted($payment->cart, $payment, $user));
             DB::commit();
         } catch (\Exception $exception) {
             DB::rollBack();

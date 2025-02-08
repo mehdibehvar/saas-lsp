@@ -23,41 +23,47 @@ use App\Core\User\Repositories\UserRepository;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\SalesFlow\Cart\DTOs\CartItemDTO;
 use App\Modules\SalesFlow\Cart\DTOs\CouponData;
-use App\Modules\SalesFlow\Cart\DTOs\CouponEntitiesDTO;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
-use App\Modules\SalesFlow\Cart\Entities\CouponEntity;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Enums\CartType;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
+use App\Modules\SalesFlow\Cart\Exceptions\Business\CouponException;
 use App\Modules\SalesFlow\Cart\Services\CartService;
 use App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplier;
+use App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplierException;
+use App\Modules\SalesFlow\Cart\Services\CouponService;
 use App\Modules\SalesFlow\Payment\Entities\Gateway;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
+use App\Modules\SalesFlow\Payment\Gateways\Snap\SnapPay;
 use App\Modules\SalesFlow\Receivable\DTOs\ProformaDTO;
+use App\Modules\SalesFlow\Receivable\Events\ProformaCreated;
 use App\Modules\SalesFlow\Receivable\Exceptions\ProformaException;
 use App\Modules\SalesFlow\Receivable\Mappers\ProformaMapper;
 use App\Services\EntitiesMapService;
+use Illuminate\Contracts\Events\Dispatcher;
 use Illuminate\Support\Collection;
 
 class CreateProforma
 {
     public function __construct(
         private readonly CartService $cartService,
+        private readonly Dispatcher $dispatcher,
     ) {
     }
 
     /**
      * @throws ProformaException
-     * @throws \App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplierException
+     * @throws CouponApplierException
+     * @throws CouponException
      */
     public function create(ProformaDTO $data): Cart
     {
         if ($this->hasDuplicateEntity($data->items)) {
             throw ProformaException::existsDuplicatedEntity();
         }
-        $user = $this->getUserByMobile($data->mobile);
+        $user  = $this->getUserByMobile($data->mobile);
         $items = $this->normalizeItems($data->items);
         $this->checkHaveAlreadyEnrolled($user, $items);
         $this->cancelCartsOfUser($user);
@@ -67,18 +73,22 @@ class CreateProforma
 
         $this->itemsAddToCart($items, $proforma);
         $coupon = $this->createCoupon($proforma, $data->discountPercentage);
-        $payments = $this->registerPayments($data, $proforma);
         $proforma->refresh();
+        $payments = $this->registerPayments($data, $proforma);
+        $this->dispatcher->dispatch(
+            new ProformaCreated($proforma, $proforma->user)
+        );
 
         return $proforma;
     }
 
     /**
-     * @throws \App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplierException
+     * @throws CouponApplierException
+     * @throws CouponException
      */
     private function createCoupon(Cart $proforma, int $discountPercentage): ?Coupon
     {
-        if ($discountPercentage === 0) {
+        if (0 === $discountPercentage) {
             return null;
         }
 
@@ -88,14 +98,9 @@ class CreateProforma
             type          : CouponType::PERCENT,
             value         : $discountPercentage,
             capacity      : 1,
-            availableCount: 1,
         );
-
-        $coupon = (new Coupon())->prepareCoupon($couponData);
-        $coupon->save();
-        $couponEntitiesData = new CouponEntitiesDTO($coupon->id, [$proforma->user->id], []);
-        CouponEntity::sync($coupon, $couponEntitiesData);
-
+        $couponData->applicableUsers = [$proforma->user->id];
+        $coupon                      = resolve(CouponService::class)->create($couponData);
         (new CouponApplier($proforma, $coupon->label, $proforma->user))->apply();
 
         return $coupon;
@@ -106,16 +111,19 @@ class CreateProforma
      */
     private function registerPayments(ProformaDTO $data, Cart $proforma): Collection
     {
-        if ($data->isInstallment && ! empty($data->installments)) {
+        if ($data->isInstallment && !empty($data->installments)) {
             return $this->registerInstallments($proforma, $data);
         }
 
         return collect($this->registerCashPayment($proforma, $data));
     }
 
+    /**
+     * @throws ProformaException
+     */
     private function registerCashPayment(Cart $proforma, ProformaDTO $data): Payment
     {
-        if ($proforma->final_price !== $data->finalPrice) {
+        if ((int) $proforma->final_price !== $data->finalPrice) {
             throw ProformaException::totalPriceMismatch();
         }
         $payment = new Payment();
@@ -124,8 +132,7 @@ class CreateProforma
         $payment->status = PaymentStatus::UNPAID;
         $payment->amount = $data->finalPrice;
         $payment->ip     = $data->userIp;
-        // TODO: redirect user to proforma page in client
-        $payment->redirect_url   = client_url('payment/###payment_id###');
+        $payment->redirect_url   = client_url("payment/invoice/{$proforma->hash_id}");
         $payment->is_installment = $proforma->is_installment;
         $payment->due_date       = $data->expiresAt;
         $payment->save();
@@ -138,7 +145,7 @@ class CreateProforma
      */
     private function registerInstallments(Cart $proforma, ProformaDTO $data): Collection
     {
-        $payments = collect();
+        $payments           = collect();
         $installmentsAmount = array_sum(
             array_column($data->installments, 'amount')
         );
@@ -152,8 +159,7 @@ class CreateProforma
             $payment->status = PaymentStatus::UNPAID;
             $payment->amount = $installmentData['amount'];
             $payment->ip     = $data->userIp;
-            // TODO: redirect user to proforma page in client
-            $payment->redirect_url   = client_url('payment/###payment_id###');
+            $payment->redirect_url   = client_url("payment/invoice/{$proforma->hash_id}");
             $payment->is_installment = $proforma->is_installment;
             $payment->due_date       = $installmentData['date'];
             $payment->save();
@@ -171,7 +177,7 @@ class CreateProforma
         $defaultGateway = Gateway::query()
             ->where('is_default', '=', true)
             ->where('is_active', '=', true)
-            ->where('driver', '!=', 'snappay')
+            ->where('driver', '!=', SnapPay::DRIVER_NAME)
             ->first()
         ;
 
@@ -184,7 +190,7 @@ class CreateProforma
 
     private function getUserByMobile(string $mobile): User
     {
-        if (! is_valid_mobile($mobile)) {
+        if (!is_valid_mobile($mobile)) {
             throw ProformaException::invalidMobile();
         }
 
@@ -194,17 +200,20 @@ class CreateProforma
         if (!$user) {
             $task = resolve(TaskRepository::class)
                 ->where('mobile', $mobile)
-                ->first();
+                ->first()
+            ;
 
             $fullName = null;
             if ($task) {
                 $fullName = $task->full_name;
             }
             $user = $userRepository->create([
-                'mobile' => $mobile,
+                'mobile'       => $mobile,
                 'display_name' => $fullName,
-                'real_name' => $fullName,
-                'meta' => ['mobile_verified' => true]
+                'real_name'    => $fullName,
+                'meta'         => [
+                    'mobile_verified' => true,
+                ],
             ]);
         }
 
@@ -235,7 +244,7 @@ class CreateProforma
                 throw ProformaException::selectedEntityNotFound();
             }
             $item['entity'] = $entity;
-            $item['quantity'] = $item['quantity'] ?? 1;
+            $item['quantity'] ??= 1;
             $data[] = $item;
         }
 

@@ -29,6 +29,7 @@ use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class EnrollmentService
 {
@@ -54,8 +55,8 @@ class EnrollmentService
 
     public function __construct(
         private HlmsCourse|Product|ProductItem $entity,
-        private User                           $user,
-        private EnrollmentType                 $enrollmentType,
+        private User $user,
+        private EnrollmentType $enrollmentType,
     ) {
         $this->brandRepository = resolve(BrandRepository::class);
     }
@@ -78,108 +79,6 @@ class EnrollmentService
 
             throw $exception;
         }
-    }
-
-    /**
-     * @throws EnrollmentException
-     */
-    private function enroll(array $data): Enrollment
-    {
-        if (Enrollment::haveAlreadyEnrolled($data['entity'], $this->user)) {
-            throw EnrollmentException::alreadyEnrolled($this->user->full_name, $this->entity->title_short);
-        }
-
-        if (! ($this->entity instanceof ProductItem) && $this->getPayAmount() > $this->entity->price) {
-            throw EnrollmentException::payAmountCanNotBeMoreThanProduct(
-                $this->entity->title_short,
-                $this->entity->price,
-            );
-        }
-
-        $enrollment = Enrollment::query()
-            ->create($data)
-        ;
-
-        if (!$this->withoutDispatchedEvent) {
-            event(
-                new EnrollmentRegistered(
-                    $enrollment,
-                    $this->user,
-                    request()->ip(),
-                    $this->isGift,
-                )
-            );
-        }
-
-        return $enrollment;
-    }
-
-    /**
-     * @throws EnrollmentException
-     */
-    private function enrollGiftsOfEntity(Enrollment $mainEnrollment): void
-    {
-        if (empty($this->entity->gift_products)) {
-            return;
-        }
-
-        $giftProductIds = $this->entity->gift_products['products'] ?? [];
-        $giftNotEnrolled = Product::query()
-            ->whereIn('id', $giftProductIds)
-            ->doesntHave('log')
-            ->get();
-
-        foreach ($giftNotEnrolled as $gitProduct) {
-            $data = $this->prepareDataForGiftEnrollment(
-                $mainEnrollment,
-                $gitProduct,
-                EnrollmentType::Product
-            );
-            $this
-                ->setGift()
-                ->enroll($data);
-        }
-    }
-
-    private function prepareDataForEnrollment(): array
-    {
-        return [
-            'type' => $this->enrollmentType,
-            'pay_amount' => $this->getPayAmount(),
-            'user_id' => $this->user->id,
-            'brand_id' => $this->getDefaultBrandId(),
-            'created_by' => $this->getCreatedBy(),
-            'entity_type' => $this->entity->getMorphClass(),
-            'entity_id' => $this->entity->id,
-            'access_percent' => 100,
-            'cart_id' => $this->getCartId(),
-            'is_active' => true,
-            'hash' => EnrollmentHashGenerator::generate(),
-            'description' => $this->getDescription(),
-            'support_expiration_date' => Carbon::now()->addYear(),
-            'created_at' => $this->getPaidAt() ?? Carbon::now(),
-            'entity' => $this->entity,
-            'payload' => $this->getPayload(),
-        ];
-    }
-
-    private function prepareDataForGiftEnrollment(
-        Enrollment                     $sourceEnrollment,
-        HlmsCourse|Product|ProductItem $entity,
-        EnrollmentType                 $enrollmentType
-    ): array {
-        $data = $this->prepareDataForEnrollment();
-        $data['entity'] = $entity;
-        $data['pay_amount'] = 0;
-        $data['entity_type'] = $entity->getMorphClass();
-        $data['entity_id'] = $entity->id;
-        $data['type'] = $enrollmentType;
-        $data['payload'] = [
-            'gift_because_of' => $sourceEnrollment->id,
-            'gift_source' => $this->entity->getMorphClass(),
-        ];
-
-        return $data;
     }
 
     public function withoutDispatchedEvent(): self
@@ -281,6 +180,113 @@ class EnrollmentService
     public function getCreatedBy(): ?int
     {
         return $this->createdBy;
+    }
+
+    /**
+     * @throws EnrollmentException
+     */
+    private function enroll(array $data): Enrollment
+    {
+        if (Enrollment::haveAlreadyEnrolled($data['entity'], $this->user)) {
+            throw EnrollmentException::alreadyEnrolled($this->user->full_name, $this->entity->title_short);
+        }
+
+        if (! ($this->entity instanceof ProductItem) && $this->getPayAmount() > $this->entity->price) {
+            throw EnrollmentException::payAmountCanNotBeMoreThanProduct(
+                $this->entity->title_short,
+                $this->entity->price,
+            );
+        }
+
+        $enrollment = Enrollment::query()
+            ->create($data);
+
+        if (! $this->withoutDispatchedEvent) {
+            event(
+                new EnrollmentRegistered(
+                    $enrollment,
+                    $this->user,
+                    request()->ip(),
+                    $this->isGift,
+                )
+            );
+        }
+
+        return $enrollment;
+    }
+
+    /**
+     * @throws EnrollmentException
+     */
+    private function enrollGiftsOfEntity(Enrollment $mainEnrollment): void
+    {
+        if (empty($this->entity->gift_products)) {
+            return;
+        }
+
+        $giftProductIds = $this->entity->gift_products['products'] ?? [];
+        $giftNotEnrolled = Product::query()
+            ->whereIn('id', $giftProductIds)
+            ->doesntHave('currentUserEnrollment')
+            ->get();
+
+        foreach ($giftNotEnrolled as $gitProduct) {
+            try {
+                $data = $this->prepareDataForGiftEnrollment(
+                    $mainEnrollment,
+                    $gitProduct,
+                    EnrollmentType::Product
+                );
+                $this
+                    ->setGift()
+                    ->enroll($data);
+            } catch (\Exception $exception) {
+                Log::error($exception->getMessage(), compact('exception'));
+
+                continue;
+            }
+        }
+    }
+
+    private function prepareDataForEnrollment(): array
+    {
+        return [
+            'type' => $this->enrollmentType,
+            'pay_amount' => $this->getPayAmount(),
+            'user_id' => $this->user->id,
+            'brand_id' => $this->getDefaultBrandId(),
+            'created_by' => $this->getCreatedBy(),
+            'entity_type' => $this->entity->getMorphClass(),
+            'entity_id' => $this->entity->id,
+            'access_percent' => 100,
+            'cart_id' => $this->getCartId(),
+            'is_active' => true,
+            'hash' => EnrollmentHashGenerator::generate(),
+            'description' => $this->getDescription(),
+            'support_expiration_date' => Carbon::now()->addYear(),
+            'created_at' => $this->getPaidAt() ?? Carbon::now(),
+            'entity' => $this->entity,
+            'payload' => $this->getPayload(),
+        ];
+    }
+
+    private function prepareDataForGiftEnrollment(
+        Enrollment $sourceEnrollment,
+        HlmsCourse|Product|ProductItem $entity,
+        EnrollmentType $enrollmentType
+    ): array {
+        $data = $this->prepareDataForEnrollment();
+        $data['entity'] = $entity;
+        $data['pay_amount'] = 0;
+        $data['entity_type'] = $entity->getMorphClass();
+        $data['entity_id'] = $entity->id;
+        $data['type'] = $enrollmentType;
+        $data['payload'] = [
+            'gift_because_of' => $sourceEnrollment->id,
+            'gift_source' => $this->entity->getMorphClass(),
+        ];
+
+        return $data;
     }
 
     private function getDefaultBrandId(): ?int

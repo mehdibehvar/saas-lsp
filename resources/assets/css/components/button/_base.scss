@@ -116,6 +116,11 @@ button,
     }
   }
 
+  &.icon-base-size i,
+  &.icon-base-size .icon  {
+    font-size: var(--btn-icon-font-size) !important;
+  }
+
   &.transparent-white {
     --btn-bg: transparent;
     --btn-bg-hover: white;
@@ -165,11 +170,14 @@ button,
 
 .btn {
   &-circle,
-  &-circle i {
+  &-circle i,
+  &-square,
+  &-square i {
     font-size: var(--btn-circle-font-size);
   }
 
-  &-circle {
+  &-circle,
+  &-square {
     align-items: center;
     justify-content: center;
     width: 48px;
@@ -189,7 +197,6 @@ button,
     &.sm {
       width: 40px;
       height: 40px;
-      margin: 3px;
     }
 
     &.xs,
@@ -200,16 +207,31 @@ button,
     &.xs {
       width: 32px;
       height: 32px;
-      margin: 7px;
     }
 
     > img.avatar {
       width: calc(100% - 8px);
       height: calc(100% - 8px);
-      margin: 4px;
       object-fit: cover;
       border-radius: var(--btn-circle-radius);
     }
+  }
+
+  &-circle {
+    &.sm {
+      margin: 3px;
+    }
+    &.xs {
+      margin: 7px;
+    }
+
+    > img.avatar {
+      margin: 4px;
+    }
+  }
+
+  &-square {
+    border-radius: var(--base-radius);
   }
 
   &-rounded {
@@ -312,9 +334,9 @@ button,
   align-items: center;
   border-radius: var(--btn-rounded-radius);
 }
-.vpd-actions{
-    button{
-        border: none!important;
-        color: var(--primary)!important;
-    }
+.vpd-actions {
+  button {
+    border: none !important;
+    color: var(--primary) !important;
+  }
 }

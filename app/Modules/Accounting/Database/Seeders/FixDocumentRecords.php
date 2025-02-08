@@ -7,6 +7,7 @@ use App\Modules\Accounting\Entities\AccountingRecord;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Events\SalesFlowCompleted;
+use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use Illuminate\Database\Seeder;
 
 class FixDocumentRecords extends Seeder
@@ -23,7 +24,13 @@ class FixDocumentRecords extends Seeder
             ->get();
 
         foreach ($carts as $cart) {
-            event(new SalesFlowCompleted($cart, $cart->user));
+            event(
+                new SalesFlowCompleted(
+                    cart: $cart,
+                    payment: $cart->payments->where('status', '=', PaymentStatus::PAID)->first(),
+                    user: $cart->user,
+                )
+            );
         }
     }
 }

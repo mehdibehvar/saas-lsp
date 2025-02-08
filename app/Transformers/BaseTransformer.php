@@ -78,6 +78,7 @@ class BaseTransformer extends TransformerAbstract
         'completed_at'     => DateTimeTransformer::class,
         'visited_at'       => DateTimeTransformer::class,
         'expires_at'       => DateTimeTransformer::class,
+        'due_date'         => DateTimeTransformer::class,
         'description'      => LongTextTransformer::class,
         'text'             => LongTextTransformer::class,
         'caption'          => LongTextTransformer::class,
@@ -88,6 +89,8 @@ class BaseTransformer extends TransformerAbstract
         'amount'           => PriceTransformer::class,
         'price'            => PriceTransformer::class,
         'price_percent'    => PriceTransformer::class,
+        'final_price'      => PriceTransformer::class,
+        'total_price'      => PriceTransformer::class,
     ];
 
     private array $defaultTypeTransformer = [

@@ -37,40 +37,100 @@
 .p-dialog-mask .p-dialog {
   min-width: 400px;
 }
-.p-dialog .p-dialog-header {
-  color: var(--secondary) !important;
-  padding: 2rem 2.5rem 1.5rem !important;
+.p-dialog {
+  .p-dialog-header-icons {
+    margin-left: -8px;
+    .p-dialog-header-close {
+      border: none !important;
+      padding: 8px;
+    }
+  }
+  .p-dialog-header {
+    color: var(--secondary) !important;
+    padding: calc(var(--base-gutter) * 0.75) calc(var(--base-gutter) * 1.5) !important;
+    .p-dialog-title {
+      @include typography('fs', '17px');
+      @include typography('fw', '700');
+    }
+  }
+  .p-dialog-footer {
+    color: var(--secondary) !important;
+    padding: calc(var(--base-gutter) * 2) calc(var(--base-gutter) * 1.5)
+      calc(var(--base-gutter) * 1.5) !important;
+    .p-dialog-title {
+      @include typography('fs', '17px');
+      @include typography('fw', '700');
+    }
+  }
+  .p-dialog-content {
+    padding: 0 calc(var(--base-gutter) * 1.5);
+  }
+  span.p-confirm-dialog-message {
+    margin: 0 !important;
+  }
 }
 .p-button .p-button-icon-left,
 .p-button .p-button-icon-right {
   display: none;
 }
-.d {
-}
 .p-button {
   padding: 4px 34px !important;
   background: var(--primary) !important;
-  border-color: var(--primary) !important;
+  color: white !important;
   border-radius: var(--btn-radius) !important;
   font-size: var(--btn-font-size-sm) !important;
   line-height: var(--btn-line-height-sm) !important;
   font-weight: var(--btn-font-weight-sm) !important;
   border: solid 1px var(--primary) !important;
-  color: white !important;
-}
-.p-button:focus {
-  color: white !important;
+  &:hover {
+    background: white !important;
+    border-color: var(--primary) !important;
+    color: var(--primary) !important;
+  }
+  &:focus, &:active {
+    background: var(--primary-5) !important;
+    border-color: var(--primary) !important;
+    color: var(--primary-70) !important;
+  }
+  &.p-button-text {
+    background: white !important;
+    color: var(--primary) !important;
+    border-radius: var(--btn-radius) !important;
+    font-size: var(--btn-font-size-sm) !important;
+    line-height: var(--btn-line-height-sm) !important;
+    font-weight: var(--btn-font-weight-sm) !important;
+    border: solid 1px var(--primary) !important;
+    &:hover {
+      background: var(--primary-5) !important;
+      border-color: var(--primary) !important;
+      color: var(--primary) !important;
+    }
+    &:focus, &:active {
+      background: var(--primary-10) !important;
+      border-color: var(--primary) !important;
+      color: var(--primary-70) !important;
+    }
+  }
 }
 .p-button.p-button-text {
-  background-color: transparent !important;
-  color: var(--primary) !important;
-}
-
-.p-button.p-button-text:focus {
-  color: var(--primary) !important;
-}
-.p-dialog .p-dialog-footer {
-  padding: 1rem 1.5rem 2rem 1.5rem !important;
+  --btn-bg: white;
+  --btn-bg-hover: var(--primary-5);
+  --btn-bg-focus: var(--primary-10);
+  --btn-color: var(--primary-85);
+  --btn-color-hover: var(--primary);
+  --btn-color-focus: var(--primary);
+  --btn-border: var(--primary-30);
+  --btn-border-hover: var(--primary-30);
+  --btn-border-focus: var(--primary-30);
+  --btn-bg: var(--btn-bg);
+  --btn-bg-hover: var(--btn-bg-hover);
+  --btn-bg-focus: var(--btn-bg-focus);
+  --btn-color: var(--btn-color);
+  --btn-color-hover: var(--btn-color-hover);
+  --btn-color-focus: var(--btn-color-focus);
+  --btn-border: var(--btn-border);
+  --btn-border-hover: var(--btn-border-hover);
+  --btn-border-focus: var(--btn-border-focus);
 }
 .p-fileupload .p-fileupload-file {
   gap: 1rem !important;

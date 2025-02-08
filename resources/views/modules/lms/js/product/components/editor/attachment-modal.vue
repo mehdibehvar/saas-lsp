@@ -1,6 +1,8 @@
 <script setup>
 import { ref } from 'vue';
 import LmsProductItemUploader from '../../../../../../components/vue/uploader/LmsProductItemUploader.vue';
+import { onMounted } from 'vue';
+import { onUnmounted } from 'vue';
 
 const props = defineProps({
   field: Object,
@@ -12,6 +14,19 @@ const fieldId = ref(props.field.id);
 const handleCloseModal = () => {
   emit('update:show', false);
 };
+const handleKeyDown = (event) => {
+  if (event.key === 'Escape') {    
+    handleCloseModal();
+  }
+};
+
+onMounted(() => {
+  window.addEventListener('keydown', handleKeyDown);
+});
+
+onUnmounted(() => {
+  window.removeEventListener('keydown', handleKeyDown);
+});
 </script>
 
 <template>

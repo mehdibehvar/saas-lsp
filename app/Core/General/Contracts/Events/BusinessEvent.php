@@ -18,4 +18,6 @@ interface BusinessEvent
     public static function customVariables(): array;
 
     public static function actorVariables(): array;
+
+    public static function globalVariables(): array;
 }

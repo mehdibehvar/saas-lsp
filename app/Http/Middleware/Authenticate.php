@@ -37,7 +37,7 @@ class Authenticate extends Middleware
 
         if ($routePrefix && str_contains($routePrefix, 'api')) {
             abort(response()->json([
-                'message' => 'You are not logged in.',
+                'message' => trans('auth.not_logged_in'),
                 'status'  => 403,
             ], 403));
         }

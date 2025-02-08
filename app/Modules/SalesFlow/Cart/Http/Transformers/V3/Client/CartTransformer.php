@@ -1,57 +1,51 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\SalesFlow\Cart\Http\Transformers\V3\Client;
 
+use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
+use App\Modules\SalesFlow\Cart\Entities\Cart;
+use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
+use App\Modules\SalesFlow\Payment\Http\Transformers\V3\Client\PaymentTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
-use App\Modules\SalesFlow\Cart\Entities\Cart;
-use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
-use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Client\CouponTransformer;
-use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Client\CartItemTransformer;
-use App\Modules\SalesFlow\Payment\Http\Transformers\V3\Client\PaymentTransformer;
 
 class CartTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
-		'user',
-		'coupon',
-		'items',
-		'shopProductItems',
-		'lmsProductItems',
-		'hlmsCourseItems',
-		'payments',
-	];
+        'user',
+        'coupon',
+        'items',
+        'shopProductItems',
+        'lmsProductItems',
+        'hlmsCourseItems',
+        'payments',
+    ];
 
-    /** You can un-comment fields that want never present:
-     protected array $hiddenFieldsInTransformMany = [
-		'id',
-		'user_id',
-		'items_count',
-		'status',
-		'source_device',
-		'ip',
-	];*/
+    protected array $defaultIncludes = [
+        'payments',
+    ];
 
-    /** You can un-comment fields that want never present:
-    protected array $hiddenFieldsInTransformOne = [
-		'id',
-		'user_id',
-		'items_count',
-		'status',
-		'source_device',
-		'ip',
-	];*/
-
-    /** You can un-comment fields that want never present:
-    protected array $blackListFields = [
-		'id',
-		'user_id',
-		'items_count',
-		'status',
-		'source_device',
-		'ip',
-	];*/
+    protected array $additionalFields = [
+        'installment_paid_count',
+        'installment_unpaid_count',
+        'paid_progress_percent',
+    ];
 
     public function includeUser(Cart $cart): Item
     {
@@ -97,9 +91,26 @@ class CartTransformer extends BaseTransformer
 
     public function includePayments(Cart $cart): Collection
     {
-        $payments = $cart->payments;
+        $payments = $cart->payments->sortBy('due_date');
 
         return $this->collection($payments, new PaymentTransformer($this->request), 'payments');
     }
 
+    public function addInstallmentPaidCount(Cart $cart): int
+    {
+        return $cart->payments->where('status', '=', PaymentStatus::PAID)->count();
+    }
+
+    public function addInstallmentUnpaidCount(Cart $cart): int
+    {
+        return $cart->payments->where('status', '=', PaymentStatus::UNPAID)->count();
+    }
+
+    public function addPaidProgressPercent(Cart $cart): float
+    {
+        $total     = $cart->payments->count();
+        $paidCount = $this->addInstallmentPaidCount($cart);
+
+        return floor(($paidCount / $total) * 100);
+    }
 }

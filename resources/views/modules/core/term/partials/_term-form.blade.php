@@ -1,7 +1,8 @@
 <form class="content row" enctype="multipart/form-data" method="post"
       data-after-success="refresh" data-jsc="ajax-form"
-      action="{{ $term ? safe_route('core.term.update', $term->id) : safe_route('core.term.create') }}">
+      action="{{ $term ? safe_route('core.term.api.admin.v3.term.update', $term->id) : safe_route('core.term.api.admin.v3.term.store') }}">
     @csrf
+    @method($term ? 'put' : 'post')
     <input type="hidden" name="type" value="{{ request()->get('type') }}">
     <input type="hidden" name="module" value="{{ request()->get('module') ?? 'general' }}">
     <input type="hidden" name="id" value="{{ $term?->id }}">
@@ -23,11 +24,12 @@
             <label class="ltr">slug</label>
         </div>
     </div>
+    @if(($term->type ?? request()->get('type')) != 'tag')
     <div class="col-lg-8 col-12">
         <div class="input-group">
             <label>والد</label>
             <select name="parent_id" class="related_to select2-standard"
-                    data-ajax_url="{{ safe_route('core.term.getForSelect', ['type' => $term->type ?? request()->get('type'), 'module' => request()->get('module') ?? 'cms']) }}"
+                    data-ajax_url="{{ safe_route('core.term.getForSelect', ['type' => $term->type ?? request()->get('type'), 'module' => request()->get('module') ?? 'cms', 'term_id' => $term->id ?? '' ]) }}"
                     data-placeholder="انتخاب والد">
                 @if(isset($parent))
                     <option value="{{ $parent['id'] }}"
@@ -36,6 +38,7 @@
             </select>
         </div>
     </div>
+    @endif
     @php
         $unique_id = create_unique_id();
     @endphp

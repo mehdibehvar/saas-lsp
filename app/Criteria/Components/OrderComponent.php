@@ -34,7 +34,8 @@ class OrderComponent implements CriteriaComponentInterface
         if (empty($this->orderBy)) {
             return $model;
         }
-        $orderBySplit = explode(';', $this->orderBy);
+        $orderBySplit = array_filter(explode(';', $this->orderBy));
+
         if (\count($orderBySplit) <= 1) {
             return $this->parserFieldsOrderBy($model, $orderBySplit[0], $this->sortedBy, 1);
         }

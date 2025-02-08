@@ -274,6 +274,18 @@
   margin-left: 91.66666667%;
 }
 
+.g-half,
+.gx-half {
+  --bs-gutter-x: calc(var(--base-gutter) / 2);
+  gap: 0;
+}
+
+.g-half,
+.gy-half {
+  --bs-gutter-y: calc(var(--base-gutter) / 2);
+  gap: 0;
+}
+
 .g-0,
 .gx-0 {
   --bs-gutter-x: 0;

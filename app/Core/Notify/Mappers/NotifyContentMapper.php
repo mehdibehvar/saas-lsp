@@ -19,6 +19,7 @@ namespace App\Core\Notify\Mappers;
 
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\General\Services\BusinessEvent\MessageVariableInjector;
+use App\Core\Notify\DTOs\EventNotifyConfigDTO;
 use App\Core\Notify\DTOs\NotifyContent;
 use App\Core\Notify\Entities\EventNotifyConfig;
 use App\Core\Notify\Entities\Notification;
@@ -26,10 +27,8 @@ use Illuminate\Http\Request;
 
 class NotifyContentMapper
 {
-    public static function fromRequest(array|Request $request): NotifyContent
+    public static function fromRequest(Request $request): NotifyContent
     {
-        $request = $request instanceof Request ? $request : new Request($request);
-
         return (new NotifyContent($request->get('channels'), $request->get('title')))
             ->setSubject($request->get('payload')['mail_title'] ?? null)
             ->setMailTheme($request->get('payload')['mail_theme'] ?? null)
@@ -37,6 +36,18 @@ class NotifyContentMapper
             ->setSmsContent($request->get('content_sms'))
             ->setAppContent($request->get('content_app'))
             ->setTelegramContent($request->get('content_telegram'))
+        ;
+    }
+
+    public static function fromEventNotifyConfigDTO(EventNotifyConfigDTO $configData): NotifyContent
+    {
+        return (new NotifyContent($configData->channels, $configData->title))
+            ->setSubject($configData->payload['mail_title'] ?? null)
+            ->setMailTheme($configData->payload['mail_theme'] ?? null)
+            ->setMailContent($configData->contentMail)
+            ->setSmsContent($configData->contentSms)
+            ->setAppContent($configData->contentApp)
+            ->setTelegramContent($configData->contentTelegram)
         ;
     }
 
@@ -53,7 +64,7 @@ class NotifyContentMapper
             ->setTelegramContent(
                 MessageVariableInjector::injectVariables($event, $eventNotifyConfig->telegram_content)
             )
-            ;
+        ;
     }
 
     public static function fromNotification(
@@ -68,7 +79,6 @@ class NotifyContentMapper
             ->setAppContent(MessageVariableInjector::injectVariables($event, $notification->app_content))
             ->setTelegramContent(
                 MessageVariableInjector::injectVariables($event, $notification->telegram_content)
-            )
-        ;
+            );
     }
 }

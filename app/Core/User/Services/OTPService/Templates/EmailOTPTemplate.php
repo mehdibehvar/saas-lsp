@@ -25,7 +25,7 @@ class EmailOTPTemplate extends EmailTemplateAbstract
 {
     protected const TEMPLATE_NAME = 'OTPTemplate';
 
-    protected null|string $templateIdentifier = null;
+    protected ?string $templateIdentifier = null;
 
     protected string $mailSubject = 'کد یکبار مصرف';
 
@@ -34,6 +34,8 @@ class EmailOTPTemplate extends EmailTemplateAbstract
     public function __construct(
         protected string $token
     ) {
+        $this->setMainTitle('کد ورود و تایید شما');
+        $this->setAction($this->token, '#', '000');
     }
 
     public function getVars(): array
@@ -50,9 +52,6 @@ class EmailOTPTemplate extends EmailTemplateAbstract
 
     public function getTemplate(): string
     {
-        return sprintf(
-            '%s: <span style="font-weight: bold;font-size:18px;font-family:Roboto !important">{{token}}</span>',
-            'کدیکبار مصرف'
-        );
+        return 'لطفا کد زیر رو در صفحه تاییدیه ایمیل وارد کنید';
     }
 }

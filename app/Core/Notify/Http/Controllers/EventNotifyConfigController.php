@@ -27,16 +27,18 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Notify\Entities\EventNotifyConfig;
 use App\Core\Notify\Enums\EmailTheme;
 use App\Core\Notify\Enums\NotificationChannel;
+use App\Core\Notify\Exceptions\ConfigBulkStoreException;
 use App\Core\Notify\Http\Filters\EventNotifyConfigFilter;
 use App\Core\Notify\Http\Requests\BulkEventNotifyConfigRequest;
 use App\Core\Notify\Http\Requests\CreateEventNotifyConfigRequest;
 use App\Core\Notify\Http\Requests\UpdateEventNotifyConfigRequest;
 use App\Core\Notify\Http\Transformers\EventNotifyConfigTransformer;
 use App\Core\Notify\Mappers\EventNotifyConfigMapper;
-use App\Core\Notify\Mappers\NotifyContentMapper;
+use App\Core\Notify\Services\EventNotifyConfig\EventNotifyConfigBulkStoreService;
 use App\Core\Notify\Services\EventNotifyConfig\EventNotifyConfigService;
 use App\Core\Platform\Event\Entities\Event;
 use App\Core\Platform\Event\Http\Transformers\EventTransformer;
+use App\Core\Platform\Event\Repositories\EventRepository;
 use App\Transformers\EnumTransformer;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -79,7 +81,7 @@ class EventNotifyConfigController extends Controller
         if (!EventFetcher::isValid($event)) {
             return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
         }
-        $targetUsers          =  TargetUsers::getEventTargetUsers($event);
+        $targetUsers          = TargetUsers::getEventTargetUsers($event);
         $conditions           = ActionConditions::getEventConditions($event);
         $customVariableKeys   = EventVariableExtractor::extractKeys($event);
         $notificationChannels = (new EnumTransformer($request))
@@ -108,7 +110,7 @@ class EventNotifyConfigController extends Controller
 
     public function create(
         CreateEventNotifyConfigRequest $request,
-        EventNotifyConfigService       $eventNotifyConfigService,
+        EventNotifyConfigService $configService,
     ) {
         /** @var Event $event */
         $event = Event::query()->find($request->get('event'));
@@ -117,13 +119,12 @@ class EventNotifyConfigController extends Controller
         }
 
         try {
-            $content = NotifyContentMapper::fromRequest($request);
-            $eventNotifyConfigData = EventNotifyConfigMapper::requestMap(
+            $configData = EventNotifyConfigMapper::requestMap(
                 request: $request,
                 creator: Auth::user(),
                 event: $event
             );
-            $eventNotifyConfigService->create($eventNotifyConfigData, $content);
+            $configService->create($configData);
         } catch (\Throwable $exception) {
             Log::error($exception->getMessage(), compact('exception'));
 
@@ -134,9 +135,9 @@ class EventNotifyConfigController extends Controller
     }
 
     public function update(
-        EventNotifyConfig              $eventNotifyConfig,
+        EventNotifyConfig $eventNotifyConfig,
         UpdateEventNotifyConfigRequest $request,
-        EventNotifyConfigService       $eventNotifyConfigService,
+        EventNotifyConfigService $configService,
     ) {
         /** @var Event $event */
         $event = Event::query()->find($request->get('event'));
@@ -145,17 +146,12 @@ class EventNotifyConfigController extends Controller
         }
 
         try {
-            $content = NotifyContentMapper::fromRequest($request);
-            $eventNotifyConfigData = EventNotifyConfigMapper::requestMap(
+            $configData = EventNotifyConfigMapper::requestMap(
                 request: $request,
                 creator: Auth::user(),
                 event: $event
             );
-            $eventNotifyConfigService->update(
-                $eventNotifyConfig,
-                $eventNotifyConfigData,
-                $content
-            );
+            $configService->update($eventNotifyConfig, $configData);
         } catch (\Throwable $exception) {
             Log::error($exception->getMessage(), compact('exception'));
 
@@ -189,42 +185,29 @@ class EventNotifyConfigController extends Controller
         return JsonResponse::success('', compact('html'));
     }
 
-    public function bulkStore(
-        BulkEventNotifyConfigRequest $request,
-        EventNotifyConfigService       $eventNotifyConfigService,
-    ) {
-        $allData = $request->get('notifications');
-        foreach ($allData as $eventNotifyName => $data) {
-            /** @var Event $event */
-            $event = Event::query()->find($data['event']);
-            if (!EventFetcher::isValid($event)) {
-                continue;
-            }
+    public function bulkStore(BulkEventNotifyConfigRequest $request)
+    {
+        $notifications = $request->get('notifications');
+        if (empty($notifications)) {
+            return JsonResponse::unprocessableEntity('وارد کردن مشخصات اطلاعیه الزامی می باشد');
+        }
 
-            $eventNotifyConfig = EventNotifyConfig::query()
-                ->where('name', $eventNotifyName)
-                ->first()
+        try {
+            $events = resolve(EventRepository::class)
+                ->findByIds(
+                    collect($notifications)
+                        ->pluck('event')
+                        ->filter()
+                        ->unique()
+                        ->toArray()
+                )
             ;
-
-            $content = NotifyContentMapper::fromRequest($data);
-            $eventNotifyConfigData = EventNotifyConfigMapper::requestMap(
-                request: $data,
-                creator: Auth::user(),
-                event: $event,
-                name: $eventNotifyName
-            );
-
-            if (!$eventNotifyConfig) {
-                $eventNotifyConfigService->create($eventNotifyConfigData, $content);
-
-                continue;
-            }
-
-            $eventNotifyConfigService->update(
-                $eventNotifyConfig,
-                $eventNotifyConfigData,
-                $content
-            );
+            $dataCollection = EventNotifyConfigMapper::requestMapToCollection($request, $events);
+            resolve(EventNotifyConfigBulkStoreService::class)
+                ->execute($dataCollection)
+            ;
+        } catch (ConfigBulkStoreException $exception) {
+            return JsonResponse::error($exception->getMessage());
         }
 
         return JsonResponse::success('اطلاعیه ها با موفقیت ذخیره شدند.');

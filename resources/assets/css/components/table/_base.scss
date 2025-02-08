@@ -1,6 +1,6 @@
 table {
   width: 100%;
-
+  --table-tr-px:24px;
   caption {
     caption-side: top;
     text-align: right;
@@ -17,11 +17,11 @@ table {
 
   tr {
     > :first-child {
-      padding-right: 24px;
+      padding-right: var(--table-tr-px);
     }
 
     > :last-child {
-      padding-left: 24px;
+      padding-left: var(--table-tr-px);
     }
   }
 
@@ -96,8 +96,8 @@ table {
     tbody {
       td,
       th {
-        padding-top: 8px;
-        padding-bottom: 8px;
+        padding-top: 10px;
+        padding-bottom: 10px;
       }
     }
     &.lg {
@@ -253,5 +253,46 @@ table,
     margin-right: -24px;
     margin-left: -24px;
     width: calc(100% + 48px);
+  }
+}
+.invoice-table{
+  // &-parent{
+  //   display: flex;
+  //   flex-direction: column;
+  // }
+  // thead{
+  //   background: var(--primary-10);
+  //   :first-child{
+  //     border-radius: 0 var(--base-radius) var(--base-radius) 0;
+  //   }
+  //   :last-child{
+  //     border-radius: var(--base-radius) 0 0 var(--base-radius);
+  //   }
+  // }
+  .actions{
+    display: none;
+    position: absolute;
+    left: 0;
+  }
+}
+.absolute-over-tr{
+  position: absolute;
+  left: 0;
+  display: flex;
+  align-items: center;
+  background: white;
+  height: 100%;
+  padding-right: 20px;
+  padding-left: var(--table-tr-px);
+  transition: all ease-in-out .15s;
+  gap: 4px;
+  &:before{
+    background: linear-gradient(90deg, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 100%);
+    height: 100%;
+    width: 40px;
+    right: -40px;
+    position: absolute;
+    z-index: 0;
+    content: "";
   }
 }

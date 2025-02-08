@@ -3,10 +3,10 @@
 namespace App\Modules\SalesFlow\Cart\Http\Controllers\API\V3\Client;
 
 use App\Http\Controllers\BaseClientAPIController;
-use App\Modules\SalesFlow\Cart\Repositories\CartItemRepository;
-use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Client\CartItemTransformer;
 use App\Modules\SalesFlow\Cart\Http\Requests\V3\Client\CartItemStoreRequest;
 use App\Modules\SalesFlow\Cart\Http\Requests\V3\Client\CartItemUpdateRequest;
+use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Client\CartItemTransformer;
+use App\Modules\SalesFlow\Cart\Repositories\CartItemRepository;
 use Illuminate\Http\JsonResponse;
 
 class CartItemController extends BaseClientAPIController

@@ -19,8 +19,10 @@ namespace App\Modules\SalesFlow\Cart\Repositories;
 
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Enums\CartType;
+use App\Modules\SalesFlow\Receivable\Criteria\InvoiceDelayedCriteria;
+use App\Modules\SalesFlow\Receivable\Criteria\InvoiceTodayCriteria;
+use App\Modules\SalesFlow\Receivable\Criteria\InvoiceWaitingCriteria;
 use App\Repositories\BaseRepository;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 class CartRepository extends BaseRepository
@@ -40,7 +42,14 @@ class CartRepository extends BaseRepository
         'user.real_name' => 'like',
         'user.display_name' => 'like',
         'payments.due_date' => '=',
+        'payments.status' => 'in',
         'created_at' => '=',
+    ];
+
+    protected array $customFilters = [
+        'delayed' => InvoiceDelayedCriteria::class,
+        'waiting' => InvoiceWaitingCriteria::class,
+        'today' => InvoiceTodayCriteria::class,
     ];
 
     public function model()
