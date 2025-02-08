@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Term\Http\Requests\V3\Admin;
 
+use App\Core\Term\Entities\Term;
 use App\Core\Term\Enums\TermModule;
 use App\Core\Term\Enums\TermType;
 use App\Http\Requests\BaseRequest;
@@ -41,32 +42,36 @@ class TermUpdateRequest extends BaseRequest
      */
     public function rules(): array
     {
+        $term  = $this->getTerm();
+        $table = (new Term())->getTable();
+
         return [
             'type' => [
-                'required',
+                'sometimes',
                 Rule::in(array_column(TermType::cases(), 'value')),
             ],
-            'name_en' => 'string|min:2',
-            'name_fa' => 'string|min:2',
+            'name_en' => 'sometimes|string|min:3',
+            'name_fa' => 'sometimes|string|min:3',
             'module'  => [
-                'required',
+                'sometimes',
                 Rule::in(array_column(TermModule::cases(), 'value')),
             ],
             'content'     => 'nullable',
-            'is_featured' => 'boolean',
+            'is_featured' => 'sometimes|boolean',
             'parent_id'   => [
                 'nullable',
-                Rule::exists('core_terms', 'id')->where(function ($query) {
-                    return $query->where('type', $this->input('type'))
+                Rule::exists($table, 'id')->where(function ($query) use ($term) {
+                    return $query->where('type', $this->input('type', $term->type))
                         ->where('id', '!=', $this->route('id')) // Prevent self-reference
+                        ->whereNull('deleted_at')
                     ;
                 }),
             ],
             'slug' => [
-                'required',
-                Rule::unique('core_terms', 'slug')->where(function ($query) {
-                    return $query->where('type', $this->input('type'))
-                        ->where('module', $this->input('module'))
+                'sometimes',
+                Rule::unique($table, 'slug')->where(function ($query) use ($term) {
+                    return $query->where('type', $this->input('type', $term->type))
+                        ->where('module', $this->input('module', $term->module))
                         ->where('id', '!=', $this->route('id'))
                         ->whereNull('deleted_at')
                     ;
@@ -85,19 +90,24 @@ class TermUpdateRequest extends BaseRequest
     public function messages(): array
     {
         return [
-            'type.required' => 'نوع ترم الزامی است',
-            'type.in'       => 'نوع ترم انتخاب شده معتبر نیست',
-            'name_en.string' => 'نام انگلیسی باید یک متن باشد',
-            'name_en.min'      => 'نام انگلیسی باید حداقل ۲ کاراکتر باشد',
-            'name_fa.string' => 'عنوان فارسی باید یک متن باشد',
-            'name_fa.min'      => 'نام فارسی باید حداقل ۲ کاراکتر باشد',
-            'module.required' => 'ماژول الزامی است',
-            'module.in'       => 'ماژول انتخاب شده معتبر نیست',
-            'parent_id.exists' => 'ترم والد انتخاب شده معتبر نیست',
-            'slug.required' => 'نامک الزامی است',
-            'slug.unique'   => 'این نامک قبلاً برای ترم دیگری در همین نوع و ماژول استفاده شده است',
+            'type.in'             => 'نوع ترم انتخاب شده معتبر نیست',
+            'name_en.string'      => 'نام انگلیسی باید یک متن باشد',
+            'name_en.min'         => 'نام انگلیسی باید حداقل ۳ کاراکتر باشد',
+            'name_fa.string'      => 'عنوان فارسی باید یک متن باشد',
+            'name_fa.min'         => 'نام فارسی باید حداقل ۳ کاراکتر باشد',
+            'module.in'           => 'ماژول انتخاب شده معتبر نیست',
+            'parent_id.exists'    => 'ترم والد انتخاب شده معتبر نیست',
+            'slug.unique'         => 'این نامک قبلاً برای ترم دیگری در همین نوع و ماژول استفاده شده است',
             'is_featured.boolean' => 'مقدار ویژه بودن باید درست یا نادرست باشد',
         ];
+    }
+
+    /**
+     * Get the term being updated.
+     */
+    protected function getTerm(): Term
+    {
+        return Term::findOrFail($this->route('id'));
     }
 
     /**
@@ -107,8 +117,10 @@ class TermUpdateRequest extends BaseRequest
      */
     protected function prepareForValidation(): void
     {
-        $this->merge([
-            'is_featured' => filter_var($this->input('is_featured', false), FILTER_VALIDATE_BOOLEAN),
-        ]);
+        if ($this->has('is_featured')) {
+            $this->merge([
+                'is_featured' => filter_var($this->input('is_featured'), FILTER_VALIDATE_BOOLEAN),
+            ]);
+        }
     }
 }

@@ -50,5 +50,6 @@ class TermServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        $this->loadTranslationsFrom(core_path('Term/Resources/lang/'), 'term');
     }
 }
