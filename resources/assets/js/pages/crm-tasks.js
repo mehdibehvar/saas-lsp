@@ -329,10 +329,13 @@ const taskAfterFailedAction = (data) => {
 
 const manualTaskAfterFailedAction = (data) => {
   const response = data.response;
-  data.tag
-    .find('#response-message .alert')
-    .removeClass('d-none')
-    .html(response.message.text ?? response.message);
+
+  let message = response.message.text ?? response.message;
+  if (response.errors.length > 0) {
+    message = response.errors[0].message;
+  }
+
+  data.tag.find('#response-message .alert').removeClass('d-none').html(message);
 };
 
 window.reloadCurrentTask = reloadCurrentTask;
