@@ -99,7 +99,6 @@ class Kernel extends HttpKernel
             TrackLastActiveAt::class,
             AccessControl::class,
             AntiXssMiddleware::class,
-            AdminAccessMiddleware::class,
         ],
     ];
 
