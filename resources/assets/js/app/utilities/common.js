@@ -92,3 +92,15 @@ export const createClientUrl = (constPart, varPart) => {
   const clientUrl = import.meta.env.CLIENT_URL || '';
   return createUrl(clientUrl, constPart, varPart);
 };
+
+export const cleanErrorFields = (form) => {
+  form.find('.error-field').each(function () {
+    const errorField = $(this);
+    errorField.remove();
+  });
+  const alertBox=  form.find('.errors-alert-box .alert');
+  alertBox.length > 0 && alertBox.find('.error-msg').each(function () {
+    const msg = $(this);
+    msg.remove();
+  });
+};

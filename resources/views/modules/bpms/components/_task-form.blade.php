@@ -11,8 +11,8 @@
     @if(isset($task))
         <input type="hidden" name="owner" value="{{ $task->owner_id }}">
     @endif
-    <div id="response-message">
-        <div class="alert bg-danger d-none" style="line-height:34px"></div>
+    <div id="response-message" class="errors-alert-box">
+        <div class="alert bg-danger d-none flex-column align-items-start gap-1" style="line-height:34px"></div>
     </div>
 
     <div class="col-xxl-4 col-md-6">

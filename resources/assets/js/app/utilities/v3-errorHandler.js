@@ -1,3 +1,4 @@
+import { sanitizeString } from './common';
 import { messages } from './static-messages';
 
 export const toastErrorMessages = (response) => {  
@@ -12,6 +13,17 @@ export const toastErrorMessages = (response) => {
     );
   }
 };
+const showErrorsInAlertBox = (error,index,form) => {  
+  const alertBox=  form.find('.errors-alert-box .alert');///a div with alert class in div with errors-alert-box class
+  alertBox.removeClass('d-none');
+if (error && alertBox.length > 0) {
+    const errorMessageElement = `<span class="error-msg">${sanitizeString(error.message)}</span>`;
+    alertBox.append(errorMessageElement);
+}else{
+toast(error.message, 'danger', 5000, 'top-left', index * 70 + 110);///if there is no alert box, show error message in toast
+}
+};
+
 export const v3handleError = (form, response) => {
   if (response.errors) {
     if (response.message) {
@@ -27,7 +39,7 @@ export const v3handleError = (form, response) => {
       if (fieldError.length > 0) {
         $(errorMessageElement).insertAfter($(fieldError).parent());
       } else {
-        toast(err.message, 'danger', 5000, 'top-left', index * 70 + 40);
+        showErrorsInAlertBox(err,index,form);///if there is no field error, show error message in alert box
       }
     });
   } else {
