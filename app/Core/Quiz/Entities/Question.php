@@ -19,7 +19,10 @@ namespace App\Core\Quiz\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\General\Utilities\DateTime;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MimeTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Services\MediaLibrary\MediaCustomRule;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Quiz\Database\Factories\QuestionFactory;
 use App\Core\Quiz\Enums\DifficultyLevel;
@@ -222,6 +225,14 @@ class Question extends BaseModel implements HasCoreMedia
     {
         return Attribute::make(
             set: static fn ($value) => html_anti_xss($value),
+        );
+    }
+
+    public function getMediaCustomRule(?MediaCollectionEnum $collectionEnum): ?MediaCustomRule
+    {
+        return new MediaCustomRule(
+            (int) $this->payload['max_file_size'],
+            MimeTypeEnum::getMimeTypeByExtension($this->payload['allowed_file_formats'])
         );
     }
 

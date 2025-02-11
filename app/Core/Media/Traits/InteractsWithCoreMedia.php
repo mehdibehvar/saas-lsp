@@ -20,6 +20,7 @@ namespace App\Core\Media\Traits;
 use App\Core\Media\DTOs\FileSecurityDTO;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaConversionEnum;
+use App\Core\Media\Services\MediaLibrary\MediaCustomRule;
 use App\Core\Media\Services\Security\FileSecurity;
 use App\Core\Media\Utilities\MediaFile;
 use App\Core\Media\Utilities\MediaTimeLogger;
@@ -29,6 +30,7 @@ use Illuminate\Support\Str;
 use Spatie\MediaLibrary\Conversions\Conversion;
 use Spatie\MediaLibrary\Downloaders\DefaultDownloader;
 use Spatie\MediaLibrary\InteractsWithMedia as InteractsWithMediaLibrary;
+use Spatie\MediaLibrary\MediaCollections\Exceptions\FileCannotBeAdded;
 use Spatie\MediaLibrary\MediaCollections\Exceptions\InvalidUrl;
 use Spatie\MediaLibrary\MediaCollections\FileAdder;
 use Spatie\MediaLibrary\MediaCollections\FileAdderFactory;
@@ -39,66 +41,78 @@ use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 trait InteractsWithCoreMedia
 {
-    private $mediaTmpFile;
-
     use InteractsWithMediaLibrary {
         addMedia as protected addMediaLibrary;
     }
 
+    private $mediaTmpFile;
 
     public function registerMediaCollections(): void
     {
         $this
             ->addMediaCollection(MediaCollectionEnum::BANNER->value)
-            ->singleFile();
+            ->singleFile()
+        ;
 
         $this
             ->addMediaCollection(MediaCollectionEnum::LOGO->value)
-            ->singleFile();
+            ->singleFile()
+        ;
 
         $this
             ->addMediaCollection(MediaCollectionEnum::IMAGE->value)
-            ->singleFile();
+            ->singleFile()
+        ;
 
         $this
             ->addMediaCollection(MediaCollectionEnum::DESKTOP_IMAGE->value)
-            ->singleFile();
+            ->singleFile()
+        ;
 
         $this
             ->addMediaCollection(MediaCollectionEnum::MOBILE_IMAGE->value)
-            ->singleFile();
+            ->singleFile()
+        ;
 
         $this
             ->addMediaCollection(MediaCollectionEnum::DOCUMENT->value)
-            ->singleFile();
+            ->singleFile()
+        ;
 
         $this
             ->addMediaCollection(MediaCollectionEnum::ATTACHMENT->value)
-            ->singleFile();
+            ->singleFile()
+        ;
 
         $this
             ->addMediaCollection(MediaCollectionEnum::AVATAR->value)
-            ->singleFile();
+            ->singleFile()
+        ;
 
         $this
             ->addMediaCollection(MediaCollectionEnum::ICON->value)
-            ->singleFile();
+            ->singleFile()
+        ;
 
         $this
             ->addMediaCollection(MediaCollectionEnum::ICON_MULTIPLE_COLOR->value)
-            ->singleFile();
+            ->singleFile()
+        ;
 
         $this
             ->addMediaCollection(MediaCollectionEnum::VIDEO->value)
-            ->singleFile();
+            ->singleFile()
+        ;
 
         $this
             ->addMediaCollection(MediaCollectionEnum::AUDIO->value)
-            ->singleFile();
+            ->singleFile()
+        ;
 
         $this
             ->addMediaCollection(MediaCollectionEnum::SUPPORT->value)
-            ->singleFile();
+            ->singleFile()
+        ;
     }
 
     public function registerMediaConversions(?Media $media = null): void
@@ -149,51 +163,111 @@ trait InteractsWithCoreMedia
             $mediaTimeLogger->finish('tmp-file');
         }
 
-        $media = $this->addMediaLibrary($file);
-        return $media;
+        return $this->addMediaLibrary($file);
     }
-
 
     /**
      * Add a remote file to the media library.
      *
-     *
-     *
-     * @throws \Spatie\MediaLibrary\MediaCollections\Exceptions\FileCannotBeAdded
+     * @throws FileCannotBeAdded
      */
     public function addMediaFromUrl(string $url, array|string ...$allowedMimeTypes): FileAdder
     {
-        if (! Str::startsWith($url, ['http://', 'https://'])) {
+        if (!Str::startsWith($url, ['http://', 'https://'])) {
             throw InvalidUrl::doesNotStartWithProtocol($url);
         }
 
-        $downloader = config('media-library.media_downloader', DefaultDownloader::class);
+        $downloader    = config('media-library.media_downloader', DefaultDownloader::class);
         $temporaryFile = (new $downloader())->getTempFile($url);
         $this->guardAgainstInvalidMimeType($temporaryFile, $allowedMimeTypes);
 
         $filename = basename(parse_url($url, PHP_URL_PATH));
         $filename = urldecode($filename);
 
-        if ($filename === '') {
+        if ('' === $filename) {
             $filename = 'file';
         }
 
-        if (! Str::contains($filename, '.')) {
+        if (!Str::contains($filename, '.')) {
             $mediaExtension = explode('/', mime_content_type($temporaryFile));
-            $filename = "{$filename}.{$mediaExtension[1]}";
+            $filename       = "{$filename}.{$mediaExtension[1]}";
         }
 
         /** @var FileAdder $fileAdder */
         $fileAdder = app(FileAdderFactory::class)
             ->create($this, $temporaryFile)
             ->usingName(pathinfo($filename, PATHINFO_FILENAME))
-            ->usingFileName($filename);
+            ->usingFileName($filename)
+        ;
 
         $metaData = MediaFile::getMetaData($temporaryFile);
         $fileAdder->withCustomProperties($metaData);
-        $this->mediaTmpFile = is_string($temporaryFile) ? new \Illuminate\Http\File($temporaryFile) : $temporaryFile;
+        $this->mediaTmpFile = \is_string($temporaryFile) ? new \Illuminate\Http\File($temporaryFile) : $temporaryFile;
 
         return $fileAdder;
+    }
+
+    public function getModuleName(): string
+    {
+        $morphClass = $this->getMorphClass();
+        $moduleName = EntitiesMap::query()
+            ->where('table_name', $morphClass)
+            ->value('module')
+        ;
+
+        if (null === $moduleName) {
+            return '';
+        }
+
+        $moduleName = Str::snake($moduleName);
+
+        return Str::lower($moduleName);
+    }
+
+    public function registerAllMediaConversions(?Media $media = null): void
+    {
+        $this->registerMediaCollections();
+
+        collect($this->mediaCollections)->each(function (MediaCollection $mediaCollection) use ($media): void {
+            $actualMediaConversions = $this->mediaConversions;
+
+            $this->mediaConversions = [];
+
+            ($mediaCollection->mediaConversionRegistrations)($media);
+
+            $preparedMediaConversions = collect($this->mediaConversions)
+                ->each(static fn (Conversion $conversion) => $conversion->performOnCollections($mediaCollection->name))
+                ->values()
+                ->toArray()
+            ;
+
+            $this->mediaConversions = [
+                ...(\is_array($actualMediaConversions) ? $actualMediaConversions : []),
+                ...(\is_array($preparedMediaConversions) ? $preparedMediaConversions : []),
+            ];
+        });
+
+        $this->registerMediaConversions($media);
+    }
+
+    public function getMediaTmpFile()
+    {
+        return $this->mediaTmpFile;
+    }
+
+    public function getOwnerId(): ?int
+    {
+        return null;
+    }
+
+    public function getMediaDefaultReplacements(): array
+    {
+        return [];
+    }
+
+    public function getMediaCustomRule(MediaCollectionEnum $collectionEnum): ?MediaCustomRule
+    {
+        return null;
     }
 
     private function getOriginalSizes(?Media $media = null): array
@@ -224,60 +298,5 @@ trait InteractsWithCoreMedia
         $smallWidth  = (int) (($smallHeight / $originalHeight) * $originalWidth);
 
         return [$smallHeight, $smallWidth];
-    }
-
-    public function getModuleName(): string
-    {
-        $morphClass = $this->getMorphClass();
-        $moduleName = EntitiesMap::query()
-            ->where('table_name', $morphClass)
-            ->value('module');
-
-        if (null === $moduleName) {
-            return '';
-        }
-
-        $moduleName = Str::snake($moduleName);
-        return Str::lower($moduleName);
-    }
-
-    public function registerAllMediaConversions(Media $media = null): void
-    {
-        $this->registerMediaCollections();
-
-        collect($this->mediaCollections)->each(function (MediaCollection $mediaCollection) use ($media) {
-            $actualMediaConversions = $this->mediaConversions;
-
-            $this->mediaConversions = [];
-
-            ($mediaCollection->mediaConversionRegistrations)($media);
-
-            $preparedMediaConversions = collect($this->mediaConversions)
-                ->each(fn (Conversion $conversion) => $conversion->performOnCollections($mediaCollection->name))
-                ->values()
-                ->toArray();
-
-            $this->mediaConversions = [
-                ...(is_array($actualMediaConversions) ? $actualMediaConversions : []),
-                ...(is_array($preparedMediaConversions) ? $preparedMediaConversions : []),
-            ];
-        });
-
-        $this->registerMediaConversions($media);
-    }
-
-    public function getMediaTmpFile()
-    {
-        return $this->mediaTmpFile;
-    }
-
-    public function getOwnerId(): ?int
-    {
-        return null;
-    }
-
-    public function getMediaDefaultReplacements(): array
-    {
-        return [];
     }
 }

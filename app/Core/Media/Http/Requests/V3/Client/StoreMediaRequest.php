@@ -26,12 +26,13 @@ class StoreMediaRequest extends BaseRequest
     public function rules()
     {
         return [
-            'file'            => 'required|file',
-            'collection_name' => 'string|in:' . implode(',', MediaCollectionEnum::getValues()),
-            'clear_media'     => 'boolean',
-            'title'           => 'string|max:191',
-            'status'          => 'string|in:' . implode(',', MediaStatusEnum::getValues()),
-            'upload_stream'   => 'bool'
+            'file'              => 'required|file',
+            'collection_name'   => 'string|in:' . implode(',', MediaCollectionEnum::getValues()),
+            'clear_media'       => 'boolean',
+            'title'             => 'string|max:191',
+            'status'            => 'string|in:' . implode(',', MediaStatusEnum::getValues()),
+            'upload_stream'     => 'bool',
+            'media_custom_rule' => 'sometimes|string',
         ];
     }
 }

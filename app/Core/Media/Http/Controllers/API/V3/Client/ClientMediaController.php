@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -25,7 +25,6 @@ use App\Core\Media\DTOs\LoadMediaCollectionDTO;
 use App\Core\Media\DTOs\StoreMediaDTO;
 use App\Core\Media\DTOs\StoreMediaForFileModelDTO;
 use App\Core\Media\DTOs\UpdateMediaDTO;
-use App\Core\Media\Entities\MediaLibrary;
 use App\Core\Media\Enums\MediaStatusEnum;
 use App\Core\Media\Http\Requests\V3\Client\ClearMediaRequest;
 use App\Core\Media\Http\Requests\V3\Client\IndexMediaRequest;
@@ -45,8 +44,7 @@ class ClientMediaController extends BaseClientAPIController
     public function __construct(
         private readonly MediaService $mediaService,
         private readonly MediaConfigService $mediaConfigService
-    )
-    {
+    ) {
         parent::__construct(resolve(MediaRepository::class), resolve(MediaTransformer::class));
     }
 
@@ -74,7 +72,8 @@ class ClientMediaController extends BaseClientAPIController
             title: $request->get('title'),
             status: $request->get('status') ? MediaStatusEnum::from($request->get('status')) : null,
             clearMedia: (bool) $request->get('clear_media', true),
-            uploadStream: (bool) $request->get('upload_stream')
+            uploadStream: (bool) $request->get('upload_stream'),
+            mediaCustomRule: $request->get('media_custom_rule')
         ));
 
         return $this->response->success($media->toArray());
@@ -88,6 +87,7 @@ class ClientMediaController extends BaseClientAPIController
             collectionName: $request->get('collection_name'),
             title: $request->get('title'),
             status: $request->get('status') ? MediaStatusEnum::from($request->get('status')) : null,
+            mediaCustomRule: $request->get('media_custom_rule')
         ));
 
         return $this->response->success($media->toArray());
