@@ -293,7 +293,7 @@
                                         <label>مدت زمان <span class="d-none d-sm-inline">پیشنهادی برای</span>
                                             یادگیری</label>
                                         <select name="estimated_time">
-                                            <option>انتخاب کنید</option>
+                                            <option value="">انتخاب کنید</option>
                                             @foreach ($productTransformer['estimatedTime'] as $key => $value)
                                                 <option value="{{ $key }}"
                                                         {{ $productTransformer['product']['estimated_time'] == $key ? 'selected' : '' }}>
