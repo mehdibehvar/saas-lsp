@@ -74,6 +74,7 @@ class CreateTaskRequest extends BaseRequest
             [
                 'entity_type.required' => 'انتخاب محصول الزامی می باشد.',
                 'entity_id.required'   => 'انتخاب محصول الزامی می باشد.',
+                'next_followup_date.after_or_equal'   => 'زمان پیگیری بعدی باید تاریخی برابر یا بعد از هم اکنون باشد.',
             ]
         );
     }
