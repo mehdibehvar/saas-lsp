@@ -82,6 +82,7 @@ class FreeEnrollmentController extends Controller
     /*deprecated*/
     public function enrollChapterFreely($userId, $chapterIds)
     {
+        deprecated_log();
         $enrolledChapterCount = 0;
         $user                 = User::find($userId);
         foreach ($chapterIds as $chapterId) {

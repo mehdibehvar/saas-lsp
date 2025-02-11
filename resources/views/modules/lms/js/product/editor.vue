@@ -1,57 +1,38 @@
 <template>
-  <ConfirmDialog :accept-label="'Custom Yes'" :reject-label="'Custom No'" />
+  <ConfirmDialog :accept-label="'Custom Yes'" :reject-label="'Custom No'"/>
   <v-loading
-    v-model:active="isLoading"
-    :can-cancel="false"
-    :is-full-page="true"
-    :background-color="'#fff'"
-    :color="'#1a77f3'"
+      v-model:active="isLoading"
+      :can-cancel="false"
+      :is-full-page="true"
+      :background-color="'#fff'"
+      :color="'#1a77f3'"
   />
   <section class="xl mx-auto mt-4">
     <div class="header row">
       <div class="col-xl-6 col-lg-12 d-inline-flex">
-        <div
-          class="list-separator sm overflow-x-scroll flex-grow-1 flex-nowrap"
-        >
-          <span>
-            <i class="si-align-left-r"></i>
-            {{ fields.stats.chapters_count }} سرفصل
-          </span>
-          <span>
-            <i class="si-play"></i>
-            {{ fields.stats.videos_count }} ویدیو
-          </span>
-          <span>
-            <i class="si-checkbox-square"></i>
-            {{ fields.stats.quiz_count }} آزمون
-          </span>
-          <span>
-            <i class="si-code-r"></i>
-            {{ fields.stats.katas_count }} کاتا
+        <div class="list-separator sm overflow-x-scroll flex-grow-1 flex-nowrap">
+          <span v-for="typeCount in typeCounts" :data-tooltip="typeCount.title">
+            <i :class="typeCount.icon"></i>
+            <small>{{ typeCount.count }} {{ typeCount.title }}</small>
           </span>
         </div>
       </div>
       <div class="col-xl-2 col-sm-4">
-        <a
-          :href="
-            fields.product_slug
-              ? route('course.start', { product: fields.product_slug })
-              : '#'
-          "
-          class="btn-primary sm w-100"
+        <a :href="openProductPage"
+           class="btn-primary sm w-100"
         >
           <i class="si-tv-r"></i>
           مشاهده دوره
         </a>
       </div>
       <div class="col-xl-2 col-sm-4 col-6">
-        <a @click="showModal('heading')" class="btn sm w-100">
+        <a @click="showModal(ElementAction.Store, ProductItemType.Heading)" class="btn sm w-100">
           <i class="si-list-unordered-3"></i>
           افزودن سرتیتر
         </a>
       </div>
       <div class="col-xl-2 col-sm-4 col-6">
-        <a @click="showModal('chapter')" class="btn sm w-100">
+        <a @click="showModal(ElementAction.Store, ProductItemType.Chapter)" class="btn sm w-100">
           <i class="si-playlist-plus"></i>
           افزودن سرفصل
         </a>
@@ -59,516 +40,339 @@
     </div>
     <div class="content">
       <draggable
-        :list="fields.items"
-        item-key="id"
-        filter=".ignore"
-        handle=".handle"
-        tag="div"
-        :component-data="{ as: 'transition-group' }"
-        group="wrapperItems"
-        @sort="sort($event, 'headings')"
+          v-model="chapters"
+          item-key="id"
+          filter=".ignore"
+          handle=".handle"
+          tag="div"
+          :component-data="{ as: 'transition-group' }"
+          group="chapters"
+          @start="startSort"
+          @end="sort"
       >
-        <template #item="{ element: wrapperItem, index: wrapperIndex }">
+        <template #item="{ element: chapter }">
           <div>
-            <template v-if="wrapperItem.type == fields.items_type['Heading']">
-              <div class="list-row cu-pointer">
-                <div class="content overflow-x-scroll">
-                  <i class="icon sm si-arrows-move-2-r handle"></i>
-                  <input
-                    @change="toggle(wrapperItem, fields.items)"
-                    :checked="wrapperItem.is_published"
+            <div class="list-row cu-pointer" :class="{ active: chapter.isOpen }">
+              <div @click="toggleChapterBox(chapter)" class="content overflow-x-scroll">
+                <i class="icon sm si-arrows-move-2-r handle"></i>
+                <input
+                    @click.stop="toggle($event, chapter)"
+                    :checked="chapter.is_published"
                     type="checkbox"
                     class="switch ms-2 ms-sm-4 me-sm-2"
-                  />
-                  <span class="title lg text-secondary-15">{{
-                    wrapperItem.title
-                  }}</span>
-                  <a
-                    @click="edit('heading', wrapperItem, wrapperIndex)"
-                    class="row-icon btn-circle sm si-edit-3 me-auto"
-                  ></a>
-                  <a
-                    @click="remove('wrapperItem', wrapperItem, wrapperIndex)"
-                    class="row-icon btn-circle sm si-trash-2"
-                  ></a>
-                </div>
+                />
+                <span class="title lg"
+                      :class="{ 'text-secondary-15': chapter.type.name === ProductItemType.Heading.name }">
+                  {{ chapter.title }}
+                </span>
+                <a @click.stop="showModal(ElementAction.Update, chapter.type, chapter)"
+                   class="row-icon btn-circle sm si-edit-3 me-auto"></a>
+                <a @click.stop="remove(chapter)" class="row-icon btn-circle sm si-trash-2"></a>
               </div>
-            </template>
-            <template v-else>
               <div
-                class="list-row cu-pointer"
-                :class="{ active: currentChapterIndex === wrapperItem.id }"
-              >
-                <div
-                  @click="openChapterBox(wrapperItem)"
-                  class="content overflow-x-scroll"
-                >
-                  <i class="icon sm si-arrows-move-2-r handle"></i>
-                  <input
-                    @change="toggle($event, wrapperItem, fields.items)"
-                    :checked="wrapperItem.is_published"
-                    type="checkbox"
-                    class="switch ms-2 ms-sm-4 me-sm-2"
-                  />
-                  <span class="title lg">{{ wrapperItem.title }}</span>
-                  <a
-                    @click="edit('chapter', wrapperItem, wrapperIndex)"
-                    class="row-icon btn-circle sm si-edit-3 me-auto"
-                  ></a>
-                  <a
-                    @click="remove('chapter', wrapperItem, wrapperIndex)"
-                    class="row-icon btn-circle sm si-trash-2"
-                  ></a>
-                </div>
-                <div
+                  v-if="chapter.type.name !== ProductItemType.Heading.name"
                   class="footer"
-                  :class="{ active: currentChapterIndex === wrapperItem.id }"
-                >
-                  <div class="card-inline padding-0">
-                    <table class="flex-align-item-center item-padding">
-                      <draggable
-                        @sort="sort($event, 'items', wrapperIndex)"
-                        :list="wrapperItem.items"
+                  :class="{ active: chapter.isOpen }"
+              >
+                <div class="card-inline padding-0">
+                  <table class="flex-align-item-center item-padding">
+                    <draggable
+                        v-model="chapter.items"
                         item-key="id"
                         filter=".ignore"
                         handle=".handle"
                         tag="tbody"
                         group="items"
-                      >
-                        <template #item="{ element: item, index: itemIndex }">
-                          <tr>
-                            <td class="hover-action position-relative">
-                              <div
-                                :class="[
-                                  'align-items-center gap-3 border-radius-base p-2 d-none d-md-flex',
-                                  item.is_published
-                                    ? 'bg-primary-7'
-                                    : 'bg-secondary-5',
-                                ]"
-                              >
-                                <i
-                                  class="handle icon sm si-arrows-move-2-r text-secondary-70 hoverable"
-                                ></i>
-                                <input
-                                  @change="toggle($event, item, fields.items)"
-                                  :checked="item.is_published"
+                        @start="startSort"
+                        @end="sort"
+                    >
+                      <template #item="{ element }">
+                        <tr>
+                          <td class="hover-action position-relative">
+                            <div class="align-items-center gap-3 border-radius-base p-2 d-none d-md-flex"
+                                 :class="[element.is_published ? 'bg-primary-7' : 'bg-secondary-5']">
+                              <i class="handle icon sm si-arrows-move-2-r text-secondary-70 hoverable"></i>
+                              <input
+                                  @change="toggle($event, element)"
+                                  :checked="element.is_published"
                                   type="checkbox"
                                   class="switch"
+                              />
+                              <template v-if="element.is_published">
+                                <i class="icon sm si-clock text-primary text-secondary-70 cu-not-allowed"
+                                   :data-tooltip="'منتشر شده در ' + element.published_at.jalali.human"></i>
+                              </template>
+                              <template v-else>
+                                <div class="d-flex">
+                                  <date-picker
+                                      v-model="element.scheduled_for"
+                                      format="YYYY-MM-DD HH:mm:00"
+                                      display-format="jYYYY-jMM-jDD HH:mm"
+                                      :custom-input="'.custom-input' + element.id"
+                                      @change="scheduledItem(element)"
+                                      type="datetime"
+                                  />
+                                  <i class="icon sm si-clock text-primary" :class="'custom-input' + element.id"></i>
+                                </div>
+                              </template>
+                            </div>
+                            <div class="d-flex flex-column gap-2 align-items-start">
+                              <div class="d-flex align-items-center gap-3 border-radius-base p-2 d-md-none"
+                                   :class="[element.is_published ? 'bg-primary-7' : 'bg-secondary-5']">
+                                <i class="handle icon sm si-arrows-move-2-r text-secondary-70 hoverable"></i>
+                                <input
+                                    @change="toggle($event, element)"
+                                    :checked="element.is_published"
+                                    type="checkbox"
+                                    class="switch"
                                 />
-                                <template v-if="item.is_published">
-                                  <i
-                                    class="icon sm si-clock text-primary text-secondary-70 cu-not-allowed"
-                                    :title="'منتشر شده در ' + item.published_at"
-                                  ></i>
+                                <template v-if="element.is_published">
+                                  <i class="icon sm si-clock text-primary text-secondary-70 cu-not-allowed"
+                                     :data-tooltip="'منتشر شده در ' + element.published_at.jalali.human"></i>
                                 </template>
                                 <template v-else>
                                   <div class="d-flex">
                                     <date-picker
-                                      v-model="item.scheduled_for"
-                                      format="YYYY-MM-DD HH:mm:00"
-                                      display-format="jYYYY-jMM-jDD HH:mm"
-                                      :custom-input="'.custom-input' + item.id"
-                                      @change="scheduledItem(item)"
-                                      type="datetime"
-                                    />
-                                    <i
-                                      class="icon sm si-clock text-primary"
-                                      :class="['custom-input' + item.id]"
-                                    ></i>
-                                  </div>
-                                </template>
-                              </div>
-
-                              <div class="d-flex flex-column gap-2 align-items-start">
-                                <div
-                                  :class="[
-                                    'd-flex align-items-center gap-3 border-radius-base p-2 d-md-none',
-                                    item.is_published
-                                      ? 'bg-primary-7'
-                                      : 'bg-secondary-5',
-                                  ]"
-                                >
-                                  <i
-                                    class="handle icon sm si-arrows-move-2-r text-secondary-70 hoverable"
-                                  ></i>
-                                  <input
-                                    @change="toggle($event, item, fields.items)"
-                                    :checked="item.is_published"
-                                    type="checkbox"
-                                    class="switch"
-                                  />
-                                  <template v-if="item.is_published">
-                                    <i
-                                      class="icon sm si-clock text-primary text-secondary-70 cu-not-allowed"
-                                      :title="
-                                        'منتشر شده در ' + item.published_at
-                                      "
-                                    ></i>
-                                  </template>
-                                  <template v-else>
-                                    <div class="d-flex">
-                                      <date-picker
-                                        v-model="item.scheduled_for"
+                                        v-model="element.scheduled_for"
                                         format="YYYY-MM-DD HH:mm:00"
                                         display-format="jYYYY-jMM-jDD HH:mm"
-                                        :custom-input="
-                                          '.custom-input' + item.id
-                                        "
-                                        @change="scheduledItem(item)"
+                                        :custom-input="'.custom-input' + element.id"
+                                        @change="scheduledItem(element)"
                                         type="datetime"
-                                      />
-                                      <i
-                                        class="icon sm si-clock text-primary"
-                                        :class="['custom-input' + item.id]"
-                                      ></i>
-                                    </div>
-                                  </template>
-                                </div>
-                                <div class="d-flex align-items-start align-items-md-center gap-2">
-                                  <i
-                                    class="icon sm si-play-circle me-md-3 position-relative--md top-pos-9"
-                                    v-if="item.type == 2"
-                                  ></i>
-                                  <i
-                                    class="icon sm si-mic me-md-3 position-relative--md top-pos-9"
-                                    v-else-if="item.type == 3"
-                                  ></i>
-                                  <i
-                                    class="icon sm si-note-text me-md-3 position-relative--md top-pos-9"
-                                    v-else-if="item.type == 4"
-                                  ></i>
-                                  <i
-                                    class="icon sm si-list-unordered-3 me-md-3 position-relative--md top-pos-9"
-                                    v-else-if="item.type == 5"
-                                  ></i>
-                                  <i
-                                    class="icon sm si-comment-2-question me-md-3 position-relative--md top-pos-9"
-                                    v-else-if="item.type == 7"
-                                  ></i>
-                                  <i
-                                    class="icon sm si-calendar-event me-md-3 position-relative--md top-pos-9"
-                                    v-else-if="item.type == 14"
-                                  ></i>
-                                  <span class="fw-600 ps-5">{{
-                                    item.title
-                                  }}</span>
-                                </div>
-                              </div>
-                              <div class="absolute-over-tr">
-                                <a
-                                  @click="openQuestionItem(item)"
-                                  class="btn-square btn-light-secondary xs ha-show d-none-to-flex w-fit d-none d-lg-flex"
-                                >
-                                  <i class="si-question"></i>
-                                  <span class="d-none d-lg-inline-flex"
-                                    >سوالات</span
-                                  >
-                                </a>
-                                <a
-                                  @click="openAnswersheetItem(item)"
-                                  v-if="
-                                    item.type === fields.items_type['Kata'] ||
-                                    item.type === fields.items_type['Quiz']
-                                  "
-                                  class="btn-square btn-light-secondary xs ha-show d-none-to-flex w-fit d-none d-lg-flex"
-                                >
-                                  <i class="si-book-queue"></i>
-                                  <span class="d-none d-lg-inline-flex"
-                                    >پاسخ‌نامه‌ها</span
-                                  >
-                                </a>
-                                <a
-                                  @click="showModalAttachment(item)"
-                                  class="btn-square btn-light-secondary xs ha-show d-none-to-flex w-fit d-none d-lg-flex"
-                                >
-                                  <i class="si-export-r"></i>
-                                  <span class="d-none d-lg-inline-flex"
-                                    >آپلود</span
-                                  >
-                                </a>
-                                <a
-                                  @click="
-                                    edit('item', item, wrapperIndex, itemIndex)
-                                  "
-                                  class="ha-show d-none-to-flex btn-square btn-light-secondary xs si-edit-3 d-none d-lg-flex"
-                                ></a>
-                                <a
-                                  @click="
-                                    remove(
-                                      'item',
-                                      item,
-                                      wrapperIndex,
-                                      itemIndex,
-                                    )
-                                  "
-                                  class="ha-show d-none-to-flex btn-square btn-light-secondary xs si-trash-2 d-none d-lg-flex"
-                                ></a>
-                                <template
-                                  v-if="
-                                    item.attachments_count !== undefined &&
-                                    Object.keys(item.attachments_count).length >
-                                      0
-                                  "
-                                >
-                                  <span
-                                    v-if="
-                                      item.attachments_count.video !== undefined
-                                    "
-                                    class="badge-success sm ha-d-none d-none d-lg-flex"
-                                  >
-                                    {{ item.attachments_count.video }}
-                                    <i class="si-play-circle"></i>
-                                  </span>
-                                  <span
-                                    v-if="
-                                      item.attachments_count.audios !==
-                                      undefined
-                                    "
-                                    class="badge-success sm ha-d-none d-none d-lg-flex"
-                                  >
-                                    {{ item.attachments_count.audios }}
-                                    <i class="si-fast-forward"></i>
-                                  </span>
-                                  <span
-                                    v-if="
-                                      item.attachments_count.attachments !==
-                                      undefined
-                                    "
-                                    class="badge-success sm ha-d-none d-none d-lg-flex"
-                                  >
-                                    {{ item.attachments_count.attachments }}
-                                    <i class="si-paperclip-2-r"></i>
-                                  </span>
-                                  <span
-                                    v-if="
-                                      item.attachments_count.ANSWER !==
-                                      undefined
-                                    "
-                                    class="badge-success sm ha-d-none d-none d-lg-flex"
-                                  >
-                                    {{ item.attachments_count.ANSWER }}
-                                    <i class="si-book-open"></i>
-                                  </span>
+                                    />
+                                    <i class="icon sm si-clock text-primary" :class="['custom-input' + element.id]"></i>
+                                  </div>
                                 </template>
-                                <a
-                                  :href="item.watch_item_link"
+                              </div>
+                              <div class="d-flex align-items-start align-items-md-center gap-2">
+                                <i class="icon sm me-md-3 position-relative--md top-pos-9"
+                                   :class="iconItem(element)"></i>
+                                <span class="fw-600 ps-5">{{ element.title }}</span>
+                              </div>
+                            </div>
+                            <div class="absolute-over-tr">
+                              <a
+                                  @click="openQuestionPage(element)"
+                                  class="btn-square btn-light-secondary xs ha-show d-none-to-flex w-fit d-none d-lg-flex"
+                              >
+                                <i class="si-question"></i>
+                                <span class="d-none d-lg-inline-flex">سوالات</span
+                                >
+                              </a>
+                              <a
+                                  @click="openAnswersheetPage(element)"
+                                  v-if="element.type.name === 'Kata' || element.type.name === 'Quiz'"
+                                  class="btn-square btn-light-secondary xs ha-show d-none-to-flex w-fit d-none d-lg-flex"
+                              >
+                                <i class="si-book-queue"></i>
+                                <span class="d-none d-lg-inline-flex">پاسخ‌نامه‌ها</span>
+                              </a>
+                              <a
+                                  @click="showModalAttachment(element)"
+                                  class="btn-square btn-light-secondary xs ha-show d-none-to-flex w-fit d-none d-lg-flex"
+                              >
+                                <i class="si-export-r"></i>
+                                <span class="d-none d-lg-inline-flex">آپلود</span
+                                >
+                              </a>
+                              <a
+                                  @click="showModal(ElementAction.Update, element.type, element)"
+                                  class="ha-show d-none-to-flex btn-square btn-light-secondary xs si-edit-3 d-none d-lg-flex"
+                              ></a>
+                              <a
+                                  @click="remove(element)"
+                                  class="ha-show d-none-to-flex btn-square btn-light-secondary xs si-trash-2 d-none d-lg-flex"
+                              ></a>
+                              <span class="badge-success sm ha-d-none d-none d-lg-flex" v-if="element.media_count > 0">
+                                {{ element.media_count }}
+                                <i class="si-play-circle"></i>
+                              </span>
+                              <span v-if="element.type.name === ProductItemType.Kata.name && element.question_count > 0"
+                                    class="badge-success sm ha-d-none d-none d-lg-flex">
+                                {{ element.question_count }}
+                                <i :class="ProductItemType.Kata.icon"></i>
+                              </span>
+                              <span v-if="element.type.name === ProductItemType.Quiz.name && element.question_count > 0"
+                                    class="badge-success sm ha-d-none d-none d-lg-flex">
+                                {{ element.question_count }}
+                                <i :class="ProductItemType.Quiz.icon"></i>
+                              </span>
+                              <!--                                  <span-->
+                              <!--                                    v-if="-->
+                              <!--                                      item.attachments_count.audios !==-->
+                              <!--                                      undefined-->
+                              <!--                                    "-->
+                              <!--                                    class="badge-success sm ha-d-none d-none d-lg-flex"-->
+                              <!--                                  >-->
+                              <!--                                    {{ item.attachments_count.audios }}-->
+                              <!--                                    <i class="si-fast-forward"></i>-->
+                              <!--                                  </span>-->
+                              <!--                                  <span-->
+                              <!--                                    v-if="-->
+                              <!--                                      item.attachments_count.attachments !==-->
+                              <!--                                      undefined-->
+                              <!--                                    "-->
+                              <!--                                    class="badge-success sm ha-d-none d-none d-lg-flex"-->
+                              <!--                                  >-->
+                              <!--                                    {{ item.attachments_count.attachments }}-->
+                              <!--                                    <i class="si-paperclip-2-r"></i>-->
+                              <!--                                  </span>-->
+                              <a
+                                  :href="openItemPage(element)"
                                   target="_blank"
                                   class="ha-show d-none-to-flex btn-square btn-light-secondary xs si-eye d-none d-lg-flex"
-                                ></a>
-                                <div
-                                  class="dropdown left border-radius-50 d-flex d-lg-none"
-                                >
-                                  <button
-                                    class="btn-square btn-light-secondary xs si-more-vert"
-                                  ></button>
-                                  <div class="menu">
-                                    <div
-                                      class="d-flex flex-column align-items-stretch gap-2"
-                                    >
-                                      <template
-                                        v-if="
-                                          item.attachments_count !==
-                                            undefined &&
-                                          Object.keys(item.attachments_count)
-                                            .length > 0
-                                        "
-                                      >
-                                        <span
-                                          v-if="
-                                            item.attachments_count.video !==
-                                            undefined
-                                          "
-                                          class="badge-success sm ps-3"
-                                        >
-                                          <i
-                                            class="si-play-circle text-white"
-                                          ></i>
-                                          {{ item.attachments_count.video }}
-                                          ویدیو
-                                        </span>
-                                        <span
-                                          v-if="
-                                            item.attachments_count.audios !==
-                                            undefined
-                                          "
-                                          class="badge-success sm ps-3"
-                                        >
-                                          <i
-                                            class="si-fast-forward text-white"
-                                          ></i>
-                                          {{ item.attachments_count.audios }}
-                                          فایل صوتی
-                                        </span>
-                                        <span
-                                          v-if="
-                                            item.attachments_count
-                                              .attachments !== undefined
-                                          "
-                                          class="badge-success sm ps-3"
-                                        >
-                                          <i
-                                            class="si-paperclip-2-r text-white"
-                                          ></i>
-                                          {{
-                                            item.attachments_count.attachments
-                                          }}
-                                          پیوست
-                                        </span>
-                                        <span
-                                          v-if="
-                                            item.attachments_count.ANSWER !==
-                                            undefined
-                                          "
-                                          class="badge-success sm ps-3"
-                                        >
-                                          <i
-                                            class="si-book-open text-white"
-                                          ></i>
-                                          {{ item.attachments_count.ANSWER }}
-                                          پاسخ‌نامه
-                                        </span>
-                                      </template>
-                                    </div>
-                                    <a
-                                      @click="openQuestionItem(item)"
-                                      class="sm"
-                                    >
-                                      <i class="sm si-question"></i>
-                                      سوالات
-                                    </a>
-                                    <a
-                                      @click="openAnswersheetItem(item)"
-                                      v-if="
-                                        item.type ===
-                                          fields.items_type['Kata'] ||
-                                        item.type === fields.items_type['Quiz']
-                                      "
-                                      class="sm"
-                                    >
-                                      <i class="sm si-book-queue"></i>
-                                      پاسخ‌نامه‌ها
-                                    </a>
-                                    <a
-                                      @click="showModalAttachment(item)"
-                                      class="sm"
-                                    >
-                                      <i class="sm si-export-r"></i>
-                                      آپلود
-                                    </a>
-                                    <a
-                                      @click="
-                                        edit(
-                                          'item',
-                                          item,
-                                          wrapperIndex,
-                                          itemIndex,
-                                        )
-                                      "
-                                      class="sm"
-                                    >
-                                      <i class="sm si-edit-3"></i>
-                                      ویرایش آیتم
-                                    </a>
-                                    <a
-                                      @click="
-                                        remove(
-                                          'item',
-                                          item,
-                                          wrapperIndex,
-                                          itemIndex,
-                                        )
-                                      "
-                                      class="sm"
-                                    >
-                                      <i class="sm si-trash-2"></i>
-                                      حذف آیتم
-                                    </a>
-                                    <a :href="item.watch_item_link" class="sm">
-                                      <i class="si-eye sm"></i>
-                                      مشاهده
-                                    </a>
+                              ></a>
+                              <div class="dropdown left border-radius-50 d-flex d-lg-none">
+                                <button class="btn-square btn-light-secondary xs si-more-vert"></button>
+                                <div class="menu">
+                                  <div class="d-flex gap-2">
+                                    <span v-if="element.media_count > 0" class="badge-success sm ps-3">
+                                      <i class="si-play-circle text-white"></i>
+                                      {{ element.media_count }}
+                                      ویدیو
+                                    </span>
+                                    <span
+                                      v-if="element.type.name === ProductItemType.Kata.name && element.question_count > 0"
+                                      class="badge-success sm ps-3">
+                                        <i :class="ProductItemType.Kata.icon" class="text-white"></i>
+                                        {{ element.question_count }}
+                                        سوال
+                                    </span>
+                                    <span
+                                      v-if="element.type.name === ProductItemType.Quiz.name && element.question_count > 0"
+                                      class="badge-success sm ps-3">
+                                      <i :class="ProductItemType.Quiz.icon" class="text-white"></i>
+                                      {{ element.question_count }}
+                                      سوال
+                                    </span>
+                                      <!--                                        <span-->
+                                      <!--                                          v-if="-->
+                                      <!--                                            item.attachments_count.audios !==-->
+                                      <!--                                            undefined-->
+                                      <!--                                          "-->
+                                      <!--                                          class="badge-success sm ps-3"-->
+                                      <!--                                        >-->
+                                      <!--                                          <i-->
+                                      <!--                                            class="si-fast-forward text-white"-->
+                                      <!--                                          ></i>-->
+                                      <!--                                          {{ item.attachments_count.audios }}-->
+                                      <!--                                          فایل صوتی-->
+                                      <!--                                        </span>-->
+                                      <!--                                        <span-->
+                                      <!--                                          v-if="-->
+                                      <!--                                            item.attachments_count-->
+                                      <!--                                              .attachments !== undefined-->
+                                      <!--                                          "-->
+                                      <!--                                          class="badge-success sm ps-3"-->
+                                      <!--                                        >-->
+                                      <!--                                          <i-->
+                                      <!--                                            class="si-paperclip-2-r text-white"-->
+                                      <!--                                          ></i>-->
+                                      <!--                                          {{-->
+                                      <!--                                            item.attachments_count.attachments-->
+                                      <!--                                          }}-->
+                                      <!--                                          پیوست-->
+                                      <!--                                        </span>-->
                                   </div>
+                                  <a @click="openQuestionPage(element)" class="sm">
+                                    <i class="sm si-question"></i>
+                                    سوالات
+                                  </a>
+                                  <a @click="openAnswersheetPage(element)" class="sm"
+                                     v-if="element.type.name === 'Kata' || element.type.name === 'Quiz'">
+                                    <i class="sm si-book-queue"></i>
+                                    پاسخ‌نامه‌ها
+                                  </a>
+                                  <a @click="showModalAttachment(element)" class="sm">
+                                    <i class="sm si-export-r"></i>
+                                    آپلود
+                                  </a>
+                                  <a @click="showModal(ElementAction.Update, element.type, element)" class="sm">
+                                    <i class="sm si-edit-3"></i>
+                                    ویرایش آیتم
+                                  </a>
+                                  <a @click="remove(element)" class="sm">
+                                    <i class="sm si-trash-2"></i>
+                                    حذف آیتم
+                                  </a>
+                                  <a :href="openItemPage(element)" class="sm">
+                                    <i class="si-eye sm"></i>
+                                    مشاهده
+                                  </a>
                                 </div>
                               </div>
-                            </td>
-                          </tr>
-                        </template>
-                      </draggable>
-                    </table>
-                    <div class="item-save-form input-group m-4 mt-0">
-                      <select v-model="item.type" name="type" class="max-w-fit">
-                        <option value="" disabled selected>
-                          نوع جلسه را انتخاب کنید
-                        </option>
-                        <template
-                          v-for="(
-                            value, type, index
-                          ) in fields.items_type_in_persian"
-                        >
-                          <option :value="value">افزودن {{ type }}</option>
-                        </template>
-                      </select>
-                      <input
-                        @keyup.enter="storeItem(wrapperItem.id, wrapperIndex)"
+                            </div>
+                          </td>
+                        </tr>
+                      </template>
+                    </draggable>
+                  </table>
+                  <div class="item-save-form input-group m-4 mt-0">
+                    <select v-model="newItem.type" name="type" class="max-w-fit">
+                      <option value="" disabled selected>
+                        نوع جلسه را انتخاب کنید
+                      </option>
+                      <template
+                          v-for="(type, value) in product.item_types">
+                        <option :value="value">افزودن {{ type }}</option>
+                      </template>
+                    </select>
+                    <input
+                        @keyup.enter="create(chapter)"
                         type="text"
-                        v-model="item.title"
+                        v-model="newItem.title"
                         placeholder="یک عنوان گویا بین ۱۰ تا ۱۰۰ حرف برای جلسه بنویسید..."
-                      />
-                      <date-picker
-                        v-if="item.type == 14"
-                        v-model="eventAt"
+                    />
+                    <date-picker
+                        v-if="newItem.type === ProductItemType.Event.value"
+                        v-model="newItem.event_at"
                         format="YYYY-MM-DD HH:mm:00"
                         display-format="jYYYY-jMM-jDD HH:mm"
                         type="datetime"
                         placeholder="تاریخ برگزاری"
-                      />
-                      <button
+                    />
+                    <button
                         class="icon si-plus-r"
-                        @click="storeItem(wrapperItem.id, wrapperIndex)"
-                      ></button>
-                    </div>
+                        @click="create(chapter)"
+                    ></button>
                   </div>
                 </div>
               </div>
-            </template>
+            </div>
           </div>
         </template>
       </draggable>
       <div class="container">
         <div class="row mt-4 px-0 px-md-4">
           <div
-            class="col-12 d-flex flex-wrap flex-row-reverse align-items-center gap-base"
+              class="col-12 d-flex flex-wrap flex-row-reverse align-items-center gap-base"
           >
-            <a @click="showModal('chapter')" class="btn sm flex-1--lg">
+            <a @click="showModal(ElementAction.Store, ProductItemType.Chapter)" class="btn sm flex-1--lg">
               <i class="si-playlist-plus icon"></i>
               افزودن سرفصل
             </a>
-            <a @click="showModal('heading')" class="btn sm flex-1--lg">
+            <a @click="showModal(ElementAction.Store, ProductItemType.Heading)" class="btn sm flex-1--lg">
               <i class="si-list-unordered-3 icon"></i>
               افزودن سرتیتر
             </a>
-            <button @click="showModal('kata')" class="btn-secondary sm flex-1--lg flex-inherit--sm w-100 w-sm-fit">
-              <i class="si-tv-r icon"></i>
-              ارزیابی چند مرحله‌ای
-            </button>
           </div>
           <div class="col-12 d-flex align-items-center mt-4">
             <div class="card" style="background: var(--primary-5)">
               <span class="header" style="background: var(--primary-3)"
-                >افزودن سرفصل از دوره های دیگر</span
+              >افزودن سرفصل از دوره های دیگر</span
               >
               <div>
                 <div class="row align-items-end">
                   <div class="col-md-8">
                     <AutoComplete
-                      class=""
-                      option-label="title"
-                      v-model="importedChapters.selected"
-                      multiple
-                      placeholder="جستجو در سرفصل ها"
-                      :suggestions="importedChapters.chapters"
-                      @complete="searchChapters"
-                      emptySearchMessage="سرفصلی یافت نشد ..."
+                        class=""
+                        option-label="title"
+                        v-model="importedChapters.selected"
+                        multiple
+                        placeholder="جستجو در سرفصل ها"
+                        :suggestions="importedChapters.chapters"
+                        @complete="searchChapters"
+                        emptySearchMessage="سرفصلی یافت نشد ..."
                     />
                   </div>
                   <div class="col-md-4">
@@ -584,41 +388,38 @@
       </div>
     </div>
   </section>
-  <cp-heading-modal :productId="productId" ref="heading-modal" />
-  <cp-chapter-modal :productId="productId" ref="chapter-modal" />
-  <cp-attachment-modal
-    v-if="showAttachModal"
-    @update:show="showAttachModal = $event"
-    :field="modalData"
-    :uploadTypes="fields.upload_types"
-    ref="attachment-modal"
+  <attachment-modal
+      v-if="showAttachModal"
+      @update:show="showAttachModal = $event"
+      :field="modalData"
+      :uploadTypes="product.upload_types"
+      ref="attachment-modal"
+      @uploaded="uploaded"
   />
-  <cp-item-modal :productId="productId" ref="item-modal" />
-  <cp-kata-modal :productId="productId" ref="kata-modal" />
+  <modal :unique-id="uniqueId" ref="modal" @handle="handle"/>
 </template>
 
 <script>
 import Loading from 'vue-loading-overlay';
 import 'vue-loading-overlay/dist/vue-loading.css';
-import headingModal from './components/editor/heading-modal.vue';
-import chapterModal from './components/editor/chapter-modal.vue';
-import attachmentModal from './components/editor/attachment-modal.vue';
-import kataModal from './components/editor/kata-modal.vue';
-import itemModal from './components/editor/item-modal.vue';
+import AttachmentModal from './components/editor/attachment-modal.vue';
+import Modal from './components/editor/modal.vue';
 import DatePicker from 'vue3-persian-datetime-picker';
 import ConfirmDialog from 'primevue/confirmdialog';
 import draggable from 'vuedraggable';
 import AutoComplete from 'primevue/autocomplete';
-import { route } from 'ziggy-js';
+import {route} from 'ziggy-js';
+import {toastErrorMessages} from "../../../../../assets/js/app/utilities/v3-errorHandler";
+import {lmsProductApi, lmsProductItemApi} from "../../../../../assets/js/app/utilities/apiPath";
+import {toastSuccessMessage} from "../../../../../assets/js/app/utilities/v3-successHandler";
+import {get, post, put, del} from "../../../../../assets/js/app/utilities/httpClient/httpClient";
+import {ProductItemType, ElementAction} from "./util";
 
 export default {
   components: {
     'v-loading': Loading,
-    'cp-heading-modal': headingModal,
-    'cp-chapter-modal': chapterModal,
-    'cp-attachment-modal': attachmentModal,
-    'cp-item-modal': itemModal,
-    'cp-kata-modal': kataModal,
+    'attachment-modal': AttachmentModal,
+    'modal': Modal,
     DatePicker,
     draggable,
     ConfirmDialog,
@@ -626,403 +427,469 @@ export default {
   },
   props: {
     productId: String,
+    uniqueId: String,
   },
   data() {
     return {
-      authToken: '',
       isLoading: false,
-      currentChapterIndex: null,
+      product: null,
+      chapters: [],
       importedChapters: {
         selected: [],
         chapters: [],
       },
-      item: {
+      newItem: {
         title: '',
         type: '',
+        event_at: null
       },
-      fields: {
-        product_slug: null,
-        items: [],
-        storage_api_key: '',
-        stats: {
-          headings_count: 0,
-          chapters_count: 0,
-          items_count: 0,
-          katas_count: 0,
-          quiz_count: 0,
-          webinars_count: 0,
-          videos_count: 0,
-        },
-        items_type: [],
-        must_be_listed_item_types: [],
-        items_type_in_persian: [],
-        upload_types: [],
-        assessment_types: [],
-        assessment: {
-          final_assessment_exists: 0,
-        },
-      },
-      eventAt: null,
       showAttachModal: false,
       modalData: null,
+      oldChapters: [],
     };
   },
-  mounted() {
-    let self = this;
-    let productId = this.$props.productId;
-    self.isLoading = true;
-    self.authToken = this.$cookies.get('token');
-    axios
-      .get(`/api/v1/lms/product/${productId}/rich`, {
-        headers: {
-          Authorization: `Bearer ${self.authToken}`,
-        },
-      })
-      .then(
-        (res) => {
-          self.isLoading = false;
-          self.fields = res.data.data;
-          self.item.type = 2; // Video Type
-        },
-        (res) => {
-          self.isLoading = false;
-          this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
-        },
+  computed: {
+    ElementAction() {
+      return ElementAction
+    },
+    ProductItemType() {
+      return ProductItemType
+    },
+    typeCounts() {
+      const counts = [];
+
+      Object.values(ProductItemType).forEach(type => {
+
+        const chapterCount = this.chapters.filter(chapter => chapter.type.name === type.name).length;
+
+        const itemCount = this.chapters.reduce((acc, chapter) => {
+          return acc + (chapter.items ? chapter.items.filter(item => item.type.name === type.name).length : 0);
+        }, 0);
+
+        if (chapterCount + itemCount > 0) {
+          counts.push({
+            title: type.to_persian,
+            icon: type.icon,
+            count: chapterCount + itemCount
+          });
+        }
+      });
+
+      return counts;
+    },
+    lastOrder() {
+      return this.chapters.reduce((sum, chapter) => (sum + 1) + (chapter.items ? chapter.items.length : 0), 0) + 1;
+    },
+  },
+  async mounted() {
+    try {
+      this.isLoading = true
+      const response = await get(
+          lmsProductApi.PRODUCT_SHOW(this.productId) + `?includes=chaptersAndHeadings.items&withCount=chaptersAndHeadings.items.media`
       );
+
+      if (response.status === true) {
+        this.product = response.result;
+
+        this.insertElements(this.product.chaptersAndHeadings);
+      } else {
+        toastErrorMessages(response);
+      }
+    } catch (error) {
+      console.error(error);
+    } finally {
+      this.isLoading = false
+    }
   },
   methods: {
-    route,
-    showModal(refName) {
-      this.$refs[refName + '-modal'].forceRender();
-      this.$refs[refName + '-modal'].show();
+    showModal(action, type, element) {
+      let order = element ? element.order : this.lastOrder;
+      this.$refs['modal'].render(action, type, order, element);
     },
-    showModalAttachment(item) {
+    hideModal() {
+      this.$refs['modal'].hide()
+    },
+    showModalAttachment(element) {
       this.showAttachModal = true;
-      this.modalData = item;
-      // this.$refs['attachment-modal'].forceRender();
-      // this.$refs['attachment-modal'].assignEditFields(item);
+      this.modalData = element;
     },
-    edit(refName, item, wrapperIndex, itemIndex = null) {
-      this.$refs[refName + '-modal'].forceRender();
-      this.$refs[refName + '-modal'].assignEditFields(
-        item,
-        wrapperIndex,
-        itemIndex,
-      );
+    create(chapter) {
+      if (!this.newItem.title || !this.newItem.type) {
+        this.toast.error('اطلاعات وارد شده نامعتبر است.');
+        return;
+      }
+      if (this.newItem.type === ProductItemType.Event.value && !this.newItem.event_at) {
+        this.toast.error('تاریخ برگزاری را وارد کنید.');
+        return;
+      }
+
+      let data = {
+        product_id: this.productId,
+        parent_id: chapter.id,
+        title: this.newItem.title,
+        type: this.newItem.type,
+        order: this.lastOrder,
+        payload: {event_at: this.newItem.event_at},
+      };
+      this.store(data, () => {
+        this.newItem = {
+          title: '',
+          type: '',
+          event_at: null
+        };
+      })
     },
-    remove(type, item, wrapperIndex = null, itemIndex = null) {
-      let self = this;
+    remove(element) {
+      if (!element.parent_id && element.is_published) {
+        this.toast.error('سرفصل منتشر شده قابل حذف نیست.');
+        return;
+      }
       this.$confirm.require({
         message: 'آیا از حذف این آیتم مطمئنید ؟',
         header: 'تاییدیه حذف',
         acceptLabel: 'بلی',
         rejectLabel: 'نه',
-        accept: () => {
-          self.isLoading = true;
-          axios
-            .delete(`/api/v1/lms/product-item/${item.id}/delete`, {
-              data: {
-                confirmation_text: 'imsure',
-              },
-              headers: {
-                Authorization: `Bearer ${self.authToken}`,
-              },
-            })
-            .then(
-              (res) => {
-                self.isLoading = false;
-                switch (type) {
-                  case 'wrapperItem':
-                    self.fields.items.splice(wrapperIndex, 1);
-                    self.fields.stats.headings_count--;
-                    break;
-                  case 'chapter':
-                    self.fields.items.splice(wrapperIndex, 1);
-                    break;
-                  case 'item':
-                    self.fields.items[wrapperIndex].items.splice(itemIndex, 1);
-                    self.fields.stats = res.data.data.stats;
-                    break;
-                }
-              },
-              (res) => {
-                self.isLoading = false;
-                this.toast.error(
-                  res.response.data.message ?? 'خطایی رخ داده است',
-                );
-              },
-            );
+        accept: async () => {
+          try {
+            this.isLoading = true
+            const response = await del(lmsProductItemApi.PRODUCT_ITEM_DELETE(element.id));
+
+            if (response.status === true) {
+              this.removeElement(element)
+              toastSuccessMessage(response);
+            } else {
+              toastErrorMessages(response);
+            }
+          } catch (error) {
+            console.error(error);
+          } finally {
+            this.isLoading = false
+          }
         },
       });
     },
-    toggle(event, item, items) {
-      let self = this;
-      let checked = event.target.checked;
-      axios
-        .put(
-          `/api/v1/lms/product-item/${item.id}/toggle`,
-          {},
-          {
-            headers: {
-              Authorization: `Bearer ${self.authToken}`,
-            },
-          },
-        )
-        .then(
-          (res) => {
-            this.toggleObject(item, items, checked);
+    async toggle(event, element) {
+      try {
+        let updatedAt = new Date().toISOString();
+        this.isLoading = true
+        const response = await put(
+            lmsProductItemApi.PRODUCT_ITEM_UPDATE(element.id),
+            {published_at: element.is_published ? null : updatedAt}
+        );
 
-            this.toast.success(res.data.message);
-          },
-          (res) => {
-            event.target.checked = false;
-            this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
-          },
-        );
-    },
-    sort(evt, type, headingIndex = null, chapterIndex = null) {
-      let self = this;
-      let items = [];
-      this.fields.items.forEach((wrapperItem) => {
-        items.push(wrapperItem.id);
-        if (wrapperItem.items !== undefined) {
-          wrapperItem.items.forEach((item) => {
-            items.push(item.id);
-          });
+        if (response.status === true) {
+          element = this.updateElement(response.result);
+          this.toast.success(element.is_published ? 'جلسه منتشر شد.' : 'جلسه پیش‌نویس شد.');
+        } else {
+          event.target.checked = element.is_published;
+          toastErrorMessages(response);
         }
-      });
-      /*if (type === 'headings') {
-          let ids = this.fields.headings.map(item => item.id);
-          fields.type = 'heading';
-          fields.items = ids;
-      } else if (type === 'chapters') {
-          let heading = this.fields.headings[headingIndex];
-          let ids = heading.chapters.map(item => item.id);
-          fields.type = 'chapter';
-          fields.items = ids;
-          fields.heading_id = heading.id;
-      } else if (type === 'items') {
-          let chapter = this.fields.headings[headingIndex].chapters[chapterIndex];
-          let heading = this.fields.headings[headingIndex];
-          let ids = chapter.items.map(item => item.id);
-          fields.type = 'items';
-          fields.items = ids;
-          fields.heading_id = heading.id;
-          fields.chapter_id = chapter.id;
-      }*/
-      axios
-        .put(
-          `/api/v1/lms/product/${this.$props.productId}/sort`,
-          {
-            items: items,
-          },
-          {
-            headers: {
-              Authorization: `Bearer ${self.authToken}`,
-            },
-          },
-        )
-        .then(
-          (res) => {
-            this.toast.success(res.data.message);
-          },
-          (res) => {
-            this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
-          },
-        );
+      } catch (error) {
+        console.error(error);
+      } finally {
+        this.isLoading = false
+      }
     },
-    storeItem(wrapperItemId, wrapperIndex) {
-      if (this.item.type == 14 && !this.eventAt) {
-        this.toast.error('تاریخ برگزاری را وارد کنید');
+    async scheduledItem(element) {
+      try {
+        this.isLoading = true
+        const response = await put(
+            lmsProductItemApi.PRODUCT_ITEM_UPDATE(element.id),
+            {
+              type: element.type.value,
+              scheduled_for: element.scheduled_for,
+            }
+        );
+
+        if (response.status === true) {
+          toastSuccessMessage(response);
+        } else {
+          toastErrorMessages(response);
+        }
+      } catch (error) {
+        console.error(error);
+      } finally {
+        this.isLoading = false
+      }
+    },
+    async searchChapters(event) {
+      let query = event.query;
+      let productId = this.productId;
+      try {
+        this.isLoading = true
+        const response = await get(
+            lmsProductItemApi.PRODUCT_ITEM_INDEX + `?search=product_id:${productId};type:1;title:${query};&searchFields=title:like;type:=;product_id:!=;&searchJoin=and`
+        );
+
+        if (response.status === true) {
+          this.importedChapters.chapters = response.result;
+        } else {
+          toastErrorMessages(response);
+        }
+      } catch (error) {
+        console.error(error);
+      } finally {
+        this.isLoading = false
+      }
+    },
+    async importChapters() {
+      let ids = this.importedChapters.selected.map((item) => item.id);
+      try {
+        this.isLoading = true
+        const response = await put(lmsProductItemApi.PRODUCT_ITEM_IMPORT_CHAPTER, {
+          product_id: this.productId,
+          chapters: ids
+        });
+
+        if (response.status === true) {
+          this.insertElements(response.result)
+          this.importedChapters.selected = [];
+          this.importedChapters.chapters = [];
+          toastSuccessMessage(response)
+        } else {
+          toastErrorMessages(response);
+        }
+      } catch (error) {
+        console.error(error);
+      } finally {
+        this.isLoading = false
+      }
+    },
+    startSort() {
+      this.oldChapters = JSON.parse(JSON.stringify(this.chapters));
+    },
+    async sort() {
+      const sortedItems = this.chapters.flatMap(chapter => {
+        const chapterItems = chapter.items ? chapter.items.map(item => ({id: item.id, parent_id: chapter.id})) : [];
+        return [{id: chapter.id, parent_id: null}, ...chapterItems];
+      });
+
+      try {
+        this.isLoading = true;
+        const response = await put(lmsProductItemApi.PRODUCT_ITEM_SORT, {
+          product_id: this.productId,
+          items: sortedItems
+        });
+
+        if (response.status === true) {
+          this.reOrder();
+          toastSuccessMessage(response);
+        } else {
+          toastErrorMessages(response);
+          this.chapters = JSON.parse(JSON.stringify(this.oldChapters));
+          this.oldChapters = [];
+        }
+      } catch (error) {
+        console.error(error);
+      } finally {
+        this.isLoading = false;
+      }
+    },
+    handle(action, type, order, element) {
+      let data = [];
+      if (action.value === ElementAction.Store.value) {
+        data = {
+          product_id: this.productId,
+          parent_id: element.parent_id ?? null,
+          type: type.value,
+          title: element.title,
+          description: element.description,
+          is_demo: element.is_demo,
+          order: order,
+        }
+        this.store(data, () => {
+          this.hideModal();
+        });
         return;
       }
-      let self = this;
-      self.isLoading = true;
-      axios
-        .post(
-          `/api/v1/lms/product/${self.$props.productId}/item`,
-          {
-            chapter_id: wrapperItemId,
-            title: self.item.title,
-            type: self.item.type,
-            payload: { event_at: self.eventAt },
-          },
-          {
-            headers: {
-              Authorization: `Bearer ${self.authToken}`,
-            },
-          },
-        )
-        .then(
-          (res) => {
-            self.isLoading = false;
-            let currentChapter = self.fields.items[wrapperIndex];
-            if (currentChapter.items === undefined) {
-              currentChapter.items = [];
-            }
-            currentChapter.items.push(res.data.data.product_item);
-            self.item.title = '';
-            self.item.type = 2;
-            self.fields.stats = res.data.data.stats;
-          },
-          (res) => {
-            self.isLoading = false;
-            if (res.response.status === 422) {
-              let messages = res.response.data.data;
-              for (const index in messages) {
-                this.toast.error(messages[index][0]);
-              }
-            } else {
-              this.toast.error('خطایی رخ داده است');
-            }
-          },
-        );
-    },
-    scheduledItem(item) {
-      let self = this;
-      self.isLoading = true;
-      axios
-        .put(
-          `/api/v1/lms/product-item/${item.id}/schedule`,
-          {
-            schedule_date: item.scheduled_for,
-          },
-          {
-            headers: {
-              Authorization: `Bearer ${self.authToken}`,
-            },
-          },
-        )
-        .then(
-          (res) => {
-            self.isLoading = false;
-            this.toast.success(res.data.message);
-          },
-          (res) => {
-            self.isLoading = false;
-            this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
-          },
-        );
-    },
-    openQuestionItem(item) {
-      let self = this;
-      let quiz_type = 'hybrid';
-      let is_wrapper = 1;
-      if (item.type === self.fields.items_type['Quiz']) {
-        quiz_type = 'multi_choice';
-        is_wrapper = 0;
+      data = {
+        title: element.title,
+        description: element.description,
+        is_demo: element.is_demo,
+        order: order,
       }
-      if (item.type === self.fields.items_type['Kata']) {
-        quiz_type = 'descriptive';
-        is_wrapper = 1;
-      }
-      let url = `/core/quiz/manager?product_item_id=${item.id}&type=${quiz_type}&is_wrapper=${is_wrapper}&menu=lms`;
-      window.open(url);
+      this.update(element.id, data, () => {
+        this.hideModal();
+      });
     },
-    openAnswersheetItem(item) {
-      let url = `/core/quiz/answersheet/list?product_item_id=${item.id}&menu=lms`;
-      window.open(url);
-    },
-    openChapterBox(wrapperItem) {
-      if (this.currentChapterIndex === wrapperItem.id) {
-        this.currentChapterIndex = null;
-      } else {
-        this.currentChapterIndex = wrapperItem.id;
-      }
-    },
-    searchChapters(event) {
-      let self = this;
-      let query = event.query;
-      axios
-        .get(
-          `/api/v1/lms/product/${this.$props.productId}/search-chapters?s=${query}`,
-          {
-            headers: {
-              Authorization: `Bearer ${self.authToken}`,
-            },
-          },
-        )
-        .then(
-          (res) => {
-            self.importedChapters.chapters = res.data.data;
-          },
-          (res) => {
-            this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
-          },
-        );
-    },
-    importChapters() {
-      let self = this;
-      let ids = self.importedChapters.selected.map((item) => item.id);
-      self.isLoading = true;
-      axios
-        .post(
-          `/api/v1/lms/product/${this.$props.productId}/import-chapter`,
-          {
-            chapter_ids: ids,
-          },
-          {
-            headers: {
-              Authorization: `Bearer ${self.authToken}`,
-            },
-          },
-        )
-        .then(
-          (res) => {
-            self.isLoading = false;
-            self.fields.items = [
-              ...self.fields.items,
-              ...res.data.data.new_chapters,
-            ];
-            self.importedChapters.selected = [];
-            self.importedChapters.chapters = [];
-          },
-          (res) => {
-            self.isLoading = false;
-            this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
-          },
-        );
-    },
-    toggleObject(item, items, checked) {
-      let current = null;
-      if (
-        item.type === this.fields.items_type['Chapter'] ||
-        item.type === this.fields.items_type['Heading']
-      ) {
-        current = item;
-      } else {
-        let cptr = items.find(({ id }) => id === item.parent_id);
-        if (cptr && cptr.items) {
-          current = cptr.items.find(({ id }) => id === item.id);
+    async store(data, callable) {
+      try {
+        this.isLoading = true;
+        const response = await post(lmsProductItemApi.PRODUCT_ITEM_STORE, data);
+
+        if (response.status === true) {
+          this.insertElement(response.result);
+          callable();
+          toastSuccessMessage(response);
+        } else {
+          toastErrorMessages(response);
         }
+      } catch (error) {
+        console.error(error);
+      } finally {
+        this.isLoading = false;
+      }
+    },
+    async update(id, data, callable) {
+      try {
+        this.isLoading = true
+        const response = await put(lmsProductItemApi.PRODUCT_ITEM_UPDATE(id), data);
+
+        if (response.status === true) {
+          this.updateElement(response.result);
+          callable();
+          toastSuccessMessage(response);
+        } else {
+          toastErrorMessages(response);
+        }
+      } catch (error) {
+        console.error(error);
+      } finally {
+        this.isLoading = false;
+      }
+    },
+    insertElements(elements) {
+      elements.forEach((element) => {
+        this.insertElement(element);
+      });
+    },
+    insertElement(element) {
+      if (!element.parent_id) {
+        this.insertChapter(element);
+      } else {
+        this.insertItem(element);
       }
 
-      if (
-        !checked &&
-        item.type !== this.fields.items_type['Chapter'] &&
-        item.type !== this.fields.items_type['Heading']
-      ) {
-        let chapter = items.find(({ id }) => id === item.parent_id);
-        if (
-          chapter.items.length > 0 &&
-          chapter.items.filter(({ is_published }) => is_published).length <= 1
-        ) {
-          chapter.is_published = false;
-        }
+      this.sortChapters();
+    },
+    insertChapter(element) {
+      let transformedElement = this.transformElement(element);
+      this.chapters.push(transformedElement);
+    },
+    insertItem(element) {
+      const chapter = this.chapters.find(chapter => chapter.id === element.parent_id);
+      if (chapter) {
+        let transformedElement = this.transformElement(element);
+        chapter.items.push(transformedElement);
       }
-      if (!checked && item.type === this.fields.items_type['Chapter']) {
-        let chapter = item;
-        if (
-          chapter.items.length > 0 &&
-          chapter.items.filter(({ is_published }) => is_published).length > 0
-        ) {
-          chapter.items.forEach((item) => (item.is_published = false));
-        }
+    },
+    updateElement(element) {
+      if (!element.parent_id) {
+        this.updateChapter(element);
+      } else {
+        this.updateItem(element);
       }
 
-      if (current) {
-        current.is_published = !current.is_published;
+      this.sortChapters();
+
+      return element;
+    },
+    updateChapter(element) {
+      const chapter = this.chapters.find(ch => ch.id === element.parent_id);
+      if (chapter) {
+        const chapterIndex = this.chapters.findIndex(chapter => chapter.id === element.id);
+        if (chapterIndex !== -1) {
+          chapter.items = element.items ?? [];
+          this.chapters[chapterIndex] = this.transformElement(element);
+        }
       }
+    },
+    updateItem(element) {
+      const chapter = this.chapters.find(ch => ch.id === element.parent_id);
+      if (chapter) {
+        const itemIndex = chapter.items.findIndex(item => item.id === element.id);
+        if (itemIndex !== -1) {
+          chapter.items[itemIndex] = this.transformElement(element);
+        }
+      }
+    },
+    removeElement(element) {
+      if (!element.parent_id) {
+        this.removeChapter(element);
+      } else {
+        this.removeItem(element);
+      }
+
+      this.sortChapters();
+    },
+    removeChapter(element) {
+      const chapterIndex = this.chapters.findIndex(chapter => chapter.id === element.id);
+      if (chapterIndex !== -1) {
+        this.chapters.splice(chapterIndex, 1);
+      }
+    },
+    removeItem(element) {
+      const chapter = this.chapters.find(chapter => chapter.id === element.parent_id);
+      if (chapter) {
+        const itemIndex = chapter.items.findIndex(item => item.id === element.id);
+        if (itemIndex !== -1) {
+          chapter.items.splice(itemIndex, 1);
+        }
+      }
+    },
+    transformElement(element) {
+      element.description = element.description ? element.description.full : null;
+      element.scheduled_for = element.scheduled_for ? element.scheduled_for.main : null;
+      element.items = element.items ? element.items : [];
+      return element;
+    },
+    reOrder() {
+      let index = 0;
+      this.chapters.map((chapter) => {
+        chapter.order = ++index;
+
+          chapter.items.map((item) => {
+            item.order = ++index;
+          });
+      });
+    },
+    sortChapters() {
+      this.chapters.sort((a, b) => a.order - b.order);
+      this.chapters.forEach(chapter => {
+        if (chapter.items) {
+          chapter.items.sort((a, b) => a.order - b.order);
+        }
+      });
+    },
+    iconItem(element) {
+      return Object.values(ProductItemType).find(item => item.value === element.type.value).icon;
+    },
+    toggleChapterBox(element) {
+      if (element.type.name === ProductItemType.Heading.name) {
+        return
+      }
+      element.isOpen = !element.isOpen
+    },
+    openQuestionPage(element) {
+      let params = {
+        product_item_id: element.id,
+        type: 'hybrid',
+        is_wrapper: 1,
+        menu: 'lms',
+      };
+
+      if (element.type.name === ProductItemType.Quiz.name) {
+        params.quiz_type = 'multi_choice';
+        params.is_wrapper = 0;
+      }
+      if (element.type.name === ProductItemType.Kata.name) {
+        params.quiz_type = 'descriptive';
+      }
+
+      window.open(route('core.quiz.manager', params));
+    },
+    openAnswersheetPage(element) {
+      window.open(route('core.quiz.answersheet.list', {'product_item_id': element.id, 'menu': 'lms'}));
+    },
+    openItemPage(element) {
+      return route('course.item', {product: this.product.slug, chapterId: element.parent_id, itemId: element.id});
+    },
+    openProductPage() {
+      return this.product ? route('course.start', {product: this.product.slug}) : '#'
+    },
+    uploaded(element, media) {
+      element.media_count = element.media_count ? element.media_count + 1 : 1;
+      this.updateElement(element)
     },
   },
 };

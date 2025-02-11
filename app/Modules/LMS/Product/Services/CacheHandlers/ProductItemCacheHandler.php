@@ -74,6 +74,10 @@ class ProductItemCacheHandler implements CacheHandler
         $morphClass = (new ProductItem())->getMorphClass();
 
         $productItem = ProductItem::withoutEvents(fn () => ProductItem::query()->find($productItemId));
+        if (! $productItem) {
+            return 0;
+        }
+
         $query = MediaLibrary::query();
         if ($productItem->type === ProductItemType::Chapter) {
             $query->whereHasMorph(
@@ -101,6 +105,10 @@ class ProductItemCacheHandler implements CacheHandler
     public function mainVideo(int $productItemId, string $eventName): array
     {
         $productItem = ProductItem::withoutEvents(fn () => ProductItem::query()->find($productItemId));
+        if (! $productItem) {
+            return [];
+        }
+
         return MediaTransformUtility::handle(
             $productItem,
             MediaCollectionEnum::VIDEO,

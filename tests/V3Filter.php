@@ -35,7 +35,7 @@ class V3Filter
     public function includes(...$relations): self
     {
         foreach ($relations as $relation) {
-            $this->includes = $this->concat($this->includes, $relation);
+            $this->includes = $this->concat($this->includes ?? '', $relation);
         }
 
         return $this;
@@ -44,7 +44,7 @@ class V3Filter
     public function excludes(...$relations): self
     {
         foreach ($relations as $relation) {
-            $this->excludes = $this->concat($this->excludes, $relation);
+            $this->excludes = $this->concat($this->excludes ?? '', $relation);
         }
 
         return $this;
@@ -53,7 +53,7 @@ class V3Filter
     public function withCounts(...$relations): self
     {
         foreach ($relations as $relation) {
-            $this->withCount = $this->concat($this->withCount, $relation);
+            $this->withCount = $this->concat($this->withCount ?? '', $relation);
         }
 
         return $this;
@@ -61,8 +61,8 @@ class V3Filter
 
     public function search(string $column, mixed $value, string $operator = '='): self
     {
-        $this->search = $this->concat($this->search, "{$column}:{$value}", ';');
-        $this->searchFields = $this->concat($this->searchFields, "{$column}:{$operator}", ';');
+        $this->search = $this->concat($this->search ?? '', "{$column}:{$value}", ';');
+        $this->searchFields = $this->concat($this->searchFields ?? '', "{$column}:{$operator}", ';');
 
         return $this;
     }
@@ -77,7 +77,7 @@ class V3Filter
     public function orderBy(...$orderBys): self
     {
         foreach ($orderBys as $orderBy) {
-            $this->orderBy = $this->concat($this->orderBy, $orderBy, ';');
+            $this->orderBy = $this->concat($this->orderBy ?? '', $orderBy, ';');
         }
 
         return $this;
