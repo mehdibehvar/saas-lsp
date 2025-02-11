@@ -3,6 +3,7 @@
 namespace App\Tests\Feature\Api\AccessControl\Chains;
 
 use App\Core\User\Entities\User;
+use App\Modules\HR\Shared\Entities\Position;
 use App\Tests\Feature\Api\AccessControl\BaseAccessVerifierTest;
 use Illuminate\Foundation\Testing\WithFaker;
 
@@ -14,8 +15,12 @@ class AdminAccessVerifierTest extends BaseAccessVerifierTest
     {
         // arrange
         $route = $this->collectAdminGetRoute();
+        $position = Position::factory()
+            ->create();
+
         $user = User::factory()
-            ->withPermissions([$this->faker->word])
+            ->withPermissions([$this->faker->word.":".$this->faker->word])
+            ->withPosition($position->name_en)
             ->create();
 
         // act
@@ -27,7 +32,10 @@ class AdminAccessVerifierTest extends BaseAccessVerifierTest
             ->assertStatus(403)
             ->assertJson([
                 'success' => false,
-                'message' => 'شما دسترسی ندارید!',
+                'message' => sprintf(
+                    'شما دسترسی لازم برای مشاهده ماژول %s را ندارید',
+                    $this->extractModuleFromUri($route->uri())
+                ),
                 'data' => []
             ]);
     }
@@ -47,5 +55,13 @@ class AdminAccessVerifierTest extends BaseAccessVerifierTest
 
         //assert
         $response->assertOk();
+    }
+
+    private function extractModuleFromUri(string $uri): string
+    {
+        $uri = trim($uri, '/');
+        $uriParts = explode('/', $uri);
+
+        return $uriParts[3] ?? 'unknown';
     }
 }

@@ -27,7 +27,13 @@ class AdminAccessVerifier extends BaseVerifier
         $requiredPermission = $this->methodPermissionMap[$request->method()];
 
         if (!has_access($requiredPermission->value, $module)) {
-            return AccessResponse::deny('شما به این بخش دسترسی ندارید.');
+            return AccessResponse::deny(
+                sprintf(
+                    'شما دسترسی لازم برای %s ماژول %s را ندارید',
+                    $requiredPermission->toPersian(),
+                    $module
+                )
+            );
         }
 
         return $this->next($request);
