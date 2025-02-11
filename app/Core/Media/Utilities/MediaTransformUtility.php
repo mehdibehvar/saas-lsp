@@ -2,7 +2,6 @@
 
 namespace App\Core\Media\Utilities;
 
-use App\Core\Media\DTOs\MediaValueObjectResponseDTO;
 use App\Core\Media\DTOs\MediaWithDefaultGeneratorDTO;
 use App\Core\Media\Entities\Contracts\MediaEntityContract;
 use App\Core\Media\Enums\MediaCollectionEnum;

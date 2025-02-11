@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Media\Utilities;
 
-class DimensionUtility
+class MediaPropertyUtility
 {
     private const DEFAULT_RATIO_WIDTH = 16;
 
@@ -83,5 +83,25 @@ class DimensionUtility
     private function formatRatio(int $width, int $height): string
     {
         return "{$width}:{$height}";
+    }
+
+    public static function getTypeAndFormat(string $mime_type): array
+    {
+        if (!str_contains($mime_type, '/')) {
+            return ['type' => '', 'format' => ''];
+        }
+
+        $parts = explode('/', $mime_type);
+        return ['type' => $parts[0], 'format' => $parts[1]];
+    }
+
+    public static function getSizeDetails(int $size): array
+    {
+        return [
+            'bytes' => $size,
+            'human' => [
+                'default' => file_size_human_readable($size),
+            ]
+        ];
     }
 }

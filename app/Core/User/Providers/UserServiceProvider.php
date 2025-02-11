@@ -24,6 +24,8 @@ use App\Core\User\Entities\PersonalAccessToken;
 use App\Core\User\Http\Middlewares\CheckUserAccessToken;
 use App\Core\User\Listeners\RegisterUserAfterReceivedSmsCode;
 use App\Core\User\Services\OTPService\Generators\RealGenerator;
+use App\Core\User\Services\Stat\UserStatService;
+use App\Services\Stats\StatService;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Sanctum\Sanctum;

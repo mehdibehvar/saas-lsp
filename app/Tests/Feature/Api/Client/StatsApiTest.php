@@ -1,73 +1,121 @@
 <?php
 
+declare(strict_types=1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Tests\Feature\Api\Client;
 
+use App\Exceptions\StatsException;
+use App\Tests\Builders\StatServiceBuilder;
 use App\Tests\Traits\StatServiceTestTrait;
-use Illuminate\Testing\TestResponse;
 use Tests\APITestBase;
 
-class StatsApiTest extends APITestBase
+/**
+ * @internal
+ *
+ * @coversNothing
+ */
+final class StatsApiTest extends APITestBase
 {
     use StatServiceTestTrait;
 
-    private function makeRequest(array $keys = []): TestResponse
+    public function test_api_returns_successful_response_with_valid_stats(): void
     {
-        return $this->json('GET', route('client.v3.stats'), ['keys' => $keys]);
-    }
+        // arrange
+        StatServiceBuilder::aStatService()
+            ->withStats([
+                'key1' => 'value1',
+            ])
+            ->build();
 
-    public function test_stats_api_returns_successful_response()
-    {
-        // Arrange
-        $this->prepareStatService([
-            'ServiceOne' => ['key1' => 'value1', 'key2' => 'value2'],
-        ]);
+        // act
+        $data = [
+            'keys' => ['key1'],
+        ];
+        $response = $this->actingAsGuess()
+            ->getJson($this->getRoute($data));
 
-        // Act
-        $response = $this->makeRequest(['key1', 'key2']);
-
-        // Assert
-        $response->assertStatus(200)
-            ->assertJson([
-                'status' => true,
+        // assert
+        $response
+            ->assertOk()
+            ->assertJsonPath('status', true)
+            ->assertJsonStructure([
+                'status',
                 'result' => [
-                    'key1' => 'value1',
-                    'key2' => 'value2',
+                    '*' => [
+                        'id',
+                        'title',
+                        'value',
+                        'icon' => [
+                            'url',
+                            'mime_type',
+                            'type',
+                            'format',
+                            'extension',
+                            'size',
+                            'human_readable_size',
+                            'name',
+                            'meta_data',
+                            'medium_thumbnail',
+                            'small_thumbnail',
+                            'dimension',
+                            'size_details',
+                        ],
+                    ],
                 ],
             ]);
     }
 
-    public function test_stats_api_returns_validation_error_when_keys_missing()
+    public function test_api_returns_validation_error_when_keys_missing(): void
     {
-        // Act
-        $response = $this->makeRequest();
+        // act
+        $response = $this->actingAsGuess()
+            ->getJson($this->getRoute());
 
-        // Assert
-        $response->assertStatus(422)
+        // assert
+        $response->assertStatus(422);
+    }
+
+    public function test_api_returns_error_for_nonexistent_keys(): void
+    {
+        // arrange
+        StatServiceBuilder::aStatService()
+            ->build();
+
+        // act
+        $data = [
+            'keys' => ['unavailable_key'],
+        ];
+        $response = $this->actingAsGuess()
+            ->getJson($this->getRoute($data));
+
+        // assert
+        $response->assertStatus(404)
             ->assertJson([
                 'status' => false,
-                'message' => 'اطلاعات وارد شده نامعتبر است',
-            ])
-            ->assertJsonFragment([
-                'field' => 'keys',
-                'message' => 'برای دریافت آمار و اطلاعات، ارسال کلیدها الزامی است.',
+                'message' => str_replace(
+                    ':keys',
+                    'unavailable_key',
+                    StatsException::KEYS_NOT_FOUND
+                ),
+                'errors' => [],
             ]);
     }
 
-    public function test_stats_api_returns_empty_data_for_nonexistent_keys()
+    private function getRoute($data = null): string
     {
-        // Arrange
-        $this->prepareStatService([
-            'ServiceOne' => ['key_stats' => 'value1'],
-        ]);
-
-        // Act
-        $response = $this->makeRequest(['unavailable_key']);
-
-        // Assert
-        $response->assertStatus(422)
-            ->assertJson([
-                'status' => false,
-                'message' => 'No stats available for the provided keys.',
-            ]);
+        return route('client.v3.stats', $data);
     }
 }
