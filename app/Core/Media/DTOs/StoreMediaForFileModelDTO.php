@@ -28,7 +28,8 @@ class StoreMediaForFileModelDTO
         private readonly ?string $collectionName = null,
         private readonly ?string $title = null,
         private readonly ?string $keyName = null,
-        private ?MediaStatusEnum $status = null
+        private ?MediaStatusEnum $status = null,
+        private readonly ?string $mediaCustomRule = null
     ) {
         if (null === $this->status) {
             $this->status = MediaStatusEnum::ACTIVE;
@@ -63,5 +64,10 @@ class StoreMediaForFileModelDTO
     public function getKeyName(): ?string
     {
         return $this->keyName;
+    }
+
+    public function getRequestedCustomRule(): ?string
+    {
+        return $this->mediaCustomRule;
     }
 }

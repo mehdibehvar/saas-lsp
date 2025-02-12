@@ -23,15 +23,16 @@ use Illuminate\Http\UploadedFile;
 class StoreMediaDTO
 {
     public function __construct(
-        private readonly int                       $entityId,
-        private readonly string                    $entityType,
+        private readonly int $entityId,
+        private readonly string $entityType,
         private readonly \SplFileInfo|UploadedFile $file,
-        private readonly ?string                   $collectionName = null,
-        private readonly ?string                   $title = null,
-        private readonly ?string                   $keyName = null,
-        private ?MediaStatusEnum                   $status = null,
-        private readonly bool                      $clearMedia = true,
-        private readonly bool                      $uploadStream = false
+        private readonly ?string $collectionName = null,
+        private readonly ?string $title = null,
+        private readonly ?string $keyName = null,
+        private ?MediaStatusEnum $status = null,
+        private readonly bool $clearMedia = true,
+        private readonly bool $uploadStream = false,
+        private readonly ?string $mediaCustomRule = null
     ) {
         if (null === $this->status) {
             $this->status = MediaStatusEnum::ACTIVE;
@@ -81,5 +82,10 @@ class StoreMediaDTO
     public function getUploadStream(): bool
     {
         return $this->uploadStream;
+    }
+
+    public function getRequestedCustomRule(): ?string
+    {
+        return $this->mediaCustomRule;
     }
 }
