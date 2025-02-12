@@ -64,3 +64,6 @@
     @relativeInclude('partials._modal-refund-link')
     @relativeInclude('partials._modal-add-free-registration')
 @endsection
+@section('footer')
+    <script src="{{ Vite::asset('resources/assets/js/pages/lms/lms-enrollment-list.js') }}" type="module"></script>
+@endsection
