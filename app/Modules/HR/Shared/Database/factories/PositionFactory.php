@@ -2,6 +2,7 @@
 
 namespace App\Modules\HR\Shared\Database\factories;
 
+use App\Core\Access\Entities\Role;
 use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -16,7 +17,7 @@ class PositionFactory extends Factory
             'name_en'  => $this->faker->name(),
             'is_hiring' => $this->faker->boolean(),
             'meta' => json_encode([]),
-            'roles' => json_encode([]),
+            'roles' => [Role::factory()->create()->id],
         ];
     }
 }
