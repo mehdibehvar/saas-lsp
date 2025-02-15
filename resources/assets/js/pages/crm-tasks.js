@@ -329,8 +329,8 @@ const taskAfterFailedAction = (data) => {
   v3handleError(form, response);
 };
 
-const manualTaskAfterFailedAction = (data) => {        
-v3handleError(data.tag, data.response) 
+const manualTaskAfterFailedAction = (data) => {
+  v3handleError(data.tag, data.response);
 };
 
 window.reloadCurrentTask = reloadCurrentTask;
