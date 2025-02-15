@@ -147,7 +147,8 @@ class CollectCacheModel
             return false;
         }
 
-        return in_array(CacheableModel::class, class_uses($entityClass), true) &&
+        return class_exists($entityClass) &&
+            in_array(CacheableModel::class, class_uses($entityClass), true) &&
             property_exists($entityClass, 'cacheKey') &&
             is_array($entityClass::$cacheKey);
     }
