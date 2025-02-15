@@ -103,4 +103,5 @@ export const cleanErrorFields = (form) => {
     const msg = $(this);
     msg.remove();
   });
+  alertBox.addClass('d-none');
 };

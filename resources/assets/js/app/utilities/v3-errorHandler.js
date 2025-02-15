@@ -23,6 +23,13 @@ if (error && alertBox.length > 0) {
 toast(error.message, 'danger', 5000, 'top-left', index * 70 + 110);///if there is no alert box, show error message in toast
 }
 };
+const errorMessageElement = (err)=>{
+  if (err.field==='custom-error') {    
+    return err.message;
+  } else {
+   return `<span class="error-field text-danger-85">${err.message}</span>`;
+  }
+};
 
 export const v3handleError = (form, response) => {
   if (response.errors) {
@@ -33,11 +40,10 @@ export const v3handleError = (form, response) => {
     }
     response.errors.forEach((err, index) => {
       const fieldError = form.find(
-        `input[name="${err.field}"], select[name="${err.field}"], textarea[name="${err.field}"]`,
+        `input[name="${err.field}"], select[name="${err.field}"], textarea[name="${err.field}"],.${err.field}`,
       );
-      const errorMessageElement = `<span class="error-field text-danger-85">${err.message}</span>`;
-      if (fieldError.length > 0) {
-        $(errorMessageElement).insertAfter($(fieldError).parent());
+      if (fieldError.length > 0) {        
+        $(errorMessageElement(err)).insertAfter($(fieldError).parent());
       } else {
         showErrorsInAlertBox(err,index,form);///if there is no field error, show error message in alert box
       }
