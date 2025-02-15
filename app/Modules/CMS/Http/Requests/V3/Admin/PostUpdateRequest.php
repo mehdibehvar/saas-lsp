@@ -50,17 +50,40 @@ class PostUpdateRequest extends BaseRequest
     public function rules()
     {
         return [
-            'slug'       => ['required', 'string', 'min:3', Rule::unique('cms_posts', 'slug')->ignore($this->route('id'))->whereNull('deleted_at')],
-            'wp_slug'    => 'required|string|min:3',
-            'content'    => 'required|string|min:3',
-            'type'       => ['required', 'in:' . implode(',', array_column(PostType::cases(), 'value'))],
-            'creator_id' => 'required|exists:users,id',
-            'author_id'  => 'required|exists:users,id',
-            'title'      => 'required|string|min:3',
-            'status'     => ['required', 'in:' . implode(',', array_column(PostStatus::cases(), 'value'))],
+            'slug'          => ['required', 'string', 'min:3', Rule::unique('cms_posts', 'slug')->ignore($this->route('id'))->whereNull('deleted_at')],
+            'wp_slug'       => 'nullable|string|min:3',
+            'content'       => 'required|string|min:3',
+            'type'          => ['required', 'in:' . implode(',', array_column(PostType::cases(), 'value'))],
+            'author_id'     => 'required|exists:users,id',
+            'post_title'         => 'required|string|min:3',
+            'status'        => ['required', 'in:' . implode(',', array_column(PostStatus::cases(), 'value'))],
+            'is_featured'   => 'boolean',
+            'deadline'      => 'nullable|date',
+            'category_ids'  => 'array',
+            'category_ids.*' => 'exists:core_terms,id',
+            'main_category' => 'exists:core_terms,id',
+            'tag_ids'       => 'array',
+            'tag_ids.*'     => 'exists:core_terms,id',
+            'persona_ids'   => 'array',
+            'persona_ids.*' => 'exists:core_personas,id',
+            'vocabulary_en' => 'nullable|string',
+            'vocabulary_fa' => 'nullable|string',
+            'seo'          => 'array',
         ];
     }
 
+    /**
+     * Prepare the data for validation.
+     *
+     * @author Behnam Moradi
+     */
+    protected function prepareForValidation(): void
+    {
+        $this->merge([
+            'is_featured' => filter_var($this->is_featured ?? false, FILTER_VALIDATE_BOOLEAN),
+        ]);
+    }
+    
     /**
      * Get custom validation error messages.
      *
@@ -72,17 +95,29 @@ class PostUpdateRequest extends BaseRequest
     {
         return [
             'slug.required'       => 'نامک نمی تواند خالی باشد',
-            'slug.min'            => 'نامک باید حداقل 3 کاراکتر باشد',
-            'slug.unique'         => 'نامک تکراری است',
-            'wp_slug.required'    => 'نامک نمی تواند خالی باشد',
-            'content.required'    => 'متن نمی تواند خالی باشد',
-            'content.min'         => 'متن باید حداقل 3 کاراکتر باشد',
-            'type.required'       => 'نوع نمی تواند خالی باشد',
-            'creator_id.required' => 'کاربر ایجاد کننده نمی تواند خالی باشد',
-            'author_id.required'  => 'کاربر نمی تواند خالی باشد',
-            'title.required'      => 'عنوان نمی تواند خالی باشد',
-            'title.min'           => 'عنوان باید حداقل 3 کاراکتر باشد',
-            'status.required'     => 'وضعیت نمی تواند خالی باشد',
+            'slug.min'           => 'نامک باید حداقل 3 کاراکتر باشد',
+            'slug.unique'        => 'نامک تکراری است',
+            'content.required'   => 'متن نمی تواند خالی باشد',
+            'content.min'        => 'متن باید حداقل 3 کاراکتر باشد',
+            'type.required'      => 'نوع نمی تواند خالی باشد',
+            'type.in'           => 'نوع مقاله نامعتبر است',
+            'author_id.required' => 'نویسنده نمی تواند خالی باشد',
+            'author_id.exists'   => 'نویسنده انتخاب شده معتبر نیست',
+            'title.required'     => 'عنوان نمی تواند خالی باشد',
+            'title.min'          => 'عنوان باید حداقل 3 کاراکتر باشد',
+            'status.required'    => 'وضعیت نمی تواند خالی باشد',
+            'status.in'         => 'وضعیت نامعتبر است',
+            'deadline.date'      => 'فرمت تاریخ ددلاین نامعتبر است',
+            'category_ids.array' => 'فرمت دسته‌بندی‌ها نامعتبر است',
+            'category_ids.*.exists' => 'دسته‌بندی انتخاب شده معتبر نیست',
+            'tag_ids.array'      => 'فرمت برچسب‌ها نامعتبر است',
+            'tag_ids.*.exists'   => 'برچسب انتخاب شده معتبر نیست',
+            'persona_ids.array'  => 'فرمت پرسوناها نامعتبر است',
+            'persona_ids.*.exists' => 'پرسونای انتخاب شده معتبر نیست',
+            'seo.title.max'     => 'عنوان سئو نمی‌تواند بیشتر از 60 کاراکتر باشد',
+            'seo.description.max' => 'توضیحات سئو نمی‌تواند بیشتر از 160 کاراکتر باشد',
+            'seo.canonical.url' => 'آدرس canonical نامعتبر است',
+            'seo.robots.in'    => 'مقدار robots نامعتبر است'
         ];
     }
 }

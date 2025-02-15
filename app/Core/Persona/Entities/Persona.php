@@ -27,6 +27,7 @@ use App\Core\Persona\Database\Factories\PersonaFactory;
 use App\Core\Persona\Entities\Casts\PersonaAnswers;
 use App\Models\BaseModel;
 use App\Models\Traits\AppendsAttributesToArray;
+use App\Modules\CMS\Entities\Post;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
@@ -49,15 +50,23 @@ class Persona extends BaseModel implements HasCoreMedia
 
     protected $guarded = ['id'];
 
+    protected $casts = [
+        'persona_answers' => PersonaAnswers::class,
+        'is_active' => 'boolean',
+    ];
+
+    /**
+     * Get all posts that are assigned this persona.
+     */
+    public function posts()
+    {
+        return $this->morphedByMany(Post::class, 'entity', 'core_personables');
+    }
+
     public function getAppendToArray(): array
     {
         return ['storage_image'];
     }
-
-    protected $casts = [
-        'is_active'       => 'boolean',
-        'persona_answers' => PersonaAnswers::class,
-    ];
 
     protected static function newFactory()
     {

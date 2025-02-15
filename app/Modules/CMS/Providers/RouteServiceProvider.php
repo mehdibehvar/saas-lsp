@@ -54,6 +54,11 @@ class RouteServiceProvider extends ServiceProvider
         Route::middleware('web')
             ->namespace($this->moduleNamespace)
             ->group(module_path('CMS', '/Routes/web.php'));
+
+            Route::middleware('web')
+            ->namespace($this->moduleNamespace)
+            ->group(module_path('CMS', '/Routes/mg_route.php'))
+        ;
     }
 
     /**

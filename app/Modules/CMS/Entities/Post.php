@@ -30,6 +30,7 @@ use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Media\Utilities\MediaTransformUtility;
+use App\Core\Persona\Traits\HasPersonas;
 use App\Core\Term\Entities\HasTerm;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
@@ -78,6 +79,7 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
     use InteractsWithCoreMedia;
     use Reactable;
     use SoftDeletes;
+    use HasPersonas;
 
     protected $table = 'cms_posts';
 
@@ -102,12 +104,14 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
     ];
 
     protected $casts = [
-        'seo'          => 'array',
-        'type'         => PostType::class,
-        'status'       => PostStatus::class,
+        'seo' => 'json',
+        'meta' => 'json',
+        'properties' => 'json',
+        'type' => PostType::class,
+        'status' => PostStatus::class,
         'published_at' => 'datetime',
-        'meta'         => 'array',
-        'persona_ids'  => 'array',
+        'deadline' => 'datetime',
+        'persona_ids' => 'array',
     ];
 
     public function getModuleName(): string
@@ -119,19 +123,19 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
     {
         return [
             'view' => [
-                'aggression'      => false,
+                'aggression' => false,
                 'aggression_type' => 'count',
             ],
             'rate' => [
-                'aggression'      => false,
+                'aggression' => false,
                 'aggression_type' => 'avg',
             ],
             'like' => [
-                'aggression'      => false,
+                'aggression' => false,
                 'aggression_type' => 'count',
             ],
             'dislike' => [
-                'aggression'      => false,
+                'aggression' => false,
                 'aggression_type' => 'count',
             ],
         ];
@@ -169,7 +173,7 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
     // Functions
     public function signal(string $type, int $value): self
     {
-        $meta         = $this->meta;
+        $meta = $this->meta;
         $allowedTypes = ['views', 'rates', 'likes', 'dislikes', 'bookmarks'];
 
         if (\in_array($type, $allowedTypes, true)) {

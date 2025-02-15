@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Modules\CMS\Repositories;
 
 use App\Modules\CMS\Entities\Post;
+use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Enums\PostStatus;
 use App\Repositories\BaseRepository;
 use Illuminate\Database\Eloquent\Collection;

@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -22,28 +22,48 @@ use App\Modules\CMS\Http\Requests\V3\Admin\PostStoreRequest;
 use App\Modules\CMS\Http\Requests\V3\Admin\PostUpdateRequest;
 use App\Modules\CMS\Http\Transformers\V3\Admin\PostTransformer;
 use App\Modules\CMS\Repositories\PostRepository;
+use App\Modules\CMS\Services\PostService;
+use App\Modules\CMS\DTOs\PostModifyDTO;
 use Illuminate\Http\JsonResponse;
 
+/**
+ * PostController class
+ */
 class PostController extends BaseAdminAPIController
 {
-    public function __construct(PostRepository $repository, PostTransformer $transformer)
-    {
+    private readonly PostService $postService;
+
+    public function __construct(
+        PostRepository $repository,
+        PostTransformer $transformer,
+        PostService $postService
+    ) {
         parent::__construct($repository, $transformer);
+        $this->postService = $postService;
     }
 
     public function store(PostStoreRequest $request): JsonResponse
     {
-        $model = $this->repository->create($request->validated());
+        $dto = PostModifyDTO::fromRequest($request->validated());
+        $model = $this->postService->handle($dto);
 
-        return $this->response->success($this->transformer->transformOne($model)->toArray());
+        return $this->response->success(
+            $this->transformer->transformOne($model)->toArray(),
+            trans('cms::success-messages.created')
+        );
     }
 
     public function update(int $id, PostUpdateRequest $request): JsonResponse
     {
-        $model = $this->repository->update($request->validated(), $id);
+        $dto = PostModifyDTO::fromRequest($request->validated());
+        $model = $this->postService->handle($dto, $id);
 
-        return $this->response->success($this->transformer->transformOne($model)->toArray());
+        return $this->response->success(
+            $this->transformer->transformOne($model)->toArray(),
+            trans('cms::success-messages.updated')
+        );
     }
+
 
     public function delete(int $id): JsonResponse
     {

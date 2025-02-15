@@ -26,7 +26,7 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('cms/post')->name('cms.post.')->group(static function (): void {
     Route::get('list', [PostShowController::class, 'list'])->name('list');
     Route::get('add', [PostShowController::class, 'add'])->name('add');
-    Route::get('{post}/edit', [PostShowController::class, 'edit'])->name('edit');
+    // Route::get('{post}/edit', [PostShowController::class, 'edit'])->name('edit');
     Route::post('create', [PostController::class, 'create'])->name('create');
     Route::delete('{post}/delete', [PostController::class, 'delete'])->name('delete');
     Route::put('{post}/update', [PostUpdateController::class, 'update'])->name('update');

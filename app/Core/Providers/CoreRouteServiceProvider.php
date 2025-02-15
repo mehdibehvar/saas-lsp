@@ -26,16 +26,17 @@ use Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful;
 class CoreRouteServiceProvider extends ServiceProvider
 {
     protected $mapRoutesModule = [
-        'Brand'     => ['v3'],
+        'Brand' => ['v3'],
         'Attribute' => ['v3'],
-        'Platform'  => ['v3'],
-        'Term'      => ['v3'],
-        'Media'     => ['v3'],
-        'BPMS'      => ['v3'],
-        'Notify'    => ['v3'],
-        'Location'  => ['v3'],
-        'Comment'   => ['v3'],
-        'User'      => ['v3']
+        'Platform' => ['v3'],
+        'Term' => ['v3'],
+        'Media' => ['v3'],
+        'BPMS' => ['v3'],
+        'Notify' => ['v3'],
+        'Location' => ['v3'],
+        'Comment' => ['v3'],
+        'User' => ['v3'],
+        'Persona' => ['v3'],
     ];
 
     public function boot(): void

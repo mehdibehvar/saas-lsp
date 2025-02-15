@@ -28,7 +28,8 @@ class PostUpdated extends BaseBusinessEvent
 
     public function __construct(
         public Post $post,
-        public User $user
+        public readonly int $userId,
+        public readonly array $originalAttributes
     ) {
     }
 

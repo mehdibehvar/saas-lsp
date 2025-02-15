@@ -54,7 +54,7 @@ class PostPartialUpdateService
 
         $this->updateTerms($this->post);
 
-        event(new PostUpdated($this->post, $this->partialDTO->getUser()));
+        // event(new PostUpdated($this->post, $this->partialDTO->getUser()));
 
         return $this->post;
     }

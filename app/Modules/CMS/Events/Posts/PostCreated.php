@@ -28,8 +28,8 @@ class PostCreated extends BaseBusinessEvent
 
     public function __construct(
         public Post $post,
-        public User $author,
-        public User $user
+        public readonly int $authorId,
+        public readonly int $creatorId,
     ) {
     }
 

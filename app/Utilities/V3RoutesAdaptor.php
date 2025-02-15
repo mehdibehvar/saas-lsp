@@ -9,6 +9,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Route;
+use ReflectionMethod;
 
 class V3RoutesAdaptor
 {
@@ -28,8 +29,21 @@ class V3RoutesAdaptor
 
     private static function handleRequest(string $controller, string $controllerMethod, string $viewPath): View|Factory
     {
-        $responseData = resolve($controller)->{$controllerMethod}(request());
+        $r = new ReflectionMethod($controller, $controllerMethod);
+        $params = $r->getParameters();
+        $route = request()->route();
+        $arguments = [];
+        foreach ($params as $param) {
+            if (array_key_exists($param->getName(), $route->parameters())) {
+                $arguments[$param->getName()] = $route->parameters()[$param->getName()];
+            }
+            if ($param->getName() === 'request') {
+                $arguments['request'] = request();
+            }
+        }
         
+        $responseData = resolve($controller)->{$controllerMethod}(...$arguments);
+    
         $data = $responseData->getData();
         if(isset($data->meta) && isset($data->meta->pagination)) {
             $data->result = self::makePaginator($data->meta, collect($data->result));
