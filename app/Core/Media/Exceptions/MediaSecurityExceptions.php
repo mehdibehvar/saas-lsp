@@ -17,4 +17,8 @@ class MediaSecurityExceptions extends TechnicalException
         return new static('امنیت فایل آپلود شده مورد تایید نمیباشد. لطفا آن را بررسی  نمایید و یا با پشتیبانی تماس بگیرید (Code: '.$code.')');
     }
 
+    public static function fileHasDoubleExtension(): static
+    {
+        return new static('لطفا در نام فایل ارسال شده تنها برای پسوند فایل از نقطه استفاده نمایید.');
+    }
 }
