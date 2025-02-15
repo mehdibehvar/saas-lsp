@@ -21,7 +21,7 @@ class AdminAccessVerifier extends BaseVerifier
 
     public function verify(Request $request): AccessResponse
     {
-        $this->verifyIsAdminRoute($request);
+        if (!$this->isAdminRoute($request)) return $this->next($request);
 
         $module = $this->extractModuleFromUri($request);
         $requiredPermission = $this->methodPermissionMap[$request->method()];
@@ -39,13 +39,10 @@ class AdminAccessVerifier extends BaseVerifier
         return $this->next($request);
     }
 
-    private function verifyIsAdminRoute(Request $request): void
+    private function isAdminRoute(Request $request): bool
     {
         $currentRouteName = $request->route()->getName();
-
-        if (!($currentRouteName && Str::containsAll($currentRouteName, ['.admin.', '.v3.']))) {
-            $this->next($request);
-        }
+        return $currentRouteName && Str::containsAll($currentRouteName, ['.admin.', '.v3.']);
     }
 
     private function extractModuleFromUri(Request $request): string

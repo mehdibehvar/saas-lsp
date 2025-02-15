@@ -57,6 +57,25 @@ class AdminAccessVerifierTest extends BaseAccessVerifierTest
         $response->assertOk();
     }
 
+    public function test_client_api_routes_skip_admin_access_check()
+    {
+        // arrange
+        $route = $this->collectClientGetRoute();
+        $position = Position::factory()->create();
+
+        $user = User::factory()
+            ->withPermissions([$this->faker->word.":".$this->faker->word])
+            ->withPosition($position->name_en)
+            ->create();
+
+        // act
+        $response = $this->actingAsAdmin($user)
+            ->getJson($route->uri());
+
+        // assert
+        $response->assertOk();
+    }
+
     private function extractModuleFromUri(string $uri): string
     {
         $uri = trim($uri, '/');
