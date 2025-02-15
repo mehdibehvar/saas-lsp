@@ -14,20 +14,20 @@ export const toastErrorMessages = (response) => {
   }
 };
 const showErrorsInAlertBox = (error, index, form) => {
-  const alertBox = form.find('.errors-alert-box .alert'); ///a div with alert class in div with errors-alert-box class
-  alertBox.removeClass('d-none');
+  const alertBox = form.find('.errors-alert-box');
   if (error && alertBox.length > 0) {
-    const errorMessageElement = `<span class="error-msg">${sanitizeString(error.message)}</span>`;
-    alertBox.append(errorMessageElement);
+    if (error.customError) {
+      alertBox.append(error.customError);
+    } else {
+      alertBox.find('.errors-alert').removeClass('d-none');
+      const errorMessageElement = `<span class="error-msg">${sanitizeString(error.message)}</span>`;
+      alertBox.find('.errors-alert').append(errorMessageElement);
+    }
   } else {
     toast(error.message, 'danger', 5000, 'top-left', index * 70 + 110); ///if there is no alert box, show error message in toast
   }
 };
 const errorMessageElement = (err) => {
-  if (err.customError) {
-    return err.customError;
-  }
-
   return `<span class="error-field text-danger-85">${err.message}</span>`;
 };
 
@@ -40,7 +40,7 @@ export const v3handleError = (form, response) => {
     }
     response.errors.forEach((err, index) => {
       const fieldError = form.find(
-        `input[name="${err.field}"], select[name="${err.field}"], textarea[name="${err.field}"],.${err.field}`,
+        `input[name="${err.field}"], select[name="${err.field}"], textarea[name="${err.field}"]`,
       );
       if (fieldError.length > 0) {
         $(errorMessageElement(err)).insertAfter($(fieldError).parent());
@@ -49,8 +49,7 @@ export const v3handleError = (form, response) => {
       }
     });
   } else if (response.data.customError) {
-    console.log(response.data);
-    $(errorMessageElement(response.data)).insertAfter($('.custom-error').parent());
+    showErrorsInAlertBox(response.data, 0, form);
   } else {
     toastErrorMessages(response);
   }

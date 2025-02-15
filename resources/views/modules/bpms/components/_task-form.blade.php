@@ -12,10 +12,7 @@
     <input type="hidden" name="owner" value="{{ $task->owner_id }}">
     @endif
     <div class="errors-alert-box">
-        <div class="alert bg-danger d-none flex-column align-items-start gap-1"></div>
-        <div class="custom-error-parent">
-            <div class="custom-error"></div>
-        </div>
+        <div class="errors-alert d-none alert bg-danger  flex-column align-items-start gap-1"></div>
     </div>
     <div class="col-xxl-4 col-md-6">
         <div class="input-group">

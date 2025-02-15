@@ -98,10 +98,8 @@ export const cleanErrorFields = (form) => {
     const errorField = $(this);
     errorField.remove();
   });
-  const alertBox=  form.find('.errors-alert-box .alert');
-  alertBox.length > 0 && alertBox.find('.error-msg').each(function () {
-    const msg = $(this);
-    msg.remove();
-  });
-  alertBox.addClass('d-none');
+  const alertBox=  form.find('.errors-alert-box');
+  alertBox.find('.errors-alert').empty();
+  alertBox.find('.errors-alert').addClass('d-none');
+  alertBox.find('.custom-error').remove();
 };

@@ -1,4 +1,4 @@
-<div class="alert bg-danger">
+<div class="custom-error alert bg-danger mt-1">
     پیش از این یک تسک تکراری با مشخصات زیر در سیستم ثبت شده است و امکان ثبت تکراری وجود ندارد  <br/>
 
     {{ $duplicatedTask->full_name }} / {{ $duplicatedTask->mobile }} / {{ $duplicatedTask->email }} <br/>
