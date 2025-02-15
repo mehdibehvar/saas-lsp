@@ -6,9 +6,9 @@ use App\Core\User\Entities\User;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Services\FilterBuilderService;
 use Tests\APITestBase;
 use Tests\APITestInterface;
-use Tests\V3Filter;
 
 final class LMSProductItemIndexAPITest extends APITestBase implements APITestInterface
 {
@@ -29,15 +29,15 @@ final class LMSProductItemIndexAPITest extends APITestBase implements APITestInt
                     ->create();
             });
 
-        $filter = V3Filter::new()
+        $filter = (new FilterBuilderService())
             ->otherParams('product_id', $product->id)
-            ->search('type', 2)
-            ->search('is_on_sale', true)
-            ->includes('chapter.product');
+            ->addComparisonFilter('type', '=', 2)
+            ->addComparisonFilter('is_on_sale', '=', true)
+            ->includeRelation(['chapter.product']);
 
         // Act
         $response = $this->actingAsGuess()
-            ->getJson($this->getRoute($filter->all()));
+            ->getJson($this->getRoute($filter->getFilters()));
 
         // Assert
         $response->assertStatus(403);
@@ -64,15 +64,15 @@ final class LMSProductItemIndexAPITest extends APITestBase implements APITestInt
             });
         ProductItem::factory()->count(5)->for($product2)->chapter()->create();
 
-        $filter = V3Filter::new()
+        $filter = (new FilterBuilderService())
             ->otherParams('product_id', $product1->id)
-            ->search('type', 2)
-            ->search('is_on_sale', true)
-            ->includes('parent.product');
+            ->addComparisonFilter('type', '=', 2)
+            ->addComparisonFilter('is_on_sale', '=', true)
+            ->includeRelation(['parent.product']);
 
         // Act
         $response = $this->actingAsClient($user)
-            ->getJson($this->getRoute($filter->all()));
+            ->getJson($this->getRoute($filter->getFilters()));
 
         // Assert
         $this->assertSuccessAPIResponse($response);

@@ -414,6 +414,7 @@ import {lmsProductApi, lmsProductItemApi} from "../../../../../assets/js/app/uti
 import {toastSuccessMessage} from "../../../../../assets/js/app/utilities/v3-successHandler";
 import {get, post, put, del} from "../../../../../assets/js/app/utilities/httpClient/httpClient";
 import {ProductItemType, ElementAction} from "./util";
+import {filterBuilderService} from "../../../../../assets/js/app/filterBuilderService";
 
 export default {
   components: {
@@ -484,9 +485,11 @@ export default {
   async mounted() {
     try {
       this.isLoading = true
-      const response = await get(
-          lmsProductApi.PRODUCT_SHOW(this.productId) + `?includes=chaptersAndHeadings.items&withCount=chaptersAndHeadings.items.media`
-      );
+      const filter = (new filterBuilderService(lmsProductApi.PRODUCT_SHOW(this.productId)))
+          .includeRelation(['chaptersAndHeadings.items'])
+          .withCountRelation(['chaptersAndHeadings.items.media']);
+
+      const response = await get(filter.buildURL());
 
       if (response.status === true) {
         this.product = response.result;
@@ -617,9 +620,12 @@ export default {
       let productId = this.productId;
       try {
         this.isLoading = true
-        const response = await get(
-            lmsProductItemApi.PRODUCT_ITEM_INDEX + `?search=product_id:${productId};type:1;title:${query};&searchFields=title:like;type:=;product_id:!=;&searchJoin=and`
-        );
+        const filter = (new filterBuilderService(lmsProductItemApi.PRODUCT_ITEM_INDEX))
+            .addComparisonFilter('product_id', '!=', productId)
+            .addComparisonFilter('type', '=', 1)
+            .addSearchFilter('title', query);
+
+        const response = await get(filter.buildURL());
 
         if (response.status === true) {
           this.importedChapters.chapters = response.result;

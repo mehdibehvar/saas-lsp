@@ -6,9 +6,9 @@ use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Enums\ProductType;
+use App\Services\FilterBuilderService;
 use Tests\APITestBase;
 use Tests\APITestInterface;
-use Tests\V3Filter;
 
 class LMSProductShowAPITest extends APITestBase implements APITestInterface
 {
@@ -44,13 +44,13 @@ class LMSProductShowAPITest extends APITestBase implements APITestInterface
                 'type' => ProductItemType::Kata,
             ]);
         });
-        $filter = V3Filter::new()
-            ->includes('chaptersAndHeadings.items')
-            ->withCounts('chaptersAndHeadings.items.media');
+        $filter = (new FilterBuilderService())
+            ->includeRelation(['chaptersAndHeadings.items'])
+            ->withCountRelation(['chaptersAndHeadings.items.media']);
 
         // Act
         $response = $this->actingAsAdmin()
-            ->getJson($this->getRoute($product->id, $filter->all()));
+            ->getJson($this->getRoute($product->id, $filter->getFilters()));
 
         // Assert
         $this->assertSuccessAPIResponse($response);

@@ -129,6 +129,10 @@ class UpdateOrCreateProductValidator extends EntityValidator
 
     protected function prepareForValidation(): void
     {
-        $this->requestData['faculty_share'] = array_filter($this->requestData['faculty_share']);
+        $length = count($this->requestData['faculty_id']);
+        $this->requestData['faculty_share'] = array_slice($this->requestData['faculty_share'], 0, $length);
+        $this->requestData['faculty_type'] = array_slice($this->requestData['faculty_type'], 0, $length);
+        $this->requestData['faculty_level'] = array_slice($this->requestData['faculty_level'], 0, $length);
+        $this->requestData['faculty_is_main'] = array_slice($this->requestData['faculty_is_main'], 0, $length);
     }
 }
