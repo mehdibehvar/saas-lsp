@@ -1,6 +1,7 @@
 import select2 from 'select2';
 import '../../../../node_modules/select2/dist/css/select2.css';
 import templates from './select2-templates';
+import {filterBuilderService} from "../app/filterBuilderService";
 
 const select2Elements = [
     {selector: '.select2', placeholder: 'انتخاب کنید'},
@@ -92,10 +93,12 @@ function buildSearchParams(searchableFields, searchValue) {
     if (!searchableFields) return {s: searchValue.trim()};
 
     const fieldsArray = searchableFields.split(',').map(field => field.trim());
-    return {
-        search: fieldsArray.map(field => `${field}:${searchValue}`).join(';'),
-        searchFields: `;${fieldsArray.map(field => `${field}:like`).join(';')}`,
-    };
+
+    const filter = new filterBuilderService('');
+
+    fieldsArray.map(field => filter.addSearchFilter(field, searchValue))
+
+    return filter.setOrJoin().getFilters();
 }
 
 

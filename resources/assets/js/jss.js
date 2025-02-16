@@ -23,7 +23,6 @@ import './app/inline-search.js';
 
 import './app/ajax-form.js';
 
-
 import './app/tooltiper.js';
 
 import './app/uploader.js';
@@ -67,7 +66,6 @@ import './app/text-copy.js';
 import './app/custom-nestable.js';
 
 import './app/utilities/video-drm-text';
-
 
 import './app/input-color.js';
 
