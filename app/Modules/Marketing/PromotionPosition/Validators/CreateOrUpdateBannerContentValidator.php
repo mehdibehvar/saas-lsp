@@ -38,4 +38,9 @@ class CreateOrUpdateBannerContentValidator extends EntityValidator
             'unique_id'                  => 'string|size:32',
         ];
     }
+
+    public function prepareForValidation(): void
+    {
+        $this->requestData['is_active'] = $this->requestData['is_active'] ?? 0;
+    }
 }

@@ -50,7 +50,7 @@ class BannerContentService
         $data = $this->prepareData($request);
 
         return $request->filled('banner_content_id')
-            ? $this->updateBannerContent($request->get('banner_content_id'), $data)
+            ? $this->updateBannerContent((int) $request->get('banner_content_id'), $data)
             : $this->createBannerContent($data, $request->get('unique_id'));
     }
 

@@ -39,6 +39,9 @@ class RouteServiceProvider extends ServiceProvider
                 ->group(module_path('Marketing', $route));
         }
 
+        Route::middleware('web')
+            ->group(module_path('marketing','PromotionPosition/Routes/mg_route.php'));
+        ;
     }
 
     protected function mapApiRoutes()
