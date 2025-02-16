@@ -19,6 +19,6 @@ class MediaSecurityExceptions extends TechnicalException
 
     public static function fileHasDoubleExtension(): static
     {
-        return new static('لطفا در نام فایل ارسال شده تنها برای پسوند فایل از نقطه استفاده نمایید.');
+        return new static('در نام فایل، امکان استفاده از نقطه وجود ندارد. نام فایل فقط می‌تواند یک نقطه داشته باشد که برای مشخص کردن فرمت فایل استفاده می‌شود.');
     }
 }
