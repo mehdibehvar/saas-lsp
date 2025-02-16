@@ -19,12 +19,10 @@ namespace App\Modules\CMS\Http\Transformers\V3\Admin;
 
 use App\Core\Comment\Http\Transformers\V3\Admin\CommentTransformer;
 use App\Core\Media\Http\Transformers\V3\Admin\MediaTransformer;
+use App\Core\Persona\Http\Transformers\V3\Admin\PersonaTransformer;
 use App\Core\Term\Http\Transformers\V3\Admin\TermTransformer;
 use App\Core\User\Http\Transformers\V3\Admin\UserTransformer;
-use App\Core\Persona\Http\Transformers\V3\Admin\PersonaTransformer;
 use App\Modules\CMS\Entities\Post;
-use App\Modules\CMS\Http\Transformers\V3\Admin\HookTransformer;
-use App\Modules\CMS\Repositories\PostRepository;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
@@ -130,7 +128,6 @@ class PostTransformer extends BaseTransformer
         return $this->item($user, new UserTransformer($this->request), 'creator');
     }
 
-
     public function includeMedia(Post $post): Collection
     {
         $media = $post->media;
@@ -139,7 +136,7 @@ class PostTransformer extends BaseTransformer
     }
 
     /**
-     * Include personas related to the post
+     * Include personas related to the post.
      */
     public function includePersonas(Post $post): Collection
     {

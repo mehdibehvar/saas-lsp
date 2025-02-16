@@ -84,7 +84,7 @@
 
     document.addEventListener('DOMContentLoaded', () => {
         const selectedCategories = @json($categories);
-        
+
         fetch(`{!! route('core.term.api.admin.v3.term.index') !!}?search=type:${@json($type)};module:${@json($module)}&searchFields=type;module&searchJoin=and&per_page=900&field_sets={"core_terms":"id,name_fa,parent_id"}`)
             .then(response => response.json())
             .then(data => {

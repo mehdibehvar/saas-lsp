@@ -26,17 +26,17 @@ use Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful;
 class CoreRouteServiceProvider extends ServiceProvider
 {
     protected $mapRoutesModule = [
-        'Brand' => ['v3'],
+        'Brand'     => ['v3'],
         'Attribute' => ['v3'],
-        'Platform' => ['v3'],
-        'Term' => ['v3'],
-        'Media' => ['v3'],
-        'BPMS' => ['v3'],
-        'Notify' => ['v3'],
-        'Location' => ['v3'],
-        'Comment' => ['v3'],
-        'User' => ['v3'],
-        'Persona' => ['v3'],
+        'Platform'  => ['v3'],
+        'Term'      => ['v3'],
+        'Media'     => ['v3'],
+        'BPMS'      => ['v3'],
+        'Notify'    => ['v3'],
+        'Location'  => ['v3'],
+        'Comment'   => ['v3'],
+        'User'      => ['v3'],
+        'Persona'   => ['v3'],
     ];
 
     public function boot(): void
@@ -158,7 +158,7 @@ class CoreRouteServiceProvider extends ServiceProvider
 
         Route::prefix('api/v3')
             ->middleware('api')
-            /**
+            /*
              * The SetAPIGuard middleware modifies the Auth guard to use the API guard,
              * which results in an exception being thrown because the `login` method is
              * not implemented in the API guard.

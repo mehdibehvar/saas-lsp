@@ -17,9 +17,9 @@ declare(strict_types = 1);
 
 namespace App\Modules\CMS\Repositories;
 
+use App\Modules\CMS\Criteria\RelatedHooksCriteria;
 use App\Modules\CMS\Entities\Hook;
 use App\Repositories\BaseRepository;
-use App\Modules\CMS\Criteria\RelatedHooksCriteria; 
 
 class HookRepository extends BaseRepository
 {

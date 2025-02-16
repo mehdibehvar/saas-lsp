@@ -41,10 +41,10 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
  */
 class Persona extends BaseModel implements HasCoreMedia
 {
+    use AppendsAttributesToArray;
     use HasAttachment;
     use HasFactory;
     use InteractsWithCoreMedia;
-    use AppendsAttributesToArray;
 
     protected $table = 'core_personas';
 
@@ -52,7 +52,7 @@ class Persona extends BaseModel implements HasCoreMedia
 
     protected $casts = [
         'persona_answers' => PersonaAnswers::class,
-        'is_active' => 'boolean',
+        'is_active'       => 'boolean',
     ];
 
     /**

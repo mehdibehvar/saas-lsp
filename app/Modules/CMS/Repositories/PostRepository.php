@@ -18,7 +18,6 @@ declare(strict_types = 1);
 namespace App\Modules\CMS\Repositories;
 
 use App\Modules\CMS\Entities\Post;
-use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Enums\PostStatus;
 use App\Repositories\BaseRepository;
 use Illuminate\Database\Eloquent\Collection;
@@ -85,7 +84,7 @@ class PostRepository extends BaseRepository
         // Get IDs first for better performance
         $categoryIds = $post->categories()->pluck('core_terms.id')->toArray();
         $tagIds      = $post->tags()->pluck('core_terms.id')->toArray();
-        $limit = (int) setting('cms_related_posts_count', 5);
+        $limit       = (int) setting('cms_related_posts_count', 5);
 
         if (empty($categoryIds) && empty($tagIds)) {
             return collect();

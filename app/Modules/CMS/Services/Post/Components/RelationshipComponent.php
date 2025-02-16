@@ -1,27 +1,37 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
 
 namespace App\Modules\CMS\Services\Post\Components;
 
+use App\Core\Term\Repositories\TermRepository;
 use App\Modules\CMS\DTOs\PostModifyDTO;
 use App\Modules\CMS\Entities\Post;
-use App\Core\Term\Repositories\TermRepository;
 use App\Modules\CMS\Services\Post\Components\Contracts\PostOperationComponentInterface;
 
 /**
  * Handles relationship operations for posts.
- * 
+ *
  * This component manages the relationships between posts and their
  * associated terms (categories, tags) using the term repository.
  *
- * @package App\Modules\CMS\Services\Post\Components
  * @author Behnam Moradi
  */
 class RelationshipComponent implements PostOperationComponentInterface
 {
-    
-
     /**
      * Create a new RelationshipComponent instance.
      *
@@ -29,7 +39,8 @@ class RelationshipComponent implements PostOperationComponentInterface
      */
     public function __construct(
         private readonly TermRepository $termRepository
-    ) {}
+    ) {
+    }
 
     /**
      * Process post relationships.
@@ -37,8 +48,9 @@ class RelationshipComponent implements PostOperationComponentInterface
      * Syncs the post's relationships with categories and tags
      * using the term repository.
      *
-     * @param PostModifyDTO $dto The data transfer object containing post data
-     * @param Post|null $post The post entity to process
+     * @param PostModifyDTO $dto  The data transfer object containing post data
+     * @param null|Post     $post The post entity to process
+     *
      * @return Post The processed post entity with updated relationships
      */
     public function process(PostModifyDTO $dto, ?Post $post = null): Post
@@ -47,18 +59,18 @@ class RelationshipComponent implements PostOperationComponentInterface
             return $post;
         }
 
-        if ($dto->getCategoryIds() !== null || $dto->getTagIds() !== null) {
-            //Comment below: For hint on standard relationship usage.
+        if (null !== $dto->getCategoryIds() || null !== $dto->getTagIds()) {
+            // Comment below: For hint on standard relationship usage.
             // $post->categories()->sync($dto->getCategoryIds());
             $this->termRepository->syncTerms(
                 $post,
-                $dto->getTagIds() ?? [],
+                $dto->getTagIds()      ?? [],
                 $dto->getCategoryIds() ?? [],
                 $dto->getMainCategory()
             );
         }
 
-        if ($dto->getPersonaIds() !== null) {
+        if (null !== $dto->getPersonaIds()) {
             $post->personas()->sync($dto->getPersonaIds());
         }
 

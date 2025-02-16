@@ -144,7 +144,7 @@
                             <option
                                 @if($og['image:type'] ?? '' == 'image/jpg') selected="selected"
                                 @endif value="image/jpg">image/jpg
-                            </option>   
+                            </option>
                             <option
                                 @if($og['image:type'] ?? '' == 'image/jfif') selected="selected"
                                 @endif value="image/jfif">image/jfif
@@ -172,7 +172,7 @@
                         <label>عرض تصویر</label>
                         <input type="number" name="seo[og][image:width]"
                                value="{{ $og['image:width'] ?? '' }}">
-                    </div>  
+                    </div>
                 </div>
                 <div class="col-12">
                     <div class="input textarea">

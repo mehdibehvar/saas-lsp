@@ -15,7 +15,7 @@
     <div class="dash-content p-stable">
         <form class="d-flex gap-3"
             action="{{ isset($post) ? safe_route('cms.api.admin.v3.post.update', $post->id) : safe_route('cms.api.admin.v3.post.store') }}"
-            method="post" 
+            method="post"
             data-jsc="ajax-form"
             @if(empty($post)) data-backurl="{{ route('cms.post.list') }}" @endif
             {{-- @if(empty($post)) data-backurl="{{ route('cms.post.edit', $post->id) }}" @endif --}}
@@ -203,7 +203,7 @@
                         @else
                         @php
                         $gallery_unique_id = create_unique_id();
-                        @endphp 
+                        @endphp
                         <v-uploader :has-upload-btn="true" row-status-text="نمایش در مقاله" :has-gallerylistrow="true"
                             clear-media="0" collection-name="gallery" entity-type="{{ $morphClass }}"
                             entity-id="{{ $gallery_unique_id }}">

@@ -1,6 +1,19 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
 
 namespace App\Core\Persona\Traits;
 
@@ -34,7 +47,7 @@ trait HasPersonas
     /**
      * Detach personas from the model.
      *
-     * @param array|int|null $personaIds
+     * @param null|array|int $personaIds
      */
     public function detachPersonas($personaIds = null): void
     {
@@ -43,8 +56,6 @@ trait HasPersonas
 
     /**
      * Sync personas for the model.
-     *
-     * @param array $personaIds
      */
     public function syncPersonas(array $personaIds): void
     {

@@ -1,6 +1,19 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
 
 namespace App\Modules\CMS\Services\Post;
 
@@ -18,11 +31,10 @@ use App\Modules\CMS\Services\Post\Strategies\UpdatePostStrategy;
 
 /**
  * Factory for creating post operation strategies.
- * 
+ *
  * This factory is responsible for creating the appropriate post operation
  * strategy (create or update) and initializing all required components.
  *
- * @package App\Modules\CMS\Services\Post
  * @author Behnam Moradi
  */
 class PostOperationFactory
@@ -30,9 +42,9 @@ class PostOperationFactory
     /**
      * Create a new PostOperationFactory instance.
      *
-     * @param PostRepository $repository The repository for post operations
+     * @param PostRepository $repository     The repository for post operations
      * @param TermRepository $termRepository The repository for term operations
-     * @param MediaService $mediaService The service for media operations
+     * @param MediaService   $mediaService   The service for media operations
      */
     public function __construct(
         private readonly PostRepository $repository,
@@ -42,21 +54,23 @@ class PostOperationFactory
     }
 
     /**
-     * Create a post operation strategy based on the presence of an ID.
+     * Create a post operation strategy for creating new posts.
      *
-     * If an ID is provided, returns an update strategy, otherwise
-     * returns a create strategy.
-     *
-     * @param int|null $id The ID of the post to update, null for create
-     * @return PostOperationInterface The appropriate post operation strategy
+     * @return PostOperationInterface The create post operation strategy
      */
-    public function createOperation(?int $id = null): PostOperationInterface
+    public function createPostOperation(): PostOperationInterface
     {
-        $components = $this->createComponents();
+        return new CreatePostStrategy($this->createComponents());
+    }
 
-        return $id === null
-            ? new CreatePostStrategy($components)
-            : new UpdatePostStrategy($components, $this->repository);
+    /**
+     * Create a post operation strategy for updating existing posts.
+     *
+     * @return PostOperationInterface The update post operation strategy
+     */
+    public function updatePostOperation(): PostOperationInterface
+    {
+        return new UpdatePostStrategy($this->createComponents(), $this->repository);
     }
 
     /**

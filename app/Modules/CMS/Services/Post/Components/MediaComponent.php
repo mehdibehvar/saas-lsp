@@ -1,6 +1,19 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
 
 namespace App\Modules\CMS\Services\Post\Components;
 
@@ -12,8 +25,7 @@ use App\Modules\CMS\Services\Post\Components\Contracts\PostOperationComponentInt
 
 /**
  * Handles media management for CMS posts, including attaching files and galleries.
- * 
- * @package App\Modules\CMS\Services\Post\Components
+ *
  * @author Behnam Moradi
  */
 class MediaComponent implements PostOperationComponentInterface
@@ -31,16 +43,13 @@ class MediaComponent implements PostOperationComponentInterface
     /**
      * Process media assignments for a post.
      *
-     * @param PostModifyDTO $dto Data transfer object containing media information
-     * @param Post|null $post The post entity to assign media to
+     * @param PostModifyDTO $dto  Data transfer object containing media information
+     * @param null|Post     $post The post entity to assign media to
+     *
      * @return Post The post entity with media assigned
      */
     public function process(PostModifyDTO $dto, ?Post $post = null): Post
     {
-        if (!$post || !$dto->getUniqueId() || !$dto->getMediaUniqueId() || !$dto->getGalleryUniqueId()) {
-            return $post;
-        }
-
         $uniqueIds = [
             $dto->getMediaUniqueId(),
             $dto->getGalleryUniqueId(),

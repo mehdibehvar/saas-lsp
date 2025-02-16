@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -18,16 +18,16 @@ declare(strict_types=1);
 namespace App\Modules\CMS\Http\Controllers\API\V3\Admin;
 
 use App\Http\Controllers\BaseAdminAPIController;
+use App\Modules\CMS\DTOs\PostModifyDTO;
 use App\Modules\CMS\Http\Requests\V3\Admin\PostStoreRequest;
 use App\Modules\CMS\Http\Requests\V3\Admin\PostUpdateRequest;
 use App\Modules\CMS\Http\Transformers\V3\Admin\PostTransformer;
 use App\Modules\CMS\Repositories\PostRepository;
 use App\Modules\CMS\Services\PostService;
-use App\Modules\CMS\DTOs\PostModifyDTO;
 use Illuminate\Http\JsonResponse;
 
 /**
- * PostController class
+ * PostController class.
  */
 class PostController extends BaseAdminAPIController
 {
@@ -44,8 +44,8 @@ class PostController extends BaseAdminAPIController
 
     public function store(PostStoreRequest $request): JsonResponse
     {
-        $dto = PostModifyDTO::fromRequest($request->validated());
-        $model = $this->postService->handle($dto);
+        $dto   = PostModifyDTO::fromRequest($request->validated());
+        $model = $this->postService->create($dto);
 
         return $this->response->success(
             $this->transformer->transformOne($model)->toArray(),
@@ -55,15 +55,14 @@ class PostController extends BaseAdminAPIController
 
     public function update(int $id, PostUpdateRequest $request): JsonResponse
     {
-        $dto = PostModifyDTO::fromRequest($request->validated());
-        $model = $this->postService->handle($dto, $id);
+        $dto   = PostModifyDTO::fromRequest($request->validated());
+        $model = $this->postService->update($dto, $id);
 
         return $this->response->success(
             $this->transformer->transformOne($model)->toArray(),
             trans('cms::success-messages.updated')
         );
     }
-
 
     public function delete(int $id): JsonResponse
     {
