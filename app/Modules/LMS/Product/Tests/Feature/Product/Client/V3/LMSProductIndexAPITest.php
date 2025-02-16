@@ -43,7 +43,7 @@ class LMSProductIndexAPITest extends APITestBase implements APITestInterface
 
         // Act
         $response = $this->actingAsGuess()
-            ->getJson($this->getRoute($filter->all()));
+            ->getJson($this->getRoute($filter->getFilters()));
 
         // Assert
         $this->assertSuccessAPIResponse($response);

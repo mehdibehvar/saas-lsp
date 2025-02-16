@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Modules\LMS\Product\Http\Controllers\API\V3\Admin;
 
 use App\Http\Controllers\BaseAdminAPIController;
+use App\Modules\LMS\Product\Exceptions\Business\ProductItemApplicationException;
 use App\Modules\LMS\Product\Http\Requests\V3\Admin\ProductItemImportChapterRequest;
 use App\Modules\LMS\Product\Http\Requests\V3\Admin\ProductItemSortRequest;
 use App\Modules\LMS\Product\Http\Requests\V3\Admin\ProductItemStoreRequest;
@@ -65,6 +66,10 @@ class ProductItemController extends BaseAdminAPIController
     public function delete(int $id): JsonResponse
     {
         $model = $this->repository->findOrFail($id);
+
+        if ($model->is_published) {
+            throw ProductItemApplicationException::canNotDeletePublishedItem();
+        }
 
         $this->repository->newQuery()->delete($id);
 
