@@ -20,7 +20,6 @@ namespace App\Core\Media\Services\Security\Validators;
 use App\Core\Media\DTOs\FileSecurityDTO;
 use App\Core\Media\Exceptions\MediaSecurityExceptions;
 use App\Core\Media\Services\Contracts\Security\Validators\DoubleExtensionValidatorService;
-use Symfony\Component\HttpFoundation\Response;
 
 class DoubleExtensionValidator implements DoubleExtensionValidatorService
 {
@@ -35,7 +34,7 @@ class DoubleExtensionValidator implements DoubleExtensionValidatorService
 
         // Check if there are more than two parts (indicating double extension)
         if (\count($parts) > 2) {
-            throw new MediaSecurityExceptions('لطفا در نام فایل ارسال شده تنها برای پسوند فایل از نقطه استفاده نمایید.', Response::HTTP_BAD_REQUEST);
+            throw MediaSecurityExceptions::fileHasDoubleExtension();
         }
 
         return true;
