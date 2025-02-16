@@ -42,11 +42,10 @@ enum WorkflowVariablesType: string
     {
         return match ($this) {
             self::Select => 'custom',
-            self::String, self::Textarea => 'string',
+            self::String, self::Textarea, self::File => 'string',
             self::Integer, self::Float => 'numeric',
             self::Boolean => 'in:0,1',
             self::Datetime => 'date',
-            self::File => 'file',
             self::Email => 'email',
             self::Mobile => 'mobile',
             self::Url => 'url',

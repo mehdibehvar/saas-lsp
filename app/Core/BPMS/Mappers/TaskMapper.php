@@ -58,7 +58,7 @@ class TaskMapper
         $taskData->userId           = $user?->id;
         $taskData->entityType       = $request->get('entity_type');
         $taskData->entityId         = OrNull::intOrNull($request->get('entity_id'));
-        $taskData->variableValues   = $request->get('variable_values');
+        $taskData->variableValues   = html_anti_xss($request->get('variable_values'));
         $taskData->stateId          = OrNull::intOrNull($request->get('state'));
         $taskData->ownerId          = OrNull::intOrNull($request->get('owner'));
         $nextFollowupDate           = $request->get('next_followup_date');

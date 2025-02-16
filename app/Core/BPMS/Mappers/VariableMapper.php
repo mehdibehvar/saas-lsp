@@ -62,7 +62,7 @@ class VariableMapper
             return $validation . 'in:' . implode(',', array_keys($choices));
         }
 
-        return $validation . $type->getValidationRules() . self::getFileValidations($request);
+        return $validation . $type->getValidationRules();
     }
 
     private static function getChoices(Request $request): ?array
@@ -75,20 +75,5 @@ class VariableMapper
         }
 
         return $choices;
-    }
-
-    private static function getFileValidations(Request $request): string
-    {
-        $validation = '';
-        $payload = $request->get('payload');
-        if (! empty($payload['max_file_size'])) {
-            $validation .= '|max:' . ($payload['max_file_size'] * 1024);
-        }
-
-        if (! empty($payload['file_mime_types'])) {
-            $validation .= '|mimes:' . implode(',', $payload['file_mime_types']);
-        }
-
-        return $validation;
     }
 }
