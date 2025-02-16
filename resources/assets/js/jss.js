@@ -69,8 +69,6 @@ import './app/utilities/video-drm-text';
 
 import './app/input-color.js';
 
-import './app/filterBuilderService.js'
-
 /////utilities
 import './app/utilities/prevent-lazy-loading.js';
 import './app/input-search-normalizer.js';
