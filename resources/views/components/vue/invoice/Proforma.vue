@@ -70,7 +70,7 @@ watch(
             </div>
 
             <span class="subtitle">{{ item.final_price.readable }} تومان</span>
-            <a :href="createClientUrl('/payment/invoice/', item.hash_id)" class="icon si-external-link-r xs" target="_blank"></a>
+            <a :href="createClientUrl('/inv/', item.hash_id)" class="icon si-external-link-r xs" target="_blank"></a>
           </div>
         </div>
       </div>
