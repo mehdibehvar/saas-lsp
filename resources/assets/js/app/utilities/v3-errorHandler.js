@@ -1,6 +1,7 @@
+import { sanitizeString } from './common';
 import { messages } from './static-messages';
 
-export const toastErrorMessages = (response) => {  
+export const toastErrorMessages = (response) => {
   if (response.errors && response.errors.length > 0) {
     response.errors.forEach((err, index) => {
       toast(err.message, 'danger', 5000, 'top-left', index * 70 + 40);
@@ -12,24 +13,43 @@ export const toastErrorMessages = (response) => {
     );
   }
 };
+const showErrorsInAlertBox = (error, index, form) => {
+  const alertBox = form.find('.errors-alert-box');
+  if (error && alertBox.length > 0) {
+    if (error.customError) {
+      alertBox.append(error.customError);
+    } else {
+      alertBox.find('.errors-alert').removeClass('d-none');
+      const errorMessageElement = `<span class="error-msg">${sanitizeString(error.message)}</span>`;
+      alertBox.find('.errors-alert').append(errorMessageElement);
+    }
+  } else {
+    toast(error.message, 'danger', 5000, 'top-left', index * 70 + 110); ///if there is no alert box, show error message in toast
+  }
+};
+const errorMessageElement = (err) => {
+  return `<span class="error-field text-danger-85">${err.message}</span>`;
+};
+
 export const v3handleError = (form, response) => {
   if (response.errors) {
     if (response.message) {
-      toast(response.message,'danger', 5000, '', 40)
+      toast(response.message, 'danger', 5000, '', 40);
     } else {
-      toast(response.errors[0].message,'danger', 5000, '', 40);
+      toast(response.errors[0].message, 'danger', 5000, '', 40);
     }
     response.errors.forEach((err, index) => {
       const fieldError = form.find(
         `input[name="${err.field}"], select[name="${err.field}"], textarea[name="${err.field}"]`,
       );
-      const errorMessageElement = `<span class="error-field text-danger-85">${err.message}</span>`;
       if (fieldError.length > 0) {
-        $(errorMessageElement).insertAfter($(fieldError).parent());
+        $(errorMessageElement(err)).insertAfter($(fieldError).parent());
       } else {
-        toast(err.message, 'danger', 5000, 'top-left', index * 70 + 40);
+        showErrorsInAlertBox(err, index, form); ///if there is no field error, show error message in alert box
       }
     });
+  } else if (response.data.customError) {
+    showErrorsInAlertBox(response.data, 0, form);
   } else {
     toastErrorMessages(response);
   }

@@ -134,7 +134,12 @@ class TaskController
                 compact('duplicatedTask')
             );
 
-            return JsonResponse::unprocessableEntity($htmlMessage);
+            return JsonResponse::unprocessableEntity(
+                '',
+                [
+                    'customError' => $htmlMessage,
+                ]
+            );
         } catch (\Throwable $exception) {
             Log::error($exception->getMessage(), compact('exception'));
 

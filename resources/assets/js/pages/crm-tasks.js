@@ -11,6 +11,7 @@ import InfiniteScroll from '../app/utils/infinite-scroll';
 import { v3handleError } from '../app/utilities/v3-errorHandler.js';
 import { mountApp, unmountApp } from '../app/vuejs/themes/second-vue-app.js';
 import { unmountAppByClosingTaskDetailsModal } from '../../../views/components/vue/invoice/useInvoice.js';
+import { cleanErrorFields } from '../app/utilities/common.js';
 
 const TOOLTIP_SHOW_TASKS = 'نمایش همه تسک‌ها';
 const TOOLTIP_HIDE_TASKS = 'بستن همه تسک‌ها';
@@ -214,6 +215,7 @@ export const crmTasknitializeHandlers = () => {
       }
 
       const response = await request('post', route, data, {});
+      cleanErrorFields(form);
       if (
         response.status === true ||
         response.success ||
@@ -328,14 +330,7 @@ const taskAfterFailedAction = (data) => {
 };
 
 const manualTaskAfterFailedAction = (data) => {
-  const response = data.response;
-
-  let message = response.message.text ?? response.message;
-  if (response.errors.length > 0) {
-    message = response.errors[0].message;
-  }
-
-  data.tag.find('#response-message .alert').removeClass('d-none').html(message);
+  v3handleError(data.tag, data.response);
 };
 
 window.reloadCurrentTask = reloadCurrentTask;
