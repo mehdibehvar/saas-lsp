@@ -10,7 +10,7 @@
         $post = $data->result ?? null;
         $statuses = \App\Modules\CMS\Enums\PostStatus::cases();
         $types = \App\Modules\CMS\Enums\PostType::cases();
-        $morphClass = 'cms_post';
+        $morphClass = 'cms_posts';
     @endphp
     <div class="dash-content p-stable">
         <form class="d-flex gap-3"
@@ -79,7 +79,8 @@
                                         name="persona_ids[]" class="select2-template" data-template="default-v3"
                                         data-data_path="result" data-searchable-fields="id,name,public_name"
                                         data-ajax_url="{{ safe_route('core.persona.api.admin.v3.persona.keyValList', ['field' => 'name']) }}"
-                                        data-class="sm b-0" data-dropdown-class="b-0">
+                                        data-class="sm b-0" data-dropdown-class="b-0"
+                                        data-maximum-selection-length="1">
                                         @if (!empty($post->personas))
                                             @foreach ($post->personas as $persona)
                                                 <option value="{{ $persona->id }}" selected>
@@ -136,7 +137,7 @@
                                 <span class="title">سئو</span>
                             </div>
                         </a>
-                        <a class="item" data-ajax='{"route":"{{ safe_route('cms.hook.api.admin.v3.hook.relatedHooks', ['terms' => []]) }}"}' data-backurl="" data-method="post"
+                        <a class="item" data-ajax='{"route":"{{ safe_route('cms.hook.relatedHooks', ['customFilters' => 'related_hooks', 'terms' => ['14230','2222']]) }}"}' data-backurl="" data-method="get"
                             data-jsc="ajax-request" data-after-success="replace" data-target="#related-hooks">
                             <i class="icon si-anchor"></i>
                             <div class="text">
@@ -152,10 +153,10 @@
                             <i class="icon si-video-queue"></i>
                             <div class="text">
                                 <span class="title">پادکست / ویدیو
-                                    {{-- @if (count($transformer['podcast_videos']) > 0)
+                                    @if (count($post->media) > 0)
                                     <span
-                                        class="badge-primary sm me-2 fa-number">{{ count($transformer['podcast_videos']) }}</span>
-                                @endif --}}
+                                        class="badge-primary sm me-2 fa-number">{{ count($post->media) }}</span>
+                                @endif
                                 </span>
                             </div>
                         </a>
@@ -163,10 +164,10 @@
                             <i class="icon si-image-check"></i>
                             <div class="text">
                                 <span class="title">گالری / پیوست ها
-                                    {{-- @if (count($transformer['galleries']) > 0)
+                                    @if (count($post->gallery) > 0)
                                     <span
-                                        class="badge-primary sm me-2 fa-number">{{ count($transformer['galleries']) }}</span>
-                                @endif --}}
+                                        class="badge-primary sm me-2 fa-number">{{ count($post->gallery) }}</span>
+                                @endif
                                 </span>
                             </div>
                         </a>
@@ -175,7 +176,7 @@
                         @relativeInclude('partials._seo-tab', ['post' => $post ?? null, 'seo' => $post->seo ?? null])
                     </div>
                     <div id="related-hooks" class="tab-content padding">
-                        @relativeInclude('partials._hooks-tab', ['hooks' => []])
+                        {{-- @relativeInclude('partials._hooks-tab', ['hooks' => []]) --}}
                     </div>
                     <div class="content padding-x tab-content">
                         @if(!empty($post))
@@ -302,7 +303,7 @@
                                 <button class="sm si-search-r" type="submit"></button>
                             </div>
                         </div>
-                        <div class="list hoverable-list p-xs t-sm scrollable" style="max-height: 250px;">
+                        <div>
                             @relativeInclude('partials._categories-item', [
                                 'type' => 'category',
                                 'module' => 'cms',
@@ -340,6 +341,7 @@
                                     'field' => 'name_fa',
                                     'search' => 'type:tag,module:cms',
                                     'searchFields' => 'type,module',
+                                    'searchJoin' => 'and'
                                 ]) }}"
                                 data-class="sm b-0" data-dropdown-class="b-0">
                                 @if (!empty($post->tags))

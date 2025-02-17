@@ -42,7 +42,7 @@ Route::prefix('cms/post')
     })
 ;
 
-Route::prefix('cms/post')
+Route::prefix('cms/hook')
     ->middleware(['auth'])
     ->name('cms.hook.')
     ->group(static function (): void {
@@ -50,7 +50,7 @@ Route::prefix('cms/post')
             'GET',
             'related-hooks',
             HookController::class,
-            'show',
+            'index',
             'modules.cms.post.partials._hooks-tab',
             static function () {
                 return [
