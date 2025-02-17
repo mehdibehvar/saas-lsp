@@ -5,15 +5,16 @@ namespace App\Modules\LMS\Product\Tests\Feature\Product\Admin\V3;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Tests\APITestBase;
-use Tests\APITestInterface;
 
-class LMSProductItemImportChapterAPITest extends APITestBase implements APITestInterface
+class LMSProductItemImportChapterAPITest extends APITestBase
 {
     public function test_import_chapter_product_item_in_editor_successfully()
     {
         // Arrange
         $product = Product::factory()->create();
-        ProductItem::factory()->for($product)->count(5)->create();
+        ProductItem::factory()->for($product)->count($existenceItemCount = 5)
+            ->sequence(...array_map(fn ($order) => ['order' => $order], range(1, $existenceItemCount)))
+            ->create();
         $chapter = ProductItem::factory()->chapter()->create();
         $items = ProductItem::factory()->for($chapter, 'parent')->video()->count(5)->create();
 
@@ -22,13 +23,24 @@ class LMSProductItemImportChapterAPITest extends APITestBase implements APITestI
             ->putJson($this->getRoute(), ['product_id' => $product->id, 'chapters' => [$chapter->id]]);
 
         // Assert
-        $response->assertOk();
+        $this->assertSuccessAPIResponse($response);
         $this->assertEquals($product->items()->count(), 11);
         $response->assertJsonCount(1, 'result');
         $response->assertJsonCount(5, 'result.0.items');
 
+        $this->assertDatabaseHas($chapter->getTable(), [
+            'title' => $chapter->title,
+            'product_id' => $product->id,
+            'parent_id' => null,
+            'order' => ++$existenceItemCount
+        ]);
+
         foreach ($items as $item) {
-            $this->assertDatabaseHas($item->getTable(), ['title' => $item->title, 'product_id' => $product->id]);
+            $this->assertDatabaseHas($item->getTable(), [
+                'title' => $item->title,
+                'product_id' => $product->id,
+                'order' => ++$existenceItemCount
+            ]);
         }
     }
 
