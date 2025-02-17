@@ -1,7 +1,7 @@
 <?php
 
 
-use App\Modules\Marketing\PromotionPosition\Http\Controllers\API\V3\Client\PromotionPositionController;
+use App\Modules\Marketing\PromotionPosition\Http\Controllers\API\V3\Client\BannerPositionController;
 use App\Utilities\V3RoutesAdaptor;
 use Illuminate\Support\Facades\Route;
 
@@ -13,7 +13,7 @@ Route::prefix('marketing/promotion-position')
         V3RoutesAdaptor::createRoute(
             'GET',
             'list',
-            PromotionPositionController::class,
+            BannerPositionController::class,
             'index',
             'modules.marketing.promotion-position.list',
             function () {

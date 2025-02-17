@@ -2,10 +2,10 @@
 
 namespace App\Modules\Marketing\PromotionPosition\Repositories;
 
-use App\Modules\Marketing\PromotionPosition\Entities\PromotionPosition;
+use App\Modules\Marketing\PromotionPosition\Entities\BannerPosition;
 use App\Repositories\BaseRepository;
 
-class PromotionPositionRepository extends BaseRepository
+class BannerPositionRepository extends BaseRepository
 {
     protected $fieldSearchable = [
 		'id' => '=',
@@ -16,8 +16,8 @@ class PromotionPositionRepository extends BaseRepository
 		'name_en' => 'like',
 	];
 
-    public function model()
+    public function model(): string
     {
-        return PromotionPosition::class;
+        return BannerPosition::class;
     }
 }

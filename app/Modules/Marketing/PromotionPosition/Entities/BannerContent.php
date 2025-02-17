@@ -73,7 +73,7 @@ class BannerContent extends BaseModel implements HasCoreMedia
 
     public function position(): BelongsTo
     {
-        return $this->belongsTo(PromotionPosition::class, 'promotion_position_id');
+        return $this->belongsTo(BannerPosition::class, 'promotion_position_id');
     }
 
     public function getImageAttribute(): array

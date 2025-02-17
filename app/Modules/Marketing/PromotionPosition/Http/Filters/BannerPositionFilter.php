@@ -3,14 +3,14 @@
 namespace App\Modules\Marketing\PromotionPosition\Http\Filters;
 
 use App\Core\General\Contracts\EntityFilter;
-use App\Modules\Marketing\PromotionPosition\Entities\PromotionPosition;
+use App\Modules\Marketing\PromotionPosition\Entities\BannerPosition;
 use Illuminate\Database\Eloquent\Builder;
 
-class PromotionPositionFilter extends EntityFilter
+class BannerPositionFilter extends EntityFilter
 {
     public function __construct()
     {
-        $this->query = PromotionPosition::query();
+        $this->query = BannerPosition::query();
     }
 
     public function search($searchKey = null): static

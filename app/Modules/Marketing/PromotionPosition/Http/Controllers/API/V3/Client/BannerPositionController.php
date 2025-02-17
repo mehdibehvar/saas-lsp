@@ -3,17 +3,17 @@
 namespace App\Modules\Marketing\PromotionPosition\Http\Controllers\API\V3\Client;
 
 use App\Http\Controllers\BaseClientAPIController;
-use App\Modules\Marketing\PromotionPosition\Repositories\PromotionPositionRepository;
-use App\Modules\Marketing\PromotionPosition\Http\Transformers\V3\Client\PromotionPositionTransformer;
+use App\Modules\Marketing\PromotionPosition\Repositories\BannerPositionRepository;
+use App\Modules\Marketing\PromotionPosition\Http\Transformers\V3\Client\BannerPositionTransformer;
 use App\Modules\Marketing\PromotionPosition\Http\Requests\V3\Client\PromotionPositionStoreRequest;
 use App\Modules\Marketing\PromotionPosition\Http\Requests\V3\Client\PromotionPositionUpdateRequest;
 use Illuminate\Http\JsonResponse;
 
-class PromotionPositionController extends BaseClientAPIController
+class BannerPositionController extends BaseClientAPIController
 {
     public function __construct()
     {
-        parent::__construct(resolve(PromotionPositionRepository::class), resolve(PromotionPositionTransformer::class));
+        parent::__construct(resolve(BannerPositionRepository::class), resolve(BannerPositionTransformer::class));
     }
 
     /* // in base controller we have index method

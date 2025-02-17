@@ -19,18 +19,18 @@ namespace App\Modules\Marketing\PromotionPosition\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Modules\Marketing\PromotionPosition\Entities\PromotionPosition;
+use App\Modules\Marketing\PromotionPosition\Entities\BannerPosition;
 use App\Modules\Marketing\PromotionPosition\Enums\PromotionPositionBannerType;
 use App\Modules\Marketing\PromotionPosition\Enums\PromotionPositionContainer;
-use App\Modules\Marketing\PromotionPosition\Http\Filters\PromotionPositionFilter;
+use App\Modules\Marketing\PromotionPosition\Http\Filters\BannerPositionFilter;
 use App\Modules\Marketing\PromotionPosition\Validators\CreateOrUpdatePromotionPositionValidator;
 use Illuminate\Http\Request;
 
-class PromotionPositionController
+class BannerPositionController
 {
     public function list(Request $request)
     {
-        $promotionPositions = (new PromotionPositionFilter())
+        $promotionPositions = (new BannerPositionFilter())
             ->search($request->get('s'))
             ->paginate($request->get('p', config('pagination.default_per_page')))
         ;
@@ -45,16 +45,16 @@ class PromotionPositionController
     {
         $storePromotionPositionValidator = CreateOrUpdatePromotionPositionValidator::validateOrFail($request->all());
         if ($request->filled('promotion_position_id')) {
-            $promotionPosition = PromotionPosition::find($request->get('promotion_position_id'));
+            $promotionPosition = BannerPosition::find($request->get('promotion_position_id'));
             $promotionPosition->update($storePromotionPositionValidator->validated());
         } else {
-            PromotionPosition::create($storePromotionPositionValidator->validated());
+            BannerPosition::create($storePromotionPositionValidator->validated());
         }
 
         return JsonResponse::success('جایگاه های پروموشن با موفقیت ذخیره شد.');
     }
 
-    public function delete(PromotionPosition $promotionPosition)
+    public function delete(BannerPosition $promotionPosition)
     {
         $promotionPosition->delete();
 

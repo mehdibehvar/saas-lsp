@@ -4,9 +4,9 @@ namespace App\Modules\Marketing\PromotionPosition\Http\Transformers\V3\Admin;
 
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
-use App\Modules\Marketing\PromotionPosition\Entities\PromotionPosition;
+use App\Modules\Marketing\PromotionPosition\Entities\BannerPosition;
 
-class PromotionPositionTransformer extends BaseTransformer
+class BannerPositionTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
 		'banners',
@@ -42,7 +42,7 @@ class PromotionPositionTransformer extends BaseTransformer
 		'name_en',
 	];*/
 
-    public function includeBanners(PromotionPosition $promotionPosition): Collection
+    public function includeBanners(BannerPosition $promotionPosition): Collection
     {
         $banners = $promotionPosition->banners;
 

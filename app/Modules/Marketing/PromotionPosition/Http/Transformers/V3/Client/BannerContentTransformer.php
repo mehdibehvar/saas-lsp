@@ -44,7 +44,7 @@ class BannerContentTransformer extends BaseTransformer
     {
         $position = $bannerContent->position;
 
-        return $this->item($position, new PromotionPositionTransformer($this->request), 'position');
+        return $this->item($position, new BannerPositionTransformer($this->request), 'position');
     }
 
     public function addImage(BannerContent $bannerContent): array

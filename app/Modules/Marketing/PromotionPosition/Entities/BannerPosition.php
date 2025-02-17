@@ -21,9 +21,9 @@ use App\Models\BaseModel;
 use App\Modules\Marketing\PromotionPosition\Enums\PromotionPositionBannerType;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class PromotionPosition extends BaseModel
+class BannerPosition extends BaseModel
 {
-    protected $table = 'marketing_promotion_positions';
+    protected $table = 'marketing_banner_positions';
 
     protected $guarded = [];
 

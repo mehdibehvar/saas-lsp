@@ -20,7 +20,7 @@ namespace App\Modules\Marketing\PromotionPosition\Http\Controllers;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Modules\Marketing\PromotionPosition\Entities\BannerContent;
-use App\Modules\Marketing\PromotionPosition\Entities\PromotionPosition;
+use App\Modules\Marketing\PromotionPosition\Entities\BannerPosition;
 use App\Modules\Marketing\PromotionPosition\Services\BannerContentService;
 use Illuminate\Http\Request;
 
@@ -33,7 +33,7 @@ class BannerContentController
         $this->bannerContentService = $bannerContentService;
     }
 
-    public function list(PromotionPosition $promotionPosition, Request $request)
+    public function list(BannerPosition $promotionPosition, Request $request)
     {
         $pageSize = $request->get('p', config('pagination.default_per_page'));
 
@@ -67,7 +67,7 @@ class BannerContentController
         }
     }
 
-    public function delete(PromotionPosition $promotionPosition, BannerContent $bannerContent)
+    public function delete(BannerPosition $promotionPosition, BannerContent $bannerContent)
     {
         $bannerContent->delete();
 
