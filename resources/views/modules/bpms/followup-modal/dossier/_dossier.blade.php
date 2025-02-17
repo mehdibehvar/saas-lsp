@@ -32,7 +32,7 @@
                     @foreach($workflow->variables->where('is_key', '=', true) as $variable)
                         <p class="t-text text-secondary-70 d-flex gap-3">
                             <span class="fw-700">{{ $variable->name_fa }}</span>
-                            <span>{{ $task->getVariableValue($variable) }}</span>
+                            <span>{!! $task->getVariableValue($variable) !!}</span>
                         </p>
                     @endforeach
                 @endif

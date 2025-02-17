@@ -19,6 +19,7 @@ namespace App\Core\BPMS\Utilities;
 
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Entities\WorkflowVariable;
+use App\Core\BPMS\Enums\WorkflowVariablesType;
 use Illuminate\Support\Collection;
 
 class VariableValidation
@@ -64,6 +65,8 @@ class VariableValidation
     private function transformVariables(Collection $variables, callable $transformer): array
     {
         return $variables
+            // File validations handled by Media
+            ->where('type', '!=', WorkflowVariablesType::File)
             ->map(function (WorkflowVariable $item) use ($transformer) {
                 return [
                     "{$this->prefixKeys}{$item->normalizedName()}" => $transformer($item),

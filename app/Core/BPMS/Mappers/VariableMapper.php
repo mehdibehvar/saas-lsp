@@ -14,6 +14,7 @@ class VariableMapper
 {
     public static function requestMap(Request $request, Workflow $workflow): VariableDTO
     {
+        $payload = $request->get('payload');
         $direction = $request->get('direction');
         $choices = self::getChoices($request);
         $type = WorkflowVariablesType::from($request->get('type'));
@@ -25,7 +26,7 @@ class VariableMapper
             nameEn: $request->get('name_en')
         );
         $variableData->stateId = OrNull::intOrNull($request->get('state_id'));
-        $variableData->payload = compact('choices', 'direction');
+        $variableData->payload = array_merge($payload, compact('direction', 'choices'));
         $variableData->description = $request->get('description');
         $variableData->validation = self::generateValidation($request, $type, $choices);
         $variableData->isKey = (bool) $request->get('is_key', false);

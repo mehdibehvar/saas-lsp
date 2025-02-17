@@ -185,7 +185,7 @@
                         <div class="col-md-6 col-12">
                             <div class="card gap-0 bg-secondary-3 px-3 pt-2 pb-1 h-100">
                                 <div class="header p-0 t-subtitle fw-400 lh-1-5">{{ $variable->name_fa }}</div>
-                                <span class="p-0">{{ $task->getVariableValue($variable) }}</span>
+                                <span class="p-0">{!! $task->getVariableValue($variable) !!}</span>
                             </div>
                         </div>
                     @endforeach
