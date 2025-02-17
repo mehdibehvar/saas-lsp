@@ -57,7 +57,7 @@
     <div class="col-xxl-4 col-md-6">
         <div class="input-group">
             <label>انتخاب محصول</label>
-            <select name="related_to" class="related_to select2-standard" required="required"
+            <select name="related_to" class="related_to select2-standard" required="required" oninvalid="this.setCustomValidity('لطفا محصول را انتخاب کنید')" oninput="this.setCustomValidity('')"
                 data-ajax_url="{{ safe_route('getAvailableForPurchase') }}">
                 @if(isset($taskInfo))
                 <option value="{{ $taskInfo->merged_entity_type_entity_id }}">{{ $taskInfo->entity_title }}</option>
