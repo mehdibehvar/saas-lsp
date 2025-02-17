@@ -19,7 +19,7 @@ namespace App\Modules\Marketing\PromotionPosition\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
 
-class CreateOrUpdateBannerContentValidator extends EntityValidator
+class CreateOrUpdateBannerPositionSlidesValidator extends EntityValidator
 {
     public function rules(): array
     {

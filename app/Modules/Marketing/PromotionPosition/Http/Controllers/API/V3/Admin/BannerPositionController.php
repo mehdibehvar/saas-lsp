@@ -5,8 +5,8 @@ namespace App\Modules\Marketing\PromotionPosition\Http\Controllers\API\V3\Admin;
 use App\Http\Controllers\BaseAdminAPIController;
 use App\Modules\Marketing\PromotionPosition\Repositories\BannerPositionRepository;
 use App\Modules\Marketing\PromotionPosition\Http\Transformers\V3\Admin\BannerPositionTransformer;
-use App\Modules\Marketing\PromotionPosition\Http\Requests\V3\Admin\PromotionPositionStoreRequest;
-use App\Modules\Marketing\PromotionPosition\Http\Requests\V3\Admin\PromotionPositionUpdateRequest;
+use App\Modules\Marketing\PromotionPosition\Http\Requests\V3\Admin\BannerPositionStoreRequest;
+use App\Modules\Marketing\PromotionPosition\Http\Requests\V3\Admin\BannerPositionUpdateRequest;
 use Illuminate\Http\JsonResponse;
 
 class BannerPositionController extends BaseAdminAPIController
@@ -43,14 +43,14 @@ class BannerPositionController extends BaseAdminAPIController
     }
     */
 
-    public function store(PromotionPositionStoreRequest $request): JsonResponse
+    public function store(BannerPositionStoreRequest $request): JsonResponse
     {
         $model = $this->repository->create($request->validated());
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }
 
-    public function update(int $id, PromotionPositionUpdateRequest $request): JsonResponse
+    public function update(int $id, BannerPositionUpdateRequest $request): JsonResponse
     {
         $model = $this->repository->update($request->validated(), $id);
 

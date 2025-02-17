@@ -20,7 +20,7 @@ namespace App\Modules\Marketing\PromotionPosition\Http\Resources\Api\V1;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class BannerContentResource extends JsonResource
+class BannerPositionSlidesResource extends JsonResource
 {
     /**
      * Transform the resource into an array.

@@ -4,7 +4,7 @@ namespace App\Modules\Marketing\PromotionPosition\Http\Requests\V3\Admin;
 
 use App\Http\Requests\BaseRequest;
 
-class BannerContentUpdateRequest extends BaseRequest
+class BannerPositionSlidesStoreRequest extends BaseRequest
 {
     public function rules()
     {

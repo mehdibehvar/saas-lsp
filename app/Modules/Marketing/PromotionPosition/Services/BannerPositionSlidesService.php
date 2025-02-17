@@ -19,23 +19,23 @@ namespace App\Modules\Marketing\PromotionPosition\Services;
 
 use App\Core\Media\DTOs\AssignMediaToModelDTO;
 use App\Core\Media\Services\Contracts\MediaService;
-use App\Modules\Marketing\PromotionPosition\Entities\BannerContent;
-use App\Modules\Marketing\PromotionPosition\Repositories\BannerContentRepository;
-use App\Modules\Marketing\PromotionPosition\Validators\CreateOrUpdateBannerContentValidator;
+use App\Modules\Marketing\PromotionPosition\Entities\BannerPositionSlides;
+use App\Modules\Marketing\PromotionPosition\Repositories\BannerPositionSlidesRepository;
+use App\Modules\Marketing\PromotionPosition\Validators\CreateOrUpdateBannerPositionSlidesValidator;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Prettus\Validator\Exceptions\ValidatorException;
 
-class BannerContentService
+class BannerPositionSlidesService
 {
     protected MediaService $mediaService;
 
-    protected BannerContentRepository $repository;
+    protected BannerPositionSlidesRepository $repository;
 
     public function __construct(
         MediaService $mediaService,
-        BannerContentRepository $repository
+        BannerPositionSlidesRepository $repository
     ) {
         $this->mediaService = $mediaService;
         $this->repository   = $repository;
@@ -45,7 +45,7 @@ class BannerContentService
      * @throws ValidatorException
      * @throws \Exception
      */
-    public function handleSave(Request $request): BannerContent
+    public function handleSave(Request $request): BannerPositionSlides
     {
         $data = $this->prepareData($request);
 
@@ -56,7 +56,7 @@ class BannerContentService
 
     protected function prepareData(Request $request): array
     {
-        $validatedData = CreateOrUpdateBannerContentValidator::validateOrFail($request->all());
+        $validatedData = CreateOrUpdateBannerPositionSlidesValidator::validateOrFail($request->all());
 
         return Arr::except($validatedData->validated(), ['unique_id']);
     }
@@ -65,7 +65,7 @@ class BannerContentService
      * @throws ValidatorException
      * @throws \Exception
      */
-    protected function createBannerContent(array $data, ?string $uniqueId): BannerContent
+    protected function createBannerContent(array $data, ?string $uniqueId): BannerPositionSlides
     {
         $bannerContent = $this->repository->create($data);
 
@@ -79,7 +79,7 @@ class BannerContentService
     /**
      * @throws \Exception
      */
-    protected function updateBannerContent(int $bannerContentId, array $data): BannerContent
+    protected function updateBannerContent(int $bannerContentId, array $data): BannerPositionSlides
     {
         try {
             $bannerContent = $this->repository->findOrFail($bannerContentId);
@@ -94,7 +94,7 @@ class BannerContentService
     /**
      * @throws \Exception
      */
-    protected function assignMediaToBanner(string $uniqueId, BannerContent $bannerContent): void
+    protected function assignMediaToBanner(string $uniqueId, BannerPositionSlides $bannerContent): void
     {
         $this->mediaService->assignToModel(new AssignMediaToModelDTO(
             uniqueId: $uniqueId,

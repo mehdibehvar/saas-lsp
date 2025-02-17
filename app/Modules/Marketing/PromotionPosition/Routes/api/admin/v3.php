@@ -1,7 +1,7 @@
 <?php
 
 use App\Modules\Marketing\PromotionPosition\Http\Controllers\API\V3\Admin\BannerPositionController;
-use App\Modules\Marketing\PromotionPosition\Http\Controllers\API\V3\Admin\BannerContentController;
+use App\Modules\Marketing\PromotionPosition\Http\Controllers\API\V3\Admin\BannerPositionSlidesController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('promotion-position')->name('promotion-position.')->middleware('auth:api')->group(function () {
@@ -14,11 +14,11 @@ Route::prefix('promotion-position')->name('promotion-position.')->middleware('au
     Route::delete('/{id}', [BannerPositionController::class, 'delete'])->name('delete');
 });
 Route::prefix('banner-content')->name('banner-content.')->middleware('auth:api')->group(function () {
-    Route::get('/', [BannerContentController::class, 'index'])->name('index');
-    Route::get('/key-val-list/{field}', [BannerContentController::class, 'keyValList'])->name('keyValList');
-    Route::get('/{id}/{field?}', [BannerContentController::class, 'show'])->name('show');
-    Route::patch('/{id}', [BannerContentController::class, 'signal'])->name('signal');
-    Route::post('/', [BannerContentController::class, 'store'])->name('store');
-    Route::put('/{id}', [BannerContentController::class, 'update'])->name('update');
-    Route::delete('/{id}', [BannerContentController::class, 'delete'])->name('delete');
+    Route::get('/', [BannerPositionSlidesController::class, 'index'])->name('index');
+    Route::get('/key-val-list/{field}', [BannerPositionSlidesController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [BannerPositionSlidesController::class, 'show'])->name('show');
+    Route::patch('/{id}', [BannerPositionSlidesController::class, 'signal'])->name('signal');
+    Route::post('/', [BannerPositionSlidesController::class, 'store'])->name('store');
+    Route::put('/{id}', [BannerPositionSlidesController::class, 'update'])->name('update');
+    Route::delete('/{id}', [BannerPositionSlidesController::class, 'delete'])->name('delete');
 });

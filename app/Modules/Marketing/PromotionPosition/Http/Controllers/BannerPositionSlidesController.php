@@ -19,16 +19,16 @@ namespace App\Modules\Marketing\PromotionPosition\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Modules\Marketing\PromotionPosition\Entities\BannerContent;
+use App\Modules\Marketing\PromotionPosition\Entities\BannerPositionSlides;
 use App\Modules\Marketing\PromotionPosition\Entities\BannerPosition;
-use App\Modules\Marketing\PromotionPosition\Services\BannerContentService;
+use App\Modules\Marketing\PromotionPosition\Services\BannerPositionSlidesService;
 use Illuminate\Http\Request;
 
-class BannerContentController
+class BannerPositionSlidesController
 {
-    protected BannerContentService $bannerContentService;
+    protected BannerPositionSlidesService $bannerContentService;
 
-    public function __construct(BannerContentService $bannerContentService)
+    public function __construct(BannerPositionSlidesService $bannerContentService)
     {
         $this->bannerContentService = $bannerContentService;
     }
@@ -67,7 +67,7 @@ class BannerContentController
         }
     }
 
-    public function delete(BannerPosition $promotionPosition, BannerContent $bannerContent)
+    public function delete(BannerPosition $promotionPosition, BannerPositionSlides $bannerContent)
     {
         $bannerContent->delete();
 

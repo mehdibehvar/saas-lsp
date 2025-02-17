@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Modules\Marketing\PromotionPosition\Http\Requests\V3\Client;
+namespace App\Modules\Marketing\PromotionPosition\Http\Requests\V3\Admin;
 
 use App\Http\Requests\BaseRequest;
 
-class BannerContentUpdateRequest extends BaseRequest
+class BannerPositionSlidesUpdateRequest extends BaseRequest
 {
     public function rules()
     {

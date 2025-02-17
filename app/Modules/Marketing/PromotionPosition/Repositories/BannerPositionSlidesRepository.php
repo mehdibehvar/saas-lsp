@@ -2,10 +2,10 @@
 
 namespace App\Modules\Marketing\PromotionPosition\Repositories;
 
-use App\Modules\Marketing\PromotionPosition\Entities\BannerContent;
+use App\Modules\Marketing\PromotionPosition\Entities\BannerPositionSlides;
 use App\Repositories\BaseRepository;
 
-class BannerContentRepository extends BaseRepository
+class BannerPositionSlidesRepository extends BaseRepository
 {
     protected $fieldSearchable = [
 		'id' => '=',
@@ -15,6 +15,6 @@ class BannerContentRepository extends BaseRepository
 
     public function model()
     {
-        return BannerContent::class;
+        return BannerPositionSlides::class;
     }
 }

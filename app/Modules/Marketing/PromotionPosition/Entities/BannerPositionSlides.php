@@ -28,13 +28,13 @@ use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class BannerContent extends BaseModel implements HasCoreMedia
+class BannerPositionSlides extends BaseModel implements HasCoreMedia
 {
     use HasAttachment;
     use HasFactory;
     use InteractsWithCoreMedia;
 
-    protected $table = 'marketing_banner_contents';
+    protected $table = 'marketing_banner_position_slides';
 
     protected $guarded = [];
 

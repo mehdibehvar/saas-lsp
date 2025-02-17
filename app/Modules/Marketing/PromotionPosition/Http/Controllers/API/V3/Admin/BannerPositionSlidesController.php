@@ -1,19 +1,19 @@
 <?php
 
-namespace App\Modules\Marketing\PromotionPosition\Http\Controllers\API\V3\Client;
+namespace App\Modules\Marketing\PromotionPosition\Http\Controllers\API\V3\Admin;
 
-use App\Http\Controllers\BaseClientAPIController;
-use App\Modules\Marketing\PromotionPosition\Repositories\BannerContentRepository;
-use App\Modules\Marketing\PromotionPosition\Http\Transformers\V3\Client\BannerContentTransformer;
-use App\Modules\Marketing\PromotionPosition\Http\Requests\V3\Client\BannerContentStoreRequest;
-use App\Modules\Marketing\PromotionPosition\Http\Requests\V3\Client\BannerContentUpdateRequest;
+use App\Http\Controllers\BaseAdminAPIController;
+use App\Modules\Marketing\PromotionPosition\Repositories\BannerPositionSlidesRepository;
+use App\Modules\Marketing\PromotionPosition\Http\Transformers\V3\Admin\BannerPositionSlidesTransformer;
+use App\Modules\Marketing\PromotionPosition\Http\Requests\V3\Admin\BannerPositionSlidesStoreRequest;
+use App\Modules\Marketing\PromotionPosition\Http\Requests\V3\Admin\BannerPositionSlidesUpdateRequest;
 use Illuminate\Http\JsonResponse;
 
-class BannerContentController extends BaseClientAPIController
+class BannerPositionSlidesController extends BaseAdminAPIController
 {
     public function __construct()
     {
-        parent::__construct(resolve(BannerContentRepository::class), resolve(BannerContentTransformer::class));
+        parent::__construct(resolve(BannerPositionSlidesRepository::class), resolve(BannerPositionSlidesTransformer::class));
     }
 
     /* // in base controller we have index method
@@ -43,14 +43,14 @@ class BannerContentController extends BaseClientAPIController
     }
     */
 
-    public function store(BannerContentStoreRequest $request): JsonResponse
+    public function store(BannerPositionSlidesStoreRequest $request): JsonResponse
     {
         $model = $this->repository->create($request->validated());
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }
 
-    public function update(int $id, BannerContentUpdateRequest $request): JsonResponse
+    public function update(int $id, BannerPositionSlidesUpdateRequest $request): JsonResponse
     {
         $model = $this->repository->update($request->validated(), $id);
 

@@ -46,7 +46,7 @@ class BannerPositionTransformer extends BaseTransformer
     {
         $banners = $promotionPosition->banners;
 
-        return $this->collection($banners, new BannerContentTransformer($this->request), 'banners');
+        return $this->collection($banners, new BannerPositionSlidesTransformer($this->request), 'banners');
     }
 
 }

@@ -42,11 +42,11 @@ class BannerPositionTransformer extends BaseTransformer
 		'name_en',
 	];*/
 
-    public function includeBanners(BannerPosition $promotionPosition): Collection
+    public function includeBanners(BannerPosition $bannerPosition): Collection
     {
-        $banners = $promotionPosition->banners;
+        $banners = $bannerPosition->banners;
 
-        return $this->collection($banners, new BannerContentTransformer($this->request), 'banners');
+        return $this->collection($banners, new BannerPositionSlidesTransformer($this->request), 'banners');
     }
 
 }

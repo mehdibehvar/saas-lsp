@@ -20,10 +20,10 @@ namespace App\Modules\Marketing\PromotionPosition\Http\Controllers;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Modules\Marketing\PromotionPosition\Entities\BannerPosition;
-use App\Modules\Marketing\PromotionPosition\Enums\PromotionPositionBannerType;
-use App\Modules\Marketing\PromotionPosition\Enums\PromotionPositionContainer;
+use App\Modules\Marketing\PromotionPosition\Enums\BannerPositionSlidesType;
+use App\Modules\Marketing\PromotionPosition\Enums\BannerPositionContainer;
 use App\Modules\Marketing\PromotionPosition\Http\Filters\BannerPositionFilter;
-use App\Modules\Marketing\PromotionPosition\Validators\CreateOrUpdatePromotionPositionValidator;
+use App\Modules\Marketing\PromotionPosition\Validators\CreateOrUpdateBannerPositionValidator;
 use Illuminate\Http\Request;
 
 class BannerPositionController
@@ -35,15 +35,15 @@ class BannerPositionController
             ->paginate($request->get('p', config('pagination.default_per_page')))
         ;
 
-        $containers  = PromotionPositionContainer::persianList();
-        $bannerTypes = PromotionPositionBannerType::persianList();
+        $containers  = BannerPositionContainer::persianList();
+        $bannerTypes = BannerPositionSlidesType::persianList();
 
         return WebResponse::view('modules.marketing.promotion-position.list', get_defined_vars());
     }
 
     public function save(Request $request)
     {
-        $storePromotionPositionValidator = CreateOrUpdatePromotionPositionValidator::validateOrFail($request->all());
+        $storePromotionPositionValidator = CreateOrUpdateBannerPositionValidator::validateOrFail($request->all());
         if ($request->filled('promotion_position_id')) {
             $promotionPosition = BannerPosition::find($request->get('promotion_position_id'));
             $promotionPosition->update($storePromotionPositionValidator->validated());

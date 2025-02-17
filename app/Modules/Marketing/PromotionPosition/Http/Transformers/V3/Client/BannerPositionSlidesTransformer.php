@@ -6,9 +6,9 @@ use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
-use App\Modules\Marketing\PromotionPosition\Entities\BannerContent;
+use App\Modules\Marketing\PromotionPosition\Entities\BannerPositionSlides;
 
-class BannerContentTransformer extends BaseTransformer
+class BannerPositionSlidesTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
         'position',
@@ -40,21 +40,21 @@ class BannerContentTransformer extends BaseTransformer
         'is_active',
     ];*/
 
-    public function includePosition(BannerContent $bannerContent): Item
+    public function includePosition(BannerPositionSlides $bannerPositionSlides): Item
     {
-        $position = $bannerContent->position;
+        $position = $bannerPositionSlides->position;
 
         return $this->item($position, new BannerPositionTransformer($this->request), 'position');
     }
 
-    public function addImage(BannerContent $bannerContent): array
+    public function addImage(BannerPositionSlides $bannerPositionSlides): array
     {
-        return $bannerContent->image;
+        return $bannerPositionSlides->image;
     }
 
-    public function includeMedia(BannerContent $bannerContent): Collection
+    public function includeMedia(BannerPositionSlides $bannerPositionSlides): Collection
     {
-        $media = $bannerContent->media;
+        $media = $bannerPositionSlides->media;
 
         return $this->collection($media, new MediaTransformer($this->request), 'media');
     }

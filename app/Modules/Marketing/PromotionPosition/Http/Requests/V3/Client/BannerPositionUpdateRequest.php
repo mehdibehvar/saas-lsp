@@ -4,15 +4,18 @@ namespace App\Modules\Marketing\PromotionPosition\Http\Requests\V3\Client;
 
 use App\Http\Requests\BaseRequest;
 
-class BannerContentStoreRequest extends BaseRequest
+class BannerPositionUpdateRequest extends BaseRequest
 {
     public function rules()
     {
         return [];
         /*return [
 		'id' => 'required',
-		'promotion_position_id' => 'required',
-		'is_active' => 'required',
+		'slug' => 'required',
+		'container' => 'required',
+		'banner_type' => 'required',
+		'name_fa' => 'required',
+		'name_en' => 'required',
 	];*/
     }
 }
