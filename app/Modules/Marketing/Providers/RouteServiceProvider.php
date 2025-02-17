@@ -11,7 +11,6 @@ class RouteServiceProvider extends ServiceProvider
     protected $mapRoutesModule = [
         'PromotionPosition' => ['v3'],
         'Campaign'          => ['v3'],
-        'Banner'            => ['v3'],
     ];
 
     public function boot()
@@ -29,7 +28,6 @@ class RouteServiceProvider extends ServiceProvider
     protected function mapWebRoutes()
     {
         $routes = [
-            'Banner/Routes/web.php',
             'PromotionPosition/Routes/web.php',
             'Seo/Routes/web.php',
             'Campaign/Routes/web.php',
