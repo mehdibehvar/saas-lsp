@@ -188,7 +188,7 @@ async function handleSubmit() {
   });
   if (response.status === true) {
     toast(invoiceMessages.SUBMIT_SUCCESS);
-    proformaIndex.value = [...proformaIndex.value, response.result];
+    proformaIndex.value = [response.result,...proformaIndex.value,];
   }
 
   proformaLoading.value = false;

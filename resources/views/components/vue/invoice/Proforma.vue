@@ -30,10 +30,18 @@ const expirationStatuses = computed(() =>
     const today = new Date().setHours(0, 0, 0, 0);
     const isExpired = date < today;
 
-    if (item.type.name === 'invoice') {
-      return `<p><span class="text-success">پرداخت شده</span> تا ${item.expires_at.jalali.human}</p>`;
+    if (item.type.name === 'INVOICE') {
+      return `<p><span class="text-success">پرداخت شده</span></p>`;
+    }else if(item.status.value==="canceled"){
+      return `<p><span class="text-danger">لغو شده</span></p>`;
+    }else{
+      if (isExpired) {
+       return `<p><span class="text-danger"> منقضی شده</span></p>`
+      } else {
+        return `<p><span class="text-success">فعال</span> تا <span>${item.expires_at.jalali.human}</span></p>`
+      }
     }
-    return `<p>${isExpired ? '<span class="text-danger"> منقضی شده</span>' : '<span class="text-success">فعال</span>'} تا <span>${item.expires_at.jalali.human}</span></p>`;
+
   }),
 );
 
