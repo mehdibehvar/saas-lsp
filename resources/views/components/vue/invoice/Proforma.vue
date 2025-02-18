@@ -1,6 +1,7 @@
 <script setup>
 import { onMounted, ref, computed, watch } from 'vue';
-import {createClientUrl} from '@assets/js/app/utilities/common';
+import { createClientUrl } from '@assets/js/app/utilities/common';
+
 const props = defineProps({
   proformaList: {
     type: Array,
@@ -23,35 +24,32 @@ const titles = computed(() =>
 
 const expirationStatuses = computed(() =>
   list.value.map((item) => {
-    if (item.expires_at === null) {
-      return '';
-    }
-    const date = new Date(item.expires_at.main).getTime();
+    const date = item.expires_at
+      ? new Date(item.expires_at.main).getTime()
+      : null;
     const today = new Date().setHours(0, 0, 0, 0);
-    const isExpired = date < today;
+    const isExpired = date && date < today;
     if (item.type.name === 'INVOICE') {
-      if(item.payments){
-        let totalAmountPaid=0;
-        item.payments.forEach((payment,index)=>{
-          if(payment.status.name==="PAID"){
-            totalAmountPaid +=payment.amount.main;
+      if (item.payments) {
+        let totalAmountPaid = 0;
+        item.payments.forEach((payment) => {
+          if (payment.status.name === 'PAID') {
+            totalAmountPaid += payment.amount.main;
           }
         });
-        if(totalAmountPaid===item.total_price.main){
-          return `<p><span class="text-success">تکمیل شده</span></p>`;
+        if (totalAmountPaid === item.total_price.main) {
+          return `<p><span class="text-primary fw-700">تکمیل شده</span></p>`;
         }
       }
       return `<p><span class="text-success">پرداخت شده</span></p>`;
-    }else if(item.status.value==="canceled"){
-      return `<p><span class="text-danger">لغو شده</span></p>`;
-    }else{
-      if (isExpired) {
-       return `<p><span class="text-danger"> منقضی شده</span></p>`
-      } else {
-        return `<p><span class="text-success">فعال</span> تا <span>${item.expires_at.jalali.human}</span></p>`
-      }
     }
-
+    if (item.status.value === 'canceled') {
+      return `<p><span class="text-danger fw-700">لغو شده</span></p>`;
+    }
+    if (isExpired) {
+      return `<p><span class="text-danger"> منقضی شده</span></p>`;
+    }
+    return `<p><span class="text-success">فعال</span> تا <span>${item.expires_at.jalali.human}</span></p>`;
   }),
 );
 
@@ -88,7 +86,11 @@ watch(
             </div>
 
             <span class="subtitle">{{ item.final_price.readable }} تومان</span>
-            <a :href="createClientUrl('/payment/invoice/', item.hash_id)" class="icon si-external-link-r xs" target="_blank"></a>
+            <a
+              :href="createClientUrl('/payment/invoice/', item.hash_id)"
+              class="icon si-external-link-r xs"
+              target="_blank"
+            ></a>
           </div>
         </div>
       </div>
