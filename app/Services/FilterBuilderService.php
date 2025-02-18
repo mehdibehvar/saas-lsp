@@ -8,6 +8,8 @@ class FilterBuilderService
 {
     private array $filters = ['searchJoin' => 'and'];
 
+    public function __construct(private ?string $baseUrl = null){}
+
     private function validateField(string $field): void
     {
         if (empty(trim($field))) {
@@ -165,5 +167,12 @@ class FilterBuilderService
         }
 
         return $filters;
+    }
+
+    public function buildUrl(): string
+    {
+      $queryParams= http_build_query($this->getFilters(),'','&',PHP_QUERY_RFC3986);
+
+      return "{$this->baseUrl}?{$queryParams}";
     }
 }
