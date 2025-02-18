@@ -85,6 +85,7 @@ const loadProforma = async () => {
   proformaLoading.value = true;
   try {
     const filter = (new filterBuilderService(salesflowApi.GET_PROFORMA_INDEX))
+         .includeRelation(['payments'])
         .addMultipleValueFilter('type', [2, 3])
         .withCountRelation(['payments'])
         .addSort('created_at', 'desc');

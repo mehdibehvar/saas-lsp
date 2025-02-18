@@ -29,8 +29,18 @@ const expirationStatuses = computed(() =>
     const date = new Date(item.expires_at.main).getTime();
     const today = new Date().setHours(0, 0, 0, 0);
     const isExpired = date < today;
-
     if (item.type.name === 'INVOICE') {
+      if(item.payments){
+        let totalAmountPaid=0;
+        item.payments.forEach((payment,index)=>{
+          if(payment.status.name==="PAID"){
+            totalAmountPaid +=payment.amount.main;
+          }
+        });
+        if(totalAmountPaid===item.total_price.main){
+          return `<p><span class="text-success">تکمیل شده</span></p>`;
+        }
+      }
       return `<p><span class="text-success">پرداخت شده</span></p>`;
     }else if(item.status.value==="canceled"){
       return `<p><span class="text-danger">لغو شده</span></p>`;
