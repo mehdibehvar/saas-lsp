@@ -21,10 +21,10 @@ import {
   FORM_DEFAULTS,
   TABLE_CONFIG,
   LOADING_CONFIG,
-  SEARCH_PARAMS,
   INITIAL_STATES,
   getProductsApiUrl,
 } from './constants';
+import {filterBuilderService} from "../../../../assets/js/app/filterBuilderService";
 const props = defineProps({
   mobile: {
     type: String,
@@ -84,13 +84,12 @@ const handleSelectProduct = (selectedOption, rowIndex) => {
 const loadProforma = async () => {
   proformaLoading.value = true;
   try {
-    const url =
-      salesflowApi.GET_PROFORMA_INDEX +
-      `?search=${SEARCH_PARAMS.PROFORMA_TYPES};user.mobile:${props.mobile}&searchFields=${SEARCH_PARAMS.SEARCH_FIELDS}
-      &searchJoin=${SEARCH_PARAMS.SEARCH_JOIN}&withCount=${SEARCH_PARAMS.WITH_COUNT}&orderBy=${SEARCH_PARAMS.ORDER_BY}
-      &sortedBy=${SEARCH_PARAMS.SORT_DIRECTION}`;
+    const filter = (new filterBuilderService(salesflowApi.GET_PROFORMA_INDEX))
+        .addMultipleValueFilter('type', [2, 3])
+        .withCountRelation(['payments'])
+        .addSort('created_at', 'desc');
 
-    const response = await get(url);
+    const response = await get(filter.buildURL());
 
     if (response.status === true) {
       proformaIndex.value = response.result;

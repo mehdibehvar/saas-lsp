@@ -31,6 +31,8 @@ use App\Core\General\Services\BusinessEvent\EventFetcher;
 use App\Core\General\Services\BusinessEvent\EventVariableExtractor;
 use App\Core\General\Services\BusinessEvent\TargetUsers;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Media\Enums\MediaTypeEnum;
+use App\Core\Media\Enums\MimeTypeEnum;
 use App\Core\Notify\Entities\PredefinedMessage;
 use App\Core\Notify\Http\Transformers\V3\Admin\PredefinedMessageTransformer;
 use App\Core\Platform\Event\Entities\Event;
@@ -86,6 +88,7 @@ class EditWorkflowController
             ->transformMany($predefinedMessages)
             ->toArray()
         ;
+        $fileExtensions = MimeTypeEnum::getExtension();
 
         return WebResponse::view(
             'modules.bpms.workflow.form',
@@ -102,6 +105,7 @@ class EditWorkflowController
                 'delayedActionTypes',
                 'dedicatedOwners',
                 'predefinedMessages',
+                'fileExtensions',
             )
         );
     }

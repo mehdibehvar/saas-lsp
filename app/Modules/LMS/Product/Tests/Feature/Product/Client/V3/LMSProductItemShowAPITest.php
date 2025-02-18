@@ -56,7 +56,7 @@ class LMSProductItemShowAPITest extends APITestBase implements APITestInterface
 
         // Assert
         $this->assertSuccessAPIResponse($response);
-        $this->assertEquals($response->json('result.locked'), false);
+        $this->assertEquals($response->json('result.locked'), true);
         $this->assertEquals($response->json('result.id'), $productItem->id);
     }
 

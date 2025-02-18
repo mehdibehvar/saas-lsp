@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 return [
     'default_avatar_url' => env('WORKFLOW_DEFAULT_AVATAR_URL', 'resources/assets/img/7l-robot-light.png'),
-    'timeline'           => [
+    'timeline' => [
         'tasks' => [
             'limit' => env('WORKFLOW_TIMELINE_TASKS_LIMIT', 5),
         ],
@@ -29,5 +29,5 @@ return [
         ],
     ],
 
-    'workflow_export_disable_download_hour' => env('WORKFLOW_EXPORT_DISABLE_DOWNLOAD_HOUR', 12)
+    'workflow_export_disable_download_hour' => env('WORKFLOW_EXPORT_DISABLE_DOWNLOAD_HOUR', 12),
 ];

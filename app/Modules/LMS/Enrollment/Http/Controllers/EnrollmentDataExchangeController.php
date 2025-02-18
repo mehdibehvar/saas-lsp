@@ -24,6 +24,7 @@ class EnrollmentDataExchangeController
      */
     public function import(Request $request)
     {
+        deprecated_log();
         $request->validate([
             'file' => 'required|mimes:csv',
         ]);

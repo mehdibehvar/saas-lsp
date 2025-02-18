@@ -6,9 +6,9 @@ use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Enums\ProductType;
+use App\Services\FilterBuilderService;
 use Tests\APITestBase;
 use Tests\APITestInterface;
-use Tests\V3Filter;
 
 class LMSProductIndexAPITest extends APITestBase implements APITestInterface
 {
@@ -36,10 +36,10 @@ class LMSProductIndexAPITest extends APITestBase implements APITestInterface
             'type' => ProductType::Webinar->value,
             'is_on_sale' => true
         ]);
-        $filter = V3Filter::new()
-            ->search('type', $type)
-            ->search('is_on_sale', true)
-            ->includes('publishedChapters.publishedItems');
+        $filter = (new FilterBuilderService())
+            ->addComparisonFilter('type', '=', $type)
+            ->addComparisonFilter('is_on_sale', '=', true)
+            ->includeRelation(['publishedChapters.publishedItems']);
 
         // Act
         $response = $this->actingAsGuess()

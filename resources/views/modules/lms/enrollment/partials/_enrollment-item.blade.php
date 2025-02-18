@@ -24,7 +24,7 @@
                       data-jsc="ajax-form-onChange" method="post">
                     @method('put')
                     @csrf
-                    <input type="checkbox" class="switch success" name="is_active"
+                    <input type="checkbox" class="switch success active-toggle-{{  $enrollment->id }}" name="is_active"
                            @if($enrollment->is_active == 1) checked @endif>
                 </form>
             </label>
@@ -133,7 +133,8 @@
                         غیرفعالسازی حتما توضیحات و دلیل غیرفعالسازی را ثبت نمایید.</p>
                 </div>
                 <form action="{{ safe_route('lms.enrollment.update-activation', $enrollment->id) }}" method="post"
-                      class="col-xl-6 col-lg-7 mt-3 mt-lg-0" data-jsc="ajax-form">
+                      class="col-xl-6 col-lg-7 mt-3 mt-lg-0" data-jsc="ajax-form"
+                      data-after-success="closure" data-fn="toggleButton">
                     @csrf
                     @method('PUT')
                     <div class="row">
@@ -148,15 +149,15 @@
                             </div>
                         </div>
                         <div class="col-sm-4 col-6">
-                            <label class="input">
-                                <input type="radio" name="is_active"
+                            <label>
+                                <input type="radio" name="is_active" data-id="{{ $enrollment->id }}"
                                        value="1" {{ $enrollment->is_active ? 'checked' : '' }}>
                                 فعالسازی
                             </label>
                         </div>
                         <div class="col-sm-4 col-6">
-                            <label class="input">
-                                <input type="radio" name="is_active"
+                            <label>
+                                <input type="radio" name="is_active" data-id="{{ $enrollment->id }}"
                                        value="0" {{ !$enrollment->is_active ? 'checked' : '' }}>
                                 غیرفعالسازی
                             </label>

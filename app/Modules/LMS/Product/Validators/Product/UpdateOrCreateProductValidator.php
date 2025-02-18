@@ -62,10 +62,19 @@ class UpdateOrCreateProductValidator extends EntityValidator
             'faculty_level' => 'required|array',
             'faculty_level.*' => 'required|numeric|in:'.$facultyLevels,
             'faculty_share' => 'required|array',
-            'faculty_share.*' => 'nullable|numeric|min:0|max:100',
+            'faculty_share.*' => 'required|numeric|min:0|max:100',
             'faculty_is_main' => 'required|array',
             'faculty_is_main.*' => 'required|numeric',
             'community_id' => 'nullable|numeric|exists:support_communities,id',
+        ];
+    }
+
+    protected function attributes(): array
+    {
+        return [
+            'faculty_id' => 'مدرس',
+            'faculty_share' => 'سهم مدرس',
+            'faculty_share.*' => 'سهم مدرس',
         ];
     }
 
@@ -116,5 +125,14 @@ class UpdateOrCreateProductValidator extends EntityValidator
     public function asDTO(): ProductDTO
     {
         return ProductDTO::fromRequest($this->all());
+    }
+
+    protected function prepareForValidation(): void
+    {
+        $length = count($this->requestData['faculty_id']);
+        $this->requestData['faculty_share'] = array_slice($this->requestData['faculty_share'], 0, $length);
+        $this->requestData['faculty_type'] = array_slice($this->requestData['faculty_type'], 0, $length);
+        $this->requestData['faculty_level'] = array_slice($this->requestData['faculty_level'], 0, $length);
+        $this->requestData['faculty_is_main'] = array_slice($this->requestData['faculty_is_main'], 0, $length);
     }
 }

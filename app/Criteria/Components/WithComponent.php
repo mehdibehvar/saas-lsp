@@ -72,7 +72,7 @@ class WithComponent implements CriteriaComponentInterface
     {
         if (str($item)->contains('.')) {
             $relationWith      = str($item)->beforeLast('.')->value();
-            $relationWithCount = str($item)->after('.')->value();
+            $relationWithCount = str($item)->replace($relationWith . '.', '')->value();
 
             $model = $model->withNotOverwritten([
                 $relationWith => static fn ($query) => $query->withCount("{$relationWithCount}"),

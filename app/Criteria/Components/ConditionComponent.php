@@ -35,7 +35,7 @@ class ConditionComponent implements CriteriaComponentInterface
     {
         $fieldsSearchable = $repository->getFieldsSearchable();
 
-        if (! $this->search || \count($fieldsSearchable) === 0) {
+        if (!$this->search || 0 === \count($fieldsSearchable)) {
             return $model;
         }
 
@@ -51,11 +51,10 @@ class ConditionComponent implements CriteriaComponentInterface
             $searchFields = array_filter($searchFields);
         }
 
-        $searchData   = $this->parserSearchData($this->search);
-        $fields       = ParserFieldSearch::parse($fieldsSearchable, $searchFields, array_keys($searchData));
+        $searchData = $this->parserSearchData($this->search);
+        $fields     = ParserFieldSearch::parse($fieldsSearchable, $searchFields, array_keys($searchData));
 
-        $searchJoin = $this->searchJoin ?? 'and';
-        $modelForceAndWhere = $searchJoin === strtolower($searchJoin);
+        $modelForceAndWhere = 'and' === strtolower($this->searchJoin);
 
         return $model->where(fn ($query) => $this->applySearchQuery($query, $fields, $this->search, $searchData, $modelForceAndWhere));
     }
@@ -65,14 +64,15 @@ class ConditionComponent implements CriteriaComponentInterface
         $isFirstField = true;
 
         foreach (Arr::undot($fields) as $field => $condition) {
-            if (is_array($condition)) {
-                $search = str($search)->replace("$field.", '')->value();
+            if (\is_array($condition)) {
+                $search = str($search)->replace("{$field}.", '')->value();
                 foreach ($searchData as $key => $value) {
-                    $newKey = str_replace("$field.", '', $key);
+                    $newKey              = str_replace("{$field}.", '', $key);
                     $searchData[$newKey] = $value;
                 }
                 // TODO fix $modelForceAndWhere
                 $query->whereHas($field, fn ($query) => $this->applySearchQuery($query, $condition, $search, $searchData, false));
+
                 continue;
             }
 
@@ -115,7 +115,7 @@ class ConditionComponent implements CriteriaComponentInterface
             }
         }
         if ('between' === $condition && $value) {
-            if ($value === 'today') {
+            if ('today' === $value) {
                 $value = [now()->startOfDay(), now()->endOfDay()];
             } else {
                 $value = explode(',', $value);
@@ -125,7 +125,7 @@ class ConditionComponent implements CriteriaComponentInterface
             }
         }
 
-        if (is_string($value) && str($value)->contains('datetime-')) {
+        if (\is_string($value) && str($value)->contains('datetime-')) {
             $value = date('Y-m-d H:i:s', (int) str($value)->remove('datetime-')->value());
         }
 
@@ -188,7 +188,7 @@ class ConditionComponent implements CriteriaComponentInterface
         preg_match_all($datePattern, $search, $matches);
 
         foreach ($matches[0] as $match) {
-            $search = str_replace($match, 'datetime-'.strtotime($match), $search);
+            $search = str_replace($match, 'datetime-' . strtotime($match), $search);
         }
 
         return $search;

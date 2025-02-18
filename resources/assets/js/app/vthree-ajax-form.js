@@ -1,3 +1,4 @@
+import { cleanErrorFields } from './utilities/common';
 import { request } from './utilities/httpClient/httpClient';
 import { v3handleError } from './utilities/v3-errorHandler';
 import { handleAfterSuccess } from './utilities/v3-successHandler';
@@ -8,11 +9,7 @@ export const handleSubmitForm = async (form) => {
   const afterSuccessAction = form.data('after-success');
   const method = form.attr('method');
   const payload = new FormData(form[0]);
-
-  form.find('.error-field').each(function () {
-    const file = $(this);
-    file.remove();
-  });
+  cleanErrorFields(form);
   try {
     submitBtn.addClass('spinner-left');
     let headers = {};

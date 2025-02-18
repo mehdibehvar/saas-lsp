@@ -17,6 +17,8 @@ declare(strict_types = 1);
 
 namespace App\Core\Media\Services\Contracts;
 
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Services\MediaLibrary\MediaCustomRule;
 use App\Models\Contracts\HasOwnerKey;
 use Spatie\MediaLibrary\HasMedia;
 
@@ -25,4 +27,6 @@ interface HasCoreMedia extends HasMedia, HasOwnerKey
     public function getModuleName(): string;
 
     public function getMediaDefaultReplacements(): array;
+
+    public function getMediaCustomRule(MediaCollectionEnum $collectionEnum): ?MediaCustomRule;
 }

@@ -1,4 +1,5 @@
 import { ref } from 'vue';
+import {filterBuilderService} from "../../../../../assets/js/app/filterBuilderService";
 
 export const useVSelect2 = () => {
   const optionsList = ref([]);
@@ -60,10 +61,11 @@ export const useVSelect2 = () => {
   
     const fieldsArray = searchableFields.split(',').map((field) => field.trim());
 
-    return {
-      search: fieldsArray.map((field) => `${field}:${searchValue}`).join(';'),
-      searchFields: `;${fieldsArray.map((field) => `${field}:like`).join(';')}`,
-    };
+    const filter = new filterBuilderService('');
+
+    fieldsArray.map(field => filter.addSearchFilter(field, searchValue))
+
+    return filter.setOrJoin().getFilters();
   };
   return {
     proccessResult,
