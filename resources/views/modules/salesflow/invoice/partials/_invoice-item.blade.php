@@ -233,7 +233,7 @@
                                         $uniqueId = create_unique_id();
                                     @endphp
                                     <input type="hidden" name="unique_id" value="{{ $uniqueId }}">
-                                    <v-uploader :simple-uploader="true" uploader-text="پیوست" collection-name="document"
+                                    <v-uploader :simple-uploader="true" uploader-text="پیوست" collection-name="attachment"
                                                 unique-id="{{ $uniqueId }}">
                                     </v-uploader>
                                 </div>
