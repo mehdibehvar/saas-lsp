@@ -551,6 +551,17 @@ textarea:not(.select2-search__field, .editable),
   select {
     height: 100%;
   }
+
+  &:has(select[required]),
+  &:has(input[required]) {
+    label::after {
+      content: "*";
+      color: red;
+      font-size: 16px;
+      font-weight: bold;
+      margin-right: -2px;
+    }
+  }
 }
 
 .card-checked {

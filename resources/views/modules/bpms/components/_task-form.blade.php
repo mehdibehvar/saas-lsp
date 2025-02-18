@@ -17,7 +17,7 @@
     <div class="col-xxl-4 col-md-6">
         <div class="input-group">
             <label>کاربر</label>
-            <select name="user" class="select2-template" data-template="users"
+            <select name="user" class="select2-template" data-template="users" required oninvalid="this.setCustomValidity('لطفا کاربر را انتخاب کنید')" oninput="this.setCustomValidity('')"
                 data-ajax_url="{{ safe_route('core.user.getForSelect') }}" data-jsc="ajax-request-onChange"
                 data-after-success="closure" data-fn="afterSelectedUser" data-target=".task-form-wrapper"
                 data-ajax_request='{"route":"{{ safe_route('bpms.workflow.task.updateForm', $workflow->id) }}"}'>
@@ -57,7 +57,7 @@
     <div class="col-xxl-4 col-md-6">
         <div class="input-group">
             <label>انتخاب محصول</label>
-            <select name="related_to" class="related_to select2-standard" required="required"
+            <select name="related_to" class="related_to select2-standard" required="required" oninvalid="this.setCustomValidity('لطفا محصول را انتخاب کنید')" oninput="this.setCustomValidity('')"
                 data-ajax_url="{{ safe_route('getAvailableForPurchase') }}">
                 @if(isset($taskInfo))
                 <option value="{{ $taskInfo->merged_entity_type_entity_id }}">{{ $taskInfo->entity_title }}</option>
