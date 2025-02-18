@@ -9,7 +9,7 @@ class BannerPositionSlidesRepository extends BaseRepository
 {
     protected $fieldSearchable = [
 		'id' => '=',
-		'promotion_position_id' => '=',
+		'banner_position_id' => '=',
 		'is_active' => 'like',
 	];
 
