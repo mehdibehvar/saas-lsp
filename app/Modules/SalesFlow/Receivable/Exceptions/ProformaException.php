@@ -39,11 +39,12 @@ class ProformaException extends BusinessException
 
     private const EXISTS_DUPLICATED_ENTITY = 'لیست محصولات انتخاب شده شامل محصول تکراری می باشد، لطفا محصول تکراری را حذف کنید';
 
-    private const USER_HAVE_ALREADY_ENROLLED = 'کاربر مورد نظر محصول %s رو قبلا خریداری کرده است، شما نمی توانید این محصول را به پیش فاکتور اضافه کنید';
+    private const USER_HAVE_ALREADY_ENROLLED = 'کاربر مورد نظر محصول %s رو قبلا خریداری کرده است';
 
     private const INVALID_PROFORMA_TYPE = 'نوع سبد ارسال شده مغایرت دارد.';
 
     private const PROFORMA_ALREADY_DETERMINE_STATUS = 'این پیش فاکتور قبلا تعیین تکلیف شده است.';
+    private const PROFORMA_IS_NOT_APPROVED = 'پیش فاکتور مورد نظر تایید نشده است.';
 
     protected function statusCode(): HttpStatusCodeEnum
     {
@@ -100,5 +101,10 @@ class ProformaException extends BusinessException
     public static function proformaAlreadyDetermineStatus(): self
     {
         return new self(self::PROFORMA_ALREADY_DETERMINE_STATUS);
+    }
+
+    public static function isNotApproved(): self
+    {
+        return new self(self::PROFORMA_IS_NOT_APPROVED);
     }
 }
