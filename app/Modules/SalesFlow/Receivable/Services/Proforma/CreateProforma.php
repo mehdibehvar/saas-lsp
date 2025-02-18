@@ -132,7 +132,7 @@ class CreateProforma
         $payment->status = PaymentStatus::UNPAID;
         $payment->amount = $data->finalPrice;
         $payment->ip     = $data->userIp;
-        $payment->redirect_url   = client_url("payment/invoice/{$proforma->hash_id}");
+        $payment->redirect_url   = client_url("inv/{$proforma->hash_id}");
         $payment->is_installment = $proforma->is_installment;
         $payment->due_date       = $data->expiresAt;
         $payment->save();
@@ -159,7 +159,7 @@ class CreateProforma
             $payment->status = PaymentStatus::UNPAID;
             $payment->amount = $installmentData['amount'];
             $payment->ip     = $data->userIp;
-            $payment->redirect_url   = client_url("payment/invoice/{$proforma->hash_id}");
+            $payment->redirect_url   = client_url("inv/{$proforma->hash_id}");
             $payment->is_installment = $proforma->is_installment;
             $payment->due_date       = $installmentData['date'];
             $payment->save();

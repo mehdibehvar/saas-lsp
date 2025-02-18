@@ -87,9 +87,9 @@ watch(
 
             <span class="subtitle">{{ item.final_price.readable }} تومان</span>
             <a
-              :href="createClientUrl('/payment/invoice/', item.hash_id)"
+              :href="createClientUrl('/inv/', item.hash_id)"
               class="icon si-external-link-r xs"
-              target="_blank"
+              target="_blank" data-tooltip="صفحه پرداخت فاکتور"
             ></a>
           </div>
         </div>
