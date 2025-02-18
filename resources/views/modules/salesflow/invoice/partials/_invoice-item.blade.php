@@ -326,15 +326,17 @@
                             @endphp
                             <div class="timeline {{ $icon }}"></div>
                             <div class="timeline-col content">
-                                                <span class="title md">
-                                                    {{ $title }}
-                                                </span>
+                                <span class="title md">{{ $title }}</span>
                                 <div class="timeline-row lg-col">
                                     <div class="timeline-row justify-content-between flex-grow-1 lg-col">
                                         <small class="subtitle">
                                             {{ $comment->content->full }}
                                         </small>
-                                        <div class="timeline-row flex-wrap lg-gap-sm"></div>
+                                        @isset($comment->media[0])
+                                            <div class="timeline-row flex-wrap lg-gap-sm text-primary">
+                                                <a download="download" href="{{ $comment->media[0]->url }}">دانلود فایل پیوست</a>
+                                            </div>
+                                        @endisset
                                     </div>
                                 </div>
                             </div>

@@ -34,7 +34,7 @@ Route::prefix('salesflow/invoice')
                     'search' => 'type:2,3;',
                     'searchFields' => 'type:in;',
                     'searchJoin' => 'and',
-                    'includes' => 'creator,user,user.media,coupon,items.entity,payments.comments,comment,checkedBy',
+                    'includes' => 'creator,user,user.media,coupon,items.entity,payments.comments,payments.comments.media,comment,checkedBy',
                     'withCount' => 'items',
                     'orderBy' => 'created_at',
                     'sortedBy' => 'desc'
