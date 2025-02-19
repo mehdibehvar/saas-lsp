@@ -13,7 +13,7 @@ class BannerPositionSlidesRepository extends BaseRepository
 		'is_active' => 'like',
 	];
 
-    public function model()
+    public function model(): string
     {
         return BannerPositionSlides::class;
     }

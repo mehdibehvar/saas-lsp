@@ -1,5 +1,6 @@
 <?php
 
+use App\Modules\Marketing\PromotionPosition\Enums\BannerPositionType;
 use Illuminate\Database\Migrations\Migration;
 
 return new class extends Migration {
@@ -7,18 +8,13 @@ return new class extends Migration {
     public function up(): void
     {
         if (!$this->doesPositionRecordExist()) {
-            DB::table('marketing_promotion_positions')->insert([
+            DB::table('marketing_banner_positions')->insert([
                 'id' => 1,
                 'slug' => 'tobbar-position',
-                'container' => 'website',
-                'banner_type' => 'html',
+                'banner_type' => BannerPositionType::Html->value,
                 'name_fa' => 'نوار بالای سایت',
-                'name_en' => 'Tobbar Position',
                 'width' => '100',
                 'height' => '1000',
-                'payload' => null,
-                'created_at' => '2023-09-26 11:03:35',
-                'updated_at' => '2023-09-26 11:03:35'
             ]);
         }
     }
@@ -26,7 +22,7 @@ return new class extends Migration {
     public function down(): void
     {
         if ($this->doesPositionRecordExist()) {
-            DB::table('marketing_promotion_positions')
+            DB::table('marketing_banner_positions')
                 ->where('slug', 'tobbar-position')
                 ->delete();
         }
@@ -34,7 +30,7 @@ return new class extends Migration {
 
     private function doesPositionRecordExist(): bool
     {
-        return DB::table('marketing_promotion_positions')
+        return DB::table('marketing_banner_positions')
             ->where('slug', self::POSITION_SLUG)
             ->exists();
     }

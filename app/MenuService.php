@@ -461,7 +461,7 @@ class MenuService
                     [
                         'title'      => 'جایگاه‌های پروموشن',
                         'icon'       => 'si-image-3-r',
-                        'url'        => safe_route('marketing.promotion-position.list'),
+                        'url'        => safe_route('marketing.banner-position.list'),
                         'module'     => 'promotionposition',
                         'min_access' => RoleLevel::Reader,
                     ],

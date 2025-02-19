@@ -5,13 +5,12 @@ use App\Modules\Marketing\PromotionPosition\Http\Controllers\BannerPositionContr
 use Illuminate\Support\Facades\Route;
 
 
-Route::prefix('marketing/promotion-position')->name('marketing.promotion-position.')->group(function () {
+Route::prefix('marketing/banner-position')->name('marketing.banner-position.')->group(function () {
     Route::post('save', [BannerPositionController::class, 'save'])->name('save');
-    Route::post('{promotionPosition}/delete', [BannerPositionController::class, 'delete'])->name('delete');
+    Route::post('{bannerPosition}/delete', [BannerPositionController::class, 'delete'])->name('delete');
 
-    Route::prefix('{promotionPosition}/banner')->name('banner.')->group(function () {
-//        Route::get('list', [BannerPositionSlidesController::class, 'list'])->name('list');
+    Route::prefix('{bannerPosition}/banner')->name('banner.')->group(function () {
         Route::post('save', [BannerPositionSlidesController::class, 'save'])->name('save');
-        Route::post('{bannerContent}/delete', [BannerPositionSlidesController::class, 'delete'])->name('delete');
+        Route::post('{bannerPositionSlide}/delete', [BannerPositionSlidesController::class, 'delete'])->name('delete');
     });
 });

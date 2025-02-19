@@ -1,6 +1,6 @@
 <?php
 
-use App\Modules\Marketing\PromotionPosition\Enums\BannerPositionSlidesType;
+use App\Modules\Marketing\PromotionPosition\Enums\BannerPositionType;
 use App\Modules\Marketing\PromotionPosition\Enums\BannerPositionContainer;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -19,8 +19,8 @@ return new class extends Migration {
             $table->string('slug', 256)->unique()->index();
             $table->enum('container', array_column(BannerPositionContainer::cases(), 'value'))
                 ->default(BannerPositionContainer::Website->value);
-            $table->enum('banner_type', array_column(BannerPositionSlidesType::cases(), 'value'))
-                ->default(BannerPositionSlidesType::Image->value);
+            $table->enum('banner_type', array_column(BannerPositionType::cases(), 'value'))
+                ->default(BannerPositionType::Image->value);
             $table->string('name_fa');
             $table->string('name_en');
             $table->integer('width')->nullable();

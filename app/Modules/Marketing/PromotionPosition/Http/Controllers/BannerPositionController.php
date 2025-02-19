@@ -38,25 +38,25 @@ class BannerPositionController
         $containers  = BannerPositionContainer::persianList();
         $bannerTypes = BannerPositionSlidesType::persianList();
 
-        return WebResponse::view('modules.marketing.promotion-position.list', get_defined_vars());
+        return WebResponse::view('modules.marketing.banner-position.list', get_defined_vars());
     }
 
     public function save(Request $request)
     {
-        $storePromotionPositionValidator = CreateOrUpdateBannerPositionValidator::validateOrFail($request->all());
-        if ($request->filled('promotion_position_id')) {
-            $promotionPosition = BannerPosition::find($request->get('promotion_position_id'));
-            $promotionPosition->update($storePromotionPositionValidator->validated());
+        $storeBannerPositionValidator = CreateOrUpdateBannerPositionValidator::validateOrFail($request->all());
+        if ($request->filled('banner_position_id')) {
+            $promotionPosition = BannerPosition::find($request->get('banner_position_id'));
+            $promotionPosition->update($storeBannerPositionValidator->validated());
         } else {
-            BannerPosition::create($storePromotionPositionValidator->validated());
+            BannerPosition::create($storeBannerPositionValidator->validated());
         }
 
         return JsonResponse::success('جایگاه های پروموشن با موفقیت ذخیره شد.');
     }
 
-    public function delete(BannerPosition $promotionPosition)
+    public function delete(BannerPosition $bannerPosition)
     {
-        $promotionPosition->delete();
+        $bannerPosition->delete();
 
         return JsonResponse::success('جایگاه های پروموشن مورد نظر با موفقیت حذف شد.');
     }

@@ -6,7 +6,7 @@ return new class extends Migration {
 
     public function up(): void
     {
-        DB::table('marketing_banner_contents')->truncate();
+        DB::table('marketing_banner_position_slides')->truncate();
     }
 
     public function down(): void

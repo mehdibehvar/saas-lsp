@@ -33,29 +33,6 @@ class BannerPositionSlidesController
         $this->bannerContentService = $bannerContentService;
     }
 
-    public function list(BannerPosition $promotionPosition, Request $request)
-    {
-        $pageSize = $request->get('p', config('pagination.default_per_page'));
-
-        $bannerContents = $promotionPosition->banners()->with('position');
-
-        if ($request->filled('s')) {
-            $searchKey = $request->get('s');
-            $bannerContents->where('id', '=', $searchKey)
-                ->orWhere('title', 'LIKE', "%{$searchKey}%")
-                ->orWhere('subtitle', 'LIKE', "%{$searchKey}%")
-            ;
-        }
-
-        if ($request->filled('is_active')) {
-            $bannerContents->where('is_active', $request->get('is_active'));
-        }
-
-        $bannerContents = $bannerContents->get();
-
-        return WebResponse::view('modules.marketing.promotion-position.banner.list', get_defined_vars());
-    }
-
     public function save(Request $request)
     {
         try {
@@ -67,9 +44,9 @@ class BannerPositionSlidesController
         }
     }
 
-    public function delete(BannerPosition $promotionPosition, BannerPositionSlides $bannerContent)
+    public function delete(BannerPosition $bannerPosition, BannerPositionSlides $bannerPositionSlide)
     {
-        $bannerContent->delete();
+        $bannerPositionSlide->delete();
 
         return JsonResponse::success('بنر با موفقیت حذف شد.');
     }

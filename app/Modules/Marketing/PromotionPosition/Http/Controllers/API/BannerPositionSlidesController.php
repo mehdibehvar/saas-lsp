@@ -9,9 +9,9 @@ use Illuminate\Http\Request;
 
 class BannerPositionSlidesController
 {
-    public function list(BannerPosition $promotionPosition, Request $request)
+    public function list(BannerPosition $bannerPosition, Request $request)
     {
-        $banners = $promotionPosition->banners()
+        $banners = $bannerPosition->banners()
             ->active()
             ->presentable()
             ->orderBy('sort_order')

@@ -7,16 +7,16 @@ use App\Utilities\V3RoutesAdaptor;
 use Illuminate\Support\Facades\Route;
 
 
-Route::prefix('marketing/promotion-position')
+Route::prefix('marketing/banner-position')
     ->middleware(['auth'])
-    ->name('marketing.promotion-position.')
+    ->name('marketing.banner-position.')
     ->group(static function (): void {
         V3RoutesAdaptor::createRoute(
             'GET',
             'list',
             BannerPositionController::class,
             'index',
-            'modules.marketing.promotion-position.list',
+            'modules.marketing.banner-position.list',
             function () {
                 return [];
             }
@@ -24,16 +24,16 @@ Route::prefix('marketing/promotion-position')
             ->name('list');
     });
 
-Route::prefix('marketing/promotion-position')
+Route::prefix('marketing/banner-position')
     ->middleware(['auth'])
-    ->name('marketing.promotion-position.banner.')
+    ->name('marketing.banner-position.banner.')
     ->group(static function (): void {
         V3RoutesAdaptor::createRoute(
             'GET',
             'banner/list',
             BannerPositionSlidesController::class,
             'index',
-            'modules.marketing.promotion-position.banner.list',
+            'modules.marketing.banner-position.banner.list',
             function () {
                 return [];
             }

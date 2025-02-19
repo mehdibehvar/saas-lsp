@@ -4,7 +4,7 @@ use App\Modules\Marketing\PromotionPosition\Http\Controllers\API\V3\Admin\Banner
 use App\Modules\Marketing\PromotionPosition\Http\Controllers\API\V3\Admin\BannerPositionSlidesController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('promotion-position')->name('promotion-position.')->middleware('auth:api')->group(function () {
+Route::prefix('banner-position')->name('banner-position.')->middleware('auth:api')->group(function () {
     Route::get('/', [BannerPositionController::class, 'index'])->name('index');
     Route::get('/key-val-list/{field}', [BannerPositionController::class, 'keyValList'])->name('keyValList');
     Route::get('/{id}/{field?}', [BannerPositionController::class, 'show'])->name('show');
@@ -13,7 +13,7 @@ Route::prefix('promotion-position')->name('promotion-position.')->middleware('au
     Route::put('/{id}', [BannerPositionController::class, 'update'])->name('update');
     Route::delete('/{id}', [BannerPositionController::class, 'delete'])->name('delete');
 });
-Route::prefix('banner-content')->name('banner-content.')->middleware('auth:api')->group(function () {
+Route::prefix('banner-position-slides')->name('banner-position-slides.')->middleware('auth:api')->group(function () {
     Route::get('/', [BannerPositionSlidesController::class, 'index'])->name('index');
     Route::get('/key-val-list/{field}', [BannerPositionSlidesController::class, 'keyValList'])->name('keyValList');
     Route::get('/{id}/{field?}', [BannerPositionSlidesController::class, 'show'])->name('show');

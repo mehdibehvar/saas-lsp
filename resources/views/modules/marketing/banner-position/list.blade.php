@@ -21,7 +21,7 @@
             <div class="content tab-content active">
                 <div class="padding-x">
                     @forelse($data->result as $promotionPosition)
-                        @relativeInclude('partials._promotion-position-item', compact('promotionPosition'))
+                        @relativeInclude('partials._banner-position-item', compact('promotionPosition'))
                     @empty
                         آیتمی یافت نشد!
                     @endforelse

@@ -9,18 +9,18 @@
 $unique_id = create_unique_id();
 ?>
 <form class="content row" enctype="multipart/form-data" method="post" data-after-success="refresh" data-jsc="ajax-form"
-    action="{{ safe_route('marketing.promotion-position.banner.save', $promotionPosition->id) }}">
+    action="{{ safe_route('marketing.banner-position.banner.save', $bannerPosition->id) }}">
     @csrf
     <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
     <input type="hidden" name="backurl"
-        value="{{ safe_route('marketing.promotion-position.banner.list', $promotionPosition->id) }}">
-    <input type="hidden" name="promotion_position_id" value="{{ $promotionPosition->id }}">
+        value="{{ safe_route('marketing.banner-position.banner.list', $bannerPosition->id) }}">
+    <input type="hidden" name="banner_position_id" value="{{ $bannerPosition->id }}">
     <input type="hidden" name="unique_id" value="{{ $unique_id}}">
 
     @isset($bannerContent)
         <input type="hidden" name="banner_content_id" value="{{ $bannerContent->id }}">
     @endisset
-    @if ($promotionPosition->is_image_type)
+    @if ($bannerPosition->is_image_type)
         <div class="col-lg-3 col-12">
             @if(!isset($bannerContent))
                 <v-uploader :simple-uploader="true" uploader-text="بنر تصویری" uploader-class="mt-auto h-md" clear-media="0" collection-name="image"
@@ -77,14 +77,14 @@ $unique_id = create_unique_id();
                 value="{{ $bannerContent->display_time_counter_hours ?? '0' }}">
         </div>
     </div>
-    @if ($promotionPosition->is_html_type)
+    @if ($bannerPosition->is_html_type)
         <div class="col-lg-4 col-12">
             <div class="input-group">
                 <label for="parent">پترن پس زمینه</label>
                 <select name="container" class="select2">
                     @for ($i = 1; $i <= 20; $i++)
                         <option value="{{ $i }}"
-                            {{ $promotionPosition?->bg_pattern == $i ? 'selected' : '' }}>
+                            {{ $bannerPosition?->bg_pattern == $i ? 'selected' : '' }}>
                             پترن {{ $i }}</option>
                     @endfor
                 </select>
