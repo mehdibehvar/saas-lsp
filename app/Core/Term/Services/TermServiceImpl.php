@@ -67,7 +67,7 @@ class TermServiceImpl implements TermService
      */
     public function create(array $data): Term
     {
-        $this->setModuleForTag($data);
+        $data = $this->setModuleForTag($data);
 
         if (isset($data['parent_id'])) {
             $this->validateTermDepth((int) $data['parent_id']);
@@ -106,7 +106,7 @@ class TermServiceImpl implements TermService
      */
     public function update(Term $term, array $data): Term
     {
-        $this->setModuleForTag($data);
+        $data = $this->setModuleForTag($data);
 
         if (isset($data['parent_id']) && $data['parent_id'] !== $term->parent_id) {
             $this->validateTermDepth((int) $data['parent_id']);
@@ -280,12 +280,14 @@ class TermServiceImpl implements TermService
      * and should be treated as general terms available across the entire system.
      * This method automatically sets the module to 'general' when the type is 'tag'.
      *
-     * @param array &$data The term data array (passed by reference)
+     * @param array &$data The term data array
      */
-    private function setModuleForTag(array &$data): void
+    private function setModuleForTag(array $data): array
     {
         if (isset($data['type']) && $data['type'] === TermType::Tag->value) {
             $data['module'] = TermModule::General->value;
         }
+
+        return $data;
     }
 }
