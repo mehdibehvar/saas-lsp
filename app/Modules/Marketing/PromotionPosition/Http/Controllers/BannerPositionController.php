@@ -20,7 +20,7 @@ namespace App\Modules\Marketing\PromotionPosition\Http\Controllers;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Modules\Marketing\PromotionPosition\Entities\BannerPosition;
-use App\Modules\Marketing\PromotionPosition\Enums\BannerPositionSlidesType;
+use App\Modules\Marketing\PromotionPosition\Enums\BannerPositionType;
 use App\Modules\Marketing\PromotionPosition\Enums\BannerPositionContainer;
 use App\Modules\Marketing\PromotionPosition\Http\Filters\BannerPositionFilter;
 use App\Modules\Marketing\PromotionPosition\Validators\CreateOrUpdateBannerPositionValidator;
@@ -36,7 +36,7 @@ class BannerPositionController
         ;
 
         $containers  = BannerPositionContainer::persianList();
-        $bannerTypes = BannerPositionSlidesType::persianList();
+        $bannerTypes = BannerPositionType::persianList();
 
         return WebResponse::view('modules.marketing.banner-position.list', get_defined_vars());
     }

@@ -2,6 +2,8 @@
 
 namespace App\Modules\Marketing\Providers;
 
+use App\Modules\Marketing\PromotionPosition\View\Composers\BannerPositionSlidesViewComposer;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class MarketingServiceProvider extends ServiceProvider
@@ -15,6 +17,11 @@ class MarketingServiceProvider extends ServiceProvider
         $this->registerConfig();
         $this->loadMigrationsFrom(module_path($this->moduleName, 'Database/Migrations'));
         $this->loadMigrations();
+
+        View::composer(
+            'modules.marketing.banner-position.banner.list',
+            BannerPositionSlidesViewComposer::class
+        );
     }
 
     public function register()

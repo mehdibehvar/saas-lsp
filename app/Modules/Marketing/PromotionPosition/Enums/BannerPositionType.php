@@ -5,7 +5,7 @@ namespace App\Modules\Marketing\PromotionPosition\Enums;
 
 use App\Core\General\Contracts\EnumHasPersianListTrait;
 
-enum BannerPositionSlidesType: string
+enum BannerPositionType: string
 {
     use EnumHasPersianListTrait;
 

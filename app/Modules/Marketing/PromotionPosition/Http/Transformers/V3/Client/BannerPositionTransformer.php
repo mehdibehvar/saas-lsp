@@ -68,6 +68,7 @@ class BannerPositionTransformer extends BaseTransformer
 
         return $bannerSlidesUrlFilter
             ->addComparisonFilter('banner_position_id', '=', $bannerPosition->id)
+            ->addComparisonFilter('is_active','=', 1)
             ->buildUrl();
     }
 }

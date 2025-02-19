@@ -18,8 +18,9 @@ declare(strict_types = 1);
 namespace App\Modules\Marketing\PromotionPosition\Entities;
 
 use App\Models\BaseModel;
-use App\Modules\Marketing\PromotionPosition\Enums\BannerPositionSlidesType;
+use App\Modules\Marketing\PromotionPosition\Enums\BannerPositionType;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+
 
 class BannerPosition extends BaseModel
 {
@@ -34,11 +35,11 @@ class BannerPosition extends BaseModel
 
     public function getIsImageTypeAttribute(): bool
     {
-        return $this->attributes['banner_type'] === BannerPositionSlidesType::Image->value;
+        return $this->attributes['banner_type'] === BannerPositionType::Image->value;
     }
 
     public function getIsHtmlTypeAttribute(): bool
     {
-        return $this->attributes['banner_type'] === BannerPositionSlidesType::Html->value;
+        return $this->attributes['banner_type'] === BannerPositionType::Html->value;
     }
 }

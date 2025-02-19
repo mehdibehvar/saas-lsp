@@ -10,10 +10,8 @@ class BannerPositionRepository extends BaseRepository
     protected $fieldSearchable = [
 		'id' => '=',
 		'slug' => 'like',
-		'container' => 'in',
 		'banner_type' => 'in',
 		'name_fa' => 'like',
-		'name_en' => 'like',
 	];
 
     public function model(): string

@@ -25,9 +25,26 @@ use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Models\BaseModel;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * @property int $id
+ * @property int $banner_position_id
+ * @property string|null $link
+ * @property string|null $title
+ * @property string|null $subtitle
+ * @property string|null $color
+ * @property int|null $bg_pattern
+ * @property Carbon|null $starts_at
+ * @property Carbon|null $ends_at
+ * @property int|null $display_time_counter_hours
+ * @property int|null $sort_order
+ * @property boolean $is_active
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ */
 class BannerPositionSlides extends BaseModel implements HasCoreMedia
 {
     use HasAttachment;
@@ -71,7 +88,7 @@ class BannerPositionSlides extends BaseModel implements HasCoreMedia
         return sprintf('%s %s', $day, $month);
     }
 
-    public function position(): BelongsTo
+    public function bannerPosition(): BelongsTo
     {
         return $this->belongsTo(BannerPosition::class, 'banner_position_id');
     }
