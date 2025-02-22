@@ -38,6 +38,7 @@ use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use App\Modules\SalesFlow\Payment\Gateways\Snap\SnapPay;
 use App\Modules\SalesFlow\Receivable\DTOs\ProformaDTO;
+use App\Modules\SalesFlow\Receivable\Events\ProformaApproved;
 use App\Modules\SalesFlow\Receivable\Events\ProformaCreated;
 use App\Modules\SalesFlow\Receivable\Exceptions\ProformaException;
 use App\Modules\SalesFlow\Receivable\Mappers\ProformaMapper;
@@ -78,6 +79,12 @@ class CreateProforma
         $this->dispatcher->dispatch(
             new ProformaCreated($proforma, $proforma->user)
         );
+
+        if ($proforma->status->isPending()) {
+            $this->dispatcher->dispatch(
+                new ProformaApproved($proforma, $proforma->user)
+            );
+        }
 
         return $proforma;
     }
