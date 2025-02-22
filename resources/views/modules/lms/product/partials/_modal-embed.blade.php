@@ -1,4 +1,4 @@
-<div class="modal lg" id="modal-embed" data-domain="{{ setting('client_url') }}">
+<div class="modal lg" id="modal-embed" data-domain="{{ setting('_env_client_url') }}">
     <div class="card">
         <div class="header">
             <i class="icon si-code-r"></i>
