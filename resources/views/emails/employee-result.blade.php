@@ -285,7 +285,7 @@
                     @if(isset($cta['link']))
                         href="{{ $cta['link'] }}"
                     @else
-                        href="{{ setting('client_url') }}/auth"
+                        href="{{ setting('_env_client_url') }}/auth"
                     @endif
                     target="_blank"
                     style="background-color: {{ setting('primary_color', '#2978a0') }}; font-size: 15px; line-height: 22px; font-family: Vazir, 'Helvetica', Arial, sans-serif; font-weight: normal; text-decoration: none; padding: 12px 15px; color: #ffffff; border-radius: 5px; display: inline-block; mso-padding-alt: 0;">
@@ -333,7 +333,7 @@
                 <p
                     style="text-align: center; margin-bottom: 0; font-size: 13px; line-height: 24px; font-family: Vazir, 'Helvetica', Arial, sans-serif; font-weight: 400; text-decoration: none; color: #ffffff;">
                     <a target="_blank" style="text-decoration: underline; color: #ffffff;"
-                       href="{{ setting('client_url') }}">
+                       href="{{ setting('_env_client_url') }}">
                         7learn.com
                     </a>
                 </p>
