@@ -27,6 +27,7 @@ return new class extends Migration {
             $table->foreignId('persona_id')->constrained('core_personas')->onDelete('cascade');
             $table->string('entity_type');
             $table->unsignedBigInteger('entity_id');
+            $table->timestamps();
 
             // Add unique constraint to prevent duplicate relationships
             $table->unique(['persona_id', 'entity_id', 'entity_type'], 'personable_unique');

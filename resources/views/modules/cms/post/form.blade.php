@@ -18,7 +18,7 @@
             method="post"
             data-jsc="ajax-form"
             @if(empty($post)) data-backurl="{{ route('cms.post.list') }}" @endif
-            {{-- @if(empty($post)) data-backurl="{{ route('cms.post.edit', $post->id) }}" @endif --}}
+            {{-- @if(isset($post)) data-backurl="{{ route('cms.post.edit', $post->id) }}" @endif --}}
             >
             @csrf
             @if (isset($post))
@@ -153,10 +153,10 @@
                             <i class="icon si-video-queue"></i>
                             <div class="text">
                                 <span class="title">پادکست / ویدیو
-                                    @if (count($post->media) > 0)
+                                    @if (!empty($post->media_count) && $post->media_count > 0)
                                     <span
-                                        class="badge-primary sm me-2 fa-number">{{ count($post->media) }}</span>
-                                @endif
+                                        class="badge-primary sm me-2 fa-number">{{ $post->media_count }}</span>
+                                    @endif
                                 </span>
                             </div>
                         </a>
@@ -164,9 +164,9 @@
                             <i class="icon si-image-check"></i>
                             <div class="text">
                                 <span class="title">گالری / پیوست ها
-                                    @if (count($post->gallery) > 0)
+                                    @if (!empty($post->gallery_count) && $post->gallery_count > 0)
                                     <span
-                                        class="badge-primary sm me-2 fa-number">{{ count($post->gallery) }}</span>
+                                        class="badge-primary sm me-2 fa-number">{{ $post->gallery_count }}</span>
                                 @endif
                                 </span>
                             </div>

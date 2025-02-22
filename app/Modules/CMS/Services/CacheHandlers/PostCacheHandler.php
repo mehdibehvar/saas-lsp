@@ -19,8 +19,6 @@ namespace App\Modules\CMS\Services\CacheHandlers;
 
 use App\Core\Media\Entities\MediaLibrary;
 use App\Core\Media\Enums\MediaCollectionEnum;
-use App\Core\Media\Enums\MediaTransformTypeEnum;
-use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Modules\CMS\Entities\Post;
 use App\Services\Cache\CacheHandler;
 use Illuminate\Database\Eloquent\Model;
@@ -48,7 +46,7 @@ class PostCacheHandler implements CacheHandler
     {
         $class      = \get_class($relatedModel);
         $morphClass = (new Post())->getMorphClass();
-        
+
         return match (true) {
             MediaLibrary::class === $class && $relatedModel->model_type === $morphClass => (int) $relatedModel->model_id,
             default                                                                     => null
@@ -65,17 +63,18 @@ class PostCacheHandler implements CacheHandler
      * @param int    $postId    The ID of the Post entity
      * @param string $eventName The name of the event that triggered the cache update
      *
-     * @return array<string, mixed> Returns an array containing the transformed media data
+     * @return int Returns the number of transformed media data
      */
-    public function media(int $postId, string $eventName): array
+    public function mediaCount(int $postId, string $eventName): int
     {
-        $post = Post::withoutEvents(static fn () => Post::query()->find($postId));
+        $morphClass = (new Post())->getMorphClass();
 
-        return MediaTransformUtility::handle(
-            $post,
-            MediaCollectionEnum::MEDIA,
-            MediaTransformTypeEnum::DEFAULT
-        );
+        return MediaLibrary::query()
+            ->where('model_type', $morphClass)
+            ->where('collection_name', MediaCollectionEnum::MEDIA->value)
+            ->where('model_id', $postId)
+            ->count()
+        ;
     }
 
     /**
@@ -88,16 +87,18 @@ class PostCacheHandler implements CacheHandler
      * @param int    $postId    The ID of the Post entity
      * @param string $eventName The name of the event that triggered the cache update
      *
-     * @return array<string, mixed> Returns an array containing the transformed gallery data
+     * @return int Returns the number of transformed gallery data
      */
-    public function gallery(int $postId, string $eventName): array
+    public function galleryCount(int $postId, string $eventName): int
     {
-        $post = Post::withoutEvents(static fn () => Post::query()->find($postId));
+        $morphClass = (new Post())->getMorphClass();
 
-        return MediaTransformUtility::handle(
-            $post,
-            MediaCollectionEnum::GALLERY,
-            MediaTransformTypeEnum::DEFAULT
+        return MediaLibrary::withoutEvents(
+            static fn () => MediaLibrary::query()
+                ->where('model_type', $morphClass)
+                ->where('collection_name', MediaCollectionEnum::GALLERY->value)
+                ->where('model_id', $postId)
+                ->count()
         );
     }
 }

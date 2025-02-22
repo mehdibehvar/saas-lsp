@@ -131,7 +131,7 @@ class PostModifyDTO
     /**
      * The gallery unique ID.
      */
-    private ?array $galleryUniqueId = null;
+    private ?string $galleryUniqueId = null;
 
     /**
      * Creates a new instance from a validated request.
@@ -361,7 +361,7 @@ class PostModifyDTO
     /**
      * Get the gallery unique ID.
      */
-    public function getGalleryUniqueId(): ?array
+    public function getGalleryUniqueId(): ?string
     {
         return $this->galleryUniqueId;
     }

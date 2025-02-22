@@ -24,6 +24,7 @@ use App\Core\Comment\Enums\CommentStatus;
 use App\Core\General\Utilities\DateTime;
 use App\Core\General\Utilities\Lang;
 use App\Core\General\Utilities\StringUtility;
+use App\Core\Media\Entities\MediaLibrary;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaDefaultsEnum;
 use App\Core\Media\Enums\MediaTransformTypeEnum;
@@ -37,9 +38,8 @@ use App\Models\BaseModel;
 use App\Modules\CMS\Database\Factories\PostFactory;
 use App\Modules\CMS\Enums\PostStatus;
 use App\Modules\CMS\Enums\PostType;
-use Carbon\Carbon;
 use App\Traits\CacheableModel;
-use App\Core\Media\Entities\MediaLibrary;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -75,6 +75,7 @@ use Qirolab\Laravel\Reactions\Traits\Reactable;
  */
 class Post extends BaseModel implements ReactableInterface, HasCoreMedia
 {
+    use CacheableModel;
     use HasAttachment;
     use HasFactory;
     use HasPersonas;
@@ -82,7 +83,18 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
     use InteractsWithCoreMedia;
     use Reactable;
     use SoftDeletes;
-    use CacheableModel;
+
+    // Cache key for model
+    public static array $cacheKey = [
+        'media_count' => [
+            'relatedEntity' => MediaLibrary::class,
+            'cast'          => 'int',
+        ],
+        'gallery_count' => [
+            'relatedEntity' => MediaLibrary::class,
+            'cast'          => 'int',
+        ],
+    ];
 
     protected $table = 'cms_posts';
 
@@ -115,18 +127,6 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
         'published_at' => 'datetime',
         'deadline'     => 'datetime',
         'persona_ids'  => 'array',
-    ];
-
-    // Cache key for model
-    public static array $cacheKey = [
-        'media' => [
-            'relatedEntity' => MediaLibrary::class,
-            'cast'          => 'array',
-        ],
-        'gallery' => [
-            'relatedEntity' => MediaLibrary::class,
-            'cast'          => 'array',
-        ],
     ];
 
     public function getModuleName(): string
