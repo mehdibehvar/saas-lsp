@@ -32,7 +32,9 @@
                 @relativeInclude('purchases-and-actions._index')
                 {{--@relativeInclude('notice._index')--}}
                 @relativeInclude('task-data._index')
-                @relativeInclude('task-edit._index')
+                @if($canEditTask)
+                    @relativeInclude('task-edit._index')
+                @endif
                 @relativeInclude('received-sms._loading')
                 @relativeInclude('coupon._index')
                 @if(null !== $task->user)

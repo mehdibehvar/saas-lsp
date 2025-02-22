@@ -124,6 +124,10 @@ class TaskModalController
             ->transformMany($predefinedMessages)
             ->toArray()
         ;
+        $actor = $request->user();
+        $canEditTask = $actor->id === $task->getOwnerId()
+            || $actor->id === $workflow->workflow_manager
+            || has_min_access(RoleLevel::Manager, 'bpms', $actor);
         $html                        = WebResponse::viewRender(
             'modules.bpms.followup-modal._index',
             compact(
@@ -141,6 +145,7 @@ class TaskModalController
                 'nextTask',
                 'customVariableKeys',
                 'predefinedMessages',
+                'canEditTask',
             )
         );
         $mobile = $task->mobile;

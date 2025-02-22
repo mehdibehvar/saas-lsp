@@ -150,6 +150,11 @@ class Task extends BaseModel implements HasCoreMedia
         return $this->variable_values[$variable->normalizedName()];
     }
 
+    public function getOwnerId(): ?int
+    {
+        return $this->owner_id;
+    }
+
     public function entity(): MorphTo
     {
         return $this->morphTo('entity');
