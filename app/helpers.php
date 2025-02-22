@@ -487,7 +487,7 @@ if (!function_exists('remove_shared_cookie')) {
 if (!function_exists('client_url')) {
     function client_url($path = ''): ?string
     {
-        $url = setting('client_url');
+        $url = setting('_env_client_url');
         if (null === $url) {
             return null;
         }
