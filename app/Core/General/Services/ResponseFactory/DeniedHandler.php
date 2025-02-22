@@ -57,6 +57,9 @@ class DeniedHandler
         return self::isApiRequest($request)
             || $request->ajax()
             || $request->wantsJson()
-            || $request->isMethod('POST');
+            || $request->isMethod('POST')
+            || $request->isMethod('DELETE')
+            || $request->isMethod('PUT')
+        ;
     }
 }

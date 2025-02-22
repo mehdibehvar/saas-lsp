@@ -47,6 +47,7 @@ trait WorkflowProvider
                 1,
                 [
                     'display_in_client_form' => false,
+                    'validation' => 'nullable',
                 ]
             )
             ->hasStates($stateCount, $stateData)
