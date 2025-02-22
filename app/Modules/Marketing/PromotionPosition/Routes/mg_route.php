@@ -35,7 +35,14 @@ Route::prefix('marketing/banner-position')
             'index',
             'modules.marketing.banner-position.banner.list',
             function () {
-                return [];
+                $filters = request()->all();
+
+                if (request()->filled('s')) {
+                    $search = request('s');
+                    $filters['search'] .= "title:$search;";
+                    $filters['searchFields'] .= "title:like;";
+                }
+                return $filters;
             }
         )
             ->name('list');
