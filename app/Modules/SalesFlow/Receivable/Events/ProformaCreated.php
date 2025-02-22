@@ -5,7 +5,7 @@ namespace App\Modules\SalesFlow\Receivable\Events;
 use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 
-class ProformaCreated extends BaseReceivableEvent
+final class ProformaCreated extends BaseReceivableEvent
 {
     public function __construct(
         public readonly Cart $proforma,
