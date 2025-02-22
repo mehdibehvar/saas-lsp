@@ -19,7 +19,7 @@
             </div>
             <div class="content tab-content active">
                 <div class="padding-x">
-                    @forelse($data->result as $promotionPosition)
+                    @forelse($data['BannerPositionController@index']->result as $promotionPosition)
                         @relativeInclude('partials._banner-position-item', compact('promotionPosition'))
                     @empty
                         آیتمی یافت نشد!

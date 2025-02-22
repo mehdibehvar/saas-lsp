@@ -1,6 +1,8 @@
 <?php
 
 
+use App\Collections\V3RouteControllerCollection;
+use App\DTOs\V3RouteControllerDTO;
 use App\Modules\Marketing\PromotionPosition\Http\Controllers\API\V3\Client\BannerPositionController;
 use App\Modules\Marketing\PromotionPosition\Http\Controllers\API\V3\Client\BannerPositionSlidesController;
 use App\Utilities\V3RoutesAdaptor;
@@ -12,12 +14,16 @@ Route::prefix('marketing/banner-position')
     ->name('marketing.banner-position.')
     ->group(static function (): void {
         V3RoutesAdaptor::createRoute(
-            'GET',
-            'list',
-            BannerPositionController::class,
-            'index',
-            'modules.marketing.banner-position.list',
-            function () {
+            method: 'GET',
+            controllers: new V3RouteControllerCollection([
+                new V3RouteControllerDTO(
+                    BannerPositionController::class,
+                    'index',
+                ),
+            ]),
+            url: 'list',
+            viewPath: 'modules.marketing.banner-position.list',
+            v3Params: function () {
                 return [];
             }
         )
@@ -30,11 +36,25 @@ Route::prefix('marketing/banner-position')
     ->group(static function (): void {
         V3RoutesAdaptor::createRoute(
             'GET',
-            'banner/list',
-            BannerPositionSlidesController::class,
-            'index',
-            'modules.marketing.banner-position.banner.list',
-            function () {
+            controllers: new V3RouteControllerCollection([
+                new V3RouteControllerDTO(
+                    controller: BannerPositionController::class,
+                    controllerMethod: 'show',
+                    controllerParams: function() {
+                        return [
+                            request()->route('id'),
+                            request()
+                        ];
+                    }
+                ),
+                new V3RouteControllerDTO(
+                    controller: BannerPositionSlidesController::class,
+                    controllerMethod: 'index',
+                )
+            ]),
+            url: 'index/{id}',
+            viewPath: 'modules.marketing.banner-position.banner.list',
+            v3Params: function () {
                 $filters = request()->all();
 
                 if (request()->filled('s')) {
@@ -42,6 +62,7 @@ Route::prefix('marketing/banner-position')
                     $filters['search'] .= "title:$search;";
                     $filters['searchFields'] .= "title:like;";
                 }
+
                 return $filters;
             }
         )

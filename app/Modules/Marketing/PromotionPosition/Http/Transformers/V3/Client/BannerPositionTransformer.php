@@ -63,7 +63,7 @@ class BannerPositionTransformer extends BaseTransformer
     public function addBannerSlidesUrl(BannerPosition $bannerPosition): string
     {
         $bannerSlidesUrlFilter = new FilterBuilderService(
-            safe_route('marketing.banner-position.banner.list')
+            safe_route('marketing.banner-position.banner.list',['id' =>$bannerPosition->id])
         );
 
         return $bannerSlidesUrlFilter

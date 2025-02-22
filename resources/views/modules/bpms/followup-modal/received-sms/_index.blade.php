@@ -7,19 +7,19 @@
                     <span>پیام های ارسالی کاربر</span>
                 </div>
                 <div class="col-xxl-3 col-xl-4 col-lg-5 col-md-4 d-flex justify-content-end">
-                    <span>{{ count($data->result) }} پیامک دریافتی</span>
+                    <span>{{ count($data['ReceivedSmsIndexData']->result) }} پیامک دریافتی</span>
                 </div>
             </div>
         </div>
         <div>
-            @if(count($data->result) > 0)
+            @if(count($data['ReceivedSmsIndexData']->result) > 0)
                 <div class="list-row grid">
                     <div class="content">
                         <div class="list-col">متن پیامک</div>
                         <div class="list-col me-auto text-start ltr">تاریخ</div>
                     </div>
                 </div>
-                @foreach($data->result as $receivedSms)
+                @foreach($data['ReceivedSmsIndexData']->result as $receivedSms)
                     @relativeInclude('_item')
                 @endforeach
             @else

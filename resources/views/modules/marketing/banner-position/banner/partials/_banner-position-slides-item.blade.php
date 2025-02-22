@@ -42,13 +42,13 @@
                 </a>
             </div>
         </div>
-        <div class="footer edit-form" style="display: none;">
-            <div class="mt-3">
-                @relativeInclude('_banner-position-slides-form', [
-                      'bannerPositionSlide' => $bannerPositionSlide,
-                      'backUrl'  => $bannerStatusUrls->get('all'),
-                      ])
-            </div>
-        </div>
+{{--        <div class="footer edit-form" style="display: none;">--}}
+{{--            <div class="mt-3">--}}
+{{--                @relativeInclude('_banner-position-slides-form', [--}}
+{{--                      'bannerPositionSlide' => $bannerPositionSlide,--}}
+{{--                      'backUrl'  => $bannerStatusUrls->get('all'),--}}
+{{--                      ])--}}
+{{--            </div>--}}
+{{--        </div>--}}
     </div>
 </div>
