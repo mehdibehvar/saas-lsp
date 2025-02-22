@@ -166,6 +166,11 @@ class Task extends BaseModel implements HasCoreMedia
         return $value;
     }
 
+    public function getOwnerId(): ?int
+    {
+        return $this->owner_id;
+    }
+
     public function entity(): MorphTo
     {
         return $this->morphTo('entity');

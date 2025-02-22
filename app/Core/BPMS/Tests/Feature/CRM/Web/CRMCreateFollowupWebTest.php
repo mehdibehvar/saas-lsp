@@ -28,16 +28,31 @@ class CRMCreateFollowupWebTest extends WebTestBase
     use WorkflowProvider;
     use WithFaker;
 
-    public function test_followup_creation_with_type_followup(): void
+    public static function actors(): iterable
+    {
+        return [
+            'crm_expert' => [
+                'position' => 'crm_expert',
+            ],
+            'crm_manager' => [
+                'position' => 'crm_manager',
+            ],
+        ];
+    }
+
+    /**
+     * @dataProvider actors
+     */
+    public function test_followup_creation_with_type_followup(string $positionName): void
     {
         // Arrange
-        $owner = $this->createOwner();
+        $owner = $this->createOwner($positionName);
         $workflow = $this->createWorkflow($owner);
         $task = $workflow->tasks->first();
         $followupData = $this->getFollowupData();
 
         // Act
-        $response = $this->actingAsAdmin($owner)
+        $response = $this->actingAsClient($owner)
             ->post(
                 $this->getRoute($task),
                 array_merge(
@@ -76,17 +91,20 @@ class CRMCreateFollowupWebTest extends WebTestBase
         );
     }
 
-    public function test_followup_creation_with_type_refer(): void
+    /**
+     * @dataProvider actors
+     */
+    public function test_followup_creation_with_type_refer(string $positionName): void
     {
         // Arrange
-        $owner = $this->createOwner();
-        $referTo = $this->createOwner();
+        $owner = $this->createOwner($positionName);
+        $referTo = $this->createOwner('crm_expert');
         $workflow = $this->createWorkflow($owner);
         $task = $workflow->tasks->first();
         $followupData = $this->getFollowupData();
 
         // Act
-        $response = $this->actingAsAdmin($owner)
+        $response = $this->actingAsClient($owner)
             ->post(
                 $this->getRoute($task),
                 array_merge(
@@ -125,10 +143,13 @@ class CRMCreateFollowupWebTest extends WebTestBase
         );
     }
 
-    public function test_followup_creation_with_failure_reason(): void
+    /**
+     * @dataProvider actors
+     */
+    public function test_followup_creation_with_failure_reason(string $positionName): void
     {
         // Arrange
-        $owner = $this->createOwner();
+        $owner = $this->createOwner($positionName);
         $workflow = $this->createWorkflow($owner);
         $failureReason = FailureReason::factory()
             ->state(['workflow_id' => $workflow->id])
@@ -143,7 +164,7 @@ class CRMCreateFollowupWebTest extends WebTestBase
         $followupData['priority'] = TaskPriority::Low->value;
 
         // Act
-        $response = $this->actingAsAdmin($owner)
+        $response = $this->actingAsClient($owner)
             ->post(
                 $this->getRoute($task),
                 array_merge(
@@ -184,12 +205,15 @@ class CRMCreateFollowupWebTest extends WebTestBase
         );
     }
 
-    public function test_followup_creation_with_notice_message(): void
+    /**
+     * @dataProvider actors
+     */
+    public function test_followup_creation_with_notice_message(string $positionName): void
     {
         // Arrange
         config()->set('services.sms.provider', 'fake_sms');
         Mail::fake();
-        $owner = $this->createOwner();
+        $owner = $this->createOwner($positionName);
         $workflow = $this->createWorkflow($owner);
         $task = $workflow->tasks->first();
         $followupData = $this->getFollowupData();
@@ -197,7 +221,7 @@ class CRMCreateFollowupWebTest extends WebTestBase
         $noticeContent = 'تست ارسال پیام';
 
         // Act
-        $response = $this->actingAsAdmin($owner)
+        $response = $this->actingAsClient($owner)
             ->post(
                 $this->getRoute($task),
                 array_merge(
@@ -255,20 +279,43 @@ class CRMCreateFollowupWebTest extends WebTestBase
         );
     }
 
+    public function test_task_cannot_be_referred_by_non_owner(): void
+    {
+        // Arrange
+        $owner = $this->createOwner('crm_manager');
+        $actor = $this->createOwner('crm_manager');
+        $referTo = $this->createOwner('crm_expert');
+        $workflow = $this->createWorkflow($owner);
+        $task = $workflow->tasks->first();
+        $followupData = $this->getFollowupData();
+
+        // Act
+        $response = $this->actingAsClient($actor)
+            ->post(
+                $this->getRoute($task),
+                array_merge(
+                    $followupData,
+                    [
+                        'state' => $workflow->states->random()->id,
+                        'refer_to_id' => $referTo->id,
+                    ]
+                )
+            );
+
+        // Asserts
+        $response->assertForbidden();
+        $this->assertEquals(
+            trans('bpms::error-messages.cannot_change_follower'),
+            $response->json('message'),
+        );
+    }
+
     private function getRoute(Task $task): string
     {
         return route(
             'bpms.workflow.followup.store',
             ['task' => $task->id]
         );
-    }
-
-    private function createOwner(): User
-    {
-        return User::factory()
-            ->verified()
-            ->withPosition('crm_expert')
-            ->create();
     }
 
     private function createWorkflow(User $owner): Workflow
