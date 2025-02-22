@@ -49,8 +49,8 @@ class CookieDomainProvider
         //            return getUrlHost($_ENV['CORE_URL']);
         //        }
 
-        if (null !== setting('client_url')) {
-            return getUrlHost(setting('client_url'));
+        if (null !== setting('_env_client_url')) {
+            return getUrlHost(setting('_env_client_url'));
         }
 
         return '';
