@@ -116,11 +116,11 @@ trait WorkflowProvider
         ];
     }
 
-    protected function createOwner(): User
+    private function createOwner(string $positionName = 'crm_expert'): User
     {
         return User::factory()
             ->verified()
-            ->withPosition('crm_expert')
+            ->withPosition($positionName)
             ->create();
     }
 }

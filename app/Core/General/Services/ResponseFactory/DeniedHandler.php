@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -24,7 +24,7 @@ class DeniedHandler
 {
     public static function handle(Request $request, Response $response)
     {
-        if (self::isApiRequest($request) || $request->ajax()) {
+        if (self::wantsJson($request)) {
             return JsonResponse::forbidden($response->message() ?? 'شما دسترسی ندارید.');
         }
 
@@ -38,7 +38,7 @@ class DeniedHandler
 
     private static function getRouteName(Response $response): ?string
     {
-        if (!method_exists($response, 'getRouteName')) {
+        if (! method_exists($response, 'getRouteName')) {
             return null;
         }
 
@@ -50,5 +50,13 @@ class DeniedHandler
         $routePrefix = $request->route()->getPrefix();
 
         return str_contains($routePrefix, 'api');
+    }
+
+    private static function wantsJson(Request $request): bool
+    {
+        return self::isApiRequest($request)
+            || $request->ajax()
+            || $request->wantsJson()
+            || $request->isMethod('POST');
     }
 }
