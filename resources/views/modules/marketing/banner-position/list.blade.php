@@ -16,7 +16,6 @@
                         <span class="title">جایگاه های پروموشن</span>
                     </div>
                 </a>
-                @include('Component::search-box', ['parent_class' => 'item py-0 me-auto','input_class' => 'start'])
             </div>
             <div class="content tab-content active">
                 <div class="padding-x">

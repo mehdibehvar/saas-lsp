@@ -24,7 +24,8 @@ class CreateOrUpdateBannerPositionSlidesValidator extends EntityValidator
     public function rules(): array
     {
         return [
-            'banner_position_id'      => 'required|exists:marketing_banner_positions,id',
+            'banner_position_id'         => 'required|exists:marketing_banner_positions,id',
+            'banner_position_slide_id'   => 'nullable|exists:marketing_banner_position_slides,id',
             'link'                       => 'nullable|url',
             'title'                      => 'nullable|string',
             'subtitle'                   => 'nullable|string',

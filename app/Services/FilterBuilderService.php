@@ -158,10 +158,11 @@ class FilterBuilderService
 
     public function getFilters(): array
     {
+        //ToDo :: SideEffect##
         $filters = [];
         foreach ($this->filters as $key => $value) {
             if (is_array($value) && in_array($key, ['search', 'searchFields', 'orderBy', 'sortedBy'])) {
-                $value = implode(';', $value);
+                $value = implode(';', $value) . ';';
             }
             $filters[$key] = $value;
         }
@@ -171,8 +172,8 @@ class FilterBuilderService
 
     public function buildUrl(): string
     {
-      $queryParams= http_build_query($this->getFilters(),'','&',PHP_QUERY_RFC3986);
+        $queryParams= http_build_query($this->getFilters(),'','&',PHP_QUERY_RFC3986);
 
-      return "{$this->baseUrl}?{$queryParams}";
+        return "{$this->baseUrl}?{$queryParams}";
     }
 }

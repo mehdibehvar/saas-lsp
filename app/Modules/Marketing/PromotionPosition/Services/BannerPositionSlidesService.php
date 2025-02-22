@@ -49,57 +49,58 @@ class BannerPositionSlidesService
     {
         $data = $this->prepareData($request);
 
-        return $request->filled('banner_content_id')
-            ? $this->updateBannerContent((int) $request->get('banner_content_id'), $data)
-            : $this->createBannerContent($data, $request->get('unique_id'));
+        return $request->filled('banner_position_slide_id')
+            ? $this->updateBannerPositionSlide((int) $request->get('banner_position_slide_id'), $data)
+            : $this->createBannerPositionSlid($data, $request->get('unique_id'));
     }
 
     protected function prepareData(Request $request): array
     {
         $validatedData = CreateOrUpdateBannerPositionSlidesValidator::validateOrFail($request->all());
 
-        return Arr::except($validatedData->validated(), ['unique_id']);
+        return Arr::except($validatedData->validated(), ['unique_id','banner_position_slide_id']);
     }
 
     /**
      * @throws ValidatorException
      * @throws \Exception
      */
-    protected function createBannerContent(array $data, ?string $uniqueId): BannerPositionSlides
+    protected function createBannerPositionSlid(array $data, ?string $uniqueId): BannerPositionSlides
     {
-        $bannerContent = $this->repository->create($data);
+        $bannerPositionSlid = $this->repository->create($data);
 
         if ($uniqueId) {
-            $this->assignMediaToBanner($uniqueId, $bannerContent);
+            $this->assignMediaToBanner($uniqueId, $bannerPositionSlid);
         }
 
-        return $bannerContent;
+        return $bannerPositionSlid;
     }
 
     /**
      * @throws \Exception
      */
-    protected function updateBannerContent(int $bannerContentId, array $data): BannerPositionSlides
+    protected function updateBannerPositionSlide(int $bannerPositionSlidId, array $data): BannerPositionSlides
     {
         try {
-            $bannerContent = $this->repository->findOrFail($bannerContentId);
-            $bannerContent->update($data);
+            $bannerPositionSlid = $this->repository->findOrFail($bannerPositionSlidId);
+            \Log::info(json_encode($data));
+            $bannerPositionSlid->update($data);
         } catch (ModelNotFoundException $e) {
-            throw new \Exception('Banner content not found.');
+            throw new \Exception('Banner PositionSlid not found.');
         }
 
-        return $bannerContent;
+        return $bannerPositionSlid;
     }
 
     /**
      * @throws \Exception
      */
-    protected function assignMediaToBanner(string $uniqueId, BannerPositionSlides $bannerContent): void
+    protected function assignMediaToBanner(string $uniqueId, BannerPositionSlides $bannerPositionSlid): void
     {
         $this->mediaService->assignToModel(new AssignMediaToModelDTO(
             uniqueId: $uniqueId,
-            entityId: $bannerContent->getKey(),
-            entityType: $bannerContent->getMorphClass()
+            entityId: $bannerPositionSlid->getKey(),
+            entityType: $bannerPositionSlid->getMorphClass()
         ));
     }
 }

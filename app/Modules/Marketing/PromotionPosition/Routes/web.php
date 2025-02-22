@@ -9,8 +9,9 @@ Route::prefix('marketing/banner-position')->name('marketing.banner-position.')->
     Route::post('save', [BannerPositionController::class, 'save'])->name('save');
     Route::post('{bannerPosition}/delete', [BannerPositionController::class, 'delete'])->name('delete');
 
-    Route::prefix('{bannerPosition}/banner')->name('banner.')->group(function () {
+    Route::prefix('slide')->name('slide.')->group(function () {
         Route::post('save', [BannerPositionSlidesController::class, 'save'])->name('save');
         Route::post('{bannerPositionSlide}/delete', [BannerPositionSlidesController::class, 'delete'])->name('delete');
     });
+
 });

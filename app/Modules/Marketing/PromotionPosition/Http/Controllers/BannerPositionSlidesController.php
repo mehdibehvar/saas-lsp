@@ -18,25 +18,23 @@ declare(strict_types = 1);
 namespace App\Modules\Marketing\PromotionPosition\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Modules\Marketing\PromotionPosition\Entities\BannerPositionSlides;
-use App\Modules\Marketing\PromotionPosition\Entities\BannerPosition;
 use App\Modules\Marketing\PromotionPosition\Services\BannerPositionSlidesService;
 use Illuminate\Http\Request;
 
 class BannerPositionSlidesController
 {
-    protected BannerPositionSlidesService $bannerContentService;
+    protected BannerPositionSlidesService $bannerPositionSlidesService;
 
-    public function __construct(BannerPositionSlidesService $bannerContentService)
+    public function __construct(BannerPositionSlidesService $bannerPositionSlidesService)
     {
-        $this->bannerContentService = $bannerContentService;
+        $this->bannerPositionSlidesService = $bannerPositionSlidesService;
     }
 
     public function save(Request $request)
     {
         try {
-            $this->bannerContentService->handleSave($request);
+            $this->bannerPositionSlidesService->handleSave($request);
 
             return JsonResponse::success('بنر با موفقیت ذخیره شد.');
         } catch (\Exception $e) {
@@ -44,7 +42,7 @@ class BannerPositionSlidesController
         }
     }
 
-    public function delete(BannerPosition $bannerPosition, BannerPositionSlides $bannerPositionSlide)
+    public function delete(BannerPositionSlides $bannerPositionSlide)
     {
         $bannerPositionSlide->delete();
 

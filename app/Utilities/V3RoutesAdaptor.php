@@ -29,7 +29,7 @@ class V3RoutesAdaptor
     private static function handleRequest(string $controller, string $controllerMethod, string $viewPath): View|Factory
     {
         $responseData = resolve($controller)->{$controllerMethod}(request());
-        
+
         $data = $responseData->getData();
         if(isset($data->meta) && isset($data->meta->pagination)) {
             $data->result = self::makePaginator($data->meta, collect($data->result));

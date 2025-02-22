@@ -459,7 +459,7 @@ class MenuService
                         'min_access' => RoleLevel::Reader,
                     ],
                     [
-                        'title'      => 'جایگاه‌های پروموشن',
+                        'title'      => 'جایگاه‌های بنری',
                         'icon'       => 'si-image-3-r',
                         'url'        => safe_route('marketing.banner-position.list'),
                         'module'     => 'promotionposition',
