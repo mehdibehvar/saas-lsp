@@ -18,6 +18,7 @@ class PaymentService
     public function __construct(
         private readonly PaymentRepository $repository,
         private readonly CartRepository    $cartRepository,
+        private readonly PaymentValidator  $paymentValidator,
     ) {
     }
 
@@ -34,7 +35,7 @@ class PaymentService
             return $payment;
         }
 
-        $this->validateAlreadyPaid($payment);
+        $this->paymentValidator->validate($payment);
 
         return $this->setPaymentStatusToPaid($payment, $actor);
     }
@@ -68,38 +69,10 @@ class PaymentService
     /**
      * @throws \App\Modules\SalesFlow\Receivable\Exceptions\ProformaException
      */
-    private function validateAlreadyPaid(Payment $payment): void
-    {
-        $invoice = $payment->cart;
-        if ($invoice->status->isDraft() || $invoice->status->isCanceled()) {
-            throw ProformaException::isNotApproved();
-        }
-
-        if ($this->isAnyInstallmentPaid($payment)) {
-            return;
-        }
-
-        foreach ($invoice->items as $item) {
-            if (Enrollment::haveAlreadyEnrolled($item->entity, $invoice->user)) {
-                throw ProformaException::userHaveAlreadyEnrolled($item->entity);
-            }
-        }
-    }
-
-    /**
-     * @throws \App\Modules\SalesFlow\Receivable\Exceptions\ProformaException
-     */
     private function validateProformaType(Payment $payment): void
     {
         if ($payment->cart->type->isCart()) {
             throw ProformaException::invalidProformaType();
         }
-    }
-
-    private function isAnyInstallmentPaid(Payment $payment): bool
-    {
-        return $payment->is_installment && $payment->cart->payments()
-                ->where('status', '=', PaymentStatus::PAID)
-                ->count() > 0;
     }
 }

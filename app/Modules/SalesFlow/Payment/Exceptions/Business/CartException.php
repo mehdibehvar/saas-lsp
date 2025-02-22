@@ -14,9 +14,4 @@ class CartException extends BusinessException
     {
         return new self(self::CART_HAS_ALREADY_PAID);
     }
-
-    public static function Pro()
-    {
-
-    }
 }
