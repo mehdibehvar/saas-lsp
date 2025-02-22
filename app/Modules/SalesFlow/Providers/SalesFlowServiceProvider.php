@@ -42,6 +42,7 @@ class SalesFlowServiceProvider extends ServiceProvider
         $this->mergeConfigFrom(module_path($this->moduleName, 'Cart/Config/coupon.php'), 'coupon');
 
         $this->loadTranslationsFrom(module_path($this->moduleName, 'Payment/Resources/lang/'), 'payment');
+        $this->loadTranslationsFrom(module_path($this->moduleName, 'Receivable/Resources/lang/'), 'receivable');
 
         $this->commands([
             UpdateFinalPriceOfCartItems::class,
