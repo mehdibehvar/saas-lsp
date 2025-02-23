@@ -99,7 +99,7 @@ const handleError = (error, showMessage, errorMessage, form) => {
     }
 
     const errors = error?.errors;
-    if (Array.isArray(errors)) {
+    if (Array.isArray(errors) && showMessage === true) { 
       handleFormErrors(errors, form);
     }
 

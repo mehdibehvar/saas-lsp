@@ -2,7 +2,6 @@
 import Loading from 'vue-loading-overlay';
 import OtpCard from './OtpCard.vue';
 import PriorityOneCard from './PriorityOneCard.vue';
-import PriorityTwoCard from './PriorityTwoCard.vue';
 import { defineComponent, ref, onBeforeMount } from 'vue';
 import { authApi } from '../../../utilities/apiPath';
 import { get } from '../../../utilities/httpClient/httpClient';
@@ -20,7 +19,6 @@ defineComponent({
     Loading,
     OtpCard,
     PriorityOneCard,
-    PriorityTwoCard,
     ErrorMsg,
   },
 });
@@ -115,14 +113,6 @@ onBeforeMount(() => {
                 @goToCard="setCurrentCard"
               >
               </PriorityOneCard>
-              <PriorityTwoCard
-                v-if="currentCard === 'priority_two_card'"
-                :authTitle="authSetting.authTitle"
-                :priority2="authSetting?.loginFields.priority2"
-                @goToCard="setCurrentCard"
-              >
-              </PriorityTwoCard>
-
               <OtpCard
                 v-if="currentCard === 'otpCard'"
                 :prevCard="prevCard"
