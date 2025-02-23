@@ -65,7 +65,6 @@ use Qirolab\Laravel\Reactions\Traits\Reactable;
  * @property PostStatus $status
  * @property string     $note
  * @property Carbon     $deadline
- * @property array      $persona_ids
  * @property Carbon     $created_at
  * @property Carbon     $updated_at
  * @property Carbon     $published_at
@@ -111,7 +110,6 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
         'status',
         'note',
         'deadline',
-        'persona_ids',
         'creator_id',
         'published_at',
         'vocabulary_en',
@@ -126,7 +124,6 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
         'status'       => PostStatus::class,
         'published_at' => 'datetime',
         'deadline'     => 'datetime',
-        'persona_ids'  => 'array',
     ];
 
     public function getModuleName(): string
