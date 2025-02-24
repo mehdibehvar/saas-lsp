@@ -39,9 +39,11 @@ export const v3handleError = (form, response) => {
       toast(response.errors[0].message, 'danger', 5000, '', 40);
     }
     response.errors.forEach((err, index) => {
-      const fieldError = form.find(
-        `input[name="${err.field}"], select[name="${err.field}"], textarea[name="${err.field}"]`,
-      ).first();
+      
+      const fieldError = form.find(`.error-msg-container [name="${err.field}"]`).length>0? form.find(`.error-msg-container [name="${err.field}"]`)
+      :form.find(`input[name="${err.field}"], select[name="${err.field}"], textarea[name="${err.field}"]`);
+      console.log(fieldError);
+
       if (fieldError.length > 0) {
         $(errorMessageElement(err)).insertAfter($(fieldError).parent());
       } else {

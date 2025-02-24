@@ -281,6 +281,9 @@
                                 <i class="si-diskette d-none d-sm-inline-flex"></i>
                                 ذخیره
                             </button>
+                            <div class="error-msg-container mt-1" >
+                                <input type="hidden" name="type">
+                        </div>
                         </div>
                     </div>
                 </section>
@@ -318,6 +321,9 @@
                                 <i class="si-diskette d-none d-sm-inline-flex"></i>
                                 ذخیره
                             </button>
+                            <div class="error-msg-container mt-1" >
+                                <input type="hidden" name="main_category">
+                        </div>
                         </div>
                     </div>
                 </section>
