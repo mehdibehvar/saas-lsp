@@ -74,7 +74,7 @@ function onInvalidSubmit() {
         text="بازگشت"
         className="outlined sm hover-anim"
         @handleClick="
-          goToCard(prevCard !== 'retrive_card' ?( prevCard==='otpCard'?'priority_one_card':prevCard) : 'priority_one_card')
+          goToCard(prevCard === 'retrive_card' || prevCard === 'otpCard' ? 'priority_one_card' : prevCard)
         "
         iconClass="si-arrow-right-r mb-0  fs-20"
       ></Button>
