@@ -46,6 +46,8 @@ class ProformaException extends BusinessException
     private const PROFORMA_ALREADY_DETERMINE_STATUS = 'این پیش فاکتور قبلا تعیین تکلیف شده است.';
     private const PROFORMA_IS_NOT_APPROVED = 'پیش فاکتور مورد نظر تایید نشده است.';
 
+    const AUTO_APPROVED_FAILED = 'تایید پیش فاکتور با مشکل مواجه شده است، لطفا با تیم پشتیبانی تماس بگیرید';
+
     protected function statusCode(): HttpStatusCodeEnum
     {
         return HttpStatusCodeEnum::HTTP_BAD_REQUEST;
@@ -106,5 +108,10 @@ class ProformaException extends BusinessException
     public static function isNotApproved(): self
     {
         return new self(self::PROFORMA_IS_NOT_APPROVED);
+    }
+
+    public static function autoApprovedFailed(): self
+    {
+        return new self(self::AUTO_APPROVED_FAILED);
     }
 }
