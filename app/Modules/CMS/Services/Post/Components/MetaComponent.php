@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\CMS\Services\Post\Components;
 
-use App\Modules\CMS\DTOs\PostModifyDTO;
+use App\Modules\CMS\DTOs\PostDTO;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\CMS\Services\Post\Components\Contracts\PostOperationComponentInterface;
 
@@ -37,12 +37,12 @@ class MetaComponent implements PostOperationComponentInterface
      * Updates the post's meta data with new values from the DTO,
      * preserving existing meta data that isn't being updated.
      *
-     * @param PostModifyDTO $dto  The data transfer object containing post data
-     * @param null|Post     $post The post entity to process
+     * @param PostDTO   $dto  The data transfer object containing post data
+     * @param null|Post $post The post entity to process
      *
      * @return Post The processed post entity with updated meta data
      */
-    public function process(PostModifyDTO $dto, ?Post $post = null): Post
+    public function process(PostDTO $dto, ?Post $post = null): Post
     {
         if (!$post) {
             return $post;
@@ -52,8 +52,8 @@ class MetaComponent implements PostOperationComponentInterface
         $meta = $post->meta ?? [];
 
         // Update is_featured in meta if provided
-        if (null !== $dto->getIsFeatured()) {
-            $meta['is_featured'] = $dto->getIsFeatured();
+        if (null !== $dto->isFeatured) {
+            $meta['is_featured'] = $dto->isFeatured;
         }
 
         // Update post's meta

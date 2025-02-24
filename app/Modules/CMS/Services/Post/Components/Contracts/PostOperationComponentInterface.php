@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\CMS\Services\Post\Components\Contracts;
 
-use App\Modules\CMS\DTOs\PostModifyDTO;
+use App\Modules\CMS\DTOs\PostDTO;
 use App\Modules\CMS\Entities\Post;
 
 /**
@@ -32,10 +32,10 @@ interface PostOperationComponentInterface
     /**
      * Process a specific aspect of post operation.
      *
-     * @param PostModifyDTO $dto  The data transfer object containing post data
-     * @param null|Post     $post The post entity to process
+     * @param PostDTO   $dto  The data transfer object containing post data
+     * @param null|Post $post The post entity to process
      *
      * @return Post The processed post entity
      */
-    public function process(PostModifyDTO $dto, ?Post $post = null): Post;
+    public function process(PostDTO $dto, ?Post $post = null): Post;
 }

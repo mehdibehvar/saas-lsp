@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\CMS\Services\Post\Components;
 
-use App\Modules\CMS\DTOs\PostModifyDTO;
+use App\Modules\CMS\DTOs\PostDTO;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\CMS\Events\Posts\PostCreated;
 use App\Modules\CMS\Events\Posts\PostUpdated;
@@ -40,19 +40,19 @@ class EventComponent implements PostOperationComponentInterface
      * Dispatches PostCreated event for new posts and PostUpdated
      * event for existing posts that are being modified.
      *
-     * @param PostModifyDTO $dto  The data transfer object containing post data
-     * @param null|Post     $post The post entity to process
+     * @param PostDTO   $dto  The data transfer object containing post data
+     * @param null|Post $post The post entity to process
      *
      * @return Post The processed post entity
      */
-    public function process(PostModifyDTO $dto, ?Post $post = null): Post
+    public function process(PostDTO $dto, ?Post $post = null): Post
     {
         // If the post has no id, it means it's a new post
         if (!$post->exists) {
-            Event::dispatch(new PostCreated($post, $dto->getAuthorId(), $dto->getCreatorId()));
+            Event::dispatch(new PostCreated($post, $dto->authorId, $dto->creatorId));
         } else {
             // For updates, we can include the original attributes
-            Event::dispatch(new PostUpdated($post, $dto->getCreatorId(), $post->getOriginal()));
+            Event::dispatch(new PostUpdated($post, $dto->creatorId, $post->getOriginal()));
         }
 
         return $post;

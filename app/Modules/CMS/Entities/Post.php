@@ -85,11 +85,11 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
 
     // Cache key for model
     public static array $cacheKey = [
-        'media_count' => [
+        'uploaded_media_count' => [
             'relatedEntity' => MediaLibrary::class,
             'cast'          => 'int',
         ],
-        'gallery_count' => [
+        'uploaded_gallery_count' => [
             'relatedEntity' => MediaLibrary::class,
             'cast'          => 'int',
         ],

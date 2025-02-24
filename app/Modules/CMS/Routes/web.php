@@ -29,8 +29,6 @@ Route::prefix('cms/post')->name('cms.post.')->group(static function (): void {
     Route::post('create', [PostController::class, 'create'])->name('create');
     Route::delete('{post}/delete', [PostController::class, 'delete'])->name('delete');
     Route::put('{post}/update', [PostUpdateController::class, 'update'])->name('update');
-    // Route::put('{post}/featured', [PostUpdateController::class, 'featuredPost'])->name('featured');
-    // Route::put('{post}/partial-update', [PostUpdateController::class, 'partialUpdate'])->name('partial.update');
     Route::put('{post}/move-to-trash', [PostUpdateController::class, 'moveToTrash'])->name('move-to-trash');
     Route::get('get-for-select', [PostController::class, 'getForSelect'])->name('getForSelect');
 });

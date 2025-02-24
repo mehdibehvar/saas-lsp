@@ -19,7 +19,7 @@ namespace App\Modules\CMS\Services\Post\Components;
 
 use App\Core\Media\DTOs\AssignMediaToModelDTO;
 use App\Core\Media\Services\Contracts\MediaService;
-use App\Modules\CMS\DTOs\PostModifyDTO;
+use App\Modules\CMS\DTOs\PostDTO;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\CMS\Services\Post\Components\Contracts\PostOperationComponentInterface;
 
@@ -43,17 +43,17 @@ class MediaComponent implements PostOperationComponentInterface
     /**
      * Process media assignments for a post.
      *
-     * @param PostModifyDTO $dto  Data transfer object containing media information
-     * @param null|Post     $post The post entity to assign media to
+     * @param PostDTO   $dto  Data transfer object containing media information
+     * @param null|Post $post The post entity to assign media to
      *
      * @return Post The post entity with media assigned
      */
-    public function process(PostModifyDTO $dto, ?Post $post = null): Post
+    public function process(PostDTO $dto, ?Post $post = null): Post
     {
         $uniqueIds = [
-            $dto->getMediaUniqueId(),
-            $dto->getGalleryUniqueId(),
-            $dto->getUniqueId(),
+            $dto->mediaUniqueId,
+            $dto->galleryUniqueId,
+            $dto->uniqueId,
         ];
 
         foreach ($uniqueIds as $uid) {

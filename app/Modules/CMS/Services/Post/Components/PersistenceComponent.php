@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\CMS\Services\Post\Components;
 
-use App\Modules\CMS\DTOs\PostModifyDTO;
+use App\Modules\CMS\DTOs\PostDTO;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\CMS\Repositories\PostRepository;
 use App\Modules\CMS\Services\Post\Components\Contracts\PostOperationComponentInterface;
@@ -48,12 +48,12 @@ class PersistenceComponent implements PostOperationComponentInterface
      * Creates a new post or updates an existing one based on the provided data.
      * Excludes is_featured from persistence as it's handled by MetaComponent.
      *
-     * @param PostModifyDTO $dto  The data transfer object containing post data
-     * @param null|Post     $post The post entity to process
+     * @param PostDTO   $dto  The data transfer object containing post data
+     * @param null|Post $post The post entity to process
      *
      * @return Post The created or updated post entity
      */
-    public function process(PostModifyDTO $dto, ?Post $post = null): Post
+    public function process(PostDTO $dto, ?Post $post = null): Post
     {
         $data = $dto->toArray();
 

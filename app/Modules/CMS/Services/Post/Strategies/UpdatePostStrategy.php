@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\CMS\Services\Post\Strategies;
 
-use App\Modules\CMS\DTOs\PostModifyDTO;
+use App\Modules\CMS\DTOs\PostDTO;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\CMS\Repositories\PostRepository;
 use App\Modules\CMS\Services\Post\Components\Contracts\PostOperationComponentInterface;
@@ -52,12 +52,12 @@ class UpdatePostStrategy implements PostOperationInterface
      * Retrieves the existing post and runs all components in a database
      * transaction to ensure atomic update of the post and its related data.
      *
-     * @param PostModifyDTO $dto The data transfer object containing post data
-     * @param null|int      $id  The ID of the post to update
+     * @param PostDTO  $dto The data transfer object containing post data
+     * @param null|int $id  The ID of the post to update
      *
      * @return Post The updated post
      */
-    public function execute(PostModifyDTO $dto, ?int $id = null): Post
+    public function execute(PostDTO $dto, ?int $id = null): Post
     {
         return DB::transaction(function () use ($dto, $id) {
             $post = $this->repository->find($id);
