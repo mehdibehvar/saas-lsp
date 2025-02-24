@@ -1,4 +1,3 @@
-
     <div class="line-separator text-primary first">سئو تگ‌های عمومی</div>
     عمومی
     <div class="line-separator first">تگ‌های متا</div>
@@ -105,20 +104,17 @@
         <div class="px-0">
             <div class="input-group max-w-fit">
                 <label>زبان محلی که برای آن محتوا نوشتید</label>
+                @php
+                    use App\Enums\Locale;
+                @endphp
                 <select name="seo[og][locale]" id="">
                     <option value="">انتخاب کنید</option>
-                    <option @if($og['locale'] ?? '' == 'fa_IR') selected="selected"
-                            @endif value="fa_IR">FA_IR - فارسی
-                    </option>
-                    <option @if($og['locale'] ?? '' == 'en') selected="selected"
-                            @endif value="en">EN - انگلیسی
-                    </option>
-                    <option @if($og['locale'] ?? '' == 'de') selected="selected"
-                            @endif value="de">DE - آلمانی
-                    </option>
-                    <option @if($og['locale'] ?? '' == 'ar') selected="selected"
-                            @endif value="ar">AR - عربی
-                    </option>
+                    @foreach(Locale::cases() as $locale)
+                        <option value="{{ $locale->value }}"
+                                @selected(($og['locale'] ?? '') == $locale->value)>
+                            {{ $locale->value }} - {{ $locale->getNativeName() }}
+                        </option>
+                    @endforeach
                 </select>
             </div>
         </div>
