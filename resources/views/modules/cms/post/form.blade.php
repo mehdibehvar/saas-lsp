@@ -17,7 +17,9 @@
             action="{{ isset($post) ? safe_route('cms.api.admin.v3.post.update', $post->id) : safe_route('cms.api.admin.v3.post.store') }}"
             method="post"
             data-jsc="ajax-form"
-            data-after-success="{{ isset($post) ? 'refresh' : 'redirect' }}"            >
+            data-after-success="{{ isset($post) ? 'refresh' : 'redirect' }}" 
+            data-redirect-route-name='cms.post.edit'
+                       >
             @csrf
             @if (isset($post))
                 @method('PUT')
