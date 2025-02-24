@@ -41,7 +41,7 @@ export const v3handleError = (form, response) => {
     response.errors.forEach((err, index) => {
       const fieldError = form.find(
         `input[name="${err.field}"], select[name="${err.field}"], textarea[name="${err.field}"]`,
-      );
+      ).first();
       if (fieldError.length > 0) {
         $(errorMessageElement(err)).insertAfter($(fieldError).parent());
       } else {

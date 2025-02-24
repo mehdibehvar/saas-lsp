@@ -11,7 +11,6 @@ export const handleAfterSuccess = (response, afterSuccessAction) => {
       location.reload();
     }
     case 'redirect': {
-     console.log(response);
      if (response.result.redirect) {
       window.location.href = response.result.back_url
      } else {
