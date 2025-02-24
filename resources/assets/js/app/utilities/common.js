@@ -98,8 +98,15 @@ export const cleanErrorFields = (form) => {
     const errorField = $(this);
     errorField.remove();
   });
-  const alertBox=  form.find('.errors-alert-box');
+  const alertBox = form.find('.errors-alert-box');
   alertBox.find('.errors-alert').empty();
   alertBox.find('.errors-alert').addClass('d-none');
   alertBox.find('.custom-error').remove();
+};
+
+export const isHtmlString = (str) => {
+  const doc = document.createElement('div');
+  doc.innerHTML = str.trim();
+
+  return Array.from(doc.childNodes).some((node) => node.nodeType === 1);
 };

@@ -113,7 +113,9 @@ class WorkflowController extends BaseAdminAPIController
         }
 
         if (!$guardResponse->isValid) {
-            return $this->response->unprocessableEntity($guardResponse->message);
+            $customError = $guardResponse->message;
+            return $this->response->pushExtraData(['data' => compact('customError')])
+                ->unprocessableEntity('');
         }
 
         return $this->response->success();

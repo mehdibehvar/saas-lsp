@@ -1,4 +1,4 @@
-import { sanitizeString } from './common';
+import { sanitizeString, isHtmlString } from './common';
 import { messages } from './static-messages';
 
 export const toastErrorMessages = (response) => {
@@ -15,18 +15,32 @@ export const toastErrorMessages = (response) => {
 };
 const showErrorsInAlertBox = (error, index, form) => {
   const alertBox = form.find('.errors-alert-box');
+  const errorBox = alertBox.find('.errors-alert');
+
   if (error && alertBox.length > 0) {
+    const errorMessage = `<span class="error-msg">${sanitizeString(error.message)}</span>`;
+
     if (error.customError) {
-      alertBox.append(error.customError);
+      if (isHtmlString(error.customError)) {
+        alertBox.html((errorBox[0]?.outerHTML ?? '') + error.customError);
+      } else {
+        alertBox
+          .find('.errors-alert')
+          .removeClass('d-none')
+          .html(
+            `<span class="error-msg">
+              ${sanitizeString(error.customError)}
+            </span>`,
+          );
+      }
     } else {
-      alertBox.find('.errors-alert').removeClass('d-none');
-      const errorMessageElement = `<span class="error-msg">${sanitizeString(error.message)}</span>`;
-      alertBox.find('.errors-alert').append(errorMessageElement);
+      alertBox.find('.errors-alert').removeClass('d-none').html(errorMessage);
     }
   } else {
-    toast(error.message, 'danger', 5000, 'top-left', index * 70 + 110); ///if there is no alert box, show error message in toast
+    toast(error.message, 'danger', 5000, 'top-left', index * 70 + 110);
   }
 };
+
 const errorMessageElement = (err) => {
   return `<span class="error-field text-danger-85">${err.message}</span>`;
 };
@@ -48,7 +62,7 @@ export const v3handleError = (form, response) => {
         showErrorsInAlertBox(err, index, form); ///if there is no field error, show error message in alert box
       }
     });
-  } else if (response.data.customError) {
+  } else if (response.data?.customError) {
     showErrorsInAlertBox(response.data, 0, form);
   } else {
     toastErrorMessages(response);
