@@ -48,7 +48,7 @@ export const v3handleError = (form, response) => {
         showErrorsInAlertBox(err, index, form); ///if there is no field error, show error message in alert box
       }
     });
-  } else if (response.data.customError) {
+  } else if (response.data?.customError) {
     showErrorsInAlertBox(response.data, 0, form);
   } else {
     toastErrorMessages(response);

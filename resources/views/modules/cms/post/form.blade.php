@@ -17,6 +17,7 @@
             action="{{ isset($post) ? safe_route('cms.api.admin.v3.post.update', $post->id) : safe_route('cms.api.admin.v3.post.store') }}"
             method="post"
             data-jsc="ajax-form"
+            data-after-success="redirect"
             @if(empty($post)) data-backurl="{{ route('cms.post.list') }}" @endif
             {{-- @if(isset($post)) data-backurl="{{ route('cms.post.edit', $post->id) }}" @endif --}}
             >
