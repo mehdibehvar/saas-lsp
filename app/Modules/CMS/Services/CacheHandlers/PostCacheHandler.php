@@ -65,7 +65,7 @@ class PostCacheHandler implements CacheHandler
      *
      * @return int Returns the number of transformed media data
      */
-    public function mediaCount(int $postId, string $eventName): int
+    public function uploadedMediaCount(int $postId, string $eventName): int
     {
         $morphClass = (new Post())->getMorphClass();
 
@@ -89,7 +89,7 @@ class PostCacheHandler implements CacheHandler
      *
      * @return int Returns the number of transformed gallery data
      */
-    public function galleryCount(int $postId, string $eventName): int
+    public function uploadedGalleryCount(int $postId, string $eventName): int
     {
         $morphClass = (new Post())->getMorphClass();
 

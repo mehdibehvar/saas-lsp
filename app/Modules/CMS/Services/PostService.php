@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\CMS\Services;
 
-use App\Modules\CMS\DTOs\PostModifyDTO;
+use App\Modules\CMS\DTOs\PostDTO;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\CMS\Services\Post\PostOperationFactory;
 
@@ -44,11 +44,11 @@ class PostService
     /**
      * Create a new post.
      *
-     * @param PostModifyDTO $dto The data transfer object containing post data
+     * @param PostDTO $dto The data transfer object containing post data
      *
      * @return Post The created post
      */
-    public function create(PostModifyDTO $dto): Post
+    public function create(PostDTO $dto): Post
     {
         $operation = $this->factory->createPostOperation();
 
@@ -58,12 +58,12 @@ class PostService
     /**
      * Update an existing post.
      *
-     * @param PostModifyDTO $dto The data transfer object containing post data
-     * @param int           $id  The ID of the post to update
+     * @param PostDTO $dto The data transfer object containing post data
+     * @param int     $id  The ID of the post to update
      *
      * @return Post The updated post
      */
-    public function update(PostModifyDTO $dto, int $id): Post
+    public function update(PostDTO $dto, int $id): Post
     {
         $operation = $this->factory->updatePostOperation();
 

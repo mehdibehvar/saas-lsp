@@ -18,7 +18,7 @@ declare(strict_types = 1);
 namespace App\Modules\CMS\Services\Post\Components;
 
 use App\Core\Term\Repositories\TermRepository;
-use App\Modules\CMS\DTOs\PostModifyDTO;
+use App\Modules\CMS\DTOs\PostDTO;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\CMS\Services\Post\Components\Contracts\PostOperationComponentInterface;
 
@@ -48,30 +48,30 @@ class RelationshipComponent implements PostOperationComponentInterface
      * Syncs the post's relationships with categories and tags
      * using the term repository.
      *
-     * @param PostModifyDTO $dto  The data transfer object containing post data
-     * @param null|Post     $post The post entity to process
+     * @param PostDTO   $dto  The data transfer object containing post data
+     * @param null|Post $post The post entity to process
      *
      * @return Post The processed post entity with updated relationships
      */
-    public function process(PostModifyDTO $dto, ?Post $post = null): Post
+    public function process(PostDTO $dto, ?Post $post = null): Post
     {
         if (!$post) {
             return $post;
         }
 
-        if (null !== $dto->getCategoryIds() || null !== $dto->getTagIds()) {
+        if (null !== $dto->categoryIds || null !== $dto->tagIds) {
             // Comment below: For hint on standard relationship usage.
             // $post->categories()->sync($dto->getCategoryIds());
             $this->termRepository->syncTerms(
                 $post,
-                $dto->getTagIds()      ?? [],
-                $dto->getCategoryIds() ?? [],
-                $dto->getMainCategory()
+                $dto->tagIds      ?? [],
+                $dto->categoryIds ?? [],
+                $dto->mainCategory
             );
         }
 
-        if (null !== $dto->getPersonaIds()) {
-            $post->personas()->sync($dto->getPersonaIds());
+        if (null !== $dto->personaIds) {
+            $post->personas()->sync($dto->personaIds);
         }
 
         return $post;

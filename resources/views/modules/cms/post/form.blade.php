@@ -78,8 +78,7 @@
                                         name="persona_ids[]" class="select2-template" data-template="default-v3"
                                         data-data_path="result" data-searchable-fields="id,name,public_name"
                                         data-ajax_url="{{ safe_route('core.persona.api.admin.v3.persona.keyValList', ['field' => 'name']) }}"
-                                        data-class="sm b-0" data-dropdown-class="b-0"
-                                        data-maximum-selection-length="1">
+                                        data-class="sm b-0" data-dropdown-class="b-0" data-maximum-selection-length="1">
                                         @if (!empty($post->personas))
                                             @foreach ($post->personas as $persona)
                                                 <option value="{{ $persona->id }}" selected>
@@ -113,18 +112,19 @@
                                         value="{{ isset($post->deadline) ? $post->deadline->default : '' }}">
                                 </div>
                             </div>
+                            @if (empty($post))
+                                <div class="col-12 mt-4">
+                                    <textarea name="note" placeholder="نکات مهم برای نویسنده مقاله" rows="3"></textarea>
+                                </div>
+                            @endif
                             @php
-                            $content_unique_id = create_unique_id();
+                                $content_unique_id = create_unique_id();
                             @endphp
                             <div class="col-12 mt-4">
                                 <textarea name="content" class="editor" cols="30" rows="10" data-et="{{ $morphClass }}"
-                                    data-ei="{{ !empty($post) ? $post->id : $content_unique_id }}" style="min-height: 650px">{{ $post->content->full ?? '' }}</textarea>
+                                    @if (empty($post)) data-unique_id="{{ $content_unique_id }}" @endif
+                                    @if (!empty($post)) data-ei="{{ $post->id }}" @endif style="min-height: 650px">{{ $post->content->full ?? '' }}</textarea>
                             </div>
-                            @if (empty($post))
-                            <div class="col-12 mt-4">
-                            <textarea name="note" placeholder="نکات مهم برای نویسنده مقاله" rows="3"></textarea>
-                        </div>
-                            @endif
                         </div>
                     </div>
                 </section>
@@ -136,8 +136,10 @@
                                 <span class="title">سئو</span>
                             </div>
                         </a>
-                        <a class="item" data-ajax='{"route":"{{ safe_route('cms.hook.relatedHooks', ['customFilters' => 'related_hooks', 'terms' => ['14230','2222']]) }}"}' data-backurl="" data-method="get"
-                            data-jsc="ajax-request" data-after-success="replace" data-target="#related-hooks">
+                        <a class="item"
+                            data-ajax='{"route":"{{ safe_route('cms.hook.relatedHooks', ['customFilters' => 'related_hooks', 'terms' => ['14230', '2222']]) }}"}'
+                            data-backurl="" data-method="get" data-jsc="ajax-request" data-after-success="replace"
+                            data-target="#related-hooks">
                             <i class="icon si-anchor"></i>
                             <div class="text">
                                 <span class="title">قلاب
@@ -152,9 +154,9 @@
                             <i class="icon si-video-queue"></i>
                             <div class="text">
                                 <span class="title">پادکست / ویدیو
-                                    @if (!empty($post->media_count) && $post->media_count > 0)
-                                    <span
-                                        class="badge-primary sm me-2 fa-number">{{ $post->media_count }}</span>
+                                    @if (!empty($post->uploaded_media_count) && $post->uploaded_media_count > 0)
+                                        <span
+                                            class="badge-primary sm me-2 fa-number">{{ $post->uploaded_media_count }}</span>
                                     @endif
                                 </span>
                             </div>
@@ -163,10 +165,10 @@
                             <i class="icon si-image-check"></i>
                             <div class="text">
                                 <span class="title">گالری / پیوست ها
-                                    @if (!empty($post->gallery_count) && $post->gallery_count > 0)
-                                    <span
-                                        class="badge-primary sm me-2 fa-number">{{ $post->gallery_count }}</span>
-                                @endif
+                                    @if (!empty($post->uploaded_gallery_count) && $post->uploaded_gallery_count > 0)
+                                        <span
+                                            class="badge-primary sm me-2 fa-number">{{ $post->uploaded_gallery_count }}</span>
+                                    @endif
                                 </span>
                             </div>
                         </a>
@@ -178,55 +180,55 @@
                         {{-- @relativeInclude('partials._hooks-tab', ['hooks' => []]) --}}
                     </div>
                     <div class="content padding-x tab-content">
-                        @if(!empty($post))
-                        <v-uploader :has-upload-btn="true" row-status-text="نمایش در مقاله" clear-media="0"
-                            :has-gallerylistrow="true" entity-type="{{ $morphClass }}" collection-name="media"
-                            entity-id="{{ $post->id ?? '' }}">
-                        </v-uploader>
+                        @if (!empty($post))
+                            <v-uploader :has-upload-btn="true" row-status-text="نمایش در مقاله" clear-media="0"
+                                :has-gallerylistrow="true" entity-type="{{ $morphClass }}" collection-name="media"
+                                entity-id="{{ $post->id ?? '' }}">
+                            </v-uploader>
                         @else
-                        @php
-                        $media_unique_id = create_unique_id();
-                        @endphp
-                        <v-uploader :has-upload-btn="true" row-status-text="نمایش در مقاله" clear-media="0"
-                            :has-gallerylistrow="true" entity-type="{{ $morphClass }}" collection-name="media"
-                            entity-id="{{ $media_unique_id }}">
-                        </v-uploader>
-                        <input type="hidden" name="media_unique_id" value="{{ $media_unique_id }}">
+                            @php
+                                $media_unique_id = create_unique_id();
+                            @endphp
+                            <v-uploader :has-upload-btn="true" row-status-text="نمایش در مقاله" clear-media="0"
+                                :has-gallerylistrow="false" entity-type="{{ $morphClass }}" collection-name="media"
+                                entity-id="{{ $media_unique_id }}">
+                            </v-uploader>
+                            <input type="hidden" name="media_unique_id" value="{{ $media_unique_id }}">
                         @endif
                     </div>
                     <div class="content padding-x tab-content">
-                        @if(!empty($post))
-                        <v-uploader :has-upload-btn="true" row-status-text="نمایش در مقاله" :has-gallerylistrow="true"
-                            clear-media="0" collection-name="gallery" entity-type="{{ $morphClass }}"
-                            entity-id="{{ $post->id ?? '' }}">
-                        </v-uploader>
+                        @if (!empty($post))
+                            <v-uploader :has-upload-btn="true" row-status-text="نمایش در مقاله" :has-gallerylistrow="true"
+                                clear-media="0" collection-name="gallery" entity-type="{{ $morphClass }}"
+                                entity-id="{{ $post->id ?? '' }}">
+                            </v-uploader>
                         @else
-                        @php
-                        $gallery_unique_id = create_unique_id();
-                        @endphp
-                        <v-uploader :has-upload-btn="true" row-status-text="نمایش در مقاله" :has-gallerylistrow="true"
-                            clear-media="0" collection-name="gallery" entity-type="{{ $morphClass }}"
-                            entity-id="{{ $gallery_unique_id }}">
-                        </v-uploader>
-                        <input type="hidden" name="gallery_unique_id" value="{{ $gallery_unique_id }}">
+                            @php
+                                $gallery_unique_id = create_unique_id();
+                            @endphp
+                            <v-uploader :has-upload-btn="true" row-status-text="نمایش در مقاله" :has-gallerylistrow="false"
+                                clear-media="0" collection-name="gallery" entity-type="{{ $morphClass }}"
+                                entity-id="{{ $gallery_unique_id }}">
+                            </v-uploader>
+                            <input type="hidden" name="gallery_unique_id" value="{{ $gallery_unique_id }}">
                         @endif
                     </div>
                 </section>
             </section>
             <section class="parent radius sm drawer-lg drawer-section">
-                @if(!empty($post))
-                <section style="padding: calc(var(--base-gutter) * 1.25) calc(var(--base-gutter) * 1.5) !important;">
-                    <div class="row g-0">
-                        <div class="col-4">
-                            <span class="t-subtitle fw-700 text-primary">{{ $post->status->to_persian ?? '' }}</span>
+                @if (!empty($post))
+                    <section style="padding: calc(var(--base-gutter) * 1.25) calc(var(--base-gutter) * 1.5) !important;">
+                        <div class="row g-0">
+                            <div class="col-4">
+                                <span class="t-subtitle fw-700 text-primary">{{ $post->status->to_persian ?? '' }}</span>
+                            </div>
+                            <div class="col-8 me-auto text-start">
+                                <span class="t-subtitle sm">
+                                    ددلاین: {{ $post->deadline->jalali->short ?? '' }}
+                                </span>
+                            </div>
                         </div>
-                        <div class="col-8 me-auto text-start">
-                            <span class="t-subtitle sm">
-                                ددلاین: {{ $post->deadline->jalali->short ?? '' }}
-                            </span>
-                        </div>
-                    </div>
-                </section>
+                    </section>
                 @endif
                 <section class="simple p-0">
                     <div class="w-100">
@@ -340,7 +342,7 @@
                                     'field' => 'name_fa',
                                     'search' => 'type:tag,module:cms',
                                     'searchFields' => 'type,module',
-                                    'searchJoin' => 'and'
+                                    'searchJoin' => 'and',
                                 ]) }}"
                                 data-class="sm b-0" data-dropdown-class="b-0">
                                 @if (!empty($post->tags))

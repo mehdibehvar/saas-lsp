@@ -31,7 +31,6 @@ use App\Modules\CMS\Enums\PostType;
 use App\Modules\CMS\Http\Filters\PostFilter;
 use App\Modules\CMS\Http\Resources\Web\CMSListResourceTransformer;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class PostShowController
@@ -114,44 +113,6 @@ class PostShowController
 
     public function add()
     {
-        // $personas = Persona::query()
-        //     ->select(['id', 'name', 'image', 'description'])
-        //     ->latest()
-        //     ->get()
-        // ;
-
-        // $categories = Term::query()
-        //     ->select(['id', 'name_fa', 'type'])
-        //     ->where('type', TermType::Category->value)
-        //     ->where('module', TermModule::CMS->value)
-        //     ->latest()
-        //     ->get()
-        // ;
-
-        // $tags = Term::query()
-        //     ->select(['id', 'name_fa', 'type'])
-        //     ->where('type', TermType::Tag->value)
-        //     ->where('module', TermModule::General->value)
-        //     ->latest()
-        //     ->get()
-        // ;
-
-        // $authors = User::findByPosition(config('allowed_position_ids.authors'));
-        // $currentUser = Auth::user();
-        // $statuses = PostStatus::cases();
-        // $entityType = (new Post())->getMorphClass();
-        // $types = PostType::cases();
-
-        // return WebResponse::view('modules.cms.post.form-add', compact(
-        //     'authors',
-        //     'currentUser',
-        //     'personas',
-        //     'categories',
-        //     'tags',
-        //     'statuses',
-        //     'types',
-        //     'entityType'
-        // ));
         return WebResponse::view('modules.cms.post.form');
     }
 

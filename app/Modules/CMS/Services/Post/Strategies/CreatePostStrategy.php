@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\CMS\Services\Post\Strategies;
 
-use App\Modules\CMS\DTOs\PostModifyDTO;
+use App\Modules\CMS\DTOs\PostDTO;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\CMS\Services\Post\Components\Contracts\PostOperationComponentInterface;
 use App\Modules\CMS\Services\Post\Contracts\PostOperationInterface;
@@ -49,12 +49,12 @@ class CreatePostStrategy implements PostOperationInterface
      * Runs all components in a database transaction to ensure
      * atomic creation of the post and its related data.
      *
-     * @param PostModifyDTO $dto The data transfer object containing post data
-     * @param null|int      $id  Unused in creation strategy
+     * @param PostDTO  $dto The data transfer object containing post data
+     * @param null|int $id  Unused in creation strategy
      *
      * @return Post The newly created post
      */
-    public function execute(PostModifyDTO $dto, ?int $id = null): Post
+    public function execute(PostDTO $dto, ?int $id = null): Post
     {
         return DB::transaction(function () use ($dto) {
             $post = null;
