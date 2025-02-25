@@ -173,7 +173,6 @@ const uploadMedia = async (refreshAfterUpload, formData, uploadUrl) => {
       },
       onUploadProgress,
     },{showMessage:true,successMessage:"آپلود شد"})
-
     if (res.status === true || res.success === true || res.status === 200) {
       if (refreshAfterUpload) {
         window.location.reload();

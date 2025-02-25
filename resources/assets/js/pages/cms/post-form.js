@@ -1,3 +1,6 @@
+import { addSticyIdToURLHooks } from './post-change-hooks-url';
+import { initRenderCategory } from './render-category-list';
+
 const toggleTerminologyOptions = (e) => {
   const type = e.target.value;
   const terminologyOptionEl = $('#terminology_options');
@@ -9,7 +12,10 @@ const toggleTerminologyOptions = (e) => {
     terminologyOptionEl.addClass('d-none');
   }
 };
-export const initEditCmsPost = () => {
+export const initCmsPost = () => {
+  if ($('.fn-cms-post-form').length === 0) return;
+  initRenderCategory();
+  addSticyIdToURLHooks();
   $('.article-type').length &&
     $('.article-type').on('change', (e) => toggleTerminologyOptions(e));
 };

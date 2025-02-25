@@ -78,6 +78,7 @@ class BaseTransformer extends TransformerAbstract
         'completed_at'     => DateTimeTransformer::class,
         'visited_at'       => DateTimeTransformer::class,
         'expires_at'       => DateTimeTransformer::class,
+        'deadline'         => DateTimeTransformer::class,
         'due_date'         => DateTimeTransformer::class,
         'description'      => LongTextTransformer::class,
         'text'             => LongTextTransformer::class,

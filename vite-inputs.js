@@ -46,6 +46,7 @@ export const pagesInputs = [
   'resources/assets/js/pages/tabs-handler.js',
   'resources/assets/js/pages/pretty-json.js',
   'resources/assets/js/pages/video-player-handler.js',
+  'resources/assets/js/pages/cms/post-change-hooks-url.js',
 ];
 
 export const chartsInputs = [

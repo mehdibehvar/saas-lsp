@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\CMS\Repositories;
 
+use App\Modules\CMS\Criteria\RelatedHooksCriteria;
 use App\Modules\CMS\Entities\Hook;
 use App\Repositories\BaseRepository;
 
@@ -32,6 +33,10 @@ class HookRepository extends BaseRepository
         'banner'      => 'like',
         'persona_id'  => 'like',
         'status'      => 'in',
+    ];
+
+    protected array $customFilters = [
+        'related_hooks' => RelatedHooksCriteria::class,
     ];
 
     public function model()
