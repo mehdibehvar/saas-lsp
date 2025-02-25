@@ -110,6 +110,7 @@ $(function () {
     const formElement = document.createElement('form');
     formElement.setAttribute('action', action);
     formElement.setAttribute('method', method);
+    formElement.setAttribute('id', 'qpay-form');
 
     const lineBreak = document.createTextNode('\n');
     formElement.appendChild(lineBreak);
@@ -128,7 +129,7 @@ $(function () {
       if (!formInput) return;
 
       if (value.includes('coupon')) {
-        value = value+getScriptCheckCoupon()
+        value = value+'\n'+getScriptCheckCoupon()
       }
 
       changeCopyValue(value);
@@ -151,52 +152,8 @@ $(function () {
   }
 
   function getScriptCheckCoupon() {
-    const { modal, domain } = getModalAndDomain();
-    let url = `${domain}/qpay/coupon`;
-    return `
-<script>
-$(document).ready(function() {
-    var timeout = null;
-    let couponTag = $('form input[name="coupon"]');
-    let couponErrorTag = null;
-
-    couponTag.on('input', function() {
-        clearTimeout(timeout);
-        var couponValue = $(this).val();
-
-        if (couponValue) {
-            let data = Object.fromEntries(new FormData($(this).parent().get(0)).entries());
-            timeout = setTimeout(function() {
-                fetch("${url}", {
-                        method: "POST",
-                        headers: {
-                            "Content-Type": "application/json",
-                            "X-Requested-With": "XMLHttpRequest",
-                        },
-                        body: JSON.stringify(data),
-                    }).then(response => response.json())
-                        .then(json => {
-                        if (!couponErrorTag) {
-                            couponErrorTag = $('<div id="coupon-error" style="font-size: 12px; display: inline-block;"></div>');
-                            couponTag.after(couponErrorTag);
-                        }
-                        couponErrorTag.text(json.message);
-                        if (json.data.valid) {
-                            couponErrorTag.css('color', 'green')
-                        } else {
-                            couponErrorTag.css('color', 'red');
-                        }
-                    });
-            }, 1000);
-        } else {
-            if (couponErrorTag) {
-                couponErrorTag.remove();
-                couponErrorTag = null;
-            }
-        }
-    });
-});
-</script>`;
+    const baseUrl = import.meta.env.APP_URL
+    return `<script src="${baseUrl}/js/check-coupon.js"></script>`;
   }
 
   function getModalAndDomain() {

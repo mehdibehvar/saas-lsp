@@ -23,21 +23,12 @@ class CouponController extends BaseClientAPIController
     {
         $entity = EntitiesMapService::getEntity($request->entity_type, $request->entity_id);
 
-        $user = Auth::user();
-        if ($user) {
-            $coupon = CheckApplyCoupon::checkWithUser(
-                $request->coupon,
-                $entity->price,
-                [$entity],
-                $user
-            );
-        } else {
-            $coupon = CheckApplyCoupon::checkWithoutUser(
-                $request->coupon,
-                $entity->price,
-                [$entity]
-            );
-        }
+        $coupon = CheckApplyCoupon::checkCoupon(
+            $request->coupon,
+            $entity->price,
+            [$entity],
+            Auth::user()
+        );
 
         $discountAmount = CouponUtility::discount($entity->price, $coupon->type, $coupon->value);
         $message = trans_choice('cart::coupon.valid_message', (bool) $coupon->expires_at, [

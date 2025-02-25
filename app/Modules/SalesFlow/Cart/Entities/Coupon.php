@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Modules\SalesFlow\Cart\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
+use App\Core\General\Utilities\PercentageCalculation;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\User\Entities\User;
@@ -126,6 +127,14 @@ class Coupon extends BaseModel implements HasCoreMedia
         ;
 
         return !$applicableUsers || \in_array($user->id, $applicableUsers, true);
+    }
+
+    public function getAvailableCountPercentAttribute(): int
+    {
+        return (int) PercentageCalculation::part($this->capacity - $this->available_count)
+            ->whole($this->capacity)
+            ->calculate()
+        ;
     }
 
     public function creator(): BelongsTo

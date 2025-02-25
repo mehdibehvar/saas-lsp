@@ -31,6 +31,7 @@ use App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCoup
 use App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCouponNotExpired;
 use App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckCouponUserLimit;
 use App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers\CheckMinCartPrice;
+use phpDocumentor\Reflection\Types\This;
 
 class CheckApplyCoupon
 {
@@ -59,6 +60,15 @@ class CheckApplyCoupon
             ->setNext(new CheckCampaignCoupon());
 
         return $firstCondition->check($DTO);
+    }
+
+    public static function checkCoupon(string $label, int $totalPrice, array $entities, ?User $user): Coupon
+    {
+        if (!$user) {
+            return self::checkWithoutUser($label, $totalPrice, $entities);
+        }
+
+        return self::checkWithUser($label, $totalPrice, $entities, $user);
     }
 
     public static function checkWithUser(string $label, int $totalPrice, array $entities, User $user): Coupon

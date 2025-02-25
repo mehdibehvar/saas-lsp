@@ -98,5 +98,15 @@ export default [
 				minimize: true, // Minimize the CSS
 			}),
 		],
-	}
+	},
+	{
+		input: 'resources/assets/js/check-coupon.js',
+		output: {
+			file: 'public/js/check-coupon.js',
+			format: 'iife'
+		},
+		plugins: [
+			terser(), // Add Terser as a plugin for JavaScript
+		],
+	},
 ];

@@ -12,8 +12,8 @@ class CouponCheckRequest extends BaseRequest
     {
         return [
             'coupon' => ['required', 'string'],
-            'entity_type' => ['bail', 'required', 'string', 'tableName'],
-            'entity_id' => ['bail', 'required', 'integer', "exists:{$this->entity_type},id"],
+            'entity_type' => ['required', 'string', 'tableName'],
+            'entity_id' => ['required', 'integer', "exists:{$this->entity_type},id"],
         ];
     }
 
