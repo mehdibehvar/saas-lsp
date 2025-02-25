@@ -79,24 +79,20 @@
     </div>
     <div class="line-separator text-primary mt-4">سئو تگ‌های اپن‌گراف</div>
     {{--Open Graph--}}
-    @php
-        $og = $seo->og ?? [];
-        $og = (array)$og;
-    @endphp
     <div class="line-separator first">فیلدهای عمومی</div>
     <div class="card padding bg-secondary-3 mb-2">
         <div class="px-0">
             <div class="input-group">
                 <label>عنوان صفحه</label>
                 <input type="text" name="seo[og][title]"
-                       value="{{ $og['title'] ?? '' }}">
+                       value="{{ $seo->og->title ?? '' }}">
             </div>
         </div>
     </div>
     <div class="card padding bg-secondary-3 mb-2">
         <div class="input textarea">
                                     <textarea
-                                        name="seo[og][description]">{{ $og['description'] ?? '' }}</textarea>
+                                        name="seo[og][description]">{{ $seo->og->description ?? '' }}</textarea>
             <label>توضیح</label>
         </div>
     </div>
@@ -111,7 +107,7 @@
                     <option value="">انتخاب کنید</option>
                     @foreach(Locale::cases() as $locale)
                         <option value="{{ $locale->value }}"
-                                @selected(($og['locale'] ?? '') == $locale->value)>
+                                @selected(($seo->og->locale ?? '') == $locale->value)>
                             {{ $locale->value }} - {{ $locale->getNativeName() }}
                         </option>
                     @endforeach
@@ -130,27 +126,27 @@
                         <select name="seo[og][image:type]" id="" class="ltr">
                             <option value="">انتخاب کنید</option>
                             <option
-                                @if($og['image:type'] ?? '' == 'image/avif') selected="selected"
+                                @if($seo->og->image->type ?? '' == 'image/avif') selected="selected"
                                 @endif value="image/avif">image/avif
                             </option>
                             <option
-                                @if($og['image:type'] ?? '' == 'image/jpeg') selected="selected"
+                                @if($seo->og->image->type ?? '' == 'image/jpeg') selected="selected"
                                 @endif value="image/jpeg">image/jpeg
                             </option>
                             <option
-                                @if($og['image:type'] ?? '' == 'image/jpg') selected="selected"
+                                @if($seo->og->image->type ?? '' == 'image/jpg') selected="selected"
                                 @endif value="image/jpg">image/jpg
                             </option>
                             <option
-                                @if($og['image:type'] ?? '' == 'image/jfif') selected="selected"
+                                @if($seo->og->image->type ?? '' == 'image/jfif') selected="selected"
                                 @endif value="image/jfif">image/jfif
                             </option>
                             <option
-                                @if($og['image:type'] ?? '' == 'image/png') selected="selected"
+                                @if($seo->og->image->type ?? '' == 'image/png') selected="selected"
                                 @endif value="image/png">image/png
                             </option>
                             <option
-                                @if($og['image:type'] ?? '' == 'image/svg+xml') selected="selected"
+                                @if($seo->og->image->type ?? '' == 'image/svg+xml') selected="selected"
                                 @endif value="image/svg+xml">image/svg+xml
                             </option>
                         </select>
@@ -160,20 +156,20 @@
                     <div class="input-group">
                         <label>ارتفاع تصویر</label>
                         <input type="number" name="seo[og][image:height]"
-                               value="{{ $og['image:height'] ?? '' }}">
+                               value="{{ $seo->og->image->height ?? '' }}">
                     </div>
                 </div>
                 <div class="col-xl-4 col-lg-12 col-md-4">
                     <div class="input-group">
                         <label>عرض تصویر</label>
                         <input type="number" name="seo[og][image:width]"
-                               value="{{ $og['image:width'] ?? '' }}">
+                               value="{{ $seo->og->image->width ?? '' }}">
                     </div>
                 </div>
                 <div class="col-12">
                     <div class="input textarea">
                                                 <textarea
-                                                    name="seo[og][image:alt]">{{ $og['image:alt'] ?? '' }}</textarea>
+                                                    name="seo[og][image:alt]">{{ $seo->og->image->alt ?? '' }}</textarea>
                         <label>توضیحات کوتاه درباره تصویر</label>
                     </div>
                 </div>

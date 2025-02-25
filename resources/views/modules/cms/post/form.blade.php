@@ -11,19 +11,20 @@
         $statuses = \App\Modules\CMS\Enums\PostStatus::cases();
         $types = \App\Modules\CMS\Enums\PostType::cases();
         $morphClass = 'cms_posts';
+        $unique_id = create_unique_id();
     @endphp
     <div class="dash-content p-stable">
         <form class="d-flex gap-3 fn-cms-post-form"
             action="{{ isset($post) ? safe_route('cms.api.admin.v3.post.update', $post->id) : safe_route('cms.api.admin.v3.post.store') }}"
-            method="post"
-            data-jsc="ajax-form"
-            data-after-success="{{ isset($post) ? 'refresh' : 'redirect' }}" 
-            data-redirect-route-name='cms.post.edit'
-                       >
+            method="post" data-jsc="ajax-form" data-after-success="{{ isset($post) ? '' : 'redirect' }}"
+            data-redirect-route-name='cms.post.edit'>
             @csrf
             @if (isset($post))
                 @method('PUT')
                 <input type="hidden" name="id" value="{{ $post->id }}">
+            @endif
+            @if (empty($post))
+                <input type="hidden" name="unique_id" value="{{ $unique_id }}">
             @endif
             <section class="parent">
                 <div class="row d-lg-none">
@@ -118,12 +119,9 @@
                                     <textarea name="note" placeholder="نکات مهم برای نویسنده مقاله" rows="3"></textarea>
                                 </div>
                             @endif
-                            @php
-                                $content_unique_id = create_unique_id();
-                            @endphp
                             <div class="col-12 mt-4">
                                 <textarea name="content" class="editor" cols="30" rows="10" data-et="{{ $morphClass }}"
-                                    @if (empty($post)) data-unique_id="{{ $content_unique_id }}" @endif
+                                    @if (empty($post)) data-unique_id="{{ $unique_id }}" @endif
                                     @if (!empty($post)) data-ei="{{ $post->id }}" @endif style="min-height: 650px">{{ $post->content->full ?? '' }}</textarea>
                             </div>
                         </div>
@@ -187,7 +185,6 @@
                         @relativeInclude('partials._seo-tab', ['post' => $post ?? null, 'seo' => $post->seo ?? null])
                     </div>
                     <div id="related-hooks" class="tab-content padding">
-                        {{-- @relativeInclude('partials._hooks-tab', ['hooks' => []]) --}}
                     </div>
                     <div class="content padding-x tab-content">
                         @if (!empty($post))
@@ -196,14 +193,10 @@
                                 entity-id="{{ $post->id ?? '' }}">
                             </v-uploader>
                         @else
-                            @php
-                                $media_unique_id = create_unique_id();
-                            @endphp
                             <v-uploader :has-upload-btn="true" row-status-text="نمایش در مقاله" clear-media="0"
                                 :has-gallerylistrow="false" entity-type="{{ $morphClass }}" collection-name="media"
-                                entity-id="{{ $media_unique_id }}">
+                                unique-id="{{ $unique_id }}">
                             </v-uploader>
-                            <input type="hidden" name="media_unique_id" value="{{ $media_unique_id }}">
                         @endif
                     </div>
                     <div class="content padding-x tab-content">
@@ -213,14 +206,10 @@
                                 entity-id="{{ $post->id ?? '' }}">
                             </v-uploader>
                         @else
-                            @php
-                                $gallery_unique_id = create_unique_id();
-                            @endphp
                             <v-uploader :has-upload-btn="true" row-status-text="نمایش در مقاله" :has-gallerylistrow="false"
                                 clear-media="0" collection-name="gallery" entity-type="{{ $morphClass }}"
-                                entity-id="{{ $gallery_unique_id }}">
+                                unique-id="{{ $unique_id }}">
                             </v-uploader>
-                            <input type="hidden" name="gallery_unique_id" value="{{ $gallery_unique_id }}">
                         @endif
                     </div>
                 </section>
@@ -290,7 +279,7 @@
                                 <i class="si-diskette d-none d-sm-inline-flex"></i>
                                 ذخیره
                             </button>
-                            <div class="error-msg-container mt-1" >
+                            <div class="error-msg-container mt-1">
                                 <span name="type"></span>
                             </div>
                         </div>
@@ -330,7 +319,7 @@
                                 <i class="si-diskette d-none d-sm-inline-flex"></i>
                                 ذخیره
                             </button>
-                            <div class="error-msg-container mt-1" >
+                            <div class="error-msg-container mt-1">
                                 <span name="main_category"></span>
                             </div>
                         </div>
@@ -378,9 +367,6 @@
                         </div>
                     </div>
                 </section>
-                @php
-                    $unique_id = create_unique_id();
-                @endphp
                 <section class="collapse @if (isset($post) && !empty($post->thumbnail)) collapsed @endif">
                     <div class="header">
                         <span class="title">تصویر شاخص</span>
@@ -397,7 +383,6 @@
                             <v-uploader :simple-uploader="true" uploader-text="تصویر شاخص"
                                 unique-id="{{ $unique_id }}" collection-name="image" thumb-class="full-width">
                             </v-uploader>
-                            <input type="hidden" name="unique_id" value="{{ $unique_id }}">
                         @endif
                     </div>
                 </section>

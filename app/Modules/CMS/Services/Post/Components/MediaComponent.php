@@ -50,19 +50,9 @@ class MediaComponent implements PostOperationComponentInterface
      */
     public function process(PostDTO $dto, ?Post $post = null): Post
     {
-        $uniqueIds = [
-            $dto->mediaUniqueId,
-            $dto->galleryUniqueId,
-            $dto->uniqueId,
-        ];
-
-        foreach ($uniqueIds as $uid) {
-            if (!$uid) {
-                continue;
-            }
-
+        if (!empty($dto->uniqueId)) {
             $this->mediaService->assignToModel(new AssignMediaToModelDTO(
-                uniqueId: $uid,
+                uniqueId: $dto->uniqueId,
                 entityId: $post->getKey(),
                 entityType: $post->getMorphClass()
             ));

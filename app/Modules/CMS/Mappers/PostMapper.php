@@ -59,8 +59,6 @@ class PostMapper
      * - seo: SEO data
      * - note: Post note
      * - unique_id: Unique identifier
-     * - media_unique_id: Media unique identifier
-     * - gallery_unique_id: Gallery unique identifier
      *
      * @param Request   $request The HTTP request containing post data
      * @param null|User $creator The authenticated user creating/updating the post
@@ -83,23 +81,21 @@ class PostMapper
             mainCategory: $mainCategory,
         );
 
-        $postData->creatorId       = $creator?->id;
-        $postData->status          = $request->has('status') ? PostStatus::from($request->get('status')) : null;
-        $postData->wpSlug          = $request->get('wp_slug');
-        $postData->content         = $request->get('content');
-        $postData->authorId        = OrNull::intOrNull($request->get('author_id'));
-        $postData->isFeatured      = $request->boolean('is_featured');
-        $postData->deadline        = $request->get('deadline');
-        $postData->categoryIds     = $request->get('category_ids');
-        $postData->tagIds          = $request->get('tag_ids');
-        $postData->personaIds      = $request->get('persona_ids');
-        $postData->vocabularyEn    = $request->get('vocabulary_en');
-        $postData->vocabularyFa    = $request->get('vocabulary_fa');
-        $postData->seo             = $request->get('seo');
-        $postData->note            = $request->get('note');
-        $postData->uniqueId        = $request->get('unique_id');
-        $postData->mediaUniqueId   = $request->get('media_unique_id');
-        $postData->galleryUniqueId = $request->get('gallery_unique_id');
+        $postData->creatorId    = $creator?->id;
+        $postData->status       = $request->has('status') ? PostStatus::from($request->get('status')) : null;
+        $postData->wpSlug       = $request->get('wp_slug');
+        $postData->content      = $request->get('content');
+        $postData->authorId     = OrNull::intOrNull($request->get('author_id'));
+        $postData->isFeatured   = $request->boolean('is_featured');
+        $postData->deadline     = $request->get('deadline');
+        $postData->categoryIds  = $request->get('category_ids');
+        $postData->tagIds       = $request->get('tag_ids');
+        $postData->personaIds   = $request->get('persona_ids');
+        $postData->vocabularyEn = $request->get('vocabulary_en');
+        $postData->vocabularyFa = $request->get('vocabulary_fa');
+        $postData->seo          = $request->get('seo');
+        $postData->note         = $request->get('note');
+        $postData->uniqueId     = $request->get('unique_id');
 
         return $postData;
     }
@@ -118,27 +114,25 @@ class PostMapper
      */
     public static function entityMap(Post $post, PostDTO $dto): Post
     {
-        $post->slug              = $dto->slug;
-        $post->wp_slug           = $dto->wpSlug;
-        $post->content           = $dto->content;
-        $post->type              = $dto->type;
-        $post->author_id         = $dto->authorId;
-        $post->creator_id        = $dto->creatorId;
-        $post->title             = $dto->title;
-        $post->status            = $dto->status;
-        $post->is_featured       = $dto->isFeatured;
-        $post->deadline          = $dto->deadline;
-        $post->category_ids      = $dto->categoryIds;
-        $post->main_category     = $dto->mainCategory;
-        $post->tag_ids           = $dto->tagIds;
-        $post->persona_ids       = $dto->personaIds;
-        $post->vocabulary_en     = $dto->vocabularyEn;
-        $post->vocabulary_fa     = $dto->vocabularyFa;
-        $post->seo               = $dto->seo;
-        $post->note              = $dto->note;
-        $post->unique_id         = $dto->uniqueId;
-        $post->media_unique_id   = $dto->mediaUniqueId;
-        $post->gallery_unique_id = $dto->galleryUniqueId;
+        $post->slug          = $dto->slug;
+        $post->wp_slug       = $dto->wpSlug;
+        $post->content       = $dto->content;
+        $post->type          = $dto->type;
+        $post->author_id     = $dto->authorId;
+        $post->creator_id    = $dto->creatorId;
+        $post->title         = $dto->title;
+        $post->status        = $dto->status;
+        $post->is_featured   = $dto->isFeatured;
+        $post->deadline      = $dto->deadline;
+        $post->category_ids  = $dto->categoryIds;
+        $post->main_category = $dto->mainCategory;
+        $post->tag_ids       = $dto->tagIds;
+        $post->persona_ids   = $dto->personaIds;
+        $post->vocabulary_en = $dto->vocabularyEn;
+        $post->vocabulary_fa = $dto->vocabularyFa;
+        $post->seo           = $dto->seo;
+        $post->note          = $dto->note;
+        $post->unique_id     = $dto->uniqueId;
 
         return $post;
     }
