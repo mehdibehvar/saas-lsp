@@ -1,3 +1,5 @@
+import { addSticyIdToURLHooks } from './post-change-hooks-url';
+
 const toggleTerminologyOptions = (e) => {
   const type = e.target.value;
   const terminologyOptionEl = $('#terminology_options');
@@ -9,7 +11,9 @@ const toggleTerminologyOptions = (e) => {
     terminologyOptionEl.addClass('d-none');
   }
 };
-export const initEditCmsPost = () => {
+export const initCmsPost = () => {
+  if ($('.fn-cms-post-form').length === 0) return;
+  addSticyIdToURLHooks();
   $('.article-type').length &&
     $('.article-type').on('change', (e) => toggleTerminologyOptions(e));
 };

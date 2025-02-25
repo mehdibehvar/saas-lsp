@@ -13,7 +13,7 @@
         $morphClass = 'cms_posts';
     @endphp
     <div class="dash-content p-stable">
-        <form class="d-flex gap-3"
+        <form class="d-flex gap-3 fn-cms-post-form"
             action="{{ isset($post) ? safe_route('cms.api.admin.v3.post.update', $post->id) : safe_route('cms.api.admin.v3.post.store') }}"
             method="post"
             data-jsc="ajax-form"
@@ -137,10 +137,19 @@
                                 <span class="title">سئو</span>
                             </div>
                         </a>
-                        <a class="item"
-                            data-ajax='{"route":"{{ safe_route('cms.hook.relatedHooks', ['customFilters' => 'related_hooks', 'terms' => ['14230', '2222']]) }}"}'
-                            data-backurl="" data-method="get" data-jsc="ajax-request" data-after-success="replace"
-                            data-target="#related-hooks">
+                        <a  class="item cms-post-ajax-tab" 
+                        data-ajax='{"route":"{{ safe_route('cms.hook.relatedHooks', [
+                                'customFilters' => 'related_hooks',
+                                'terms' => $post
+                                    ? array_merge(
+                                        array_column($post->tags ?? [], 'id'),
+                                        array_column($post->categories ?? [], 'id'),
+                                    )
+                                    : [],
+                            ]) }}"}'
+                            data-backurl="" data-method="get"
+                            data-jsc="ajax-request" data-after-success="replace" data-target="#related-hooks">
+
                             <i class="icon si-anchor"></i>
                             <div class="text">
                                 <span class="title">قلاب
@@ -342,15 +351,15 @@
                     </div>
                     <div class="content collapse-content padding-x pb-0">
                         <div class="input-group">
-                            <select data-placeholder="برچسب‌ها" name="tag_ids[]" class="select2-template" multiple
+                            <select id='post-tags-select2' data-placeholder="برچسب‌ها" name="tag_ids[]" class="select2-template" multiple
                                 data-template="default-v3" data-data_path="result"
                                 data-searchable-fields="id,name_fa,name_en,slug"
                                 data-ajax_url="{{ safe_route('core.term.api.admin.v3.term.keyValList', [
                                     'field' => 'name_fa',
                                     'search' => 'type:tag,module:cms',
                                     'searchFields' => 'type,module',
-                                    'searchJoin' => 'and',
-                                ]) }}"
+                                    'searchJoin' => 'and'
+                                ]) }}"  
                                 data-class="sm b-0" data-dropdown-class="b-0">
                                 @if (!empty($post->tags))
                                     @foreach ($post->tags as $tag)
@@ -407,9 +416,11 @@
             </section>
         </form>
         <v-confirmdialog></v-confirmdialog>
+        
     </div>
 @endsection
 @section('footer')
+<script type="module" src="{{Vite::asset('resources/assets/js/pages/cms/post-change-hooks-url.js')}}" ><script>
     @include('Script::date-picker')
 @endsection
 @section('modals')
