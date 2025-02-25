@@ -119,7 +119,7 @@ class CartController extends BaseAdminAPIController
 
             if ($request->comment) {
                 $dto = new CommentDTO(
-                    $checker->email,
+                    $checker->email ?? 'manual.approved@lsp.com',
                     $checker->full_name,
                     $cart,
                     $request->comment,
