@@ -1,8 +1,8 @@
 @extends('layouts.base')
-@section('title', 'جایگاه های پروموشن')
+@section('title', 'جایگاه های بنری')
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', ['جایگاه های پروموشن'])
+        @slot('items', ['جایگاه های بنری'])
     @endcomponent
 @endsection
 @section('content')
@@ -13,13 +13,13 @@
                    class="item">
                     <i class="icon si-image-3"></i>
                     <div class="text">
-                        <span class="title">جایگاه های پروموشن</span>
+                        <span class="title">جایگاه های بنری</span>
                     </div>
                 </a>
             </div>
             <div class="content tab-content active">
                 <div class="padding-x">
-                    @forelse($data['BannerPositionController@index']->result as $promotionPosition)
+                    @forelse($data['BannerPositionIndexData']->result as $promotionPosition)
                         @relativeInclude('partials._banner-position-item', compact('promotionPosition'))
                     @empty
                         آیتمی یافت نشد!

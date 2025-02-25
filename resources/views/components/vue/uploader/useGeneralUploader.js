@@ -78,7 +78,7 @@ export default function useGeneralUploader(
 
   const checkFileSize = (maxFileSize, fileSize) => {
     if (maxFileSize && fileSize > maxFileSize) {
-      vtoast.error(`فایل باید حداکثر ${maxFileSize}MB باشد`);
+      toast(`فایل باید حداکثر ${maxFileSize}MB باشد`,'danger');
       return false;
     }
     return true;

@@ -27,8 +27,8 @@ class FilterBuilderService
     public function addRangeFilter(string $field, float $min, float $max): self
     {
         $this->validateField($field);
-        $this->filters['search'][] = "{$field}:{$min},{$max}";
-        $this->filters['searchFields'][] = "{$field}:between";
+        $this->filters['search'][] = "{$field}:{$min},{$max};";
+        $this->filters['searchFields'][] = "{$field}:between;";
         return $this;
     }
 
@@ -38,8 +38,8 @@ class FilterBuilderService
         if (empty($values)) {
             throw new InvalidArgumentException("Values must be a non-empty array.");
         }
-        $this->filters['search'][] = "{$field}:".implode(',', $values);
-        $this->filters['searchFields'][] = "{$field}:in";
+        $this->filters['search'][] = "{$field}:".implode(',', $values).';';
+        $this->filters['searchFields'][] = "{$field}:in;";
         return $this;
     }
 
@@ -50,8 +50,8 @@ class FilterBuilderService
         if (! in_array($operator, ['>', '<', '>=', '<=', '=', '!='], true)) {
             throw new InvalidArgumentException("Invalid comparison operator.");
         }
-        $this->filters['search'][] = "{$field}:{$value}";
-        $this->filters['searchFields'][] = "{$field}:{$operator}";
+        $this->filters['search'][] = "{$field}:{$value};";
+        $this->filters['searchFields'][] = "{$field}:{$operator};";
         return $this;
     }
 
@@ -59,8 +59,8 @@ class FilterBuilderService
     {
         $this->validateField($field);
         $this->validateValue($value);
-        $this->filters['search'][] = "{$field}:{$value}";
-        $this->filters['searchFields'][] = "{$field}:like";
+        $this->filters['search'][] = "{$field}:{$value};";
+        $this->filters['searchFields'][] = "{$field}:like;";
         return $this;
     }
 
@@ -158,11 +158,10 @@ class FilterBuilderService
 
     public function getFilters(): array
     {
-        //ToDo :: SideEffect##
         $filters = [];
         foreach ($this->filters as $key => $value) {
             if (is_array($value) && in_array($key, ['search', 'searchFields', 'orderBy', 'sortedBy'])) {
-                $value = implode(';', $value) . ';';
+                $value = implode(';', $value);
             }
             $filters[$key] = $value;
         }

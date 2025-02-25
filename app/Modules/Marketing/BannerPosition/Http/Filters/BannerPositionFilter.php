@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Modules\Marketing\BannerPosition\Http\Filters;
+
+use App\Core\General\Contracts\EntityFilter;
+use App\Modules\Marketing\BannerPosition\Entities\BannerPosition;
+use Illuminate\Database\Eloquent\Builder;
+
+class BannerPositionFilter extends EntityFilter
+{
+    public function __construct()
+    {
+        $this->query = BannerPosition::query();
+    }
+
+    public function search($searchKey = null): static
+    {
+        $this->query->when($searchKey, function (Builder $query) use ($searchKey) {
+            $searchKey = str_replace(' ', '%', $searchKey);
+            $query->where('id', '=', $searchKey)
+                ->orWhere('name_en', 'LIKE', "%$searchKey%")
+                ->orWhere('name_fa', 'LIKE', "%$searchKey%");
+        });
+
+        return $this;
+    }
+
+}

@@ -2,7 +2,7 @@
 
 namespace App\Modules\Marketing\Providers;
 
-use App\Modules\Marketing\PromotionPosition\View\Composers\BannerPositionSlidesViewComposer;
+use App\Modules\Marketing\BannerPosition\View\Composers\BannerPositionSlidesViewComposer;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -19,7 +19,7 @@ class MarketingServiceProvider extends ServiceProvider
         $this->loadMigrations();
 
         View::composer(
-            'modules.marketing.banner-position.banner.list',
+            'modules.marketing.banner-position.slides.list',
             BannerPositionSlidesViewComposer::class
         );
     }
@@ -49,7 +49,7 @@ class MarketingServiceProvider extends ServiceProvider
         $migrations = [
             'PageEditor/Database/Migrations',
             'Banner/Database/Migrations',
-            'PromotionPosition/Database/Migrations',
+            'BannerPosition/Database/Migrations',
             'UtmLog/Database/Migrations',
             'Campaign/Database/Migrations',
         ];

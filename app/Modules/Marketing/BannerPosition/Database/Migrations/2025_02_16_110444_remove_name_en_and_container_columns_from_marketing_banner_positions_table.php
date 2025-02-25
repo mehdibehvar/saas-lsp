@@ -1,0 +1,23 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+
+return new class extends Migration {
+
+    public function up(): void
+    {
+        Schema::table('marketing_banner_positions', function (Blueprint $table) {
+            $table->dropColumn(['name_en', 'container']);
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('marketing_banner_positions', function (Blueprint $table) {
+            $table->string('name_en')->nullable();
+            $table->enum('container', array_column(['website', 'app'], 'value'))
+                ->default('website');
+        });
+    }
+};
