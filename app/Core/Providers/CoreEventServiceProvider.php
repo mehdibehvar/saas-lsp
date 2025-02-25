@@ -21,6 +21,7 @@ use App\Core\Brand\Entities\Brand;
 use App\Core\Brand\Observers\BrandObserver;
 use App\Core\Comment\Events\RateIsGiven;
 use App\Core\Comment\Listeners\ApplyRateToEntityType;
+use App\Core\Comment\Listeners\AutoApprovedProformaComment;
 use App\Core\ShortLink\Listeners\CreateShortLink;
 use App\Core\ShortLink\Listeners\ForceUpdateShortLink;
 use App\Core\ShortLink\Listeners\UpdateShortLink;
@@ -37,6 +38,7 @@ use App\Modules\HLMS\Events\CourseCreated;
 use App\Modules\HLMS\Events\CourseUpdated;
 use App\Modules\LMS\Product\Events\ProductCreated;
 use App\Modules\LMS\Product\Events\ProductUpdated;
+use App\Modules\SalesFlow\Receivable\Events\ProformaCreated;
 use App\Providers\EventServiceProvider;
 
 class CoreEventServiceProvider extends EventServiceProvider
@@ -78,6 +80,9 @@ class CoreEventServiceProvider extends EventServiceProvider
         ],
         HookDownloadCreated::class => [
             SendDownloadHookFile::class,
+        ],
+        ProformaCreated::class => [
+            AutoApprovedProformaComment::class
         ],
     ];
 

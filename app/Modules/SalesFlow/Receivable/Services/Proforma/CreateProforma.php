@@ -18,6 +18,9 @@ declare(strict_types = 1);
 namespace App\Modules\SalesFlow\Receivable\Services\Proforma;
 
 use App\Core\BPMS\Repositories\TaskRepository;
+use App\Core\Comment\DTOs\CommentDTO;
+use App\Core\Comment\Enums\CommentStatus;
+use App\Core\Comment\Services\CommentService;
 use App\Core\User\Entities\User;
 use App\Core\User\Repositories\UserRepository;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
@@ -38,18 +41,22 @@ use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use App\Modules\SalesFlow\Payment\Gateways\Snap\SnapPay;
 use App\Modules\SalesFlow\Receivable\DTOs\ProformaDTO;
+use App\Modules\SalesFlow\Receivable\Events\ProformaApproved;
 use App\Modules\SalesFlow\Receivable\Events\ProformaCreated;
 use App\Modules\SalesFlow\Receivable\Exceptions\ProformaException;
 use App\Modules\SalesFlow\Receivable\Mappers\ProformaMapper;
 use App\Services\EntitiesMapService;
 use Illuminate\Contracts\Events\Dispatcher;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class CreateProforma
 {
     public function __construct(
         private readonly CartService $cartService,
         private readonly Dispatcher $dispatcher,
+        private readonly CommentService $commentService,
     ) {
     }
 
@@ -78,6 +85,12 @@ class CreateProforma
         $this->dispatcher->dispatch(
             new ProformaCreated($proforma, $proforma->user)
         );
+
+        if ($this->autoApprovedIsEnabled()) {
+            if (! $this->approvedProforma($proforma)) {
+                throw ProformaException::autoApprovedFailed();
+            }
+        }
 
         return $proforma;
     }
@@ -288,5 +301,62 @@ class CreateProforma
             [CartType::CART],
             [CartStatus::DRAFT, CartStatus::PENDING]
         );
+    }
+
+    private function autoApprovedIsEnabled(): mixed
+    {
+        return setting('auto_approve_proforma', false);
+    }
+
+    private function approvedProforma(Cart $proforma): bool
+    {
+        DB::beginTransaction();
+        try {
+            $proforma->status = CartStatus::PENDING;
+            $proforma->checked_at = now();
+            $proforma->save();
+
+            if (! $this->registerAutoApprovedComment($proforma)) {
+                return false;
+            }
+
+            $this->dispatcher->dispatch(
+                new ProformaApproved($proforma, $proforma->user)
+            );
+        } catch (\Throwable $exception) {
+            DB::rollBack();
+            Log::error($exception->getMessage(), compact('exception'));
+
+            return false;
+        }
+        DB::commit();
+
+        return true;
+    }
+
+    private function registerAutoApprovedComment(Cart $proforma): bool
+    {
+        try {
+            $dto = new CommentDTO(
+                'auto.approved@lsp.com',
+                'system',
+                $proforma,
+                trans(
+                    'receivable::messages.auto_approved_comment',
+                    ['date' => nice_date(now())]
+                ),
+                CommentStatus::Approved,
+            );
+            $dto->authorId = null;
+            $dto->ip = request()->ip();
+
+            $this->commentService->create($dto);
+        } catch (\Throwable $exception) {
+            Log::error($exception->getMessage(), compact('exception'));
+
+            return false;
+        }
+
+        return true;
     }
 }
