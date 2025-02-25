@@ -18,22 +18,21 @@ declare(strict_types = 1);
 namespace App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers;
 
 use App\Core\General\Services\ResponseFactory\AccessResponse;
-use App\Core\User\Entities\User;
-use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
+use App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\CheckApplyCouponDTO;
 use App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Contracts\ApplyChecker;
 
 class CheckCouponAvailable extends ApplyChecker
 {
-    private const ACCESS_DENY = 'محدودیت استفاده از این کدتخفیف به اتمام رسیده است';
+    private const ACCESS_DENY = 'کد تخفیف %s به حد مجاز استفاده رسیده است و دیگر قابل استفاده نیست.';
 
-    public function check(User $user, Coupon $coupon, Cart $cart): AccessResponse
+    public function check(CheckApplyCouponDTO $DTO): AccessResponse
     {
-        if (!$this->isAvailable($coupon)) {
-            return AccessResponse::deny(self::ACCESS_DENY);
+        if (!$this->isAvailable($DTO->coupon)) {
+            return AccessResponse::deny(sprintf(self::ACCESS_DENY, $DTO->coupon->label));
         }
 
-        return parent::check($user, $coupon, $cart);
+        return parent::check($DTO);
     }
 
     private function isAvailable(Coupon $coupon): bool

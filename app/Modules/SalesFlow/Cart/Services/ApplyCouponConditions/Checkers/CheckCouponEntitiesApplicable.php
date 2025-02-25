@@ -19,28 +19,28 @@ namespace App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers;
 
 use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Entities\User;
-use App\Modules\SalesFlow\Cart\Entities\Cart;
-use App\Modules\SalesFlow\Cart\Entities\CartItem;
+use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
+use App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\CheckApplyCouponDTO;
 use App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Contracts\ApplyChecker;
-use Illuminate\Database\Eloquent\Collection;
 
 class CheckCouponEntitiesApplicable extends ApplyChecker
 {
     private const ACCESS_DENY = 'این کدتخفیف برای این %s قابل استفاده نیست';
+    private const ENTITIES_APPLICABLE = [Product::class];
 
-    public function check(User $user, Coupon $coupon, Cart $cart): AccessResponse
+    public function check(CheckApplyCouponDTO $DTO): AccessResponse
     {
-        if (!$this->isCouponApplicableToEntities($coupon, $cart)) {
+        if (!$this->isCouponApplicableToEntities($DTO->coupon, $DTO->entities)) {
             return AccessResponse::deny(
-                sprintf(self::ACCESS_DENY, $cart->items->count() > 1 ? 'محصولات' : 'محصول')
+                sprintf(self::ACCESS_DENY, count($DTO->entities) > 1 ? 'محصولات' : 'محصول')
             );
         }
 
-        return parent::check($user, $coupon, $cart);
+        return parent::check($DTO);
     }
 
-    private function isCouponApplicableToEntities(Coupon $coupon, Cart $cart): bool
+    private function isCouponApplicableToEntities(Coupon $coupon, array $entities): bool
     {
         $couponEntities = $coupon
             ->couponEntities()
@@ -52,22 +52,20 @@ class CheckCouponEntitiesApplicable extends ApplyChecker
             return true;
         }
 
-        foreach ($couponEntities->groupBy('entity_type') as $entityType => $entities) {
-            if (!$this->existsCartItem($cart, $entityType, $entities)) {
+        foreach ($entities as $entity) {
+            if (! in_array(get_class($entity), self::ENTITIES_APPLICABLE)) {
+                return false;
+            }
+            $exist = $couponEntities
+                ->where('entity_type', $entity->getMorphClass())
+                ->where('entity_id', $entity->id)
+                ->first();
+
+            if (! $exist) {
                 return false;
             }
         }
 
         return true;
-    }
-
-    private function existsCartItem(Cart $cart, string $entityType, Collection $entities): bool
-    {
-        return CartItem::query()
-            ->where('cart_id', '=', $cart->id)
-            ->where('entity_type', $entityType)
-            ->whereIn('entity_id', $entities->pluck('entity_id')->toArray())
-            ->exists()
-        ;
     }
 }

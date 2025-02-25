@@ -18,9 +18,7 @@ declare(strict_types = 1);
 namespace App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Contracts;
 
 use App\Core\General\Services\ResponseFactory\AccessResponse;
-use App\Core\User\Entities\User;
-use App\Modules\SalesFlow\Cart\Entities\Cart;
-use App\Modules\SalesFlow\Cart\Entities\Coupon;
+use App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\CheckApplyCouponDTO;
 
 abstract class ApplyChecker
 {
@@ -33,10 +31,10 @@ abstract class ApplyChecker
         return $checker;
     }
 
-    public function check(User $user, Coupon $coupon, Cart $cart): AccessResponse
+    public function check(CheckApplyCouponDTO $DTO): AccessResponse
     {
         if ($this->nextChecker) {
-            return $this->nextChecker->check($user, $coupon, $cart);
+            return $this->nextChecker->check($DTO);
         }
 
         return AccessResponse::allow();

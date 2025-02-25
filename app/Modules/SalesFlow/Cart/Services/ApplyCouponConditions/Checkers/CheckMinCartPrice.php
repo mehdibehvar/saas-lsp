@@ -19,23 +19,31 @@ namespace App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers;
 
 use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\General\Utilities\PriceFormatter;
-use App\Core\User\Entities\User;
-use App\Modules\SalesFlow\Cart\Entities\Cart;
-use App\Modules\SalesFlow\Cart\Entities\Coupon;
+use App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\CheckApplyCouponDTO;
 use App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Contracts\ApplyChecker;
 
 class CheckMinCartPrice extends ApplyChecker
 {
+    // TODO سبد
     private const ACCESS_DENY = 'مبلغ سبد شما باید بیشتر از %s باشد';
 
-    public function check(User $user, Coupon $coupon, Cart $cart): AccessResponse
+    public function check(CheckApplyCouponDTO $DTO): AccessResponse
     {
-        if ($coupon->isCartPriceLessThanMinCartPrice($cart)) {
+        if ($this->isCartPriceLessThanMinCartPrice($DTO->totalPrice, $DTO->coupon->min_cart_price)) {
             return AccessResponse::deny(
-                sprintf(self::ACCESS_DENY, PriceFormatter::normal($coupon->min_cart_price))
+                sprintf(self::ACCESS_DENY, PriceFormatter::normal($DTO->coupon->min_cart_price))
             );
         }
 
-        return parent::check($user, $coupon, $cart);
+        return parent::check($DTO);
+    }
+
+    private function isCartPriceLessThanMinCartPrice(int $totalPrice, ?int $minCartPrice): bool
+    {
+        if (null === $minCartPrice) {
+            return false;
+        }
+
+        return $minCartPrice > $totalPrice;
     }
 }

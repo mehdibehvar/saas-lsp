@@ -127,7 +127,11 @@ $(function () {
 
       if (!formInput) return;
 
-      changeCopyValue(value)
+      if (value.includes('coupon')) {
+        value = value+getScriptCheckCoupon()
+      }
+
+      changeCopyValue(value);
       formInput.val(value).trigger('input');
     } catch (error) {
       console.error('Error updating textarea:', error);
@@ -146,16 +150,71 @@ $(function () {
     }
   }
 
+  function getScriptCheckCoupon() {
+    const { modal, domain } = getModalAndDomain();
+    let url = `${domain}/qpay/coupon`;
+    return `
+<script>
+$(document).ready(function() {
+    var timeout = null;
+    let couponTag = $('form input[name="coupon"]');
+    let couponErrorTag = null;
+
+    couponTag.on('input', function() {
+        clearTimeout(timeout);
+        var couponValue = $(this).val();
+
+        if (couponValue) {
+            let data = Object.fromEntries(new FormData($(this).parent().get(0)).entries());
+            timeout = setTimeout(function() {
+                fetch("${url}", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-Requested-With": "XMLHttpRequest",
+                        },
+                        body: JSON.stringify(data),
+                    }).then(response => response.json())
+                        .then(json => {
+                        if (!couponErrorTag) {
+                            couponErrorTag = $('<div id="coupon-error" style="font-size: 12px; display: inline-block;"></div>');
+                            couponTag.after(couponErrorTag);
+                        }
+                        couponErrorTag.text(json.message);
+                        if (json.data.valid) {
+                            couponErrorTag.css('color', 'green')
+                        } else {
+                            couponErrorTag.css('color', 'red');
+                        }
+                    });
+            }, 1000);
+        } else {
+            if (couponErrorTag) {
+                couponErrorTag.remove();
+                couponErrorTag = null;
+            }
+        }
+    });
+});
+</script>`;
+  }
+
+  function getModalAndDomain() {
+    const modal = safeGetElement(SELECTORS.MODAL);
+    if (!modal) return null;
+
+    const domain = modal.data('domain');
+    if (!domain) {
+      console.error('Domain data attribute is missing');
+      return null;
+    }
+
+    return { modal, domain };
+  }
+
   $(document).on('click', '.btn-export-embed', function () {
     try {
-      const modal = safeGetElement(SELECTORS.MODAL);
-      if (!modal) return;
-
-      const domain = modal.data('domain');
-      if (!domain) {
-        console.error('Domain data attribute is missing');
-        return;
-      }
+      const { modal, domain } = getModalAndDomain();
 
       modal.css('display', 'flex');
 

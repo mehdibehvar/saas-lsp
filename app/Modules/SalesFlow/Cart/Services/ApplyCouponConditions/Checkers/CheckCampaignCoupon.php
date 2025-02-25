@@ -20,27 +20,26 @@ namespace App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers;
 use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\Platform\Entities\Platform;
 use App\Core\Platform\Enums\PlatformType;
-use App\Core\User\Entities\User;
 use App\Modules\Marketing\Campaign\Entities\Campaign;
-use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
+use App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\CheckApplyCouponDTO;
 use App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Contracts\ApplyChecker;
 
 class CheckCampaignCoupon extends ApplyChecker
 {
     private const ACCESS_DENY = 'به دلیل منقضی شدن کمپین مربوطه شما نمی توانید از این کدتخفیف استفاده کنید';
 
-    public function check(User $user, Coupon $coupon, Cart $cart): AccessResponse
+    public function check(CheckApplyCouponDTO $DTO): AccessResponse
     {
-        if (!$this->isCampaignCoupon($coupon)) {
-            return parent::check($user, $coupon, $cart);
+        if (!$this->isCampaignCoupon($DTO->coupon)) {
+            return parent::check($DTO);
         }
 
-        if (!$this->isMarketingModuleActive() || !$this->isCampaignActive($coupon)) {
+        if (!$this->isMarketingModuleActive() || !$this->isCampaignActive($DTO->coupon)) {
             return AccessResponse::deny(self::ACCESS_DENY);
         }
 
-        return parent::check($user, $coupon, $cart);
+        return parent::check($DTO);
     }
 
     private function isCampaignCoupon(Coupon $coupon): bool

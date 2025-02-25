@@ -13,6 +13,7 @@
                     'display_name' => 'نام و نام خانوادگی',
                     'password' => 'رمز عبور',
                     'gender' => 'جنسیت',
+                    'coupon' => 'کد تخفیف',
                 ];
                 $requiredRegisterField = json_decode(setting('required_registration_fields'));
                 $uniqueKeys = [
