@@ -30,6 +30,14 @@ const showErrorsInAlertBox = (error, index, form) => {
 const errorMessageElement = (err) => {
   return `<span class="error-field text-danger-85">${err.message}</span>`;
 };
+const getFieldError=(form, err) =>{
+  const errorFieldSelector = `.error-msg-container [name="${err.field}"]`;
+  const inputFieldSelectors = `input[name="${err.field}"], select[name="${err.field}"], textarea[name="${err.field}"]`;
+
+  return form.find(errorFieldSelector).length > 0
+      ? form.find(errorFieldSelector)
+      : form.find(inputFieldSelectors).first();
+}
 
 export const v3handleError = (form, response) => {
   if (response.errors) {
@@ -40,9 +48,7 @@ export const v3handleError = (form, response) => {
     }
     response.errors.forEach((err, index) => {
       
-      const fieldError = form.find(`.error-msg-container [name="${err.field}"]`).length>0? form.find(`.error-msg-container [name="${err.field}"]`)
-      :form.find(`input[name="${err.field}"], select[name="${err.field}"], textarea[name="${err.field}"]`);
-      console.log(fieldError);
+      const fieldError = getFieldError(form, err);
 
       if (fieldError.length > 0) {
         $(errorMessageElement(err)).insertAfter($(fieldError).parent());

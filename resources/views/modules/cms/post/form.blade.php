@@ -282,8 +282,8 @@
                                 ذخیره
                             </button>
                             <div class="error-msg-container mt-1" >
-                                <input type="hidden" name="type">
-                        </div>
+                                <span name="type"></span>
+                            </div>
                         </div>
                     </div>
                 </section>
@@ -322,8 +322,8 @@
                                 ذخیره
                             </button>
                             <div class="error-msg-container mt-1" >
-                                <input type="hidden" name="main_category">
-                        </div>
+                                <span name="main_category"></span>
+                            </div>
                         </div>
                     </div>
                 </section>
