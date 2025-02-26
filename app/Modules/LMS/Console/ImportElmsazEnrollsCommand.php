@@ -9,6 +9,7 @@ use App\Modules\LMS\Enrollment\Utilities\EnrollmentHashGenerator;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Carbon\Carbon;
+use DateTimeZone;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use PhpOffice\PhpSpreadsheet\IOFactory;
@@ -410,7 +411,7 @@ class ImportElmsazEnrollsCommand extends Command
         }
 
         try {
-            return Carbon::parse($date);
+            return Carbon::parse($date, DateTimeZone::UTC);
         } catch (\Exception $e) {
             return null;
         }

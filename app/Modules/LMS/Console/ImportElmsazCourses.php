@@ -79,6 +79,9 @@ class ImportElmsazCourses extends Command
 
     public function __construct()
     {
+        ini_set('memory_limit', -1);
+        ini_set('max_execution_time', 0);
+
         parent::__construct();
         $this->initializeStats();
     }
@@ -615,14 +618,23 @@ class ImportElmsazCourses extends Command
 
     private function wrapSpecificDiv(string $input): string {
         // الگوی منظم برای شناسایی تگ <div> مورد نظر
-        $pattern = '/<div id="\d+"><script type="text\/JavaScript" src="https:\/\/www\.aparat\.com\/embed\/[^"]+"><\/script><\/div>/';
-    
-        // تابع جایگزینی که تگ را با نسخه رپ‌شده جایگزین می‌کند
-        $replacement = '<div class="raw-html-embed">$0</div>';
-    
-        // استفاده از preg_replace برای جایگزینی
-        $output = preg_replace($pattern, $replacement, $input);
-    
+        $divPattern = '/<div id="\d+"><script type="text\/JavaScript" src="https:\/\/www\.aparat\.com\/embed\/[^"]+"><\/script><\/div>/';
+        
+        // الگوی ساده برای شناسایی تگ <video> با هر نوع پارامتر
+        $videoPattern = '/<video[^>]*>.*?<\/video>/s';
+        
+        // تابع جایگزینی که تگ <div> را با نسخه رپ‌شده جایگزین می‌کند
+        $divReplacement = '<div class="raw-html-embed">$0</div>';
+        
+        // تابع جایگزینی که تگ <video> را با نسخه رپ‌شده جایگزین می‌کند
+        $videoReplacement = '<div class="raw-html-embed video-embed">$0</div>';
+        
+        // استفاده از preg_replace برای جایگزینی تگ <div>
+        $output = preg_replace($divPattern, $divReplacement, $input);
+        
+        // استفاده از preg_replace برای جایگزینی تگ <video>
+        $output = preg_replace($videoPattern, $videoReplacement, $output);
+        
         return $output;
     }
 
