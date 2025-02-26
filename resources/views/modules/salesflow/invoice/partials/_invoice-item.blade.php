@@ -199,7 +199,9 @@
                         @elseif($payment->status->name === 'UNPAID')
                             <span class="title d-none d-xl-block text-center" style="min-width: 110px;">
                                 <span class="title d-none d-md-flex">پرداخت نشده</span>
-                                <span class="subtitle">{{ str_replace('بعد', '', $payment->due_date->diff_for_human) }} تا سررسید</span>
+                                @if($payment->due_date)
+                                    <span class="subtitle">{{ str_replace('بعد', '', $payment->due_date->diff_for_human) }} تا سررسید</span>
+                                @endif
                             </span>
                         @endif
                         <span class="row-icon btn-circle lg si-comment-plus" data-jsc="sub-footer.comment"></span>
