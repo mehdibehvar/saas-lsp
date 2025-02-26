@@ -73,6 +73,11 @@
                                     <label class="ltr">slug</label>
                                 </div>
                             </div>
+                            <div class="col-12 mt-4">
+                                <textarea name="content" class="editor" cols="30" rows="10" data-et="{{ $morphClass }}"
+                                    @if (empty($post)) data-unique_id="{{ $unique_id }}" @endif
+                                    @if (!empty($post)) data-ei="{{ $post->id }}" @endif style="min-height: 650px">{{ $post->content->full ?? '' }}</textarea>
+                            </div>
                             <div class="col-12">
                                 <div class="input-group">
                                     <label>پرسونا</label>
@@ -104,6 +109,11 @@
                                                 {{ $post->author->real_name }}
                                             </option>
                                         @endif
+                                        @if(!isset($post->author))
+                                        <option value="{{ Auth::user()->id }}" selected>
+                                            {{ Auth::user()->real_name }}
+                                        </option>
+                                        @endif
                                     </select>
                                 </div>
                             </div>
@@ -119,11 +129,6 @@
                                     <textarea name="note" placeholder="نکات مهم برای نویسنده مقاله" rows="3"></textarea>
                                 </div>
                             @endif
-                            <div class="col-12 mt-4">
-                                <textarea name="content" class="editor" cols="30" rows="10" data-et="{{ $morphClass }}"
-                                    @if (empty($post)) data-unique_id="{{ $unique_id }}" @endif
-                                    @if (!empty($post)) data-ei="{{ $post->id }}" @endif style="min-height: 650px">{{ $post->content->full ?? '' }}</textarea>
-                            </div>
                         </div>
                     </div>
                 </section>
@@ -238,7 +243,107 @@
                         </label>
                     </div>
                 </section>
-                <section class="collapsed">
+                <section class="collapse @if (isset($post) && !empty($post->thumbnail)) collapsed @endif">
+                    <div class="header">
+                        <span class="title">تصویر شاخص</span>
+                        <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
+                            onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
+                    </div>
+                    <div class="content collapse-content padding-x">
+                        @if (isset($post) && !empty($post->thumbnail))
+                            <v-uploader uploader-text="تصویر شاخص" :simple-uploader="true" :has-preview="true"
+                                thumb-class="full-width" entity-type="{{ $morphClass }}" collection-name="image"
+                                entity-id="{{ $post->id }}">
+                            </v-uploader>
+                        @else
+                            <v-uploader :simple-uploader="true" uploader-text="تصویر شاخص"
+                                unique-id="{{ $unique_id }}" collection-name="image" thumb-class="full-width">
+                            </v-uploader>
+                        @endif
+                    </div>
+                </section>
+                <section class="collapse">
+                    <div class="header">
+                        <span class="title">
+                            دسته‌بندی
+                            @if (isset($post) && count($post->categories))
+                                <span class="badge-primary-light sm me-2 fa-number"
+                                    title="">{{ count($post->categories) }}
+                                    عدد</span>
+                            @endif
+                        </span>
+                        <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
+                            onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
+                    </div>
+                    <div class="content collapse-content pb-0">
+                        <div class="padding-x mb-2 mb-sm-4">
+                            <div class="input-group sm">
+                                <input class="sm" type="text" placeholder="جستجو...">
+                                <button class="sm si-search-r" type="submit"></button>
+                            </div>
+                        </div>
+                        <div>
+                            @relativeInclude('partials._categories-item', [
+                                'type' => 'category',
+                                'module' => 'cms',
+                                'categories' => $post->categories ?? [],
+                                'name' => 'category_ids[]',
+                            ])
+                        </div>
+                        <div class="padding">
+                            <button class="btn-primary sm w-100">
+                                <i class="si-diskette d-none d-sm-inline-flex"></i>
+                                ذخیره
+                            </button>
+                            <div class="error-msg-container mt-1">
+                                <span name="main_category"></span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="collapse @if (isset($post) && count($post->tags)) collapsed @endif">
+                    <div class="header">
+                        <span class="title">
+                            برچسب‌ها
+                            @if (isset($post) && count($post->tags) > 0)
+                                <span class="badge-primary-light sm me-2 fa-number"
+                                    title="">{{ count($post->tags) }}
+                                    عدد</span>
+                            @endif
+                        </span>
+                        <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
+                            onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
+                    </div>
+                    <div class="content collapse-content padding-x pb-0">
+                        <div class="input-group">
+                            <select id='post-tags-select2' data-placeholder="برچسب‌ها" name="tag_ids[]" class="select2-template" multiple
+                                data-template="default-v3" data-data_path="result"
+                                data-searchable-fields="id,name_fa,name_en,slug"
+                                data-ajax_url="{{ safe_route('core.term.api.admin.v3.term.keyValList', [
+                                    'field' => 'name_fa',
+                                    'search' => 'type:tag,module:cms',
+                                    'searchFields' => 'type,module',
+                                    'searchJoin' => 'and'
+                                ]) }}"  
+                                data-class="sm b-0" data-dropdown-class="b-0">
+                                @if (!empty($post->tags))
+                                    @foreach ($post->tags as $tag)
+                                        <option value="{{ $tag->id }}" selected>
+                                            {{ $tag->name_fa }}
+                                        </option>
+                                    @endforeach
+                                @endif
+                            </select>
+                        </div>
+                        <div class="padding-y">
+                            <button class="btn-primary sm w-100" type="submit">
+                                <i class="si-diskette d-none d-sm-inline-flex"></i>
+                                ذخیره
+                            </button>
+                        </div>
+                    </div>
+                </section>
+                <section class="collapse @if (isset($post)) collapsed @endif">
                     <div class="header">
                         <span class="title">
                             نوع مقاله
@@ -283,107 +388,6 @@
                                 <span name="type"></span>
                             </div>
                         </div>
-                    </div>
-                </section>
-
-                <section class="collapse">
-                    <div class="header">
-                        <span class="title">
-                            دسته‌بندی
-                            @if (isset($post) && count($post->categories))
-                                <span class="badge-primary-light sm me-2 fa-number"
-                                    title="">{{ count($post->categories) }}
-                                    عدد</span>
-                            @endif
-                        </span>
-                        <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
-                            onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
-                    </div>
-                    <div class="content collapse-content pb-0">
-                        <div class="padding-x mb-2 mb-sm-4">
-                            <div class="input-group sm">
-                                <input class="sm" type="text" placeholder="جستجو...">
-                                <button class="sm si-search-r" type="submit"></button>
-                            </div>
-                        </div>
-                        <div>
-                            @relativeInclude('partials._categories-item', [
-                                'type' => 'category',
-                                'module' => 'cms',
-                                'categories' => $post->categories ?? [],
-                                'name' => 'category_ids[]',
-                            ])
-                        </div>
-                        <div class="padding">
-                            <button class="btn-primary sm w-100">
-                                <i class="si-diskette d-none d-sm-inline-flex"></i>
-                                ذخیره
-                            </button>
-                            <div class="error-msg-container mt-1">
-                                <span name="main_category"></span>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-                <section class="collapse mt-3 @if (isset($post) && count($post->tags)) collapsed @endif">
-                    <div class="header">
-                        <span class="title">
-                            برچسب‌ها
-                            @if (isset($post) && count($post->tags) > 0)
-                                <span class="badge-primary-light sm me-2 fa-number"
-                                    title="">{{ count($post->tags) }}
-                                    عدد</span>
-                            @endif
-                        </span>
-                        <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
-                            onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
-                    </div>
-                    <div class="content collapse-content padding-x pb-0">
-                        <div class="input-group">
-                            <select id='post-tags-select2' data-placeholder="برچسب‌ها" name="tag_ids[]" class="select2-template" multiple
-                                data-template="default-v3" data-data_path="result"
-                                data-searchable-fields="id,name_fa,name_en,slug"
-                                data-ajax_url="{{ safe_route('core.term.api.admin.v3.term.keyValList', [
-                                    'field' => 'name_fa',
-                                    'search' => 'type:tag,module:cms',
-                                    'searchFields' => 'type,module',
-                                    'searchJoin' => 'and'
-                                ]) }}"  
-                                data-class="sm b-0" data-dropdown-class="b-0">
-                                @if (!empty($post->tags))
-                                    @foreach ($post->tags as $tag)
-                                        <option value="{{ $tag->id }}" selected>
-                                            {{ $tag->name_fa }}
-                                        </option>
-                                    @endforeach
-                                @endif
-                            </select>
-                        </div>
-                        <div class="padding-y">
-                            <button class="btn-primary sm w-100" type="submit">
-                                <i class="si-diskette d-none d-sm-inline-flex"></i>
-                                ذخیره
-                            </button>
-                        </div>
-                    </div>
-                </section>
-                <section class="collapse @if (isset($post) && !empty($post->thumbnail)) collapsed @endif">
-                    <div class="header">
-                        <span class="title">تصویر شاخص</span>
-                        <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
-                            onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
-                    </div>
-                    <div class="content collapse-content padding-x">
-                        @if (isset($post) && !empty($post->thumbnail))
-                            <v-uploader uploader-text="تصویر شاخص" :simple-uploader="true" :has-preview="true"
-                                thumb-class="full-width" entity-type="{{ $morphClass }}" collection-name="image"
-                                entity-id="{{ $post->id }}">
-                            </v-uploader>
-                        @else
-                            <v-uploader :simple-uploader="true" uploader-text="تصویر شاخص"
-                                unique-id="{{ $unique_id }}" collection-name="image" thumb-class="full-width">
-                            </v-uploader>
-                        @endif
                     </div>
                 </section>
                 @if (isset($post) && strlen(strip_tags($post->note)) > 10)
