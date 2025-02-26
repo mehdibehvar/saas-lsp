@@ -35,6 +35,9 @@ class ImportUsersCommand extends Command
 
     public function handle(): int
     {
+        ini_set('memory_limit', -1);
+        ini_set('max_execution_time', 0);
+
         // TODO: this module must not lock to Employee! AND HR
         $this->defaultPosition = Position::query()
             ->where('name_en', '=', 'user') // TODO: hardcode position name!

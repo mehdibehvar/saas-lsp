@@ -19,6 +19,7 @@ namespace App\Core\User\Providers;
 
 use App\Core\Notify\Services\SmsCode\Listeners\SmsCodeReceivedHandler;
 use App\Core\User\Console\ImportUsersCommand;
+use App\Core\User\Console\UpdateUserPasswords;
 use App\Core\User\Contracts\OTPGenerator;
 use App\Core\User\Entities\PersonalAccessToken;
 use App\Core\User\Http\Middlewares\CheckUserAccessToken;
@@ -49,7 +50,8 @@ class UserServiceProvider extends ServiceProvider
         Route::pushMiddlewareToGroup('web', CheckUserAccessToken::class);
 
         $this->commands([
-            ImportUsersCommand::class
+            ImportUsersCommand::class,
+            UpdateUserPasswords::class
         ]);
     }
 }
