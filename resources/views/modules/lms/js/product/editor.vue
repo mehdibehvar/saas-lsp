@@ -544,7 +544,7 @@ export default {
     },
     remove(element) {
       if (!element.parent_id && element.is_published) {
-        this.toast.error('سرفصل منتشر شده قابل حذف نیست.');
+        this.toast.error('جلسه منتشر شده قابل حذف نیست.');
         return;
       }
       this.$confirm.require({

@@ -33,7 +33,7 @@ class ProductItemFactory extends Factory
         return [
             'product_id' => Product::factory(),
             'type' => $this->faker->randomElement(ProductType::cases())->value,
-            'title' => $this->faker->title,
+            'title' => $this->faker->sentence(4),
             'is_demo' => rand(0, 1),
             'is_wrapper' => rand(0, 1),
             'order' => rand(0, 10000),
