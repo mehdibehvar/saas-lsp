@@ -18,6 +18,7 @@ declare(strict_types=1);
 namespace App\Console;
 
 use App\Console\Commands\ClearModelCacheCommand;
+use App\Console\Commands\TrelloTaskLabelAnalytics;
 use App\Core\Comment\Commands\UpdateCommentsStarts;
 use App\Modules\CMS\Console\CreateHookCacheFile;
 use App\Modules\HR\Shared\Console\UpdateEmployeesPermissions;
@@ -75,6 +76,7 @@ class Kernel extends ConsoleKernel
         MigrateChapterEnrollmentsToEnrollmentsTable::class,
         CreateHookCacheFile::class,
         ClearModelCacheCommand::class,
+        TrelloTaskLabelAnalytics::class
     ];
 
     /**
