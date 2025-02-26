@@ -57,7 +57,7 @@
             </div>
         </div>
 
-        <div class="col-md-4 col-sm-6 file d-none">
+        <div class="col-md-4 col-sm-6 file {{ !isset($variable) || !$variable->type->isFile() ? 'd-none' : '' }}">
             <div class="input-group">
                 <label>حداکثر حجم فایل (MB)</label>
                 <input type="number" name="payload[max_file_size]"
@@ -65,7 +65,7 @@
             </div>
         </div>
 
-        <div class="col-sm-6 file d-none">
+        <div class="col-sm-6 file {{ !isset($variable) || !$variable->type->isFile() ? 'd-none' : '' }}">
             <div class="input-group">
                 <label>فرمت های مجاز فایل</label>
                 <select name="payload[file_mime_types][]" class="select2" multiple>

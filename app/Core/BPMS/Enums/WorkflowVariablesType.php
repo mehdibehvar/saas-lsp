@@ -21,6 +21,11 @@ enum WorkflowVariablesType: string
         return $this == self::Select;
     }
 
+    public function isFile()
+    {
+        return $this == self::File;
+    }
+
     public function toPersian()
     {
         return match ($this) {
