@@ -10,7 +10,6 @@ return new class extends Migration {
         $setting = DB::table('core_settings')
             ->where('key', '=','media_collection_mime_types_image')
             ->first();
-        if ($setting) {
             $mimeTypes = json_decode($setting->value);
             $mimeTypes[] = 'image/x-icon';
             $mimeTypes[] = 'image/vnd.microsoft.icon';
@@ -18,7 +17,6 @@ return new class extends Migration {
             DB::table('core_settings')
                 ->where('key', 'media_collection_mime_types_image')
                 ->update(['value' => json_encode($mimeTypes)]);
-        }
     }
 
     public function down(): void
