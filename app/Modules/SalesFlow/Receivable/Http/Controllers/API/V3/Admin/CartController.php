@@ -52,6 +52,13 @@ class CartController extends BaseAdminAPIController
     public function index(Request $request): JsonResponse
     {
         $this->repository->pushCriteria(new RequestCriteria($this->transformer, $request));
+        $mobile = $request->input('mobile');
+        if (is_valid_mobile($mobile)) {
+            $this->repository
+                ->whereHas('user', fn ($query) => $query->where('mobile', '=', $mobile))
+                ->where('final_price', '>', 0)
+            ;
+        }
 
         $collection = $this->repository->paginate($request->get('per_page'));
 
