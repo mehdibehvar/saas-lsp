@@ -81,8 +81,8 @@ class ProductItemSortService
         foreach ($productItemIdsSorted as $position => $array) {
             $ids[]    = $id = $array['id'];
             $parentId = $array['parent_id'];
-            $orderCases  .= sprintf(' WHEN id = %d THEN %d ', $id, $position + 1);
-            $parentCases .= sprintf(' WHEN id = %d THEN %s ', $id, null === $parentId ? 'NULL' : $parentId);
+            $orderCases  .= sprintf('WHEN id = %d THEN %d ', $id, $position + 1);
+            $parentCases .= sprintf('WHEN id = %d THEN %s ', $id, null === $parentId ? 'NULL' : $parentId);
         }
 
         $orderQuery  = sprintf('CASE %s END', $orderCases);
