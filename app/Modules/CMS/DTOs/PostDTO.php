@@ -60,6 +60,8 @@ class PostDTO implements Arrayable
 
     public ?string $uniqueId = null;
 
+    public ?PostStatus $originalStatus = null;
+
     public function __construct(
         public string $title,
         public string $slug,
@@ -73,25 +75,26 @@ class PostDTO implements Arrayable
     public function toArray()
     {
         return array_filter([
-            'slug'          => $this->slug,
-            'wp_slug'       => $this->wpSlug,
-            'content'       => $this->content,
-            'type'          => $this->type->value,
-            'author_id'     => $this->authorId,
-            'creator_id'    => $this->creatorId,
-            'title'         => $this->title,
-            'status'        => $this->status->value,
-            'is_featured'   => $this->isFeatured,
-            'deadline'      => $this->deadline,
-            'category_ids'  => $this->categoryIds,
-            'main_category' => $this->mainCategory,
-            'tag_ids'       => $this->tagIds,
-            'persona_ids'   => $this->personaIds,
-            'vocabulary_en' => $this->vocabularyEn,
-            'vocabulary_fa' => $this->vocabularyFa,
-            'seo'           => $this->seo,
-            'note'          => $this->note,
-            'unique_id'     => $this->uniqueId,
+            'slug'            => $this->slug,
+            'wp_slug'         => $this->wpSlug,
+            'content'         => $this->content,
+            'type'            => $this->type->value,
+            'author_id'       => $this->authorId,
+            'creator_id'      => $this->creatorId,
+            'title'           => $this->title,
+            'status'          => $this->status->value,
+            'is_featured'     => $this->isFeatured,
+            'deadline'        => $this->deadline,
+            'category_ids'    => $this->categoryIds,
+            'main_category'   => $this->mainCategory,
+            'tag_ids'         => $this->tagIds,
+            'persona_ids'     => $this->personaIds,
+            'vocabulary_en'   => $this->vocabularyEn,
+            'vocabulary_fa'   => $this->vocabularyFa,
+            'seo'             => $this->seo,
+            'note'            => $this->note,
+            'unique_id'       => $this->uniqueId,
+            'original_status' => $this->originalStatus->value ?? null,
         ], static function ($value) {
             return null !== $value;
         });
