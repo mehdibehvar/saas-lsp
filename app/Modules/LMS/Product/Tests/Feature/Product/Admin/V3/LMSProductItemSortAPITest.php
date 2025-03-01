@@ -112,11 +112,8 @@ class LMSProductItemSortAPITest extends APITestBase
 
     private function reorderItems(array $items, int $fromIndex, int $toIndex, ?int $newParentId = null): array
     {
-        if (!isset($items[$fromIndex])) {
+        if (!isset($items[$fromIndex]) || !isset($items[$toIndex])) {
             throw new \InvalidArgumentException("آیتم با ایندکس {$fromIndex} وجود ندارد.");
-        }
-        if (!isset($items[$toIndex])) {
-            throw new \InvalidArgumentException("مقصد با ایندکس {$toIndex} وجود ندارد.");
         }
 
         if ($newParentId !== null) {

@@ -47,37 +47,7 @@ class ProductItemSortServiceTest extends TestCase
         ]);
 
         // getSortedProductItemIds
-        $this->productItemRepository
-            ->shouldReceive('newQuery')
-            ->once()
-            ->andReturnSelf();
-
-        $this->productItemRepository
-            ->shouldReceive('where')
-            ->with('product_id', 1)
-            ->once()
-            ->andReturnSelf();
-
-        $this->productItemRepository
-            ->shouldReceive('where')
-            ->with('parent_id', null)
-            ->once()
-            ->andReturnSelf();
-
-        $this->productItemRepository
-            ->shouldReceive('with')
-            ->once()
-            ->andReturnSelf();
-
-        $this->productItemRepository
-            ->shouldReceive('orderBy')
-            ->twice()
-            ->andReturnSelf();
-
-        $this->productItemRepository
-            ->shouldReceive('get')
-            ->once()
-            ->andReturn($chapters);
+        $this->mockSortedProductItemIds($chapters);
 
         // updateProductItemOrder
         $this->productItemRepository
@@ -149,6 +119,23 @@ class ProductItemSortServiceTest extends TestCase
         $product = Product::factory()->make(['id' => 1]);
 
         // getSortedProductItemIds
+        $this->mockSortedProductItemIds(new Collection());
+
+        // Act
+        $this->productItemSortService->sort($product);
+
+        // Assert
+        $this->assertTrue(true);
+    }
+
+    protected function tearDown(): void
+    {
+        Mockery::close();
+        parent::tearDown();
+    }
+
+    private function mockSortedProductItemIds(Collection $returnData): void
+    {
         $this->productItemRepository
             ->shouldReceive('newQuery')
             ->once()
@@ -179,18 +166,6 @@ class ProductItemSortServiceTest extends TestCase
         $this->productItemRepository
             ->shouldReceive('get')
             ->once()
-            ->andReturn(new Collection());
-
-        // Act
-        $this->productItemSortService->sort($product);
-
-        // Assert
-        $this->assertTrue(true);
-    }
-
-    protected function tearDown(): void
-    {
-        Mockery::close();
-        parent::tearDown();
+            ->andReturn($returnData);
     }
 }
