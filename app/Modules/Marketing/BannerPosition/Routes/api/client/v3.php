@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use App\Modules\Marketing\BannerPosition\Http\Controllers\API\V3\Client\BannerPositionController;
 use App\Modules\Marketing\BannerPosition\Http\Controllers\API\V3\Client\BannerPositionSlidesController;
 use Illuminate\Support\Facades\Route;

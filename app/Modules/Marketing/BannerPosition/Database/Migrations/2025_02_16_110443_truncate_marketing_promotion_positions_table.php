@@ -1,9 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 use Illuminate\Database\Migrations\Migration;
 
-return new class extends Migration {
-
+return new class() extends Migration
+{
     public function up(): void
     {
         DB::statement('SET FOREIGN_KEY_CHECKS=0;');
@@ -13,6 +15,5 @@ return new class extends Migration {
 
     public function down(): void
     {
-
     }
 };

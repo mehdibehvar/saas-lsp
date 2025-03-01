@@ -45,7 +45,7 @@
 
                 <div class="list-col lg">
                     @if(!$invoice->is_installment)
-                        <?php    $payment = $payments->where('status.name', 'PAID')->first() ?>
+                        <?php $payment = $payments->where('status.name', 'PAID')->first() ?>
                         <div class="workflow-states without-icon sm fs-12"
                             data-tooltip="{{ $payment ? 'پرداخت در ' . $payment->verified_at->jalali->human : 'پرداخت نشده' }}">
                             <span style="--theme: #5ca6f9;padding-right: 10px;min-width: 60px;">نقدی</span>
@@ -62,7 +62,7 @@
                             @endforeach
                         </span>
                     @else
-                        <?php    $lastPayment = $unpaidSortedPayments->last(); ?>
+                        <?php $lastPayment = $unpaidSortedPayments->last(); ?>
                         <div class="workflow-states without-icon sm fs-12"
                             data-tooltip="{{ $lastPayment ? 'آخرین پرداخت در ' . $lastPayment->due_date->jalali->human : '' }}">
                             <span style="--theme: #ffc107;padding-right: 10px;min-width: 60px;">اقساطی</span>

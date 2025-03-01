@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -74,7 +74,7 @@ class DatabaseSeeder extends Seeder
             CommentTableSeeder::class,
             OrganizationSeeder::class,
             GamificationDatabaseSeeder::class,
-//            FacultySeeder::class,
+            //            FacultySeeder::class,
             ProductSeeder::class,
             // EnrollmentSeeder::class,
             SurveyCandidateSeeder::class,

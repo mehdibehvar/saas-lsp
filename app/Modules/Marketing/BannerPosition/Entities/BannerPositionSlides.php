@@ -18,7 +18,6 @@ declare(strict_types = 1);
 namespace App\Modules\Marketing\BannerPosition\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
-use App\Core\General\Utilities\Lang;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;

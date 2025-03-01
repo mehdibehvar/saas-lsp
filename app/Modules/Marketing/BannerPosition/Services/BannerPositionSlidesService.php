@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -38,7 +38,7 @@ class BannerPositionSlidesService
         BannerPositionSlidesRepository $repository
     ) {
         $this->mediaService = $mediaService;
-        $this->repository   = $repository;
+        $this->repository = $repository;
     }
 
     /**
@@ -58,7 +58,7 @@ class BannerPositionSlidesService
     {
         $validatedData = CreateOrUpdateBannerPositionSlidesValidator::validateOrFail($request->all());
 
-        return Arr::except($validatedData->validated(), ['unique_id','banner_position_slide_id']);
+        return Arr::except($validatedData->validated(), ['unique_id', 'banner_position_slide_id']);
     }
 
     /**

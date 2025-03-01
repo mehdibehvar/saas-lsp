@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Modules\Marketing\Providers;
 
 use App\Modules\Marketing\BannerPosition\View\Composers\BannerPositionSlidesViewComposer;
@@ -39,7 +41,8 @@ class MarketingServiceProvider extends ServiceProvider
 
         foreach ($configs as $name => $path) {
             $this->mergeConfigFrom(
-                module_path($this->moduleName, $path), $name
+                module_path($this->moduleName, $path),
+                $name
             );
         }
     }

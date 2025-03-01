@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Modules\Marketing\BannerPosition\View\Composers;
 
 use App\Services\FilterBuilderService;
@@ -13,12 +15,14 @@ class BannerPositionSlidesViewComposer
     {
         $bannerPosition = $view->getData()['data']['BannerPositionShowData']->result;
 
-        if ($bannerPosition === null) throw new InvalidArgumentException('Banner position not found.');
+        if ($bannerPosition === null) {
+            throw new InvalidArgumentException('Banner position not found.');
+        }
 
         $view->with([
             'bannerStatusUrls' => $this->generateBannerUrls($bannerPosition->id),
             'bannerPosition' => $view->getData()['data']['BannerPositionShowData']->result,
-            'formatStartFaDate' => fn($startAsJalaliDate) => "{$startAsJalaliDate->day} {$startAsJalaliDate->month_name}",
+            'formatStartFaDate' => fn ($startAsJalaliDate) => "{$startAsJalaliDate->day} {$startAsJalaliDate->month_name}",
         ]);
     }
 
@@ -26,7 +30,7 @@ class BannerPositionSlidesViewComposer
     {
         return collect([
             'active' => $this->createFilteredUrl($bannerPositionId, true),
-            'inactive' => $this->createFilteredUrl($bannerPositionId, false)
+            'inactive' => $this->createFilteredUrl($bannerPositionId, false),
         ]);
     }
 
@@ -35,14 +39,18 @@ class BannerPositionSlidesViewComposer
         $filterBuilder = new FilterBuilderService(
             baseUrl: safe_route(
                 name: 'marketing.banner-position.banner.list',
-                parameters: ['id' => $bannerPositionId]
+                parameters: [
+                    'id' => $bannerPositionId,
+                ]
             )
         );
 
         $builder = $filterBuilder
             ->addComparisonFilter('banner_position_id', '=', $bannerPositionId);
 
-        if (isset($isActive))   $builder->addComparisonFilter('is_active', '=', (int)$isActive);
+        if (isset($isActive)) {
+            $builder->addComparisonFilter('is_active', '=', (int) $isActive);
+        }
 
         return $builder->buildUrl();
     }

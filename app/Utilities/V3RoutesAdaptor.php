@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Utilities;
 
 use App\Collections\V3RouteControllerCollection;
@@ -22,9 +24,8 @@ class V3RoutesAdaptor
         V3RouteControllerCollection $controllers,
         string $url,
         string $viewPath,
-    ): \Illuminate\Routing\Route
-    {
-        return Route::{$method}($url, fn() => self::handleRequest($controllers, $viewPath));
+    ): \Illuminate\Routing\Route {
+        return Route::{$method}($url, fn () => self::handleRequest($controllers, $viewPath));
     }
 
     /**
@@ -33,15 +34,16 @@ class V3RoutesAdaptor
     private static function handleRequest(
         V3RouteControllerCollection $controllers,
         string $viewPath
-    ): View|Factory
-    {
+    ): View|Factory {
         $result = [];
 
         foreach ($controllers as $controllerDTO) {
             $result[$controllerDTO->getResponseKey()] = self::processController($controllerDTO);
         }
 
-        return WebResponse::view($viewPath, ['data' => $result]);
+        return WebResponse::view($viewPath, [
+            'data' => $result,
+        ]);
     }
 
     /**
@@ -65,7 +67,7 @@ class V3RoutesAdaptor
     {
         $request = clone request();
         $request->replace([]);
-        if ($v3Params = $controllerDTO->getV3Params()) {
+        if (($v3Params = $controllerDTO->getV3Params()) !== null) {
             $request = self::applyRequestModifierMiddleware($request, $v3Params());
         }
 
@@ -97,6 +99,7 @@ class V3RoutesAdaptor
     private static function resolveControllerParameters($controller, string $method, $controllerDTO): mixed
     {
         $params = ($controllerDTO->getControllerMethodArgs())();
+
         return $controller->{$method}(...$params);
     }
 
@@ -110,7 +113,7 @@ class V3RoutesAdaptor
         return (new RequestModifierMiddleware())
             ->handle(
                 $request,
-                fn($request) => $request,
+                fn ($request) => $request,
                 $encodedParams
             );
     }
@@ -126,7 +129,9 @@ class V3RoutesAdaptor
             $total,
             $perPage,
             $currentPage,
-            ['path' => request()->fullUrl()]
+            [
+                'path' => request()->fullUrl(),
+            ]
         );
     }
 }

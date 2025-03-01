@@ -1,5 +1,6 @@
 <?php
 
+declare(strict_types=1);
 
 use App\Collections\V3RouteControllerCollection;
 use App\DTOs\V3RouteControllerDTO;
@@ -7,7 +8,6 @@ use App\Modules\Marketing\BannerPosition\Http\Controllers\API\V3\Client\BannerPo
 use App\Modules\Marketing\BannerPosition\Http\Controllers\API\V3\Client\BannerPositionSlidesController;
 use App\Utilities\V3RoutesAdaptor;
 use Illuminate\Support\Facades\Route;
-
 
 Route::prefix('marketing/banner-position')
     ->middleware(['auth'])
@@ -42,8 +42,8 @@ Route::prefix('marketing/banner-position')
 
                         if (request()->filled('s')) {
                             $search = request('s');
-                            $filters['search'] .= "title:$search;";
-                            $filters['searchFields'] .= "title:like;";
+                            $filters['search'] .= "title:{$search};";
+                            $filters['searchFields'] .= 'title:like;';
                         }
 
                         return $filters;
@@ -55,7 +55,7 @@ Route::prefix('marketing/banner-position')
                     controllerMethodArgs: function () {
                         return [
                             request()->route('id'),
-                            request()
+                            request(),
                         ];
                     }
                 ),
@@ -65,4 +65,3 @@ Route::prefix('marketing/banner-position')
         )
             ->name('list');
     });
-

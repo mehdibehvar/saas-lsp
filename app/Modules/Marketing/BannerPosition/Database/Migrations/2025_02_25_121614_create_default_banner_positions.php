@@ -1,10 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 use App\Modules\Marketing\BannerPosition\Enums\BannerPositionType;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 
-return new class extends Migration {
+return new class() extends Migration
+{
     private array $positions = [
         [
             'slug' => 'site-topbar',
@@ -47,7 +50,7 @@ return new class extends Migration {
     {
         DB::transaction(function () {
             foreach ($this->positions as $position) {
-                if (!$this->doesPositionRecordExist($position['slug'])) {
+                if (! $this->doesPositionRecordExist($position['slug'])) {
                     DB::table('marketing_banner_positions')->insert([
                         'slug' => $position['slug'],
                         'banner_type' => $position['banner_type']->value,

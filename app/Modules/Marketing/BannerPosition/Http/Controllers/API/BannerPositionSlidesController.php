@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Modules\Marketing\BannerPosition\Http\Controllers\API;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
@@ -16,7 +18,9 @@ class BannerPositionSlidesController
             ->presentable()
             ->orderBy('sort_order')
             ->get();
-        return JsonResponse::success('',
+
+        return JsonResponse::success(
+            '',
             BannerPositionSlidesResource::collection($banners)->resource->toArray()
         );
     }

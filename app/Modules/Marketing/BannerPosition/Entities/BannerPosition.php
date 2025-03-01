@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -18,7 +18,6 @@ declare(strict_types = 1);
 namespace App\Modules\Marketing\BannerPosition\Entities;
 
 use App\Models\BaseModel;
-use App\Modules\Marketing\BannerPosition\Enums\BannerPositionType;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 

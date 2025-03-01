@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\DTOs;
 
 use Closure;
@@ -7,12 +9,11 @@ use Closure;
 class V3RouteControllerDTO
 {
     public function __construct(
-        private readonly string   $controller,
-        private readonly string   $controllerMethod,
+        private readonly string $controller,
+        private readonly string $controllerMethod,
         private readonly ?Closure $controllerMethodArgs = null,
         private readonly ?Closure $v3Params = null,
-    )
-    {
+    ) {
     }
 
     public function getController(): string

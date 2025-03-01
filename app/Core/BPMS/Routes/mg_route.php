@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use App\Collections\V3RouteControllerCollection;
 use App\Core\Notify\Http\Controllers\API\V3\Admin\ReceivedSmsController;
 use App\DTOs\V3RouteControllerDTO;
@@ -21,11 +23,10 @@ Route::prefix('core/bpms/workflow/task/received-sms')
                             'search' => request()->get('search'),
                         ];
                     }
-                )
+                ),
             ]),
             url: 'list',
             viewPath: 'modules.bpms.followup-modal.received-sms._index',
-
         )
             ->name('list');
     });

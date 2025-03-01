@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Modules\Marketing\Providers;
 
 use App\Providers\RouteServiceProvider as ServiceProvider;
@@ -38,8 +40,7 @@ class RouteServiceProvider extends ServiceProvider
         }
 
         Route::middleware('web')
-            ->group(module_path('marketing','BannerPosition/Routes/mg_route.php'));
-        ;
+            ->group(module_path('marketing', 'BannerPosition/Routes/mg_route.php'));
     }
 
     protected function mapApiRoutes()
