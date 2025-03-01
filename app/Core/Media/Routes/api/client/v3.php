@@ -20,11 +20,11 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('media')->name('media.')->group(static function (): void {
     Route::post('/store-fake', [ClientMediaController::class, 'storeFake'])
-        ->name('fake_store')
-        ->middleware('auth:api');
+        ->middleware(['throttle:5'])
+        ->name('fake_store');
     Route::post('/store/{entityType}/{entityId}', [ClientMediaController::class, 'store'])
-        ->name('store')
-        ->middleware('auth:api');
+        ->middleware(['auth:api', 'throttle:5'])
+        ->name('store');
     Route::put('/update/{uuid}', [ClientMediaController::class, 'update'])
         ->name('update')
         ->middleware('auth:api');

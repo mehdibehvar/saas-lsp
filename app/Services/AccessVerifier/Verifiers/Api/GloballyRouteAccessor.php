@@ -59,9 +59,11 @@ class GloballyRouteAccessor extends BaseVerifier
         'lms.enrollment.api.client.v3.enrollment.aps',
         // Media
         'core.media.api.admin.v3.media.allowed_configs',
+        'core.media.api.client.v3.media.fake_store',
+        'core.media.api.client.v3.media.store',
 
         // Coupon
-        'salesflow.cart.api.client.v3.coupon.check'
+        'salesflow.cart.api.client.v3.coupon.check',
     ];
 
     public function verify(Request $request): AccessResponse
