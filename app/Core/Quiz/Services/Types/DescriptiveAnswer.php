@@ -25,7 +25,7 @@ class DescriptiveAnswer implements AnswerContract
         $minWords = $question->payload['min_words'] ?? 0;
 
         if (/*$wordCount > $maxWords ||*/ $wordCount < $minWords) {
-            throw QuizExceptions::invalidWordCount();
+            throw QuizExceptions::invalidWordCount($minWords);
         }
 
         return true;
