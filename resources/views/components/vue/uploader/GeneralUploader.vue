@@ -24,6 +24,7 @@ defineComponent({
     ProgressBar,
   },
 });
+const emit = defineEmits(['uploaded']);
 const props = defineProps({
   entityId: String,
   entityType: String,
@@ -180,6 +181,7 @@ const uploadMedia = async (refreshAfterUpload, formData, uploadUrl) => {
       }
       isLoading.value = false;
       preViewLoading.value = false;
+      emitUploadedFile(formData, res.result)
       handleUpdateAttachmentsList(res.result);
       fileChoosed.value = false;
     } else {
@@ -194,6 +196,21 @@ const uploadMedia = async (refreshAfterUpload, formData, uploadUrl) => {
     throw new Error(error);
   }
 };
+const emitUploadedFile = (formData, media) => {
+  try {
+    formData = Object.fromEntries(formData);
+    emit('uploaded', formData, media)
+
+    window.dispatchEvent(new CustomEvent('uploaded', {
+      detail: {
+        formData: formData,
+        media: media,
+      },
+    }));
+  } catch (error) {
+
+  }
+}
 const handlePreViewLoading = (status) => {
   preViewLoading.value = status;
 };
