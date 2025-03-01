@@ -5,6 +5,7 @@ namespace App\Core\BPMS\Http\Requests;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Entities\WorkflowVariable;
 use App\Core\BPMS\Enums\WorkflowVariablesType;
+use App\Core\Media\Enums\MimeTypeEnum;
 use App\Http\Requests\BaseRequest;
 use Illuminate\Validation\Rule;
 
@@ -32,6 +33,19 @@ class CreateWorkflowVariableRequest extends BaseRequest
                 'nullable',
                 Rule::requiredIf(fn () => $this->get('type') === WorkflowVariablesType::Select->value),
             ],
+            'payload.max_file_size' => [
+                'nullable',
+                Rule::requiredIf(fn () => $this->get('type') === WorkflowVariablesType::File->value),
+            ],
+            'payload.file_mime_types' => [
+                'nullable',
+                'array',
+                Rule::requiredIf(fn () => $this->get('type') === WorkflowVariablesType::File->value),
+            ],
+            'payload.file_mime_types.*' => [
+                'nullable',
+                'in:' . implode(',', array_column(array_values(MimeTypeEnum::getExtension()), 'value')),
+            ],
             'direction' => 'nullable|in:ltr,rtl',
             'display_in_client_form' => 'nullable|in:on',
             'is_key' => 'nullable|in:on',
@@ -39,6 +53,14 @@ class CreateWorkflowVariableRequest extends BaseRequest
         ];
     }
 
+
+    public function attributes(): array
+    {
+        return [
+            'payload.max_file_size' => 'حداکثر حجم فایل',
+            'payload.file_mime_types' => 'فرمت های مجاز فایل',
+        ];
+    }
 
     public function messages(): array
     {
