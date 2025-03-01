@@ -27,16 +27,17 @@ class FileAnswer implements AnswerContract
 
         $extension = $this->media->getExtension();
         $size = $this->media->getSize();
-
+        $minSize = $question->payload['min_file_size'] ?? 0;
+        $maxSize = $question->payload['max_file_size'] ?? 0;
         if (
-            (($question->payload['max_file_size'] ?? 0) * 1000) < $size ||
-            (($question->payload['min_file_size'] ?? 0) * 1000) > $size
+            ($maxSize > 0 && ($maxSize * 1000) < $size) ||
+            ($minSize > 0 && ($minSize * 1000) > $size)
         ) {
-            throw QuizExceptions::invalidFileSize();
+            throw QuizExceptions::invalidFileSize($minSize, $maxSize);
         }
 
         if (! in_array($extension, $question->payload['allowed_file_formats'] ?? [])) {
-            throw QuizExceptions::invalidFileType();
+            throw QuizExceptions::invalidFileType($question->payload['allowed_file_formats']);
         }
 
         return true;

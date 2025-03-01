@@ -23,15 +23,15 @@ class QuizExceptions extends TechnicalException
 {
     private const QUESTION_NOT_FOUND = 'سوال مورد نظر پیدا نشد.';
 
-    private const INVALID_WORD_COUNT = 'استفاده از تعداد کلمات خارج از حد مجاز.';
+    private const INVALID_WORD_COUNT = 'تعداد کلمات وارد شده کمتر از حدمجاز است و باید بیشتر از %s کلمه باشد.';
 
     private const INVALID_REPOSITORY_HOST = 'سرویس دهنده غیر مجاز.';
 
     private const INVALID_FILE_DATA = 'ابتدا فایل را آپلود کنید.';
 
-    private const INVALID_FILE_SIZE = 'اندازه فایل ارسال شده اشتباه است.';
+    private const INVALID_FILE_SIZE = 'اندازه فایل ارسال شده باید بین %s کیلوبایت تا %s کیلوبایت باشد.';
 
-    private const INVALID_FILE_TYPE = 'نوع فایل ارسال شده اشتباه است.';
+    private const INVALID_FILE_TYPE = 'فرمت فایل ارسال شده باید یکی از فرمت‌های %s باشد.';
 
     private const INVALID_CHOICE_OPTION = 'گزینه انتخاب شده بین گزینه‌ها وجود ندارد.';
 
@@ -48,9 +48,9 @@ class QuizExceptions extends TechnicalException
         return new self(self::QUESTION_NOT_FOUND);
     }
 
-    public static function invalidWordCount()
+    public static function invalidWordCount(int $wordCount)
     {
-        return new self(self::INVALID_WORD_COUNT);
+        return new self(sprintf(self::INVALID_WORD_COUNT, $wordCount));
     }
 
     public static function invalidRepositoryHost()
@@ -63,14 +63,14 @@ class QuizExceptions extends TechnicalException
         return new self(self::INVALID_FILE_DATA);
     }
 
-    public static function invalidFileSize()
+    public static function invalidFileSize(int $minSize, int $maxSize)
     {
-        return new self(self::INVALID_FILE_SIZE);
+        return new self(sprintf(self::INVALID_FILE_SIZE, $minSize, $maxSize));
     }
 
-    public static function invalidFileType()
+    public static function invalidFileType(array $fileFormats)
     {
-        return new self(self::INVALID_FILE_TYPE);
+        return new self(sprintf(self::INVALID_FILE_TYPE, implode(' , ', $fileFormats)));
     }
 
     public static function invalidChoiceOption()
