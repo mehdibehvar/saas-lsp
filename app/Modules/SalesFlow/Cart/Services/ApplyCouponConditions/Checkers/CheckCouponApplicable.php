@@ -25,6 +25,7 @@ use App\Modules\LMS\Product\Entities\Product as LmsProduct;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
+use App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\CheckApplyCouponDTO;
 use App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Contracts\ApplyChecker;
 use App\Modules\Shop\Entities\Order;
 use App\Modules\Shop\Entities\Product as ShopProduct;
@@ -36,13 +37,13 @@ class CheckCouponApplicable extends ApplyChecker
 {
     private const ACCESS_DENY = 'شما نمی توانید از این کدتخفیف استفاده کنید';
 
-    public function check(User $user, Coupon $coupon, Cart $cart): AccessResponse
+    public function check(CheckApplyCouponDTO $DTO): AccessResponse
     {
-        if (!$this->isCouponApplicable($coupon, $user)) {
+        if (!$this->isCouponApplicable($DTO->coupon, $DTO->user)) {
             return AccessResponse::deny(self::ACCESS_DENY);
         }
 
-        return parent::check($user, $coupon, $cart);
+        return parent::check($DTO);
     }
 
     private function isCouponApplicable(Coupon $coupon, User $user): bool

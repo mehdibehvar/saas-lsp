@@ -18,21 +18,19 @@ declare(strict_types = 1);
 namespace App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers;
 
 use App\Core\General\Services\ResponseFactory\AccessResponse;
-use App\Core\User\Entities\User;
-use App\Modules\SalesFlow\Cart\Entities\Cart;
-use App\Modules\SalesFlow\Cart\Entities\Coupon;
+use App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\CheckApplyCouponDTO;
 use App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Contracts\ApplyChecker;
 
 class CheckCartBelongsToUser extends ApplyChecker
 {
     private const ACCESS_DENY = 'شما نمی توانید برروی این سبد کدتخفیف اعمال کنید';
 
-    public function check(User $user, Coupon $coupon, Cart $cart): AccessResponse
+    public function check(CheckApplyCouponDTO $DTO): AccessResponse
     {
-        if ($user->id !== $cart->user_id) {
+        if ($DTO->user->id !== $DTO->cartUserId) {
             return AccessResponse::deny(self::ACCESS_DENY);
         }
 
-        return parent::check($user, $coupon, $cart);
+        return parent::check($DTO);
     }
 }
