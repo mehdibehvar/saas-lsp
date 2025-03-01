@@ -140,7 +140,7 @@
                                 <span class="title">سئو</span>
                             </div>
                         </a>
-                        <a  class="item cms-post-ajax-tab" 
+                        <a  class="item cms-post-ajax-tab gray" 
                         data-ajax='{"route":"{{ safe_route('cms.hook.relatedHooks', [
                                 'customFilters' => 'related_hooks',
                                 'terms' => $post
