@@ -4,6 +4,7 @@ namespace App\Core\Platform\Services;
 
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\Utilities\DotEnvEditor;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\Platform\Entities\Setting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -55,7 +56,7 @@ class StoreSettingService
         $param = $params->get($key);
 
         if ($param->type->isFile()) {
-            $value = $this->handleFileType($value, $key);
+            $value = $this->handleFileType($key);
         }
 
         if ($param->type->isJson() || is_array($value)) {
@@ -77,10 +78,14 @@ class StoreSettingService
         }
     }
 
-    private function handleFileType($value, string $key): ?string
+    private function handleFileType(string $key): ?string
     {
-        $file = Attachment::createOrUpdate(json_decode($value, true), $key);
-        return $file?->url ? Storage::url($file->url) : null;
+        $media = Setting::query()->where('key', $key)->first()?->media;
+        if ($media->first()){
+            $transformed_media_data = MediaTransformUtility::transformSingleMedia($media->first());
+            return $transformed_media_data['url'];
+        }
+        return null;
     }
 
     private function handleJsonType($value): bool | string
