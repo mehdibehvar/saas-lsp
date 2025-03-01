@@ -15,7 +15,7 @@ class LMSProductItemIndexAPITest extends APITestBase
         // Arrange
         $product = Product::factory()->create();
         ProductItem::factory()->for($product)->chapter()->count(5)->create(['title' => $title = 'test']);
-        ProductItem::factory()->for($product)->count(5)->create();
+        ProductItem::factory()->for($product)->count(5)->create(['title' => random_int(11111111, 999999999)]);
         ProductItem::factory()->count(5)->chapter()->create(['title' => $title]);
 
         $filter = (new FilterBuilderService())
