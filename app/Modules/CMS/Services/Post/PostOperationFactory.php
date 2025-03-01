@@ -25,7 +25,6 @@ use App\Modules\CMS\Services\Post\Components\MediaComponent;
 use App\Modules\CMS\Services\Post\Components\MetaComponent;
 use App\Modules\CMS\Services\Post\Components\PersistenceComponent;
 use App\Modules\CMS\Services\Post\Components\RelationshipComponent;
-use App\Modules\CMS\Services\Post\Components\StatusComponent;
 use App\Modules\CMS\Services\Post\Contracts\PostOperationInterface;
 use App\Modules\CMS\Services\Post\Strategies\CreatePostStrategy;
 use App\Modules\CMS\Services\Post\Strategies\UpdatePostStrategy;
@@ -86,7 +85,6 @@ class PostOperationFactory
             new RelationshipComponent($this->termRepository),
             new MetaComponent(),
             new MediaComponent($this->mediaService),
-            new StatusComponent(),
             new EventComponent(),
         ];
     }

@@ -55,10 +55,6 @@ class RelationshipComponent implements PostOperationComponentInterface
      */
     public function process(PostDTO $dto, ?Post $post = null): Post
     {
-        if (!$post) {
-            return $post;
-        }
-
         if (null !== $dto->categoryIds || null !== $dto->tagIds) {
             // Comment below: For hint on standard relationship usage.
             // $post->categories()->sync($dto->getCategoryIds());

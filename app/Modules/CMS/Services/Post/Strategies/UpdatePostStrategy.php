@@ -59,14 +59,9 @@ class UpdatePostStrategy implements PostOperationInterface
      */
     public function execute(PostDTO $dto, ?int $id = null): Post
     {
-        // Fetch the post and its original status before starting the transaction
-        $post           = $this->repository->find($id);
-        $originalStatus = $post->status;
+        return DB::transaction(function () use ($dto, $id) {
+            $post = $this->repository->find($id);
 
-        // Store the original status in the DTO for use by components
-        $dto->originalStatus = $originalStatus;
-
-        return DB::transaction(function () use ($dto, $post) {
             foreach ($this->components as $component) {
                 $post = $component->process($dto, $post);
             }
