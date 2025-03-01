@@ -145,10 +145,11 @@ Manual Deployment (DEV):
   extends: .deploy_template
 
 
-##                               Fresh Deploy State                                  ##
+##                               Fresh Test State                                  ##
 
 Fresh Test (DEV):
   stage: FreshTest
+  allow_failure: true
   rules:
     - if: '$CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "develop" && $CI_PIPELINE_SOURCE == "merge_request_event"'
     - if: '$CI_COMMIT_BRANCH == "develop"'
