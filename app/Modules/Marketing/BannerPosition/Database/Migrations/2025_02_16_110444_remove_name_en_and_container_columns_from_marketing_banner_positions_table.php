@@ -16,7 +16,7 @@ return new class extends Migration {
     {
         Schema::table('marketing_banner_positions', function (Blueprint $table) {
             $table->string('name_en')->nullable();
-            $table->enum('container', array_column(['website', 'app'], 'value'))
+            $table->enum('container', ['website', 'app'])
                 ->default('website');
         });
     }

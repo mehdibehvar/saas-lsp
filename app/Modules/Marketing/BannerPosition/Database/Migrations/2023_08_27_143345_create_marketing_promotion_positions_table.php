@@ -16,7 +16,7 @@ return new class extends Migration {
         Schema::create('marketing_promotion_positions', function (Blueprint $table) {
             $table->id();
             $table->string('slug', 256)->unique()->index();
-            $table->enum('container', array_column(['website', 'app'], 'value'))
+            $table->enum('container', ['website', 'app'])
                 ->default('website');
             $table->enum('banner_type', array_column(BannerPositionType::cases(), 'value'))
                 ->default('image');
