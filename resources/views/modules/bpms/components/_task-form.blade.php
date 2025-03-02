@@ -42,7 +42,9 @@
     <div class="col-xxl-4 col-md-6">
         <div class="input-group">
             <label>موبایل</label>
-            <input type="text" class="ltr" name="mobile" value="{{ $user->mobile ?? ($taskInfo->mobile ?? '') }}">
+            <input type="text" class="ltr" name="mobile" value="{{ $user->mobile ?? ($taskInfo->mobile ?? '') }}"
+                   required oninvalid="this.setCustomValidity('لطفا شماره موبایل را وارد کنید')"
+                   oninput="this.setCustomValidity('')">
         </div>
     </div>
     @if(setting('crm_has_email_field', false))
@@ -133,7 +135,7 @@
         <div class="input-group">
             <label>زمان پیگیری</label>
             <input type="text" name="next_followup_date" autocomplete="off" required="required"
-                class="datepicker-middle ltr" value="{{ $taskInfo->next_followup_date ?? '' }}">
+                class="datepicker-end ltr" value="{{ $taskInfo->next_followup_date ?? '' }}">
         </div>
     </div>
 
