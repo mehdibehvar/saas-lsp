@@ -10,7 +10,7 @@ class WorkflowListWebTest extends WebTestBase
 {
     use WorkflowProvider;
 
-    public function test_workflow_list_has_been_displayed(): void
+    public function test_displaying_workflow_list_page(): void
     {
         // Arrange
         $workflows = Workflow::factory()->count(5)->create();
