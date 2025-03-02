@@ -38,6 +38,7 @@ use App\Modules\HLMS\Events\CourseCreated;
 use App\Modules\HLMS\Events\CourseUpdated;
 use App\Modules\LMS\Product\Events\ProductCreated;
 use App\Modules\LMS\Product\Events\ProductUpdated;
+use App\Modules\SalesFlow\Receivable\Events\ProformaCreated;
 use App\Providers\EventServiceProvider;
 
 class CoreEventServiceProvider extends EventServiceProvider
@@ -79,6 +80,9 @@ class CoreEventServiceProvider extends EventServiceProvider
         ],
         HookDownloadCreated::class => [
             SendDownloadHookFile::class,
+        ],
+        ProformaCreated::class => [
+            AutoApprovedProformaComment::class
         ],
     ];
 

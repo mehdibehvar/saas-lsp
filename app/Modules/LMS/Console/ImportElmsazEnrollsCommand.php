@@ -270,28 +270,43 @@ class ImportElmsazEnrollsCommand extends Command
     private function findUser(array $rowData): ?User
     {
         $identifier = $rowData['student_identifier'];
-
+        
         $userQ   = User::query();
-        $newUser = [];
+        $newUser = [
+            'display_name' => $identifier
+        ];
+
+        $pass = uniqid();
         if (is_valid_mobile($identifier)) {
-            $userQ->orWhere('mobile', $identifier)->first();
+            $userQ->orWhere('mobile', $identifier);
             $newUser['mobile'] = $identifier;
+            $pass = $identifier;
         }
 
         if (!empty($rowData['email'])) {
-            $userQ->orWhere('email', $rowData['email'])->first();
-            $newUser['email'] = $identifier;
+            $userQ->orWhere('email', $rowData['email']);
+            $newUser['email'] = $rowData['email'];
+            $pass = $newUser['email'];
         }
 
-        $userQ->orWhere('national_code', $identifier)->first();
-        $userQ->orWhere('username', $identifier)->first();
-        $userQ->orWhere('display_name', $identifier)->first();
+        $userQ->orWhere('national_code', $identifier);
+        $userQ->orWhere('username', $identifier);
+        $userQ->orWhere('display_name', $identifier);
 
         $user = $userQ->first();
-        if (!$user) {
-            $user = User::query()->firstOrCreate($newUser);
+        if (!$user || (is_null($user->mobile) && isset($newUser['mobile'])) || is_null($user->meta)) {
+            $newUser['meta'] = $rowData;
+            $newUser['password'] = $pass;
+            if(!$user) {
+                $user = User::query()->create($newUser);
+            } else {
+                $user = User::query()->updateOrCreate(
+                    ['id' => $user->id]
+                    ,$newUser
+                );
+            }
         }
-
+        
         return $user;
     }
 
