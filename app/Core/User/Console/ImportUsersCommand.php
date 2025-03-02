@@ -30,7 +30,7 @@ class ImportUsersCommand extends Command
         ],
     ];
 
-    private ?ProgressBar $progressBar = null;
+    private ?ProgressBar $progressBar  = null;
     private ?Position $defaultPosition = null;
 
     public function handle(): int
@@ -172,10 +172,13 @@ class ImportUsersCommand extends Command
         $createdAt = Carbon::parse($userData['created_at'] ?? Carbon::now());
 
         $checker = [];
+        $pass = $slug;
         if (isset($userData['mobile'])) {
             $checker['mobile'] = $userData['mobile'];
+            $pass = trim($userData['mobile']);
         } else {
             $checker['email'] = $userData['email'];
+            $pass = trim($userData['email']);
         }
 
         $user = User::query()
@@ -193,6 +196,7 @@ class ImportUsersCommand extends Command
                     'payment_count'  => 0,
                     'payment_sum'    => 0,
                     'payment_avg'    => 0,
+                    'password'       => $pass,
                     'meta'           => [
                         'original_id' => $userData['id'],
                         'imported_at' => now()->toDateTimeString(),
