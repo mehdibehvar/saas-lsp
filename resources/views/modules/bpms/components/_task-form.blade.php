@@ -165,8 +165,7 @@
             <i class="si-trash-r"></i>
             حذف تسک</span>
         @endif
-        <button type="submit" class="btn-primary me-auto"
-            {{ $workflow->fix_call_conflict && !isset($taskInfo) ? 'disabled="disabled"' : '' }}>
+        <button type="submit" class="btn-primary me-auto">
             <span>ذخیره</span><i class="si-arrow-left-r"></i>
         </button>
     </div>
