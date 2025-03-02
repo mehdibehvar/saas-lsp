@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Modules\LMS\Product\Tests\Feature\Product\Admin\V3;
+namespace App\Modules\LMS\Product\Tests\Feature\API\V3\Admin\ProductItem;
 
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Tests\APITestBase;
 
-class LMSProductItemImportChapterAPITest extends APITestBase
+class ImportChapterAPITest extends APITestBase
 {
     public function test_import_chapter_product_item_in_editor_successfully()
     {

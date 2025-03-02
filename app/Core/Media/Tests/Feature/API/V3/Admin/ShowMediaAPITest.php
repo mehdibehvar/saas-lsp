@@ -2,34 +2,22 @@
 
 namespace App\Core\Media\Tests\Feature\API\V3\Admin;
 
-use App\Core\Media\Entities\Contracts\MediaEntityContract;
 use App\Core\Media\Entities\MediaLibrary;
 use App\Core\Media\Tests\Traits\MediaAssertionsTrait;
 use Tests\APITestBase;
-use Tests\APITestInterface;
-use Tests\RefreshDatabase;
 
-class ShowMediaAPITest extends APITestBase implements APITestInterface
+class ShowMediaAPITest extends APITestBase
 {
-//    use RefreshDatabase;
     use MediaAssertionsTrait;
 
-    private readonly MediaEntityContract $media;
-
-    public function ArrangeData(): self
+    public function test_fetch_media_successfully(): self
     {
-        $this->media = MediaLibrary::factory()->create();
-        return $this;
-    }
-
-    public function testHappyCases(): self
-    {
-        self::ArrangeData();
-        $mediaData = $this->prepareMediaData($this->media);
+        $media = MediaLibrary::factory()->create();
+        $mediaData = $this->prepareMediaData($media);
 
         // Act
         $response = $this->actingAsAdmin()
-            ->getJson($this->getRoute($this->media->uuid));
+            ->getJson($this->getRoute($media->uuid));
 
         // Assert
         $response->assertStatus(200);

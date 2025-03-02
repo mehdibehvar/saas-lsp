@@ -1,13 +1,13 @@
 <?php
 
-namespace App\Modules\LMS\Product\Tests\Feature\Product\Admin\V3;
+namespace App\Modules\LMS\Product\Tests\Feature\API\V3\Admin\ProductItem;
 
 use App\Exceptions\HttpStatusCodeEnum;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Tests\APITestBase;
 
-class LMSProductItemDeleteAPITest extends APITestBase
+class DeleteAPITest extends APITestBase
 {
     public function test_delete_product_item_in_editor_successfully()
     {

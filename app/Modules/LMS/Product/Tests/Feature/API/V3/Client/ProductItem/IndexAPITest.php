@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\LMS\Product\Tests\Feature\Product\Client\V3;
+namespace App\Modules\LMS\Product\Tests\Feature\API\V3\Client\ProductItem;
 
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
@@ -9,7 +9,7 @@ use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Services\FilterBuilderService;
 use Tests\APITestBase;
 
-final class LMSProductItemIndexAPITest extends APITestBase
+final class IndexAPITest extends APITestBase
 {
     public function test_dont_access_items_for_non_enrolled_users()
     {

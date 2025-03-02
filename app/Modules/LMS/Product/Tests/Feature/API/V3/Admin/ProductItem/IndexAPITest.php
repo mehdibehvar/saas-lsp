@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\LMS\Product\Tests\Feature\Product\Admin\V3;
+namespace App\Modules\LMS\Product\Tests\Feature\API\V3\Admin\ProductItem;
 
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
@@ -8,7 +8,7 @@ use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Services\FilterBuilderService;
 use Tests\APITestBase;
 
-class LMSProductItemIndexAPITest extends APITestBase
+class IndexAPITest extends APITestBase
 {
     public function test_filter_on_chapters_in_editor_successfully()
     {

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\LMS\Product\Tests\Feature\Product\Admin\V3;
+namespace App\Modules\LMS\Product\Tests\Feature\API\V3\Admin\ProductItem;
 
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Factories\Sequence;
 use Illuminate\Support\Collection;
 use Tests\APITestBase;
 
-class LMSProductItemSortAPITest extends APITestBase
+class SortAPITest extends APITestBase
 {
     public function test_move_item_within_same_chapter_updates_order_in_editor_successfully()
     {
