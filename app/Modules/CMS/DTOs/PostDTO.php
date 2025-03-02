@@ -19,6 +19,7 @@ namespace App\Modules\CMS\DTOs;
 
 use App\Modules\CMS\Enums\PostStatus;
 use App\Modules\CMS\Enums\PostType;
+use Carbon\Carbon;
 use Illuminate\Contracts\Support\Arrayable;
 
 /**
@@ -60,6 +61,8 @@ class PostDTO implements Arrayable
 
     public ?string $uniqueId = null;
 
+    public ?Carbon $publishedAt = null;
+
     public function __construct(
         public string $title,
         public string $slug,
@@ -92,6 +95,7 @@ class PostDTO implements Arrayable
             'seo'           => $this->seo,
             'note'          => $this->note,
             'unique_id'     => $this->uniqueId,
+            'published_at'  => $this->publishedAt,
         ], static function ($value) {
             return null !== $value;
         });

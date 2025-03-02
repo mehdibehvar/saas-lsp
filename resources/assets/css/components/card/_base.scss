@@ -192,7 +192,8 @@
       --bg-hover: var(--card-info-bg-hover);
       z-index: 2;
 
-      &:before {
+
+      &:before:not(.spinner-left) {
         position: absolute;
         content: '';
         bottom: 0;
@@ -203,7 +204,7 @@
       }
 
       &.active:not(.shadow-action) {
-        &:before {
+        &:before:not(.spinner-left) {
           height: 3px;
           background: var(--color-active);
         }

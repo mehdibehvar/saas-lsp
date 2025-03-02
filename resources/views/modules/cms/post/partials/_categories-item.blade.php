@@ -1,8 +1,5 @@
 @props(['type' => 'category', 'module' => 'cms', 'categories' => [], 'name' => 'categories[]'])
 
-@push('scripts')
-
-@endpush
 <div id="categories-list"
     data-type="{{ $type }}"
     data-module="{{ $module }}"

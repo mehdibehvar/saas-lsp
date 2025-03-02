@@ -140,7 +140,8 @@
                                 <span class="title">سئو</span>
                             </div>
                         </a>
-                        <a  class="item cms-post-ajax-tab" 
+                        <a  class="item cms-post-ajax-tab gray
+                        "
                         data-ajax='{"route":"{{ safe_route('cms.hook.relatedHooks', [
                                 'customFilters' => 'related_hooks',
                                 'terms' => $post
@@ -324,7 +325,7 @@
                                     'search' => 'type:tag,module:cms',
                                     'searchFields' => 'type,module',
                                     'searchJoin' => 'and'
-                                ]) }}"  
+                                ]) }}"
                                 data-class="sm b-0" data-dropdown-class="b-0">
                                 @if (!empty($post->tags))
                                     @foreach ($post->tags as $tag)
@@ -405,7 +406,7 @@
             </section>
         </form>
         <v-confirmdialog></v-confirmdialog>
-        
+
     </div>
 @endsection
 @section('footer')

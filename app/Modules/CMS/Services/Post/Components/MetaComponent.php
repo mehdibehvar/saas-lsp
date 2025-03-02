@@ -44,10 +44,6 @@ class MetaComponent implements PostOperationComponentInterface
      */
     public function process(PostDTO $dto, ?Post $post = null): Post
     {
-        if (!$post) {
-            return $post;
-        }
-
         // Get existing meta data or initialize empty array
         $meta = $post->meta ?? [];
 
