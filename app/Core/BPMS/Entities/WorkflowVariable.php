@@ -76,11 +76,12 @@ class WorkflowVariable extends BaseModel
         $maxSize = $this->payload['max_file_size'];
 
         return new MediaCustomRule(
-            $maxSize !== null
+            size: $maxSize !== null
                 // convert to byte
                 ? ((int) $maxSize) * 1024 * 1024
                 : null,
-            $this->payload['file_mime_types'] ?? null,
+            mimeTypes: $this->payload['file_mime_types'] ?? null,
+            requiredAuth: false
         );
     }
 }
