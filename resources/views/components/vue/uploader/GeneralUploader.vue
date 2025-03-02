@@ -15,6 +15,7 @@ import UploadButton from './UploadButton.vue';
 import GalleryUploader from './GalleryUploader.vue';
 import ProgressBar from './ProgressBar.vue';
 import VLoading from '../common/VLoading.vue';
+import UploaderIcon from './UploaderIcon.vue';
 defineComponent({
   componenets: {
     UploadButton,
@@ -51,6 +52,7 @@ const props = defineProps({
   displayCheck: true,
   showDownloadBtn: false,
   downloadBtnText: String,
+  iconPath: String,
 });
 const fileNum = import.meta.env.VITE_Gallery_UPLOAD_MAX_FILE_NUM;
 const vtoast = useToast();
@@ -104,6 +106,7 @@ const handleDrop = (newFile) => {
 const handleFileChange = (event) => {
   const selectedFile = event.target.files[0];
   const fileSize = selectedFile.size / 1024000;
+
   maxFileSize.value = fileSizes.value[props.collectionName] / 1024000;
   if (selectedFile && checkFileSize(maxFileSize.value, fileSize)) {
     setFile(selectedFile);
@@ -168,12 +171,17 @@ const uploadMedia = async (refreshAfterUpload, formData, uploadUrl) => {
   try {
     isLoading.value = true;
     preViewLoading.value = true;
-    const res = await post(uploadUrl, formData, {
-      headers: {
-        'Content-Type': 'multipart/form-data',
+    const res = await post(
+      uploadUrl,
+      formData,
+      {
+        headers: {
+          'Content-Type': 'multipart/form-data',
+        },
+        onUploadProgress,
       },
-      onUploadProgress,
-    },{showMessage:true,successMessage:"آپلود شد"})
+      { showMessage: true, successMessage: 'آپلود شد' },
+    );
     if (res.status === true || res.success === true || res.status === 200) {
       if (refreshAfterUpload) {
         window.location.reload();
@@ -181,7 +189,7 @@ const uploadMedia = async (refreshAfterUpload, formData, uploadUrl) => {
       }
       isLoading.value = false;
       preViewLoading.value = false;
-      emitUploadedFile(formData, res.result)
+      emitUploadedFile(formData, res.result);
       handleUpdateAttachmentsList(res.result);
       fileChoosed.value = false;
     } else {
@@ -199,18 +207,18 @@ const uploadMedia = async (refreshAfterUpload, formData, uploadUrl) => {
 const emitUploadedFile = (formData, media) => {
   try {
     formData = Object.fromEntries(formData);
-    emit('uploaded', formData, media)
+    emit('uploaded', formData, media);
 
-    window.dispatchEvent(new CustomEvent('uploaded', {
-      detail: {
-        formData: formData,
-        media: media,
-      },
-    }));
-  } catch (error) {
-
-  }
-}
+    window.dispatchEvent(
+      new CustomEvent('uploaded', {
+        detail: {
+          formData: formData,
+          media: media,
+        },
+      }),
+    );
+  } catch (error) {}
+};
 const handlePreViewLoading = (status) => {
   preViewLoading.value = status;
 };
@@ -269,9 +277,8 @@ onMounted(() => {
         class="btn position-relative choose-file"
         :class="[simpleUploader ? 'full-input' : '']"
       >
-        <i v-if="fileChoosed" class="icon si-check-circle text-success"></i>
-        <i v-else class="icon si-folder-upload-r"></i>
-        {{ uploaderText ? uploaderText : 'انتخاب فایل' }}
+        <UploaderIcon :fileChoosed="fileChoosed" :iconPath="iconPath" />
+        <span>{{ uploaderText ? uploaderText : 'انتخاب فایل' }}</span>
         <!-- ///attribute upload = false is because we do not want this input be selected by ajax-form logic in jss -->
         <input
           ref="fileInput"
@@ -310,7 +317,8 @@ onMounted(() => {
       >
         <i v-if="fileChoosed" class="icon si-check-circle text-success"></i>
         <i v-else class="icon si-folder-upload-r"></i>
-        {{ uploaderText ? uploaderText : 'انتخاب فایل' }}
+        <UploaderIcon :fileChoosed="fileChoosed" :iconPath="iconPath" />
+        <span>{{ uploaderText ? uploaderText : 'انتخاب فایل' }}</span>
         <!-- ///attribute upload = false is because we do not want this input be selected by ajax-form logic in jss -->
         <input
           ref="fileInput"
@@ -329,7 +337,11 @@ onMounted(() => {
       />
     </div>
     <!-- ///download btn  -->
-    <DownloadBtn v-if="showDownloadBtn" :uploadedFile="uploadedFile" :downloadBtnText="downloadBtnText"/>
+    <DownloadBtn
+      v-if="showDownloadBtn"
+      :uploadedFile="uploadedFile"
+      :downloadBtnText="downloadBtnText"
+    />
     <!-- Drop Zone -->
     <DropZone
       v-if="hasDropZone"
