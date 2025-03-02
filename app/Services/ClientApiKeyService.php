@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Exceptions\ClientApiKeyAuthorizationException;
 use Exception;
 use Firebase\JWT\JWT;
 use Illuminate\Http\Request;
@@ -32,16 +33,16 @@ class ClientApiKeyService
      */
     public function cacheClientKeys(): array
     {
-        $clientPlatforms = ['web', 'pwa', 'flutter', 'ios', 'android', 'tv', 'dev'];
-        $clientKeys = [];
+        return Cache::remember('client_keys', now()->addDays(30), function () {
+            $clientPlatforms = ['web', 'pwa', 'flutter', 'ios', 'android', 'tv', 'dev'];
+            $clientKeys = [];
 
-        foreach ($clientPlatforms as $platform) {
-            $clientKeys[$platform] = config("clients.client_{$platform}_key");
-        }
+            foreach ($clientPlatforms as $platform) {
+                $clientKeys[$platform] = config("clients.client_{$platform}_key");
+            }
 
-        Cache::forever('client_keys', $clientKeys);
-
-        return $clientKeys;
+            return $clientKeys;
+        });
     }
 
     /**
@@ -57,10 +58,14 @@ class ClientApiKeyService
             return $request;
         }
 
-        $decodedJwt = $this->decodeJwtToken($request);
+        try {
+            $decodedJwt = $this->decodeJwtToken($request);
 
-        $this->updateClientIpFromJwt($request, $decodedJwt);
-        $this->updateAuthorizationFromJwt($request, $decodedJwt);
+            $this->updateClientIpFromJwt($request, $decodedJwt);
+            $this->updateAuthorizationFromJwt($request, $decodedJwt);
+        } catch (Exception $exception) {
+            throw ClientApiKeyAuthorizationException::jwtProcessingError($exception->getMessage());
+        }
 
         return $request;
     }
@@ -74,10 +79,17 @@ class ClientApiKeyService
      */
     private function decodeJwtToken(Request $request): object
     {
-        return JWT::decode(
-            $request->header('JWT'),
-            new Key($request->header('Api-Key'), 'HS256')
-        );
+        $jwt = $request->header('JWT');
+        $apiKey = $request->header('Api-Key');
+
+        if (!$jwt) throw ClientApiKeyAuthorizationException::missingJwt();
+        if (!$apiKey) throw ClientApiKeyAuthorizationException::invalidApiKey();
+
+        try {
+            return JWT::decode(jwt: $jwt, keyOrKeyArray: new Key($apiKey, 'HS256'));
+        } catch (Exception $e) {
+            throw ClientApiKeyAuthorizationException::invalidJwt($e->getMessage());
+        }
     }
 
     /**

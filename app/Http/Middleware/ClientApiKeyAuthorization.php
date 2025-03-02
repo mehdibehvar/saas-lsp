@@ -3,15 +3,15 @@
 namespace App\Http\Middleware;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Exceptions\ClientApiKeyAuthorizationException;
 use App\Services\ClientApiKeyService;
 use Closure;
+use Exception;
 use Illuminate\Http\Request;
 
 class ClientApiKeyAuthorization
 {
-
     private const ERROR_EXPIRED_JWT = 'Expired jwt token';
-    private const ERROR_INVALID_API_KEY = 'You need to pass Api-Key to get access to apis';
 
     /**
      * Constructor
@@ -22,11 +22,12 @@ class ClientApiKeyAuthorization
         public ClientApiKeyService $clientApiKeyService
     ){}
 
+
     public function handle(Request $request, Closure $next)
     {
         try {
             $request = $this->clientApiKeyService->setJwtHeaders($request);
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             return JsonResponse::unprocessableEntity(msg: self::ERROR_EXPIRED_JWT);
         }
 
@@ -35,7 +36,7 @@ class ClientApiKeyAuthorization
         }
 
         if (!$this->clientApiKeyService->hasValidApiKey(request: $request)) {
-            return JsonResponse::forbidden(msg: self::ERROR_INVALID_API_KEY);
+            return ClientApiKeyAuthorizationException::invalidApiKey();
         }
 
         return $next($request);
