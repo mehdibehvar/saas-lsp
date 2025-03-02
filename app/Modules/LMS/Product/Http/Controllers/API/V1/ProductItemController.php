@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
@@ -9,15 +24,16 @@ use App\Modules\LMS\Product\Services\ProductItemLockService;
 use App\Modules\LMS\Product\Services\ProductItemSortService;
 use App\Modules\LMS\Product\Services\UserProductService;
 use App\Modules\LMS\Product\Validators\ProductItem\UpdateProductItemValidator;
-use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
+/** @deprecated */
 class ProductItemController extends Controller
 {
     private UserProductService $userProductService;
+
     public function __construct()
     {
         $this->userProductService = new UserProductService();
@@ -25,14 +41,15 @@ class ProductItemController extends Controller
 
     public function update(Request $request, ProductItem $productItem)
     {
+        deprecated_log();
         $updateProductItemValidator = UpdateProductItemValidator::fromRequest($request->all());
         if ($updateProductItemValidator->hasErrors()) {
             return JsonResponse::unprocessableEntity('', $updateProductItemValidator->errors());
         }
 
-        $productItem->title = $updateProductItemValidator->get('title');
+        $productItem->title       = $updateProductItemValidator->get('title');
         $productItem->description = $updateProductItemValidator->get('description');
-        $productItem->is_demo = $updateProductItemValidator->get('is_demo');
+        $productItem->is_demo     = $updateProductItemValidator->get('is_demo');
         $productItem->save();
 
         return JsonResponse::success('جلسه با موفقیت به روز رسانی شد', [
@@ -42,9 +59,10 @@ class ProductItemController extends Controller
 
     public function delete(Request $request, ProductItem $productItem)
     {
+        deprecated_log();
         $confirmationText = $request->get('confirmation_text');
 
-        if ($confirmationText !== 'imsure') {
+        if ('imsure' !== $confirmationText) {
             return JsonResponse::unprocessableEntity('تیک تاییده حذف را بزنید');
         }
 
@@ -53,33 +71,36 @@ class ProductItemController extends Controller
             $productItem->remove();
             resolve(ProductItemSortService::class)->sort($productItem->product);
             DB::commit();
-        } catch (Exception $exception) {
+        } catch (\Exception $exception) {
             DB::rollBack();
+
             throw $exception;
         }
-//        Enrollment::updateMainItemsCount($productItem->product);
+        //        Enrollment::updateMainItemsCount($productItem->product);
 
         return JsonResponse::success('جلسه حذف شد', [
-            'stats' => resolve(ProductEditorController::class)->getAllItems($productItem->product)['stats']
+            'stats' => resolve(ProductEditorController::class)->getAllItems($productItem->product)['stats'],
         ]);
     }
 
     public function toggle(Request $request, ProductItem $productItem)
     {
+        deprecated_log();
         try {
             $productItem->togglePublish();
             resolve(ProductItemSortService::class)->sort($productItem->product);
         } catch (BusinessException $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
-        } catch (Exception $exception) {
+        } catch (\Exception $exception) {
             return JsonResponse::unprocessableEntity('در حال حاضر امکان تغییر وضعیت جلسه وجود ندارد');
         }
 
-        return JsonResponse::success(sprintf("جلسه %s شد", $productItem->is_published ? "منتشر" : "پیش نویس"));
+        return JsonResponse::success(sprintf('جلسه %s شد', $productItem->is_published ? 'منتشر' : 'پیش نویس'));
     }
 
     public function schedule(Request $request, ProductItem $productItem)
     {
+        deprecated_log();
         try {
             if (!$request->has('schedule_date')) {
                 return JsonResponse::unprocessableEntity('تاریخ زمان بندی اجباری است');
@@ -88,16 +109,17 @@ class ProductItemController extends Controller
             $scheduledDate = $request->get('schedule_date');
 
             $productItem->scheduleFor($scheduledDate);
-        } catch (Exception $exception) {
+        } catch (\Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }
 
-        return JsonResponse::success(sprintf("زمان بندی برای %s انجام شد", $productItem->persianScheduleDate()));
+        return JsonResponse::success(sprintf('زمان بندی برای %s انجام شد', $productItem->persianScheduleDate()));
     }
 
     public function isLocked(Request $request, ProductItem $productItem)
     {
-        $chapter = $productItem->parent()->first();
+        deprecated_log();
+        $chapter           = $productItem->parent()->first();
         $chapterEnrollment = $this->userProductService->getEnrollment($chapter, Auth::user());
         if ($chapterEnrollment) {
             return JsonResponse::success('', [

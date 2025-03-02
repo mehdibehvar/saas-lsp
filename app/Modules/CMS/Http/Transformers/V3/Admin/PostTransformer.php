@@ -19,6 +19,7 @@ namespace App\Modules\CMS\Http\Transformers\V3\Admin;
 
 use App\Core\Comment\Http\Transformers\V3\Admin\CommentTransformer;
 use App\Core\Media\Http\Transformers\V3\Admin\MediaTransformer;
+use App\Core\Persona\Http\Transformers\V3\Admin\PersonaTransformer;
 use App\Core\Term\Http\Transformers\V3\Admin\TermTransformer;
 use App\Core\User\Http\Transformers\V3\Admin\UserTransformer;
 use App\Modules\CMS\Entities\Post;
@@ -40,19 +41,9 @@ class PostTransformer extends BaseTransformer
         'creator',
         'media',
         'reactions',
+        'personas',
     ];
 
-    /** You can un-comment fields that want never present:
-     * 'updated_at',
-     * ];*/
-
-    /** You can un-comment fields that want never present:
-     * 'updated_at',
-     * ];*/
-
-    /** You can un-comment fields that want never present:
-     * 'updated_at',
-     * ];*/
     public function includeTerms(Post $post): Collection
     {
         $terms = $post->terms;
@@ -142,6 +133,16 @@ class PostTransformer extends BaseTransformer
         $media = $post->media;
 
         return $this->collection($media, new MediaTransformer($this->request), 'media');
+    }
+
+    /**
+     * Include personas related to the post.
+     */
+    public function includePersonas(Post $post): Collection
+    {
+        $personas = $post->personas;
+
+        return $this->collection($personas, new PersonaTransformer($this->request), 'personas');
     }
 
     //    public function includeReactions(Post $post): Collection

@@ -26,14 +26,16 @@ class BaseServiceProvider extends ServiceProvider
         }
     }
 
-    protected function registerTranslations(string $langPath, string $moduleNameLower): void
+    protected function registerTranslations(array $resources): void
     {
-        if (! is_dir($langPath)) {
-            return;
-        }
+        foreach ($resources as $module => $langPath) {
+            if (! is_dir($langPath)) {
+                return;
+            }
 
-        $this->loadTranslationsFrom($langPath, $moduleNameLower);
-        $this->loadJsonTranslationsFrom($langPath);
+            $this->loadTranslationsFrom($langPath, $module);
+            $this->loadJsonTranslationsFrom($langPath);
+        }
     }
 
     protected function registerConfig(string|array $paths): void

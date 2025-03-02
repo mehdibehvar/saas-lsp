@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Services\AccessVerifier;
 
 use App\Core\General\Services\ResponseFactory\AccessResponse;
+use App\Services\AccessVerifier\Verifiers\AdminAccessVerifier;
 use App\Services\AccessVerifier\Verifiers\Api\GloballyRouteAccessor as ApiGloballyRouteAccessor;
 use App\Services\AccessVerifier\Verifiers\Api\ShieldManagementRoutes;
 use App\Services\AccessVerifier\Verifiers\GuestUserDenieder;
@@ -59,6 +60,7 @@ class AccessManager
         $verifier = new ApiGloballyRouteAccessor();
         $verifier
             ->setNext(new ShieldManagementRoutes('sanctum'))
+            ->setNext(new AdminAccessVerifier())
             ->setNext(new RequestMethodAccessor())
             ->setNext(new GuestUserDenieder('sanctum'))
         ;

@@ -8,7 +8,7 @@ const props = defineProps({
   field: Object,
   uploadTypes: Object,
 });
-const emit = defineEmits(['update:show']);
+const emit = defineEmits(['update:show', 'uploaded']);
 const fieldId = ref(props.field.id);
 
 const handleCloseModal = () => {
@@ -27,6 +27,10 @@ onMounted(() => {
 onUnmounted(() => {
   window.removeEventListener('keydown', handleKeyDown);
 });
+
+const uploaded = (element, media) => {
+  emit('uploaded', element, media)
+}
 </script>
 
 <template>
@@ -50,6 +54,7 @@ onUnmounted(() => {
             entityType="lms_product_items"
             :entityId="fieldId.toString()"
             :upload-stream="true"
+            @uploaded="uploaded"
           />
         </div>
       </div>

@@ -129,33 +129,6 @@ class Coupon extends BaseModel implements HasCoreMedia
         return !$applicableUsers || \in_array($user->id, $applicableUsers, true);
     }
 
-    public function hasUserUsedMoreThanLimitPerUser(User $user): bool
-    {
-        $numberUsed = Cart::query()
-            ->where(function (Builder $query): void {
-                $query->where('coupon_id', '=', $this->id)
-                    ->orWhereHas('items', function (Builder $query): void {
-                        $query->where('coupon_id', '=', $this->id);
-                    })
-                ;
-            })
-            ->where('status', '=', CartStatus::PAID)
-            ->where('user_id', '=', $user->id)
-            ->count()
-        ;
-
-        return $numberUsed >= $this->limit_per_user;
-    }
-
-    public function isCartPriceLessThanMinCartPrice(Cart $cart): bool
-    {
-        if (null === $this->min_cart_price) {
-            return false;
-        }
-
-        return $this->min_cart_price > $cart->total_price;
-    }
-
     public function getAvailableCountPercentAttribute(): int
     {
         return (int) PercentageCalculation::part($this->capacity - $this->available_count)

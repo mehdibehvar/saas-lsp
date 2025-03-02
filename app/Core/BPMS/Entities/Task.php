@@ -26,6 +26,7 @@ use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\SuccessProbability;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
@@ -37,11 +38,13 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Str;
 
 /**
  * @property int    $id
@@ -137,17 +140,35 @@ class Task extends BaseModel implements HasCoreMedia
         'finalized_at',
     ];
 
+    // TODO: refactor getVariableValue method and remove it from task model.
     public function getVariableValue(WorkflowVariable $variable): string
     {
-        if (empty($this->variable_values[$variable->normalizedName()])) {
+        $value = $this->variable_values[$variable->normalizedName()] ?? null;
+        if (null === $value) {
             return 'بدون پاسخ';
         }
 
-        if (isset($variable->payload['choices'][$this->variable_values[$variable->normalizedName()]])) {
-            return $variable->payload['choices'][$this->variable_values[$variable->normalizedName()]];
+        if (isset($variable->payload['choices'][$value])) {
+            return $variable->payload['choices'][$value];
         }
 
-        return $this->variable_values[$variable->normalizedName()];
+        if (Str::isUuid($value)) {
+            try {
+                $mediaService = resolve(MediaService::class);
+                $media = $mediaService->show($value);
+
+                return '<a download="download" href="' . $media->getUrl() . '">دانلود فایل</a>';
+            } catch (ModelNotFoundException $exception) {
+                return 'بدون پاسخ';
+            }
+        }
+
+        return $value;
+    }
+
+    public function getOwnerId(): ?int
+    {
+        return $this->owner_id;
     }
 
     public function getOwnerId(): ?int

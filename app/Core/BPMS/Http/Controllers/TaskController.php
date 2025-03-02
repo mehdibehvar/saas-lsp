@@ -113,7 +113,8 @@ class TaskController
             return $this->response->unprocessableEntity('پیگیری کننده مورد نظر شما یافت نشد!');
         }
         if (!$guardResponse->isValid) {
-            return JsonResponse::unprocessableEntity($guardResponse->message);
+            $customError = $guardResponse->message;
+            return JsonResponse::unprocessableEntity('', compact('customError'));
         }
 
         try {
@@ -129,12 +130,12 @@ class TaskController
             );
         } catch (DuplicateTaskException $exception) {
             $duplicatedTask = $exception->duplicatedTask;
-            $htmlMessage    = WebResponse::viewRender(
+            $customError    = WebResponse::viewRender(
                 'modules.bpms.components._task-error-message',
                 compact('duplicatedTask')
             );
 
-            return JsonResponse::unprocessableEntity($htmlMessage);
+            return JsonResponse::unprocessableEntity('', compact('customError'));
         } catch (\Throwable $exception) {
             Log::error($exception->getMessage(), compact('exception'));
 

@@ -75,7 +75,7 @@ class RequestCriteria implements CriteriaInterface
         foreach ($customFilters as $customFilter) {
             $criteriaFilter = $repository->getCustomFilters()[$customFilter] ?? null;
             if (null !== $criteriaFilter && is_subclass_of($criteriaFilter, CriteriaInterface::class)) {
-                $model = (new $criteriaFilter)->apply($model, $repository);
+                $model = (new $criteriaFilter($this->request))->apply($model, $repository);
             }
         }
 

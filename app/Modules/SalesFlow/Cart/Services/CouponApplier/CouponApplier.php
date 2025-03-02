@@ -47,7 +47,7 @@ class CouponApplier
             throw CouponApplierException::couponDoesNotExist();
         }
 
-        $response = CheckApplyCoupon::check($this->user, $coupon, $this->cart);
+        $response = CheckApplyCoupon::checkByCart($this->user, $coupon, $this->cart->load('items.entity'));
         if ($response->denied()) {
             throw CouponApplierException::customMessage($response->message());
         }

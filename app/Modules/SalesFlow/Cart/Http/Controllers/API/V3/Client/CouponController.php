@@ -3,73 +3,42 @@
 namespace App\Modules\SalesFlow\Cart\Http\Controllers\API\V3\Client;
 
 use App\Http\Controllers\BaseClientAPIController;
-use App\Modules\SalesFlow\Cart\Http\Requests\V3\Client\CouponStoreRequest;
-use App\Modules\SalesFlow\Cart\Http\Requests\V3\Client\CouponUpdateRequest;
+use App\Modules\SalesFlow\Cart\Http\Requests\V3\Client\CouponCheckRequest;
 use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Client\CouponTransformer;
 use App\Modules\SalesFlow\Cart\Repositories\CouponRepository;
+use App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\CheckApplyCoupon;
+use App\Modules\SalesFlow\Cart\Utilities\CouponUtility;
+use App\Services\EntitiesMapService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Auth;
 
 class CouponController extends BaseClientAPIController
 {
-    public function __construct()
+    public function __construct(CouponRepository $repository, CouponTransformer $transformer)
     {
-        parent::__construct(resolve(CouponRepository::class), resolve(CouponTransformer::class));
+        parent::__construct($repository, $transformer);
     }
 
-    /* // in base controller we have index method
-       // If you want to overwrite index method un-comment it:
-    public function index(Request $request): JsonResponse
+    public function check(CouponCheckRequest $request): JsonResponse
     {
-       // You can get response and work on it by un-comment:
-       // $response = parent::index($request);
+        $entity = EntitiesMapService::getEntity($request->entity_type, $request->entity_id);
+
+        $coupon = CheckApplyCoupon::checkCoupon(
+            $request->coupon,
+            $entity->price,
+            [$entity],
+            Auth::user()
+        );
+
+        $discountAmount = CouponUtility::discount($entity->price, $coupon->type, $coupon->value);
+        $message = trans_choice('cart::coupon.valid_message', (bool) $coupon->expires_at, [
+            'label' => $coupon->label,
+            'date' => $coupon->expires_at ? verta($coupon->expires_at)->format('Y-m-d') : null,
+            'amount' => number_format($discountAmount),
+        ]);
+
+        $this->transformer->pushKeyValue('discount_amount', $discountAmount);
+
+        return $this->response->success($this->transformer->transformOne($coupon)->toArray(), $message);
     }
-    */
-
-    /* // in base controller we have keyValList method
-       // If you want to overwrite keyValList method un-comment it:
-    public function keyValList(string $field, Request $request): JsonResponse
-    {
-       // You can get response and work on it by un-comment:
-       // $response = parent::keyValList($field, $request);
-    }
-    */
-
-    /* // in base controller we have show method
-       // If you want to overwrite show method un-comment it:
-    public function show(int $id, Request $request): JsonResponse
-    {
-       // You can get response and work on it by un-comment:
-       // $response = parent::show($id, $request);
-    }
-    */
-
-    public function store(CouponStoreRequest $request): JsonResponse
-    {
-        $model = $this->repository->create($request->validated());
-
-        return $this->response->success($this->transformer->transformOne($model)->toArray());
-    }
-
-    public function update(int $id, CouponUpdateRequest $request): JsonResponse
-    {
-        $model = $this->repository->update($request->validated(), $id);
-
-        return $this->response->success($this->transformer->transformOne($model)->toArray());
-    }
-
-    public function delete(int $id): JsonResponse
-    {
-        $this->repository->delete($id);
-
-        return $this->response->success();
-    }
-
-    /* // in base controller we have signal method
-       // If you want to overwrite signal method un-comment it:
-    public function signal(int $id, string $type): JsonResponse
-    {
-       // You can get response and work on it by un-comment:
-       // $response = parent::signal($id, $type);
-    }
-    */
 }

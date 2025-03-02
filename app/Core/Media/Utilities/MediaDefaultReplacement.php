@@ -31,13 +31,17 @@ class MediaDefaultReplacement
         } catch (\Exception $e) {
             $fileDetails = self::getFileDetails(MediaDefaultsEnum::IMAGE1280x720->value);
         }
+
         return new MediaDefaultResponseDTO(
             url: $fileDetails['url'],
             mimeType: $fileDetails['mime_type'],
+            format: $fileDetails['format'],
+            type: $fileDetails['type'],
             extension: $fileDetails['extension'],
             size: $fileDetails['size'],
             humanReadableSize: $fileDetails['human_readable_size'],
             name: $fileDetails['name'],
+            sizeDetails: $fileDetails['size_details'],
             metaData: $fileDetails['meta_data'],
             mediumThumbnail: $fileDetails['medium_thumbnail'],
             smallThumbnail: $fileDetails['small_thumbnail'],
@@ -56,12 +60,18 @@ class MediaDefaultReplacement
             $baseFilePath = base_path($filePath);
             $imageSize    = getimagesize($baseFilePath);
             $fileSize     = File::size($baseFilePath);
+            $mimeType     = File::mimeType($baseFilePath);
+            list('type' => $type, 'format' => $format) =
+                MediaPropertyUtility::getTypeAndFormat($mimeType);
 
             return [
                 'url'                 => Vite::asset($filePath),
                 'mime_type'           => File::mimeType($baseFilePath),
                 'extension'           => File::extension($baseFilePath),
                 'size'                => $fileSize,
+                'size_details'        => MediaPropertyUtility::getSizeDetails($fileSize),
+                'type'                => $type,
+                'format'              => $format,
                 'human_readable_size' => file_size_human_readable($fileSize),
                 'name'                => File::name($baseFilePath),
                 'meta_data'           => [
@@ -69,7 +79,7 @@ class MediaDefaultReplacement
                     'original_height' => (int) $imageSize[1] ?? 0,
                     'duration'        => 0,
                 ],
-                'dimension'        => resolve(DimensionUtility::class)->calculate((int) $imageSize[0], (int) $imageSize[1]),
+                'dimension'        => resolve(MediaPropertyUtility::class)->calculate((int)$imageSize[0], (int)$imageSize[1]),
                 'small_thumbnail'  => self::getConversion($filePath, 'small'),
                 'medium_thumbnail' => self::getConversion($filePath, 'medium'),
             ];

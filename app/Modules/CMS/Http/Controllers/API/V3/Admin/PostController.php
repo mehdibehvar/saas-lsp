@@ -21,28 +21,47 @@ use App\Http\Controllers\BaseAdminAPIController;
 use App\Modules\CMS\Http\Requests\V3\Admin\PostStoreRequest;
 use App\Modules\CMS\Http\Requests\V3\Admin\PostUpdateRequest;
 use App\Modules\CMS\Http\Transformers\V3\Admin\PostTransformer;
+use App\Modules\CMS\Mappers\PostMapper;
 use App\Modules\CMS\Repositories\PostRepository;
+use App\Modules\CMS\Services\PostService;
 use Illuminate\Http\JsonResponse;
 
+/**
+ * PostController class.
+ */
 class PostController extends BaseAdminAPIController
 {
-    public function __construct(PostRepository $repository, PostTransformer $transformer)
-    {
+    private readonly PostService $postService;
+
+    public function __construct(
+        PostRepository $repository,
+        PostTransformer $transformer,
+        PostService $postService
+    ) {
         parent::__construct($repository, $transformer);
+        $this->postService = $postService;
     }
 
     public function store(PostStoreRequest $request): JsonResponse
     {
-        $model = $this->repository->create($request->validated());
+        $dto   = PostMapper::requestMap($request, $request->user());
+        $model = $this->postService->create($dto);
 
-        return $this->response->success($this->transformer->transformOne($model)->toArray());
+        return $this->response->success(
+            $this->transformer->transformOne($model)->toArray(),
+            trans('cms::success-messages.created')
+        );
     }
 
     public function update(int $id, PostUpdateRequest $request): JsonResponse
     {
-        $model = $this->repository->update($request->validated(), $id);
+        $dto   = PostMapper::requestMap($request, $request->user());
+        $model = $this->postService->update($dto, $id);
 
-        return $this->response->success($this->transformer->transformOne($model)->toArray());
+        return $this->response->success(
+            $this->transformer->transformOne($model)->toArray(),
+            trans('cms::success-messages.updated')
+        );
     }
 
     public function delete(int $id): JsonResponse

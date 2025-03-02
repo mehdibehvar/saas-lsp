@@ -7,9 +7,8 @@ use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Tests\APITestBase;
-use Tests\APITestInterface;
 
-class LMSProductItemShowAPITest extends APITestBase implements APITestInterface
+class LMSProductItemShowAPITest extends APITestBase
 {
     public function test_dont_access_to_view_product_item_for_none_user()
     {
@@ -56,7 +55,7 @@ class LMSProductItemShowAPITest extends APITestBase implements APITestInterface
 
         // Assert
         $this->assertSuccessAPIResponse($response);
-        $this->assertEquals($response->json('result.locked'), false);
+        $this->assertEquals($response->json('result.locked'), true);
         $this->assertEquals($response->json('result.id'), $productItem->id);
     }
 

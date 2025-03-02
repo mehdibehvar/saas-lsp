@@ -686,3 +686,7 @@ workflow:excel_delete → everyTwoHours
 shortlink:create-for-entities → everyTwoMinutes
 support:close-old-topic → daily
 ```
+
+## Vue js
+- generate ziggy.js file by running `php artisan ziggy:generate resources/assets/js/ziggy.js`
+- add ziggy.js file to the resources/assets/js/ziggy.js

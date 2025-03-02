@@ -1,18 +1,33 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 
 use App\Core\Attachment\Entities\Attachment;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Modules\LMS\Product\DTOs\ProductItemAttachmentServiceDTO;
+use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Http\Resources\AttachmentResourceCollection;
 use App\Modules\LMS\Product\Services\ProductItemAttachmentService;
-use Exception;
+use App\Modules\LMS\Product\Validators\ProductItem\CreateOrUpdateAttachmentValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use App\Modules\LMS\Product\Entities\ProductItem;
-use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Modules\LMS\Product\Validators\ProductItem\CreateOrUpdateAttachmentValidator;
 
+/** @deprecated */
 class ProductItemAttachmentController extends Controller
 {
     /**
@@ -20,10 +35,13 @@ class ProductItemAttachmentController extends Controller
      *     path="/api/v1/lms/product-item/{productItem:id}/attachments",
      *     summary="Get all product item's attachments",
      *     tags={"Product item attachment"},
+     *
      *     @OA\Response(
      *         response=200,
      *         description="OK",
+     *
      *         @OA\JsonContent(
+     *
      *             @OA\Examples(example="result", value={"success": true, "message": "", "data": {"id": 1, "title": "test", "stream_service": "kavimo", "stream_id": 1, "url":"https://7learn.com", "size": "12232", "duration": "12", "type": "1", "created_by":1 }}, summary="An result object."),
      *         )
      *     )
@@ -31,6 +49,7 @@ class ProductItemAttachmentController extends Controller
      */
     public function list(Request $request, ProductItem $productItem)
     {
+        deprecated_log();
         $attachments = $productItem->attachments()->get();
 
         return JsonResponse::success('', AttachmentResourceCollection::collection($attachments));
@@ -41,10 +60,14 @@ class ProductItemAttachmentController extends Controller
      *     path="/api/v1/lms/product-item/{productItem:id}/attachments",
      *     summary="Adds a new attachment",
      *     tags={"Product item attachment"},
+     *
      *     @OA\RequestBody(
+     *
      *         @OA\MediaType(
      *             mediaType="application/json",
+     *
      *             @OA\Schema(
+     *
      *                 @OA\Property(
      *                     property="item_id",
      *                     type="int"
@@ -81,6 +104,7 @@ class ProductItemAttachmentController extends Controller
      *             )
      *         )
      *     ),
+     *
      *     @OA\Response(
      *         response=201,
      *         description="OK"
@@ -89,8 +113,9 @@ class ProductItemAttachmentController extends Controller
      */
     public function createOrUpdate(Request $request, ProductItem $productItem)
     {
+        deprecated_log();
         $createAttachmentValidator = CreateOrUpdateAttachmentValidator::fromRequest($request->all());
-        if ($createAttachmentValidator->hasErrors() or $createAttachmentValidator->hasCustomError()) {
+        if ($createAttachmentValidator->hasErrors() || $createAttachmentValidator->hasCustomError()) {
             return JsonResponse::unprocessableEntity('', $createAttachmentValidator->errors());
         }
 
@@ -100,7 +125,7 @@ class ProductItemAttachmentController extends Controller
 
         try {
             $attachment = $productItemAttachmentService->save();
-        } catch (Exception $exception) {
+        } catch (\Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }
 
@@ -114,10 +139,14 @@ class ProductItemAttachmentController extends Controller
      *     path="/api/v1/lms/product-item/{productItem:id}/attachments",
      *     summary="Delete attachment",
      *     tags={"Product item attachment"},
+     *
      *     @OA\RequestBody(
+     *
      *         @OA\MediaType(
      *             mediaType="application/json",
+     *
      *             @OA\Schema(
+     *
      *                 @OA\Property(
      *                     property="attachment_id",
      *                     type="int"
@@ -126,10 +155,13 @@ class ProductItemAttachmentController extends Controller
      *             )
      *         )
      *     ),
+     *
      *     @OA\Response(
      *         response=200,
      *         description="OK",
+     *
      *         @OA\JsonContent(
+     *
      *             @OA\Examples(example="result", value={"success": true, "message": "فایل ضمیمه با موفقیت حذف شد", "data": ""}, summary="An result object."),
      *         )
      *     )
@@ -137,11 +169,13 @@ class ProductItemAttachmentController extends Controller
      */
     public function delete(Request $request, ProductItem $productItem)
     {
+        deprecated_log();
         if (!$request->has('attachment_id')) {
             return JsonResponse::unprocessableEntity('آیدی فایل ضمیمیه اجباری است');
         }
 
         $attachmentId = $request->get('attachment_id');
+
         try {
             $attachment = Attachment::query()->findOrFail($attachmentId);
             if ($attachment->isMainVideo()) {
@@ -149,7 +183,7 @@ class ProductItemAttachmentController extends Controller
             }
             $productItem->attachments()->where('attachment_id', $attachmentId)->delete();
             $productItem->attachments()->detach([$attachmentId]);
-        }catch (Exception $exception) {
+        } catch (\Exception $exception) {
             return JsonResponse::error('خطایی رخ داده است');
         }
 

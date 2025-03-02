@@ -1,70 +1,51 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\LMS\Product\Http\Transformers\V3\Admin;
 
 use App\Core\Media\Http\Transformers\V3\Admin\MediaTransformer;
+use App\Modules\LMS\Enrollment\Http\Transformers\V3\Admin\EnrollmentLogTransformer;
+use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Modules\LMS\QC\Http\Transformers\V3\Admin\NoteTransformer;
+use App\Modules\LMS\QC\Http\Transformers\V3\Admin\ReviewTransformer;
+use App\Modules\Support\Http\Transformers\V3\Admin\TopicTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
-use App\Modules\LMS\Product\Entities\ProductItem;
-use App\Modules\LMS\QC\Http\Transformers\V3\Admin\NoteTransformer;
-use App\Modules\Support\Http\Transformers\V3\Admin\TopicTransformer;
-use App\Modules\LMS\QC\Http\Transformers\V3\Admin\ReviewTransformer;
-use App\Modules\LMS\Enrollment\Http\Transformers\V3\Admin\EnrollmentLogTransformer;
 
 class ProductItemTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
-		'product',
-		'notes',
-		'topics',
-		'reviews',
-		'items',
-		'publishedItems',
-		'parent',
-		'log',
-		'currentUserEnrollmentLog',
-		'rootItem',
-		'children',
-		'publishedChildren',
-        'media'
-	];
+        'product',
+        'notes',
+        'topics',
+        'reviews',
+        'items',
+        'publishedItems',
+        'parent',
+        'log',
+        'currentUserEnrollmentLog',
+        'rootItem',
+        'children',
+        'publishedChildren',
+        'media',
+    ];
 
-    /** You can un-comment fields that want never present:
-     protected array $hiddenFieldsInTransformMany = [
-		'id',
-		'product_id',
-		'type',
-		'title',
-		'is_demo',
-		'is_wrapper',
-		'order',
-		'creator_id',
-	];*/
-
-    /** You can un-comment fields that want never present:
-    protected array $hiddenFieldsInTransformOne = [
-		'id',
-		'product_id',
-		'type',
-		'title',
-		'is_demo',
-		'is_wrapper',
-		'order',
-		'creator_id',
-	];*/
-
-    /** You can un-comment fields that want never present:
-    protected array $blackListFields = [
-		'id',
-		'product_id',
-		'type',
-		'title',
-		'is_demo',
-		'is_wrapper',
-		'order',
-		'creator_id',
-	];*/
+    protected array $hiddenFieldsInTransformMany = [];
 
     public function includeProduct(ProductItem $productItem): Item
     {
@@ -98,21 +79,21 @@ class ProductItemTransformer extends BaseTransformer
     {
         $items = $productItem->items;
 
-        return $this->collection($items, new ProductItemTransformer($this->request), 'items');
+        return $this->collection($items, new self($this->request), 'items');
     }
 
     public function includePublishedItems(ProductItem $productItem): Collection
     {
         $publishedItems = $productItem->publishedItems;
 
-        return $this->collection($publishedItems, new ProductItemTransformer($this->request), 'publishedItems');
+        return $this->collection($publishedItems, new self($this->request), 'publishedItems');
     }
 
     public function includeParent(ProductItem $productItem): Item
     {
         $parent = $productItem->parent;
 
-        return $this->item($parent, new ProductItemTransformer($this->request), 'parent');
+        return $this->item($parent, new self($this->request), 'parent');
     }
 
     public function includeLog(ProductItem $productItem): Item
@@ -133,21 +114,21 @@ class ProductItemTransformer extends BaseTransformer
     {
         $rootItem = $productItem->rootItem;
 
-        return $this->item($rootItem, new ProductItemTransformer($this->request), 'rootItem');
+        return $this->item($rootItem, new self($this->request), 'rootItem');
     }
 
     public function includeChildren(ProductItem $productItem): Collection
     {
         $children = $productItem->children;
 
-        return $this->collection($children, new ProductItemTransformer($this->request), 'children');
+        return $this->collection($children, new self($this->request), 'children');
     }
 
     public function includePublishedChildren(ProductItem $productItem): Collection
     {
         $publishedChildren = $productItem->publishedChildren;
 
-        return $this->collection($publishedChildren, new ProductItemTransformer($this->request), 'publishedChildren');
+        return $this->collection($publishedChildren, new self($this->request), 'publishedChildren');
     }
 
     public function includeMedia(ProductItem $productItem): Collection
@@ -156,5 +137,4 @@ class ProductItemTransformer extends BaseTransformer
 
         return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
-
 }

@@ -5,10 +5,16 @@ $(function () {
     const _this = $(this),
       form = _this.closest('form');
 
-    if (_this.val() == 'select') {
+    if (_this.val() === 'select') {
       form.find('.select-choices').removeClass('d-none');
     } else {
       form.find('.select-choices').addClass('d-none');
+    }
+
+    if (_this.val() === 'file') {
+      form.find('.file').removeClass('d-none');
+    } else {
+      form.find('.file').addClass('d-none');
     }
   });
 

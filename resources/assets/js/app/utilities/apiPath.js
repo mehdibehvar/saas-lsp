@@ -30,5 +30,14 @@ export const salesflowApi = {
   CREATE_INVOICE: route('salesflow.receivable.api.admin.v3.cart.store'),
 };
 export const lmsProductApi = {
-  GET_PRODUCT_INDEX: route('lms.product.api.admin.v3.product.index'),
+  PRODUCT_INDEX: route('lms.product.api.admin.v3.product.index'),
+  PRODUCT_SHOW: (id) => route('lms.product.api.admin.v3.product.show', {id: id}),
+};
+export const lmsProductItemApi = {
+  PRODUCT_ITEM_INDEX: route('lms.product.api.admin.v3.product-item.index'),
+  PRODUCT_ITEM_STORE: route('lms.product.api.admin.v3.product-item.store'),
+  PRODUCT_ITEM_UPDATE: (id) => route('lms.product.api.admin.v3.product-item.update', {id: id}),
+  PRODUCT_ITEM_DELETE: (id) => route('lms.product.api.admin.v3.product-item.delete', {id: id}),
+  PRODUCT_ITEM_SORT: route('lms.product.api.admin.v3.product-item.sort'),
+  PRODUCT_ITEM_IMPORT_CHAPTER: route('lms.product.api.admin.v3.product-item.importChapter'),
 };

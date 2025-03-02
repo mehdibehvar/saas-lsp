@@ -1,85 +1,130 @@
 <?php
 
+declare(strict_types=1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Tests\Unit;
 
-
+use App\Exceptions\StatsException;
 use App\Services\Stats\StatService;
+use App\Tests\Builders\StatServiceBuilder;
 use App\Tests\Traits\StatServiceTestTrait;
-use InvalidArgumentException;
-use Mockery;
 use Tests\TestCase;
-use RuntimeException;
-use TypeError;
 
-class StatServiceTest extends TestCase
+/**
+ * @internal
+ *
+ * @coversNothing
+ */
+final class StatServiceTest extends TestCase
 {
     use StatServiceTestTrait;
-    protected function tearDown(): void
-    {
-        Mockery::close();
-    }
 
-    public function test_get_stats_returns_keys_from_custom_service()
+    public function test_get_stats_returns_valid_data_from_custom_service(): void
     {
         // Arrange
-        $statService = $this->prepareStatService([
-            'TestService' => ['key1' => 'value1', 'key2' => 'value2'],
-        ]);
+        $statService = StatServiceBuilder::aStatService()
+            ->withService('TestService')
+            ->withStats([
+                'key1' => 'value1',
+                'key2' => 'value2',
+            ])
+            ->build();
 
         // Act
-        $result = $statService->getStats(['key1', 'key2']);
+        $results = $statService->getStats(['key1', 'key2']);
 
         // Assert
-        $this->assertEquals([
-            'key1' => 'value1',
-            'key2' => 'value2',
-        ], $result);
+        collect($results)->each(function ($statItem) {
+            $expectedKeys = ['id', 'title', 'value', 'icon'];
+            $actualKeys = collect($statItem)->keys();
+
+            $this->assertEquals(
+                $expectedKeys,
+                $actualKeys->all(),
+                'Stat item does not have the expected structure'
+            );
+        });
     }
 
-    public function test_exception_thrown_if_service_does_not_implement_interface()
+    /**
+     * @throws \ReflectionException
+     */
+    public function test_throws_exception_when_service_does_not_implement_interface(): void
     {
         // Arrange
-        $invalidService = new class {
-            public function getStats()
+        $invalidService = new class()
+        {
+            public function getStats(): array
             {
-                return ['key1' => 'value1'];
+                return [
+                    'key1' => 'value1',
+                ];
             }
         };
-        $this->updateStatsConfig(['InvalidService']);
+
+        $this->resetTestState();
         app()->instance('InvalidService', $invalidService);
+        $this->appendToStatsConfig('InvalidService');
 
         $statService = new StatService();
 
         // Act & Assert
-        $this->expectException(TypeError::class);
+        $this->expectException(StatsException::class);
         $statService->getStats(['key1']);
     }
 
-    public function test_exception_thrown_for_invalid_stat_values()
+    public function test_throws_exception_for_invalid_stat_value_type(): void
     {
         // Arrange
-        $statService = $this->prepareStatService([
-            'InvalidService' => ['key1' => new \stdClass()],
-        ]);
+        $statService = StatServiceBuilder::aStatService()
+            ->withService('InvalidService')
+            ->withStats([
+                'key1' => new \stdClass(),
+            ])
+            ->build();
 
         // Act & Assert
-        $this->expectException(InvalidArgumentException::class);
+        $this->expectException(StatsException::class);
         $statService->getStats(['key1']);
     }
 
-    public function test_exception_thrown_for_duplicate_keys()
+    public function test_throws_exception_for_duplicate_stat_keys(): void
     {
         // Arrange
-        $statService = $this->prepareStatService([
-            'ServiceOne' => ['key1' => 'value1'],
-            'ServiceTwo' => ['key1' => 'value2'],
-        ]);
+        $statService = StatServiceBuilder::aStatService()
+            ->withService('ServiceOne')
+            ->withStats([
+                'key1' => 'value1',
+            ])
+            ->withService('ServiceTwo')
+            ->withStats([
+                'key1' => 'value2',
+            ])
+            ->build();
 
         // Act & Assert
-        $this->expectException(RuntimeException::class);
-        $this->expectExceptionMessage('Duplicate keys found in stats: key1');
+        $this->expectException(StatsException::class);
+        $this->expectExceptionMessage(
+            str_replace(
+                ':key',
+                'key1',
+                StatsException::DUPLICATE_STAT_KEY
+            )
+        );
 
         $statService->getStats(['key1']);
     }
-
 }

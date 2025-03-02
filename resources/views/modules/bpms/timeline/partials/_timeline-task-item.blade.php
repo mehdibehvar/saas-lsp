@@ -51,7 +51,7 @@
                     @foreach($task->workflow->primaryVariable as $variable)
                         <span class="paragraph md fw-70">
                             <span class="text-secondary">{{ $variable->name_fa }}:</span>
-                            <span class="fa-number">{{ $task->getVariableValue($variable) }}</span>
+                            <span class="fa-number">{!! $task->getVariableValue($variable) !!}</span>
                         </span>
                     @endforeach
                 </div>

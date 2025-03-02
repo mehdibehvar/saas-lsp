@@ -101,6 +101,7 @@ class Formatter extends Command
 
         $command = $this->createProcessCommand($fileOrDirectory, $commandTemplate);
         $process = new Process($command);
+        $process->setTimeout(null); // Disable timeout
         $process->run();
 
         if ($process->isSuccessful()) {

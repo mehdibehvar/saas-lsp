@@ -10,9 +10,11 @@ use App\Modules\SalesFlow\Payment\Http\Requests\V3\Admin\PaymentUpdateRequest;
 use App\Modules\SalesFlow\Payment\Http\Transformers\V3\Admin\PaymentTransformer;
 use App\Modules\SalesFlow\Payment\Repositories\PaymentRepository;
 use App\Modules\SalesFlow\Payment\Services\PaymentService;
+use App\Modules\SalesFlow\Receivable\Exceptions\ProformaException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class PaymentController extends BaseAdminAPIController
 {
@@ -23,22 +25,24 @@ class PaymentController extends BaseAdminAPIController
 
     public function update(int $id, PaymentUpdateRequest $request): JsonResponse
     {
-        $creator = Auth::user();
+        $actor = Auth::user();
         DB::beginTransaction();
         try {
             $payment = $this->repository->findOrFail($id);
-
-            $payment = resolve(PaymentService::class)->update($payment, (bool) $request->status);
+            if($request->get('status')) {
+                $payment = resolve(PaymentService::class)
+                    ->updateToPaid($payment, $actor);
+            }
 
             if ($request->comment) {
                 $dto = new CommentDTO(
-                    $creator->email,
-                    $creator->full_name,
+                    $actor->email,
+                    $actor->full_name,
                     $payment,
                     $request->comment,
                     CommentStatus::Approved,
                 );
-                $dto->authorId = $creator->id;
+                $dto->authorId = $actor->id;
                 $dto->ip = $request->ip();
 
                 $commentService = resolve(CommentService::class);
@@ -49,10 +53,15 @@ class PaymentController extends BaseAdminAPIController
                 }
             }
             DB::commit();
-        } catch (\Exception $exception) {
+        } catch (ProformaException $exception) {
             DB::rollBack();
 
-            throw $exception;
+            return $this->response->failed($exception->getMessage());
+        } catch (\Throwable $exception) {
+            DB::rollBack();
+            Log::error($exception->getMessage(), compact('exception'));
+
+            return $this->response->failed('مشکلی رخ داده است، لطفا با تیم پشتیبانی تماس بگیرید.');
         }
 
         return $this->response->success([], 'با موفقیت ذخیره شد.');

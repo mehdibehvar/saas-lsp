@@ -43,6 +43,7 @@ class SalesFlowServiceProvider extends ServiceProvider
 
         $this->loadTranslationsFrom(module_path($this->moduleName, 'Payment/Resources/lang/'), 'payment');
         $this->loadTranslationsFrom(module_path($this->moduleName, 'Receivable/Resources/lang/'), 'receivable');
+        $this->loadTranslationsFrom(module_path($this->moduleName, 'Cart/Resources/lang/'), 'cart');
 
         $this->commands([
             UpdateFinalPriceOfCartItems::class,

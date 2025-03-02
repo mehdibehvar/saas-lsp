@@ -783,8 +783,8 @@ if (! function_exists('file_size_human_readable')) {
     }
 }
 
-if (! function_exists('convertNumberToPersianWord')) {
-        function convertNumberToPersianWord($number, $ordinal = false): string
+if (! function_exists('convert_number_to_persian_word')) {
+        function convert_number_to_persian_word($number, $ordinal = false): string
         {
             // لیست معادل اعداد در فارسی
             $numbers = [
@@ -862,3 +862,33 @@ if (! function_exists('convertNumberToPersianWord')) {
             return $word;
         }
     }
+
+if (! function_exists('deprecated_log')) {
+    function deprecated_log(string $message = '', int $traceIndex = 1): void
+    {
+        $backtrace = debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, $traceIndex + 1);
+        $trace = $backtrace[$traceIndex] ?? null;
+
+        $file = $trace['file'] ?? 'Unknown';
+        $line = $trace['line'] ?? 'Unknown';
+        $class = $trace['class'] ?? 'Unknown';
+        $function = $trace['function'] ?? 'Unknown';
+
+        $route = Route::current()?->uri() ?? 'CLI';
+        $project = config('app.name', 'Laravel');
+
+        $logTitle = "[DEPRECATED] [$project] [$route] [$class] [$function] $message";
+
+        Log::channel('sentry_and_default')
+            ->error($logTitle, [
+                'file' => $file,
+                'line' => $line,
+                'class' => $class,
+                'function' => $function,
+                'route' => $route,
+                'project' => $project,
+                'env' => App::environment(),
+            ]);
+    }
+}
+

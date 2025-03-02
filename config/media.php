@@ -70,4 +70,31 @@ return [
             'enable' => env('MEDIA_CLEANER_SVG_ENABLE', true),
         ],
     ],
+
+    'validators' => [
+        'is-uploaded-file' => [
+            'enable' => env('MEDIA_VALIDATOR_IS_UPLOADED_FILE_ENABLE', false),
+        ],
+        'amw-scanner' => [
+            'enable' => env('MEDIA_VALIDATOR_AMW_SCANNER_ENABLE', false),
+        ],
+        'double-extension' => [
+            'enable' => env('MEDIA_VALIDATOR_DOUBLE_EXTENSION_ENABLE', true),
+        ],
+        'image-size' => [
+            'enable' => env('MEDIA_VALIDATOR_IMAGE_SIZE_ENABLE', false),
+        ],
+        'magic-type' => [
+            'enable' => env('MEDIA_VALIDATOR_MAGIC_TYPE_ENABLE', false),
+        ],
+        'generate-by-imagick' => [
+            'enable' => env('MEDIA_VALIDATOR_GENERATE_BY_IMAGICK_ENABLE', false),
+        ],
+        'convert-to-pbm' => [
+            'enable' => env('MEDIA_VALIDATOR_CONVERT_TO_PBM_ENABLE', false),
+        ],
+        'null-byte-in-file-name' => [
+            'enable' => env('MEDIA_VALIDATOR_NULL_BYTE_IN_FILE_NAME_ENABLE', false),
+        ],
+    ],
 ];

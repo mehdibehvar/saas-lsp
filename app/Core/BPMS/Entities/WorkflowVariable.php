@@ -4,6 +4,9 @@ namespace App\Core\BPMS\Entities;
 
 use App\Core\BPMS\Database\Factories\WorkflowVariableFactory;
 use App\Core\BPMS\Enums\WorkflowVariablesType;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MimeTypeEnum;
+use App\Core\Media\Services\MediaLibrary\MediaCustomRule;
 use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -66,5 +69,19 @@ class WorkflowVariable extends BaseModel
     public function state(): BelongsTo
     {
         return $this->belongsTo(WorkflowState::class, 'state_id');
+    }
+
+    public function getMediaCustomRule(?MediaCollectionEnum $collectionEnum): ?MediaCustomRule
+    {
+        $maxSize = $this->payload['max_file_size'];
+
+        return new MediaCustomRule(
+            size: $maxSize !== null
+                // convert to byte
+                ? ((int) $maxSize) * 1024 * 1024
+                : null,
+            mimeTypes: $this->payload['file_mime_types'] ?? null,
+            requiredAuth: false
+        );
     }
 }

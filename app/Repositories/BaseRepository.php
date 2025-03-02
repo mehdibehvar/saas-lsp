@@ -36,6 +36,8 @@ use Spatie\QueryBuilder\QueryBuilder;
  */
 abstract class BaseRepository extends BaseRepo
 {
+    protected array $customFilters = [];
+
     private array $filters = [];
 
     private array $sorts = [];
@@ -45,8 +47,6 @@ abstract class BaseRepository extends BaseRepo
     private array $includes = [];
 
     private array $whiteListOperators = ['>=', '<=', '<', '>'];
-
-    protected array $customFilters = [];
 
     public function getCustomFilters(): array
     {
@@ -283,17 +283,6 @@ abstract class BaseRepository extends BaseRepo
         return $this->parserResult($model);
     }
 
-    public function checkExistUniqueField(string $database, string $table, string $column): bool
-    {
-        return DB::table('information_schema.STATISTICS')
-            ->where('TABLE_SCHEMA', $database)
-            ->where('TABLE_NAME', $table)
-            ->where('COLUMN_NAME', $column)
-            ->where('NON_UNIQUE', 0)
-            ->exists()
-        ;
-    }
-
     /**
      * Apply criteria in current Query.
      *
@@ -369,5 +358,16 @@ abstract class BaseRepository extends BaseRepo
         }
 
         return $query;
+    }
+
+    private function checkExistUniqueField(string $database, string $table, string $column): bool
+    {
+        return DB::table('information_schema.STATISTICS')
+            ->where('TABLE_SCHEMA', $database)
+            ->where('TABLE_NAME', $table)
+            ->where('COLUMN_NAME', $column)
+            ->where('NON_UNIQUE', 0)
+            ->exists()
+        ;
     }
 }

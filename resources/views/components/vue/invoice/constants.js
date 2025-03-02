@@ -1,4 +1,5 @@
 import { lmsProductApi } from "@assets/js/app/utilities/apiPath";
+import {filterBuilderService} from "../../../../assets/js/app/filterBuilderService";
 
 // API Config
 export const API_CONFIG = {
@@ -56,16 +57,6 @@ export const DATE_FORMAT = {
   DISPLAY_FORMAT: 'jYYYY/jMM/jDD',
 };
 
-// Search Query Parameters
-export const SEARCH_PARAMS = {
-  PROFORMA_TYPES: 'type:2,3',
-  SEARCH_FIELDS: 'type:in',
-  SEARCH_JOIN: 'and',
-  WITH_COUNT: 'payments',
-  ORDER_BY: 'created_at',
-  SORT_DIRECTION: 'desc',
-};
-
 // Initial States
 export const INITIAL_STATES = {
   INVOICE_DATA: {
@@ -80,7 +71,7 @@ export const INITIAL_STATES = {
   },
 };
 
-export const getProductsApiUrl =
-  lmsProductApi.GET_PRODUCT_INDEX +
-  `?per_page=${API_CONFIG.PER_PAGE}&orderBy=${API_CONFIG.ORDER_BY}
-&sortedBy=${API_CONFIG.SORT_DIRECTION}`;
+export const getProductsApiUrl = new filterBuilderService(lmsProductApi.PRODUCT_INDEX)
+    .addSort(API_CONFIG.ORDER_BY, API_CONFIG.SORT_DIRECTION)
+    .setPerPage(API_CONFIG.PER_PAGE)
+    .buildURL();

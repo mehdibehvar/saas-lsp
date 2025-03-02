@@ -93,7 +93,9 @@ class TermController extends BaseAdminAPIController
 
         return $this->response->success(
             $this->transformer->transformOne($model)->toArray(),
-            \sprintf('ترم %s با موفقیت ایجاد شد', $model->name_fa)
+            trans('term::success-messages.created', [
+                'name' => $model->name_fa,
+            ])
         );
     }
 
@@ -115,7 +117,9 @@ class TermController extends BaseAdminAPIController
 
         return $this->response->success(
             $this->transformer->transformOne($model)->toArray(),
-            \sprintf('ترم %s با موفقیت بروزرسانی شد', $model->name_fa)
+            trans('term::success-messages.updated', [
+                'name' => $model->name_fa,
+            ])
         );
     }
 
@@ -138,7 +142,9 @@ class TermController extends BaseAdminAPIController
 
         return $this->response->success(
             [],
-            \sprintf('ترم %s با موفقیت حذف شد', $name)
+            trans('term::success-messages.deleted', [
+                'name' => $name,
+            ])
         );
     }
 }

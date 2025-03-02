@@ -125,7 +125,10 @@ class CartService
 
                 $query->where(function ($query) use ($itemsConditions) {
                     foreach ($itemsConditions as $condition) {
-                        $query->orWhere($condition);
+                        $query->orWhere(function ($query) use ($condition) {
+                            $query->where('entity_type', $condition['entity_type'])
+                                ->where('entity_id', $condition['entity_id']);
+                        });
                     }
                 });
 

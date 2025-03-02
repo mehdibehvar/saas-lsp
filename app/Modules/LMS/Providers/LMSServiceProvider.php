@@ -57,10 +57,9 @@ class LMSServiceProvider extends ServiceProvider
             'qc'         => module_path($this->moduleName, 'QC/Config/config.php'),
         ]);
 
-        $this->registerTranslations(
-            module_path($this->moduleName, 'Resources/lang'),
-            $this->moduleNameLower
-        );
+        $this->registerTranslations([
+            'product' => module_path($this->moduleName, 'Product/Resources/lang')
+        ]);
 
         $this->registerFactory();
 

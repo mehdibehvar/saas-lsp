@@ -37,7 +37,7 @@
                     <span class="title">{{ $invoice->user->full_name }}<small
                             class="subtitle me-1">{{ $invoice->user->mobile }}</small></span>
                     <small class="subtitle fs-11"
-                        data-tooltip="ایجاد شده در تاریخ {{ $invoice->created_at->jalali->human }} ساعت {{ $invoice->created_at->jalali->hour }}">
+                           data-tooltip="ایجاد شده در تاریخ {{ $invoice->created_at->jalali->human }} ساعت {{ $invoice->created_at->jalali->hour }}">
                         <span class="badge sm pe-0 ">{{$invoice->id}}</span>
                         {{ $invoice->creator->full_name ?? '' }} در {{ $invoice->created_at->jalali->diff_for_human }}
                     </small>
@@ -45,9 +45,9 @@
 
                 <div class="list-col lg">
                     @if(!$invoice->is_installment)
-                        <?php    $payment = $payments->where('status.name', 'PAID')->first() ?>
+                            <?php $payment = $payments->where('status.name', 'PAID')->first() ?>
                         <div class="workflow-states without-icon sm fs-12"
-                            data-tooltip="{{ $payment ? 'پرداخت در ' . $payment->verified_at->jalali->human : 'پرداخت نشده' }}">
+                             data-tooltip="{{ $payment ? 'پرداخت در ' . $payment->verified_at->jalali->human : 'پرداخت نشده' }}">
                             <span style="--theme: #5ca6f9;padding-right: 10px;min-width: 60px;">نقدی</span>
                             <span
                                 style="--theme: #c1deff; padding-right:5px;min-width: 130px;">{{ $invoice->final_price->readable }}
@@ -58,13 +58,13 @@
                             <i style="margin-right: -4px;" class="si-shopping-cart fs-15"></i> |
                             @foreach (array_column($invoice->items, 'entity_title') as $product_title)
                                 <span class="badge sm px-1"
-                                    data-tooltip="{{$product_title}}">{{strtok($product_title, "(")}}</span>
+                                      data-tooltip="{{$product_title}}">{{strtok($product_title, "(")}}</span>
                             @endforeach
                         </span>
                     @else
-                        <?php    $lastPayment = $unpaidSortedPayments->last(); ?>
+                            <?php $lastPayment = $unpaidSortedPayments->last(); ?>
                         <div class="workflow-states without-icon sm fs-12"
-                            data-tooltip="{{ $lastPayment ? 'آخرین پرداخت در ' . $lastPayment->due_date->jalali->human : '' }}">
+                             data-tooltip="{{ $lastPayment ? 'آخرین پرداخت در ' . $lastPayment->due_date->jalali->human : '' }}">
                             <span style="--theme: #ffc107;padding-right: 10px;min-width: 60px;">اقساطی</span>
                             <span
                                 style="--theme: #f6e6b5; padding-right:5px;min-width: 130px;">{{ $invoice->final_price->readable }}
@@ -75,7 +75,7 @@
                             <i style="margin-right: -4px;" class="si-shopping-cart fs-15"></i> |
                             @foreach (array_column($invoice->items, 'entity_title') as $product_title)
                                 <span class="badge sm px-1"
-                                    data-tooltip="{{$product_title}}">{{strtok($product_title, "(")}}</span>
+                                      data-tooltip="{{$product_title}}">{{strtok($product_title, "(")}}</span>
                             @endforeach
                         </span>
                     @endif
@@ -89,7 +89,7 @@
                 @elseif($invoice->type->name === 'PROFORMA' && $paymentPaidCount === 0)
                     <span class="fs-14 d-block fw-700" style="color:#607D8B">پیش فاکتور</span>
                     <span class="fs-12 text-secondary-50"
-                        data-tooltip="تاریخ انقضا: {{ $invoice->expires_at->jalali->human }} ساعت {{ $invoice->expires_at->jalali->hour }}">
+                          data-tooltip="تاریخ انقضا: {{ $invoice->expires_at->jalali->human }} ساعت {{ $invoice->expires_at->jalali->hour }}">
                         معتبر تا {{ $invoice->expires_at->jalali->diff_for_human }}
                     </span>
                 @elseif((int) $paymentPercent === 100 && $invoice->type->name === 'INVOICE' && $invoice->status->name === 'PAID')
@@ -101,8 +101,8 @@
                     @endphp
                     <span class="fs-14 d-block fw-700" style="color:#ffc107">پرداخت قسطی</span>
                     <span class="fs-12 text-secondary-50"
-                        data-tooltip="سررسید پرداخت بعدی: {{ $pendingPayment->due_date->jalali->human }} ساعت {{ $pendingPayment->due_date->jalali->hour }}">
-                        قسط {{ convertNumberToPersianWord($paymentPaidCount+1, true) }}:
+                          data-tooltip="سررسید پرداخت بعدی: {{ $pendingPayment->due_date->jalali->human }} ساعت {{ $pendingPayment->due_date->jalali->hour }}">
+                        قسط {{ convert_number_to_persian_word($paymentPaidCount+1, true) }}:
                         {{ $pendingPayment->due_date->jalali->diff_for_human }}
                     </span>
                 @endif
@@ -118,7 +118,7 @@
             @endphp
             @if((int) $paymentPercent !== 100 && $invoice->type->name === 'INVOICE' && $invoice->status->name === 'PAID')
                 <i class="si-list-unordered-3-r row-icon btn-circle lg d-none d-md-flex"
-                    style="color: rgb(255, 193, 7) !important;"></i>
+                   style="color: rgb(255, 193, 7) !important;"></i>
             @else
                 <i class="{{$status_meta[$invoice->status->value]['class']}} row-icon btn-circle lg d-none d-md-flex"
                    data-tooltip="{{$status_meta[$invoice->status->value]['tooltip']}}"
@@ -126,15 +126,17 @@
             @endif
 
             <a href="" target="_blank" data-jsc="footer.payments"
-                class="row-icon btn-circle lg si-invoice d-none d-md-flex" data-tooltip="پرداخت ها">
+               class="row-icon btn-circle lg si-invoice d-none d-md-flex" data-tooltip="پرداخت ها">
                 <span class="badge xs">{{ $paymentCount }}</span>
             </a>
             <a href="" target="_blank" data-jsc="footer.history"
-                class="row-icon btn-circle lg si-history-r d-none d-md-flex" data-tooltip="تاریخچه اقدامات">
+               class="row-icon btn-circle lg si-history-r d-none d-md-flex" data-tooltip="تاریخچه اقدامات">
                 @if($comments->count())
                     <span class="badge xs">{{ $comments->count() }}</span>
                 @endif
             </a>
+            <a class="row-icon btn-circle lg d-none d-md-flex si-external-link-r" data-tooltip="صفحه پرداخت فاکتور"
+               target="_blank" href="{{ client_url("inv/{$invoice->hash_id}") }}"></a>
         </div>
         <div class="footer payments gap-1 pt-4">
             @php
@@ -167,7 +169,7 @@
                                 <span
                                     class="numbox {{ str_replace('text-', '', $payment->status->to_class) }}">{{ $index + 1 }}</span>
                                 <div class="list-col"><span class="title">قسط
-                                        {{ convertNumberToPersianWord($index + 1, true) }}</span>
+                                        {{ convert_number_to_persian_word($index + 1, true) }}</span>
                                 </div>
                                 <div class="list-col">
                                     <span class="title">{{ $payment->amount->readable }} تومان</span>
@@ -197,20 +199,22 @@
                         @elseif($payment->status->name === 'UNPAID')
                             <span class="title d-none d-xl-block text-center" style="min-width: 110px;">
                                 <span class="title d-none d-md-flex">پرداخت نشده</span>
-                                <span class="subtitle">{{ str_replace('بعد', '', $payment->due_date->diff_for_human) }} تا سررسید</span>
+                                @if($payment->due_date)
+                                    <span class="subtitle">{{ str_replace('بعد', '', $payment->due_date->diff_for_human) }} تا سررسید</span>
+                                @endif
                             </span>
                         @endif
                         <span class="row-icon btn-circle lg si-comment-plus" data-jsc="sub-footer.comment"></span>
                     </div>
                     <div class="sub-footer comment p-3" style="display: none;">
                         <form action="{{ safe_route('salesflow.payment.api.admin.v3.payment.update', $payment->id) }}"
-                            method="post" enctype="multipart/form-data" data-jsc="ajax-form" data-after-success="refresh">
+                              method="post" enctype="multipart/form-data" data-jsc="ajax-form" data-after-success="refresh">
                             @csrf
                             @method('PUT')
                             <div class="row">
                                 <div class="col-12">
                                     <textarea name="comment"
-                                        placeholder="نتیجه پیگیری یا کامنت خود را بنویسید..."></textarea>
+                                              placeholder="نتیجه پیگیری یا کامنت خود را بنویسید..."></textarea>
                                 </div>
 
                                 @if($payment->status->name === 'UNPAID')
@@ -231,8 +235,8 @@
                                         $uniqueId = create_unique_id();
                                     @endphp
                                     <input type="hidden" name="unique_id" value="{{ $uniqueId }}">
-                                    <v-uploader :simple-uploader="true" uploader-text="پیوست" collection-name="document"
-                                        unique-id="{{ $uniqueId }}">
+                                    <v-uploader :simple-uploader="true" uploader-text="پیوست" collection-name="attachment"
+                                                unique-id="{{ $uniqueId }}">
                                     </v-uploader>
                                 </div>
                                 <div class="col-10">
@@ -246,47 +250,47 @@
                     </div>
                 </div>
             @endforeach
-                <div class="status-form mt-3 mb-2">
-                    @if($invoice->status->name === 'DRAFT')
-                        <form action="{{ safe_route('salesflow.receivable.api.admin.v3.cart.update', $invoice->id) }}"
-                              method="post" data-jsc="ajax-form" data-after-success="refresh">
-                            @csrf
-                            @method('PUT')
-                            <div class="input-group">
-                                <label><b>تعیین وضعیت</b></label>
-                                <span class="px-2 bg-success-20" style="max-width: 140px;">
+            <div class="status-form mt-3 mb-2">
+                @if($invoice->status->name === 'DRAFT')
+                    <form action="{{ safe_route('salesflow.receivable.api.admin.v3.cart.update', $invoice->id) }}"
+                          method="post" data-jsc="ajax-form" data-after-success="refresh">
+                        @csrf
+                        @method('PUT')
+                        <div class="input-group">
+                            <label><b>تعیین وضعیت</b></label>
+                            <span class="px-2 bg-success-20" style="max-width: 140px;">
                             <label class="me-2 px-2 py-2" style="cursor: pointer;">
                                 <input type="radio" name="status" value="{{ \App\Modules\SalesFlow\Cart\Enums\CartStatus::PENDING }}"> مورد تایید
                             </label>
                         </span>
-                                <span class="px-2 bg-danger-20" style="max-width: 140px;">
+                            <span class="px-2 bg-danger-20" style="max-width: 140px;">
                             <label class="me-2 px-2 py-2" style="cursor: pointer;">
                                 <input type="radio" name="status" value="{{ \App\Modules\SalesFlow\Cart\Enums\CartStatus::CANCELED }}"> رد شده
                             </label>
                         </span>
-                                <input type="text" name="comment" placeholder="توضیح  یا دلیل رد شدن  ...">
-                                <button class="btn btn-primary px-4">ثبت وضعیت</button>
-                            </div>
-                        </form>
-                    @elseif(in_array($invoice->status->name, ['PENDING', 'CANCELED']))
-                            <div class="input-group">
-                                <label><b>وضعیت</b></label>
-                                @php
-                                    $text = $invoice->status->name === 'PENDING' ? 'تایید شده' : 'رد شده';
+                            <input type="text" name="comment" placeholder="توضیح  یا دلیل رد شدن  ...">
+                            <button class="btn btn-primary px-4">ثبت وضعیت</button>
+                        </div>
+                    </form>
+                @elseif(in_array($invoice->status->name, ['PENDING', 'CANCELED']))
+                    <div class="input-group">
+                        <label><b>وضعیت</b></label>
+                        @php
+                            $text = $invoice->status->name === 'PENDING' ? 'تایید شده' : 'رد شده';
 
-                                    if($invoice->checked_at && $invoice->checkedBy) {
-                                        $text .= "  در {$invoice->checked_at->jalali->human} توسط {$invoice->checkedBy->full_name}";
-                                    }
-                                    if ($invoice->comment) {
-                                        $text .= " توضیحات: {$invoice->comment->content->full}";
-                                    }
-                                @endphp
-                                <div>
-                                    {{ $text }}
-                                </div>
-                            </div>
-                        @endif
-                </div>
+                            if($invoice->checked_at && $invoice->checkedBy) {
+                                $text .= "  در {$invoice->checked_at->jalali->human} توسط {$invoice->checkedBy->full_name}";
+                            }
+                            if ($invoice->comment) {
+                                $text .= " توضیحات: {$invoice->comment->content->full}";
+                            }
+                        @endphp
+                        <div>
+                            {{ $text }}
+                        </div>
+                    </div>
+                @endif
+            </div>
 
         </div>
         <div class="footer history pt-4">
@@ -303,40 +307,42 @@
                             @endphp
                         @endif
                         <div class="timeline-flow-row" style="--line-bg: var(--primary-30); --bullet-bg: var(--primary);">
-                                            <div class="timeline-col w-fix gap-1">
-                                                <small class="microtitle"
-                                                    data-tooltip="{{ $comment->created_at->jalali->human }} ساعت {{ $comment->created_at->jalali->hour }}">
-                                                    {{ $comment->created_at->jalali->diff_for_human }}
-                                                </small>
+                            <div class="timeline-col w-fix gap-1">
+                                <small class="microtitle"
+                                       data-tooltip="{{ $comment->created_at->jalali->human }} ساعت {{ $comment->created_at->jalali->hour }}">
+                                    {{ $comment->created_at->jalali->diff_for_human }}
+                                </small>
+                            </div>
+                            @php
+                                $payment = collect($payments)->where('id', $comment->entity_id)->first();
+                                if ($paymentCount === $paymentPaidCount) {
+                                    $title = 'تکمیل پرداخت';
+                                    $icon = 'si-check-circle';
+                                } elseif ($payment && $payment->status->name === 'PAID') {
+                                    $title = 'پرداخت کاربر';
+                                    $icon = 'si-dollar-r';
+                                } else {
+                                    $title = 'ثبت پیگیری';
+                                    $icon = 'si-comment-text';
+                                }
+                            @endphp
+                            <div class="timeline {{ $icon }}"></div>
+                            <div class="timeline-col content">
+                                <span class="title md">{{ $title }}</span>
+                                <div class="timeline-row lg-col">
+                                    <div class="timeline-row justify-content-between flex-grow-1 lg-col">
+                                        <small class="subtitle">
+                                            {{ $comment->content->full }}
+                                        </small>
+                                        @isset($comment->media[0])
+                                            <div class="timeline-row flex-wrap lg-gap-sm text-primary">
+                                                <a download="download" href="{{ $comment->media[0]->url }}">دانلود فایل پیوست</a>
                                             </div>
-                                            @php
-                                                $payment = collect($payments)->where('id', $comment->entity_id)->first();
-                                                if ($paymentCount === $paymentPaidCount) {
-                                                    $title = 'تکمیل پرداخت';
-                                                    $icon = 'si-check-circle';
-                                                } elseif ($payment && $payment->status->name === 'PAID') {
-                                                    $title = 'پرداخت کاربر';
-                                                    $icon = 'si-dollar-r';
-                                                } else {
-                                                    $title = 'ثبت پیگیری';
-                                                    $icon = 'si-comment-text';
-                                                }
-                                            @endphp
-                                            <div class="timeline {{ $icon }}"></div>
-                                            <div class="timeline-col content">
-                                                <span class="title md">
-                                                    {{ $title }}
-                                                </span>
-                                                <div class="timeline-row lg-col">
-                                                    <div class="timeline-row justify-content-between flex-grow-1 lg-col">
-                                                        <small class="subtitle">
-                                                            {{ $comment->content->full }}
-                                                        </small>
-                                                        <div class="timeline-row flex-wrap lg-gap-sm"></div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
+                                        @endisset
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     @endforeach
                 </div>
             </div>

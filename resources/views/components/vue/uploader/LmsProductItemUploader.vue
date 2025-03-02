@@ -35,6 +35,8 @@ const props = defineProps({
   },
 });
 
+const emit = defineEmits(['uploaded']);
+
 const fileChoosed = ref(false);
 const vtoast = useToast();
 const uploadUrl = ref('');
@@ -102,7 +104,7 @@ const onUploadProgress = (progressEvent) => {
 
 const handleUpdateAttachmentsList = async () => {
   uploadPercent.value = 0;
-  vtoast.success(UPLOAD_SUCCESS_MESSAGE);
+  // vtoast.success(UPLOAD_SUCCESS_MESSAGE);
   fetchAttachmentsList();
 };
 
@@ -138,17 +140,17 @@ const uploadMedia = async (formData, uploadUrl) => {
         'Content-Type': 'multipart/form-data',
       },
       onUploadProgress,
-    });
+    },{showMessage:true,successMessage:UPLOAD_SUCCESS_MESSAGE})
 
     if (res.status === true || res.success === true || res.status === 200) {
       isLoading.value = false;
       fileChoosed.value = false;
+      emit('uploaded', JSON.parse(JSON.stringify(props.field)), res.result)
       await handleUpdateAttachmentsList(res.result);
     } else {
       isLoading.value = false;
       fileChoosed.value = false;
       uploadPercent.value = 0;
-      toastResponseMsg(res);
     }
   } catch (error) {
     throw new Error(error);

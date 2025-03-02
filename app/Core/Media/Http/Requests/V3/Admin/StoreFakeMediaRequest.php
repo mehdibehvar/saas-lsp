@@ -33,6 +33,7 @@ class StoreFakeMediaRequest extends BaseRequest
             'title' => ['string', 'max:191'],
             'status' => ['string', 'in:' . implode(',', MediaStatusEnum::getValues())],
             'key_name' => ['string'],
+            'media_custom_rule' => 'sometimes|string',
         ];
     }
 }

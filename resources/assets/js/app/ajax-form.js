@@ -2,6 +2,7 @@ import { Utils } from './utils.js';
 import { request } from './utilities/httpClient/httpClient.js';
 import { checkVThree } from './utils/consts.js';
 import { handleSubmitForm } from './vthree-ajax-form.js';
+import { cleanErrorFields } from './utilities/common.js';
 
 class AjaxForm {
   constructor(form) {
@@ -36,6 +37,7 @@ class AjaxForm {
       ) {
         headers = { 'Content-Type': 'multipart/form-data' };
       }
+      cleanErrorFields(this.form);
       submitBtn.addClass('spinner-left');
       const response = await request(method, url, formPayload, {
         headers: headers,

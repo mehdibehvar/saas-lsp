@@ -74,6 +74,8 @@ abstract class EntityValidator
 
     public function hasErrors(): bool
     {
+        $this->prepareForValidation();
+
         $validation = $this->validator::make(
             $this->requestData,
             $this->rules(),

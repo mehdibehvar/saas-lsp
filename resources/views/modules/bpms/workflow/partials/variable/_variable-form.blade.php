@@ -1,5 +1,6 @@
-<form action="{{ isset($variable) ? route('bpms.variable.update', ['workflow' => $workflow->id, 'variable' => $variable->id]) : safe_route('bpms.variable.store', $workflow->id) }}"
-      method="post" data-jsc="ajax-form" data-after-success="refresh">
+<form
+    action="{{ isset($variable) ? route('bpms.variable.update', ['workflow' => $workflow->id, 'variable' => $variable->id]) : safe_route('bpms.variable.store', $workflow->id) }}"
+    method="post" data-jsc="ajax-form" data-after-success="refresh">
     @csrf
 
     <div class="row">
@@ -34,9 +35,11 @@
                 <label>جهت نمایش متن</label>
                 <select name="direction">
                     <option {{ !isset($variable->payload['direction']) || $variable->payload['direction'] == 'rtl' ? 'selected' : '' }}
-                            value="rtl">راست چین</option>
+                            value="rtl">راست چین
+                    </option>
                     <option {{ isset($variable->payload['direction']) && $variable->payload['direction'] == 'ltr' ? 'selected' : '' }}
-                            value="ltr">چپ چین</option>
+                            value="ltr">چپ چین
+                    </option>
                 </select>
             </div>
         </div>
@@ -53,6 +56,27 @@
                 </select>
             </div>
         </div>
+
+        <div class="col-md-4 col-sm-6 file {{ !isset($variable) || !$variable->type->isFile() ? 'd-none' : '' }}">
+            <div class="input-group">
+                <label>حداکثر حجم فایل (MB)</label>
+                <input type="number" name="payload[max_file_size]"
+                       class="ltr" value="{{ $variable->payload['max_file_size'] ?? '' }}">
+            </div>
+        </div>
+
+        <div class="col-sm-6 file {{ !isset($variable) || !$variable->type->isFile() ? 'd-none' : '' }}">
+            <div class="input-group">
+                <label>فرمت های مجاز فایل</label>
+                <select name="payload[file_mime_types][]" class="select2" multiple>
+                    @foreach($fileExtensions as $extension => $mimetype)
+                        <option value="{{ $mimetype }}">{{ $extension }}</option>
+                    @endforeach
+                </select>
+            </div>
+        </div>
+
+        <div class="col-12 m-0"></div>
 
         <div class="col-12 d-none select-choices {{ isset($variable) && !$variable->type->isSelect() ? 'd-none' : '' }}">
             <div class="textarea">
@@ -74,7 +98,7 @@
                 <div class="col-lg-8 d-flex gap-4">
                     <label data-tooltip="ورود مقدار این متغیر در فرم الزامی می باشد.">
                         <input class="switch" type="checkbox" name="is_required"
-                               {{ isset($variable) && $variable->isRequired() ? 'checked' : ''  }}>
+                           {{ isset($variable) && $variable->isRequired() ? 'checked' : ''  }}>
                         <span>فیلد الزامی</span>
                     </label>
 

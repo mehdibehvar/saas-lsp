@@ -39,12 +39,14 @@ export const pagesInputs = [
   'resources/assets/js/pages/shop-order-form.js',
   'resources/assets/js/pages/shop-product-list.js',
   'resources/assets/js/pages/lms/lms-product-list.js',
+  'resources/assets/js/pages/lms/lms-enrollment-list.js',
   'resources/assets/js/pages/lms/lms-embed-modal.js',
   'resources/assets/js/pages/bpms/bpms-form.js',
   'resources/assets/js/pages/bpms/bpms-embed-modal.js',
   'resources/assets/js/pages/tabs-handler.js',
   'resources/assets/js/pages/pretty-json.js',
   'resources/assets/js/pages/video-player-handler.js',
+  'resources/assets/js/pages/cms/post-change-hooks-url.js',
 ];
 
 export const chartsInputs = [

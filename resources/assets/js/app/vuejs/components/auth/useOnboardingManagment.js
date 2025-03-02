@@ -2,7 +2,6 @@
 import { ref } from 'vue';
 import { uploadApi } from '../../../utilities/apiPath';
 import { post } from '../../../utilities/httpClient/httpClient';
-import { toastErrorMessages } from '../../../utilities/v3-errorHandler';
 
 export const useOnboardingManagment = () => {
   const uploadPercent = ref(0);
@@ -21,14 +20,12 @@ export const useOnboardingManagment = () => {
           'Content-Type': 'multipart/form-data',
         },
         onUploadProgress,
-      });
+      },{},{showMessage:true,successMessage:'با موفقیت آپلود شد.'});
       if (res.status) {
         avatarUrl.value = res.result.url;
         uploadPercent.value = 0;
-        toast('با موفقیت آپلود شد.');
       } else {
         uploadPercent.value = 0;
-        toastErrorMessages(res);
       }
     } catch (error) {
       uploadPercent.value = 0;

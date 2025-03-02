@@ -27,7 +27,7 @@ abstract class APITestBase extends TestCase implements APITestInterface
 
     public function actingAsGuess(): TestCase
     {
-        $this->withHeader('Api-Key', setting('_env_client_web_key'));
+        $this->withHeader('Api-Key', config('clients.client_web_key'));
 
         return parent::actingAsGuess();
     }
@@ -35,7 +35,7 @@ abstract class APITestBase extends TestCase implements APITestInterface
     public function actingAsClient(?User $user = null): self
     {
         $parent = parent::actingAsClient($user);
-        $this->withHeader('Api-Key', setting('_env_client_web_key'));
+        $this->withHeader('Api-Key', config('clients.client_web_key'));
         $accessToken       = $this->user->createToken('auth');
         $this->accessToken = PersonalAccessToken::findToken($accessToken->plainTextToken);
 
@@ -50,7 +50,7 @@ abstract class APITestBase extends TestCase implements APITestInterface
     public function actingAsAdmin(?User $user = null): self
     {
         $parent = parent::actingAsAdmin($user);
-        $this->withHeader('Api-Key', setting('_env_client_web_key'));
+        $this->withHeader('Api-Key', config('clients.client_web_key'));
         $accessToken       = $this->user->createToken('auth');
         $this->accessToken = PersonalAccessToken::findToken($accessToken->plainTextToken);
 

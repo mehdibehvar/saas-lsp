@@ -21,6 +21,11 @@ enum WorkflowVariablesType: string
         return $this == self::Select;
     }
 
+    public function isFile()
+    {
+        return $this == self::File;
+    }
+
     public function toPersian()
     {
         return match ($this) {
@@ -42,11 +47,10 @@ enum WorkflowVariablesType: string
     {
         return match ($this) {
             self::Select => 'custom',
-            self::String, self::Textarea => 'string',
+            self::String, self::Textarea, self::File => 'string',
             self::Integer, self::Float => 'numeric',
             self::Boolean => 'in:0,1',
             self::Datetime => 'date',
-            self::File => 'file|max:204800',
             self::Email => 'email',
             self::Mobile => 'mobile',
             self::Url => 'url',

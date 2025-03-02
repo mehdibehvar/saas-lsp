@@ -17,22 +17,15 @@ declare(strict_types = 1);
 
 namespace App\Modules\CMS\Http\Controllers;
 
-use App\Core\Attachment\Entities\Attachment;
-use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\Term\Repositories\TermRepository;
-use App\Modules\CMS\DTOs\PostUpdatePartialDTO;
 use App\Modules\CMS\DTOs\UpdatePostDTO;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\CMS\Enums\PostStatus;
-use App\Modules\CMS\Services\PostPartialUpdateService;
-use App\Modules\CMS\Validators\PartialUpdatePostValidator;
 use App\Modules\CMS\Validators\UpdatePostValidator;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Symfony\Component\HttpFoundation\Response;
 
 class PostUpdateController
 {
@@ -51,47 +44,6 @@ class PostUpdateController
         $this->termRepository->syncTerms($post, $updatePostDTO->getTags(), $updatePostDTO->getCategories(), (int) $updatePostDTO->getMainCategory());
 
         return WebResponse::redirectWithParameter('cms.post.edit', (string)$post->id);
-    }
-
-    public function partialUpdate(Request $request, Post $post)
-    {
-        PartialUpdatePostValidator::validateOrFail($request->all());
-        $partialUpdateDto = PostUpdatePartialDTO::fromRequest($request);
-        $partialUpdateDto->setUser(Auth::user());
-
-        $postPartialUpdate = new PostPartialUpdateService($post, $partialUpdateDto, $this->termRepository);
-        $htmlResponse      = [];
-        if ($partialUpdateDto->isTypePodcastOrVideo()) {
-            $text                 = sprintf('فایل %s خود را از بخش "پادکست / ویدیو" آپلود نمایید!', $partialUpdateDto->getType()?->toPersian());
-            $htmlResponse['html'] = "<div class='alert bg-secondary-85 mb-2'><i class='si-info'></i>{$text}</div>";
-        }
-
-//        if ($partialUpdateDto->getThumbnail()) {
-//            dd($partialUpdateDto->getThumbnail());
-//            $thumbnailFullUrl     = $postPartialUpdate->updateThumbnail();
-//            $htmlResponse['html'] = "<img class='mt-3 radius-3' width='250' src='{$thumbnailFullUrl}'>";
-//        }
-
-//        if ($partialUpdateDto->getThumbnail()) {
-//            $thumbnailFullUrl     = $postPartialUpdate->updateThumbnail();
-//            $htmlResponse['html'] = "<img class='mt-3 radius-3' width='250' src='{$thumbnailFullUrl}'>";
-//        }
-//
-        if ($partialUpdateDto->getStatus()) {
-            $postPartialUpdate->updateStatus();
-        }
-
-        $postPartialUpdate->updateInfo();
-
-        return JsonResponse::json('پست با موفقیت بروز شد!', Response::HTTP_ACCEPTED, $htmlResponse);
-    }
-
-    public function featuredPost(Request $request, Post $post)
-    {
-        $post->is_featured = filter_var($request->get('is_featured') ?? false, FILTER_VALIDATE_BOOLEAN);
-        $post->save();
-
-        return JsonResponse::json('پست با موفقیت  بروز شد!', Response::HTTP_ACCEPTED);
     }
 
     public function moveToTrash(Request $request, Post $post)

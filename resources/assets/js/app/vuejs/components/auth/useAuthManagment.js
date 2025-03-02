@@ -7,8 +7,6 @@ import { lspDomain } from './useAuth.js';
 import { useAuthStore } from '../../stores/authStore.js';
 import { deleteTokenCookies } from '../../../utilities/logout.js';
 import fingerprintUtility from '../../../utilities/fingerprint.js';
-import { toastErrorMessages } from '../../../utilities/v3-errorHandler.js';
-import { toastSuccessMessage } from '../../../utilities/v3-successHandler.js';
 export const useAuthManagment = (submitBtnRef, goToCard) => {
   const { expireAt } = useAuthStore();
   const authRequest = async (method, url, data, btnRef, actions) => {
@@ -32,7 +30,6 @@ export const useAuthManagment = (submitBtnRef, goToCard) => {
         });
 
         endLoading(btnRef.value);
-        toastSuccessMessage(response);
         Cookies.remove('currentCard');
         Cookies.remove('uniqueKey');
 
@@ -40,7 +37,6 @@ export const useAuthManagment = (submitBtnRef, goToCard) => {
         window.location.href = `${redirectPath}`;
       } else {
         endLoading(btnRef.value);
-        toastErrorMessages(response);
         response.errors?.forEach((error) => {
           actions.setFieldError(error.field, error.message);
         });
@@ -68,7 +64,6 @@ export const useAuthManagment = (submitBtnRef, goToCard) => {
       const response = await post(authApi.SENDTOKEN, { unique_key });
       if (response.status === true) {
         endLoading(btnRef);
-        toastSuccessMessage(response);
         if (values.retrivePass) {
           goToCard('retrive_card', unique_key);
         } else {
@@ -76,7 +71,6 @@ export const useAuthManagment = (submitBtnRef, goToCard) => {
         }
       } else {
         endLoading(btnRef);
-        toastErrorMessages(response);
       }
       return response;
     } catch (error) {

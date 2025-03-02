@@ -1,46 +1,58 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Tests\Traits;
 
 use App\Collections\StatsCollection;
-use App\Contracts\StatsModuleInterface;
-use App\Services\Stats\StatService;
-use App\ValueObjects\Stat;
-use Mockery;
+use ReflectionClass;
+use ReflectionException;
 
 trait StatServiceTestTrait
 {
-    private function prepareStatService(array $servicesData): StatService
+    /**
+     * @throws ReflectionException
+     */
+    protected function setUp(): void
     {
-        $serviceNames = [];
-        foreach ($servicesData as $moduleName => $data) {
-            $service = $this->createTestService($data, $moduleName);
-            $serviceNames[] = $moduleName;
-            app()->instance($moduleName, $service);
+        parent::setUp();
+        $this->resetTestState();
+    }
+
+    protected function appendToStatsConfig(string $moduleClass): void
+    {
+        $currentConfig = config('stats', []);
+
+        if (! in_array($moduleClass, $currentConfig, true)) {
+            config([
+                'stats' => [...$currentConfig, $moduleClass],
+            ]);
         }
-        $this->updateStatsConfig($serviceNames);
-
-        return new StatService();
     }
 
-    private function createTestService(array $data): StatsModuleInterface
+    /**
+     * Reset all singleton instances
+     *
+     * @throws ReflectionException
+     */
+    private function resetTestState(): void
     {
-        $mockService = Mockery::mock(StatsModuleInterface::class);
-
-        $mockService->shouldReceive('getStats')
-            ->andReturnUsing(function() use ($data) {
-                $statsCollection = StatsCollection::getInstance();
-                foreach ($data as $key => $value) {
-                    $statsCollection->add(item: new Stat($key, $value));
-                }
-                return $statsCollection;
-            });
-
-        return $mockService;
+        $this->resetSingleton(StatsCollection::class, 'instance');
+        config([
+            'stats' => [],
+        ]);
     }
 
-    private function updateStatsConfig(array $services): void
-    {
-        config(['stats' => $services]);
+    /**
+     * @throws ReflectionException
+     */
+    private function resetSingleton(
+        string $class,
+        string $property,
+        $defaultValue = null
+    ): void {
+        $reflection = new ReflectionClass($class);
+        $property = $reflection->getProperty($property);
+        $property->setValue(null, $defaultValue);
     }
 }

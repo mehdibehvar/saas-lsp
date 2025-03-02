@@ -22,6 +22,7 @@ use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\HR\Shared\Services\EmployeeService;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use ReflectionFunction;
 
 class UserFactory extends Factory
 {
@@ -39,12 +40,13 @@ class UserFactory extends Factory
             'mobile'       => $fakerFa->mobileNumber(),
             'username'     => $this->faker->userName,
             'password'     => $this->faker->password,
+            'slug'         => $this->faker->word.random_int(111111, 999999),
         ];
     }
 
     public function verified(): Factory
     {
-        return $this->state(function (array $attributes) {
+        return $this->state( function (array $attributes) {
             return [
                 'meta' => [
                     'mobile_verified' => true,
@@ -76,7 +78,7 @@ class UserFactory extends Factory
         });
     }
 
-    public function withPosition(Position|string $position): Factory
+    public function withPosition(Position|string $position,): Factory
     {
         return $this
             ->has(
@@ -84,15 +86,15 @@ class UserFactory extends Factory
                     ->active()
                     ->withPosition($position)
             )
-            ->afterCreating(function (User $user): void {
+            ->afterCreating(function (User $user) : void {
                 (new EmployeeService($user))
                     ->assignPermissions(
                         $user->employee->position_id,
                         $user->employee->other_positions ?? [],
-                    )
-                ;
+                    );
+                $this->syncUserPermissions($user);
             })
-        ;
+            ;
     }
 
     public function withPermissions(array $permissions): UserFactory
@@ -102,5 +104,19 @@ class UserFactory extends Factory
                 'permissions' => $permissions,
             ];
         });
+    }
+
+    private function syncUserPermissions(User $user = null): void
+    {
+        $permissions = collect($this->states)
+            ->map(fn($state) => (new ReflectionFunction($state))->getStaticVariables()['permissions'] ?? null)
+            ->filter()
+            ->first() ?? [];
+
+        if ($permissions) {
+            $user?->update([
+                'permissions' => array_merge($user->permissions ?? [], $permissions)
+            ]);
+        }
     }
 }
