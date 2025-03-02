@@ -48,6 +48,18 @@ final class IndexTermTest extends APITestBase
 
         // Assert
         $this->assertSuccessAPIResponse($response);
+
+        $response->assertJsonStructure([
+            'result' => [
+                '*' => [
+                    'id',
+                    'type',
+                    'slug',
+                    'name_en',
+                    'name_fa',
+                ],
+            ],
+        ]);
     }
 
     /**
@@ -83,10 +95,12 @@ final class IndexTermTest extends APITestBase
         Term::factory()->create([
             'name_en' => 'Special Term',
         ]);
-        Term::factory()->count(2)->create();
+        Term::factory()->create([
+            'name_en' => 'Another Term',
+        ]);
 
         // Act
-        $response = $this->actingAsGuess()->getJson($this->get_route() . '?search=Special');
+        $response = $this->actingAsGuess()->getJson($this->get_route() . '?search=name_en:Special&searchFields=name_en');
 
         // Assert
         $this->assertSuccessAPIResponse($response);
