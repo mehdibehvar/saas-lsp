@@ -17,7 +17,9 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Entities;
 
+use App\Core\BPMS\Database\Factories\SourceFactory;
 use App\Models\BaseModel;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
@@ -26,18 +28,29 @@ use Illuminate\Support\Carbon;
  * @property int                                  $id
  * @property string                               $title
  * @property string                               $description
+ * @property bool                                 $is_manually
  * @property Carbon                               $deleted_at
  * @property \Illuminate\Support\Collection<Task> $tasks
  */
 class Source extends BaseModel
 {
     use SoftDeletes;
+    use HasFactory;
 
     protected $table = 'bpms_task_sources';
 
     protected $guarded = ['id'];
 
     public $timestamps = false;
+
+    protected $casts = [
+        'is_active' => 'boolean',
+    ];
+
+    protected static function newFactory(): SourceFactory
+    {
+        return SourceFactory::new();
+    }
 
     public function tasks(): HasMany
     {

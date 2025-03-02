@@ -2,25 +2,13 @@
 
 namespace App\Core\BPMS\Tests\Feature\CRM\Web;
 
-use App\Core\BPMS\Entities\FailureReason;
-use App\Core\BPMS\Entities\Followup;
-use App\Core\BPMS\Entities\Task;
+use App\Core\BPMS\Entities\Source;
 use App\Core\BPMS\Entities\Workflow;
-use App\Core\BPMS\Entities\WorkflowState;
-use App\Core\BPMS\Enums\FollowupChannel;
-use App\Core\BPMS\Enums\FollowupType;
-use App\Core\BPMS\Enums\StatePosition;
-use App\Core\BPMS\Enums\SuccessProbability;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Enums\WorkflowType;
-use App\Core\BPMS\Services\FollowupNoticeSender;
 use App\Core\BPMS\Tests\WorkflowProvider;
-use App\Core\Notify\Entities\Notification;
-use App\Core\Notify\Enums\NotificationType;
 use App\Core\User\Entities\User;
 use Illuminate\Foundation\Testing\WithFaker;
-use Illuminate\Support\Arr;
-use Illuminate\Support\Facades\Mail;
 use Tests\WebTestBase;
 
 class CRMUpdateTaskFormWebTest extends WebTestBase
@@ -32,34 +20,41 @@ class CRMUpdateTaskFormWebTest extends WebTestBase
     {
         // Arrange
         $owner = $this->createOwner('crm_manager');
+        $sources = Source::query()
+            ->where('is_manually', '=', true)
+            ->get();
+        $selectedUser = User::factory()->create();
         $workflow = $this->provideWorkflow(
-            stateCount  : 1,
-            taskCount   : 1,
+            stateCount  : 2,
             workflowData: ['type' => WorkflowType::Crm],
-            taskData    : ['owner_id' => $owner->id],
-            stateData   : fn() => [
-                'position' => Arr::random([StatePosition::Start, StatePosition::Middle]),
-            ],
         );
-        $task = $workflow->tasks->first();
 
         // Act
         $response = $this->actingAsClient($owner)
-            ->post(
-                $this->getRoute($task)
-            );
+            ->post($this->getRoute($workflow, $selectedUser));
 
         // Asserts
         $response->assertOk();
+        $html = $response->json('data.html');
+        self::assertNotEmpty($html);
+        foreach ($sources as $source) {
+            self::assertTrue(str_contains($html, $source->title));
+        }
+        foreach (TaskPriority::cases() as $priority) {
+            self::assertTrue(str_contains($html, $priority->value));
+        }
+        self::assertTrue(str_contains($html, $selectedUser->mobile));
+        self::assertTrue(str_contains($html, $workflow->id));
 
     }
 
-    private function getRoute(Workflow $workflow): string
+    private function getRoute(Workflow $workflow, User $selectedUser): string
     {
         return route(
             'bpms.workflow.task.updateForm',
             [
                 'workflow' => $workflow->id,
+                'user' => $selectedUser->id,
             ]
         );
     }
