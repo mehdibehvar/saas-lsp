@@ -98,13 +98,15 @@ export const initCertificationTemplate = () => {
           <head>
             <meta charset="UTF-8">
             <title>مدرک ذخیره شده</title>
+             <link rel="stylesheet" href="https://cdn.planet.bz/font/iranyekan/font.css" />
             <style>
               body {
                 margin: 0;
                 padding: 0;
-                font-family: 'رم تا اوما', Tahoma, sans-serif;
+                font-family: 'IRANYekan', Tahoma, sans-serif;
                 direction: rtl;
                 background-color: #f0f0f0;
+                
               }
               #certificate {
                 width: 1600px;

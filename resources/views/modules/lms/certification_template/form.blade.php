@@ -89,9 +89,17 @@
             width: 46px !important;
             padding: 5px 14px;
         }
+        .dropdown:hover svg {
+            fill: white !important;
+        }
 
-        .dropdown:hover,
-        .dropdown:focus {
+        .dropdown:hover {
+            background: #6a7282 !important;
+        }
+        .dropdown:focus-visible {
+            outline: black 2px solid !important;
+        }
+        .dropdown.show {
             background: #6a7282 !important;
         }
 
@@ -394,7 +402,8 @@
         #saveBtn {
             background: var(--success) !important;
         }
-        #saveBtn:hover {
+        #saveBtn:hover,
+        #saveBtn:focus {
             background: var(--success-70) !important;
             border-color:var(--success-70) !important;
             color: white !important;
