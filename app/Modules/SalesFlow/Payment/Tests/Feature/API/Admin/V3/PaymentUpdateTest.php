@@ -13,13 +13,13 @@ use Tests\APITestBase;
 
 final class PaymentUpdateTest extends APITestBase
 {
-    public function test_payment_update_marks_related_carts_as_canceled()
+    public function test_payment_update_marks_related_carts_as_canceled(): void
     {
         // Arrange
         $user = User::factory()->create();
         $products = Product::factory()->count(2)->create();
 
-        $proforma = Cart::factory()->for($user)->asProforma()->asDraft()->create();
+        $proforma = Cart::factory()->for($user)->asProforma()->asPending()->create();
         CartItem::factory()
             ->count(2)
             ->sequence(
