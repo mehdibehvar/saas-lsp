@@ -19,6 +19,7 @@ namespace App\Core\BPMS\Tests;
 
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
+use App\Core\BPMS\Services\WorkflowOrdinationService;
 use App\Core\User\Entities\User;
 
 trait WorkflowProvider
@@ -115,6 +116,14 @@ trait WorkflowProvider
             "propagation_delay" => "0",
             "redistribution_per_hour" => "0",
         ];
+    }
+
+    protected function setAllowedInitiators(Workflow $workflow, array $allowedInitiators): void
+    {
+        $assignment = resolve(WorkflowOrdinationService::class);
+        $assignment
+            ->assignAllowedInitiators($workflow, $allowedInitiators)
+        ;
     }
 
     private function createOwner(string $positionName = 'crm_expert'): User
