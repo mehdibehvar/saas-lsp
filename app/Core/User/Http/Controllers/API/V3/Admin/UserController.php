@@ -31,7 +31,10 @@ class UserController extends BaseAdminAPIController
 {
     public function __construct()
     {
-        parent::__construct(resolve(UserRepository::class), resolve(UserTransformer::class));
+        parent::__construct(
+            resolve(UserRepository::class),
+            resolve(UserTransformer::class)
+        );
     }
 
 
@@ -71,16 +74,22 @@ class UserController extends BaseAdminAPIController
 
     public function store(UserStoreRequest $request): JsonResponse
     {
-        $model = $this->repository->create($request->validated());
+        $model = $this->repository->create(
+            $request->validated()
+        );
 
-        return $this->response->success($this->transformer->transformOne($model)->toArray());
+        return $this->response->success(
+            $this->transformer->transformOne($model)->toArray()
+        );
     }
 
     public function update(int $id, UserUpdateRequest $request): JsonResponse
     {
         $model = $this->repository->update($request->validated(), $id);
 
-        return $this->response->success($this->transformer->transformOne($model)->toArray());
+        return $this->response->success(
+            $this->transformer->transformOne($model)->toArray()
+        );
     }
 
     public function delete(int $id): JsonResponse
