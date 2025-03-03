@@ -99,7 +99,7 @@ class UserService
             return null;
         }
 
-        $content = $this->getNotifyContent($user->mobile, $password);
+        $content = $this->getNotifyContent($user, $password);
         $recipient = new NotificationRecipientDto(
             $content,
             Recipient::getRecipientDataFromUser($user),
@@ -115,19 +115,34 @@ class UserService
             );
     }
 
-    private function getNotifyContent(string $mobile, string $password): NotifyContent
+    private function getNotifyContent(User $user, string $password): NotifyContent
     {
-        $content = \sprintf(
-            'شما با شماره موبایل %s و رمز عبور %s ثبت نام شده اید',
-            $mobile,
-            $password
-        );
         $notifyContent = new NotifyContent(
             [NotificationChannel::SMS->value],
             self::NOTIFY_TITLE_FOR_MANUAL_REGISTERATION,
         );
-        $notifyContent->setSmsContent($content);
+        $notifyContent->setSmsContent(
+            $this->getContent($user, $password)
+        );
 
         return $notifyContent;
+    }
+
+    private function getContent(User $user, string $password): string
+    {
+        $field = match(true) {
+            null !== $user->mobile => 'mobile',
+            null !== $user->email => 'email',
+            null !== $user->national_code => 'national_code',
+            default => 'username',
+        };
+
+        return trans('user::success-messages.notify_message_manual_register', [
+            'name' => $user->full_name,
+            'brand_name' => setting('brand_name_fa'),
+            'field' => $field,
+            'mobile' => $user->mobile,
+            'password' => $password,
+        ]);
     }
 }
