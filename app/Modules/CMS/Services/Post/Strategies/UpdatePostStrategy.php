@@ -60,7 +60,7 @@ class UpdatePostStrategy implements PostOperationInterface
     public function execute(PostDTO $dto, ?int $id = null): Post
     {
         return DB::transaction(function () use ($dto, $id) {
-            $post = $this->repository->find($id);
+            $post = $this->repository->findOrFail($id);
 
             foreach ($this->components as $component) {
                 $post = $component->process($dto, $post);
