@@ -74,6 +74,7 @@ class ChurnChecker extends Command
     {
         $command = explode(' ', sprintf(base_path($commandTemplate), $dir));
         $process = new Process($command);
+        $process->setTimeout(null); // Disable timeout
         $process->run();
 
         if (! $process->isSuccessful()) {

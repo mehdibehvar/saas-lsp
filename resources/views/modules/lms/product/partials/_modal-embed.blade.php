@@ -1,4 +1,4 @@
-<div class="modal lg" id="modal-embed" data-domain="{{ setting('client_url') }}">
+<div class="modal lg" id="modal-embed" data-domain="{{ setting('_env_client_url') }}">
     <div class="card">
         <div class="header">
             <i class="icon si-code-r"></i>
@@ -13,6 +13,7 @@
                     'display_name' => 'نام و نام خانوادگی',
                     'password' => 'رمز عبور',
                     'gender' => 'جنسیت',
+                    'coupon' => 'کد تخفیف',
                 ];
                 $requiredRegisterField = json_decode(setting('required_registration_fields'));
                 $uniqueKeys = [

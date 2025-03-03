@@ -1,6 +1,19 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
 
 namespace App\Utilities;
 
@@ -81,7 +94,7 @@ class V3RoutesAdaptor
         Request $request
     ) {
         return $controllerDTO->getControllerMethodArgs() instanceof Closure
-            ? self::resolveControllerParameters($controller, $method, $controllerDTO)
+            ? self::resolveControllerParameters($controller, $method, $controllerDTO,$request)
             : $controller->{$method}($request);
     }
 
@@ -96,9 +109,9 @@ class V3RoutesAdaptor
         return $data;
     }
 
-    private static function resolveControllerParameters($controller, string $method, $controllerDTO): mixed
+    private static function resolveControllerParameters($controller, string $method, $controllerDTO,$request): mixed
     {
-        $params = ($controllerDTO->getControllerMethodArgs())();
+        $params = ($controllerDTO->getControllerMethodArgs())($request);
 
         return $controller->{$method}(...$params);
     }

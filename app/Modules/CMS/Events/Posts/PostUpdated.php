@@ -18,17 +18,17 @@ declare(strict_types = 1);
 namespace App\Modules\CMS\Events\Posts;
 
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
-use App\Core\User\Entities\User;
 use App\Modules\CMS\Entities\Post;
 
 class PostUpdated extends BaseBusinessEvent
 {
-    use PostCustomVariables;
     use PostAvailableUsers;
+    use PostCustomVariables;
 
     public function __construct(
         public Post $post,
-        public User $user
+        public readonly int $userId,
+        public readonly array $originalAttributes
     ) {
     }
 

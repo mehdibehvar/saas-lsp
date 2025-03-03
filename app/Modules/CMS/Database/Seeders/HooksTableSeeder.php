@@ -12,16 +12,16 @@ class HooksTableSeeder extends Seeder
 {
     public function run()
     {
-        $persona_ids = Persona::query()->pluck('id');
+        $persona_id = Persona::query()->pluck('id')->random();
         $categories = Term::query()->where('type', '=', TermType::Category->value)
             ->pluck('id')->toArray();
         $tags = Term::query()->where('type', '=', TermType::Tag->value)
             ->pluck('id')->toArray();
 
-        collect(range(0, 5))->each(function ($i) use ($persona_ids, $categories, $tags) {
+        collect(range(0, 5))->each(function ($i) use ($persona_id, $categories, $tags) {
             $hook = Hook::factory()
                 ->create([
-                    'persona_ids' => json_encode($persona_ids->take(rand(1, 3))->toArray())
+                    'persona_id' => $persona_id
                 ]);
 
             CMSDatabaseSeeder::syncTerms($hook, $categories, $tags);

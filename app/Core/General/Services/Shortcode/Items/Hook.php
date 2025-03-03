@@ -53,7 +53,7 @@ class Hook extends BaseShortcode
 
     private function form(HookEntity $hook, string $hookUrl): ?string
     {
-        $clientUrl         = setting('client_url');
+        $clientUrl         = setting('_env_client_url');
         $user              = Auth::user();
         $showLoginForm     = null !== $user ? false : $hook->fields['conditions']['required_login'];
         $downloadHookUrl   = sprintf('%s/download', $hookUrl);

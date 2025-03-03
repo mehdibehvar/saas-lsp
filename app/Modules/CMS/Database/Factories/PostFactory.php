@@ -45,7 +45,6 @@ class PostFactory extends Factory
             'deadline'     => Carbon::now()->addDays(random_int(1, 10)),
             'creator_id'   => User::factory(),
             'author_id'    => User::factory(),
-            'persona_ids'  => [],
             'published_at' => Carbon::now()->addDays(random_int(11, 16)),
         ];
     }

@@ -31,7 +31,7 @@ class CouponPolicy extends Policy
 
     public function apply(User $user, Coupon $coupon, Cart $cart): AccessResponse
     {
-        return CheckApplyCoupon::check($user, $coupon, $cart);
+        return CheckApplyCoupon::checkByCart($user, $coupon, $cart->load('items.entity'));
     }
 
     public function unapply(User $user, Coupon $coupon, Cart $cart)

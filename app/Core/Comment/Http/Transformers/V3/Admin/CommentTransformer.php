@@ -2,7 +2,10 @@
 
 namespace App\Core\Comment\Http\Transformers\V3\Admin;
 
+use App\Core\Media\Http\Transformers\V3\Admin\MediaTransformer;
 use App\Transformers\BaseTransformer;
+use Illuminate\Http\Request;
+use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Core\Comment\Entities\Comment;
 use App\Core\User\Http\Transformers\V3\Admin\UserTransformer;
@@ -12,6 +15,7 @@ class CommentTransformer extends BaseTransformer
     protected array $availableIncludes = [
 		'commentable',
 		'user',
+		'media',
 	];
 
     protected array $hiddenFieldsInTransformMany = [];
@@ -56,4 +60,10 @@ class CommentTransformer extends BaseTransformer
         return $this->item($user, new UserTransformer($this->request), 'user');
     }
 
+    public function includeMedia(Comment $comment): Collection
+    {
+        $media = $comment->media;
+
+        return $this->collection($media, new MediaTransformer($this->request), 'media');
+    }
 }

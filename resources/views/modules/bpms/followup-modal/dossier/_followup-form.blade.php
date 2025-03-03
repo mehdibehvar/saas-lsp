@@ -89,7 +89,8 @@
                             <div class="input-group sm solid">
                                 <label>همکار</label>
                                 <select data-ajax_url="{{ safe_route('bpms.workflow.task.available.owners', $workflow->id) }}"
-                                        name="refer_to_id" class="select2-template" data-template="users">
+                                        name="refer_to_id" class="select2-template" data-template="users"
+                                        {{ !$canEditTask ? 'disable' : '' }}>
                                     @if(null !== $task->owner)
                                         <option value="{{ $task->owner->id }}">{{ $task->owner->full_name }}</option>
                                     @endif

@@ -24,6 +24,7 @@ return [
     'top_owner_conflict'             => ':topOwner بیشترین پیگیری را برای این کاربر داشته است، شما نمی توانید :selectedOwner را به عنوان مسئول پیگیری این کاربر انتخاب کنید',
     'first_owner_conflict'           => ':firstOwner اولین پیگیری کننده این کاربر بوده است، شما نمی توانید :selectedOwner را به عنوان مسئول پیگیری این کاربر انتخاب کنید',
     'cannot_change_follower'         => 'شما مجاز به تغییر پیگیری کننده این تسک نیستید',
+    'cannot_manage_task'             => 'شما مجاز به ویرایش و یا حذف این تسک نیستید',
     'invalid_selected_owner'         => 'پیگیری کننده انتخاب شده مجاز نمی باشد',
     'mismatched_with_dedicated_owners' => ':selected_owner جزء پیگیری کنندگان اختصاصی محصول :product نمی باشد.',
 ];

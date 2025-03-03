@@ -15,7 +15,7 @@ abstract class BaseReceivableEvent extends BaseBusinessEvent
                     return null;
                 }
 
-                return client_url("payment/invoice/{$entity->hash_id}");
+                return client_url("inv/{$entity->hash_id}");
             },
             '#invoice.number#' => function (self $event) {
                 $entity = $event->invoice ?? $event->proforma ?? null;

@@ -64,9 +64,15 @@ class Hook extends BaseModel implements HasCoreMedia
     {
         return [
             'banner',
-            'file',
+            'file'
         ];
     }
+
+    protected $appends = [
+        'form_short_code',
+        'inline_short_code',
+        'button_short_code',
+    ];
 
     public function getMainCategoryAttribute()
     {

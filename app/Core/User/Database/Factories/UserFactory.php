@@ -40,7 +40,7 @@ class UserFactory extends Factory
             'mobile'       => $fakerFa->mobileNumber(),
             'username'     => $this->faker->userName,
             'password'     => $this->faker->password,
-            'slug'         => $this->faker->word,
+            'slug'         => $this->faker->word.random_int(111111, 999999),
         ];
     }
 

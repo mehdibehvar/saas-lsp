@@ -84,7 +84,7 @@ class PostRepository extends BaseRepository
         // Get IDs first for better performance
         $categoryIds = $post->categories()->pluck('core_terms.id')->toArray();
         $tagIds      = $post->tags()->pluck('core_terms.id')->toArray();
-        $limit = (int) setting('cms_related_posts_count', 5);
+        $limit       = (int) setting('cms_related_posts_count', 5);
 
         if (empty($categoryIds) && empty($tagIds)) {
             return collect();

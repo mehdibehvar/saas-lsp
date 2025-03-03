@@ -24,7 +24,7 @@ import {
   INITIAL_STATES,
   getProductsApiUrl,
 } from './constants';
-import {filterBuilderService} from "../../../../assets/js/app/filterBuilderService";
+import { filterBuilderService } from '../../../../assets/js/app/filterBuilderService';
 const props = defineProps({
   mobile: {
     type: String,
@@ -84,10 +84,12 @@ const handleSelectProduct = (selectedOption, rowIndex) => {
 const loadProforma = async () => {
   proformaLoading.value = true;
   try {
-    const filter = (new filterBuilderService(salesflowApi.GET_PROFORMA_INDEX))
-        .addMultipleValueFilter('type', [2, 3])
-        .withCountRelation(['payments'])
-        .addSort('created_at', 'desc');
+    const filter = new filterBuilderService(salesflowApi.GET_PROFORMA_INDEX)
+      .includeRelation(['payments'])
+      .addMultipleValueFilter('type', [2, 3])
+      .withCountRelation(['payments'])
+      .addSort('created_at', 'desc')
+      .otherParams('mobile', props.mobile);
 
     const response = await get(filter.buildURL());
 
@@ -144,7 +146,7 @@ const handleUpdateExpiresAt = (date) => {
   expiresAt.value = date;
 };
 const validateEntities = (rows) => {
-  for (let row of rows) {
+  for (const row of rows) {
     if (!row.product || !row.product.id) {
       toast(invoiceMessages.PRODUCT_ID_MISSING, 'warning');
       return false;
@@ -188,7 +190,7 @@ async function handleSubmit() {
   });
   if (response.status === true) {
     toast(invoiceMessages.SUBMIT_SUCCESS);
-    proformaIndex.value = [...proformaIndex.value, response.result];
+    proformaIndex.value = [response.result, ...proformaIndex.value];
   }
 
   proformaLoading.value = false;
@@ -240,8 +242,10 @@ async function handleSubmit() {
               <td class="row-num text-secondary">
                 {{ TABLE_CONFIG.COLUMNS.ROW_NUMBER }}
               </td>
-              <td class="text-secondary"
-                :style="{ minWidth: TABLE_CONFIG.STYLES.WIDTH.PRODUCT }">
+              <td
+                class="text-secondary"
+                :style="{ minWidth: TABLE_CONFIG.STYLES.WIDTH.PRODUCT }"
+              >
                 {{ TABLE_CONFIG.COLUMNS.PRODUCT }}
               </td>
               <td

@@ -15,6 +15,22 @@ templates['default'] = {
   },
 };
 
+templates['default-v3'] = {
+  selection: undefined,
+  template: undefined,
+  getResults: function (response) {
+    const data = response.data || {};
+    return {
+      results: Object.entries(data).map(([key, value]) => {
+        return {
+          id: key,
+          text: value,
+        };
+      }),
+    };
+  },
+};
+
 templates['users'] = {
   selection: function (data) {
     if (data.text) {

@@ -2,97 +2,20 @@
 
 namespace App\Modules\SalesFlow\Cart\Http\Transformers\V3\Client;
 
-use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
-use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
-use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Transformers\BaseTransformer;
-use League\Fractal\Resource\Collection;
-use League\Fractal\Resource\Item;
 
 class CouponTransformer extends BaseTransformer
 {
-    protected array $availableIncludes = [
-		'creator',
-		'carts',
-		'items',
-		'ownerEntity',
-        'media'
-	];
+    protected array $availableIncludes = [];
 
-    /** You can un-comment fields that want never present:
-     protected array $hiddenFieldsInTransformMany = [
-		'id',
-		'creator_id',
-		'label',
-		'type',
-		'value',
-		'capacity',
-		'available_count',
-		'is_grouped',
-		'limit_per_user',
-		'apply_separately_to_all',
-	];*/
-
-    /** You can un-comment fields that want never present:
-    protected array $hiddenFieldsInTransformOne = [
-		'id',
-		'creator_id',
-		'label',
-		'type',
-		'value',
-		'capacity',
-		'available_count',
-		'is_grouped',
-		'limit_per_user',
-		'apply_separately_to_all',
-	];*/
-
-    /** You can un-comment fields that want never present:
     protected array $blackListFields = [
-		'id',
-		'creator_id',
-		'label',
-		'type',
-		'value',
-		'capacity',
-		'available_count',
-		'is_grouped',
-		'limit_per_user',
-		'apply_separately_to_all',
-	];*/
-
-    public function includeCreator(Coupon $coupon): Item
-    {
-        $creator = $coupon->creator;
-
-        return $this->item($creator, new SafeUserTransformer($this->request), 'creator');
-    }
-
-    public function includeCarts(Coupon $coupon): Collection
-    {
-        $carts = $coupon->carts;
-
-        return $this->collection($carts, new CartTransformer($this->request), 'carts');
-    }
-
-    public function includeItems(Coupon $coupon): Collection
-    {
-        $items = $coupon->items;
-
-        return $this->collection($items, new CartItemTransformer($this->request), 'items');
-    }
-
-    public function includeOwnerEntity(Coupon $coupon): Item
-    {
-        $ownerEntity = $coupon->ownerEntity;
-
-        return $this->item($ownerEntity, new CouponTransformer($this->request), 'ownerEntity');
-    }
-
-    public function includeMedia(Coupon $coupon): Collection
-    {
-        $media = $coupon->media;
-
-        return $this->collection($media, new MediaTransformer($this->request), 'media');
-    }
+        'creator_id',
+        'owner_type',
+        'owner_id',
+        'apply_separately_to_all',
+        'limit_per_user',
+        'is_grouped',
+        'must_have_entities',
+        'deleted_at',
+    ];
 }

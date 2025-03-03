@@ -286,7 +286,7 @@
                     </p>
                 @endif
 
-                @if(!empty($clientUrl = setting('client_url')))
+                @if(!empty($clientUrl = setting('_env_client_url')))
                     <p
                         style="text-align:center !important;margin-bottom: 0; font-size: 13px; line-height: 24px; font-family: Vazir, 'Helvetica', Arial, sans-serif; font-weight: 400; text-decoration: none; color: #ffffff;">
                         <a target="_blank" style="text-decoration: underline; color: #ffffff;"
@@ -326,7 +326,7 @@
                     ساخته شده با عشق و دانش در
                 <hr/>
                 <a style="text-align:center;text-decoration: none; color: #919293;"
-                   href="{{ setting('client_url') }}">
+                   href="{{ setting('_env_client_url') }}">
                     <u>{{setting('brand_name_en')}}</u>
                     <u>{{setting('brand_name_fa')}}</u>
                 </a>

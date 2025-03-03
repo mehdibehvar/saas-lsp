@@ -6,6 +6,7 @@ import { handleAfterSuccess } from './utilities/v3-successHandler';
 export const handleSubmitForm = async (form) => {
   const submitBtn = form.find('button:not([type=button]),[type=submit]');
   const url = form.attr('action');
+  const redirectRoutName = form.data('redirect-route-name');
   const afterSuccessAction = form.data('after-success');
   const method = form.attr('method');
   const payload = new FormData(form[0]);
@@ -26,7 +27,7 @@ export const handleSubmitForm = async (form) => {
       response.success ||
       response.status === 200
     ) {
-      handleAfterSuccess(response.data, afterSuccessAction);
+      handleAfterSuccess(response.data, afterSuccessAction,redirectRoutName);
       submitBtn.removeClass('spinner-left');
     } else {
       v3handleError(form, response);
