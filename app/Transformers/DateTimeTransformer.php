@@ -119,6 +119,7 @@ class DateTimeTransformer extends BaseTransformer
                 'dayOfWeek' => $jalaliDate->format('%A'),
                 'month'     => $jalaliDate->format('%B'),
                 'year'      => $jalaliDate->year,
+                'dayMonth'  => $jalaliDate->format('j %B'),
                 'diff'      => $this->diffForHuman,
                 'gregorian' => [
                     'default'   => $this->short,

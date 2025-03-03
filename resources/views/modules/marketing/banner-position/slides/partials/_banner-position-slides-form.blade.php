@@ -66,14 +66,14 @@ $unique_id = create_unique_id();
         <div class="input-group">
             <label>تاریخ شروع نمایش</label>
             <input type="text" class="datepicker ltr" name="starts_at"
-                   value="{{$bannerPositionSlide?->starts_at->main ? \Carbon\Carbon::parse($bannerPositionSlide?->starts_at->main) : '' }}">
+                   value="{{$bannerPositionSlide?->starts_at?->main ? \Carbon\Carbon::parse($bannerPositionSlide?->starts_at->main) : '' }}">
         </div>
     </div>
     <div class="col-lg-6 col-12">
         <div class="input-group">
             <label>تاریخ پایان نمایش</label>
             <input type="text" class="datepicker ltr" name="ends_at"
-                   value="{{$bannerPositionSlide?->ends_at->main ? \Carbon\Carbon::parse($bannerPositionSlide?->ends_at->main) : '' }}">
+                   value="{{$bannerPositionSlide?->ends_at?->main ? \Carbon\Carbon::parse($bannerPositionSlide?->ends_at->main) : '' }}">
         </div>
     </div>
     <div class="col-lg-6 col-12">

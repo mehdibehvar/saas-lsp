@@ -9,9 +9,8 @@
     <div class="dash-content">
         <section>
             <div class="header p-0 card-info sticky-header">
-                @if(isset($bannerStatusUrls))
                     <div class="d-flex align-items-center justify-content-between gap-x-2">
-                        <a href="{{$bannerStatusUrls->get('active')}}"
+                        <a href="{{$data['BannerPositionShowData']->result->active_slides_url}}"
                            class="item">
                             <i class="icon si-image-check"></i>
                             <div class="text">
@@ -19,7 +18,7 @@
                         فعال</span>
                             </div>
                         </a>
-                        <a href="{{$bannerStatusUrls->get('inactive')}}"
+                        <a href="{{$data['BannerPositionShowData']->result->inactive_slides_url}}"
                            class="item">
                             <i class="icon si-image-cross"></i>
                             <div class="text">
@@ -28,7 +27,6 @@
                             </div>
                         </a>
                     </div>
-                @endif
 
                 @include('Component::search-box', ['parent_class' => 'item py-0 me-auto','input_class' => 'start'])
                 <div class="col-lg-2 col-sm-2 col-2 px-2">
@@ -59,8 +57,8 @@
             <div class="content">
                 @relativeInclude('partials._banner-position-slides-form', [
                         'bannerPositionSlide' => null,
-                        'bannerPosition' => $bannerPosition ,
-                        'backUrl'  => isset($bannerStatusUrls) ? $bannerStatusUrls->get('active') : null,
+                        'bannerPosition' => $data['BannerPositionShowData']->result ,
+                        'backUrl'  => $data['BannerPositionShowData']->result->active_slides_url,
                       ])
             </div>
         </div>

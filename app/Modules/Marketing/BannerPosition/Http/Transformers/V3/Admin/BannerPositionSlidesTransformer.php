@@ -47,14 +47,14 @@ class BannerPositionSlidesTransformer extends BaseTransformer
         return $this->item($position, new BannerPositionTransformer($this->request), 'position');
     }
 
-    public function addImage(BannerPositionSlides $bannerContent): array
+    public function addImage(BannerPositionSlides $bannerPositionSlides): array
     {
-        return $bannerContent->image;
+        return $bannerPositionSlides->image;
     }
 
-    public function includeMedia(BannerPositionSlides $bannerContent): Collection
+    public function includeMedia(BannerPositionSlides $bannerPositionSlides): Collection
     {
-        $media = $bannerContent->media;
+        $media = $bannerPositionSlides->media;
 
         return $this->collection($media, new MediaTransformer($this->request), 'media');
     }

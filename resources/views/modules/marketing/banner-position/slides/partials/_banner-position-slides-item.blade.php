@@ -17,7 +17,7 @@
                     <div class="title fw-700">
                         <span>
                             <div class="md">بازه نمایش</div>
-                            <small class="subtitle">{{$formatStartFaDate($bannerPositionSlide->starts_at->jalali)}} تا {{$formatStartFaDate($bannerPositionSlide->ends_at->jalali)}}</small>
+                            <small class="subtitle">{{$bannerPositionSlide->starts_at?->human->dayMonth}} تا {{$bannerPositionSlide->ends_at?->human->dayMonth}}</small>
                         </span>
                     </div>
                 </div>
@@ -46,7 +46,8 @@
             <div class="mt-3">
                 @relativeInclude('_banner-position-slides-form', [
                       'bannerPositionSlide' => $bannerPositionSlide,
-                      'backUrl'  => $bannerStatusUrls->get('active'),
+                      'backUrl'  => $data['BannerPositionShowData']->result->active_slides_url,
+                      'bannerPosition' => $data['BannerPositionShowData']->result ,
                       ])
             </div>
         </div>
