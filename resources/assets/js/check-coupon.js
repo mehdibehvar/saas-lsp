@@ -1,26 +1,42 @@
-$(document).ready(function () {
+document.addEventListener('DOMContentLoaded', function () {
     const SELECTORS = {
-        COUPON_INPUT: '#qpay-form input[name="coupon"]',
-        COUPON_ERROR: '#coupon-error'
+        FORM: '#qpay-form',
+        COUPON_INPUT: 'input[name="coupon"]',
+        COUPON_ERROR: 'coupon-error'
     };
 
     const DEBOUNCE_DELAY = 1000;
 
-    const couponTag = $(SELECTORS.COUPON_INPUT);
-    if (!couponTag.length) {
-        console.warn('فیلد کوپن یافت نشد.');
+    const form = document.querySelector(SELECTORS.FORM);
+    if (!form) {
+        console.warn('فرم پرداخت سریع یافت نشد.');
+        return;
+    }
+
+    const couponInput = form.querySelector(SELECTORS.COUPON_INPUT);
+    if (!couponInput) {
+        console.warn('فیلد کوپن در فرم پرداخت سریع یافت نشد.');
         return;
     }
 
     let couponErrorTag = null;
     let timeout = null;
 
+    function createCouponErrorElement() {
+        const errorDiv = document.createElement('div');
+        errorDiv.id = SELECTORS.COUPON_ERROR;
+        errorDiv.style.fontSize = '12px';
+        errorDiv.style.display = 'inline-block';
+        return errorDiv;
+    }
+
     function showCouponError(message, color) {
         if (!couponErrorTag) {
-            couponErrorTag = $('<div id="coupon-error" style="font-size: 12px; display: inline-block;"></div>');
-            couponTag.after(couponErrorTag);
+            couponErrorTag = createCouponErrorElement();
+            couponInput.parentNode.insertBefore(couponErrorTag, couponInput.nextSibling);
         }
-        couponErrorTag.text(message).css('color', color);
+        couponErrorTag.textContent = message;
+        couponErrorTag.style.color = color;
     }
 
     function removeCouponError() {
@@ -30,15 +46,20 @@ $(document).ready(function () {
         }
     }
 
-    function checkCoupon(couponValue) {
-        const form = couponTag.closest('form');
-        if (!form.length) {
+    function checkCoupon() {
+        const form = couponInput.closest('form');
+        if (!form) {
             console.warn('فرم والد یافت نشد.');
             return;
         }
 
-        const formData = Object.fromEntries(new FormData(form[0]).entries());
-        const url = form.attr('action') + '/coupon';
+        const formData = new FormData(form);
+        const jsonData = {};
+        formData.forEach((value, key) => {
+            jsonData[key] = value;
+        });
+
+        const url = form.action + '/coupon';
 
         fetch(url, {
             method: "POST",
@@ -46,27 +67,29 @@ $(document).ready(function () {
                 "Content-Type": "application/json",
                 "X-Requested-With": "XMLHttpRequest",
             },
-            body: JSON.stringify(formData),
+            body: JSON.stringify(jsonData),
         })
             .then(response => response.json())
             .then(json => {
-                if (json.data.valid) {
-                    showCouponError(json.message, 'green');
+                if (json?.data?.valid) {
+                    showCouponError(json.message || 'کوپن معتبر است.', 'green');
                 } else {
-                    showCouponError(json.message, 'red');
+                    showCouponError(json.message || 'کوپن نامعتبر است.', 'red');
                 }
+            })
+            .catch(error => {
+                console.error('خطا در بررسی کوپن:', error);
+                showCouponError('خطا در بررسی کوپن. لطفاً دوباره تلاش کنید.', 'red');
             });
     }
 
-    couponTag.on('input', function () {
+    couponInput.addEventListener('input', function () {
         clearTimeout(timeout);
 
-        const couponValue = $(this).val().trim();
+        const couponValue = couponInput.value.trim();
 
         if (couponValue) {
-            timeout = setTimeout(() => {
-                checkCoupon(couponValue);
-            }, DEBOUNCE_DELAY);
+            timeout = setTimeout(() => checkCoupon(), DEBOUNCE_DELAY);
         } else {
             removeCouponError();
         }
