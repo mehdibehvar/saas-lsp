@@ -24,12 +24,12 @@
 
             <div class="list-col align-items-end">
                 @if($bannerPositionSlide->is_active)
-                    <span class="badge-success-light w-md-100 w-fit">
-                    <span class="d-none d-md-inline">فعال</span>
+                    <span class="badge-success-light sm w-fit">
+                    <span class="d-md-inline">فعال</span>
                 </span>
                 @else
-                    <span class="badge-danger-light w-md-100 w-fit">
-                    <span class="d-none d-md-inline">غیرفعال</span>
+                    <span class="badge-danger-light sm w-fit">
+                    <span class="d-md-inline">غیرفعال</span>
                 </span>
                 @endif
             </div>
