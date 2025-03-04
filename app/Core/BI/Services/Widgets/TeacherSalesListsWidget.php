@@ -52,7 +52,7 @@ class TeacherSalesListsWidget extends BaseWidget implements WidgetTabable
                     ->where('entity_type', 'users')
                     ->where('entity_id', $this->user->id)
             )
-            ->with('entity:id,title,meta', 'user:id,real_name,display_name')
+            ->with('entity:id,title,meta', 'user:id,real_name,display_name,username,mobile')
             ->whereHas('user', static fn ($query) => $query
                 ->when(
                     $search,
@@ -67,9 +67,10 @@ class TeacherSalesListsWidget extends BaseWidget implements WidgetTabable
         $list = (new Listing());
 
         foreach ($accounting as $account) {
+            $user = $account->user->full_name ?? $account->user->username ?? $account->user->mobile ?? 'کاربر بی نام';
             $list->makeRow(
                 $list->makeImageColumn($account->entity->icon_multi_color['url'] ?? '', $account->entity->title_short),
-                $list->makeTitleSubtitleColumn($account->user->full_name, $account->entity->title_short),
+                $list->makeTitleSubtitleColumn($user, $account->entity->title_short),
                 $list->makeTextColumn(summary_nice_price($account->sum_amount)),
                 $list->makeTitleSubtitleColumn(nice_date($account->created_at), Carbon::parse($account->created_at)->format('H:i')),
                 $list->makeIconColumn('si-alert-circle', ColorEnum::Warning)
