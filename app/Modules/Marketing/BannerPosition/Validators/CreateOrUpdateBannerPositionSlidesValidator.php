@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Modules\Marketing\BannerPosition\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
+use App\Modules\Marketing\BannerPosition\Rules\UniqueBannerSlideOrderRule;
 
 class CreateOrUpdateBannerPositionSlidesValidator extends EntityValidator
 {
@@ -34,7 +35,13 @@ class CreateOrUpdateBannerPositionSlidesValidator extends EntityValidator
             'starts_at'                  => ['nullable','date'],
             'ends_at'                    => ['nullable','date'],
             'display_time_counter_hours' => ['nullable','integer'],
-            'sort_order'                 => ['required','integer'],
+            'sort_order'                 => [
+                'required',
+                'integer',
+                new UniqueBannerSlideOrderRule(
+                    $this->requestData['banner_position_id'],
+                    $this->requestData['banner_position_slide_id']
+                )],
             'is_active'                  => ['required','boolean'],
             'unique_id'                  => ['string','size:32'],
         ];

@@ -85,7 +85,7 @@ class BannerPositionSlidesService
             $bannerPositionSlid = $this->repository->findOrFail($bannerPositionSlidId);
             $bannerPositionSlid->update($data);
         } catch (ModelNotFoundException $e) {
-            throw new \Exception('Banner PositionSlid not found.');
+            throw new \Exception('Banner Position Slide not found.');
         }
 
         return $bannerPositionSlid;
