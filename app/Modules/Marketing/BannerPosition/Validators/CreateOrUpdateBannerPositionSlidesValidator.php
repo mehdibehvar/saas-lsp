@@ -39,8 +39,8 @@ class CreateOrUpdateBannerPositionSlidesValidator extends EntityValidator
                 'required',
                 'integer',
                 new UniqueBannerSlideOrderRule(
-                    $this->requestData['banner_position_id'],
-                    $this->requestData['banner_position_slide_id']
+                    banner_position_id: $this->requestData['banner_position_id'],
+                    slide_id: $this->requestData['banner_position_slide_id'] ?? null,
                 )],
             'is_active'                  => ['required','boolean'],
             'unique_id'                  => ['string','size:32'],
