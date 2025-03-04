@@ -54,6 +54,7 @@ class Handler extends ExceptionHandler
         HttpResponseException::class,
         LSPInvalidData::class,
         ThrottleRequestsException::class,
+        BusinessException::class,
     ];
 
     /**

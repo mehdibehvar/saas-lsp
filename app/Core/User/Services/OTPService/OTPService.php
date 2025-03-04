@@ -96,7 +96,10 @@ class OTPService
         $notifyData = new NotificationRecipientDto($content, $this->getRecipientData($uniqueKey, $user));
         $notifyData->addTemplate($tempCode->channel, $template);
 
-        AnonymousNotification::send($notifyData);
+        $hasBeenSent = AnonymousNotification::sendNow($notifyData);
+        if (! $hasBeenSent) {
+            throw OTPException::sendingCodeFailed();
+        }
 
         return new OTPResponse($uniqueKey->value, $channel);
     }
@@ -113,7 +116,7 @@ class OTPService
             return new SmsOTPTemplate((string) $tempCode->code, $signature);
         }
 
-        throw new \RuntimeException('Channel is invalid!');
+        throw OTPException::invalidChannel();
     }
 
     private function create(
