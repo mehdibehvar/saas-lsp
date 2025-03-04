@@ -68,7 +68,7 @@ final class InvoiceShowApiTest extends ReceivableTestBase
         $this->assertSuccessAPIResponse($response);
         $result = $response->json('result');
         self::assertSame($user->id, $result['user_id']);
-        self::assertSame($price, $result['final_price']);
+        self::assertSame($price, $result['final_price']['main']);
         self::assertSame($itemsCount, $result['items_count']);
         self::assertSame($isInstallment, $result['is_installment']);
     }
