@@ -5,11 +5,11 @@ namespace App\Core\BPMS\Tests\Feature\Workflow\Web;
 use App\Core\BPMS\Tests\WorkflowProvider;
 use Tests\WebTestBase;
 
-class AddWorkflowScreenWebTest extends WebTestBase
+class CreateWorkflowScreenWebTest extends WebTestBase
 {
     use WorkflowProvider;
 
-    public function test_displaying_add_workflow_page(): void
+    public function test_displaying_create_page(): void
     {
         // Act
         $response = $this->actingAsAdmin()
@@ -17,6 +17,9 @@ class AddWorkflowScreenWebTest extends WebTestBase
 
         // Asserts
         $response->assertOk();
+        $response->assertSee(
+            trans('bpms::view.workflow_data_not_exists')
+        );
     }
 
     private function getRoute(): string

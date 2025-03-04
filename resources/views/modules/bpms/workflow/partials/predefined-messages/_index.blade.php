@@ -28,7 +28,7 @@
                 </div>
             </div>
         @else
-            <div class="alert bg-warning">در ابتدا باید اطلاعات فرایند را وارد کنید.</div>
+            <div class="alert bg-warning">{{ trans('bpms::view.workflow_data_not_exists') }}</div>
         @endif
     </div>
 </div>
