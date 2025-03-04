@@ -64,10 +64,10 @@ class V3RoutesAdaptor
      */
     private static function processController(V3RouteControllerDTO $controllerDTO)
     {
-        $controller = resolve($controllerDTO->getController());
         $method = $controllerDTO->getControllerMethod();
         $request = self::prepareRequest($controllerDTO);
 
+        $controller = resolve($controllerDTO->getController());
         $responseData = self::executeController($controller, $method, $controllerDTO, $request);
 
         return self::processResponseData($responseData);
@@ -81,7 +81,7 @@ class V3RoutesAdaptor
         $request = clone request();
         $request->replace([]);
         if (($v3Params = $controllerDTO->getV3Params()) !== null) {
-            $request = self::applyRequestModifierMiddleware($request, $v3Params());
+            $request = Request::createFrom($request->merge($v3Params()), request());
         }
 
         return $request;
@@ -116,20 +116,6 @@ class V3RoutesAdaptor
         return $controller->{$method}(...$params);
     }
 
-    /**
-     * @throws Exception
-     */
-    private static function applyRequestModifierMiddleware(Request $request, array $params)
-    {
-        $encodedParams = str_replace(',', '|*|', json_encode($params));
-
-        return (new RequestModifierMiddleware())
-            ->handle(
-                $request,
-                fn ($request) => $request,
-                $encodedParams
-            );
-    }
 
     private static function makePaginator(object $pageData, Collection $data): LengthAwarePaginator
     {
