@@ -90,7 +90,7 @@ class ProductItemCacheHandler implements CacheHandler
                 ->where('model_id', $productItemId);
         }
 
-        return $query->sum('custom_properties->duration');
+        return (float) $query->sum('custom_properties->duration');
     }
 
     public function itemCount(int $productItemId, string $eventName): int
