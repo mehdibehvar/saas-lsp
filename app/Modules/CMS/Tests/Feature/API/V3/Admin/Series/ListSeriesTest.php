@@ -114,7 +114,7 @@ final class ListSeriesTest extends APITestBase
         ]);
 
         // Act
-        $response = $this->getJson($this->getRoute() . '?search=Target');
+        $response = $this->getJson($this->getRoute() . '?search=title_en:Target&searchFields=title_en');
 
         // Assert
         $this->assertSuccessAPIResponse($response);

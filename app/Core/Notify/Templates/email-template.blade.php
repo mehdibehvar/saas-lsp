@@ -247,7 +247,7 @@
                 </p>
 
                 <!-- Start button (You can change the background colour by the hex code below) -->
-                <a href="{{ setting('client_url') }}/auth" target="_blank"
+                <a href="{{ setting('_env_client_url') }}/auth" target="_blank"
                    style="background-color: {{ setting('primary_color', '#2978a0') }}; font-size: 15px; line-height: 22px; font-family: 'Helvetica', Arial, sans-serif; font-weight: normal; text-decoration: none; padding: 12px 15px; color: #ffffff; border-radius: 5px; display: inline-block; mso-padding-alt: 0;">
                     <!--[if mso]>
           <i style="letter-spacing: 25px; mso-font-width: -100%; mso-text-raise: 30pt;">&nbsp;</i>
@@ -287,7 +287,7 @@
                 <p
                         style="margin-bottom: 0; font-size: 13px; line-height: 24px; font-family: 'Helvetica', Arial, sans-serif; font-weight: 400; text-decoration: none; color: #ffffff;">
                     <a target="_blank" style="text-decoration: underline; color: #ffffff;"
-                       href="{{ setting('client_url') }}">
+                       href="{{ setting('_env_client_url') }}">
                         7learn.com
                     </a>
                 </p>
@@ -320,7 +320,7 @@
                 <p
                         style="font-size: 12px; line-height: 12px; font-family: 'Helvetica', Arial, sans-serif; font-weight: normal; text-decoration: none; color: #919293; margin-top: 30px;">
                     ساخته شده با عشق و دانش در <a style="text-decoration: none; color: #919293;"
-                                                  href="{{ setting('client_url') }}">
+                                                  href="{{ setting('_env_client_url') }}">
                         <hr/>
                         <u>{{setting('brand_name_en')}}</u>
                         <u>{{setting('brand_name_fa')}}</u>

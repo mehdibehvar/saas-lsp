@@ -4,9 +4,8 @@ namespace App\Modules\LMS\Product\Tests\Feature\Product\Admin\V3;
 
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Tests\APITestBase;
-use Tests\APITestInterface;
 
-class LMSProductItemUpdateAPITest extends APITestBase implements APITestInterface
+class LMSProductItemUpdateAPITest extends APITestBase
 {
     public function test_update_product_item_in_editor_successfully()
     {

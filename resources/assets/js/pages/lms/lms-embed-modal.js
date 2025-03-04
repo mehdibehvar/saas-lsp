@@ -110,6 +110,7 @@ $(function () {
     const formElement = document.createElement('form');
     formElement.setAttribute('action', action);
     formElement.setAttribute('method', method);
+    formElement.setAttribute('id', 'qpay-form');
 
     const lineBreak = document.createTextNode('\n');
     formElement.appendChild(lineBreak);
@@ -127,7 +128,11 @@ $(function () {
 
       if (!formInput) return;
 
-      changeCopyValue(value)
+      if (value.includes('coupon')) {
+        value = value+'\n'+getScriptCheckCoupon()
+      }
+
+      changeCopyValue(value);
       formInput.val(value).trigger('input');
     } catch (error) {
       console.error('Error updating textarea:', error);
@@ -146,16 +151,27 @@ $(function () {
     }
   }
 
+  function getScriptCheckCoupon() {
+    const baseUrl = import.meta.env.APP_URL
+    return `<script src="${baseUrl}/js/check-coupon.js"></script>`;
+  }
+
+  function getModalAndDomain() {
+    const modal = safeGetElement(SELECTORS.MODAL);
+    if (!modal) return null;
+
+    const domain = modal.data('domain');
+    if (!domain) {
+      console.error('Domain data attribute is missing');
+      return null;
+    }
+
+    return { modal, domain };
+  }
+
   $(document).on('click', '.btn-export-embed', function () {
     try {
-      const modal = safeGetElement(SELECTORS.MODAL);
-      if (!modal) return;
-
-      const domain = modal.data('domain');
-      if (!domain) {
-        console.error('Domain data attribute is missing');
-        return;
-      }
+      const { modal, domain } = getModalAndDomain();
 
       modal.css('display', 'flex');
 

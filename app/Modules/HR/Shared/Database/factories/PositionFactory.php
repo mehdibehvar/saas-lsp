@@ -17,7 +17,7 @@ class PositionFactory extends Factory
             'name_en'  => $this->faker->name(),
             'is_hiring' => $this->faker->boolean(),
             'meta' => json_encode([]),
-            'roles' => [Role::factory()->create()->id],
+            'roles' => [],
         ];
     }
 }

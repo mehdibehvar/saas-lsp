@@ -109,6 +109,9 @@ class CartTransformer extends BaseTransformer
     public function addPaidProgressPercent(Cart $cart): float
     {
         $total     = $cart->payments->count();
+        if (0 === $total) {
+            return 0;
+        }
         $paidCount = $this->addInstallmentPaidCount($cart);
 
         return floor(($paidCount / $total) * 100);

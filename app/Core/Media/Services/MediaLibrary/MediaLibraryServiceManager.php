@@ -50,6 +50,7 @@ use App\Core\Media\Utilities\MediaObjectGenerator;
 use App\Core\Media\Utilities\MediaTimeLogger;
 use App\Core\Media\Utilities\MimeTypeManager;
 use App\Core\User\Repositories\UserRepository;
+use App\Exceptions\AuthenticateException;
 use App\Modules\HR\Shared\Utilities\EmployeePositionUtility;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Services\EntitiesMapService;
@@ -684,23 +685,28 @@ class MediaLibraryServiceManager implements MediaService
         }
     }
 
+    /**
+     * @throws \App\Exceptions\AuthenticateException
+     */
     private function runMediaCustomRule(string $entityIdentity, $file, ?string $collectionName): void
     {
         if (!str($entityIdentity)->contains(',')) {
             return;
         }
-        list($entityType, $entityId) = explode(',', $entityIdentity);
+        [$entityType, $entityId] = explode(',', $entityIdentity);
         if (!$entityType || !$entityId) {
             return;
         }
         $realModel = $this->getRealModel($entityType, (int) $entityId, RoleLevel::Editor, false);
 
+        /** @var ?\App\Core\Media\Services\MediaLibrary\MediaCustomRule $rule*/
         $rule = $realModel->getMediaCustomRule($collectionName ? MediaCollectionEnum::from($collectionName) : null);
 
         if (!$rule) {
             return;
         }
 
+        $this->checkAuth($rule);
         $this->validateFileSize($file->getSize(), $rule->size);
         $this->validateMimeType($file->getMimeType(), $rule->mimeTypes);
     }
@@ -857,5 +863,15 @@ class MediaLibraryServiceManager implements MediaService
     private function getAllowedFileSizeFromCollectionName(string $collectionName): ?int
     {
         return MimeTypeManager::getMediaCollectionFileSize(MediaCollectionEnum::from($collectionName));
+    }
+
+    /**
+     * @throws \App\Exceptions\AuthenticateException
+     */
+    private function checkAuth(?MediaCustomRule $rule): void
+    {
+        if ($rule->requiredAuth && ! Auth::check()) {
+            throw AuthenticateException::notLoggedIn();
+        }
     }
 }

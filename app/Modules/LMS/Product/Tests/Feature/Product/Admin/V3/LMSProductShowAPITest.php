@@ -8,9 +8,8 @@ use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Services\FilterBuilderService;
 use Tests\APITestBase;
-use Tests\APITestInterface;
 
-class LMSProductShowAPITest extends APITestBase implements APITestInterface
+class LMSProductShowAPITest extends APITestBase
 {
     public function test_fetch_product_with_items_in_editor_successfully()
     {

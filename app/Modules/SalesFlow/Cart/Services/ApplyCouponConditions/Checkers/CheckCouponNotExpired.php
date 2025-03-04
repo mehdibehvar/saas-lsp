@@ -18,22 +18,21 @@ declare(strict_types = 1);
 namespace App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers;
 
 use App\Core\General\Services\ResponseFactory\AccessResponse;
-use App\Core\User\Entities\User;
-use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
+use App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\CheckApplyCouponDTO;
 use App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Contracts\ApplyChecker;
 
 class CheckCouponNotExpired extends ApplyChecker
 {
-    private const ACCESS_DENY = 'کدتخفیف شما منقضی شده است';
+    private const ACCESS_DENY = 'کد تخفیف %s تا تاریخ %s معتبر بوده و متاسفانه دیگر قابل استفاده نیست.';
 
-    public function check(User $user, Coupon $coupon, Cart $cart): AccessResponse
+    public function check(CheckApplyCouponDTO $DTO): AccessResponse
     {
-        if ($this->isExpired($coupon)) {
-            return AccessResponse::deny(self::ACCESS_DENY);
+        if ($this->isExpired($DTO->coupon)) {
+            return AccessResponse::deny(sprintf(self::ACCESS_DENY, $DTO->coupon->label, verta($DTO->coupon->expires_at)->format('Y-m-d')));
         }
 
-        return parent::check($user, $coupon, $cart);
+        return parent::check($DTO);
     }
 
     private function isExpired(Coupon $coupon): bool

@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -49,8 +49,7 @@ class AccessManager
             // ->setNext(new UnverifiedMobileDenieder())
             // ->setNext(new UnverifiedEmailDenieder())
             ->setNext(new UserAccessVerifier())
-            ->setNext(new OfficialAccessVerifier())
-        ;
+            ->setNext(new OfficialAccessVerifier());
 
         return $verifier->verify($request);
     }
@@ -62,8 +61,7 @@ class AccessManager
             ->setNext(new ShieldManagementRoutes('sanctum'))
             ->setNext(new AdminAccessVerifier())
             ->setNext(new RequestMethodAccessor())
-            ->setNext(new GuestUserDenieder('sanctum'))
-        ;
+            ->setNext(new GuestUserDenieder('sanctum'));
 
         return $verifier->verify($request);
     }

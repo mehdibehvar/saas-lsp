@@ -100,7 +100,7 @@ class UserController extends Controller
 
         (new EmployeeService($createdUser))->save(EmployeeDTO::fromRequest($request));
 
-        $this->userService->notifyUser($validator, $createdUser, $password);
+        $this->userService->notifyUser($validator, $createdUser, (string) $password);
 
         return JsonResponse::success('کاربر ایجاد شد');
     }

@@ -61,7 +61,7 @@ final class ListHookTest extends APITestBase
         ]);
 
         // Act
-        $response = $this->getJson($this->getRoute() . '?search=Specific');
+        $response = $this->getJson($this->getRoute() . '?search=title_en:Specific&searchFields=title_en');
 
         // Assert
         $this->assertSuccessAPIResponse($response);

@@ -24,18 +24,21 @@ use App\Core\Comment\Enums\CommentStatus;
 use App\Core\General\Utilities\DateTime;
 use App\Core\General\Utilities\Lang;
 use App\Core\General\Utilities\StringUtility;
+use App\Core\Media\Entities\MediaLibrary;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaDefaultsEnum;
 use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Media\Utilities\MediaTransformUtility;
+use App\Core\Persona\Traits\HasPersonas;
 use App\Core\Term\Entities\HasTerm;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use App\Modules\CMS\Database\Factories\PostFactory;
 use App\Modules\CMS\Enums\PostStatus;
 use App\Modules\CMS\Enums\PostType;
+use App\Traits\CacheableModel;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -62,7 +65,6 @@ use Qirolab\Laravel\Reactions\Traits\Reactable;
  * @property PostStatus $status
  * @property string     $note
  * @property Carbon     $deadline
- * @property array      $persona_ids
  * @property Carbon     $created_at
  * @property Carbon     $updated_at
  * @property Carbon     $published_at
@@ -72,12 +74,26 @@ use Qirolab\Laravel\Reactions\Traits\Reactable;
  */
 class Post extends BaseModel implements ReactableInterface, HasCoreMedia
 {
+    use CacheableModel;
     use HasAttachment;
     use HasFactory;
+    use HasPersonas;
     use HasTerm;
     use InteractsWithCoreMedia;
     use Reactable;
     use SoftDeletes;
+
+    // Cache key for model
+    public static array $cacheKey = [
+        'uploaded_media_count' => [
+            'relatedEntity' => MediaLibrary::class,
+            'cast'          => 'int',
+        ],
+        'uploaded_gallery_count' => [
+            'relatedEntity' => MediaLibrary::class,
+            'cast'          => 'int',
+        ],
+    ];
 
     protected $table = 'cms_posts';
 
@@ -94,7 +110,6 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
         'status',
         'note',
         'deadline',
-        'persona_ids',
         'creator_id',
         'published_at',
         'vocabulary_en',
@@ -102,12 +117,13 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
     ];
 
     protected $casts = [
-        'seo'          => 'array',
+        'seo'          => 'json',
+        'meta'         => 'json',
+        'properties'   => 'json',
         'type'         => PostType::class,
         'status'       => PostStatus::class,
         'published_at' => 'datetime',
-        'meta'         => 'array',
-        'persona_ids'  => 'array',
+        'deadline'     => 'datetime',
     ];
 
     public function getModuleName(): string

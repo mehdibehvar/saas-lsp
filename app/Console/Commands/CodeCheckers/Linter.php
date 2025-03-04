@@ -52,6 +52,7 @@ class Linter extends Command
     public function handle(DirectoriesHelper $directoriesHelper)
     {
         ini_set('memory_limit', '-1');
+        ini_set('max_execution_time', '0');
 
         $dirs = $this->getDirectoriesToLint($directoriesHelper);
         $fixAction = $this->getFixAction();
@@ -115,6 +116,7 @@ class Linter extends Command
 
         $linterCommand = $this->prepareLinterCommand($fileOrDirectory, $linter);
         $process = new Process($linterCommand);
+        $process->setTimeout(null); // Disable timeout
         $process->run();
 
         if (! $process->isSuccessful()) {

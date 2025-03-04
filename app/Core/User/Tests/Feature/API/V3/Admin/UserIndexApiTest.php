@@ -76,6 +76,6 @@ class UserIndexApiTest extends APITestBase
 
     private function getRoute(array $data = []): string
     {
-        return route('user.index', $data);
+        return route('core.user.api.admin.v3.user.index', $data);
     }
 }

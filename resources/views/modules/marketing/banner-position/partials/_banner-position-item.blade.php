@@ -11,7 +11,7 @@
                 </div>
             </div>
             <div class="d-flex align-items-center">
-                <a href="{{$promotionPosition->banner_slides_url}}"
+                <a href="{{$promotionPosition->active_slides_url}}"
                    class="row-icon btn-circle sm si-image-3" data-tooltip="مدیریت بنرهای جایگاه"></a>
             </div>
         </div>

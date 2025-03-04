@@ -17,7 +17,9 @@ declare(strict_types = 1);
 
 namespace App\Modules\CMS\Tests\Feature\API\V3\Admin\Post;
 
+use App\Core\Term\Entities\Term;
 use App\Modules\CMS\Entities\Post;
+use App\Modules\CMS\Enums\PostStatus;
 use App\Modules\CMS\Enums\PostType;
 use Tests\APITestBase;
 
@@ -51,7 +53,7 @@ final class StorePostTest extends APITestBase
         // Assert
         $this->assertSuccessAPIResponse($response);
         $this->assertDatabaseHas('cms_posts', [
-            'title'      => $data['title'],
+            'title'      => $data['post_title'],
             'slug'       => $data['slug'],
             'creator_id' => $this->user->id,
         ]);
@@ -127,22 +129,19 @@ final class StorePostTest extends APITestBase
                     'field' => 'slug',
                 ],
                 [
-                    'field' => 'wp_slug',
-                ],
-                [
-                    'field' => 'content',
-                ],
-                [
                     'field' => 'type',
-                ],
-                [
-                    'field' => 'creator_id',
                 ],
                 [
                     'field' => 'author_id',
                 ],
                 [
-                    'field' => 'title',
+                    'field' => 'post_title',
+                ],
+                [
+                    'field' => 'status',
+                ],
+                [
+                    'field' => 'main_category',
                 ],
             ],
         ]);
@@ -161,14 +160,16 @@ final class StorePostTest extends APITestBase
     private function getDefaultPostData(array $overrides = []): array
     {
         return array_merge([
-            'title'      => 'Test Post',
-            'slug'       => 'test-post',
-            'type'       => PostType::Post,
-            'content'    => 'Test content for the post',
-            'excerpt'    => 'Test excerpt',
-            'wp_slug'    => 'test-post',
-            'creator_id' => $this->user->id ?? null,
-            'author_id'  => $this->user->id  ?? null,
+            'post_title'    => 'Test Post',
+            'slug'          => 'test-post',
+            'type'          => PostType::Post,
+            'main_category' => Term::factory()->create()->id,
+            'content'       => 'Test content for the post',
+            'excerpt'       => 'Test excerpt',
+            'wp_slug'       => 'test-post',
+            'creator_id'    => $this->user->id ?? null,
+            'author_id'     => $this->user->id ?? null,
+            'status'        => PostStatus::Published,
         ], $overrides);
     }
 

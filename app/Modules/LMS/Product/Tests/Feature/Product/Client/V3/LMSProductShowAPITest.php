@@ -9,9 +9,8 @@ use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Tests\APITestBase;
-use Tests\APITestInterface;
 
-class LMSProductShowAPITest extends APITestBase implements APITestInterface
+class LMSProductShowAPITest extends APITestBase
 {
     public function testViewProductForGuestSuccessfully()
     {

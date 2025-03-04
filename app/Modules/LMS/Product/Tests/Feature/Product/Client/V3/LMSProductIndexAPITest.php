@@ -8,9 +8,8 @@ use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Services\FilterBuilderService;
 use Tests\APITestBase;
-use Tests\APITestInterface;
 
-class LMSProductIndexAPITest extends APITestBase implements APITestInterface
+class LMSProductIndexAPITest extends APITestBase
 {
     public function test_view_products_successfully()
     {
@@ -43,7 +42,7 @@ class LMSProductIndexAPITest extends APITestBase implements APITestInterface
 
         // Act
         $response = $this->actingAsGuess()
-            ->getJson($this->getRoute($filter->all()));
+            ->getJson($this->getRoute($filter->getFilters()));
 
         // Assert
         $this->assertSuccessAPIResponse($response);

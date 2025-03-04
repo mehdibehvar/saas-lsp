@@ -66,8 +66,8 @@ class RetryFailedNotification extends Command
         ;
 
         $this->progressBar->finish();
-        $message = "{$notificationCount} Retry failed notification successfully done.";
-        Log::info($message);
-        $this->info($message);
+        $this->info(
+            "{$notificationCount} Retry failed notification successfully done."
+        );
     }
 }

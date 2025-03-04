@@ -23,6 +23,8 @@ use App\Core\Term\Entities\Term;
 use App\Core\Term\Events\TermCreated;
 use App\Core\Term\Events\TermDeleted;
 use App\Core\Term\Events\TermUpdated;
+use App\Core\Term\Enums\TermModule;
+use App\Core\Term\Enums\TermType;
 use App\Core\Term\Exceptions\CircularReferenceException;
 use App\Core\Term\Exceptions\MaxDepthExceededException;
 use App\Core\Term\Services\Contracts\TermService;
@@ -65,6 +67,8 @@ class TermServiceImpl implements TermService
      */
     public function create(array $data): Term
     {
+        $data = $this->setModuleForTag($data);
+
         if (isset($data['parent_id'])) {
             $this->validateTermDepth((int) $data['parent_id']);
         }
@@ -102,6 +106,8 @@ class TermServiceImpl implements TermService
      */
     public function update(Term $term, array $data): Term
     {
+        $data = $this->setModuleForTag($data);
+
         if (isset($data['parent_id']) && $data['parent_id'] !== $term->parent_id) {
             $this->validateTermDepth((int) $data['parent_id']);
             $this->validateNoCircularReference($term->id, (int) $data['parent_id']);
@@ -265,5 +271,23 @@ class TermServiceImpl implements TermService
                 'یک ترم با فرزند فقط می‌تواند به زیر یک ترم ریشه منتقل شود تا حداکثر عمق ۲ سطح حفظ شود'
             );
         }
+    }
+
+    /**
+     * Ensures tags have no specific module and are treated as general terms
+     *
+     * Business rule: In our system, tags should not belong to any specific module
+     * and should be treated as general terms available across the entire system.
+     * This method automatically sets the module to 'general' when the type is 'tag'.
+     *
+     * @param array &$data The term data array
+     */
+    private function setModuleForTag(array $data): array
+    {
+        if (isset($data['type']) && $data['type'] === TermType::Tag->value) {
+            $data['module'] = TermModule::General->value;
+        }
+
+        return $data;
     }
 }

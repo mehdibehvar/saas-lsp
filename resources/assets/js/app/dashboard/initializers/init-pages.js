@@ -1,11 +1,11 @@
-import { initEditCmsPost } from '../../../pages/cms/form-edit-post';
+import { initCmsPost } from '../../../pages/cms/post-form';
 import { initAccountingEdit } from '../../../pages/accounting-edit';
 import { initializeFaculty } from '../../../pages/lms/lms-add-faculty';
 import { initCampaignList } from '../../../pages/campaign-list';
 import { initPortfolio } from '../../../pages/portfolio-project-form';
 import { crmTasknitializeHandlers } from '../../../pages/crm-tasks';
 import { initializeManualPage } from '../../../pages/crm-manual-task/main';
-import {initLmsProductList} from "../../../pages/lms/lms-product-list";
+import { initLmsProductList } from '../../../pages/lms/lms-product-list';
 import { initVideoPlayerHandler } from '../../../pages/video-player-handler';
 import { initLmsProductScreen } from '../../../pages/lms-product-screen';
 import { initVideJs } from '../../../configs/videojs';
@@ -20,7 +20,7 @@ export const initPages = () => {
   ///accounting
   initAccountingEdit(),
     ///cms
-    initEditCmsPost();
+    initCmsPost();
   ///lms
   initializeFaculty();
   initLmsProductList();

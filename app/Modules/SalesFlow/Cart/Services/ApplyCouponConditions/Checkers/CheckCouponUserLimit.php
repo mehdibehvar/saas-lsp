@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -21,18 +21,37 @@ use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
+use App\Modules\SalesFlow\Cart\Enums\CartStatus;
+use App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\CheckApplyCouponDTO;
 use App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Contracts\ApplyChecker;
+use Illuminate\Database\Eloquent\Builder;
 
 class CheckCouponUserLimit extends ApplyChecker
 {
     private const ACCESS_DENY = 'شما قبلا از این کدتخفیف استفاده کرده اید';
 
-    public function check(User $user, Coupon $coupon, Cart $cart): AccessResponse
+    public function check(CheckApplyCouponDTO $DTO): AccessResponse
     {
-        if ($coupon->hasUserUsedMoreThanLimitPerUser($user)) {
+        if ($this->hasUserUsedMoreThanLimitPerUser($DTO->coupon, $DTO->user)) {
             return AccessResponse::deny(self::ACCESS_DENY);
         }
 
-        return parent::check($user, $coupon, $cart);
+        return parent::check($DTO);
+    }
+
+    private function hasUserUsedMoreThanLimitPerUser(Coupon $coupon, User $user): bool
+    {
+        $numberUsed = Cart::query()
+            ->where(function (Builder $query) use ($coupon) {
+                $query->where('coupon_id', '=', $coupon->id)
+                    ->orWhereHas('items', function (Builder $query) use ($coupon) {
+                        $query->where('coupon_id', '=', $coupon->id);
+                    });
+            })
+            ->where('status', '=', CartStatus::PAID)
+            ->where('user_id', '=', $user->id)
+            ->count();
+
+        return $numberUsed >= $coupon->limit_per_user;
     }
 }

@@ -28,4 +28,5 @@ return [
     'password_reset'   => 'رمز عبور شما با موفقیت تغییر کرد، خوش آمدید',
     'logged_in'        => 'با موفقیت وارد شدید.',
     'registered'       => 'شما با موفقیت ثبت نام شدید.',
+    'notify_message_manual_register' => ":name عزیز \n حساب کاربری شما در :brand_name ایجاد شد. \n اطلاعات ورود: \n :field::mobile \n رمز عبور::password",
 ];

@@ -19,6 +19,7 @@ namespace App\Core\BPMS\Tests;
 
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
+use App\Core\BPMS\Services\WorkflowOrdinationService;
 use App\Core\User\Entities\User;
 
 trait WorkflowProvider
@@ -47,6 +48,7 @@ trait WorkflowProvider
                 1,
                 [
                     'display_in_client_form' => false,
+                    'validation' => 'nullable',
                 ]
             )
             ->hasStates($stateCount, $stateData)
@@ -116,11 +118,19 @@ trait WorkflowProvider
         ];
     }
 
-    protected function createOwner(): User
+    protected function setAllowedInitiators(Workflow $workflow, array $allowedInitiators): void
+    {
+        $assignment = resolve(WorkflowOrdinationService::class);
+        $assignment
+            ->assignAllowedInitiators($workflow, $allowedInitiators)
+        ;
+    }
+
+    private function createOwner(string $positionName = 'crm_expert'): User
     {
         return User::factory()
             ->verified()
-            ->withPosition('crm_expert')
+            ->withPosition($positionName)
             ->create();
     }
 }

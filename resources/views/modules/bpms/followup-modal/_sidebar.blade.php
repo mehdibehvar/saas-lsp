@@ -57,8 +57,10 @@
         <span class="title">اطلاعات تسک</span>
     </li>
     <li class="d-flex justify-content-around" style="cursor: default">
-        <i data-tooltip="ویرایش اطلاعات تسک"
-           class="item si-edit-3 px-2 cursor-pointer {{ isset($currentTab) && $currentTab == 'edit-task' ? 'active' : '' }}"></i>
+        @if($canEditTask)
+            <i data-tooltip="ویرایش اطلاعات تسک"
+               class="item si-edit-3 px-2 cursor-pointer {{ isset($currentTab) && $currentTab == 'edit-task' ? 'active' : '' }}"></i>
+        @endif
         <i data-tooltip="پیامک های ارسالی کاربر" data-jsc="ajax-request" data-method="get"
            data-after-success="replace" data-target="#received-sms-codes" data-stable="true"
            data-ajax='{"route": "{{ safe_route('bpms.workflow.task.received-sms.list', ['search' => $task->mobile]) }}"}'

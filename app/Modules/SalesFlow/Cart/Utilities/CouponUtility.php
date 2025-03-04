@@ -23,6 +23,23 @@ use App\Modules\SalesFlow\Cart\Enums\CouponType;
 
 class CouponUtility
 {
+    public static function discount(
+        float|int $price,
+        CouponType|string $couponType,
+        int $couponValue
+    ): float|int
+    {
+        if (\is_string($couponType)) {
+            $couponType = CouponType::from($couponType);
+        }
+
+        if (CouponType::PERCENT === $couponType) {
+            return max(floor(($price * $couponValue) / 100), 0);
+        }
+
+        return max($couponValue, 0);
+    }
+
     public static function applyOnPrice(
         float|int $price,
         CouponType|string $couponType,

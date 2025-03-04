@@ -36,7 +36,7 @@ class CouponFactory extends Factory
             'type'            => $type = $this->faker->randomElement(CouponType::cases())->value,
             'value'           => CouponType::PERCENT === $type ? random_int(10, 100) : Faker::rialPrice(100000, 350000),
             'capacity'        => $capacity = random_int(1, 50),
-            'available_count' => random_int(0, $capacity),
+            'available_count' => random_int(1, $capacity),
             'min_cart_price'  => Faker::rialPrice(1000000, 3500000),
             'expires_at'      => Carbon::now()->addDays(random_int(1, 365)),
         ];
