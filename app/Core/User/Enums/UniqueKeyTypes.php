@@ -19,6 +19,7 @@ namespace App\Core\User\Enums;
 
 use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\User\Services\Auth\Types\AuthType;
+use App\Core\User\Services\OTPService\Exceptions\OTPException;
 
 enum UniqueKeyTypes: string
 {
@@ -42,7 +43,7 @@ enum UniqueKeyTypes: string
         return match ($this) {
             self::Mobile => NotificationChannel::SMS,
             self::Email  => NotificationChannel::EMAIL,
-            default      => new \RuntimeException('Channel is invalid!'),
+            default      => OTPException::invalidChannel(),
         };
     }
 
