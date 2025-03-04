@@ -73,7 +73,7 @@
 
                     <div class="col-md-4 col-12">
                         <label>
-                            <input class="switch" type="checkbox" name="prevent_duplicates"
+                            <input class="switch" type="checkbox" name="duplicates_possible"
                                 {{ isset($workflow) && !$workflow->prevent_duplicates ? 'checked' : ''  }}>
                             <span>امکان ثبت تسک تکراری</span>
                         </label>

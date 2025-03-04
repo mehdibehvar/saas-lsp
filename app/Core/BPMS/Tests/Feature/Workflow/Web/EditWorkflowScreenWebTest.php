@@ -34,7 +34,6 @@ class EditWorkflowScreenWebTest extends WebTestBase
         );
         $this->setDistributionPlan($workflow);
         $initiators = Position::factory()
-            ->hasEmployees()
             ->count(5)
             ->create();
         $this->setAllowedInitiators(
