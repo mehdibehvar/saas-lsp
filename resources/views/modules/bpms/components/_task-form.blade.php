@@ -17,14 +17,14 @@
     <div class="col-xxl-4 col-md-6">
         <div class="input-group">
             <label>کاربر</label>
-            <select name="user" class="select2-template" data-template="users" required oninvalid="this.setCustomValidity('لطفا کاربر را انتخاب کنید')" oninput="this.setCustomValidity('')"
+            <select name="user" class="select2-template" data-template="users"
                 data-ajax_url="{{ safe_route('core.user.getForSelect') }}" data-jsc="ajax-request-onChange"
                 data-after-success="closure" data-fn="afterSelectedUser" data-target=".task-form-wrapper"
                 data-ajax_request='{"route":"{{ safe_route('bpms.workflow.task.updateForm', $workflow->id) }}"}'>
                 @if(isset($task) && $task->user)
-                <option value="{{ $task->user_id }}">{{ $task->user->full_name }}</option>
+                    <option value="{{ $task->user_id }}">{{ $task->user->full_name }}</option>
                 @elseif(isset($user) && $user->id)
-                <option value="{{ $user->id }}">{{ $user->full_name }}</option>
+                    <option value="{{ $user->id }}">{{ $user->full_name }}</option>
                 @endif
             </select>
         </div>
