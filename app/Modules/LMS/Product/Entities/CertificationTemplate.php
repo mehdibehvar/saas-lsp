@@ -34,11 +34,11 @@ class CertificationTemplate extends BaseModel implements HasCoreMedia
     public $table = 'lms_certification_templates';
 
     protected $fillable = [
-        'title', 'content', 'created_by'
+        'title', 'content', 'creator_id'
     ];
 
-    public function createdBy(): BelongsTo
+    public function creator(): BelongsTo
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'creator_id');
     }
 }

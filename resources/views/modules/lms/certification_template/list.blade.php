@@ -18,13 +18,13 @@
                 </div>
             </div>
             <div class="content">
-                @foreach($data->result as $certificationTemplate)
+                @foreach($data['CertificationTemplateIndexData']->result as $certificationTemplate)
                     @relativeInclude('partials._certification_template-item')
                 @endforeach
 
                 <div class="row row-fix-m">
                     <div class="col-12 pt-4">
-                        {{ $data->result->appends(request()->all())->links('Component::pagination') }}
+                        {{ $data['CertificationTemplateIndexData']->result->appends(request()->all())->links('Component::pagination') }}
                     </div>
                 </div>
             </div>

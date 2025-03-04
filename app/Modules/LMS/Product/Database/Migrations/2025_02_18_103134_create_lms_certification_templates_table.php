@@ -17,11 +17,11 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->text('content');
-            $table->foreignId('created_by');
+            $table->foreignId('creator_id');
             $table->timestamps();
             $table->softDeletes();
 
-            $table->foreign('created_by')->on('users')->references('id')->cascadeOnDelete();
+            $table->foreign('creator_id')->on('users')->references('id')->cascadeOnDelete();
         });
     }
 
