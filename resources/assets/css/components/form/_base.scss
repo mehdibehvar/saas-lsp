@@ -445,6 +445,7 @@ textarea:not(.select2-search__field, .editable),
 
   input[type='color'] {
     padding: 0;
+    height: auto;
   }
 
   .card-checked {
@@ -555,7 +556,7 @@ textarea:not(.select2-search__field, .editable),
   &:has(select[required]),
   &:has(input[required]) {
     label::after {
-      content: "*";
+      content: '*';
       color: red;
       font-size: 16px;
       font-weight: bold;

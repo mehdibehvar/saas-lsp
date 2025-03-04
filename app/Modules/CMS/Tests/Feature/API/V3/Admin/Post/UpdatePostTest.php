@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\CMS\Tests\Feature\API\V3\Admin\Post;
 
+use App\Core\Term\Entities\Term;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\CMS\Enums\PostStatus;
 use App\Modules\CMS\Enums\PostType;
@@ -74,7 +75,7 @@ final class UpdatePostTest extends APITestBase
 
         $this->assertDatabaseHas('cms_posts', [
             'id'         => $originalId,
-            'title'      => $data['title'],
+            'title'      => $data['post_title'],
             'slug'       => $data['slug'],
             'content'    => $data['content'],
             'creator_id' => $this->user->id,
@@ -163,25 +164,19 @@ final class UpdatePostTest extends APITestBase
                     'field' => 'slug',
                 ],
                 [
-                    'field' => 'wp_slug',
-                ],
-                [
-                    'field' => 'content',
-                ],
-                [
                     'field' => 'type',
-                ],
-                [
-                    'field' => 'creator_id',
                 ],
                 [
                     'field' => 'author_id',
                 ],
                 [
-                    'field' => 'title',
+                    'field' => 'post_title',
                 ],
                 [
                     'field' => 'status',
+                ],
+                [
+                    'field' => 'main_category',
                 ],
             ],
         ]);
@@ -199,15 +194,16 @@ final class UpdatePostTest extends APITestBase
     private function getDefaultUpdateData(array $overrides = []): array
     {
         return array_merge([
-            'title'      => 'Updated Test Post',
-            'slug'       => 'updated-test-post',
-            'type'       => PostType::Post,
-            'content'    => 'Updated test content for the post',
-            'excerpt'    => 'Updated test excerpt',
-            'wp_slug'    => 'updated-test-post',
-            'creator_id' => $this->user->id ?? null,
-            'author_id'  => $this->user->id ?? null,
-            'status'     => PostStatus::Published,
+            'post_title'    => 'Updated Test Post',
+            'slug'          => 'updated-test-post',
+            'type'          => PostType::Post,
+            'main_category' => Term::factory()->create()->id,
+            'content'       => 'Updated test content for the post',
+            'excerpt'       => 'Updated test excerpt',
+            'wp_slug'       => 'updated-test-post',
+            'creator_id'    => $this->user->id ?? null,
+            'author_id'     => $this->user->id ?? null,
+            'status'        => PostStatus::Published,
         ], $overrides);
     }
 

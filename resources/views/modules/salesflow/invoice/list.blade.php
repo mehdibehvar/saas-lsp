@@ -15,7 +15,7 @@
                         <div class="d-flex gap-2">
                             <span class="title">در انتظار تایید</span>
                             <div class="xs badge-primary bg-primary-40 rounded" style="width: 24px;height:24px">
-                                {{ $data->waiting }}
+                                {{ $data['CartIndexData']->waiting }}
                             </div>
                         </div>
                     </a>
@@ -24,7 +24,7 @@
                         <div class="d-flex gap-2">
                             <span class="title">امروز</span>
                             <div class="xs badge-primary bg-primary-40 rounded" style="width: 24px;height:24px">
-                                {{ $data->today }}
+                                {{ $data['CartIndexData']->today }}
                             </div>
                         </div>
                     </a>
@@ -33,7 +33,7 @@
                         <div class="d-flex gap-2">
                             <span class="title">عقب افتاده</span>
                             <div class="xs badge-primary bg-primary-40 rounded" style="width: 24px;height:24px">
-                                {{ $data->delayed }}
+                                {{ $data['CartIndexData']->delayed }}
                             </div>
                         </div>
                     </a>
@@ -42,7 +42,7 @@
                         <div class="d-flex gap-2">
                             <span class="title">همه</span>
                             <div class="xs badge-primary bg-primary-40 rounded" style="width: 24px;height:24px">
-                                {{ $data->all }}
+                                {{ $data['CartIndexData']->all }}
                             </div>
                         </div>
                     </a>
@@ -58,13 +58,13 @@
             </div>
 
             <div class="content padding-x">
-                @foreach($data->result as $invoice)
+                @foreach($data['CartIndexData']->result as $invoice)
                     @relativeInclude('partials._invoice-item')
                 @endforeach
 
                 <div class="row row-fix-m">
                     <div class="col-12 pt-4">
-                        {{ $data->result->appends(request()->all())->links('Component::pagination') }}
+                        {{ $data['CartIndexData']->result->appends(request()->all())->links('Component::pagination') }}
                     </div>
                 </div>
             </div>

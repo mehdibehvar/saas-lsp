@@ -162,7 +162,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 0, "max_salary": 0}',
-            'roles'     => $this->roles->filter(fn ($role) => ! str($role->name_en)->contains(['bpms','accounting','salesflow','platform']))->pluck('id')->toArray(),
+            'roles'     => $this->roles->filter(static fn ($role) => !str($role->name_en)->contains(['bpms', 'accounting', 'salesflow', 'platform']))->pluck('id')->toArray(),
         ]);
     }
 
@@ -340,7 +340,7 @@ class PositionSeeder extends Seeder
                 'location_editor',
                 'support_editor',
                 'bpms_author',
-                'media_manager'
+                'media_manager',
             ]),
         ]);
 
@@ -385,7 +385,7 @@ class PositionSeeder extends Seeder
                 'pageeditor_editor',
                 'support_editor',
                 'media_manager',
-                'comment_editor'
+                'comment_editor',
             ]),
         ]);
 
@@ -449,7 +449,7 @@ class PositionSeeder extends Seeder
                 'location_editor',
                 'support_editor',
                 'bpms_author',
-                'media_manager'
+                'media_manager',
             ]),
         ]);
     }
@@ -469,7 +469,7 @@ class PositionSeeder extends Seeder
                 'hlms_manager',
                 'support_author',
                 'cms_author',
-                'media_manager'
+                'media_manager',
             ]),
         ]);
 
@@ -652,7 +652,7 @@ class PositionSeeder extends Seeder
                 'support_editor',
                 'pageeditor_editor',
                 'media_manager',
-                'comment_editor'
+                'comment_editor',
             ]),
         ]);
 
@@ -670,7 +670,7 @@ class PositionSeeder extends Seeder
                 'support_editor',
                 'pageeditor_editor',
                 'media_manager',
-                'comment_editor'
+                'comment_editor',
             ]),
         ]);
     }
@@ -719,7 +719,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author', 'cms_author', 'media_manager', 'comment_editor','user_reader']),
+            'roles'     => $this->getRoleIds(['okb_author', 'cms_author', 'media_manager', 'comment_editor', 'user_reader', 'core_reader', 'term_reader']),
         ]);
 
         Position::query()->updateOrCreate([
@@ -730,7 +730,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author', 'cms_editor', 'media_manager', 'comment_editor','user_reader']),
+            'roles'     => $this->getRoleIds(['okb_author', 'cms_editor', 'media_manager', 'comment_editor', 'user_reader', 'core_reader', 'term_reader']),
         ]);
     }
 

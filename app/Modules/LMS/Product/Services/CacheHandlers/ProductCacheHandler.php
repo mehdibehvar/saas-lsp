@@ -95,7 +95,7 @@ class ProductCacheHandler implements CacheHandler
 
     public function duration(int $productId, string $eventName): float
     {
-        return MediaLibrary::query()
+        return (float) MediaLibrary::query()
             ->whereHasMorph(
                 'model',
                 ['lms_product_items'],

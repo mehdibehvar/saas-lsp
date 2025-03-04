@@ -23,17 +23,17 @@ use Illuminate\Contracts\Support\Arrayable;
 
 class NotifyContent implements Arrayable
 {
-    private ?string $subject;
+    private ?string $subject = null;
 
     private EmailTheme $mailTheme = EmailTheme::Default;
 
-    private ?string $mailContent;
+    private ?string $mailContent = null;
 
-    private ?string $smsContent;
+    private ?string $smsContent = null;
 
-    private ?string $appContent;
+    private ?string $appContent = null;
 
-    private ?string $telegramContent;
+    private ?string $telegramContent = null;
 
     private ?int $notificationId = null;
 

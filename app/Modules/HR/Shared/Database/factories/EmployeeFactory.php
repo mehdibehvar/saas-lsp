@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\HR\Shared\Database\factories;
 
+use App\Core\User\Entities\User;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\HR\Shared\Enums\EmployeeContractType;
@@ -34,6 +35,7 @@ class EmployeeFactory extends Factory
             'salary'        => $this->faker->numberBetween(10000000, 500000000),
             'contract_type' => $this->faker->randomElement(EmployeeContractType::cases()),
             'status'        => $this->faker->randomElement(EmployeeStatus::cases()),
+            'user_id'       => User::factory(),
         ];
     }
 

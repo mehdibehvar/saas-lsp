@@ -107,7 +107,7 @@ final class ListPostTest extends APITestBase
         ]);
 
         // Act
-        $response = $this->getJson($this->getRoute() . '?search=Target');
+        $response = $this->getJson($this->getRoute() . '?search=title:Target&searchFields=title');
 
         // Assert
         $this->assertSuccessAPIResponse($response);

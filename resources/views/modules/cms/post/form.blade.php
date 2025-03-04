@@ -7,7 +7,7 @@
 @endsection
 @section('content')
     @php
-        $post = $data->result ?? null;
+        $post = $data['PostShowData']->result ?? null;
         $statuses = \App\Modules\CMS\Enums\PostStatus::cases();
         $types = \App\Modules\CMS\Enums\PostType::cases();
         $morphClass = 'cms_posts';
@@ -361,13 +361,13 @@
                                 <label>
                                     <input class="article-type" type="radio" name="type"
                                         value="{{ $postType }}"
-                                        @if (isset($post) && $postType->value == $post->type->value) checked="checked" @endif>
+                                        @if ((isset($post) && $postType->value == $post->type->value) || (empty($post) && $postType->value == request()->get('type'))) checked="checked" @endif>
                                     {{ $postType->toPersian() }}
                                     <i class="icon {{ $postType->icon() }} me-auto ms-0"></i>
                                 </label>
                             @endforeach
                         </div>
-                        <div class="row bg-primary-3 mx-0 p-2 {{ isset($post) && in_array($post->type->value, [\App\Modules\CMS\Enums\PostType::Terminology->value, \App\Modules\CMS\Enums\PostType::Encyclopedia->value]) ? 'd-block' : 'd-none' }}"
+                        <div class="row bg-primary-3 mx-0 p-2 {{ (isset($post) && in_array($post->type->value, [\App\Modules\CMS\Enums\PostType::Terminology->value, \App\Modules\CMS\Enums\PostType::Encyclopedia->value])) || (!isset($post) && in_array(request()->get('type'), [\App\Modules\CMS\Enums\PostType::Terminology->value, \App\Modules\CMS\Enums\PostType::Encyclopedia->value])) ? 'd-block' : 'd-none' }}"
                             id="terminology_options">
                             <div class="col-12 mb-2">
                                 <input type="text" class="form-control ltr" placeholder="English term"
