@@ -91,7 +91,7 @@ $unique_id = create_unique_id();
         </div>
     </div>
     @if ($bannerPosition->banner_type === \App\Modules\Marketing\BannerPosition\Enums\BannerPositionType::Html->value)
-        <div class="col-lg-4 col-12">
+        <div class="col-lg-6 col-12">
             <div class="input-group">
                 <label for="parent">پترن پس زمینه</label>
                 <select name="bg_pattern" class="select2">
