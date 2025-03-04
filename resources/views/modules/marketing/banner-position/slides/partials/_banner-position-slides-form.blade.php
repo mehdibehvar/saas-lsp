@@ -44,22 +44,23 @@ $unique_id = create_unique_id();
             @endif
         </div>
     @endif
-    <div class="col-lg-9 col-12">
+    <div class="col-12">
         <div class="input-group">
-            <input type="text" class="ltr" name="link" value="{{ $bannerPositionSlide->link ?? '' }}">
-            <label class="ltr">Link:</label>
+            <label>لینک</label>
+            <input type="text" class="ltr" placeholder='https://www.your-link...' name="link"
+                value="{{ $bannerPositionSlide->link ?? '' }}">
         </div>
     </div>
     <div class="col-lg-6 col-12">
         <div class="input-group">
             <label>عنوان اسلاید</label>
-            <input type="text" name="title" value="{{ $bannerPositionSlide->title ?? '' }}">
+            <input type="text" placeholder="عنوان اسلاید را وارد نمائید." name="title" value="{{ $bannerPositionSlide->title ?? '' }}">
         </div>
     </div>
     <div class="col-lg-6 col-12">
         <div class="input-group">
             <label>زیرعنوان</label>
-            <input type="text" name="subtitle" value="{{ $bannerPositionSlide->subtitle ?? '' }}">
+            <input type="text" placeholder="زیرعنوان را وارد نمائید" name="subtitle" value="{{ $bannerPositionSlide->subtitle ?? '' }}">
         </div>
     </div>
     <div class="col-lg-6 col-12">
@@ -102,7 +103,7 @@ $unique_id = create_unique_id();
                 </select>
             </div>
         </div>
-        <div class="col-lg-4 col-12">
+        <div class="col-lg-6 col-12">
             <div class="input-group">
                 <label>رنگ</label>
                 <input type="color" name="color" value="{{ $bannerPositionSlide->color ?? '' }}">
@@ -111,9 +112,8 @@ $unique_id = create_unique_id();
     @endif
     <div class="col-12 col-sm-12 me-auto d-flex align-items-center justify-content-around">
         <label>
-            <input class="switch" type="checkbox"
-                   value="1"
-                   name="is_active" {{ isset($bannerPositionSlide) && $bannerPositionSlide->is_active ? 'checked' : '' }}>
+            <input class="switch" type="checkbox" value="1" name="is_active"
+                {{ isset($bannerPositionSlide) && $bannerPositionSlide->is_active ? 'checked' : '' }}>
             فعال
         </label>
         <button type="submit" class="btn-primary px-5 me-auto">ذخیره

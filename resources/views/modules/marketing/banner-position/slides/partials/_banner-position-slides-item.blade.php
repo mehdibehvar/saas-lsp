@@ -2,9 +2,8 @@
     <div class="list-row sm grid">
         <div class="content">
             <div class="scrollable">
-                <div class="list-col sm d-flex" style="max-width:60px">
-                    <img src="{{ $bannerPositionSlide->image->url ?? '' }}" style="max-height:150px">
-                </div>
+
+                <img class="avatar lg border-radius-0" src="{{ $bannerPositionSlide->image->url ?? '' }}">
                 <div class="list-col md d-flex">
                     <div class="title fw-700">
                         <span>
