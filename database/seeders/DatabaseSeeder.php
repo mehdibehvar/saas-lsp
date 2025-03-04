@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -40,7 +40,6 @@ use App\Modules\CMS\Database\Seeders\CMSDatabaseSeeder;
 use App\Modules\Gamification\Shared\Database\Seeders\GamificationDatabaseSeeder;
 use App\Modules\HLMS\Database\Seeders\HlmsDatabaseSeeder;
 use App\Modules\LMS\Product\Database\Seeders\ProductSeeder;
-use App\Modules\Marketing\Database\Seeders\MarketingDatabaseSeeder;
 use App\Modules\Marketing\Seo\Database\Seeders\SeoSettingsSeeder;
 use App\Modules\OKB\Database\Seeders\OKBDatabaseSeeder;
 use App\Modules\Organization\Database\Seeders\OrganizationSeeder;
@@ -75,7 +74,7 @@ class DatabaseSeeder extends Seeder
             CommentTableSeeder::class,
             OrganizationSeeder::class,
             GamificationDatabaseSeeder::class,
-//            FacultySeeder::class,
+            //            FacultySeeder::class,
             ProductSeeder::class,
             // EnrollmentSeeder::class,
             SurveyCandidateSeeder::class,
@@ -83,7 +82,6 @@ class DatabaseSeeder extends Seeder
             HlmsDatabaseSeeder::class,
             IconSeeder::class,
             QuickbarSeeder::class,
-            MarketingDatabaseSeeder::class,
             BiDatabaseSeeder::class,
             ServicesSettingsSeeder::class,
             GatewaySeeder::class,

@@ -6,7 +6,7 @@ use App\Core\BPMS\Events\CreatedTask;
 use App\Core\Comment\Events\CommentCreated;
 use App\Core\User\Events\UserRegistered;
 use App\Modules\HLMS\Events\EnrolledHLMSCourse;
-use App\Modules\LMS\Product\Events\EnrolledLMSProduct;
+//use App\Modules\LMS\Product\Events\EnrolledLMSProduct;
 use App\Modules\LMS\Product\Events\EnrolledProduct;
 use App\Modules\Marketing\Campaign\Events\CampaignUpdated;
 use App\Modules\Marketing\Campaign\Listeners\UpdateCampaignShortLinks;

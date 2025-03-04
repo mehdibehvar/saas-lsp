@@ -1,5 +1,5 @@
 @php
-    $hooks = $data->result ?? [];
+    $hooks = $data['HookIndexData']->result ?? [];
 @endphp
 <div class="list lg inline b-0 hoverable-list padding-top">
     @foreach ($hooks as $hook)

@@ -7,7 +7,7 @@
 @endsection
 @section('content')
     @php
-        $post = $data->result ?? null;
+        $post = $data['PostShowData']->result ?? null;
         $statuses = \App\Modules\CMS\Enums\PostStatus::cases();
         $types = \App\Modules\CMS\Enums\PostType::cases();
         $morphClass = 'cms_posts';

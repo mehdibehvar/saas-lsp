@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Services\AccessVerifier\Verifiers;
 
 use App\Core\Access\Enums\PermissionType;
@@ -21,12 +23,14 @@ class AdminAccessVerifier extends BaseVerifier
 
     public function verify(Request $request): AccessResponse
     {
-        if (!$this->isAdminRoute($request)) return $this->next($request);
+        if (! $this->isAdminRoute($request)) {
+            return $this->next($request);
+        }
 
         $module = $this->extractModuleFromUri($request);
         $requiredPermission = $this->methodPermissionMap[$request->method()];
 
-        if (!has_access($requiredPermission->value, $module)) {
+        if (! has_access($requiredPermission->value, $module)) {
             return AccessResponse::deny(
                 sprintf(
                     'شما دسترسی لازم برای %s ماژول %s را ندارید',
@@ -42,6 +46,7 @@ class AdminAccessVerifier extends BaseVerifier
     private function isAdminRoute(Request $request): bool
     {
         $currentRouteName = $request->route()->getName();
+
         return $currentRouteName && Str::containsAll($currentRouteName, ['.admin.', '.v3.']);
     }
 

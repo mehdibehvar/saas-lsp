@@ -3,7 +3,9 @@
 namespace App\Core\General\Commands\Module;
 
 use App\Core\Platform\Entities\Platform;
+use App\Core\Platform\Enums\PlatformType;
 use Illuminate\Console\Command;
+use InvalidArgumentException;
 use Symfony\Component\Console\Input\InputArgument;
 
 class GenerateMetaDataCommand extends Command
@@ -32,7 +34,7 @@ class GenerateMetaDataCommand extends Command
     public function handle(): int
     {
         $moduleName = $this->argument('name');
-
+        $this->cleanUp();
         $this->persistCoreModules($moduleName);
         $this->persistModules($moduleName);
 
@@ -277,5 +279,28 @@ class GenerateMetaDataCommand extends Command
         return [
 
         ];
+    }
+
+    public function cleanUp(): void
+    {
+        $platforms = Platform::all();
+
+        foreach ($platforms as $platform) {
+            if (!$this->isPlatformFileOrDirectoryExists($platform)) {
+                $platform->delete();
+            }
+        }
+    }
+
+    private function isPlatformFileOrDirectoryExists(Platform $platform): bool
+    {
+        $path = str_replace('\\', DIRECTORY_SEPARATOR, $platform->namespace);
+        $path = preg_replace('/^App/', 'app', $path);
+        $fullPath = base_path(ltrim($path, DIRECTORY_SEPARATOR));
+
+        return match ($platform->type) {
+            PlatformType::Module, PlatformType::SubModule => is_dir($fullPath),
+            PlatformType::Entity => file_exists($fullPath . '.php'),
+        };
     }
 }

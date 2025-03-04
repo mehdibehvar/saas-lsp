@@ -1,6 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
+use App\Collections\V3RouteControllerCollection;
 use App\Core\Notify\Http\Controllers\API\V3\Admin\ReceivedSmsController;
+use App\DTOs\V3RouteControllerDTO;
 use App\Utilities\V3RoutesAdaptor;
 use Illuminate\Support\Facades\Route;
 
@@ -10,15 +14,19 @@ Route::prefix('core/bpms/workflow/task/received-sms')
     ->group(static function (): void {
         V3RoutesAdaptor::createRoute(
             'GET',
-            'list',
-            ReceivedSmsController::class,
-            'index',
-            'modules.bpms.followup-modal.received-sms._index',
-            function () {
-                return [
-                    'search' => request()->get('search'),
-                ];
-            }
+            controllers: new V3RouteControllerCollection([
+                new V3RouteControllerDTO(
+                    controller: ReceivedSmsController::class,
+                    controllerMethod: 'index',
+                    v3Params: function () {
+                        return [
+                            'search' => request()->get('search'),
+                        ];
+                    }
+                ),
+            ]),
+            url: 'list',
+            viewPath: 'modules.bpms.followup-modal.received-sms._index',
         )
             ->name('list');
     });

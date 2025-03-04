@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Modules\Marketing\Providers;
 
 use App\Providers\RouteServiceProvider as ServiceProvider;
@@ -9,9 +11,8 @@ use Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful;
 class RouteServiceProvider extends ServiceProvider
 {
     protected $mapRoutesModule = [
-        'PromotionPosition' => ['v3'],
+        'BannerPosition'    => ['v3'],
         'Campaign'          => ['v3'],
-        'Banner'            => ['v3'],
     ];
 
     public function boot()
@@ -29,8 +30,7 @@ class RouteServiceProvider extends ServiceProvider
     protected function mapWebRoutes()
     {
         $routes = [
-            'Banner/Routes/web.php',
-            'PromotionPosition/Routes/web.php',
+            'BannerPosition/Routes/web.php',
             'Seo/Routes/web.php',
             'Campaign/Routes/web.php',
         ];
@@ -39,14 +39,12 @@ class RouteServiceProvider extends ServiceProvider
                 ->group(module_path('Marketing', $route));
         }
 
+        Route::middleware('web')
+            ->group(module_path('marketing', 'BannerPosition/Routes/mg_route.php'));
     }
 
     protected function mapApiRoutes()
     {
-        Route::prefix('api/v1')
-            ->middleware('api')
-            ->group(module_path('Marketing', 'PromotionPosition/Routes/api/v1.php'));
-
         Route::prefix('api/v1')
             ->middleware('api')
             ->withoutMiddleware(EnsureFrontendRequestsAreStateful::class)

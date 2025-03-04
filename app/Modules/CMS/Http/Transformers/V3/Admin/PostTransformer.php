@@ -41,9 +41,19 @@ class PostTransformer extends BaseTransformer
         'creator',
         'media',
         'reactions',
-        'personas',
     ];
 
+    /** You can un-comment fields that want never present:
+     * 'updated_at',
+     * ];*/
+
+    /** You can un-comment fields that want never present:
+     * 'updated_at',
+     * ];*/
+
+    /** You can un-comment fields that want never present:
+     * 'updated_at',
+     * ];*/
     public function includeTerms(Post $post): Collection
     {
         $terms = $post->terms;

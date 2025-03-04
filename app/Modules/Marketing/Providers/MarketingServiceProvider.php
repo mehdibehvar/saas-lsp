@@ -1,7 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Modules\Marketing\Providers;
 
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class MarketingServiceProvider extends ServiceProvider
@@ -32,7 +35,8 @@ class MarketingServiceProvider extends ServiceProvider
 
         foreach ($configs as $name => $path) {
             $this->mergeConfigFrom(
-                module_path($this->moduleName, $path), $name
+                module_path($this->moduleName, $path),
+                $name
             );
         }
     }
@@ -42,7 +46,7 @@ class MarketingServiceProvider extends ServiceProvider
         $migrations = [
             'PageEditor/Database/Migrations',
             'Banner/Database/Migrations',
-            'PromotionPosition/Database/Migrations',
+            'BannerPosition/Database/Migrations',
             'UtmLog/Database/Migrations',
             'Campaign/Database/Migrations',
         ];

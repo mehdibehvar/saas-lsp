@@ -44,7 +44,8 @@ return new class() extends Migration {
      */
     public function down(): void
     {
-        $mainBrand = DB::table('core_brands')->where('slug', setting('brand_name_en','main brand'))->first();
-        $mainBrand?->delete();
+        $mainBrand = DB::table('core_brands')
+            ->where('slug', setting('brand_name_en','main brand'));
+        $mainBrand->delete();
     }
 };
