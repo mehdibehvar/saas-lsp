@@ -47,4 +47,26 @@ class BannerPositionSlidesRepository extends BaseRepository implements SortableR
 
         return false;
     }
+
+    public function getNextSortOrder(int $bannerPositionId): int
+    {
+        $lastSortOrder = $this->model
+            ->where('banner_position_id', $bannerPositionId)
+            ->max('sort_order');
+
+        return $lastSortOrder ? $lastSortOrder + 1 : 1;
+    }
+
+    public function decrementOrderAbove(int $banner_position_id, int $sort_order): bool
+    {
+        $result = $this->model->where('banner_position_id', $banner_position_id)
+            ->where('sort_order', '>', $sort_order)
+            ->decrement('sort_order')
+        ;
+        if ($result) {
+            return true;
+        }
+
+        return false;
+    }
 }

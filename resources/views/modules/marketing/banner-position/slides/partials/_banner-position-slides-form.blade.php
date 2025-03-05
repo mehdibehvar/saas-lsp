@@ -79,12 +79,6 @@ $unique_id = create_unique_id();
     </div>
     <div class="col-lg-6 col-12">
         <div class="input-group">
-            <label>ترتیب نمایش</label>
-            <input type="number" name="sort_order" value="{{ $bannerPositionSlide->sort_order ?? '' }}">
-        </div>
-    </div>
-    <div class="col-lg-6 col-12">
-        <div class="input-group">
             <label>زمان نمایش شمارنده اتمام (به ساعت) </label>
             <input type="number" name="display_time_counter_hours"
                    value="{{ $bannerPositionSlide->display_time_counter_hours ?? '0' }}">

@@ -2,12 +2,13 @@
 
 namespace App\DTOs;
 
+use App\Models\BaseModel;
 use App\Services\SortOrder\Contracts\SortableRepository;
 
 class SortOrderDTO
 {
     /**
-     * @param object $item The item whose order is being changed
+     * @param BaseModel $item The item whose order is being changed
      * @param int $newOrder The new order position
      * @param string $orderField The name of the order field in the item
      * @param SortableRepository $repository The repository that handles the order changes
@@ -15,12 +16,12 @@ class SortOrderDTO
      * @param string|null $groupIdField The name of the group ID field in the item
      */
     public function __construct(
-        private readonly object $item,
-        private readonly int $newOrder,
-        private readonly SortableRepository $repository,
-        private readonly string $orderField = 'order',
-        private readonly mixed $groupId = null,
-        private readonly ?string $groupIdField = null
+        public readonly BaseModel $item,
+        public readonly int $newOrder,
+        public readonly SortableRepository $repository,
+        public readonly string $orderField = 'order',
+        public readonly mixed $groupId = null,
+        public readonly ?string $groupIdField = null
     ) {}
 
     /**
@@ -54,26 +55,6 @@ class SortOrderDTO
     }
 
     /**
-     * Get the ID of the group to which the item belongs.
-     * If groupId is not explicitly set but groupIdField is,
-     * this method will extract the groupId from the item.
-     *
-     * @return mixed
-     */
-    public function getGroupId(): mixed
-    {
-        if ($this->groupId !== null) {
-            return $this->groupId;
-        }
-
-        if ($this->groupIdField !== null) {
-            return $this->item->{$this->groupIdField};
-        }
-
-        return null;
-    }
-
-    /**
      * Get the current order of the item.
      *
      * @return int
@@ -101,12 +82,5 @@ class SortOrderDTO
     public function isIncreasingOrder(): bool
     {
         return $this->getCurrentOrder() < $this->newOrder;
-    }
-
-    public function getRepositoryMethodName(): string
-    {
-        return $this->isIncreasingOrder()
-            ? 'decreaseOrderBetween'
-            : 'increaseOrderBetween';
     }
 }

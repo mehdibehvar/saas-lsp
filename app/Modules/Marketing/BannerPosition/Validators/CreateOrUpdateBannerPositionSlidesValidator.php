@@ -35,13 +35,6 @@ class CreateOrUpdateBannerPositionSlidesValidator extends EntityValidator
             'starts_at'                  => ['nullable','date'],
             'ends_at'                    => ['nullable','date'],
             'display_time_counter_hours' => ['nullable','integer'],
-            'sort_order'                 => [
-                'required',
-                'integer',
-                new UniqueBannerSlideOrderRule(
-                    banner_position_id: $this->requestData['banner_position_id'],
-                    slide_id: $this->requestData['banner_position_slide_id'] ?? null,
-                )],
             'is_active'                  => ['required','boolean'],
             'unique_id'                  => ['string','size:32'],
         ];

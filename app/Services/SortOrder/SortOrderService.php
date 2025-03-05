@@ -26,7 +26,9 @@ class SortOrderService
             DB::beginTransaction();
 
             $result = $this->executeRepositoryMethod(
-                $sortAdjustment->getRepositoryMethodName(),
+                $this->getRepositoryMethodName(
+                    isIncreasingOrder: $sortAdjustment->isIncreasingOrder()
+                ),
                 $sortAdjustment
             );
 
@@ -53,7 +55,27 @@ class SortOrderService
         return $repository->{$methodName}(
             currentOrder: $sortAdjustment->getCurrentOrder(),
             newOrder: $sortAdjustment->getNewOrder(),
-            groupId: $sortAdjustment->getGroupId()
+            groupId: $this->getGroupId($sortAdjustment)
         );
+    }
+
+    private function getGroupId($sortAdjustment): mixed
+    {
+        if ($sortAdjustment->groupId !== null) {
+            return $sortAdjustment->groupId;
+        }
+
+        if ($sortAdjustment->groupIdField !== null) {
+            return $sortAdjustment->item->{$sortAdjustment->groupIdField};
+        }
+
+        return null;
+    }
+
+    private function getRepositoryMethodName($isIncreasingOrder): string
+    {
+        return $isIncreasingOrder
+            ? 'decreaseOrderBetween'
+            : 'increaseOrderBetween';
     }
 }

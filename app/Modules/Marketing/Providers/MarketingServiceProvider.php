@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 namespace App\Modules\Marketing\Providers;
 
-use Illuminate\Support\Facades\View;
+use App\Modules\Marketing\BannerPosition\Entities\BannerPositionSlides;
+use App\Modules\Marketing\BannerPosition\Observers\BannerPositionSlideObserver;
 use Illuminate\Support\ServiceProvider;
 
 class MarketingServiceProvider extends ServiceProvider
@@ -18,6 +19,8 @@ class MarketingServiceProvider extends ServiceProvider
         $this->registerConfig();
         $this->loadMigrationsFrom(module_path($this->moduleName, 'Database/Migrations'));
         $this->loadMigrations();
+
+        BannerPositionSlides::observe(BannerPositionSlideObserver::class);
     }
 
     public function register()

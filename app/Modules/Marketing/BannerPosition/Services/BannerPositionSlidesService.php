@@ -29,16 +29,13 @@ use Prettus\Validator\Exceptions\ValidatorException;
 
 class BannerPositionSlidesService
 {
-    protected MediaService $mediaService;
 
-    protected BannerPositionSlidesRepository $repository;
 
     public function __construct(
-        MediaService $mediaService,
-        BannerPositionSlidesRepository $repository
-    ) {
-        $this->mediaService = $mediaService;
-        $this->repository = $repository;
+        public MediaService                   $mediaService,
+        public BannerPositionSlidesRepository $repository
+    )
+    {
     }
 
     /**
@@ -50,7 +47,7 @@ class BannerPositionSlidesService
         $data = $this->prepareData($request);
 
         return $request->filled('banner_position_slide_id')
-            ? $this->updateBannerPositionSlide((int) $request->get('banner_position_slide_id'), $data)
+            ? $this->updateBannerPositionSlide((int)$request->get('banner_position_slide_id'), $data)
             : $this->createBannerPositionSlid($data, $request->get('unique_id'));
     }
 
@@ -67,6 +64,8 @@ class BannerPositionSlidesService
      */
     protected function createBannerPositionSlid(array $data, ?string $uniqueId): BannerPositionSlides
     {
+        $data['sort_order'] = $this->repository->getNextSortOrder((int)$data['banner_position_id']);
+
         $bannerPositionSlid = $this->repository->create($data);
 
         if ($uniqueId) {

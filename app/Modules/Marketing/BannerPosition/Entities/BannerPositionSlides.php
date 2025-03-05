@@ -47,7 +47,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class BannerPositionSlides extends BaseModel implements HasCoreMedia
 {
     use HasAttachment;
-    use HasFactory;
     use InteractsWithCoreMedia;
 
     protected $table = 'marketing_banner_position_slides';
