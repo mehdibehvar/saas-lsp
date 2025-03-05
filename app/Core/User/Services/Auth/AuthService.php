@@ -55,6 +55,11 @@ class AuthService implements AuthHandlerInterface
         return $this->provider->login($pass);
     }
 
+    public function loginAsAnother(User $user): Authed
+    {
+        return $this->provider->loginAsAnother($user);
+    }
+
     public function logout(?string $token = null): bool
     {
         return $this->provider->logout($token);
