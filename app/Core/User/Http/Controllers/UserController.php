@@ -23,6 +23,10 @@ use App\Core\User\Entities\User;
 use App\Core\User\Events\UserRegistered;
 use App\Core\User\Http\Filters\UsersFilter;
 use App\Core\User\Jobs\CompleteImportUsers;
+use App\Core\User\Services\Auth\AuthService;
+use App\Core\User\Services\Auth\AuthUtilities;
+use App\Core\User\Services\Auth\Types\AuthType;
+use App\Core\User\Services\Auth\Types\UniqueKey;
 use App\Core\User\Services\ImportUserService;
 use App\Core\User\Services\UserService;
 use App\Core\User\Validators\ImportCsvValidator;
@@ -32,7 +36,7 @@ use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\HR\Shared\Services\EmployeeService;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 
 class UserController extends Controller
 {
@@ -92,7 +96,7 @@ class UserController extends Controller
 
     public function create(Request $request, Employee $employee)
     {
-        list('data' => $data, 'password' => $password, 'validator' => $validator) = $this->userService->validateCreateRequest($request->all());
+        ['data' => $data, 'password' => $password, 'validator' => $validator] = $this->userService->validateCreateRequest($request->all());
 
         $createdUser = $this->userService->createUser($data, $validator);
         $this->userService->assignMediaToUser($validator, $createdUser);
@@ -107,29 +111,44 @@ class UserController extends Controller
 
     public function loginAsAnotherUser(Request $request, User $user)
     {
-        if (!Auth::user()) {
+        $actor = $request->user();
+        if (!$actor) {
             return WebResponse::redirect('auth.login');
         }
-        session()->put('login_as_yourself', Auth::id());
+        Cache::rememberForever(
+            config('user.main_user_id'),
+            static fn() => $actor->id
+        );
 
-        Auth::logout();
+        $authService = new AuthService(
+            UniqueKey::empty(),
+            AuthType::OTP
+        ); // type is not important!
 
-        Auth::loginUsingId($user->id);
+        $authService->logout(AuthUtilities::getBearerToken($request));
+        $response = $authService->loginAsAnother($user);
 
-        return redirect()->back();
+        return redirect()->back()
+            ->withCookie('token', $response->token->token);
     }
 
     public function loginAsYourself(Request $request)
     {
-        if (session()->has('login_as_yourself')) {
-            Auth::logout();
+        $yourself = User::query()->find(
+            Cache::get(config('user.main_user_id'))
+        );
+        $authService = new AuthService(
+            UniqueKey::empty(),
+            AuthType::OTP
+        ); // type is not important!
 
-            Auth::loginUsingId(session()->get('login_as_yourself'));
+        $authService->logout(AuthUtilities::getBearerToken($request));
+        $response = $authService->loginAsAnother($yourself);
 
-            session()->forget('login_as_yourself');
-        }
+        Cache::forget(config('user.main_user_id'));
 
-        return redirect()->back();
+        return redirect()->back()
+            ->withCookie('token', $response->token->token);
     }
 
     public function importFrom()
