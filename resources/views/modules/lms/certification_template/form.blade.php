@@ -362,6 +362,7 @@
             border-radius: var(--input-radius);
             transition: outline ease-in-out .15s;
             outline: 0 solid transparent;
+            transform: translate(0, 0);
         }
 
         .draggable:hover {
@@ -376,21 +377,31 @@
 
         /* موقعیت‌های پیش‌فرض */
         #topLeft {
-            top: 10px;
+            /* transform: translate(100%, 10px); */
             left: 10px;
+            top: 10px;
         }
 
         #centerText {
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
             text-align: center;
+            transform: translate(-50%, -50%);
+            left: 50%;
+            top: 50%;
         }
 
         #bottomRight {
-            bottom: 10px;
-            right: 10px;
+            transform: translate(-50px, -50px);
+            right: 0;
+            bottom: 0;
+            padding: 5px;
         }
+
+        #bottomRight img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+        }
+       
 
         @media (max-width: 900px) {
             #uploadBtn .text {
@@ -559,6 +570,7 @@
         [class*=' toast-'] {
             border: none !important;
         }
+
     </style>
     <link rel="stylesheet" href="https://cdn.planet.bz/font/iranyekan/font.css"/>
     @vite(['resources/assets/css/app.scss', 'resources/assets/js/jquery.js', 'resources/assets/js/app.js', 'resources/assets/js/app/vuejs/themes/default.js'])
@@ -615,14 +627,14 @@
                                 entity-type="{{ $ct->morph_class }}"
                                 uploader-text="آپلود تصویر پس‌زمینه"
                                 collection-name="image"
-{{--                                media-custom-rule=""   //media_custom_rule--}}
+                                media-custom-rule="test1"
                                 clear-media="1"></v-uploader>
                 @else
                     <v-uploader icon-path="{{ Vite::asset('resources/assets/img/icons/svg/upload-image.svg') }}"
                                 :simple-uploader="true"
                                 unique-id="{{ $unique_id }}"
                                 uploader-text="آپلود تصویر پس‌زمینه"
-                                {{--  media-custom-rule=""--}}
+                                media-custom-rule="1234"
                                 collection-name="image">
                     </v-uploader>
                     <input type="hidden" name="unique_id" value="{{ $unique_id }}">
@@ -676,8 +688,7 @@
                 </div>
                 <!-- پایین سمت راست: کیو آر کد (غیر editable) -->
                 <div id="bottomRight" class="draggable">
-                    <img src="" alt="QR Code"
-                         style="width:100px;height:100px;">
+                     <img src="{{ Vite::asset('resources/assets/img/lms/qrcode.png') }}" alt="QR Code" />
                 </div>
             </div>
         @endif

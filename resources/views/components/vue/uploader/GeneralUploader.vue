@@ -53,6 +53,7 @@ const props = defineProps({
   showDownloadBtn: false,
   downloadBtnText: String,
   iconPath: String,
+  mediaCustomRule: String,
 });
 const fileNum = import.meta.env.VITE_Gallery_UPLOAD_MAX_FILE_NUM;
 const vtoast = useToast();
@@ -159,6 +160,9 @@ const handleUploadFile = async () => {
     uploadMedia(props.refreshAfterUpload, formData, uploadUrl.value);
     return;
   }
+  if (props.mediaCustomRule) {
+    formData.append('media_custom_rule', props.mediaCustomRule);
+  }
   uploadUrl.value = uploadApi('core.media.api.admin.v3.media.store', {
     entityType: props.entityType,
     entityId: props.entityId,
@@ -208,7 +212,6 @@ const emitUploadedFile = (formData, media) => {
   try {
     formData = Object.fromEntries(formData);
     emit('uploaded', formData, media);
-
     window.dispatchEvent(
       new CustomEvent('uploaded', {
         detail: {
