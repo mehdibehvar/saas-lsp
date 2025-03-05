@@ -26,8 +26,6 @@ class WorkflowDTO
 
     public ?int $maxDuration = null;
 
-    public ?array $allowedInitiators = null;
-
     public bool $isDefault = false;
 
     public bool $preventDuplicates = false;
@@ -43,6 +41,7 @@ class WorkflowDTO
         public readonly WorkflowType $type,
         public readonly string $nameEn,
         public readonly string $nameFa,
+        public array $allowedInitiators,
     ) {
     }
 }
