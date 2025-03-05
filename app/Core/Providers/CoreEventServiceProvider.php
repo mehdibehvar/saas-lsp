@@ -21,7 +21,6 @@ use App\Core\Brand\Entities\Brand;
 use App\Core\Brand\Observers\BrandObserver;
 use App\Core\Comment\Events\RateIsGiven;
 use App\Core\Comment\Listeners\ApplyRateToEntityType;
-use App\Core\Comment\Listeners\AutoApprovedProformaComment;
 use App\Core\ShortLink\Listeners\CreateShortLink;
 use App\Core\ShortLink\Listeners\ForceUpdateShortLink;
 use App\Core\ShortLink\Listeners\UpdateShortLink;
@@ -80,10 +79,7 @@ class CoreEventServiceProvider extends EventServiceProvider
         ],
         HookDownloadCreated::class => [
             SendDownloadHookFile::class,
-        ],
-        ProformaCreated::class => [
-            AutoApprovedProformaComment::class
-        ],
+        ]
     ];
 
     protected $observers = [
