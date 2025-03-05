@@ -50,13 +50,19 @@ class RouteServiceProvider extends ServiceProvider
         if (str($module)->startsWith('App\Core')) {
             $module = 'Core';
         }
+        
         $lowerModule = str($module)->lower()->value();
         foreach ($this->mapRoutesModule as $subModule => $versions) {
             $lowerSubModule = str($subModule)->lower()->value();
+            $routeModule = $lowerModule;
+            if($lowerModule === 'core') {
+                $routeModule = $lowerSubModule;
+            }
+
             foreach ($versions as $version) {
                 foreach (['admin', 'client'] as $side) {
                     [$dir, $routeName] = $this->getRoutePathModule($module, $subModule, $side, $version, $lowerModule, $lowerSubModule);
-                    Route::prefix("api/{$side}/{$version}/{$lowerModule}/")
+                    Route::prefix("api/{$side}/{$version}/{$routeModule}/")
                         ->middleware('api')
                         ->name($routeName."api.{$side}.{$version}.")
                         ->group($dir);
