@@ -22,7 +22,6 @@ use App\Http\Middleware\AdminAccessMiddleware;
 use App\Http\Middleware\AntiXssMiddleware;
 use App\Http\Middleware\Authenticate;
 use App\Http\Middleware\Authorize;
-use App\Http\Middleware\CheckIfLoginAsUserIsNotPlatformOwner;
 use App\Http\Middleware\CheckIfUserIsGod;
 use App\Http\Middleware\ClientApiKeyAuthorization;
 use App\Http\Middleware\EncryptCookies;
@@ -43,7 +42,6 @@ use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Foundation\Http\Kernel as HttpKernel;
 use Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull;
 use Illuminate\Foundation\Http\Middleware\ValidatePostSize;
-// use Illuminate\Http\Middleware\HandleCors;
 use Illuminate\Http\Middleware\SetCacheHeaders;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Routing\Middleware\ThrottleRequests;
@@ -51,6 +49,8 @@ use Illuminate\Session\Middleware\AuthenticateSession;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful;
+
+// use Illuminate\Http\Middleware\HandleCors;
 
 class Kernel extends HttpKernel
 {
@@ -122,7 +122,6 @@ class Kernel extends HttpKernel
         'verified'                       => EnsureEmailIsVerified::class,
         'auth.sanctum.login'             => RedirectToLoginIfTokenIsExpired::class,
         'is.god'                         => CheckIfUserIsGod::class,
-        'login-as.is-not.platform-owner' => CheckIfLoginAsUserIsNotPlatformOwner::class,
         'client.apikey'                  => ClientApiKeyAuthorization::class,
         'response.cache'                 => SetResponseCache::class,
         'anti_xss'                       => AntiXssMiddleware::class,

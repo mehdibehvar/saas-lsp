@@ -41,7 +41,7 @@
             <i class="icon si-chart-column"></i>
             آمار و فاکتورها
         </a>
-        @if(session()->has('login_as_yourself'))
+        @if(Cache::get(config('user.main_user_id')))
             <a href="{{ safe_route('core.user.login-as-yourself') }}" class="text-danger">
                 <i class="icon si-sign-out text-danger"></i>
                 بازکشت به حساب کابری خود

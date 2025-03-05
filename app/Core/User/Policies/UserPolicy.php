@@ -22,10 +22,13 @@ use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Contracts\Policy;
 use App\Core\User\Entities\User;
 use App\Models\Contracts\BaseModelContract;
+use Illuminate\Support\Facades\Cache;
 
 class UserPolicy extends Policy
 {
     protected string $module = 'user';
+
+    private const CON_NOT_LOGIN_AS_ANOTHER = 'شما نمی توانید به عنوان شخص دیگری وارد شوید.';
 
     public function viewAny(User $user): AccessResponse
     {
@@ -49,5 +52,46 @@ class UserPolicy extends Policy
     {
         return has_min_access(RoleLevel::Editor, $this->module, $user)
             ? AccessResponse::allow() : AccessResponse::deny(self::forbiddenMessage);
+    }
+
+    public function loginAsAnother(User $user): AccessResponse
+    {
+        if (! has_min_access(RoleLevel::Manager, 'user', $user)) {
+            AccessResponse::deny(self::CON_NOT_LOGIN_AS_ANOTHER);
+        }
+
+        $userId = substr(
+            request()->getRequestUri(),
+            strpos(request()->getRequestUri(), "=") + 1
+        );
+        if (!is_numeric($userId)) {
+            AccessResponse::deny(self::CON_NOT_LOGIN_AS_ANOTHER);
+        }
+
+        $user = User::find($userId);
+        if (is_null($user)) {
+            AccessResponse::deny(self::CON_NOT_LOGIN_AS_ANOTHER);
+        }
+
+        if ($user->hasPosition('platform_owner')) {
+            AccessResponse::deny(self::CON_NOT_LOGIN_AS_ANOTHER);
+        }
+
+        return AccessResponse::allow();
+    }
+
+    public function loginAsYourself(User $user): AccessResponse
+    {
+        $yourself = User::query()->find(
+            Cache::get(config('user.main_user_id'))
+        );
+        if (null === $yourself) {
+            AccessResponse::deny(self::CON_NOT_LOGIN_AS_ANOTHER);
+        }
+        if (! has_min_access(RoleLevel::Manager, 'user', $yourself)) {
+            AccessResponse::deny(self::CON_NOT_LOGIN_AS_ANOTHER);
+        }
+
+        return AccessResponse::allow();
     }
 }
