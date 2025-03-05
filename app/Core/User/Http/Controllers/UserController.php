@@ -129,7 +129,17 @@ class UserController extends Controller
         $response = $authService->loginAsAnother($user);
 
         return redirect()->back()
-            ->withCookie('token', $response->token->token);
+            ->withCookie(
+                cookie(
+                    'token',
+                    $response->token->token,
+                    config('user.auth_token_lifetime_in_minutes'),
+                    null,
+                    null,
+                    null,
+                    false
+                )
+            );
     }
 
     public function loginAsYourself(Request $request)
@@ -148,7 +158,17 @@ class UserController extends Controller
         Cache::forget(config('user.main_user_id'));
 
         return redirect()->back()
-            ->withCookie('token', $response->token->token);
+            ->withCookie(
+                cookie(
+                    'token',
+                    $response->token->token,
+                    config('user.auth_token_lifetime_in_minutes'),
+                    null,
+                    null,
+                    null,
+                    false
+                )
+            );
     }
 
     public function importFrom()
