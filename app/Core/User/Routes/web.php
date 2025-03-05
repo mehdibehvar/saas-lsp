@@ -24,6 +24,7 @@ use App\Core\User\Http\Controllers\ResumeController;
 use App\Core\User\Http\Controllers\UserAddressController;
 use App\Core\User\Http\Controllers\UserController;
 use App\Core\User\Http\Controllers\UserUpdateController;
+use App\Http\Middleware\CheckIfLoginAsUserIsNotPlatformOwner;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('me')
@@ -54,11 +55,12 @@ Route::prefix('core/user')
             ;
 
             Route::get('login-as={user:id}', [UserController::class, 'loginAsAnotherUser'])
-                ->middleware('login-as.is-not.platform-owner')
+                ->can('login-as-another', User::class)
                 ->name('login-as')
             ;
 
             Route::get('login-as-yourself', [UserController::class, 'loginAsYourself'])
+                ->can('loginAsYourself', User::class)
                 ->name('login-as-yourself')
             ;
 

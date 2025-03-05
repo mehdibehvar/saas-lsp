@@ -132,6 +132,11 @@ abstract class AuthProviderAbstract
         return $this->successResponse($user, null, true);
     }
 
+    public function loginAsAnother(User $user): Authed
+    {
+        return $this->successResponse($user);
+    }
+
     protected function changeUserPassword(User $user, string $newPass): void
     {
         $user->password = $newPass;
