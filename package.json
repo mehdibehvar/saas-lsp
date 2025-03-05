@@ -18,7 +18,7 @@
     "laravel-echo": "^1.15.3",
     "laravel-vite-plugin": "^0.8.1",
     "lodash": "^4.17.19",
-    "postcss": "^8.1.14",
+    "postcss": "^8.5.3",
     "pusher-js": "^8.3.0",
     "vite": "^4.5.0",
     "vite-plugin-compression": "^0.5.1"
@@ -105,6 +105,7 @@
     "quill-image-uploader": "^1.3.0",
     "resize-observer-polyfill": "^1.5.1",
     "rollup-plugin-postcss": "^4.0.2",
+    "rollup-plugin-sass": "^1.15.2",
     "rollup-plugin-scss": "^4.0.0",
     "rollup-plugin-terser": "^7.0.2",
     "sass": "^1.69.5",
