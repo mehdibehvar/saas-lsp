@@ -875,11 +875,11 @@ export default {
       };
 
       if (element.type.name === ProductItemType.Quiz.name) {
-        params.quiz_type = 'multi_choice';
+        params.type = 'multi_choice';
         params.is_wrapper = 0;
       }
       if (element.type.name === ProductItemType.Kata.name) {
-        params.quiz_type = 'descriptive';
+        params.type = 'descriptive';
       }
 
       window.open(route('core.quiz.manager', params));

@@ -19,7 +19,7 @@ namespace App\Core\Quiz\Providers;
 
 use App\Core\Quiz\View\UserParticipateQuizForm;
 use Illuminate\Support\Facades\Blade;
-use Illuminate\Support\ServiceProvider;
+use App\Providers\BaseServiceProvider as ServiceProvider;
 
 class QuizServiceProvider extends ServiceProvider
 {
@@ -32,8 +32,13 @@ class QuizServiceProvider extends ServiceProvider
         $this->app->register(QuizRouteServiceProvider::class);
         $this->app->register(QuizEventServiceProvider::class);
         $this->app->register(QuizPoliciesServiceProvider::class);
+    }
 
+    public function boot()
+    {
         $this->loadMigrationsFrom(core_path('Quiz/Database/Migrations'));
+
+        $this->registerOneTimeOperations(core_path( 'Quiz/OneTimeOperations'));
 
         Blade::components([
             'user-participate-quiz-form' => UserParticipateQuizForm::class,

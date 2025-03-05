@@ -23,6 +23,7 @@ use App\Core\Quiz\Enums\AnswersheetStatus;
 use App\Core\Quiz\Enums\AnswerStatus;
 use App\Core\Quiz\Enums\QuizType;
 use App\Core\Quiz\Events\AnswersheetCorrected;
+use App\Core\Quiz\Events\QuizEnded;
 use App\Core\Quiz\Exceptions\QuizExceptions;
 use App\Core\Quiz\Repositories\AnswersheetRepository;
 use App\Core\User\Entities\User;
@@ -73,10 +74,16 @@ class AnswersheetService
             $endsAt = Carbon::parse($answersheet->starts_at)->addSeconds($quiz->max_duration);
         }
 
-        return $this->answersheetRepository->update([
+        $answersheet = $this->answersheetRepository->update([
             'ends_at' => $endsAt,
             'status'  => AnswersheetStatus::AwaitingCorrection,
         ], $answersheet->id);
+
+        if ($answersheet->ends_at) {
+            event(new QuizEnded($answersheet, $answersheet->user));
+        }
+
+        return $answersheet;
     }
 
     public function correction(Answersheet $answersheet, ?User $corrector = null, ?string $note = null): void
