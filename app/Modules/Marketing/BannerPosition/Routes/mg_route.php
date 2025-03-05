@@ -39,6 +39,8 @@ Route::prefix('marketing/banner-position')
                     controllerMethod: 'index',
                     v3Params: function () {
                         $filters = request()->all();
+                        $filters['orderBy'] = 'sort_order';
+                        $filters['sortedBy'] = 'asc';
 
                         if (request()->filled('s')) {
                             $search = request('s');

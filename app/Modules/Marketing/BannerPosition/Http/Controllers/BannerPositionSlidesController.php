@@ -18,17 +18,26 @@ declare(strict_types=1);
 namespace App\Modules\Marketing\BannerPosition\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\DTOs\SortOrderDTO;
+use App\Exceptions\ValidateException;
 use App\Modules\Marketing\BannerPosition\Entities\BannerPositionSlides;
+use App\Modules\Marketing\BannerPosition\Repositories\BannerPositionSlidesRepository;
 use App\Modules\Marketing\BannerPosition\Services\BannerPositionSlidesService;
+use App\Modules\Marketing\BannerPosition\Validators\UpdateSortOrderSlideValidator;
+use App\Services\SortOrder\SortOrderService;
 use Illuminate\Http\Request;
+use Prettus\Validator\Exceptions\ValidatorException;
+use Throwable;
 
 class BannerPositionSlidesController
 {
-    protected BannerPositionSlidesService $bannerPositionSlidesService;
 
-    public function __construct(BannerPositionSlidesService $bannerPositionSlidesService)
+    public function __construct(
+        public BannerPositionSlidesService    $bannerPositionSlidesService,
+        public SortOrderService               $orderService,
+        public BannerPositionSlidesRepository $repository
+    )
     {
-        $this->bannerPositionSlidesService = $bannerPositionSlidesService;
     }
 
     public function save(Request $request)
@@ -40,6 +49,40 @@ class BannerPositionSlidesController
         } catch (\Exception $e) {
             return JsonResponse::error($e->getMessage());
         }
+    }
+
+    /**
+     * @throws Throwable
+     * @throws ValidateException
+     * @throws ValidatorException
+     */
+    public function updateOrder(Request $request)
+    {
+        $validated = UpdateSortOrderSlideValidator::validateOrFail($request->all())->validated();
+
+        $slide = $this->repository->findOrFail($validated['id']);
+
+        $orderChanged = $this->orderService->adjustOrder(
+            new SortOrderDTO(
+                item: $slide,
+                newOrder: $validated['newIndex'],
+                repository: $this->repository,
+                orderField: 'sort_order',
+                groupIdField: 'banner_position_id'
+            )
+        );
+
+        if (!$orderChanged) return response()->json('خطا در تغییر ترتیب مقالات.', 500);
+
+        $this->repository->update(
+            attributes: ['sort_order' => $validated['newIndex']],
+            id: $slide->id
+        );
+
+        return response()->json([
+            'success' => true,
+            'message' => 'ترتیب بنرها با موفقیت به‌روزرسانی شد.'
+        ]);
     }
 
     public function delete(BannerPositionSlides $bannerPositionSlide)
