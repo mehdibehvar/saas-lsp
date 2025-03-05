@@ -20,7 +20,7 @@ class ShowMediaAPITest extends APITestBase
             ->getJson($this->getRoute($media->uuid));
 
         // Assert
-        $response->assertStatus(200);
+        $this->assertSuccessAPIResponse($response);
         $response->assertExactJson([
             'status' => true,
             'result' => $mediaData,

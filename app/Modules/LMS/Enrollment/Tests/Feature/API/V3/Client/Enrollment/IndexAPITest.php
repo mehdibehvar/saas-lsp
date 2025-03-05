@@ -14,12 +14,7 @@ class IndexAPITest extends APITestBase
         // Arrange
         $user = User::factory()->create();
         Enrollment::factory()->for($user)->count(1)->create();
-        $filter = (new FilterBuilderService())
-            ->addComparisonFilter('entity_type', '=', 'lms_products')
-            ->addComparisonFilter('is_on_sale', '=', true)
-            ->includeRelation(['entity'])
-            ->addSort('last_log_date', 'desc')
-            ->setPerPage(1);
+        $filter = $this->getFilterBuilderService(1);
 
         // Act
         $response = $this->actingAsGuess()
@@ -46,12 +41,7 @@ class IndexAPITest extends APITestBase
             )
             ->create();
 
-        $filter = (new FilterBuilderService())
-            ->addComparisonFilter('entity_type', '=', 'lms_products')
-            ->addComparisonFilter('is_on_sale', '=', true)
-            ->includeRelation(['entity'])
-            ->addSort('last_log_date', 'desc')
-            ->setPerPage(5);
+        $filter = $this->getFilterBuilderService(5);
 
         // Act
         $response = $this->actingAsClient($user)
@@ -86,5 +76,15 @@ class IndexAPITest extends APITestBase
     private function getRoute(array $filters): string
     {
         return route('lms.enrollment.api.client.v3.enrollment.index', $filters);
+    }
+
+    public function getFilterBuilderService(int $perPage): FilterBuilderService
+    {
+        return (new FilterBuilderService())
+            ->addComparisonFilter('entity_type', '=', 'lms_products')
+            ->addComparisonFilter('is_on_sale', '=', true)
+            ->includeRelation(['entity'])
+            ->addSort('last_log_date', 'desc')
+            ->setPerPage($perPage);
     }
 }
