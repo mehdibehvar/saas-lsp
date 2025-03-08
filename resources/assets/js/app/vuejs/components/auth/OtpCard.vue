@@ -64,7 +64,7 @@ const handleSubmit = async () => {
       deleteTokenCookies();
       Cookies.set('token', response.result.auth.token, {
         expires: expireAt,
-        domain: lspDomain,
+        domain: lspDomain.replace(/^\./, ''),
       });
       endLoading(submitVerifFormBtn.value);
       toastSuccessMessage(response);

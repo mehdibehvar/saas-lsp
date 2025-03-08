@@ -26,7 +26,7 @@ export const useAuthManagment = (submitBtnRef, goToCard) => {
         deleteTokenCookies();
         Cookies.set('token', auth.token, {
           expires: expireAt,
-          domain: lspDomain,
+          domain: lspDomain.replace(/^\./, ''),
         });
 
         endLoading(btnRef.value);
