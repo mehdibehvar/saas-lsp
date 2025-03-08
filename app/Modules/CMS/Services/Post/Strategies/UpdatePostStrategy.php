@@ -52,15 +52,16 @@ class UpdatePostStrategy implements PostOperationInterface
      * Retrieves the existing post and runs all components in a database
      * transaction to ensure atomic update of the post and its related data.
      *
-     * @param PostDTO  $dto The data transfer object containing post data
-     * @param null|int $id  The ID of the post to update
+     * @param PostDTO   $dto          The data transfer object containing post data
+     * @param null|int  $id           The ID of the post to update
+     * @param null|Post $existingPost The existing post instance (optional)
      *
      * @return Post The updated post
      */
-    public function execute(PostDTO $dto, ?int $id = null): Post
+    public function execute(PostDTO $dto, ?int $id = null, ?Post $existingPost = null): Post
     {
-        return DB::transaction(function () use ($dto, $id) {
-            $post = $this->repository->findOrFail($id);
+        return DB::transaction(function () use ($dto, $id, $existingPost) {
+            $post = $existingPost ?? $this->repository->findOrFail($id);
 
             foreach ($this->components as $component) {
                 $post = $component->process($dto, $post);

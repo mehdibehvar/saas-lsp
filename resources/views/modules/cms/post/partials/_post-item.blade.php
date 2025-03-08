@@ -72,7 +72,7 @@
     </div>
     <div class="footer edit-post">
         <div class="card-inline row justify-content-between align-items-start">
-            <form class="row" action="{{ safe_route('cms.post.partial.update', $post->id) }}" method="post"
+            <form class="row" action="{{ safe_route('cms.api.admin.v3.post.update', $post->id) }}" method="post"
                   data-jsc="ajax-form"
                   data-after-success="refresh">
                 @csrf
@@ -81,7 +81,7 @@
                 <div class="col-xxl-6 col-lg-6 col-md-6 mt-2">
                     <div class="input-group">
                         <label>عنوان</label>
-                        <input type="text" name="title" value="{{ $post->title }}" placeholder="عنوان">
+                        <input type="text" name="post_title" value="{{ $post->title }}" placeholder="عنوان">
                     </div>
                 </div>
                 <div class="col-xxl-6 col-lg-6 col-md-6 mt-2">
@@ -92,11 +92,17 @@
                 </div>
                 <div class="col-xxl-6 col-lg-6 col-md-6 mt-2">
                     <div class="input-group">
-                        <label>نویسنده</label>
-                        <select data-placeholder="نویسنده" name="author_id" class="select2-template select2-sm-solid"
-                        data-template="simple-users"
-                        data-ajax_url="{{ safe_route('core.user.getForSelect') }}"
-                        >
+                    <label>نویسنده</label>
+                    <select data-placeholder="نویسنده" name="author_id" class="select2-template"
+                                        data-template="simple-users" data-data_path="result"
+                                        data-searchable-fields="id,mobile,email,display_name,real_name,slug,city"
+                                        data-ajax_url="{{ safe_route('core.user.api.admin.v3.user.index', ['module' => 'cms', 'permission_type' => 'create']) }}"
+                                        data-class="sm b-0" data-dropdown-class="b-0">
+                                        @if (isset($post->author))
+                                            <option value="{{ $post->author->id }}" selected>
+                                                {{ $post->author->real_name }}
+                                            </option>
+                                        @endif
                     </select>
                     </div>
                 </div>

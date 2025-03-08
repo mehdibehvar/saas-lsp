@@ -55,8 +55,9 @@ class PostController extends BaseAdminAPIController
 
     public function update(int $id, PostUpdateRequest $request): JsonResponse
     {
-        $dto   = PostMapper::requestMap($request, $request->user());
-        $model = $this->postService->update($dto, $id);
+        $post  = $this->repository->findOrFail($id);
+        $dto   = PostMapper::requestMap($request, $request->user(), $post);
+        $model = $this->postService->update($dto, $id, $post);
 
         return $this->response->success(
             $this->transformer->transformOne($model)->toArray(),

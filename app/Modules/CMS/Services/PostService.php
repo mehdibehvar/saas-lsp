@@ -58,15 +58,16 @@ class PostService
     /**
      * Update an existing post.
      *
-     * @param PostDTO $dto The data transfer object containing post data
-     * @param int     $id  The ID of the post to update
+     * @param PostDTO   $dto          The data transfer object containing post data
+     * @param int       $id           The ID of the post to update
+     * @param null|Post $existingPost The existing post instance (optional)
      *
      * @return Post The updated post
      */
-    public function update(PostDTO $dto, int $id): Post
+    public function update(PostDTO $dto, int $id, ?Post $existingPost = null): Post
     {
         $operation = $this->factory->updatePostOperation();
 
-        return $operation->execute($dto, $id);
+        return $operation->execute($dto, $id, $existingPost);
     }
 }
