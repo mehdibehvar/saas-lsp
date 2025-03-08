@@ -18,11 +18,10 @@ Route::prefix('core/bpms/workflow/task/received-sms')
                 new V3RouteControllerDTO(
                     controller: ReceivedSmsController::class,
                     controllerMethod: 'index',
-                    v3Params: function () {
-                        return [
-                            'search' => request()->get('search'),
-                        ];
-                    }
+                    v3Params: static fn() => [
+                        'search' => request()->get('search'),
+                        'searchJoin' => 'or',
+                    ]
                 ),
             ]),
             url: 'list',

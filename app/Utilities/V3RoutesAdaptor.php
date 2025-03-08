@@ -78,13 +78,17 @@ class V3RoutesAdaptor
      */
     private static function prepareRequest(V3RouteControllerDTO $controllerDTO): Request
     {
-        $request = clone request();
-        $request->replace([]);
-        if (($v3Params = $controllerDTO->getV3Params()) !== null) {
-            $request = Request::createFrom($request->merge($v3Params()), request());
+        $v3Params = $controllerDTO->getV3Params();
+        if ($v3Params === null || ! is_callable($v3Params)) {
+            return self::createEmptyRequest();
         }
 
-        return $request;
+        $newParams = $v3Params();
+        if (! is_array($newParams) || empty($newParams)) {
+            return self::createEmptyRequest();
+        }
+
+        return Request::create(request()->url(), request()->method(), $newParams);
     }
 
     private static function executeController(
@@ -116,7 +120,6 @@ class V3RoutesAdaptor
         return $controller->{$method}(...$params);
     }
 
-
     private static function makePaginator(object $pageData, Collection $data): LengthAwarePaginator
     {
         $total = $pageData->pagination->total;
@@ -132,5 +135,10 @@ class V3RoutesAdaptor
                 'path' => request()->fullUrl(),
             ]
         );
+    }
+
+    private static function createEmptyRequest(): Request
+    {
+        return Request::create(request()->url(), request()->method(), []);
     }
 }
