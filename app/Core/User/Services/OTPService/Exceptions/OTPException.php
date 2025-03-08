@@ -17,12 +17,26 @@ declare(strict_types = 1);
 
 namespace App\Core\User\Services\OTPService\Exceptions;
 
-use App\Exceptions\TechnicalException;
+use App\Exceptions\BusinessException;
 
-class OTPException extends TechnicalException
+class OTPException extends BusinessException
 {
     public static function incorrect(): self
     {
         return new self(trans('user::error-messages.invalid_otp_message'));
+    }
+
+    public static function invalidChannel(): self
+    {
+        return new static(
+            trans('user::error-messages.invalid_channel_exception_message')
+        );
+    }
+
+    public static function sendingCodeFailed(): self
+    {
+        return new self(
+            trans('user::error-messages.sending_code_failed_exception_message')
+        );
     }
 }
