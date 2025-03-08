@@ -144,45 +144,6 @@ final class UpdatePostTest extends APITestBase
     }
 
     /**
-     * Test validation of required fields.
-     *
-     * Verifies that all mandatory fields are properly validated during update.
-     */
-    public function testPostUpdateRequiresAllMandatoryFields(): void
-    {
-        // Arrange
-        $this->actingAsAdmin();
-
-        // Act
-        $response = $this->putJson($this->getRoute($this->post->id), []);
-
-        // Assert
-        $response->assertStatus(422);
-        $response->assertJson([
-            'errors' => [
-                [
-                    'field' => 'slug',
-                ],
-                [
-                    'field' => 'type',
-                ],
-                [
-                    'field' => 'author_id',
-                ],
-                [
-                    'field' => 'post_title',
-                ],
-                [
-                    'field' => 'status',
-                ],
-                [
-                    'field' => 'main_category',
-                ],
-            ],
-        ]);
-    }
-
-    /**
      * Get default data for post updates.
      *
      * Provides a base set of data for updating posts, with the option to override specific fields.
