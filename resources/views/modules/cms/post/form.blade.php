@@ -240,7 +240,7 @@
                         <label class="title w-100 simple justify-content-between cursor-pointer">
                             مقاله ویژه
                             <input type="checkbox" name="is_featured" class="switch me-2"
-                                @if (isset($post) && $post->meta->is_featured) checked="checked" @endif>
+                                @if (isset($post) && !empty($post->meta->is_featured) && $post->meta->is_featured) checked="checked" @endif>
                         </label>
                     </div>
                 </section>
