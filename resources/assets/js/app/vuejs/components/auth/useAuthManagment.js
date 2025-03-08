@@ -26,7 +26,7 @@ export const useAuthManagment = (submitBtnRef, goToCard) => {
         deleteTokenCookies();
         Cookies.set('token', auth.token, {
           expires: expireAt,
-          domain: lspDomain.replace(/^\./, ''),
+           // domain: lspDomain, If we need the token to be valid for a wildcard subdomain like *.domain.com we must uncomment this line
         });
 
         endLoading(btnRef.value);
