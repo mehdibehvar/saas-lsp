@@ -311,7 +311,10 @@ class BaseTransformer extends TransformerAbstract
         if (empty($data)) {
             return [];
         }
-        foreach ($this->additionalFields + ['morph_class'] as $name) {
+
+        $this->additionalFields[] = 'morph_class';
+
+        foreach ($this->additionalFields as $name) {
             $methodName = 'add' . Str::studly($name);
             if (!method_exists($this, $methodName)) {
                 throw new \Exception('Method `' . $methodName . '` not found!');

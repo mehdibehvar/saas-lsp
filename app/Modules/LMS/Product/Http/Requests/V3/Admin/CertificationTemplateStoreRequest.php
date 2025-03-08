@@ -36,7 +36,7 @@ class CertificationTemplateStoreRequest extends BaseRequest
     {
         return [
             'title' => 'نام قالب مدرک',
-            'content' => 'تمپلیت مدرک',
+            'content' => 'قالب مدرک',
             'unique_id' => 'عکس پس زمینه مدرک',
         ];
     }

@@ -404,11 +404,7 @@
 @endsection
 
 @section('footer')
-{{--    <script>--}}
-{{--        window.addEventListener('uploaded', function(event) {--}}
-{{--            console.log(event.detail)--}}
-{{--        });--}}
-{{--    </script>--}}
+
     <script type="module">
         $(function() {
 

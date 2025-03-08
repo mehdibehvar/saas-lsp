@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -23,9 +23,9 @@ use App\Repositories\BaseRepository;
 class CertificationTemplateRepository extends BaseRepository
 {
     protected $fieldSearchable = [
-        'title' => 'like',
-        'content' => 'like',
-        'created_by' => '=',
+        'title'      => 'like',
+        'content'    => 'like',
+        'creator_id' => '=',
     ];
 
     public function model()

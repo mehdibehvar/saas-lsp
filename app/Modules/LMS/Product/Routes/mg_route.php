@@ -56,5 +56,5 @@ Route::prefix('lms/certification_template')
         Route::get('form', function () {
             return view('modules.lms.certification_template.form');
         })
-            ->name('form');
+            ->name('create');
     });

@@ -33,7 +33,7 @@ class CertificationTemplateUpdateRequest extends BaseRequest
     {
         return [
             'title' => 'نام قالب مدرک',
-            'content' => 'تمپلیت مدرک',
+            'content' => 'قالب مدرک',
         ];
     }
 }

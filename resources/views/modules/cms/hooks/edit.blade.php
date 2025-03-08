@@ -138,7 +138,7 @@
                     <div class="content collapse-content padding-x padding-bottom">
                         <div class="row">
                             <div class="col-12">
-                                <v-uploader  :simple-uploader="true" :show-download-btn="true" collection-name="attachment"
+                                <v-uploader :simple-uploader="true" :show-download-btn="true" collection-name="attachment"
                                     :has-preview="true" thumb-class="full-width"
                                     entity-type="{{ $transformer['hook']->getMorphClass() }}"
                                     entity-id="{{ $transformer['hook']->id }}">

@@ -17,7 +17,10 @@ declare(strict_types=1);
 
 namespace App\Modules\LMS\Product\Entities;
 
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MimeTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Services\MediaLibrary\MediaCustomRule;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
@@ -40,5 +43,15 @@ class CertificationTemplate extends BaseModel implements HasCoreMedia
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'creator_id');
+    }
+
+    public function getMediaCustomRule(?MediaCollectionEnum $collectionEnum): ?MediaCustomRule
+    {
+        return new MediaCustomRule(
+            size: 5 * 1024 * 1024,
+            mimeTypes: [MimeTypeEnum::IMAGE_PNG->value, MimeTypeEnum::IMAGE_PNG->value],
+            width: 1600,
+            height: 900
+        );
     }
 }

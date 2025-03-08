@@ -153,15 +153,15 @@ const handleUploadFile = async () => {
   if (props.keyName) {
     formData.append('key_name', props.keyName);
   }
+  if (props.mediaCustomRule) {
+    formData.append('media_custom_rule', props.mediaCustomRule);
+  }
   if (props.uniqueId) {
     uploadUrl.value = uploadApi('core.media.api.admin.v3.media.fake_store');
     formData.append('unique_id', props.uniqueId);
     showSkeleton.value = false;
     uploadMedia(props.refreshAfterUpload, formData, uploadUrl.value);
     return;
-  }
-  if (props.mediaCustomRule) {
-    formData.append('media_custom_rule', props.mediaCustomRule);
   }
   uploadUrl.value = uploadApi('core.media.api.admin.v3.media.store', {
     entityType: props.entityType,
