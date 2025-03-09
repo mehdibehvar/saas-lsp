@@ -136,12 +136,12 @@ Route::prefix('core/bpms/workflow')
             ->name('list')
         ;
 
-        Route::view('add', 'modules.bpms.workflow.form')
+        Route::get('add', [WorkflowController::class, 'create'])
             ->can('create', Workflow::class)
             ->name('add')
         ;
 
-        Route::post('add', [WorkflowController::class, 'create'])
+        Route::post('add', [WorkflowController::class, 'store'])
             ->can('create', Workflow::class)
             ->name('store')
         ;
