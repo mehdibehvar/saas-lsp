@@ -149,6 +149,20 @@ services:
         networks:
             - app_network
 
+    db_test:
+        image: mysql:8.0
+        container_name: ${CONTAINER_NAME}_db_test
+        restart: unless-stopped
+        tty: true
+        environment:
+            MYSQL_DATABASE: ${DB_DATABASE}
+            MYSQL_PASSWORD: ${DB_PASSWORD}
+            MYSQL_ROOT_PASSWORD: 123456
+        tmpfs:
+            - /var/lib/mysql
+        networks:
+            - app_network
+
 #    rabbitmq:
 #        image: rabbitmq:3-management
 #        container_name: rabbitmq
