@@ -1,3 +1,4 @@
+/* eslint-disable max-lines-per-function */
 import { ref } from 'vue';
 import videoImgUrl from '@assets/img/media-sample/mp4.png';
 import thumbnailUrl from '@assets/img/thumbnail.png';
@@ -116,3 +117,31 @@ export default function useGeneralUploader(
     toastResponseMsg,
   };
 }
+
+export const emitStartUploadingFile = () => {
+  try {
+    window.dispatchEvent(
+      new CustomEvent('startupload', {
+        detail: {
+          isStart: true,
+        },
+      }),
+    );
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const emitEndUploadingFile = () => {
+  try {
+    window.dispatchEvent(
+      new CustomEvent('endupload', {
+        detail: {
+          isEnd: true,
+        },
+      }),
+    );
+  } catch (error) {
+    console.log(error);
+  }
+};

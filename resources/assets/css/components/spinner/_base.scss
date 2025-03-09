@@ -37,6 +37,24 @@
     --spinner-p: 104px;
     --spinner-pos: 24px;
   }
+  &.xl {
+    --spinner-size: 72px;
+    --spinner-border: 5px;
+    --spinner-p: 144px;
+    --spinner-pos: 36px;
+  }
+  &.xxl {
+    --spinner-size: 96px;
+    --spinner-border: 6px;
+    --spinner-p: 192px;
+    --spinner-pos: 48px;
+  }
+  &.xxxl {
+    --spinner-size: 120px;
+    --spinner-border: 7px;
+    --spinner-p: 240px;
+    --spinner-pos: 60px;
+  }
   &.secondary {
     --spinner-color: var(--secondary);
   }
@@ -50,7 +68,7 @@
 .spinner {
   width: var(--spinner-size);
   height: var(--spinner-size);
-  &:before{
+  &:before {
     right: 0;
   }
 }

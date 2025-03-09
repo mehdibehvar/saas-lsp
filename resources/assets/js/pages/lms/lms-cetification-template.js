@@ -1,17 +1,12 @@
 /* eslint-disable max-lines-per-function */
 
-import axios from 'axios';
-import { toastErrorMessages } from '../../app/utilities/v3-errorHandler';
-
 export const initCertificationTemplate = () => {
   if ($('.fn-certification-template').length === 0) return;
   $(function () {
     let activeElement = null;
-    const url = $('#header').data('url');
-    const method = $('#header').data('method');
-    const redirect = $('#header').data('redirect');
+    const certificateObjElement = $('#certificate');
+    const formTemplate = $('.fn-certification-template');
 
-    // Drag functionality handler
     const dragMoveListener = (event) => {
       const target = event.target;
 
@@ -32,7 +27,6 @@ export const initCertificationTemplate = () => {
       $(target).attr('data-x', x);
       $(target).attr('data-y', y);
     };
-    // Font size control handlers
     const handleFontControls = () => {
       $(document).on('click', '.draggable', function (e) {
         $('.draggable').removeClass('active');
@@ -49,47 +43,39 @@ export const initCertificationTemplate = () => {
         }
       });
     };
-
-    // Background upload handlers
-    const handleBackgroundUpload = () => {
-      $(window).on('uploaded', function (event) {
-        $('#certificate').css(
-          'backgroundImage',
-          `url(${event.detail.media.url})`,
-        ).css(
-            'width',
-            '100%'
-        ).css(
-            'height',
-            event.detail.media.dimension.height
-        );
-      });
-
-      $(document).on('click', '#uploadBtn', function () {
-        $('#bgInput').click();
-      });
-
-      $(document).on('change', '#bgInput', function (event) {
-        const file = event.target.files[0];
-        if (file) {
-          const reader = new FileReader();
-          reader.onload = function (e) {
-            $('#certificate').css('backgroundImage', `url(${e.target.result})`);
-          };
-          reader.readAsDataURL(file);
+    const handleStartUploadingFileAndShowSpinner = () => {
+      $(window).on('startupload', function (event) {
+        if (event.detail.isStart) {
+          certificateObjElement.css('backgroundImage', 'none');
+          certificateObjElement.addClass('spinner-center xxxl secondary');
         }
       });
     };
+    const handleEndUploadingFileAndRemoveSpinner = () => {
+      $(window).on('endupload', function (event) {
+        if (event.detail.isEnd) {
+          certificateObjElement.removeClass('spinner-center xxxl secondary');
+        }
+      });
+    };
+    const handleBackgroundUpload = () => {
+      $(window).on('uploaded', function (event) {
+        certificateObjElement
+          .css('backgroundImage', `url(${event.detail.media.url})`)
+          .css('width', '100%')
+          .css('height', event.detail.media.dimension.height);
+      });
+    };
 
-    // Save functionality
     const handleSave = () => {
       $(document).on('click', '#saveBtn', function () {
-        const certificate = $('#certificate')[0];
-        const clone = $(certificate).clone(true)[0];
+        const certificateElement = certificateObjElement[0];
+        const clone = $(certificateElement).clone(true)[0];
+        formTemplate.find('input[name="content"]').val(clone.outerHTML);
 
-        $(certificate)
+        $(certificateElement)
           .find('.draggable')
-          .each(function (index, origEl) {
+          .each(function (_, origEl) {
             if (origEl.id) {
               const cloneEl = $(clone).find(`#${origEl.id}`)[0];
 
@@ -98,15 +84,10 @@ export const initCertificationTemplate = () => {
               $(cloneEl).removeAttr('data-y');
             }
           });
-
-        const templateName = $('#templateName').val();
-        const uniqueId = $('input[name="unique_id"]').val();
-
-        storeTemplate(templateName, clone.outerHTML, uniqueId);
       });
     };
 
-    // Document click handler
+    // this is for clicking on the outside of the draggable element and deselecting the active element
     const handleDocumentClick = () => {
       $(document).on('click', function (e) {
         if (
@@ -119,7 +100,7 @@ export const initCertificationTemplate = () => {
       });
     };
 
-    // Initialize everything
+    // Initialize draggable functionality
     interact('.draggable').draggable({
       modifiers: [
         interact.modifiers.restrictRect({
@@ -146,32 +127,11 @@ export const initCertificationTemplate = () => {
       },
     });
 
-    const storeTemplate = (title, content, uniqueId) => {
-      axios
-        .request({
-          method: method,
-          url: url,
-          data: {
-            title: title,
-            content: content,
-            unique_id: uniqueId,
-          },
-        })
-        .then(() => {
-          if (method === 'post') {
-            window.location.href = redirect;
-            return;
-          }
-          window.location.reload();
-        })
-        .catch((error) => {
-          toastErrorMessages(error.response.data);
-        });
-    };
-
     handleFontControls();
     handleBackgroundUpload();
     handleSave();
     handleDocumentClick();
+    handleStartUploadingFileAndShowSpinner();
+    handleEndUploadingFileAndRemoveSpinner();
   });
 };

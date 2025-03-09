@@ -5,6 +5,7 @@ export const messages = {
   FILL_TITLE_FIRST: 'ابتدا عنوان را وارد کنید',
   CHOOSE_FILE: 'فایل را انتخاب کنید.',
   TRY_AGAIN: 'خطایی رخ داده است، لطفا دوباره امتحان کنید.',
+  ERR_NETWORK: 'دسترسی شما به اینترنت برقرار نیست',
 };
 
 export const invoiceMessages = {
@@ -15,4 +16,4 @@ export const invoiceMessages = {
   SUBMIT_SUCCESS: 'پیش فاکتور با موفقیت ایجاد شد.',
   DISCOUNT_PERCENT_MUST_BE_INT: 'درصد تخفیف نمی‌تواند اعشاری باشد.',
   PRODUCT_ID_MISSING: 'محصول اضافه شده انتخاب نشده است.',
-}
+};
