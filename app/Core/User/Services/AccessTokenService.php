@@ -83,7 +83,7 @@ class AccessTokenService
         }
 
         if (AuthUtilities::hasWebRoute() && $this->request->session()) {
-            Cookie::forget('token');
+            deleteCookieFromAllDomains('token');
             $this->request->session()->invalidate();
         }
 
