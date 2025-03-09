@@ -312,8 +312,6 @@ class BaseTransformer extends TransformerAbstract
             return [];
         }
 
-        $this->additionalFields[] = 'morph_class';
-
         foreach ($this->additionalFields as $name) {
             $methodName = 'add' . Str::studly($name);
             if (!method_exists($this, $methodName)) {
@@ -330,10 +328,5 @@ class BaseTransformer extends TransformerAbstract
         $this->isTransformMany = $isMany;
 
         return $this;
-    }
-
-    private function addMorphClass($model)
-    {
-        return $model->getMorphClass();
     }
 }

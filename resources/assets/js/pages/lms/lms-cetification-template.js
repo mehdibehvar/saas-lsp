@@ -56,6 +56,12 @@ export const initCertificationTemplate = () => {
         $('#certificate').css(
           'backgroundImage',
           `url(${event.detail.media.url})`,
+        ).css(
+            'width',
+            '100%'
+        ).css(
+            'height',
+            event.detail.media.dimension.height
         );
       });
 

@@ -36,8 +36,8 @@ class CertificationTemplate extends BaseModel implements HasCoreMedia
 
     public $table = 'lms_certification_templates';
 
-    protected $fillable = [
-        'title', 'content', 'creator_id'
+    protected $guarded = [
+        'id'
     ];
 
     public function creator(): BelongsTo
@@ -47,11 +47,11 @@ class CertificationTemplate extends BaseModel implements HasCoreMedia
 
     public function getMediaCustomRule(?MediaCollectionEnum $collectionEnum): ?MediaCustomRule
     {
+        $size = config('product.certification_template.image.size');
+        $mimeTypes = explode(',', config('product.certification_template.image.mime_types'));
         return new MediaCustomRule(
-            size: 5 * 1024 * 1024,
-            mimeTypes: [MimeTypeEnum::IMAGE_PNG->value, MimeTypeEnum::IMAGE_PNG->value],
-            width: 1600,
-            height: 900
+            size: $size,
+            mimeTypes: $mimeTypes,
         );
     }
 }

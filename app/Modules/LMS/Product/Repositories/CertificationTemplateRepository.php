@@ -24,7 +24,6 @@ class CertificationTemplateRepository extends BaseRepository
 {
     protected $fieldSearchable = [
         'title'      => 'like',
-        'content'    => 'like',
         'creator_id' => '=',
     ];
 
