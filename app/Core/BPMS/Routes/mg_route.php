@@ -14,17 +14,20 @@ Route::prefix('core/bpms/workflow/task/received-sms')
     ->group(static function (): void {
         V3RoutesAdaptor::createRoute(
             'GET',
-            controllers: new V3RouteControllerCollection([
-                new V3RouteControllerDTO(
-                    controller: ReceivedSmsController::class,
-                    controllerMethod: 'index',
-                    v3Params: function () {
-                        return [
-                            'search' => request()->get('search'),
-                        ];
-                    }
-                ),
-            ]),
+            controllers: new V3RouteControllerCollection(
+                [
+                    new V3RouteControllerDTO(
+                        controller: ReceivedSmsController::class,
+                        controllerMethod: 'index',
+                        v3Params: function () {
+                            return [
+                                'search' => request()->get('search'),
+                                'searchJoin' => 'or'
+                            ];
+                        }
+                    ),
+                ]
+            ),
             url: 'list',
             viewPath: 'modules.bpms.followup-modal.received-sms._index',
         )
