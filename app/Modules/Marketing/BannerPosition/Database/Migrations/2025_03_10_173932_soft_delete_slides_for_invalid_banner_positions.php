@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 use Carbon\Carbon;
 use Illuminate\Database\Migrations\Migration;
 
@@ -14,7 +29,7 @@ return new class extends Migration {
 
     public function up(): void
     {
-        DB::transaction(function () {
+        DB::transaction(function (): void {
             $invalidPositionIds = $this->getInvalidPositionIds();
 
             if (!empty($invalidPositionIds)) {
@@ -23,11 +38,16 @@ return new class extends Migration {
                     ->whereNull('deleted_at')
                     ->update(
                         [
-                            'deleted_at' => Carbon::now()->toDateTimeString()
+                            'deleted_at' => Carbon::now()->toDateTimeString(),
                         ]
-                    );
+                    )
+                ;
             }
         });
+    }
+
+    public function down(): void
+    {
     }
 
     private function getInvalidPositionIds(): array
@@ -36,7 +56,7 @@ return new class extends Migration {
             ->whereNotIn('slug', $this->validSlugs)
             ->whereNull('deleted_at')
             ->pluck('id')
-            ->toArray();
+            ->toArray()
+        ;
     }
-    public function down(): void{}
 };

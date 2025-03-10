@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -19,26 +19,26 @@ namespace App\Modules\Marketing\BannerPosition\Entities;
 
 use App\Models\BaseModel;
 use Carbon\Carbon;
-use Exception;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * @property int $id
- * @property string $slug
- * @property string $banner_type
- * @property string $name_fa
- * @property int|null $width
- * @property int|null $height
- * @property array|null $payload
- * @property Carbon|null $created_at
- * @property Carbon|null $updated_at
+ * @property int         $id
+ * @property string      $slug
+ * @property string      $banner_type
+ * @property string      $name_fa
+ * @property null|int    $width
+ * @property null|int    $height
+ * @property null|array  $payload
+ * @property null|Carbon $created_at
+ * @property null|Carbon $updated_at
  */
 class BannerPosition extends BaseModel
 {
+    public const READONLY_MESSAGE = 'This entity is readonly and cannot be modified';
+
     protected $table = 'marketing_banner_positions';
 
     protected $guarded = [];
-    const READONLY_MESSAGE = 'This entity is readonly and cannot be modified';
 
     public function banners(): HasMany
     {
@@ -49,12 +49,12 @@ class BannerPosition extends BaseModel
     {
         parent::boot();
 
-        static::saving(function ($model) {
-            throw new Exception(self::READONLY_MESSAGE);
+        static::saving(static function ($model): void {
+            throw new \Exception(self::READONLY_MESSAGE);
         });
 
-        static::deleting(function ($model) {
-            throw new Exception(self::READONLY_MESSAGE);
+        static::deleting(static function ($model): void {
+            throw new \Exception(self::READONLY_MESSAGE);
         });
     }
 }
