@@ -25,8 +25,8 @@ use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Models\BaseModel;
 use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
  * @property int $id
@@ -47,7 +47,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class BannerPositionSlides extends BaseModel implements HasCoreMedia
 {
     use HasAttachment;
-    use HasFactory;
+    use SoftDeletes;
     use InteractsWithCoreMedia;
 
     protected $table = 'marketing_banner_position_slides';

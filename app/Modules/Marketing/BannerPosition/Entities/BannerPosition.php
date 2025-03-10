@@ -19,6 +19,7 @@ namespace App\Modules\Marketing\BannerPosition\Entities;
 
 use App\Models\BaseModel;
 use Carbon\Carbon;
+use Exception;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
@@ -37,9 +38,23 @@ class BannerPosition extends BaseModel
     protected $table = 'marketing_banner_positions';
 
     protected $guarded = [];
+    const READONLY_MESSAGE = 'This entity is readonly and cannot be modified';
 
     public function banners(): HasMany
     {
         return $this->hasMany(BannerPositionSlides::class);
+    }
+
+    protected static function boot(): void
+    {
+        parent::boot();
+
+        static::saving(function ($model) {
+            throw new Exception(self::READONLY_MESSAGE);
+        });
+
+        static::deleting(function ($model) {
+            throw new Exception(self::READONLY_MESSAGE);
+        });
     }
 }
