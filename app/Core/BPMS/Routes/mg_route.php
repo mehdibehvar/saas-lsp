@@ -22,7 +22,9 @@ Route::prefix('core/bpms/workflow/task/received-sms')
                         v3Params: function () {
                             return [
                                 'search' => request()->get('search'),
-                                'searchJoin' => 'or'
+                                'searchJoin' => 'or',
+                                'orderBy' => 'created_at',
+                                'sortedBy' => 'desc',
                             ];
                         }
                     ),
