@@ -302,9 +302,6 @@
                                 <i class="si-diskette d-none d-sm-inline-flex"></i>
                                 ذخیره
                             </button>
-                            <div class="error-msg-container mt-1">
-                                <span name="main_category"></span>
-                            </div>
                         </div>
                     </div>
                 </section>
