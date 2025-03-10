@@ -13,6 +13,7 @@ use stdClass;
 class ControllerExecutor
 {
     public function __construct(
+        private readonly Request $primaryRequest,
         private readonly V3RouteControllerDTO $controllerDTO,
         private readonly string $url,
         private readonly string $method,
@@ -21,9 +22,9 @@ class ControllerExecutor
 
     public function getResponse(): stdClass
     {
-        $responseData = $this->executeController();
-
-        return $this->processResponseData($responseData);
+        return $this->processResponseData(
+            $this->executeController()
+        );
     }
 
     private function prepareRequest(): Request
@@ -42,14 +43,15 @@ class ControllerExecutor
     }
 
     private function executeController(): JsonResponse {
-        $controller = resolve($this->controllerDTO->getController());
+        $params = [];
         if (null !== $this->controllerDTO->getControllerMethodArgs()) {
-            return $this->resolveControllerParameters($controller);
+            $params = $this->getControllerParameters();
         }
-
         $request = $this->prepareRequest();
+        $params = $this->normalizeParams($params, $request);
+        $controller = resolve($this->controllerDTO->getController());
 
-        return $controller->{$this->controllerDTO->getControllerMethod()}($request);
+        return $controller->{$this->controllerDTO->getControllerMethod()}(...$params);
     }
 
     private function processResponseData(object $responseData): stdClass
@@ -63,18 +65,9 @@ class ControllerExecutor
         return $data;
     }
 
-    private function resolveControllerParameters(
-        BaseAPIController $controller
-    ): mixed {
-        $params = ($this->controllerDTO->getControllerMethodArgs())(\request());
-        $request = $this->prepareRequest();
-        foreach ($params as $key => $param) {
-            if ($param instanceof Request) {
-                $params[$key] = $request;
-            }
-        }
-
-        return $controller->{$this->controllerDTO->getControllerMethod()}(...$params);
+    private function getControllerParameters(): array
+    {
+        return ($this->controllerDTO->getControllerMethodArgs())($this->primaryRequest);
     }
 
     private function makePaginator(object $pageData, Collection $data): LengthAwarePaginator
@@ -97,5 +90,20 @@ class ControllerExecutor
         );
 
         return "{$formattedControllerName}" . ucfirst($this->controllerDTO->getControllerMethod()) . "Data";
+    }
+
+    private function normalizeParams(array $params, Request $request): array
+    {
+        if (empty($params)) {
+            return [$request];
+        }
+
+        foreach ($params as $key => $param) {
+            if ($param instanceof Request) {
+                $params[$key] = $request;
+            }
+        }
+
+        return $params;
     }
 }

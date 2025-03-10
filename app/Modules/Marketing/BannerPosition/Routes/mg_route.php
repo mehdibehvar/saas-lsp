@@ -52,10 +52,10 @@ Route::prefix('marketing/banner-position')
                 new V3RouteControllerDTO(
                     controller: BannerPositionController::class,
                     controllerMethod: 'show',
-                    controllerMethodArgs: function () {
+                    controllerMethodArgs: function ($request) {
                         return [
-                            request()->route('id'),
-                            request(),
+                            $request->route('id'),
+                            $request,
                         ];
                     }
                 ),

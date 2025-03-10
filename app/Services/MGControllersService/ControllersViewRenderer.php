@@ -22,9 +22,10 @@ class ControllersViewRenderer
     public function handle(): View
     {
         $result = [];
+        $request = request();
 
         foreach ($this->controllers as $controllerDTO) {
-            $controllerExecutor = new ControllerExecutor($controllerDTO, $this->url, $this->method);
+            $controllerExecutor = new ControllerExecutor($request, $controllerDTO, $this->url, $this->method);
             $response = $controllerExecutor->getResponse();
             $result[$controllerExecutor->getResponseKey()] = $response;
         }
