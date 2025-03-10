@@ -22,10 +22,12 @@
     @if (isset($isSearchResult))
         <div class="header mt-2 gap-2">
             <div class="workflow-states without-icon sm">
-                <span style="--theme: rgb(221, 206, 176);">
-                    <img class="avatar sm" src="{{ $task->owner->avatar_url }}" alt="{{ $task->owner->display_name }}">
-                    <span>{{ $task->owner->display_name }}</span>
-                </span>
+                @if($task->owner)
+                    <span style="--theme: rgb(221, 206, 176);">
+                        <img class="avatar sm" src="{{ $task->owner->avatar_url }}" alt="{{ $task->owner->display_name }}">
+                        <span>{{ $task->owner->display_name }}</span>
+                    </span>
+                @endif
 
                 <span style="--theme: {{ $task->workflow->is_default ? 'var(--primary-20)' : 'var(--secondary-20)' }}">
                     {{ $task->workflow->name_fa }}
