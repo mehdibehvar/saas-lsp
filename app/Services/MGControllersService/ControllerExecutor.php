@@ -21,10 +21,7 @@ class ControllerExecutor
 
     public function getResponse(): stdClass
     {
-        $request = $this->prepareRequest();
-        app()->instance('request', $request);
-
-        $responseData = $this->executeController($request);
+        $responseData = $this->executeController();
 
         return $this->processResponseData($responseData);
     }
@@ -34,20 +31,23 @@ class ControllerExecutor
         $v3Params = $this->controllerDTO->getV3Params();
         $data = is_callable($v3Params) ? $v3Params() : [];
 
-        return Request::create(
+        $request = Request::create(
             $this->url,
             $this->method,
             is_array($data) ? $data : []
         );
+        app()->instance('request', $request);
+
+        return $request;
     }
 
-    private function executeController(
-        Request $request
-    ): JsonResponse {
+    private function executeController(): JsonResponse {
         $controller = resolve($this->controllerDTO->getController());
         if (null !== $this->controllerDTO->getControllerMethodArgs()) {
-            return $this->resolveControllerParameters($controller, $request);
+            return $this->resolveControllerParameters($controller);
         }
+
+        $request = $this->prepareRequest();
 
         return $controller->{$this->controllerDTO->getControllerMethod()}($request);
     }
@@ -64,10 +64,15 @@ class ControllerExecutor
     }
 
     private function resolveControllerParameters(
-        BaseAPIController $controller,
-        Request $request
+        BaseAPIController $controller
     ): mixed {
-        $params = ($this->controllerDTO->getControllerMethodArgs())($request);
+        $params = ($this->controllerDTO->getControllerMethodArgs())(\request());
+        $request = $this->prepareRequest();
+        foreach ($params as $key => $param) {
+            if ($param instanceof Request) {
+                $params[$key] = $request;
+            }
+        }
 
         return $controller->{$this->controllerDTO->getControllerMethod()}(...$params);
     }
