@@ -49,14 +49,19 @@ abstract class TestCase extends BaseTestCase
     public function actingAsAdmin(?User $user = null): self
     {
         if (null === $user) {
-            $user = User::factory()
-                ->verified()
-                ->withPosition('platform_owner')
-                ->create()
-            ;
+            $user = $this->createPlatformOwner();
         }
         $this->user = $user;
 
         return $this->actingAs($this->user);
+    }
+
+    public function createPlatformOwner(): User
+    {
+        return User::factory()
+            ->verified()
+            ->withPosition('platform_owner')
+            ->create()
+        ;
     }
 }

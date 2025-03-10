@@ -27,6 +27,7 @@ use App\Core\BPMS\Services\UpdateWorkflow;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Media\Services\Contracts\MediaService;
+use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -58,7 +59,17 @@ class WorkflowController
         );
     }
 
-    public function create(
+    public function create()
+    {
+        $defaultInitiator = Position::query()->whereNameEn('manager')->first();
+
+        return WebResponse::view(
+            'modules.bpms.workflow.form',
+            compact('defaultInitiator')
+        );
+    }
+
+    public function store(
         CreateWorkflowRequest $request,
         CreateWorkflow $createWorkflow
     ) {
