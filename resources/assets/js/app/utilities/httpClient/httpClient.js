@@ -32,12 +32,21 @@ const showErrorMessage = (error, errorMessage) => {
       return;
     }
 
-    const apiErrorMessage = error?.message;
+    let apiErrorMessage = error?.message;
+    if (error.code === 'ERR_NETWORK') {
+      apiErrorMessage = messages.ERR_NETWORK;
+    }
     if (isNonEmptyString(apiErrorMessage)) {
       toast(apiErrorMessage, type, duration, '', offset);
     } else {
-      const firstError =error?.errors?.[0];
-      toast(firstError?firstError:messages.SOMETHING_WENT_WRONG, type, duration, '', offset);
+      const firstError = error?.errors?.[0];
+      toast(
+        firstError ? firstError : messages.SOMETHING_WENT_WRONG,
+        type,
+        duration,
+        '',
+        offset,
+      );
     }
   } catch (error) {
     console.error('Error in showErrorMessage:', error);
@@ -58,7 +67,7 @@ const handleFormErrors = (errors, form) => {
       toast(err.message, 'danger', 5000, 'top-left', (index + 1) * 70 + 40);
     });
     return;
-  };
+  }
   try {
     if (!Array.isArray(errors)) return;
     errors.forEach((err, index) => {
@@ -99,7 +108,7 @@ const handleError = (error, showMessage, errorMessage, form) => {
     }
 
     const errors = error?.errors;
-    if (Array.isArray(errors) && showMessage === true) { 
+    if (Array.isArray(errors) && showMessage === true) {
       handleFormErrors(errors, form);
     }
 

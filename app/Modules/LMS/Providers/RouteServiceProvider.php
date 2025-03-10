@@ -95,6 +95,11 @@ class RouteServiceProvider extends ServiceProvider
             ->namespace($this->sharedNamespace)
             ->group(module_path('LMS', 'Shared/Routes/web.php'))
         ;
+
+        Route::middleware('web')
+            ->namespace($this->sharedNamespace)
+            ->group(module_path('LMS', 'Product/Routes/mg_route.php'))
+        ;
     }
 
     /**

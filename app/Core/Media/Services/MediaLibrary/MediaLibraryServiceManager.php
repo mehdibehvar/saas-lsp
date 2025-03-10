@@ -54,6 +54,7 @@ use App\Exceptions\AuthenticateException;
 use App\Modules\HR\Shared\Utilities\EmployeePositionUtility;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Services\EntitiesMapService;
+use ECSPrefix202306\Symfony\Component\Finder\SplFileInfo;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
@@ -647,8 +648,9 @@ class MediaLibraryServiceManager implements MediaService
     private function validateMimeType(string $mimeType, array $allowedMimeTypes): void
     {
         if (!empty($allowedMimeTypes) && !\in_array($mimeType, $allowedMimeTypes, true)) {
+            $mimes = implode(',', $allowedMimeTypes);
             throw ValidationException::withMessages([
-                'file' => 'شما مجاز به آپلود فایل با این فرمت نمی باشید.',
+                'file' => sprintf('شما مجاز به آپلود فایل با این فرمت نمی باشید. فرمت‌های مجاز: %s', $mimes),
             ]);
         }
     }
@@ -690,14 +692,10 @@ class MediaLibraryServiceManager implements MediaService
      */
     private function runMediaCustomRule(string $entityIdentity, $file, ?string $collectionName): void
     {
-        if (!str($entityIdentity)->contains(',')) {
+        $realModel = $this->getModel($entityIdentity);
+        if (! $realModel) {
             return;
         }
-        [$entityType, $entityId] = explode(',', $entityIdentity);
-        if (!$entityType || !$entityId) {
-            return;
-        }
-        $realModel = $this->getRealModel($entityType, (int) $entityId, RoleLevel::Editor, false);
 
         /** @var ?\App\Core\Media\Services\MediaLibrary\MediaCustomRule $rule*/
         $rule = $realModel->getMediaCustomRule($collectionName ? MediaCollectionEnum::from($collectionName) : null);
@@ -709,6 +707,7 @@ class MediaLibraryServiceManager implements MediaService
         $this->checkAuth($rule);
         $this->validateFileSize($file->getSize(), $rule->size);
         $this->validateMimeType($file->getMimeType(), $rule->mimeTypes);
+        $this->validateDimension($file, $rule);
     }
 
     private function getDefaultMediaCollection($file): string
@@ -873,5 +872,34 @@ class MediaLibraryServiceManager implements MediaService
         if ($rule->requiredAuth && ! Auth::check()) {
             throw AuthenticateException::notLoggedIn();
         }
+    }
+
+    private function validateDimension($file, MediaCustomRule $rule): void
+    {
+        [$width, $height] = getimagesize($file->getRealPath());
+        if ($rule->width && $rule->width !== $width) {
+            throw ValidationException::withMessages([
+                'file' => \sprintf('اندازه طول عکس %s است. طول عکس باید برابر با %s باشد.', $width, $rule->width),
+            ]);
+        }
+        if ($rule->height && $rule->height !== $height) {
+            throw ValidationException::withMessages([
+                'file' => \sprintf('اندازه عرض عکس %s است. عرض عکس باید برابر با %s باشد.', $height, $rule->height),
+            ]);
+        }
+    }
+
+    private function getModel(string $entityIdentity): ?Model
+    {
+        $entity = explode(',', $entityIdentity);
+        if (empty($entity)) {
+            return null;
+        }
+        if (count($entity) === 1) {
+            $realModel = new (EntitiesMapService::getNamespaceModel($entity[0]));
+        } else {
+            $realModel = $this->getRealModel($entity[0], (int) $entity[1], RoleLevel::Editor, false);
+        }
+        return $realModel;
     }
 }

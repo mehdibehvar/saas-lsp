@@ -231,8 +231,8 @@ class Question extends BaseModel implements HasCoreMedia
     public function getMediaCustomRule(?MediaCollectionEnum $collectionEnum): ?MediaCustomRule
     {
         return new MediaCustomRule(
-            (int) $this->payload['max_file_size'],
-            MimeTypeEnum::getMimeTypeByExtension($this->payload['allowed_file_formats'])
+            size: (int) $this->payload['max_file_size'],
+            mimeTypes: MimeTypeEnum::getMimeTypeByExtension($this->payload['allowed_file_formats'])
         );
     }
 

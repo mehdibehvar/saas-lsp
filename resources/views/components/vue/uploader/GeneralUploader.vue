@@ -3,7 +3,10 @@ import { defineComponent, onMounted, ref } from 'vue';
 import thumbnailUrl from '@assets/img/thumbnail.png';
 import { useToast } from 'vue-toastification';
 import useAttachmentManagement from './useAttachmentManagement';
-import useGeneralUploader from './useGeneralUploader';
+import useGeneralUploader, {
+  emitEndUploadingFile,
+  emitStartUploadingFile,
+} from './useGeneralUploader';
 import ListRow from './ListRow.vue';
 import DropZone from './DropZone.vue';
 import { post } from '@assets/js/app/utilities/httpClient/httpClient';
@@ -15,6 +18,8 @@ import UploadButton from './UploadButton.vue';
 import GalleryUploader from './GalleryUploader.vue';
 import ProgressBar from './ProgressBar.vue';
 import VLoading from '../common/VLoading.vue';
+import UploaderIcon from './UploaderIcon.vue';
+import { cleanErrorFields } from '../../../../assets/js/app/utilities/common';
 defineComponent({
   componenets: {
     UploadButton,
@@ -24,6 +29,7 @@ defineComponent({
     ProgressBar,
   },
 });
+const emit = defineEmits(['uploaded']);
 const props = defineProps({
   entityId: String,
   entityType: String,
@@ -50,6 +56,12 @@ const props = defineProps({
   displayCheck: true,
   showDownloadBtn: false,
   downloadBtnText: String,
+  iconPath: String,
+  mediaCustomRule: String,
+  successMessage: {
+    type: String,
+    default: 'آپلود شد',
+  },
 });
 const fileNum = import.meta.env.VITE_Gallery_UPLOAD_MAX_FILE_NUM;
 const vtoast = useToast();
@@ -71,7 +83,6 @@ const {
   fileSizes,
   setPreviewUrl,
   checkFileSize,
-  toastResponseMsg,
 } = useGeneralUploader(props.entityType, props.entityId, props.collectionName);
 const {
   attachments,
@@ -103,6 +114,7 @@ const handleDrop = (newFile) => {
 const handleFileChange = (event) => {
   const selectedFile = event.target.files[0];
   const fileSize = selectedFile.size / 1024000;
+
   maxFileSize.value = fileSizes.value[props.collectionName] / 1024000;
   if (selectedFile && checkFileSize(maxFileSize.value, fileSize)) {
     setFile(selectedFile);
@@ -148,6 +160,9 @@ const handleUploadFile = async () => {
   if (props.keyName) {
     formData.append('key_name', props.keyName);
   }
+  if (props.mediaCustomRule) {
+    formData.append('media_custom_rule', props.mediaCustomRule);
+  }
   if (props.uniqueId) {
     uploadUrl.value = uploadApi('core.media.api.admin.v3.media.fake_store');
     formData.append('unique_id', props.uniqueId);
@@ -163,16 +178,23 @@ const handleUploadFile = async () => {
   formData.append('clear_media', props.clearMedia ? props.clearMedia : '1');
   uploadMedia(props.refreshAfterUpload, formData, uploadUrl.value);
 };
+
 const uploadMedia = async (refreshAfterUpload, formData, uploadUrl) => {
   try {
+    emitStartUploadingFile();
     isLoading.value = true;
     preViewLoading.value = true;
-    const res = await post(uploadUrl, formData, {
-      headers: {
-        'Content-Type': 'multipart/form-data',
+    const res = await post(
+      uploadUrl,
+      formData,
+      {
+        headers: {
+          'Content-Type': 'multipart/form-data',
+        },
+        onUploadProgress,
       },
-      onUploadProgress,
-    },{showMessage:true,successMessage:"آپلود شد"})
+      { showMessage: true, successMessage: props.successMessage },
+    );
     if (res.status === true || res.success === true || res.status === 200) {
       if (refreshAfterUpload) {
         window.location.reload();
@@ -180,6 +202,7 @@ const uploadMedia = async (refreshAfterUpload, formData, uploadUrl) => {
       }
       isLoading.value = false;
       preViewLoading.value = false;
+      emitUploadedFile(formData, res.result);
       handleUpdateAttachmentsList(res.result);
       fileChoosed.value = false;
     } else {
@@ -192,7 +215,25 @@ const uploadMedia = async (refreshAfterUpload, formData, uploadUrl) => {
     }
   } catch (error) {
     throw new Error(error);
+  } finally {
+    console.log('finally');
+    emitEndUploadingFile();
   }
+};
+
+const emitUploadedFile = (formData, media) => {
+  try {
+    const formDataArray = Object.fromEntries(formData);
+    emit('uploaded', formDataArray, media);
+    window.dispatchEvent(
+      new CustomEvent('uploaded', {
+        detail: {
+          formData: formData,
+          media: media,
+        },
+      }),
+    );
+  } catch (error) {}
 };
 const handlePreViewLoading = (status) => {
   preViewLoading.value = status;
@@ -252,9 +293,8 @@ onMounted(() => {
         class="btn position-relative choose-file"
         :class="[simpleUploader ? 'full-input' : '']"
       >
-        <i v-if="fileChoosed" class="icon si-check-circle text-success"></i>
-        <i v-else class="icon si-folder-upload-r"></i>
-        {{ uploaderText ? uploaderText : 'انتخاب فایل' }}
+        <UploaderIcon :fileChoosed="fileChoosed" :iconPath="iconPath" />
+        <span>{{ uploaderText ? uploaderText : 'انتخاب فایل' }}</span>
         <!-- ///attribute upload = false is because we do not want this input be selected by ajax-form logic in jss -->
         <input
           ref="fileInput"
@@ -293,7 +333,8 @@ onMounted(() => {
       >
         <i v-if="fileChoosed" class="icon si-check-circle text-success"></i>
         <i v-else class="icon si-folder-upload-r"></i>
-        {{ uploaderText ? uploaderText : 'انتخاب فایل' }}
+        <UploaderIcon :fileChoosed="fileChoosed" :iconPath="iconPath" />
+        <span>{{ uploaderText ? uploaderText : 'انتخاب فایل' }}</span>
         <!-- ///attribute upload = false is because we do not want this input be selected by ajax-form logic in jss -->
         <input
           ref="fileInput"
@@ -312,7 +353,11 @@ onMounted(() => {
       />
     </div>
     <!-- ///download btn  -->
-    <DownloadBtn v-if="showDownloadBtn" :uploadedFile="uploadedFile" :downloadBtnText="downloadBtnText"/>
+    <DownloadBtn
+      v-if="showDownloadBtn"
+      :uploadedFile="uploadedFile"
+      :downloadBtnText="downloadBtnText"
+    />
     <!-- Drop Zone -->
     <DropZone
       v-if="hasDropZone"
