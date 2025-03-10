@@ -18,7 +18,6 @@ declare(strict_types=1);
 namespace App\Utilities;
 
 use App\Collections\V3RouteControllerCollection;
-use App\Http\Middleware\RequestModifierMiddleware;
 use App\Services\MGControllersService\ControllersViewRenderer;
 use Illuminate\Support\Facades\Route;
 

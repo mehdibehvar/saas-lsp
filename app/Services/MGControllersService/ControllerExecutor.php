@@ -3,7 +3,6 @@
 namespace App\Services\MGControllersService;
 
 use App\DTOs\V3RouteControllerDTO;
-use App\Http\Controllers\BaseAPIController;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;

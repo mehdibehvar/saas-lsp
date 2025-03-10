@@ -4,6 +4,7 @@ namespace App\Services\MGControllersService;
 
 use App\Collections\V3RouteControllerCollection;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use Exception;
 use Illuminate\View\View;
 
 class ControllersViewRenderer
