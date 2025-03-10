@@ -65,6 +65,7 @@ services:
             SERVICE_NAME: ${DB_DATABASE}
         volumes:
             - dbdata:/var/lib/mysql/
+            # - ~/.dockertmp/lsp/mysql/:/var/lib/mysql/
             - ./docker/mysql/my.cnf:/etc/mysql/my.cnf
         networks:
             - app_network
@@ -110,6 +111,8 @@ services:
             - ./supervisor.conf:/etc/supervisor/conf.d/supervisord.conf
         networks:
             - app_network
+        profiles:
+            - withsupervisor
 
     node:
         image: node:lts-alpine
@@ -123,11 +126,15 @@ services:
             - app
         networks:
             - app_network
+        profiles:
+            - fullversion
 
     soketi:
         image: 'quay.io/soketi/soketi:latest-16-alpine'
         container_name: ${CONTAINER_NAME}_soketi
         restart: unless-stopped
+        profiles:
+            - fullversion
         environment:
             SOKETI_DEBUG: ${SOKETI_DEBUG}
             SOKETI_METRICS_SERVER_PORT: ${SOKETI_METRICS_SERVER_PORT}
@@ -163,18 +170,20 @@ services:
         networks:
             - app_network
 
-#    rabbitmq:
-#        image: rabbitmq:3-management
-#        container_name: rabbitmq
-#        ports:
-#            - "5672:5672"
-#            - "15672:15672" # Port for RabbitMQ management UI
-#        networks:
-#            - app-network
-#        environment:
-#            RABBITMQ_DEFAULT_USER: guest
-#            RABBITMQ_DEFAULT_PASS: guest
-
+    rabbitmq:
+        image: rabbitmq:3-management
+        container_name: rabbitmq
+        ports:
+            - "5672:5672"
+            - "15672:15672" # Port for RabbitMQ management UI
+        networks:
+            - app-network
+        environment:
+            RABBITMQ_DEFAULT_USER: guest
+            RABBITMQ_DEFAULT_PASS: guest
+        profiles:
+            - withrabbitmq
+            
 networks:
     app_network:
         driver: bridge
