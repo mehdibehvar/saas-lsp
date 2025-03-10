@@ -46,10 +46,11 @@
                                     @foreach($workflow->allowedInitiators as $position)
                                         <option value="{{ $position->id }}" selected="selected">{{ $position->name_fa }}</option>
                                     @endforeach
+                                @elseif(! empty($defaultInitiator))
+                                    <option value="{{ $defaultInitiator->id }}" selected="selected">{{ $defaultInitiator->name_fa }}</option>
                                 @endif
                             </select>
                         </div>
-                        <span class="fs-14 text-secondary-50">اگر خالی باشد توسط همه قابل ایجاد است.</span>
                     </div>
 
                     <div class="col-lg-6 align-self-start">
