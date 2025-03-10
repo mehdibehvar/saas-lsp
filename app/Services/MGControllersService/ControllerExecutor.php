@@ -14,8 +14,6 @@ class ControllerExecutor
     public function __construct(
         private readonly Request $primaryRequest,
         private readonly V3RouteControllerDTO $controllerDTO,
-        private readonly string $url,
-        private readonly string $method,
     ) {
     }
 
@@ -30,11 +28,12 @@ class ControllerExecutor
     {
         $v3Params = $this->controllerDTO->getV3Params();
         $data = is_callable($v3Params) ? $v3Params($this->primaryRequest) : [];
+        $data = is_array($data) ? $data : [];
 
         $request = Request::create(
-            $this->url,
-            $this->method,
-            is_array($data) ? $data : []
+            $this->primaryRequest->url(),
+            $this->primaryRequest->method(),
+            array_merge($this->primaryRequest->all(), $data)
         );
         app()->instance('request', $request);
 

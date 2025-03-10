@@ -19,6 +19,7 @@ use App\Collections\V3RouteControllerCollection;
 use App\DTOs\V3RouteControllerDTO;
 use App\Modules\SalesFlow\Receivable\Http\Controllers\API\V3\Admin\CartController;
 use App\Utilities\V3RoutesAdaptor;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('salesflow/invoice')
@@ -31,7 +32,7 @@ Route::prefix('salesflow/invoice')
                 new V3RouteControllerDTO(
                     controller: CartController::class,
                     controllerMethod: 'index',
-                    v3Params: function ($request) {
+                    v3Params: function (Request $request) {
                         $filters = [
                             'search' => 'type:2,3;',
                             'searchFields' => 'type:in;',

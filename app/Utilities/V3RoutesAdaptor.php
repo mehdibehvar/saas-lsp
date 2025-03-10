@@ -31,14 +31,7 @@ class V3RoutesAdaptor
     ): \Illuminate\Routing\Route {
         return Route::{$method}(
             $url,
-            fn() => (
-                new ControllersViewRenderer(
-                    $method,
-                    $url,
-                    $viewPath,
-                    $controllers
-                )
-            )->handle()
+            fn() => (new ControllersViewRenderer($viewPath, $controllers))->handle()
         );
     }
 }
