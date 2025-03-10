@@ -15,19 +15,17 @@ return new class extends Migration {
     public function up(): void
     {
         DB::transaction(function () {
-            $now = Carbon::now()->toDateTimeString();
             $invalidPositionIds = $this->getInvalidPositionIds();
 
             if (!empty($invalidPositionIds)) {
-                DB::table('marketing_banner_position_slides')
-                    ->whereIn('banner_position_id', $invalidPositionIds)
-                    ->whereNull('deleted_at')
-                    ->update(['deleted_at' => $now]);
-
                 DB::table('marketing_banner_positions')
                     ->whereIn('id', $invalidPositionIds)
                     ->whereNull('deleted_at')
-                    ->update(['deleted_at' => $now]);
+                    ->update(
+                        [
+                            'deleted_at' => Carbon::now()->toDateTimeString()
+                        ]
+                    );
             }
         });
     }
@@ -40,8 +38,6 @@ return new class extends Migration {
             ->pluck('id')
             ->toArray();
     }
-    public function down(): void
-    {
 
-    }
+    public function down(): void{}
 };
