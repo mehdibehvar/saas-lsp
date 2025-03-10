@@ -8,6 +8,7 @@ use App\Modules\Marketing\BannerPosition\Http\Controllers\API\V3\Admin\BannerPos
 use App\Modules\Marketing\BannerPosition\Http\Controllers\API\V3\Client\BannerPositionSlidesController;
 use App\Utilities\V3RoutesAdaptor;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Http\Request;
 
 Route::prefix('marketing/banner-position')
     ->middleware(['auth'])
@@ -37,11 +38,11 @@ Route::prefix('marketing/banner-position')
                 new V3RouteControllerDTO(
                     controller: BannerPositionSlidesController::class,
                     controllerMethod: 'index',
-                    v3Params: function () {
-                        $filters = request()->all();
+                    v3Params: function (Request $request) {
+                        $filters = $request->all();
 
-                        if (request()->filled('s')) {
-                            $search = request('s');
+                        if ($request->filled('s')) {
+                            $search = $request->get('s');
                             $filters['search'] .= "title:{$search};";
                             $filters['searchFields'] .= 'title:like;';
                         }
@@ -52,10 +53,10 @@ Route::prefix('marketing/banner-position')
                 new V3RouteControllerDTO(
                     controller: BannerPositionController::class,
                     controllerMethod: 'show',
-                    controllerMethodArgs: function () {
+                    controllerMethodArgs: function ($request) {
                         return [
-                            request()->route('id'),
-                            request(),
+                            $request->route('id'),
+                            $request,
                         ];
                     }
                 ),
