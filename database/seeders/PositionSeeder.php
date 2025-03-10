@@ -510,6 +510,7 @@ class PositionSeeder extends Seeder
                 'quiz_editor',
                 'product_editor',
                 'media_manager',
+                'lms_editor'
             ]),
         ]);
 
