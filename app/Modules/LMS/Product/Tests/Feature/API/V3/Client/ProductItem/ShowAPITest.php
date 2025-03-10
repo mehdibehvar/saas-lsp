@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\LMS\Product\Tests\Feature\Product\Client\V3;
+namespace App\Modules\LMS\Product\Tests\Feature\API\V3\Client\ProductItem;
 
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
@@ -8,7 +8,7 @@ use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Tests\APITestBase;
 
-class LMSProductItemShowAPITest extends APITestBase
+class ShowAPITest extends APITestBase
 {
     public function test_dont_access_to_view_product_item_for_none_user()
     {

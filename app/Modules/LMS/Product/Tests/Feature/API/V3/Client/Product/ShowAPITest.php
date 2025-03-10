@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\LMS\Product\Tests\Feature\Product\Client\V3;
+namespace App\Modules\LMS\Product\Tests\Feature\API\V3\Client\Product;
 
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
@@ -10,7 +10,7 @@ use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Tests\APITestBase;
 
-class LMSProductShowAPITest extends APITestBase
+class ShowAPITest extends APITestBase
 {
     public function testViewProductForGuestSuccessfully()
     {

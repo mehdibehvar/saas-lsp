@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\LMS\Product\Tests\Feature\Product\Admin\V3;
+namespace App\Modules\LMS\Product\Tests\Feature\API\V3\Admin\Product;
 
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
@@ -9,7 +9,7 @@ use App\Modules\LMS\Product\Enums\ProductType;
 use App\Services\FilterBuilderService;
 use Tests\APITestBase;
 
-class LMSProductShowAPITest extends APITestBase
+class ShowAPITest extends APITestBase
 {
     public function test_fetch_product_with_items_in_editor_successfully()
     {
