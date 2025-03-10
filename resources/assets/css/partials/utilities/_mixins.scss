@@ -47,16 +47,16 @@
   .position-relative#{$media} {
     position: relative !important;
   }
-  .position-sticky #{$media}{
+  .position-sticky#{$media}{
     position: sticky !important;
   }
-  .position-inherit #{$media}{
+  .position-inherit#{$media}{
     position: inherit !important;
   }
-  .position-fixed #{$media}{
+  .position-fixed#{$media}{
     position: fixed !important;
   }
-  .position-static #{$media}{
+  .position-static#{$media}{
     position: static !important;
   }
 }
