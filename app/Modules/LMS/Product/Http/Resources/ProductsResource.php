@@ -26,6 +26,7 @@ use App\Modules\Marketing\Campaign\Services\CampaignService;
 use App\Modules\SalesFlow\Cart\Utilities\CouponUtility;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Vite;
 
 /**
  * @property-read Product $resource
@@ -103,7 +104,7 @@ class ProductsResource extends JsonResource
             'icon_multi_color'        => MediaTransformUtility::handle($this->resource, MediaCollectionEnum::ICON_MULTIPLE_COLOR, MediaTransformTypeEnum::IMAGE),
             'icon_single_color'       => MediaTransformUtility::handle($this->resource, MediaCollectionEnum::ICON, MediaTransformTypeEnum::IMAGE),
             'main_teacher'            => null !== $this->main_teacher ? (new UserResourceCollection($this->main_teacher)) : [],
-            'videos_feedbacks_emojis' => config('product.videos_feedbacks_emojis'),
+            'videos_feedbacks_emojis' => $this->handleEmojisMedia(),
             'campaign_data' => $campaignData,
             'custom_landing' => $this->custom_landing,
             'intro_video' => MediaTransformUtility::handle($this->resource, MediaCollectionEnum::VIDEO, MediaTransformTypeEnum::VIDEO),
@@ -111,4 +112,14 @@ class ProductsResource extends JsonResource
             'catalogue' => MediaTransformUtility::handle($this->resource, MediaCollectionEnum::DOCUMENT),
         ];
     }
+
+    private function handleEmojisMedia(): array
+    {
+        $emojis = config('product.videos_feedbacks_emojis');
+        foreach ($emojis as $emoji) {
+            $emoji['icon_url'] = Vite::asset($emoji['icon_url']);
+        }
+        return $emojis;
+    }
+
 }

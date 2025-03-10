@@ -37,11 +37,11 @@ enum SuccessProbability: int
     public function toImage()
     {
         return match ($this) {
-            self::VeryLow => Vite::asset('resources/assets/img/face/angry.svg'),
-            self::Low => Vite::asset('resources/assets/img/face/bad.svg'),
-            self::Middle => Vite::asset('resources/assets/img/face/meh.svg'),
-            self::High => Vite::asset('resources/assets/img/face/smile.svg'),
-            self::VeryHigh => Vite::asset('resources/assets/img/face/hearts.svg'),
+            self::VeryLow => Vite::asset('resources/assets/img/defaults/face/angry.svg'),
+            self::Low => Vite::asset('resources/assets/img/defaults/face/bad.svg'),
+            self::Middle => Vite::asset('resources/assets/img/defaults/face/meh.svg'),
+            self::High => Vite::asset('resources/assets/img/defaults/face/smile.svg'),
+            self::VeryHigh => Vite::asset('resources/assets/img/defaults/face/hearts.svg'),
         };
     }
 }

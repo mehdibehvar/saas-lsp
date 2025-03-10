@@ -43,6 +43,18 @@ enum MediaDefaultsEnum: string
     case OS_IOS = 'resources/assets/img/defaults/os/ios.png';
     case OS_UNKNOWN = 'resources/assets/img/defaults/os/unknown.png';
 
+    case PDF = 'resources/assets/img/defaults/pdf.webp';
+    case ZIP = 'resources/assets/img/defaults/zip.png';
+    case RAR = 'resources/assets/img/defaults/rar.png';
+    case MP3 = 'resources/assets/img/defaults/mp3.webp';
+    case MP4 = 'resources/assets/img/defaults/mp4.png';
+
+    case ICON_SMILE = 'resources/assets/img/defaults/face/smile.svg';
+    case ICON_ANGRY = 'resources/assets/img/defaults/face/angry.svg';
+    case ICON_BAD = 'resources/assets/img/defaults/face/bad.svg';
+    case ICON_MEH = 'resources/assets/img/defaults/face/meh.svg';
+    case ICON_HEARTS = 'resources/assets/img/defaults/face/hearts.svg';
+
     public function getViteUrl(): string
     {
         return Vite::asset($this->value);

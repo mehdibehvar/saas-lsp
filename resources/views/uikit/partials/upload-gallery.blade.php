@@ -48,7 +48,7 @@
                                 <div class="content">
                                     @if (0)
                                         <img class="lg"
-                                            src="{{ config('attachment.defaults.' . $attachment->ext, config('attachment.defaults.default')) }}"
+                                            src="{{ Vite::asset(config('attachment.defaults.' . $attachment->ext, config('attachment.defaults.default'))) }}"
                                             alt="">
                                     @else
                                         <img class="lg" src="{{ Vite::image('demo/article/1.png') }}"
