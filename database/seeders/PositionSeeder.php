@@ -68,7 +68,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author', 'bpm_manager', 'media_manager']),
+            'roles'     => $this->getRoleIds(['okb_author', 'bpm_manager', 'media_manager', 'lms_reader', 'salesflow_reader']),
         ]);
 
         Position::query()->updateOrCreate([
@@ -79,7 +79,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author', 'bpm_editor', 'media_manager']),
+            'roles'     => $this->getRoleIds(['okb_author', 'bpm_editor', 'media_manager', 'lms_reader', 'salesflow_reader']),
         ]);
 
         Position::query()->updateOrCreate([
@@ -223,7 +223,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author', 'okb_manager', 'media_manager']),
+            'roles'     => $this->getRoleIds(['okb_author', 'okb_manager', 'media_manager', 'lms_reader']),
         ]);
 
         Position::query()->updateOrCreate([
@@ -234,7 +234,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author', 'okb_editor', 'media_manager']),
+            'roles'     => $this->getRoleIds(['okb_author', 'okb_editor', 'media_manager', 'lms_reader']),
         ]);
     }
 
@@ -248,7 +248,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author', 'accounting_manager', 'media_manager']),
+            'roles'     => $this->getRoleIds(['okb_author', 'accounting_manager', 'media_manager', 'lms_reader', 'salesflow_reader']),
         ]);
 
         Position::query()->updateOrCreate([
@@ -259,7 +259,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author', 'accounting_author', 'media_manager']),
+            'roles'     => $this->getRoleIds(['okb_author', 'accounting_author', 'media_manager', 'lms_reader', 'salesflow_reader']),
         ]);
     }
 
@@ -298,6 +298,7 @@ class PositionSeeder extends Seeder
                 'enrollment_editor',
                 'banner_supervisor',
                 'media_manager',
+                'lms_reader'
             ]),
         ]);
 
@@ -321,6 +322,7 @@ class PositionSeeder extends Seeder
                 'bpms_author',
                 'banner_editor',
                 'media_manager',
+                'lms_reader'
             ]),
         ]);
 
@@ -341,6 +343,7 @@ class PositionSeeder extends Seeder
                 'support_editor',
                 'bpms_author',
                 'media_manager',
+                'lms_reader'
             ]),
         ]);
 
@@ -431,6 +434,7 @@ class PositionSeeder extends Seeder
                 'location_editor',
                 'support_author',
                 'media_manager',
+                'lms_reader',
             ]),
         ]);
 
@@ -450,6 +454,8 @@ class PositionSeeder extends Seeder
                 'support_editor',
                 'bpms_author',
                 'media_manager',
+                'lms_reader',
+                'salesflow_reader'
             ]),
         ]);
     }
@@ -543,6 +549,7 @@ class PositionSeeder extends Seeder
                 'support_author',
                 'quiz_editor',
                 'media_manager',
+                'lms_reader'
             ]),
         ]);
 
@@ -559,6 +566,7 @@ class PositionSeeder extends Seeder
                 'support_supervisor',
                 'quiz_editor',
                 'media_manager',
+                'lms_reader'
             ]),
         ]);
 
