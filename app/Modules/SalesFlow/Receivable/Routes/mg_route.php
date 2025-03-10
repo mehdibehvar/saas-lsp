@@ -31,7 +31,7 @@ Route::prefix('salesflow/invoice')
                 new V3RouteControllerDTO(
                     controller: CartController::class,
                     controllerMethod: 'index',
-                    v3Params: function () {
+                    v3Params: function ($request) {
                         $filters = [
                             'search' => 'type:2,3;',
                             'searchFields' => 'type:in;',
@@ -42,7 +42,7 @@ Route::prefix('salesflow/invoice')
                             'sortedBy' => 'desc',
                         ];
 
-                        $filter = request('tab', 'waiting');
+                        $filter = $request->get('tab', 'waiting');
                         if ($filter === 'waiting') {
                             $filters['customFilters'] = 'waiting';
                         } elseif ($filter === 'today') {
@@ -54,8 +54,8 @@ Route::prefix('salesflow/invoice')
                             $filters['customFilters'] = 'delayed';
                         }
 
-                        if (request()->filled('s')) {
-                            $search = request('s');
+                        if ($request->filled('s')) {
+                            $search = $request->get('s');
                             $filters['search'] .= "user.mobile:{$search};user.email:{$search};user.national_code:{$search};user.username:{$search};user.real_name:{$search};user.display_name:{$search};";
                             $filters['searchFields'] .= 'user.mobile:like;user.email:like;user.national_code:like;user.username:like;user.real_name:like;user.display_name:like;';
                         }

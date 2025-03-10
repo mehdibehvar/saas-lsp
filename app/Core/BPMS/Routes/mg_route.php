@@ -19,9 +19,9 @@ Route::prefix('core/bpms/workflow/task/received-sms')
                     new V3RouteControllerDTO(
                         controller: ReceivedSmsController::class,
                         controllerMethod: 'index',
-                        v3Params: function () {
+                        v3Params: function ($request) {
                             return [
-                                'search' => request()->get('search'),
+                                'search' => $request->get('search'),
                                 'searchJoin' => 'or',
                                 'orderBy' => 'created_at',
                                 'sortedBy' => 'desc',

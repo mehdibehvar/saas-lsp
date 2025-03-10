@@ -29,7 +29,7 @@ class ControllerExecutor
     private function prepareRequest(): Request
     {
         $v3Params = $this->controllerDTO->getV3Params();
-        $data = is_callable($v3Params) ? $v3Params() : [];
+        $data = is_callable($v3Params) ? $v3Params($this->primaryRequest) : [];
 
         $request = Request::create(
             $this->url,

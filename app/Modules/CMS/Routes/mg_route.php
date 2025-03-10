@@ -35,12 +35,12 @@ Route::prefix('cms/post')
                     'show',
                     controllerMethodArgs: function ($request) {
                         return [
-                            request()->route('identifier'),
+                            $request->route('identifier'),
                             $request,
                             "id",
                         ];
                     },
-                    v3Params: static function () {
+                    v3Params: static function ($request) {
                         return [
                             'includes' => 'author,personas,categories,tags',
                         ];
@@ -63,7 +63,7 @@ Route::prefix('cms/hook')
                 new V3RouteControllerDTO(
                     controller: HookController::class,
                     controllerMethod: 'index',
-                    v3Params: static function () {
+                    v3Params: static function ($request) {
                         return [
                             'customFilters' => 'related-hooks',
                         ];

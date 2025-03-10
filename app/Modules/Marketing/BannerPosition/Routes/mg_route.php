@@ -37,11 +37,11 @@ Route::prefix('marketing/banner-position')
                 new V3RouteControllerDTO(
                     controller: BannerPositionSlidesController::class,
                     controllerMethod: 'index',
-                    v3Params: function () {
-                        $filters = request()->all();
+                    v3Params: function ($request) {
+                        $filters = $request->all();
 
-                        if (request()->filled('s')) {
-                            $search = request('s');
+                        if ($request->filled('s')) {
+                            $search = $request->get('s');
                             $filters['search'] .= "title:{$search};";
                             $filters['searchFields'] .= 'title:like;';
                         }
