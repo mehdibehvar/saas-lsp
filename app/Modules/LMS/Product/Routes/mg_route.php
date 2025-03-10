@@ -17,9 +17,16 @@ Route::prefix('lms/certification_template')
                     CertificationTemplateController::class,
                     'index',
                     v3Params: static function () {
-                        return [
+                        $params = [
                             'includes' => 'media',
                         ];
+                        if (request('s')) {
+                            $search = request('s');
+                            $params['search'] = "title:$search;";
+                            $params['searchFields'] = 'title:like;';
+                            $params['searchJoin'] = 'and;';
+                        }
+                        return $params;
                     }
                 )
             ]),

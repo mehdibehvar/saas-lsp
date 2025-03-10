@@ -2,7 +2,7 @@
 @section('title', 'مدارک')
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', ['قالب‌ها' ])
+        @slot('items', ['قالب‌ مدارک' ])
     @endcomponent
 @endsection
 @section('content')
