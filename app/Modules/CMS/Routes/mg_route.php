@@ -21,6 +21,7 @@ use App\Modules\CMS\Http\Controllers\API\V3\Admin\HookController;
 use App\Modules\CMS\Http\Controllers\API\V3\Admin\PostController;
 use App\Utilities\V3RoutesAdaptor;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Http\Request;
 
 // TODO: This file will be deleted after completing the migration to the API server
 Route::prefix('cms/post')
@@ -35,12 +36,12 @@ Route::prefix('cms/post')
                     'show',
                     controllerMethodArgs: function ($request) {
                         return [
-                            request()->route('identifier'),
+                            $request->route('identifier'),
                             $request,
                             "id",
                         ];
                     },
-                    v3Params: static function () {
+                    v3Params: static function (Request $request) {
                         return [
                             'includes' => 'author,personas,categories,tags',
                         ];
@@ -63,7 +64,7 @@ Route::prefix('cms/hook')
                 new V3RouteControllerDTO(
                     controller: HookController::class,
                     controllerMethod: 'index',
-                    v3Params: static function () {
+                    v3Params: static function (Request $request) {
                         return [
                             'customFilters' => 'related-hooks',
                         ];
