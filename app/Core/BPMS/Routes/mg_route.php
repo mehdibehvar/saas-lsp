@@ -7,6 +7,7 @@ use App\Core\Notify\Http\Controllers\API\V3\Admin\ReceivedSmsController;
 use App\DTOs\V3RouteControllerDTO;
 use App\Utilities\V3RoutesAdaptor;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Http\Request;
 
 Route::prefix('core/bpms/workflow/task/received-sms')
     ->middleware(['auth'])
@@ -19,7 +20,7 @@ Route::prefix('core/bpms/workflow/task/received-sms')
                     new V3RouteControllerDTO(
                         controller: ReceivedSmsController::class,
                         controllerMethod: 'index',
-                        v3Params: function ($request) {
+                        v3Params: function (Request $request) {
                             return [
                                 'search' => $request->get('search'),
                                 'searchJoin' => 'or',

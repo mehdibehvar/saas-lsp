@@ -8,6 +8,7 @@ use App\Modules\Marketing\BannerPosition\Http\Controllers\API\V3\Admin\BannerPos
 use App\Modules\Marketing\BannerPosition\Http\Controllers\API\V3\Client\BannerPositionSlidesController;
 use App\Utilities\V3RoutesAdaptor;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Http\Request;
 
 Route::prefix('marketing/banner-position')
     ->middleware(['auth'])
@@ -37,7 +38,7 @@ Route::prefix('marketing/banner-position')
                 new V3RouteControllerDTO(
                     controller: BannerPositionSlidesController::class,
                     controllerMethod: 'index',
-                    v3Params: function ($request) {
+                    v3Params: function (Request $request) {
                         $filters = $request->all();
 
                         if ($request->filled('s')) {
