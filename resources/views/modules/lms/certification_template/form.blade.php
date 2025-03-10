@@ -661,7 +661,7 @@
                                 :simple-uploader="true" unique-id="{{ $unique_id }}"
                                 uploader-text="آپلود تصویر پس‌زمینه"
                                 media-custom-rule="lms_certification_templates"
-                                success-message="آپلود تصویر پس‌زمینه با موفقیت انجام شد" media-custom-rule="1234"
+                                success-message="آپلود تصویر پس‌زمینه با موفقیت انجام شد"
                                 collection-name="image">
                             </v-uploader>
                         @endif

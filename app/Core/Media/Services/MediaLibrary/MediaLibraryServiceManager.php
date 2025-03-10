@@ -692,15 +692,7 @@ class MediaLibraryServiceManager implements MediaService
      */
     private function runMediaCustomRule(string $entityIdentity, $file, ?string $collectionName): void
     {
-        $entity = explode(',', $entityIdentity);
-        if (empty($entity)) {
-            return;
-        }
-        if (count($entity) === 1) {
-            $realModel = new (EntitiesMapService::getNamespaceModel($entity[0]));
-        } else {
-            $realModel = $this->getRealModel($entity[0], (int) $entity[1], RoleLevel::Editor, false);
-        }
+        $realModel = $this->getModel($entityIdentity);
         if (! $realModel) {
             return;
         }
@@ -895,5 +887,19 @@ class MediaLibraryServiceManager implements MediaService
                 'file' => \sprintf('اندازه عرض عکس %s است. عرض عکس باید برابر با %s باشد.', $height, $rule->height),
             ]);
         }
+    }
+
+    private function getModel(string $entityIdentity): ?Model
+    {
+        $entity = explode(',', $entityIdentity);
+        if (empty($entity)) {
+            return null;
+        }
+        if (count($entity) === 1) {
+            $realModel = new (EntitiesMapService::getNamespaceModel($entity[0]));
+        } else {
+            $realModel = $this->getRealModel($entity[0], (int) $entity[1], RoleLevel::Editor, false);
+        }
+        return $realModel;
     }
 }

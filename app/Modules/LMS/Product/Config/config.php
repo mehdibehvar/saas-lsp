@@ -44,7 +44,7 @@ return [
     'certification_template' => [
         'image' => [
             'size' => env('CERTIFICATION_TEMPLATE_IMAGE_SIZE_IN_MB', 5) * 1024 * 1024,
-            'mime_types' => env('CERTIFICATION_TEMPLATE_IMAGE_MIME_TYPES', MimeTypeEnum::IMAGE_JPG->value.','.MimeTypeEnum::IMAGE_PNG->value),
+            'mime_types' => env('CERTIFICATION_TEMPLATE_IMAGE_MIME_TYPES', MimeTypeEnum::IMAGE_JPEG->value.','.MimeTypeEnum::IMAGE_JPG->value.','.MimeTypeEnum::IMAGE_PNG->value),
         ]
     ]
 ];
