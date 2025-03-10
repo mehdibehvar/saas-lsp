@@ -35,20 +35,4 @@ class V3RouteControllerDTO
     {
         return $this->v3Params;
     }
-
-    /**
-     * Returns key used to map controller's response in result array
-     */
-    public function getResponseKey(): string
-    {
-        $formattedControllerName = str_replace(
-            ['Controller', 'API', 'Api'],
-            '',
-            class_basename($this->controller)
-        );
-
-        $capitalizedMethodName = ucfirst($this->controllerMethod);
-
-        return "{$formattedControllerName}{$capitalizedMethodName}Data";
-    }
 }

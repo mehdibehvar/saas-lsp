@@ -41,6 +41,7 @@ class CriteriaComponentFactory
     public static function createOrderComponent(Request $request): CriteriaComponentInterface {
         $orderBy  = $request->get(config('repository.criteria.params.orderBy', 'orderBy')) ?? '';
         $sortedBy = $request->get(config('repository.criteria.params.sortedBy', 'sortedBy')) ?? 'asc';
+
         return new OrderComponent($orderBy, $sortedBy);
     }
 
