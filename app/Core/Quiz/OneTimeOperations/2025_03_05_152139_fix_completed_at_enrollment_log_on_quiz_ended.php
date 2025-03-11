@@ -28,6 +28,9 @@ return new class extends OneTimeOperation
      */
     public function process(): void
     {
+        ini_set('memory_limit', '-1');
+        ini_set('max_execution_time', '0');
+
         $logs = EnrollmentLog::query()
             ->whereRelation('productItem', 'type', '=', ProductItemType::Kata)
             ->whereNull('completed_at');
