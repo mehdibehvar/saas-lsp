@@ -4,6 +4,8 @@ import { request } from '../../app/utilities/httpClient/httpClient';
 export const initRenderCategory = () => {
   const container = document.getElementById('categories-list');
   const name = container.dataset.name;
+  let allCategories = []; // Store all categories for filtering
+  
   const organizeCategories = (categories) => {
     const categoryMap = new Map();
     const rootCategories = [];
@@ -29,6 +31,8 @@ export const initRenderCategory = () => {
 
   const renderCategory = (category, container, selectedCategories) => {
     const label = document.createElement('label');
+    label.dataset.categoryId = category.id;
+    label.dataset.categoryName = category.name_fa.toLowerCase();
 
     const checkbox = document.createElement('input');
     checkbox.type = 'checkbox';
@@ -49,21 +53,7 @@ export const initRenderCategory = () => {
       span.append(dashSpan, document.createTextNode(category.name_fa));
     }
 
-    const radio = document.createElement('input');
-    radio.type = 'radio';
-    radio.classList.add('me-auto', 'show-after-check');
-    radio.name = 'main_category';
-    radio.title = 'دسته اصلی';
-    radio.value = category.id;
-    if (
-      selectedCategories.some(
-        (cat) => cat.pivot?.is_main && cat.id === category.id,
-      )
-    ) {
-      radio.checked = true;
-    }
-
-    label.append(checkbox, span, radio);
+    label.append(checkbox, span);
     
     container.appendChild(label);
 
@@ -73,7 +63,37 @@ export const initRenderCategory = () => {
       });
     }
   };
-  const getCategories = async ( ) => {
+  
+  // Function to filter categories based on search term
+  const filterCategories = (searchTerm) => {
+    searchTerm = searchTerm.toLowerCase().trim();
+    
+    // Get all category labels
+    const categoryLabels = container.querySelectorAll('label');
+    
+    // Show/hide categories based on search term
+    categoryLabels.forEach(label => {
+      const categoryName = label.dataset.categoryName;
+      
+      if (searchTerm === '' || categoryName.includes(searchTerm)) {
+        label.style.display = '';
+      } else {
+        label.style.display = 'none';
+      }
+    });
+  };
+  
+  // Initialize search functionality
+  const initSearch = () => {
+    const searchInput = document.getElementById('categories-search');
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        filterCategories(e.target.value);
+      });
+    }
+  };
+  
+  const getCategories = async () => {
     const type = container.dataset.type;
     const module = container.dataset.module;
     const categories = JSON.parse(container.dataset.categories);
@@ -93,13 +113,18 @@ export const initRenderCategory = () => {
     const data = response.data;
 
     if (data && data.status && Array.isArray(data.result)) {
+      allCategories = data.result; // Store all categories for filtering
       const organizedCategories = organizeCategories(data.result);
       organizedCategories.forEach((category) =>
         renderCategory(category, container, selectedCategories),
       );
+      
+      // Initialize search after categories are rendered
+      initSearch();
     } else {
       console.error('Unexpected data structure:', data);
     }
   };
+  
   getCategories();
 };

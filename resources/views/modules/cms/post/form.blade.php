@@ -109,10 +109,10 @@
                                                 {{ $post->author->real_name }}
                                             </option>
                                         @endif
-                                        @if(!isset($post->author))
-                                        <option value="{{ Auth::user()->id }}" selected>
-                                            {{ Auth::user()->real_name }}
-                                        </option>
+                                        @if (!isset($post->author))
+                                            <option value="{{ Auth::user()->id }}" selected>
+                                                {{ Auth::user()->real_name }}
+                                            </option>
                                         @endif
                                     </select>
                                 </div>
@@ -140,19 +140,16 @@
                                 <span class="title">سئو</span>
                             </div>
                         </a>
-                        <a  class="item cms-post-ajax-tab gray
+                        <a class="item cms-post-ajax-tab gray
                         "
-                        data-ajax='{"route":"{{ safe_route('cms.hook.relatedHooks', [
+                            data-ajax='{"route":"{{ safe_route('cms.hook.relatedHooks', [
                                 'customFilters' => 'related_hooks',
                                 'terms' => $post
-                                    ? array_merge(
-                                        array_column($post->tags ?? [], 'id'),
-                                        array_column($post->categories ?? [], 'id'),
-                                    )
+                                    ? array_merge(array_column($post->tags ?? [], 'id'), array_column($post->categories ?? [], 'id'))
                                     : [],
                             ]) }}"}'
-                            data-backurl="" data-method="get"
-                            data-jsc="ajax-request" data-after-success="replace" data-target="#related-hooks">
+                            data-backurl="" data-method="get" data-jsc="ajax-request" data-after-success="replace"
+                            data-target="#related-hooks">
 
                             <i class="icon si-anchor"></i>
                             <div class="text">
@@ -278,9 +275,18 @@
                     </div>
                     <div class="content collapse-content pb-0">
                         <div class="padding-x mb-2 mb-sm-4">
-                            <div class="input-group sm">
-                                <input class="sm" type="text" placeholder="جستجو...">
-                                <button class="sm si-search-r" type="submit"></button>
+                            <div class="input-group">
+                                <select data-placeholder="دسته بندی اصلی" name="main_category"
+                                    class="select2-standard" data-template="default-v3" data-data_path="result"
+                                    data-searchable-fields="name_en,name_fa"
+                                    data-ajax_url="{{ safe_route('core.term.api.admin.v3.term.keyValList', ['field' => 'name_fa', 'customFilters' => 'filter_type_and_module', 'type' => 'category', 'module' => 'cms']) }}"
+                                    data-class="sm fs-14" data-dropdown-class="b-0">
+                                @if (!empty($post->main_category))
+                                    <option value="{{ $post->main_category->id }}" selected>
+                                        {{ $post->main_category->name_fa }}
+                                    </option>
+                                @endif
+                            </select>
                             </div>
                         </div>
                         <div>
@@ -296,9 +302,6 @@
                                 <i class="si-diskette d-none d-sm-inline-flex"></i>
                                 ذخیره
                             </button>
-                            <div class="error-msg-container mt-1">
-                                <span name="main_category"></span>
-                            </div>
                         </div>
                     </div>
                 </section>
@@ -317,14 +320,14 @@
                     </div>
                     <div class="content collapse-content padding-x pb-0">
                         <div class="input-group">
-                            <select id='post-tags-select2' data-placeholder="برچسب‌ها" name="tag_ids[]" class="select2-template" multiple
-                                data-template="default-v3" data-data_path="result"
+                            <select id='post-tags-select2' data-placeholder="برچسب‌ها" name="tag_ids[]"
+                                class="select2-template" multiple data-template="default-v3" data-data_path="result"
                                 data-searchable-fields="id,name_fa,name_en,slug"
                                 data-ajax_url="{{ safe_route('core.term.api.admin.v3.term.keyValList', [
                                     'field' => 'name_fa',
                                     'search' => 'type:tag,module:cms',
                                     'searchFields' => 'type,module',
-                                    'searchJoin' => 'and'
+                                    'searchJoin' => 'and',
                                 ]) }}"
                                 data-class="sm b-0" data-dropdown-class="b-0">
                                 @if (!empty($post->tags))
@@ -361,7 +364,9 @@
                                 <label>
                                     <input class="article-type" type="radio" name="type"
                                         value="{{ $postType }}"
-                                        @if ((isset($post) && $postType->value == $post->type->value) || (empty($post) && $postType->value == request()->get('type'))) checked="checked" @endif>
+                                        @if (
+                                            (isset($post) && $postType->value == $post->type->value) ||
+                                                (empty($post) && $postType->value == request()->get('type'))) checked="checked" @endif>
                                     {{ $postType->toPersian() }}
                                     <i class="icon {{ $postType->icon() }} me-auto ms-0"></i>
                                 </label>
@@ -410,9 +415,10 @@
     </div>
 @endsection
 @section('footer')
-<script type="module" src="{{Vite::asset('resources/assets/js/pages/cms/post-change-hooks-url.js')}}" ><script>
-    @include('Script::date-picker')
-@endsection
-@section('modals')
-    @include('Component::action-modal')
-@endsection
+    <script type="module" src="{{ Vite::asset('resources/assets/js/pages/cms/post-change-hooks-url.js') }}">
+        < script >
+            @include('Script::date-picker')
+    @endsection
+    @section('modals')
+        @include('Component::action-modal')
+    @endsection
