@@ -11,7 +11,7 @@
                 data-after-success="closure"
                 data-fn="videoFeedbackSave"
             >
-                <img class="icon" src="{{ Vite::asset($emojis['icon_url']) }}" alt="{{ $emojis['title'] }}">
+                <img class="icon" src="{{ $emojis['icon_url']->getViteUrl() }}" alt="{{ $emojis['title'] }}">
                 <span class="title">{{ $emojis['title'] }}</span>
             </li>
         @endforeach

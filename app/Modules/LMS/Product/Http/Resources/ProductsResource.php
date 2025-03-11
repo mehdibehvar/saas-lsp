@@ -26,10 +26,9 @@ use App\Modules\Marketing\Campaign\Services\CampaignService;
 use App\Modules\SalesFlow\Cart\Utilities\CouponUtility;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Resources\Json\JsonResource;
-use Illuminate\Support\Facades\Vite;
 
 /**
- * @property-read Product $resource
+ * @property Product $resource
  */
 class ProductsResource extends JsonResource
 {
@@ -52,7 +51,6 @@ class ProductsResource extends JsonResource
         $meta = $this->meta;
 
         unset($meta['media_id']);
-
 
         return [
             'id'                   => $this->id,
@@ -78,7 +76,7 @@ class ProductsResource extends JsonResource
             'max_discount_percent' => $this->max_discount_percent,
             'status'               => $this->status,
             'is_on_sale'           => $this->is_on_sale,
-            'dont_list'           => $this->dont_list,
+            'dont_list'            => $this->dont_list,
             'interviewer_ids'      => $this->interviewer_ids,
             'persona_ids'          => $this->persona_ids,
             'free_access'          => $this->free_access,
@@ -105,11 +103,11 @@ class ProductsResource extends JsonResource
             'icon_single_color'       => MediaTransformUtility::handle($this->resource, MediaCollectionEnum::ICON, MediaTransformTypeEnum::IMAGE),
             'main_teacher'            => null !== $this->main_teacher ? (new UserResourceCollection($this->main_teacher)) : [],
             'videos_feedbacks_emojis' => $this->handleEmojisMedia(),
-            'campaign_data' => $campaignData,
-            'custom_landing' => $this->custom_landing,
-            'intro_video' => MediaTransformUtility::handle($this->resource, MediaCollectionEnum::VIDEO, MediaTransformTypeEnum::VIDEO),
-            'banner' => MediaTransformUtility::handle($this->resource,MediaCollectionEnum::BANNER, MediaTransformTypeEnum::IMAGE),
-            'catalogue' => MediaTransformUtility::handle($this->resource, MediaCollectionEnum::DOCUMENT),
+            'campaign_data'           => $campaignData,
+            'custom_landing'          => $this->custom_landing,
+            'intro_video'             => MediaTransformUtility::handle($this->resource, MediaCollectionEnum::VIDEO, MediaTransformTypeEnum::VIDEO),
+            'banner'                  => MediaTransformUtility::handle($this->resource, MediaCollectionEnum::BANNER, MediaTransformTypeEnum::IMAGE),
+            'catalogue'               => MediaTransformUtility::handle($this->resource, MediaCollectionEnum::DOCUMENT),
         ];
     }
 
@@ -117,9 +115,9 @@ class ProductsResource extends JsonResource
     {
         $emojis = config('product.videos_feedbacks_emojis');
         foreach ($emojis as $emoji) {
-            $emoji['icon_url'] = Vite::asset($emoji['icon_url']);
+            $emoji['icon_url'] = $emoji['icon_url']->getViteUrl();
         }
+
         return $emojis;
     }
-
 }

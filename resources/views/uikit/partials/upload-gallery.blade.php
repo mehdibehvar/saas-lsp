@@ -48,7 +48,7 @@
                                 <div class="content">
                                     @if (0)
                                         <img class="lg"
-                                            src="{{ Vite::asset(config('attachment.defaults.' . $attachment->ext, config('attachment.defaults.default'))) }}"
+                                            src="{{ App\Core\Media\Enums\MediaDefaultsEnum::fromExtension($attachment->ext)->getViteUrl() }}"
                                             alt="">
                                     @else
                                         <img class="lg" src="{{ Vite::image('demo/article/1.png') }}"
@@ -87,13 +87,13 @@
                                                 @if (true)
                                                     <input type="hidden" class="switch me-2" name="is_displayed"
                                                         value="false">
-                                                    <input type="checkbox" class="switch me-2" 
+                                                    <input type="checkbox" class="switch me-2"
                                                         @if (false) checked="checked" @endif>
                                                 @elseif(false)
                                                     <input type="hidden" class="switch me-2" name="is_gallery_item"
                                                         value="false">
-                                                    <input type="checkbox" class="switch me-2" 
-                                                     
+                                                    <input type="checkbox" class="switch me-2"
+
                                                         @if (false) checked="checked" @endif>
                                                 @else
                                                     ----
