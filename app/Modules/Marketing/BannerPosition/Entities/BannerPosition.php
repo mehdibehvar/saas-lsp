@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -22,18 +22,20 @@ use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * @property int $id
- * @property string $slug
- * @property string $banner_type
- * @property string $name_fa
- * @property int|null $width
- * @property int|null $height
- * @property array|null $payload
- * @property Carbon|null $created_at
- * @property Carbon|null $updated_at
+ * @property int         $id
+ * @property string      $slug
+ * @property string      $banner_type
+ * @property string      $name_fa
+ * @property null|int    $width
+ * @property null|int    $height
+ * @property null|array  $payload
+ * @property null|Carbon $created_at
+ * @property null|Carbon $updated_at
  */
 class BannerPosition extends BaseModel
 {
+    public const READONLY_MESSAGE = 'This entity is readonly and cannot be modified';
+
     protected $table = 'marketing_banner_positions';
 
     protected $guarded = [];
@@ -41,5 +43,18 @@ class BannerPosition extends BaseModel
     public function banners(): HasMany
     {
         return $this->hasMany(BannerPositionSlides::class);
+    }
+
+    protected static function boot(): void
+    {
+        parent::boot();
+
+        static::saving(static function ($model): void {
+            throw new \Exception(self::READONLY_MESSAGE);
+        });
+
+        static::deleting(static function ($model): void {
+            throw new \Exception(self::READONLY_MESSAGE);
+        });
     }
 }
