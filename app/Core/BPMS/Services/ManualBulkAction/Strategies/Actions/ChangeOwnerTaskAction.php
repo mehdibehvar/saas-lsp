@@ -37,7 +37,7 @@ class ChangeOwnerTaskAction implements ActionInterface
     {
         $taskIds = $this->getTasks($dto);
 
-        $this->dispatchTasks($manualBulkAction, $taskIds, $manualBulkAction->filters['new_owners_id']);
+        $this->dispatchTasks($manualBulkAction, $taskIds);
     }
 
     private function getTasks(ManualBulkActionDTO $dto): array
@@ -49,8 +49,9 @@ class ChangeOwnerTaskAction implements ActionInterface
         return $tasks->pluck('id')->toArray();
     }
 
-    private function dispatchTasks(ManualBulkAction $manualBulkAction, array $taskIds, array $newOwnersId): void
+    private function dispatchTasks(ManualBulkAction $manualBulkAction, array $taskIds): void
     {
+        $newOwnersId = $manualBulkAction->filters['new_owners_id'];
         resolve(ManualDispatcher::class)->bulkDispatch(
             new BulkDispatchDTO(
                 $manualBulkAction->workflow,
