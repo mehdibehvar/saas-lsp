@@ -5,6 +5,7 @@ namespace App\Services\SortOrder;
 use App\DTOs\SortOrderDTO;
 use App\Exceptions\SortOrderException;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Throwable;
 
 class SortOrderService
@@ -18,8 +19,6 @@ class SortOrderService
      */
     public function adjustOrder(SortOrderDTO $sortAdjustment): bool
     {
-        $repository = $sortAdjustment->getRepository();
-
         if (!$sortAdjustment->needsAdjustment()) return true;
 
         try {
@@ -51,6 +50,7 @@ class SortOrderService
     ): bool
     {
         $repository = $sortAdjustment->getRepository();
+        $repository->setCurrentItem($sortAdjustment->item);
 
         return $repository->{$methodName}(
             currentOrder: $sortAdjustment->getCurrentOrder(),

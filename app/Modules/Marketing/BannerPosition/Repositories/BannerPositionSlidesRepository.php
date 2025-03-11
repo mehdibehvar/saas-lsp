@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace App\Modules\Marketing\BannerPosition\Repositories;
 
 use App\Modules\Marketing\BannerPosition\Entities\BannerPositionSlides;
-use App\Repositories\BaseRepository;
 use App\Services\SortOrder\Contracts\SortableRepository;
+use Illuminate\Database\Eloquent\Builder;
 
-class BannerPositionSlidesRepository extends BaseRepository implements SortableRepository
+class BannerPositionSlidesRepository extends SortableRepository
 {
     protected $fieldSearchable = [
         'id' => '=',
@@ -26,47 +26,20 @@ class BannerPositionSlidesRepository extends BaseRepository implements SortableR
         return BannerPositionSlides::class;
     }
 
-    public function decreaseOrderBetween(int $currentOrder, int $newOrder, mixed $groupId): bool
-    {
-        $result = $this->model->where('banner_position_id', $groupId)
-            ->whereBetween('sort_order', [$currentOrder + 1, $newOrder])
-            ->decrement('sort_order');
-
-        if ($result) return true;
-
-        return false;
-    }
-
-    public function increaseOrderBetween(int $currentOrder, int $newOrder, mixed $groupId): bool
-    {
-        $result = $this->model->where('banner_position_id', $groupId)
-            ->whereBetween('sort_order', [$newOrder, $currentOrder - 1])
-            ->increment('sort_order');
-
-        if ($result) return true;
-
-        return false;
-    }
-
     public function getNextSortOrder(int $bannerPositionId): int
     {
         $lastSortOrder = $this->model
             ->where('banner_position_id', $bannerPositionId)
+            ->where('is_active', true)
+            ->where('deleted_at', null)
             ->max('sort_order');
 
         return $lastSortOrder ? $lastSortOrder + 1 : 1;
     }
 
-    public function decrementOrderAbove(int $banner_position_id, int $sort_order): bool
+    protected function buildSortingQuery(): Builder
     {
-        $result = $this->model->where('banner_position_id', $banner_position_id)
-            ->where('sort_order', '>', $sort_order)
-            ->decrement('sort_order')
-        ;
-        if ($result) {
-            return true;
-        }
-
-        return false;
+        return $this->model->getModel()
+            ->where('banner_position_id', $this->currentItem->banner_position_id);
     }
 }

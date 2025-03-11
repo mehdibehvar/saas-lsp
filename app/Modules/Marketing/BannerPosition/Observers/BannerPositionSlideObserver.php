@@ -10,8 +10,15 @@ class BannerPositionSlideObserver
 {
     public function __construct(public BannerPositionSlidesRepository $repository){}
 
-    public function deleting(BannerPositionSlides $model)
+    public function deleting(BannerPositionSlides $model): void
     {
-        $this->repository->decrementOrderAbove($model->banner_position_id, $model->sort_order);
+        $this->repository
+            ->setCurrentItem($model);
+
+        $this->repository
+            ->decrementOrderAbove(
+                groupId: $model->banner_position_id,
+                sortOrder: $model->sort_order
+            );
     }
 }
