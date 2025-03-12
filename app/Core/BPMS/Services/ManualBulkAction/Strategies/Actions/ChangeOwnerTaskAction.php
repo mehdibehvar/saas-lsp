@@ -54,14 +54,15 @@ class ChangeOwnerTaskAction implements ActionInterface
         $newOwnersId = $manualBulkAction->filters['new_owners_id'];
         resolve(ManualDispatcher::class)->bulkDispatch(
             new BulkDispatchDTO(
-                $manualBulkAction->workflow,
-                $taskIds,
-                $newOwnersId,
-                Auth::user(),
-                OwnerSelectorMap::Balance,
-                DatetimeSelectorMap::InTheMoment,
-                true,
-                true
+                workflow: $manualBulkAction->workflow,
+                taskIds: $taskIds,
+                owners: $newOwnersId,
+                dispatcher: Auth::user(),
+                ownerSelector: OwnerSelectorMap::Balance,
+                datetimeSelector: DatetimeSelectorMap::InTheMoment,
+                pinned: true,
+                dispatchAll: true,
+                ignoreFixCallConflict: true
             )
         );
     }

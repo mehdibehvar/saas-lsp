@@ -53,12 +53,18 @@ class ManualBulkActionTaskCriteria implements CriteriaInterface
 
     private function applyEntityFilters($query): void
     {
-        if (! empty($this->dto->entitiesType)) {
-            $query->whereIn('entity_type', $this->dto->entitiesType);
+        if (empty($this->dto->entitiesType)) {
+            return;
         }
-        if (! empty($this->dto->entitiesId)) {
-            $query->whereIn('entity_id', $this->dto->entitiesId);
-        }
+
+        $query->where(function ($query) {
+            foreach ($this->dto->entitiesType as $index => $entityType) {
+                $query->orWhere(fn($query) => $query
+                    ->where('entity_type', $entityType)
+                    ->where('entity_id', $this->dto->entitiesId[$index])
+                );
+            }
+        });
     }
 
     private function applyOwnerFilters($query): void

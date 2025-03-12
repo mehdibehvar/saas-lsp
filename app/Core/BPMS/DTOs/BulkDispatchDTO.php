@@ -33,6 +33,7 @@ class BulkDispatchDTO
         public DatetimeSelectorMap $datetimeSelector,
         public bool $pinned = false,
         public bool $dispatchAll = false,
+        public bool $ignoreFixCallConflict = false,
     ) {
     }
 }

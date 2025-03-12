@@ -31,6 +31,7 @@ class ManualDispatchDTO
         public ?OwnerSelectorMap $ownerSelector = null,
         public ?DatetimeSelectorMap $datetimeSelector = null,
         public bool $pinned = false,
+        public bool $ignoreFixCallConflict = false,
     ) {
     }
 }
