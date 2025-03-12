@@ -18,13 +18,11 @@ declare(strict_types=1);
 namespace App\Modules\Marketing\BannerPosition\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\DTOs\SortOrderDTO;
 use App\Exceptions\ValidateException;
 use App\Modules\Marketing\BannerPosition\Entities\BannerPositionSlides;
 use App\Modules\Marketing\BannerPosition\Repositories\BannerPositionSlidesRepository;
 use App\Modules\Marketing\BannerPosition\Services\BannerPositionSlidesService;
 use App\Modules\Marketing\BannerPosition\Validators\UpdateSortOrderSlideValidator;
-use App\Services\SortOrder\SortOrderService;
 use Illuminate\Http\Request;
 use Prettus\Validator\Exceptions\ValidatorException;
 use Throwable;
@@ -59,28 +57,13 @@ class BannerPositionSlidesController
     {
         $validated = UpdateSortOrderSlideValidator::validateOrFail($request->all())->validated();
 
-        $slide = $this->repository->findOrFail($validated['id']);
+        $result = $this->bannerPositionSlidesService->updateSortOrder($validated);
 
-        $orderChanged = SortOrderService::adjustOrder(
-            new SortOrderDTO(
-                item: $slide,
-                newOrder: $validated['newIndex'],
-                repository: $this->repository,
-                sortingColumn: 'sort_order',
-            )
-        );
+        if (!$result['success']) {
+            return JsonResponse::error($result['message']);
+        }
 
-        if (!$orderChanged) return response()->json('خطا در تعغیر ترتیب بنر ها', 500);
-
-        $this->repository->update(
-            attributes: ['sort_order' => $validated['newIndex']],
-            id: $slide->id
-        );
-
-        return response()->json([
-            'success' => true,
-            'message' => 'ترتیب بنرها با موفقیت به‌روزرسانی شد.'
-        ]);
+        return JsonResponse::success($result['message']);
     }
 
     public function delete(BannerPositionSlides $bannerPositionSlide)

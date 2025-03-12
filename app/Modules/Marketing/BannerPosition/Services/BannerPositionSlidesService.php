@@ -19,24 +19,23 @@ namespace App\Modules\Marketing\BannerPosition\Services;
 
 use App\Core\Media\DTOs\AssignMediaToModelDTO;
 use App\Core\Media\Services\Contracts\MediaService;
+use App\DTOs\SortOrderDTO;
 use App\Modules\Marketing\BannerPosition\Entities\BannerPositionSlides;
 use App\Modules\Marketing\BannerPosition\Repositories\BannerPositionSlidesRepository;
 use App\Modules\Marketing\BannerPosition\Validators\CreateOrUpdateBannerPositionSlidesValidator;
+use App\Services\SortOrder\SortOrderService;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Prettus\Validator\Exceptions\ValidatorException;
+use Throwable;
 
 class BannerPositionSlidesService
 {
-
-
     public function __construct(
         public MediaService                   $mediaService,
         public BannerPositionSlidesRepository $repository
-    )
-    {
-    }
+    ){}
 
     /**
      * @throws ValidatorException
@@ -89,6 +88,43 @@ class BannerPositionSlidesService
 
         return $bannerPositionSlid;
     }
+
+    /**
+     * @throws Throwable
+     * @throws ValidatorException
+     */
+    public function updateSortOrder(array $data): array
+    {
+        $slide = $this->repository->findOrFail($data['id']);
+        $lastOrder = $slide->sort_order;
+
+        $orderChanged = SortOrderService::adjustOrder(
+            new SortOrderDTO(
+                item: $slide,
+                newOrder: $data['newIndex'],
+                repository: $this->repository,
+                sortingColumn: 'sort_order',
+            )
+        );
+
+        if (!$orderChanged) {
+            return [
+                'success' => false,
+                'message' => 'خطا در تغییر ترتیب بنر ها'
+            ];
+        }
+
+        $slide = $this->repository->update(
+            attributes: ['sort_order' => $data['newIndex']],
+            id: $slide->id
+        );
+
+        return [
+            'success' => true,
+            'message' => "ترتیب بنر {$lastOrder} به روز رسانی شد و در جایگاه {$slide->sort_order} قرار گرفت."
+        ];
+    }
+
 
     /**
      * @throws \Exception

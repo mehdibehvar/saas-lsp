@@ -55,7 +55,7 @@ class SortOrderService
             return false;
         } catch (\Exception $e) {
             DB::rollBack();
-            throw SortOrderException::sortOrderError();
+            throw SortOrderException::sortOrderError($e->getMessage());
         }
     }
 
