@@ -27,6 +27,14 @@ class BannerPositionSlideObserver
     ) {
     }
 
+    public function updating(BannerPositionSlides $model): void
+    {
+        if ($model->isDirty('is_active') && $model->is_active == 1) {
+            $lastOrder = $this->repository->getNextSortOrder((int) $model->banner_position_id);
+            $model->sort_order = $lastOrder;
+        }
+    }
+
     public function deleting(BannerPositionSlides $model): void
     {
         $this->repository
