@@ -26,6 +26,7 @@ Route::prefix('core/bpms/workflow/task/received-sms')
                                 'searchJoin' => 'or',
                                 'orderBy' => 'created_at',
                                 'sortedBy' => 'desc',
+                                'per_page' => 30
                             ];
                         }
                     ),
