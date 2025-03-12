@@ -1,6 +1,6 @@
 /* eslint-disable max-lines-per-function */
 import { ref } from 'vue';
-import videoImgUrl from '@assets/img/media-sample/mp4.png';
+import videoImgUrl from '@assets/img/defaults/mp4.png';
 import thumbnailUrl from '@assets/img/thumbnail.png';
 import { get } from '@assets/js/app/utilities/httpClient/httpClient';
 import { useToast } from 'vue-toastification';

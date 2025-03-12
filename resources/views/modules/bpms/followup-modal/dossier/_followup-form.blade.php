@@ -116,7 +116,7 @@
                                         <input type="radio" name="success_probability" class="radio-image"
                                                {{ $followupManager->lastFollowupTask?->success_probability == $case ? 'checked' : '' }}
                                                value="{{ $case->value }}" data-tooltip="{{ $case->toPersian() }}"
-                                               style="background-image: url({{ $case->toImage() }}) !important;">
+                                               style="background-image: url({{ $case->toImage()->getViteUrl() }}) !important;">
                                     @endforeach
                                 </div>
                             </div>
