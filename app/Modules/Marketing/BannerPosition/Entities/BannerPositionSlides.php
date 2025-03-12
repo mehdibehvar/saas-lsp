@@ -25,24 +25,23 @@ use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Models\BaseModel;
 use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * @property int $id
- * @property int $banner_position_id
- * @property string|null $link
- * @property string|null $title
- * @property string|null $subtitle
- * @property string|null $color
- * @property int|null $bg_pattern
- * @property Carbon|null $starts_at
- * @property Carbon|null $ends_at
- * @property int|null $display_time_counter_hours
- * @property int|null $sort_order
- * @property boolean $is_active
- * @property Carbon|null $created_at
- * @property Carbon|null $updated_at
+ * @property int         $id
+ * @property int         $banner_position_id
+ * @property null|string $link
+ * @property null|string $title
+ * @property null|string $subtitle
+ * @property null|string $color
+ * @property null|int    $bg_pattern
+ * @property null|Carbon $starts_at
+ * @property null|Carbon $ends_at
+ * @property null|int    $display_time_counter_hours
+ * @property null|int    $sort_order
+ * @property bool        $is_active
+ * @property null|Carbon $created_at
+ * @property null|Carbon $updated_at
  */
 class BannerPositionSlides extends BaseModel implements HasCoreMedia
 {

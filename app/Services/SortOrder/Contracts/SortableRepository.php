@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Services\SortOrder\Contracts;
 
 use App\DTOs\SortOrderDTO;
@@ -13,19 +28,12 @@ abstract class SortableRepository extends BaseRepository
 
     /**
      * Configure the repository with sort adjustment information.
-     *
-     * @param SortOrderDTO $sortAdjustment
-     * @return self
      */
     public function withSortAdjustment(SortOrderDTO $sortAdjustment): self
     {
         $this->sortAdjustment = $sortAdjustment;
-        return $this;
-    }
 
-    protected function scopeSortingQuery(): Builder
-    {
-      return $this->model->getModel()->query();
+        return $this;
     }
 
     /**
@@ -33,8 +41,8 @@ abstract class SortableRepository extends BaseRepository
      * This decreases the sort_order value of items in the range.
      *
      * @param int $currentOrder The current order
-     * @param int $newOrder The new order
-     * @return bool
+     * @param int $newOrder     The new order
+     *
      * @throws SortOrderException
      */
     public function shiftOrdersDown(
@@ -46,9 +54,12 @@ abstract class SortableRepository extends BaseRepository
 
         $result = $this->scopeSortingQuery()
             ->whereBetween(column: $sortingColumn, values: [$currentOrder + 1, $newOrder])
-            ->decrement(column: $sortingColumn);
+            ->decrement(column: $sortingColumn)
+        ;
 
-        if ($result) return true;
+        if ($result) {
+            return true;
+        }
 
         return false;
     }
@@ -58,8 +69,8 @@ abstract class SortableRepository extends BaseRepository
      * This increases the sort_order value of items in the range.
      *
      * @param int $currentOrder The current order
-     * @param int $newOrder The new order
-     * @return bool
+     * @param int $newOrder     The new order
+     *
      * @throws SortOrderException
      */
     public function shiftOrdersUp(int $currentOrder, int $newOrder): bool
@@ -70,12 +81,21 @@ abstract class SortableRepository extends BaseRepository
         $result = $this->scopeSortingQuery()
             ->whereBetween(
                 column: $sortingColumn,
-                values: [$newOrder, $currentOrder - 1])
-            ->increment(column: $sortingColumn);
+                values: [$newOrder, $currentOrder - 1]
+            )
+            ->increment(column: $sortingColumn)
+        ;
 
-        if ($result) return true;
+        if ($result) {
+            return true;
+        }
 
         return false;
+    }
+
+    protected function scopeSortingQuery(): Builder
+    {
+        return $this->model->getModel()->query();
     }
 
     /**
@@ -83,7 +103,7 @@ abstract class SortableRepository extends BaseRepository
      */
     protected function ensureSortAdjustmentExists(): void
     {
-        if ($this->sortAdjustment === null) {
+        if (null === $this->sortAdjustment) {
             throw SortOrderException::missingSortAdjustment();
         }
     }

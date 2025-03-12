@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -22,20 +22,20 @@ use App\Core\Media\Services\Contracts\MediaService;
 use App\DTOs\SortOrderDTO;
 use App\Modules\Marketing\BannerPosition\Entities\BannerPositionSlides;
 use App\Modules\Marketing\BannerPosition\Repositories\BannerPositionSlidesRepository;
-use App\Modules\Marketing\BannerPosition\Validators\CreateOrUpdateBannerPositionSlidesValidator;
+use App\Modules\Marketing\BannerPosition\Validators\BannerPositionSlideValidator;
 use App\Services\SortOrder\SortOrderService;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Prettus\Validator\Exceptions\ValidatorException;
-use Throwable;
 
 class BannerPositionSlidesService
 {
     public function __construct(
-        public MediaService                   $mediaService,
+        public MediaService $mediaService,
         public BannerPositionSlidesRepository $repository
-    ){}
+    ) {
+    }
 
     /**
      * @throws ValidatorException
@@ -46,13 +46,51 @@ class BannerPositionSlidesService
         $data = $this->prepareData($request);
 
         return $request->filled('banner_position_slide_id')
-            ? $this->updateBannerPositionSlide((int)$request->get('banner_position_slide_id'), $data)
+            ? $this->updateBannerPositionSlide((int) $request->get('banner_position_slide_id'), $data)
             : $this->createBannerPositionSlid($data, $request->get('unique_id'));
+    }
+
+    /**
+     * @throws \Throwable
+     * @throws ValidatorException
+     */
+    public function updateSortOrder(array $data): array
+    {
+        $slide     = $this->repository->findOrFail($data['id']);
+        $lastOrder = $slide->sort_order;
+
+        $orderChanged = SortOrderService::adjustOrder(
+            new SortOrderDTO(
+                item: $slide,
+                newOrder: $data['newIndex'],
+                repository: $this->repository,
+                sortingColumn: 'sort_order',
+            )
+        );
+
+        if (!$orderChanged) {
+            return [
+                'success' => false,
+                'message' => 'خطا در تغییر ترتیب بنر ها',
+            ];
+        }
+
+        $slide = $this->repository->update(
+            attributes: [
+                'sort_order' => $data['newIndex'],
+            ],
+            id: $slide->id
+        );
+
+        return [
+            'success' => true,
+            'message' => "ترتیب بنر {$lastOrder} به روز رسانی شد و در جایگاه {$slide->sort_order} قرار گرفت.",
+        ];
     }
 
     protected function prepareData(Request $request): array
     {
-        $validatedData = CreateOrUpdateBannerPositionSlidesValidator::validateOrFail($request->all());
+        $validatedData = BannerPositionSlideValidator::validateOrFail($request->all());
 
         return Arr::except($validatedData->validated(), ['unique_id', 'banner_position_slide_id']);
     }
@@ -63,7 +101,7 @@ class BannerPositionSlidesService
      */
     protected function createBannerPositionSlid(array $data, ?string $uniqueId): BannerPositionSlides
     {
-        $data['sort_order'] = $this->repository->getNextSortOrder((int)$data['banner_position_id']);
+        $data['sort_order'] = $this->repository->getNextSortOrder((int) $data['banner_position_id']);
 
         $bannerPositionSlid = $this->repository->create($data);
 
@@ -82,49 +120,12 @@ class BannerPositionSlidesService
         try {
             $bannerPositionSlid = $this->repository->findOrFail($bannerPositionSlidId);
             $bannerPositionSlid->update($data);
-        } catch (ModelNotFoundException $e) {
+        } catch (ModelNotFoundException) {
             throw new \Exception('Banner Position Slide not found.');
         }
 
         return $bannerPositionSlid;
     }
-
-    /**
-     * @throws Throwable
-     * @throws ValidatorException
-     */
-    public function updateSortOrder(array $data): array
-    {
-        $slide = $this->repository->findOrFail($data['id']);
-        $lastOrder = $slide->sort_order;
-
-        $orderChanged = SortOrderService::adjustOrder(
-            new SortOrderDTO(
-                item: $slide,
-                newOrder: $data['newIndex'],
-                repository: $this->repository,
-                sortingColumn: 'sort_order',
-            )
-        );
-
-        if (!$orderChanged) {
-            return [
-                'success' => false,
-                'message' => 'خطا در تغییر ترتیب بنر ها'
-            ];
-        }
-
-        $slide = $this->repository->update(
-            attributes: ['sort_order' => $data['newIndex']],
-            id: $slide->id
-        );
-
-        return [
-            'success' => true,
-            'message' => "ترتیب بنر {$lastOrder} به روز رسانی شد و در جایگاه {$slide->sort_order} قرار گرفت."
-        ];
-    }
-
 
     /**
      * @throws \Exception

@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -25,22 +25,19 @@ use App\Modules\Marketing\BannerPosition\Services\BannerPositionSlidesService;
 use App\Modules\Marketing\BannerPosition\Validators\UpdateSortOrderSlideValidator;
 use Illuminate\Http\Request;
 use Prettus\Validator\Exceptions\ValidatorException;
-use Throwable;
 
 class BannerPositionSlidesController
 {
-
     public function __construct(
-        public BannerPositionSlidesService    $bannerPositionSlidesService,
+        public BannerPositionSlidesService $bannerSlidesService,
         public BannerPositionSlidesRepository $repository
-    )
-    {
+    ) {
     }
 
     public function save(Request $request)
     {
         try {
-            $this->bannerPositionSlidesService->handleSave($request);
+            $this->bannerSlidesService->handleSave($request);
 
             return JsonResponse::success('بنر با موفقیت ذخیره شد.');
         } catch (\Exception $e) {
@@ -49,7 +46,7 @@ class BannerPositionSlidesController
     }
 
     /**
-     * @throws Throwable
+     * @throws \Throwable
      * @throws ValidateException
      * @throws ValidatorException
      */
@@ -57,7 +54,7 @@ class BannerPositionSlidesController
     {
         $validated = UpdateSortOrderSlideValidator::validateOrFail($request->all())->validated();
 
-        $result = $this->bannerPositionSlidesService->updateSortOrder($validated);
+        $result = $this->bannerSlidesService->updateSortOrder($validated);
 
         if (!$result['success']) {
             return JsonResponse::error($result['message']);

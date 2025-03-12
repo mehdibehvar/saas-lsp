@@ -1,39 +1,51 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Services\SortOrder;
 
 use App\DTOs\SortOrderDTO;
 use App\Exceptions\SortOrderException;
 use App\Services\SortOrder\Contracts\SortableRepository;
 use Illuminate\Support\Facades\DB;
-use Throwable;
 
 class SortOrderService
 {
     /**
      * SortOrderService constructor.
-     *
-     * @param SortOrderDTO $sortAdjustment
      */
-    public function __construct(public SortOrderDTO $sortAdjustment){}
+    public function __construct(
+        public SortOrderDTO $sortAdjustment
+    ) {
+    }
 
     /**
      * Entry point for order adjustment.
      *
-     * @param SortOrderDTO $sortOrderDTO
-     * @return bool
-     * @throws Throwable
+     * @throws \Throwable
      */
     public static function adjustOrder(SortOrderDTO $sortOrderDTO): bool
     {
-        return  (new static($sortOrderDTO))->executeOrderAdjustmentWithTransaction();
+        return (new static($sortOrderDTO))->executeOrderAdjustmentWithTransaction();
     }
 
     /**
      * Execute the order adjustment within a database transaction.
      *
-     * @return bool
-     * @throws Throwable
+     * @throws \Throwable
      */
     private function executeOrderAdjustmentWithTransaction(): bool
     {
@@ -48,21 +60,22 @@ class SortOrderService
 
             if ($result) {
                 DB::commit();
+
                 return true;
             }
 
             DB::rollBack();
+
             return false;
         } catch (\Exception $e) {
             DB::rollBack();
+
             throw SortOrderException::sortOrderError($e->getMessage());
         }
     }
 
     /**
      * Process the order adjustment by calling the appropriate repository method.
-     *
-     * @return bool
      */
     private function processOrderAdjustment(): bool
     {
@@ -75,7 +88,6 @@ class SortOrderService
         );
     }
 
-
     private function prepareRepository(): SortableRepository
     {
         $repository = $this->sortAdjustment->getRepository();
@@ -86,8 +98,6 @@ class SortOrderService
 
     /**
      * Determine which repository method to call based on sort direction.
-     *
-     * @return string
      */
     private function determineRepositoryMethod(): string
     {
@@ -101,8 +111,6 @@ class SortOrderService
 
     /**
      * Check if reordering is necessary.
-     *
-     * @return bool
      */
     private function needsReordering(): bool
     {

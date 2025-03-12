@@ -23,7 +23,7 @@ class UpdateSortOrderSlideValidator extends BaseSortOrderValidator
 {
     public function rules(): array
     {
-        $rules = parent::rules();
+        $rules       = parent::rules();
         $rules['id'] = ['exists:marketing_banner_position_slides,id'];
 
         return $rules;
