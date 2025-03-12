@@ -34,7 +34,6 @@ class BannerPositionSlidesController
 
     public function __construct(
         public BannerPositionSlidesService    $bannerPositionSlidesService,
-        public SortOrderService               $orderService,
         public BannerPositionSlidesRepository $repository
     )
     {
@@ -62,17 +61,16 @@ class BannerPositionSlidesController
 
         $slide = $this->repository->findOrFail($validated['id']);
 
-        $orderChanged = $this->orderService->adjustOrder(
+        $orderChanged = SortOrderService::adjustOrder(
             new SortOrderDTO(
                 item: $slide,
                 newOrder: $validated['newIndex'],
                 repository: $this->repository,
-                orderField: 'sort_order',
-                groupIdField: 'banner_position_id'
+                sortingColumn: 'sort_order',
             )
         );
 
-        if (!$orderChanged) return response()->json('خطا در تغییر ترتیب مقالات.', 500);
+        if (!$orderChanged) return response()->json('خطا در تعغیر ترتیب بنر ها', 500);
 
         $this->repository->update(
             attributes: ['sort_order' => $validated['newIndex']],

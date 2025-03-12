@@ -4,32 +4,47 @@ namespace App\Services\SortOrder;
 
 use App\DTOs\SortOrderDTO;
 use App\Exceptions\SortOrderException;
+use App\Services\SortOrder\Contracts\SortableRepository;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
 use Throwable;
 
 class SortOrderService
 {
     /**
-     * Adjust the order of items in a collection.
+     * SortOrderService constructor.
      *
      * @param SortOrderDTO $sortAdjustment
+     */
+    public function __construct(public SortOrderDTO $sortAdjustment){}
+
+    /**
+     * Entry point for order adjustment.
+     *
+     * @param SortOrderDTO $sortOrderDTO
      * @return bool
      * @throws Throwable
      */
-    public function adjustOrder(SortOrderDTO $sortAdjustment): bool
+    public static function adjustOrder(SortOrderDTO $sortOrderDTO): bool
     {
-        if (!$sortAdjustment->needsAdjustment()) return true;
+        return  (new static($sortOrderDTO))->executeOrderAdjustmentWithTransaction();
+    }
+
+    /**
+     * Execute the order adjustment within a database transaction.
+     *
+     * @return bool
+     * @throws Throwable
+     */
+    private function executeOrderAdjustmentWithTransaction(): bool
+    {
+        if (!$this->needsReordering()) {
+            return true;
+        }
 
         try {
             DB::beginTransaction();
 
-            $result = $this->executeRepositoryMethod(
-                $this->getRepositoryMethodName(
-                    isIncreasingOrder: $sortAdjustment->isIncreasingOrder()
-                ),
-                $sortAdjustment
-            );
+            $result = $this->processOrderAdjustment();
 
             if ($result) {
                 DB::commit();
@@ -44,38 +59,53 @@ class SortOrderService
         }
     }
 
-    private function executeRepositoryMethod(
-        string       $methodName,
-        SortOrderDTO $sortAdjustment
-    ): bool
+    /**
+     * Process the order adjustment by calling the appropriate repository method.
+     *
+     * @return bool
+     */
+    private function processOrderAdjustment(): bool
     {
-        $repository = $sortAdjustment->getRepository();
-        $repository->setCurrentItem($sortAdjustment->item);
+        $repository = $this->prepareRepository();
+        $methodName = $this->determineRepositoryMethod();
 
         return $repository->{$methodName}(
-            currentOrder: $sortAdjustment->getCurrentOrder(),
-            newOrder: $sortAdjustment->getNewOrder(),
-            groupId: $this->getGroupId($sortAdjustment)
+            currentOrder: $this->sortAdjustment->getCurrentOrder(),
+            newOrder: $this->sortAdjustment->getNewOrder(),
         );
     }
 
-    private function getGroupId($sortAdjustment): mixed
+
+    private function prepareRepository(): SortableRepository
     {
-        if ($sortAdjustment->groupId !== null) {
-            return $sortAdjustment->groupId;
-        }
+        $repository = $this->sortAdjustment->getRepository();
+        $repository->withSortAdjustment($this->sortAdjustment);
 
-        if ($sortAdjustment->groupIdField !== null) {
-            return $sortAdjustment->item->{$sortAdjustment->groupIdField};
-        }
-
-        return null;
+        return $repository;
     }
 
-    private function getRepositoryMethodName($isIncreasingOrder): string
+    /**
+     * Determine which repository method to call based on sort direction.
+     *
+     * @return string
+     */
+    private function determineRepositoryMethod(): string
     {
+        $isIncreasingOrder =
+            $this->sortAdjustment->getCurrentOrder() < $this->sortAdjustment->getNewOrder();
+
         return $isIncreasingOrder
-            ? 'decreaseOrderBetween'
-            : 'increaseOrderBetween';
+            ? 'shiftOrdersDown'
+            : 'shiftOrdersUp';
+    }
+
+    /**
+     * Check if reordering is necessary.
+     *
+     * @return bool
+     */
+    private function needsReordering(): bool
+    {
+        return $this->sortAdjustment->getCurrentOrder() !== $this->sortAdjustment->getNewOrder();
     }
 }

@@ -2,39 +2,51 @@
 
 namespace App\Services\SortOrder\Contracts;
 
-use App\Models\BaseModel;
+use App\DTOs\SortOrderDTO;
+use App\Exceptions\SortOrderException;
 use App\Repositories\BaseRepository;
 use Illuminate\Database\Eloquent\Builder;
 
 abstract class SortableRepository extends BaseRepository
 {
-    protected BaseModel $currentItem;
+    protected ?SortOrderDTO $sortAdjustment = null;
 
-    public function setCurrentItem(BaseModel $item): self
+    /**
+     * Configure the repository with sort adjustment information.
+     *
+     * @param SortOrderDTO $sortAdjustment
+     * @return self
+     */
+    public function withSortAdjustment(SortOrderDTO $sortAdjustment): self
     {
-        $this->currentItem = $item;
+        $this->sortAdjustment = $sortAdjustment;
         return $this;
     }
-    protected function buildSortingQuery(): Builder
+
+    protected function scopeSortingQuery(): Builder
     {
       return $this->model->getModel()->query();
     }
+
     /**
-     * Decrease the order of items between the specified orders in a group.
+     * Shift down the order of items between the specified orders in a group.
+     * This decreases the sort_order value of items in the range.
      *
      * @param int $currentOrder The current order
      * @param int $newOrder The new order
-     * @param int $groupId The group ID
      * @return bool
+     * @throws SortOrderException
      */
-    public function decreaseOrderBetween(
+    public function shiftOrdersDown(
         int $currentOrder,
         int $newOrder,
-        int $groupId,
     ): bool {
-        $result = $this->buildSortingQuery()
-            ->whereBetween(column: 'sort_order', values: [$currentOrder + 1, $newOrder])
-            ->decrement(column: 'sort_order');
+        $this->ensureSortAdjustmentExists();
+        $sortingColumn = $this->sortAdjustment->getSortingColumn();
+
+        $result = $this->scopeSortingQuery()
+            ->whereBetween(column: $sortingColumn, values: [$currentOrder + 1, $newOrder])
+            ->decrement(column: $sortingColumn);
 
         if ($result) return true;
 
@@ -42,18 +54,24 @@ abstract class SortableRepository extends BaseRepository
     }
 
     /**
-     * Increase the order of items between the specified orders in a group.
+     * Shift up the order of items between the specified orders in a group.
+     * This increases the sort_order value of items in the range.
      *
      * @param int $currentOrder The current order
      * @param int $newOrder The new order
-     * @param mixed $groupId The group ID
      * @return bool
+     * @throws SortOrderException
      */
-    public function increaseOrderBetween(int $currentOrder, int $newOrder, mixed $groupId): bool
+    public function shiftOrdersUp(int $currentOrder, int $newOrder): bool
     {
-        $result = $this->buildSortingQuery()
-            ->whereBetween(column: 'sort_order', values: [$newOrder, $currentOrder - 1])
-            ->increment(column: 'sort_order');
+        $this->ensureSortAdjustmentExists();
+        $sortingColumn = $this->sortAdjustment->getSortingColumn();
+
+        $result = $this->scopeSortingQuery()
+            ->whereBetween(
+                column: $sortingColumn,
+                values: [$newOrder, $currentOrder - 1])
+            ->increment(column: $sortingColumn);
 
         if ($result) return true;
 
@@ -61,21 +79,12 @@ abstract class SortableRepository extends BaseRepository
     }
 
     /**
-     * Decrement orders above a specific position
-     *
-     * @param mixed $groupId The group ID
-     * @param int $sortOrder The sort order
-     * @return bool
+     * @throws SortOrderException
      */
-    public function decrementOrderAbove(mixed $groupId, int $sortOrder): bool
+    protected function ensureSortAdjustmentExists(): void
     {
-        $result = $this->model->getModel()
-            ->where(column: 'banner_position_id', operator: $groupId)
-            ->where(column: 'sort_order', operator: '>', value: $sortOrder)
-            ->decrement(column: 'sort_order');
-
-        if ($result) return true;
-
-        return false;
+        if ($this->sortAdjustment === null) {
+            throw SortOrderException::missingSortAdjustment();
+        }
     }
 }

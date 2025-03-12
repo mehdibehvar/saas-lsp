@@ -37,9 +37,21 @@ class BannerPositionSlidesRepository extends SortableRepository
         return $lastSortOrder ? $lastSortOrder + 1 : 1;
     }
 
-    protected function buildSortingQuery(): Builder
+    protected function scopeSortingQuery(): Builder
     {
-        return $this->model->getModel()
-            ->where('banner_position_id', $this->currentItem->banner_position_id);
+        return parent::scopeSortingQuery()
+            ->where('banner_position_id', $this->sortAdjustment->item->banner_position_id);
+    }
+
+    public function decrementOrderAbove(mixed $groupId, int $sortOrder): bool
+    {
+        $result = $this->model->getModel()
+            ->where(column: 'banner_position_id', operator: $groupId)
+            ->where(column: 'sort_order', operator: '>', value: $sortOrder)
+            ->decrement(column: 'sort_order');
+
+        if ($result) return true;
+
+        return false;
     }
 }
