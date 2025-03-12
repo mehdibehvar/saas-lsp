@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Modules\LMS\Enrollment\Http\Requests\V3\Client;
+namespace App\Modules\LMS\Product\Http\Requests\V3\Admin;
 
 use App\Http\Requests\BaseRequest;
 
-class CertificationStoreRequest extends BaseRequest
+class CertificationUpdateRequest extends BaseRequest
 {
     public function rules()
     {

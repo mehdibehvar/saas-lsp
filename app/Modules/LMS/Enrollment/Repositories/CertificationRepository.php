@@ -2,7 +2,7 @@
 
 namespace App\Modules\LMS\Enrollment\Repositories;
 
-use App\Modules\LMS\Enrollment\Entities\Certification;
+use App\Modules\LMS\Product\Entities\Certification;
 use App\Repositories\BaseRepository;
 
 class CertificationRepository extends BaseRepository

@@ -1,11 +1,8 @@
 <?php
 
-namespace App\Modules\LMS\Enrollment\Http\Transformers\V3\Admin;
+namespace App\Modules\LMS\Product\Http\Transformers\V3\Client;
 
 use App\Transformers\BaseTransformer;
-use League\Fractal\Resource\Collection;
-use League\Fractal\Resource\Item;
-use App\Modules\LMS\Enrollment\Entities\Certification;
 
 class CertificationTransformer extends BaseTransformer
 {
