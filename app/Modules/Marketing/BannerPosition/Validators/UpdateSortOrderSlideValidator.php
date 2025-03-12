@@ -17,16 +17,15 @@ declare(strict_types = 1);
 
 namespace App\Modules\Marketing\BannerPosition\Validators;
 
-use App\Core\General\Contracts\EntityValidator;
+use App\Validators\BaseSortOrderValidator;
 
-class UpdateSortOrderSlideValidator extends EntityValidator
+class UpdateSortOrderSlideValidator extends BaseSortOrderValidator
 {
     public function rules(): array
     {
-        return [
-            'id' => ['required','exists:marketing_banner_position_slides,id'],
-            'newIndex' => ['required','integer','min:1'],
-            'oldIndex' => ['required','integer','min:1'],
-        ];
+        $rules = parent::rules();
+        $rules['id'] = ['exists:marketing_banner_position_slides,id'];
+
+        return $rules;
     }
 }
