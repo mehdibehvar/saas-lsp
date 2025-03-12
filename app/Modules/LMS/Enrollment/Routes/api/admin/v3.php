@@ -1,20 +1,10 @@
 <?php
 
-use App\Modules\LMS\Enrollment\Http\Controllers\API\V3\Admin\CertificationController;
 use App\Modules\LMS\Enrollment\Http\Controllers\API\V3\Admin\ChapterEnrollmentController;
-use App\Modules\LMS\Enrollment\Http\Controllers\API\V3\Admin\EnrollmentLogController;
 use App\Modules\LMS\Enrollment\Http\Controllers\API\V3\Admin\EnrollmentController;
+use App\Modules\LMS\Enrollment\Http\Controllers\API\V3\Admin\EnrollmentLogController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('certification')->name('certification.')->middleware('auth:api')->group(function () {
-    Route::get('/', [CertificationController::class, 'index'])->name('index');
-    Route::get('/key-val-list/{field}', [CertificationController::class, 'keyValList'])->name('keyValList');
-    Route::get('/{id}/{field?}', [CertificationController::class, 'show'])->name('show');
-    Route::patch('/{id}', [CertificationController::class, 'signal'])->name('signal');
-    Route::post('/', [CertificationController::class, 'store'])->name('store');
-    Route::put('/{id}', [CertificationController::class, 'update'])->name('update');
-    Route::delete('/{id}', [CertificationController::class, 'delete'])->name('delete');
-});
 Route::prefix('chapter-enrollment')->name('chapter-enrollment.')->middleware('auth:api')->group(function () {
     Route::get('/', [ChapterEnrollmentController::class, 'index'])->name('index');
     Route::get('/key-val-list/{field}', [ChapterEnrollmentController::class, 'keyValList'])->name('keyValList');

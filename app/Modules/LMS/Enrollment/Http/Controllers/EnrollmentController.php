@@ -20,11 +20,9 @@ namespace App\Modules\LMS\Enrollment\Http\Controllers;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
-use App\Modules\LMS\Enrollment\Entities\Certification;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
 use App\Modules\LMS\Enrollment\Http\Filters\EnrollmentFilter;
-use App\Modules\LMS\Enrollment\Validators\AddCertificationValidator;
 use App\Modules\LMS\Enrollment\Validators\TransferEnrollmentValidator;
 use App\Modules\LMS\Enrollment\Validators\UpdateActivationEnrollmentValidator;
 use App\Modules\LMS\Product\Entities\Product;
@@ -32,7 +30,6 @@ use App\Modules\LMS\Product\Services\UserProductService;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Str;
 
 class EnrollmentController extends Controller
 {
@@ -118,31 +115,6 @@ class EnrollmentController extends Controller
         $enrollment->toggleActive()->save();
 
         return JsonResponse::success('ذخیره شد');
-    }
-
-    public function addCertificate(Request $request)
-    {
-        $validator = AddCertificationValidator::validateOrFail($request->all());
-
-        $hash = Str::random(10);
-        $product = Product::query()
-            ->find($validator->get('product_id'));
-
-        Certification::query()->create([
-            'user_id' => $validator->get('user_id'),
-            'username' => $validator->get('fullname'),
-            'course_name' => $product->title ?? '',
-            'grade' => 'B',
-            'hash' => $hash,
-            'exported_at' => $validator->get('exported_at'),
-            'description' => '',
-        ]);
-
-        $link = client_url("crt?h={$hash}");
-        //        $user = User::query()
-        //            ->find($validator->get('user_id'));
-
-        return JsonResponse::success(sprintf('آدرس گواهی صادر شده: %s', $link));
     }
 
     public function emergencyRefund(Request $request, Enrollment $enrollment)
