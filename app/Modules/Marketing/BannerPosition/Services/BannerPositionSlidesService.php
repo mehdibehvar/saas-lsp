@@ -60,12 +60,12 @@ class BannerPositionSlidesService
         $lastOrder = $slide->sort_order;
 
         $orderChanged = SortOrderService::adjustOrder(
-            new SortOrderDTO(
+            sortOrderDTO: new SortOrderDTO(
                 item: $slide,
                 newOrder: $data['newIndex'],
-                repository: $this->repository,
                 sortingColumn: 'sort_order',
-            )
+            ),
+            repository: $this->repository
         );
 
         if (!$orderChanged) {

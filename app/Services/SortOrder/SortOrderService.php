@@ -28,7 +28,8 @@ class SortOrderService
      * SortOrderService constructor.
      */
     public function __construct(
-        public SortOrderDTO $sortAdjustment
+        public SortOrderDTO $sortAdjustment,
+        public SortableRepository $repository
     ) {
     }
 
@@ -37,9 +38,12 @@ class SortOrderService
      *
      * @throws \Throwable
      */
-    public static function adjustOrder(SortOrderDTO $sortOrderDTO): bool
+    public static function adjustOrder(
+        SortOrderDTO $sortOrderDTO,
+        SortableRepository $repository
+    ): bool
     {
-        return (new static($sortOrderDTO))->executeOrderAdjustmentWithTransaction();
+        return (new static($sortOrderDTO,$repository))->executeOrderAdjustmentWithTransaction();
     }
 
     /**
@@ -79,21 +83,14 @@ class SortOrderService
      */
     private function processOrderAdjustment(): bool
     {
-        $repository = $this->prepareRepository();
+        $repository = $this->repository
+            ->withSortAdjustment($this->sortAdjustment);
         $methodName = $this->determineRepositoryMethod();
 
         return $repository->{$methodName}(
             currentOrder: $this->sortAdjustment->getCurrentOrder(),
             newOrder: $this->sortAdjustment->getNewOrder(),
         );
-    }
-
-    private function prepareRepository(): SortableRepository
-    {
-        $repository = $this->sortAdjustment->getRepository();
-        $repository->withSortAdjustment($this->sortAdjustment);
-
-        return $repository;
     }
 
     /**

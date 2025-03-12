@@ -51,7 +51,7 @@ class BannerPositionSlidesRepository extends SortableRepository
         return $lastSortOrder ? $lastSortOrder + 1 : 1;
     }
 
-    public function decrementOrderAbove(mixed $groupId, int $sortOrder): bool
+    public function decrementOrderAbove(mixed $groupId, int $sortOrder): int
     {
         return $this->model->getModel()
             ->where(column: 'banner_position_id', operator: $groupId)
