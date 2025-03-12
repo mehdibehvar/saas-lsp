@@ -2,7 +2,6 @@
 
 use App\Core\Quiz\Entities\Answersheet;
 use App\Core\Quiz\Events\QuizEnded;
-use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use TimoKoerber\LaravelOneTimeOperations\OneTimeOperation;
 
@@ -31,22 +30,32 @@ return new class extends OneTimeOperation
         ini_set('memory_limit', '-1');
         ini_set('max_execution_time', '0');
 
-        $logs = EnrollmentLog::query()
-            ->whereRelation('productItem', 'type', '=', ProductItemType::Kata)
-            ->whereNull('completed_at');
+        $lastId = 0;
 
-        foreach ($logs->cursor() as $log) {
-            $answersheet = Answersheet::query()
-                ->whereRelation('quiz', 'product_item_id', '=', $log->product_item_id)
-                ->where('user_id', $log->user_id)
-                ->whereNotNull('ends_at')
+        do {
+            $answersheets = Answersheet::query()
+                ->select('quiz_answersheets.*')
+                ->join('quiz_quizzes', 'quiz_quizzes.id', '=', 'quiz_answersheets.quiz_id')
+                ->join('lms_product_items', 'lms_product_items.id', '=', 'quiz_quizzes.product_item_id')
+                ->join('lms_enrollment_logs', function ($join) {
+                    $join->on('lms_enrollment_logs.product_item_id', '=', 'quiz_quizzes.product_item_id')
+                        ->on('lms_enrollment_logs.user_id', '=', 'quiz_answersheets.user_id');
+                })
+                ->where('lms_product_items.type', '=', ProductItemType::Kata)
+                ->whereNotNull('lms_product_items.parent_id')
+                ->whereNull('lms_enrollment_logs.completed_at')
+                ->whereNotNull('quiz_answersheets.ends_at')
+                ->where('quiz_answersheets.id', '>', $lastId)
+                ->orderBy('quiz_answersheets.id')
                 ->with(['quiz.productItem', 'user'])
-                ->first();
+                ->limit(50)
+                ->get();
 
-            if ($answersheet && !$log->completed_at) {
+            foreach ($answersheets as $answersheet) {
                 event(new QuizEnded($answersheet, $answersheet->user));
                 echo '-';
+                $lastId = $answersheet->id;
             }
-        }
+        } while ($answersheets->isNotEmpty());
     }
 };
