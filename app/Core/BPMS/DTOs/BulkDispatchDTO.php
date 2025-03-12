@@ -15,7 +15,7 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\BPMS\Services\DistributionTask\ManualDispatcher;
+namespace App\Core\BPMS\DTOs;
 
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Services\DistributionTask\DatetimeSelector\DatetimeSelectorMap;

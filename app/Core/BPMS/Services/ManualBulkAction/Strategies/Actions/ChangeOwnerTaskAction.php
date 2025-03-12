@@ -18,12 +18,12 @@ declare(strict_types=1);
 namespace App\Core\BPMS\Services\ManualBulkAction\Strategies\Actions;
 
 use App\Core\BPMS\Criteria\ManualBulkActionTaskCriteria;
+use App\Core\BPMS\DTOs\BulkDispatchDTO;
 use App\Core\BPMS\DTOs\ManualBulkActionDTO;
 use App\Core\BPMS\Entities\ManualBulkAction;
 use App\Core\BPMS\Repositories\TaskRepository;
 use App\Core\BPMS\Services\DistributionTask\DatetimeSelector\DatetimeSelectorMap;
-use App\Core\BPMS\Services\DistributionTask\ManualDispatcher\BulkDispatchDTO;
-use App\Core\BPMS\Services\DistributionTask\ManualDispatcher\ManualDispatcher;
+use App\Core\BPMS\Services\DistributionTask\ManualDispatcher;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\OwnerSelectorMap;
 use Illuminate\Support\Facades\Auth;
 

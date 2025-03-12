@@ -15,9 +15,11 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\BPMS\Services\DistributionTask\ManualDispatcher;
+namespace App\Core\BPMS\Services\DistributionTask;
 
 use App\Core\BPMS\Criteria\WaitingForDistribution;
+use App\Core\BPMS\DTOs\BulkDispatchDTO;
+use App\Core\BPMS\DTOs\ManualDispatchDTO;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Repositories\TaskRepository;
@@ -25,11 +27,13 @@ use App\Core\BPMS\Services\DistributionTask\DatetimeSelector\DatetimeSelector;
 use App\Core\BPMS\Services\DistributionTask\Exceptions\DispatchException;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\OwnerSelector;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\OwnerSelectorMap;
+use App\Core\BPMS\Services\DistributionTask\Responses\ManualDispatchResponse;
 use App\Core\BPMS\Services\OwnerFinder\MainOwnerFinder;
 use App\Core\BPMS\Services\TaskOwnerUpdater\UpdateTaskOwner;
 use App\Core\BPMS\Services\TaskOwnerUpdater\UpdateTaskOwnerDTO;
 use App\Core\Notify\Utilities\WorkflowDistributionPlan;
 use App\Core\User\Entities\User;
+use Prettus\Repository\Exceptions\RepositoryException;
 
 class ManualDispatcher
 {
@@ -44,7 +48,7 @@ class ManualDispatcher
     }
 
     /**
-     * @throws DispatchException
+     * @throws DispatchException|RepositoryException
      */
     public function bulkDispatch(BulkDispatchDTO $bulkDispatchData): ManualDispatchResponse
     {

@@ -18,14 +18,14 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\Http\Controllers;
 
 use App\Core\BPMS\Criteria\WaitingForDistribution;
+use App\Core\BPMS\DTOs\BulkDispatchDTO;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Http\Requests\ManualDistributionRequest;
 use App\Core\BPMS\Http\Resources\WaitingForDistributionTasks;
 use App\Core\BPMS\Repositories\TaskRepository;
 use App\Core\BPMS\Services\DistributionTask\DatetimeSelector\DatetimeSelectorMap;
 use App\Core\BPMS\Services\DistributionTask\Exceptions\DispatchException;
-use App\Core\BPMS\Services\DistributionTask\ManualDispatcher\BulkDispatchDTO;
-use App\Core\BPMS\Services\DistributionTask\ManualDispatcher\ManualDispatcher;
+use App\Core\BPMS\Services\DistributionTask\ManualDispatcher;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\OwnerSelectorMap;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
