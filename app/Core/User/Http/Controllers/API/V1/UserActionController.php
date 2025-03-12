@@ -68,17 +68,11 @@ class UserActionController
             return JsonResponse::unprocessableEntity('کد احراز هویت برای شما قبلا ارسال شده است.');
         }
 
-        try {
-            $otpService->send(
-                $uniqueKey,
-                Auth::user(),
-                $request->get('app_signature')
-            );
-        } catch (\Throwable $exception) {
-            Log::error($exception->getMessage(), compact('exception'));
-
-            return JsonResponse::error('مشکلی رخ داده است لطفا مجددا تلاش کنید.');
-        }
+        $otpService->send(
+            $uniqueKey,
+            Auth::user(),
+            $request->get('app_signature')
+        );
 
         return JsonResponse::success('کد احراز هویت برای شما ارسال گردید');
     }

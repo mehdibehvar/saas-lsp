@@ -36,7 +36,7 @@ class PaymentController extends BaseAdminAPIController
 
             if ($request->comment) {
                 $dto = new CommentDTO(
-                    $actor->email,
+                    $actor->email ?? 'manual.approved@lsp.com',
                     $actor->full_name,
                     $payment,
                     $request->comment,

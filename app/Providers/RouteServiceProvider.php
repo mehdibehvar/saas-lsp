@@ -7,15 +7,32 @@ namespace App\Providers;
 use App\Services\APIRoutesRateLimiter;
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Str;
 
 class RouteServiceProvider extends ServiceProvider
 {
     public const HOME = '/';
+    private const SIDES = ['admin', 'client'];
 
     public function boot()
     {
-        (new APIRoutesRateLimiter())->configure();
+        $this->configureRateLimiting();
+        $this->registerRoutes();
+    }
 
+    private function configureRateLimiting(): void
+    {
+        (new APIRoutesRateLimiter())->configure();
+    }
+
+    private function registerRoutes(): void
+    {
+        $this->registerCoreRoutes();
+        $this->loadModuleRoutes();
+    }
+
+    private function registerCoreRoutes(): void
+    {
         $this->routes(function () {
             Route::prefix('api/v1')
                 ->middleware('api')
@@ -32,60 +49,120 @@ class RouteServiceProvider extends ServiceProvider
             Route::middleware('web')
                 ->group(base_path('routes/web.php'));
         });
-
-        $this->loadModuleRoutes();
     }
 
-    private function loadModuleRoutes()
+    private function loadModuleRoutes(): void
     {
-        if (static::class === __CLASS__) {
+        if (!$this->shouldLoadModuleRoutes()) {
             return;
         }
 
-        if (! property_exists($this, 'mapRoutesModule') || empty($this->mapRoutesModule)) {
-            throw new \Exception('every route service provider implement mapRoutesModule property.');
-        }
+        $this->validateModuleRoutes();
+        $this->processModuleRoutes();
+    }
 
-        $module = str(static::class)->between('Modules\\', '\\Providers')->value();
-        if (str($module)->startsWith('App\Core')) {
-            $module = 'Core';
-        }
-        $lowerModule = str($module)->lower()->value();
-        foreach ($this->mapRoutesModule as $subModule => $versions) {
-            $lowerSubModule = str($subModule)->lower()->value();
-            foreach ($versions as $version) {
-                foreach (['admin', 'client'] as $side) {
-                    [$dir, $routeName] = $this->getRoutePathModule($module, $subModule, $side, $version, $lowerModule, $lowerSubModule);
-                    Route::prefix("api/{$side}/{$version}/{$lowerModule}/")
-                        ->middleware('api')
-                        ->name($routeName."api.{$side}.{$version}.")
-                        ->group($dir);
-                }
-            }
-        }
+    private function shouldLoadModuleRoutes(): bool
+    {
+        return static::class !== __CLASS__;
+    }
 
-        if (method_exists($this, 'map')) {
-            $this->map();
+    private function validateModuleRoutes(): void
+    {
+        if (!property_exists($this, 'mapRoutesModule') || empty($this->mapRoutesModule)) {
+            throw new \InvalidArgumentException('Route service provider must implement mapRoutesModule property.');
         }
     }
 
-    private function getRoutePathModule(string $module, string $subModule, string $side, string $version, string $lowerModule, string $lowerSubModule): array
+    private function processModuleRoutes(): void
     {
-        if ($module === 'Core') {
-            $dir = core_path("{$subModule}/Routes/api/{$side}/{$version}.php");
-        } else {
-            $dir = module_path($module, "{$subModule}/Routes/api/{$side}/{$version}.php");
-        }
-        $routeName = "{$lowerModule}.{$lowerSubModule}.";
-        if ($lowerModule === $lowerSubModule) {
-            if ($module === 'Core') {
-                $dir = core_path("Routes/api/{$side}/{$version}.php");
-            } else {
-                $dir = module_path($module, "Routes/api/{$side}/{$version}.php");
-            }
-            $routeName = "{$lowerModule}.";
+        $module = $this->extractModuleName();
+
+        foreach ($this->mapRoutesModule as $subModule => $versions) {
+            $this->registerSubModuleRoutes($module, $subModule, $versions);
         }
 
-        return [$dir, $routeName];
+        $this->invokeOptionalMapMethod();
+    }
+
+    private function extractModuleName(): string
+    {
+        $module = Str::between(static::class, 'Modules\\', '\\Providers');
+        return Str::startsWith($module, 'App\Core') ? 'Core' : $module;
+    }
+
+    private function registerSubModuleRoutes(string $module, string $subModule, array $versions): void
+    {
+        $lowerModule = Str::lower($module);
+        $lowerSubModule = Str::lower($subModule);
+        $routeModule = $this->determineRouteModule($lowerModule, $lowerSubModule);
+
+        foreach ($versions as $version) {
+            foreach (self::SIDES as $side) {
+                $routeDetails = $this->prepareRouteDetails(
+                    $module, 
+                    $subModule, 
+                    $side, 
+                    $version, 
+                    $lowerModule, 
+                    $lowerSubModule
+                );
+
+                Route::prefix("api/{$side}/{$version}/{$routeModule}/")
+                    ->middleware('api')
+                    ->name($routeDetails['routeName'])
+                    ->group($routeDetails['directory']);
+            }
+        }
+    }
+
+    private function determineRouteModule(string $lowerModule, string $lowerSubModule): string
+    {
+        return $lowerModule === 'core' 
+            ? $lowerSubModule 
+            : $lowerModule;
+    }
+
+    private function prepareRouteDetails(
+        string $module, 
+        string $subModule, 
+        string $side, 
+        string $version, 
+        string $lowerModule, 
+        string $lowerSubModule
+    ): array {
+        return [
+            'directory' => $this->resolveRouteDirectory($module, $subModule, $side, $version),
+            'routeName' => $this->generateRouteName($lowerModule, $lowerSubModule) . "api.{$side}.{$version}."
+        ];
+    }
+
+    private function resolveRouteDirectory(
+        string $module, 
+        string $subModule, 
+        string $side, 
+        string $version
+    ): string {
+        return match(true) {
+            $module === 'Core' => 
+                core_path("{$subModule}/Routes/api/{$side}/{$version}.php"),
+            $module === $subModule => 
+                module_path($module, "Routes/api/{$side}/{$version}.php"),
+            default => 
+                module_path($module, "{$subModule}/Routes/api/{$side}/{$version}.php")
+        };
+    }
+
+    private function generateRouteName(string $lowerModule, string $lowerSubModule): string
+    {
+        return $lowerModule === $lowerSubModule 
+            ? "{$lowerModule}." 
+            : "{$lowerModule}.{$lowerSubModule}.";
+    }
+
+    private function invokeOptionalMapMethod(): void
+    {
+        if (method_exists($this, 'map')) {
+            $this->map();
+        }
     }
 }

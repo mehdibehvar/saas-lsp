@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\LMS\Providers;
 
-use App\Core\Quiz\Events\AnswersheetCorrected;
+use App\Core\Quiz\Events\QuizEnded;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Listeners\QuizEndEnrollmentLogComplete;
 use App\Modules\LMS\Enrollment\Observers\EnrollmentObserver;
@@ -26,7 +26,7 @@ use Illuminate\Foundation\Support\Providers\EventServiceProvider;
 class LMSEventsServiceProvider extends EventServiceProvider
 {
     protected $listen = [
-        AnswersheetCorrected::class => [
+        QuizEnded::class => [
             QuizEndEnrollmentLogComplete::class,
         ],
     ];

@@ -44,14 +44,14 @@ const showErrorsInAlertBox = (error, index, form) => {
 const errorMessageElement = (err) => {
   return `<span class="error-field text-danger-85">${err.message}</span>`;
 };
-const getFieldError=(form, err) =>{
+const getFieldError = (form, err) => {
   const errorFieldSelector = `.error-msg-container [name="${err.field}"]`;
   const inputFieldSelectors = `input[name="${err.field}"], select[name="${err.field}"], textarea[name="${err.field}"]`;
 
   return form.find(errorFieldSelector).length > 0
-      ? form.find(errorFieldSelector)
-      : form.find(inputFieldSelectors).first();
-}
+    ? form.find(errorFieldSelector)
+    : form.find(inputFieldSelectors).first();
+};
 
 export const v3handleError = (form, response) => {
   if (response.errors) {
@@ -61,7 +61,6 @@ export const v3handleError = (form, response) => {
       toast(response.errors[0].message, 'danger', 5000, '', 40);
     }
     response.errors.forEach((err, index) => {
-      
       const fieldError = getFieldError(form, err);
 
       if (fieldError.length > 0) {

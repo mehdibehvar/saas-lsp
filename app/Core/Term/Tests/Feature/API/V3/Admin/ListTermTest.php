@@ -124,7 +124,7 @@ final class ListTermTest extends APITestBase
 
         // Act
         $this->actingAsAdmin();
-        $response = $this->getJson($this->get_route() . '?search=php');
+        $response = $this->getJson($this->get_route() . '?search=name_en:php&searchFields=name_en');
 
         // Assert
         $this->assertSuccessAPIResponse($response);

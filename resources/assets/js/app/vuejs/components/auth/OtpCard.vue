@@ -64,7 +64,7 @@ const handleSubmit = async () => {
       deleteTokenCookies();
       Cookies.set('token', response.result.auth.token, {
         expires: expireAt,
-        domain: lspDomain,
+        // domain: lspDomain, If we need the token to be valid for a wildcard subdomain like *.domain.com we must uncomment this line
       });
       endLoading(submitVerifFormBtn.value);
       toastSuccessMessage(response);

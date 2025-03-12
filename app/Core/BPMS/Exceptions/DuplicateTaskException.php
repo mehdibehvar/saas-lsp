@@ -18,8 +18,9 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\Exceptions;
 
 use App\Core\BPMS\Entities\Task;
+use App\Exceptions\BusinessException;
 
-class DuplicateTaskException extends \RuntimeException
+class DuplicateTaskException extends BusinessException
 {
     public ?Task $duplicatedTask = null;
 

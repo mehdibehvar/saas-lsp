@@ -36,11 +36,11 @@ class CreateWorkflowRequest extends BaseRequest
             ],
             'max_duration'               => 'required|numeric',
             'type'                       => 'required|in:' . implode(',', array_column(WorkflowType::cases(), 'value')),
-            'allowed_initiators'         => 'nullable|array',
+            'allowed_initiators'         => 'required|array',
             'allowed_initiators.*'       => "numeric|exists:{$positionTable},id",
             'workflow_manager'           => 'required|numeric|exists:users,id',
             'merge_finals_in_one_column' => 'nullable|in:on',
-            'prevent_duplicates'         => 'nullable|in:on',
+            'duplicates_possible'         => 'nullable|in:on',
             'unique_id'                  => 'string|size:36',
         ];
     }

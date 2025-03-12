@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Term\Repositories;
 
+use App\Core\Term\Criteria\FilterTypeAndModuleCriteria;
 use App\Core\Term\Entities\Term;
 use App\Core\Term\Enums\TermType;
 use App\Repositories\BaseRepository;
@@ -34,6 +35,10 @@ class TermRepository extends BaseRepository
         'created_at' => 'like',
         'updated_at' => 'like',
         'posts.type' => 'in',
+    ];
+
+    protected array $customFilters = [
+        'filter_type_and_module' => FilterTypeAndModuleCriteria::class,
     ];
 
     public function model()
@@ -56,11 +61,16 @@ class TermRepository extends BaseRepository
     {
         $terms = [];
 
+        // If mainCategory is set and not in categories list, add it
+        if (null !== $mainCategory && !\in_array($mainCategory, $categories, true)) {
+            $categories[] = $mainCategory;
+        }
+
         foreach ($categories as $categoryId) {
             $terms[(int) $categoryId] = [
                 'term_id'   => (int) $categoryId,
                 'term_type' => TermType::Category->value,
-                'is_main'   => (int)$mainCategory === (int)$categoryId,
+                'is_main'   => (int) $mainCategory === (int) $categoryId,
             ];
         }
 

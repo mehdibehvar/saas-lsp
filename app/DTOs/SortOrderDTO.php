@@ -69,7 +69,7 @@ class SortOrderDTO
     }
 
     /**
-     * Get the current order of the item.
+     * Get the sorting column
      */
     public function getSortingColumn(): string
     {

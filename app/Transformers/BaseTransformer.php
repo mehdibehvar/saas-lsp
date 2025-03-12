@@ -311,6 +311,7 @@ class BaseTransformer extends TransformerAbstract
         if (empty($data)) {
             return [];
         }
+
         foreach ($this->additionalFields as $name) {
             $methodName = 'add' . Str::studly($name);
             if (!method_exists($this, $methodName)) {

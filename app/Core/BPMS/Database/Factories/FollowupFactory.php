@@ -20,6 +20,7 @@ namespace App\Core\BPMS\Database\Factories;
 use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\WorkflowState;
+use App\Core\BPMS\Enums\FollowupChannel;
 use App\Core\BPMS\Enums\FollowupType;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -33,6 +34,7 @@ class FollowupFactory extends Factory
             'type' => $this->faker->randomElement(FollowupType::cases())->value,
             'task_id' => Task::factory(),
             'current_state_id' => WorkflowState::factory(),
+            'channel' => $this->faker->randomElement(FollowupChannel::cases())->value,
         ];
     }
 }

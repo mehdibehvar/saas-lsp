@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -15,6 +15,7 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
+use App\Modules\LMS\Product\Http\Controllers\API\V3\Admin\CertificationTemplateController;
 use App\Modules\LMS\Product\Http\Controllers\API\V3\Admin\ProductController;
 use App\Modules\LMS\Product\Http\Controllers\API\V3\Admin\ProductItemController;
 use App\Modules\LMS\Product\Http\Controllers\API\V3\Admin\ProductOpusController;
@@ -46,3 +47,10 @@ Route::prefix('opus')->name('opus.')->middleware('auth:api')->group(static funct
     Route::delete('/{id}', [ProductOpusController::class, 'delete'])->name('delete');
     Route::patch('{id}/toggle-featured', [ProductOpusController::class, 'toggleFeatured'])->name('toggle-featured');
 });
+Route::prefix('certification-template')->name('certification-template.')
+    ->middleware('auth:api')
+    ->group(static function (): void {
+        Route::get('/{identifier}/{field?}', [CertificationTemplateController::class, 'show'])->name('show');
+        Route::post('/', [CertificationTemplateController::class, 'store'])->name('store');
+        Route::put('/{id}', [CertificationTemplateController::class, 'update'])->name('update');
+    });

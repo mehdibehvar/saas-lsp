@@ -4,7 +4,7 @@
             <div class="position-sticky top-0">
                 @relativeInclude('_sidebar')
                 @if($nextTask)
-                    <div class="mt-4 mb-2 mb-xl-0 row">
+                    <div class="mt-4 mb-2 mb-xl-0 row d-none d-lg-flex">
                         <div class="col-6">
                             <button type="button" class="btn sm b-0 w-100" data-jsc="ajax-request"
                                     data-after-success="closure" data-fn="afterLoadTaskModal"

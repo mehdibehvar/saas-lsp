@@ -60,19 +60,38 @@ class PostMapper
      * - note: Post note
      * - unique_id: Unique identifier
      *
-     * @param Request   $request The HTTP request containing post data
-     * @param null|User $creator The authenticated user creating/updating the post
+     * @param Request   $request      The HTTP request containing post data
+     * @param null|User $creator      The authenticated user creating/updating the post
+     * @param null|Post $existingPost The existing post for update operations
      *
      * @return PostDTO A new DTO instance populated with request data
      */
     public static function requestMap(
         Request $request,
-        ?User $creator = null
+        ?User $creator = null,
+        ?Post $existingPost = null
     ): PostDTO {
-        $title        = $request->get('post_title');
-        $slug         = $request->get('slug');
-        $type         = PostType::from($request->get('type'));
-        $mainCategory = OrNull::intOrNull($request->get('main_category'));
+        $isUpdate = null !== $existingPost;
+
+        // For updates, use existing values if not provided in the request
+        $title = $request->get('post_title') ?? ($isUpdate ? $existingPost->title : null);
+        $slug  = $request->get('slug')       ?? ($isUpdate ? $existingPost->slug : null);
+
+        // For type, try to get from request or use existing
+        $type = null;
+        if ($request->has('type')) {
+            $type = PostType::from($request->get('type'));
+        } elseif ($isUpdate) {
+            $type = $existingPost->type;
+        }
+
+        // For main category, try to get from request or use existing
+        $mainCategory = null;
+        if ($request->has('main_category')) {
+            $mainCategory = OrNull::intOrNull($request->get('main_category'));
+        } elseif ($isUpdate) {
+            $mainCategory = $existingPost->main_category->id;
+        }
 
         $postData = new PostDTO(
             title: $title,

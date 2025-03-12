@@ -44,7 +44,7 @@ enum ReviewRate: int
             self::Excellent => 'hearts',
         };
 
-        return Vite::asset("resources/assets/img/face/{$emoji}.svg");
+        return Vite::asset("resources/assets/img/defaults/face/{$emoji}.svg");
     }
 
     public function toColor(): string

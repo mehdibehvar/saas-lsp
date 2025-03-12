@@ -49,12 +49,10 @@ class ProformaMapper
 
     public static function entityMap(Cart $cart, User $user, ProformaDTO $data): Cart
     {
-        $autoApproved = setting('auto_approve_proforma', false);
-
         $cart->creator()->associate($data->creator);
         $cart->user()->associate($user);
         $cart->type           = CartType::PROFORMA;
-        $cart->status         = $autoApproved ? CartStatus::PENDING : CartStatus::DRAFT;
+        $cart->status         = CartStatus::DRAFT;
         $cart->ip             = $data->userIp;
         $cart->expires_at     = $data->expiresAt;
         $cart->is_installment = $data->isInstallment;

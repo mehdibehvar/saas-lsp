@@ -27,4 +27,6 @@ return [
             'limit' => env('USER_RESUMES_DEMO_VIDEOS_LIMIT', 4),
         ],
     ],
+    'main_user_id' => 'login_as_yourself',
+    'auth_token_lifetime_in_minutes' => env('AUTH_TOKEN_LIFETIME_IN_MINUTES', 60 * 24 * 30),
 ];

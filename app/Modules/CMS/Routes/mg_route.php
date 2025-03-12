@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -21,6 +21,7 @@ use App\Modules\CMS\Http\Controllers\API\V3\Admin\HookController;
 use App\Modules\CMS\Http\Controllers\API\V3\Admin\PostController;
 use App\Utilities\V3RoutesAdaptor;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Http\Request;
 
 // TODO: This file will be deleted after completing the migration to the API server
 Route::prefix('cms/post')
@@ -33,25 +34,27 @@ Route::prefix('cms/post')
                 new V3RouteControllerDTO(
                     PostController::class,
                     'show',
-                    controllerMethodArgs: function ($request) {
+                    controllerMethodArgs: static function ($request) {
                         return [
-                            request()->route('identifier'),
+                            $request->route('identifier'),
                             $request,
-                            "id",
+                            'id',
                         ];
                     },
-                    v3Params: static function () {
+                    v3Params: static function (Request $request) {
                         return [
-                            'includes' => 'author,personas,categories,tags',
+                            'includes' => 'author,personas,categories,tags,mainCategory',
                         ];
                     }
-                )
+                ),
             ]),
             url: '{identifier}/edit/{field?}',
             viewPath: 'modules.cms.post.form',
         )
-            ->name('edit');
-    });
+            ->name('edit')
+        ;
+    })
+;
 
 Route::prefix('cms/hook')
     ->middleware(['auth'])
@@ -63,14 +66,16 @@ Route::prefix('cms/hook')
                 new V3RouteControllerDTO(
                     controller: HookController::class,
                     controllerMethod: 'index',
-                    v3Params: static function () {
+                    v3Params: static function (Request $request) {
                         return [
                             'customFilters' => 'related-hooks',
                         ];
-                    })
+                    }
+                ),
             ]),
             url: 'related-hooks',
             viewPath: 'modules.cms.post.partials._hooks-tab',
         )
-            ->name('relatedHooks');
+            ->name('relatedHooks')
+        ;
     });

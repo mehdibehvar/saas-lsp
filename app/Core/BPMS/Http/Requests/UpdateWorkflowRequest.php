@@ -43,7 +43,7 @@ class UpdateWorkflowRequest extends BaseRequest
             'allowed_initiators.*'       => "numeric|exists:{$positionTable},id",
             'workflow_manager'           => 'required|numeric|exists:users,id',
             'merge_finals_in_one_column' => 'nullable|in:on',
-            'prevent_duplicates'         => 'nullable|in:on',
+            'duplicates_possible'         => 'nullable|in:on',
             'unique_id'                  => 'string|size:36',
         ];
     }

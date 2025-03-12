@@ -6,7 +6,11 @@ export const toastSuccessMessage = (response) => {
   }
 };
 
-export const handleAfterSuccess = (response, afterSuccessAction,redirectRoutName) => {
+export const handleAfterSuccess = (
+  response,
+  afterSuccessAction,
+  redirectRoutName,
+) => {
   toastSuccessMessage(response);
 
   switch (afterSuccessAction) {
@@ -14,13 +18,15 @@ export const handleAfterSuccess = (response, afterSuccessAction,redirectRoutName
       location.reload();
       break;
     }
-    case 'redirect': {      
-     if (response.result.id && redirectRoutName) {      
-      window.location.href = route(redirectRoutName,{identifier: response.result.id})
-     } else {
-      location.reload();
-     }
-     break;
+    case 'redirect': {
+      if (response.result.id && redirectRoutName) {
+        window.location.href = route(redirectRoutName, {
+          identifier: response.result.id,
+        });
+      } else {
+        location.reload();
+      }
+      break;
     }
     default:
       break;

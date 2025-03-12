@@ -33,12 +33,12 @@ class WorkflowMapper
             type   : WorkflowType::from($request->get('type')),
             nameEn : $request->get('name_en'),
             nameFa : $request->get('name_fa'),
+            allowedInitiators: $request->get('allowed_initiators'),
         );
         $workflowData->maxDuration            = ((int) $request->get('max_duration')) * 60 * 60;
         $workflowData->workflowManager        = OrNull::intOrNull($request->get('workflow_manager'));
-        $workflowData->allowedInitiators      = $request->get('allowed_initiators');
-        $workflowData->mergeFinalColumns = (bool) $request->get('merge_finals_in_one_column', false);
-        $duplicatePossible                    = (bool) $request->get('prevent_duplicates', false);
+        $workflowData->mergeFinalColumns      = (bool) $request->get('merge_finals_in_one_column', false);
+        $duplicatePossible                    = (bool) $request->get('duplicates_possible', false);
         $workflowData->preventDuplicates      = !$duplicatePossible;
         $workflowData->fixCallConflict        = (bool) $request->get('fix_call_conflict', false);
         $workflowData->welcomeMessage         = $request->get('welcome_message') ?? '';
