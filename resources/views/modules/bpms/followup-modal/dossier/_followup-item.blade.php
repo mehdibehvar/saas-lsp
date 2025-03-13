@@ -1,9 +1,13 @@
 <div class="list-row grid sm {{ isset($notRelatedToTheTask) ? 'other-task d-none' : '' }}">
     <div class="content">
         <div class="scrollable">
-            <div class="avatar-info xl me-0 ms-3">
-                <img class="avatar xxl ms-2" data-tooltip="{{ $followup->creator_name }}"
-                    src="{{ $followup->creator_avatar }}">
+            <div class="avatar-info xl me-0 ms-3 d-flex flex-column">
+                @if($followup->type->isRefer())
+                    <img class="avatar xxl ms-2" data-tooltip="{{ $followup->creator_name }}"
+                         src="{{ $followup->creator_avatar }}" style="opacity: 0.5">
+                @endif
+                <img class="avatar xxl ms-2" data-tooltip="{{ $task->owner->full_name }}"
+                     src="{{ $task->owner->avatar_url }}" style="margin-top:-15px;z-index:99">
             </div>
             <div class="list-col">
                 <span class="title">{{ $followup->type->toPersian() }}
