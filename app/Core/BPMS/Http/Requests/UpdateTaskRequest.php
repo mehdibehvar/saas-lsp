@@ -21,6 +21,7 @@ use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Utilities\VariableValidation;
+use App\Core\User\Entities\User;
 use App\Http\Requests\BaseRequest;
 use App\Modules\HLMS\Entities\Course;
 use App\Modules\LMS\Product\Entities\Product;
@@ -32,6 +33,7 @@ class UpdateTaskRequest extends BaseRequest
     public function rules(): array
     {
         $entityType = $this->get('entity_type');
+        $userTable = (new User())->getTable();
 
         /** @var Workflow $workflow */
         $workflow = request()->route('workflow');
@@ -42,14 +44,12 @@ class UpdateTaskRequest extends BaseRequest
 
         return array_merge(
             [
-                // Prevent the change of the owner
-                'owner'    => "required|numeric|in:{$task->owner_id}",
-                'priority' => [
-                    'required',
-                    'string',
-                    'in:' . implode(',', array_column(TaskPriority::cases(), 'value')),
-                ],
-                'next_followup_date' => 'required|date|after_or_equal:now',
+                // Prevent the change of the owner, next_followup_date, state, priority, pinned
+                'owner' => "required|in:{$task->owner_id}",
+                'state' => "required|in:{$task->state_id}",
+                'next_followup_date' => "required|in:{$task->next_followup_date->format('Y-m-d H:i:s')}",
+                'priority' => ['required', 'in:'.$task->priority->value],
+
                 'description'        => 'nullable|max:512',
                 'entity_type'        => [
                     'required',
@@ -57,13 +57,11 @@ class UpdateTaskRequest extends BaseRequest
                     "in:{$validEntityTypes}",
                 ],
                 'entity_id'       => "required|numeric|exists:{$entityType},id",
-                'user'            => 'nullable|integer|exists:users,id',
+                'user'            => "nullable|integer|exists:{$userTable},id",
                 'full_name'       => 'required|string|max:128',
                 'mobile'          => 'required|mobile',
                 'email'           => 'nullable|email|max:255',
-                'state'           => 'required|numeric|exists:bpms_workflow_states,id',
                 'variable_values' => 'nullable|array',
-                'pinned'          => 'nullable|in:on',
             ],
             (new VariableValidation($workflow, 'variable_values.'))->vars(),
         );
@@ -79,8 +77,12 @@ class UpdateTaskRequest extends BaseRequest
             [
                 'entity_type.required' => 'انتخاب محصول الزامی می باشد.',
                 'entity_id.required'   => 'انتخاب محصول الزامی می باشد.',
-                'owner.in'             => trans('bpms::error-messages.cannot_change_follower'),
                 'next_followup_date.after_or_equal'   => 'زمان پیگیری بعدی باید تاریخی برابر یا بعد از هم اکنون باشد.',
+
+                'owner.*'   => trans('bpms::error-messages.cannot_change_follower'),
+                'state.*'   => trans('bpms::error-messages.cannot_change_state'),
+                'next_followup_date.*'   => trans('bpms::error-messages.cannot_change_next_followup_date'),
+                'priority.*'   => trans('bpms::error-messages.cannot_change_priority'),
             ]
         );
     }

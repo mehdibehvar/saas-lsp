@@ -9,7 +9,7 @@
                          src="{{ $followup->refer_avatar }}" style="margin-top:-15px;z-index:99">
                 @else
                     <img class="avatar xxl ms-2" data-tooltip="{{ $followup->creator_name }}"
-                         src="{{ $followup->creator_avatar }}" style="opacity: 0.5">
+                         src="{{ $followup->creator_avatar }}">
                 @endif
             </div>
             <div class="list-col">
