@@ -168,12 +168,12 @@ class TaskController
             $task = $updateTask->execute($task, $taskData);
         } catch (DuplicateTaskException $exception) {
             $duplicatedTask = $exception->duplicatedTask;
-            $htmlMessage    = WebResponse::viewRender(
+            $customError    = WebResponse::viewRender(
                 'modules.bpms.components._task-error-message',
                 compact('duplicatedTask')
             );
 
-            return JsonResponse::unprocessableEntity($htmlMessage);
+            return JsonResponse::unprocessableEntity('', compact('customError'));
         } catch (InvalidOwnerException $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }
