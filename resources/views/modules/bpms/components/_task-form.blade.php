@@ -11,7 +11,7 @@
     @if(isset($task))
     <input type="hidden" name="owner" value="{{ $task->owner_id }}">
     <input type="hidden" name="state" value="{{ $task->state_id }}">
-    <input type="hidden" name="next_followup_date" value="{{ $task->next_followup_date->format('Y-m-d H:i:s') }}">
+    <input type="hidden" name="next_followup_date" value="{{ $task->next_followup_date?->format('Y-m-d H:i:s') }}">
     <input type="hidden" name="priority" value="{{ $task->priority->value }}">
     <input type="hidden" name="pinned" value="{{ $task->pinned ? 'on' : '' }}">
     @endif
