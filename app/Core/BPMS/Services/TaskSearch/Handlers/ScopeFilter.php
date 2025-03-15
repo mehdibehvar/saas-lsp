@@ -33,6 +33,12 @@ class ScopeFilter implements SearchHandler
             TaskScopeFilter::ALL   => $query,
             TaskScopeFilter::TODAY => $query
                 ->whereDate('next_followup_date', '>', now()->startOfDay()),
+            TaskScopeFilter::YESTERDAY_AND_TODAY => $query
+                ->whereBetween('next_followup_date', [verta()->subDay()->startDay()->toCarbon(), verta()->endDay()->toCarbon()]),
+            TaskScopeFilter::YESTERDAY_AND_TODAY_AND_TOMORROW => $query
+                ->whereBetween('next_followup_date', [verta()->subDay()->startDay()->toCarbon(), verta()->addDay()->endDay()->toCarbon()]),
+            TaskScopeFilter::LAST_SEVEN_DAYS => $query
+                ->whereBetween('next_followup_date', [verta()->subDays(7)->startDay()->toCarbon(), verta()->endDay()->toCarbon()]),
             TaskScopeFilter::DELAYED => $query
                 ->whereNotNull('next_followup_date')
                 ->where('next_followup_date', '<', now()),

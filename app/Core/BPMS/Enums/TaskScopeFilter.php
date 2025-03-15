@@ -21,14 +21,20 @@ enum TaskScopeFilter: string
 {
     case ALL     = 'all';
     case TODAY   = 'today';
+    case YESTERDAY_AND_TODAY   = 'yesterday_and_today';
+    case YESTERDAY_AND_TODAY_AND_TOMORROW   = 'yesterday_and_today_and_tomorrow';
+    case LAST_SEVEN_DAYS   = 'last_seven_days';
     case DELAYED = 'delayed';
 
     public function toPersian(): string
     {
         return match ($this) {
             self::ALL     => 'همه تسک‌ها',
-            self::DELAYED => 'عقب افتاده‌ها',
             self::TODAY   => 'تسک‌های امروز',
+            self::YESTERDAY_AND_TODAY => 'تسک‌های دیروز و امروز',
+            self::YESTERDAY_AND_TODAY_AND_TOMORROW => 'تسک‌های دیروز، امروز و فردا',
+            self::LAST_SEVEN_DAYS => 'تسک‌های ۷ روز اخیر',
+            self::DELAYED => 'عقب افتاده‌ها',
         };
     }
 }

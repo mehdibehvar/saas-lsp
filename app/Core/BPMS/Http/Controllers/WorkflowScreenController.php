@@ -22,7 +22,6 @@ use App\Core\BPMS\Entities\Source;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\StatePosition;
-use App\Core\BPMS\Enums\TaskDateRange;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Enums\TaskScopeFilter;
 use App\Core\BPMS\Http\Requests\WorkflowScreenRequest;
@@ -121,7 +120,6 @@ class WorkflowScreenController
             workflow: $workflow,
             params: $params,
             relatedWorkflows: $relatedWorkflows,
-            allDateRanges: TaskDateRange::all(),
             separatedTasks: $separatedTasks,
             taskPriority: TaskPriority::cases(),
             owner: $owner,

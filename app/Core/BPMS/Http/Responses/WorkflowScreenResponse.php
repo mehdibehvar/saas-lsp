@@ -32,7 +32,6 @@ class WorkflowScreenResponse
         Workflow $workflow,
         CRMSearchParams $params,
         Collection $relatedWorkflows,
-        array $allDateRanges,
         Collection $separatedTasks,
         array $taskPriority,
         ?User $owner,
@@ -49,7 +48,6 @@ class WorkflowScreenResponse
                 compact(
                     'workflow',
                     'relatedWorkflows',
-                    'allDateRanges',
                     'separatedTasks',
                     'taskPriority',
                     'owner',

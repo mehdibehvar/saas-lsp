@@ -48,7 +48,7 @@ class CRMUpdateTaskWebTest extends WebTestBase
         $data = $task->toArray();
         $data['owner'] = $data['owner_id'];
         $data['state'] = $data['state_id'];
-        $data['next_followup_date'] = now()->addDay();
+        $data['next_followup_date'] = $data['next_followup_date'];
         $data['pinned'] = null;
         $response = $this->actingAsClient($owner)
             ->post(
