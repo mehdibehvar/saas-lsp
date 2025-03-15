@@ -660,6 +660,11 @@ class Product extends BaseModel implements HasCoreMedia
         return $this->belongsTo(Term::class);
     }
 
+    public function demoItems(): MorphMany
+    {
+        return $this->media()->where('collection_name', MediaCollectionEnum::VIDEO);
+    }
+
     public function getModuleName(): string
     {
         return 'lms';
