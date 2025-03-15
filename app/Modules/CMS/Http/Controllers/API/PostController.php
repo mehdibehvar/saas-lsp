@@ -80,6 +80,9 @@ class PostController extends Controller
 
         if (null !== $post->related_posts) {
             $post->related_posts = $post->related_posts->related_entities_objects['post'];
+            $post->related_posts = $post->related_posts?->filter(function ($relatedPost) {
+                return $relatedPost->status === PostStatus::Published;
+            });
             $post->related_posts?->each(function ($post) {
                 $post->thumbnail = MediaTransformUtility::handle($post, MediaCollectionEnum::IMAGE, MediaTransformTypeEnum::IMAGE);
                 $post->mainCategory = $post->mainCategory;
