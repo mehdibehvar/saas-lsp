@@ -58,7 +58,7 @@ class TaskGloballySearchController
             ->orderBy('state_id')
             ->orderByDesc('priority')
             ->orderBy('next_followup_date')
-            ->get()
+            ->paginate(config('workflow.screen.pagination.per_page'))
         ;
 
         $html = WebResponse::viewRender(
