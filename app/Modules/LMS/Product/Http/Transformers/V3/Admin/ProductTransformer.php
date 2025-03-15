@@ -45,6 +45,7 @@ class ProductTransformer extends BaseTransformer
         'publishedDemoItems',
         'community',
         'media',
+        'demoItems',
     ];
 
     protected array $additionalFields = [
@@ -129,6 +130,13 @@ class ProductTransformer extends BaseTransformer
         $media = $product->media;
 
         return $this->collection($media, new MediaTransformer($this->request), 'media');
+    }
+
+    public function includeDemoItems(Product $product): Collection
+    {
+        $demoItems = $product->demoItems;
+
+        return $this->collection($demoItems, new MediaTransformer($this->request), 'demoItems');
     }
 
     public function addTaxValue(Product $product): array|Collection
