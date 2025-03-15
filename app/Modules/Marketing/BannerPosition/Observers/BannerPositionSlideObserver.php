@@ -27,19 +27,33 @@ class BannerPositionSlideObserver
     ) {
     }
 
+    /**
+     * @param BannerPositionSlides $model
+     * @return void
+     */
     public function updating(BannerPositionSlides $model): void
     {
-        if ($model->isDirty('is_active') && $model->is_active == 1) {
-            $lastOrder = $this->repository->getNextSortOrder((int) $model->banner_position_id);
-            $model->sort_order = $lastOrder;
+        if (!$model->isDirty('is_active')) return;
+
+        if ($model->is_active == 1) {
+            $model->sort_order = $this->repository->getNextSortOrder(
+                bannerPositionId: $model->banner_position_id
+            );
+        }
+
+        if ($model->is_active == 0) {
+            $this->repository->reorderItemsAfterPosition(
+                bannerPositionId: $model->banner_position_id,
+                sortOrder: $model->sort_order
+            );
         }
     }
 
     public function deleting(BannerPositionSlides $model): void
     {
         $this->repository
-            ->decrementOrderAbove(
-                groupId: $model->banner_position_id,
+            ->reorderItemsAfterPosition(
+                bannerPositionId: $model->banner_position_id,
                 sortOrder: $model->sort_order
             )
         ;

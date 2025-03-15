@@ -51,10 +51,10 @@ class BannerPositionSlidesRepository extends SortableRepository
         return $lastSortOrder ? $lastSortOrder + 1 : 1;
     }
 
-    public function decrementOrderAbove(mixed $groupId, int $sortOrder): int
+    public function reorderItemsAfterPosition(int $bannerPositionId, int $sortOrder): int
     {
         return $this->model->getModel()
-            ->where(column: 'banner_position_id', operator: $groupId)
+            ->where(column: 'banner_position_id', operator: $bannerPositionId)
             ->where(column: 'sort_order', operator: '>', value: $sortOrder)
             ->decrement(column: 'sort_order')
         ;
@@ -63,7 +63,10 @@ class BannerPositionSlidesRepository extends SortableRepository
     protected function scopeSortingQuery(): Builder
     {
         return parent::scopeSortingQuery()
-            ->where('banner_position_id', $this->sortAdjustment->item->banner_position_id)
+            ->where(
+                column: 'banner_position_id',
+                operator: $this->sortAdjustment->item->banner_position_id
+            )
         ;
     }
 }

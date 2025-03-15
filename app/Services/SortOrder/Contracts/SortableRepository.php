@@ -37,8 +37,8 @@ abstract class SortableRepository extends BaseRepository
     }
 
     /**
-     * Shift down the order of items between the specified orders in a group.
-     * This decreases the sort_order value of items in the range.
+     * Shift down the order of items between the specified orders.
+     * This decreases the sort_order value of items.
      *
      * @param int $currentOrder The current order
      * @param int $newOrder     The new order
@@ -65,8 +65,8 @@ abstract class SortableRepository extends BaseRepository
     }
 
     /**
-     * Shift up the order of items between the specified orders in a group.
-     * This increases the sort_order value of items in the range.
+     * Shift up the order of items.
+     * This increases the sort_order value of items.
      *
      * @param int $currentOrder The current order
      * @param int $newOrder     The new order
@@ -93,6 +93,9 @@ abstract class SortableRepository extends BaseRepository
         return false;
     }
 
+    /**
+     * @return Builder
+     */
     protected function scopeSortingQuery(): Builder
     {
         return $this->model->getModel()->query();
