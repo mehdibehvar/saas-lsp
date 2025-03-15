@@ -58,6 +58,7 @@ class ProductTransformer extends BaseTransformer
         'media',
         'log',
         'currentUserEnrollment',
+        'demoItems',
     ];
 
     protected array $additionalFields = [
@@ -168,6 +169,13 @@ class ProductTransformer extends BaseTransformer
         $media = $product->media;
 
         return $this->collection($media, new MediaTransformer($this->request), 'media');
+    }
+
+    public function includeDemoItems(Product $product): Collection
+    {
+        $demoItems = $product->demoItems;
+
+        return $this->collection($demoItems, new MediaTransformer($this->request), 'demoItems');
     }
 
     public function includePrimaryCoupon(Product $product): Item
