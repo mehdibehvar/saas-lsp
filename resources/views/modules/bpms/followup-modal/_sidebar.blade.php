@@ -19,7 +19,7 @@
                 src="{{ $task->user?->avatar_image['url'] ?? \App\Core\Media\Enums\MediaDefaultsEnum::USER->getViteUrl() }}">
             @if ($task->current_success_probability)
                 <div data-tooltip="{{ $task->current_success_probability->toPersian() }}" class="info bg-white"
-                    style="background-image: url({{ $task->current_success_probability->toImage() }}) !important;opacity: 1 !important;">
+                    style="background-image: url({{ $task->current_success_probability->toImage()->getViteUrl() }}) !important;opacity: 1 !important;">
                 </div>
             @endif
             @if ($task->pinned)
