@@ -309,9 +309,6 @@
                   </table>
                   <div class="item-save-form input-group m-4 mt-0">
                     <select v-model="newItem.type" name="type" class="max-w-fit">
-                      <option value="" disabled selected>
-                        نوع جلسه را انتخاب کنید
-                      </option>
                       <template
                           v-for="(type, value) in product.item_types">
                         <option :value="value">افزودن {{ type }}</option>
@@ -441,7 +438,7 @@ export default {
       },
       newItem: {
         title: '',
-        type: '',
+        type: ProductItemType.Video.value,
         event_at: null
       },
       showAttachModal: false,
@@ -537,7 +534,7 @@ export default {
       this.store(data, () => {
         this.newItem = {
           title: '',
-          type: '',
+          type: ProductItemType.Video.value,
           event_at: null
         };
       })
