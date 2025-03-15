@@ -61,6 +61,10 @@ class TaskGloballySearchController
             ->paginate(config('workflow.screen.pagination.per_page'))
         ;
 
+        if ($tasksSearchResult->isEmpty() && $request->has('page')) {
+            return JsonResponse::success('', ['html' => '']);
+        }
+
         $html = WebResponse::viewRender(
             'modules.bpms.components._globally-search-result',
             compact('tasksSearchResult', 'searchKey', 'type')
