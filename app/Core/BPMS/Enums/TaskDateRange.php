@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Enums;
 
-enum TaskScopeFilter: string
+enum TaskDateRange: string
 {
     case ALL     = 'all';
     case TODAY   = 'today';

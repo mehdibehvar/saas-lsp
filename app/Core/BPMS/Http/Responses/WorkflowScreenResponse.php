@@ -19,7 +19,7 @@ namespace App\Core\BPMS\Http\Responses;
 
 use App\Core\Access\Enums\RoleLevel;
 use App\Core\BPMS\Entities\Workflow;
-use App\Core\BPMS\Enums\TaskScopeFilter;
+use App\Core\BPMS\Enums\TaskDateRange;
 use App\Core\BPMS\Services\TaskSearch\CRMSearchParams;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
@@ -29,18 +29,18 @@ use Illuminate\Support\Facades\Gate;
 class WorkflowScreenResponse
 {
     public static function screen(
-        Workflow $workflow,
+        Workflow        $workflow,
         CRMSearchParams $params,
-        Collection $relatedWorkflows,
-        Collection $separatedTasks,
-        array $taskPriority,
-        ?User $owner,
-        int $tCWaitingForDispatch,
-        int $delayedTasksCount,
-        int $emergencyTasksCount,
-        array $taskScopes,
-        TaskScopeFilter $taskScopeValue,
-        Collection $sources,
+        Collection      $relatedWorkflows,
+        Collection      $separatedTasks,
+        array           $taskPriority,
+        ?User           $owner,
+        int             $tCWaitingForDispatch,
+        int             $delayedTasksCount,
+        int             $emergencyTasksCount,
+        array           $taskScopes,
+        TaskDateRange   $taskScopeValue,
+        Collection      $sources,
     ) {
         return WebResponse::view(
             'modules.bpms.screen.index',

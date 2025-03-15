@@ -2,7 +2,7 @@
 
 namespace App\Core\BPMS\Utilities;
 
-use App\Core\BPMS\Enums\TaskScopeFilter;
+use App\Core\BPMS\Enums\TaskDateRange;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
 
@@ -10,16 +10,16 @@ class TaskScopeFilterUtility
 {
     public const CRM_SCOPE_FILTER = 'crm_scope_filter';
 
-    public static function getValue(Request $request): TaskScopeFilter
+    public static function getValue(Request $request): TaskDateRange
     {
-        return TaskScopeFilter::from(
+        return TaskDateRange::from(
             $request->get('scope')
             ?? Cookie::get(self::CRM_SCOPE_FILTER)
-            ?? TaskScopeFilter::ALL->value
+            ?? TaskDateRange::ALL->value
         );
     }
 
-    public static function setCookie(TaskScopeFilter $scope): void
+    public static function setCookie(TaskDateRange $scope): void
     {
         Cookie::queue(
             self::CRM_SCOPE_FILTER,
