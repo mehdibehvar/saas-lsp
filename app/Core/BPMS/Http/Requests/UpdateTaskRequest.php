@@ -45,10 +45,10 @@ class UpdateTaskRequest extends BaseRequest
         return array_merge(
             [
                 // Prevent the change of the owner, next_followup_date, state, priority, pinned
-                'owner' => "required|in:{$task->owner_id}",
-                'state' => "required|in:{$task->state_id}",
-                'next_followup_date' => "required|in:{$task->next_followup_date->format('Y-m-d H:i:s')}",
-                'priority' => ['required', 'in:'.$task->priority->value],
+                'owner' => "nullable|in:{$task->owner_id}",
+                'state' => "nullable|in:{$task->state_id}",
+                'next_followup_date' => "nullable|in:{$task->next_followup_date?->format('Y-m-d H:i:s')}",
+                'priority' => ['nullable', 'in:'.$task->priority->value],
 
                 'description'        => 'nullable|max:512',
                 'entity_type'        => [
