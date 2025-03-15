@@ -18,10 +18,9 @@ declare(strict_types = 1);
 namespace App\Modules\Marketing\BannerPosition\Repositories;
 
 use App\Modules\Marketing\BannerPosition\Entities\BannerPositionSlides;
-use App\Services\SortOrder\Contracts\SortableRepository;
-use Illuminate\Database\Eloquent\Builder;
+use App\Repositories\BaseRepository;
 
-class BannerPositionSlidesRepository extends SortableRepository
+class BannerPositionSlidesRepository extends BaseRepository
 {
     protected $fieldSearchable = [
         'id'                  => '=',
@@ -37,35 +36,5 @@ class BannerPositionSlidesRepository extends SortableRepository
     public function model(): string
     {
         return BannerPositionSlides::class;
-    }
-
-    public function getNextSortOrder(int $bannerPositionId): int
-    {
-        $lastSortOrder = $this->model
-            ->where('banner_position_id', $bannerPositionId)
-            ->where('is_active', true)
-            ->max('sort_order')
-        ;
-
-        return $lastSortOrder ? $lastSortOrder + 1 : 1;
-    }
-
-    public function reorderItemsAfterPosition(int $bannerPositionId, int $sortOrder): int
-    {
-        return $this->model->getModel()
-            ->where(column: 'banner_position_id', operator: $bannerPositionId)
-            ->where(column: 'sort_order', operator: '>', value: $sortOrder)
-            ->decrement(column: 'sort_order')
-        ;
-    }
-
-    protected function scopeSortingQuery(): Builder
-    {
-        return parent::scopeSortingQuery()
-            ->where(
-                column: 'banner_position_id',
-                operator: $this->sortAdjustment->item->banner_position_id
-            )
-        ;
     }
 }

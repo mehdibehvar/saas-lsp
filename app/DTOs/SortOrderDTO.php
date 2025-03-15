@@ -17,27 +17,17 @@ declare(strict_types = 1);
 
 namespace App\DTOs;
 
-use App\Models\BaseModel;
+use App\Services\SortOrder\Contracts\Sortable;
 
 class SortOrderDTO
 {
     /**
-     * @param BaseModel          $item          The item whose order is being changed
+     * @param Sortable          $item          The item whose order is being changed
      * @param int                $newOrder      The new order position
-     * @param string             $sortingColumn The name of the order field in the item
      */
     public function __construct(
-        public readonly BaseModel $item,
+        public readonly Sortable $item,
         public readonly int $newOrder,
-        public readonly string $sortingColumn = 'order',
     ) {
-    }
-
-    /**
-     * Get the current order of the item.
-     */
-    public function getCurrentOrder(): int
-    {
-        return $this->item->{$this->sortingColumn};
     }
 }

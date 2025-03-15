@@ -63,9 +63,7 @@ class BannerPositionSlidesService
             sortOrderDTO: new SortOrderDTO(
                 item: $slide,
                 newOrder: $data['newIndex'],
-                sortingColumn: 'sort_order',
-            ),
-            repository: $this->repository
+                ),
         );
 
         if (!$orderChanged) {

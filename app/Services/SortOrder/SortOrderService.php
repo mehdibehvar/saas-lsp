@@ -19,7 +19,6 @@ namespace App\Services\SortOrder;
 
 use App\DTOs\SortOrderDTO;
 use App\Exceptions\SortOrderException;
-use App\Services\SortOrder\Contracts\SortableRepository;
 use Illuminate\Support\Facades\DB;
 use Throwable;
 
@@ -30,9 +29,7 @@ class SortOrderService
      */
     public function __construct(
         public SortOrderDTO $sortAdjustment,
-        public SortableRepository $repository
-    ) {
-    }
+    ) {}
 
     /**
      * Entry point for order adjustment.
@@ -41,10 +38,9 @@ class SortOrderService
      */
     public static function adjustOrder(
         SortOrderDTO $sortOrderDTO,
-        SortableRepository $repository
     ): bool
     {
-        return (new static(sortAdjustment: $sortOrderDTO, repository: $repository))
+        return (new static(sortAdjustment: $sortOrderDTO))
             ->executeOrderAdjustmentWithTransaction();
     }
 
@@ -81,27 +77,24 @@ class SortOrderService
     }
 
     /**
-     * Process the order adjustment by calling the appropriate repository method.
+     * Process the order adjustment by calling the appropriate entity base class method.
      */
     private function processOrderAdjustment(): bool
     {
-        $repository = $this->repository
-            ->withSortAdjustment($this->sortAdjustment);
-        $methodName = $this->determineRepositoryMethod();
+        $methodName = $this->determineClassMethod();
 
-        return $repository->{$methodName}(
-            currentOrder: $this->sortAdjustment->getCurrentOrder(),
+        return $this->sortAdjustment->item->{$methodName}(
             newOrder: $this->sortAdjustment->newOrder,
         );
     }
 
     /**
-     * Determine which repository method to call based on sort direction.
+     * Determine which class method to call based on sort direction.
      */
-    private function determineRepositoryMethod(): string
+    private function determineClassMethod(): string
     {
         $isIncreasingOrder =
-            $this->sortAdjustment->getCurrentOrder() < $this->sortAdjustment->newOrder;
+            $this->sortAdjustment->item->getCurrentOrder() < $this->sortAdjustment->newOrder;
 
         return $isIncreasingOrder
             ? 'shiftOrdersDown'
@@ -113,6 +106,6 @@ class SortOrderService
      */
     private function needsReordering(): bool
     {
-        return $this->sortAdjustment->getCurrentOrder() !== $this->sortAdjustment->newOrder;
+        return $this->sortAdjustment->item->sort_order !== $this->sortAdjustment->newOrder;
     }
 }
