@@ -2,7 +2,8 @@
     style="z-index: 99;{{ isset($position) && 'right' == $position ? 'left: auto;right: -1rem;' : '' }}">
     <form method="post" action="{{ safe_route('bpms.workflow.globallySearch') }}"
           class="board-list-header padding-y px-0 gap-2" data-jsc="ajax-form"
-          data-after-success="replace" data-target="#globally-search-result">
+          data-after-success="closure" data-fn="afterGloballySearch"
+          data-target="#globally-search-result">
         @csrf
         <input type="hidden" name="type" value="{{ $type }}">
         <input type="hidden" name="showAny" value="1">

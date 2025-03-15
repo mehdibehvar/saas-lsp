@@ -179,6 +179,7 @@ export const crmTasknitializeHandlers = () => {
     },${CREATE_TASK_EMAIL_INPUT},${CREATE_TASK_NAME_INPUT},${
       CREATE_TASK_ENTITY_INPUT
     }`,
+    // eslint-disable-next-line max-lines-per-function
     async function () {
       const form = $(CREATE_TASK_FORM);
       if (form.data('in-processing')) {
@@ -287,6 +288,20 @@ const afterLoadTaskModal = (data) => {
   });
 };
 
+const afterGloballySearch = (data) => {
+  const target = data.tag.data('target');
+  $(target).html(data.response.html);
+
+  setTimeout(() => {
+    new InfiniteScroll(BOARD_LIST_CARDS, {
+      boardListClass: '.board-list-cards',
+      contentSelector: '.simplebar-content',
+      targetSelector: '.target-selector',
+      offset: 120,
+    });
+  }, 0);
+};
+
 const taskModalLoading = (data) => {
   unmountApp();
   const tag = data.tag,
@@ -339,3 +354,4 @@ window.manualTaskAfterFailedAction = manualTaskAfterFailedAction;
 window.afterLoadTaskModal = afterLoadTaskModal;
 window.afterSelectedUser = afterSelectedUser;
 window.taskModalLoading = taskModalLoading;
+window.afterGloballySearch = afterGloballySearch;
