@@ -18,7 +18,7 @@
         </div>
       </div>
       <div class="col-xl-2 col-sm-4">
-        <a :href="openProductPage"
+        <a :href="openProductPage()"
            class="btn-primary sm w-100"
         >
           <i class="si-tv-r"></i>

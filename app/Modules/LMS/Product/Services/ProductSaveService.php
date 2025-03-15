@@ -125,6 +125,7 @@ class ProductSaveService
             'tags'               => $this->productDTO->getTags(),
             'gift_products'      => $this->productDTO->getGiftProducts(),
             'estimated_time'     => $this->productDTO->getEstimatedTime(),
+            'duration_hours'     => $this->productDTO->getDurationHours(),
             'price'              => $this->productDTO->getPrice(),
             'status'             => ProductStatus::from($this->productDTO->getStatus()),
             'creator_id'         => $this->creator->id,

@@ -40,6 +40,7 @@ class UpdateOrCreateProductValidator extends EntityValidator
             'gift_products' => 'nullable',
             'tags' => 'required|array',
             'estimated_time' => 'nullable|numeric',
+            'duration_hours' => 'nullable|numeric',
             'price' => 'required|integer|min:0',
             'status' => 'required|numeric',
             'prepayment' => 'nullable|numeric',

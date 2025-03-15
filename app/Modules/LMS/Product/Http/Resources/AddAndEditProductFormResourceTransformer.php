@@ -54,6 +54,7 @@ class AddAndEditProductFormResourceTransformer extends BaseResourceTransformer
             'productStreamService' => ProductStreamService::persianList(),
             'productCycleDays' => ProductCycleDays::persianList(),
             'estimatedTime' => ProductEstimatedTime::persianList(),
+            'durationHours' => $this->duration_hours,
             'isEdit' => str_contains($this->request->getUri(), 'edit'),
             'personas' => $this->personas,
             'settingStreamService' => config('services.video_streaming.provider'),

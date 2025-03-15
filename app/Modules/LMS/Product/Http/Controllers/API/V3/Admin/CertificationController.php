@@ -3,73 +3,45 @@
 namespace App\Modules\LMS\Product\Http\Controllers\API\V3\Admin;
 
 use App\Http\Controllers\BaseAdminAPIController;
-use App\Modules\LMS\Enrollment\Repositories\CertificationRepository;
 use App\Modules\LMS\Product\Http\Requests\V3\Admin\CertificationStoreRequest;
 use App\Modules\LMS\Product\Http\Requests\V3\Admin\CertificationUpdateRequest;
 use App\Modules\LMS\Product\Http\Transformers\V3\Admin\CertificationTransformer;
+use App\Modules\LMS\Product\Repositories\CertificationRepository;
+use App\Modules\LMS\Product\Services\CertificationAction\CertificationActionManager;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class CertificationController extends BaseAdminAPIController
 {
-    public function __construct()
+    public function __construct(CertificationRepository $repository, CertificationTransformer $transformer)
     {
-        parent::__construct(resolve(CertificationRepository::class), resolve(CertificationTransformer::class));
+        parent::__construct($repository, $transformer);
     }
 
-    /* // in base controller we have index method
-       // If you want to overwrite index method un-comment it:
-    public function index(Request $request): JsonResponse
+    public function count(CertificationStoreRequest $request): JsonResponse
     {
-       // You can get response and work on it by un-comment:
-       // $response = parent::index($request);
-    }
-    */
+        $count = resolve(CertificationActionManager::class, ['actionName' => $request->action])
+            ->count($request->validated())
+        ;
 
-    /* // in base controller we have keyValList method
-       // If you want to overwrite keyValList method un-comment it:
-    public function keyValList(string $field, Request $request): JsonResponse
-    {
-       // You can get response and work on it by un-comment:
-       // $response = parent::keyValList($field, $request);
+        return $this->response->success([
+            'count' => $count,
+        ]);
     }
-    */
-
-    /* // in base controller we have show method
-       // If you want to overwrite show method un-comment it:
-    public function show(int $id, Request $request): JsonResponse
-    {
-       // You can get response and work on it by un-comment:
-       // $response = parent::show($id, $request);
-    }
-    */
 
     public function store(CertificationStoreRequest $request): JsonResponse
     {
-        $model = $this->repository->create($request->validated());
-
-        return $this->response->success($this->transformer->transformOne($model)->toArray());
-    }
-
-    public function update(int $id, CertificationUpdateRequest $request): JsonResponse
-    {
-        $model = $this->repository->update($request->validated(), $id);
-
-        return $this->response->success($this->transformer->transformOne($model)->toArray());
-    }
-
-    public function delete(int $id): JsonResponse
-    {
-        $this->repository->delete($id);
+        resolve(CertificationActionManager::class, ['actionName' => $request->action])
+            ->action($request->validated())
+        ;
 
         return $this->response->success();
     }
 
-    /* // in base controller we have signal method
-       // If you want to overwrite signal method un-comment it:
-    public function signal(int $id, string $type): JsonResponse
+    public function update(int $id, CertificationUpdateRequest $request): JsonResponse
     {
-       // You can get response and work on it by un-comment:
-       // $response = parent::signal($id, $type);
+        $this->repository->update($request->validated(), $id);
+
+        return $this->response->success();
     }
-    */
 }

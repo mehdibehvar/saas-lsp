@@ -341,8 +341,8 @@ class MenuService
                     [
                         'title' => 'مدارک',
                         'icon' => 'si-shield-check-r',
-                        'url' => safe_route('lms-document-list'),
-                        'module' => 'qc', // TODO
+                        'url' => safe_route('lms.product.certification.list'),
+                        'module' => 'lms',
                         'min_access' => RoleLevel::Reader,
                     ],
                     [

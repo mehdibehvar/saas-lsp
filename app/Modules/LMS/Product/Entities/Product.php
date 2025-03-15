@@ -202,7 +202,7 @@ class Product extends BaseModel implements HasCoreMedia
         'type', 'supertype', 'age_range', 'support_type', 'slug',
         'title', 'description', 'stream_service', 'stream_id', 'starts_at',
         'access_type', 'category_id', 'pre_reqs', 'cycle_days',
-        'tags', 'gift_products', 'estimated_time', 'meta',
+        'tags', 'gift_products', 'estimated_time', 'duration_hours', 'meta',
         'price', 'max_discount_percent', 'status', 'demo_items', 'persona_ids', 'sale_days',
         'is_on_sale', 'dont_list', 'interviewer_ids', 'use_streaming',
         'requires_crm', 'created_at', 'updated_at', 'free_access', 'required_interview',
