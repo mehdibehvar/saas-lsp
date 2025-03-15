@@ -34,34 +34,10 @@ class SortOrderDTO
     }
 
     /**
-     * Get the item whose order is being changed.
-     */
-    public function getItem(): object
-    {
-        return $this->item;
-    }
-
-    /**
-     * Get the new order position.
-     */
-    public function getNewOrder(): int
-    {
-        return $this->newOrder;
-    }
-
-    /**
      * Get the current order of the item.
      */
     public function getCurrentOrder(): int
     {
         return $this->item->{$this->sortingColumn};
-    }
-
-    /**
-     * Get the sorting column
-     */
-    public function getSortingColumn(): string
-    {
-        return $this->sortingColumn;
     }
 }

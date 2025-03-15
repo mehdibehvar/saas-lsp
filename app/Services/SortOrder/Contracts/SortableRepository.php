@@ -50,7 +50,7 @@ abstract class SortableRepository extends BaseRepository
         int $newOrder,
     ): bool {
         $this->ensureSortAdjustmentExists();
-        $sortingColumn = $this->sortAdjustment->getSortingColumn();
+        $sortingColumn = $this->sortAdjustment->sortingColumn;
 
         $result = $this->scopeSortingQuery()
             ->whereBetween(column: $sortingColumn, values: [$currentOrder + 1, $newOrder])
@@ -76,7 +76,7 @@ abstract class SortableRepository extends BaseRepository
     public function shiftOrdersUp(int $currentOrder, int $newOrder): bool
     {
         $this->ensureSortAdjustmentExists();
-        $sortingColumn = $this->sortAdjustment->getSortingColumn();
+        $sortingColumn = $this->sortAdjustment->sortingColumn;
 
         $result = $this->scopeSortingQuery()
             ->whereBetween(

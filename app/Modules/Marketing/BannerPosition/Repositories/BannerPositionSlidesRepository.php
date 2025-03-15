@@ -44,7 +44,6 @@ class BannerPositionSlidesRepository extends SortableRepository
         $lastSortOrder = $this->model
             ->where('banner_position_id', $bannerPositionId)
             ->where('is_active', true)
-            ->where('deleted_at', null)
             ->max('sort_order')
         ;
 

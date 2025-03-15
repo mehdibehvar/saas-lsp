@@ -21,6 +21,7 @@ use App\DTOs\SortOrderDTO;
 use App\Exceptions\SortOrderException;
 use App\Services\SortOrder\Contracts\SortableRepository;
 use Illuminate\Support\Facades\DB;
+use Throwable;
 
 class SortOrderService
 {
@@ -36,20 +37,21 @@ class SortOrderService
     /**
      * Entry point for order adjustment.
      *
-     * @throws \Throwable
+     * @throws Throwable
      */
     public static function adjustOrder(
         SortOrderDTO $sortOrderDTO,
         SortableRepository $repository
     ): bool
     {
-        return (new static($sortOrderDTO,$repository))->executeOrderAdjustmentWithTransaction();
+        return (new static(sortAdjustment: $sortOrderDTO, repository: $repository))
+            ->executeOrderAdjustmentWithTransaction();
     }
 
     /**
      * Execute the order adjustment within a database transaction.
      *
-     * @throws \Throwable
+     * @throws Throwable
      */
     private function executeOrderAdjustmentWithTransaction(): bool
     {
@@ -89,7 +91,7 @@ class SortOrderService
 
         return $repository->{$methodName}(
             currentOrder: $this->sortAdjustment->getCurrentOrder(),
-            newOrder: $this->sortAdjustment->getNewOrder(),
+            newOrder: $this->sortAdjustment->newOrder,
         );
     }
 
@@ -99,7 +101,7 @@ class SortOrderService
     private function determineRepositoryMethod(): string
     {
         $isIncreasingOrder =
-            $this->sortAdjustment->getCurrentOrder() < $this->sortAdjustment->getNewOrder();
+            $this->sortAdjustment->getCurrentOrder() < $this->sortAdjustment->newOrder;
 
         return $isIncreasingOrder
             ? 'shiftOrdersDown'
@@ -111,6 +113,6 @@ class SortOrderService
      */
     private function needsReordering(): bool
     {
-        return $this->sortAdjustment->getCurrentOrder() !== $this->sortAdjustment->getNewOrder();
+        return $this->sortAdjustment->getCurrentOrder() !== $this->sortAdjustment->newOrder;
     }
 }
