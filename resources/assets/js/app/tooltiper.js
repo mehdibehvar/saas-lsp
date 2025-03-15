@@ -58,7 +58,7 @@ class Tooltipper {
       tooltip.innerHTML = text;
       tooltip.setAttribute('role', 'tooltip');
       tooltip.style.position = 'absolute';
-      tooltip.style.zIndex = '999999';
+      tooltip.style.zIndex = '99999999';
       tooltip.style.opacity = '0';
       if (!tooltip.isConnected) {
         document.body.appendChild(tooltip);
