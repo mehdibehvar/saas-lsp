@@ -24,6 +24,7 @@ use App\Core\User\Http\Controllers\ResumeController;
 use App\Core\User\Http\Controllers\UserAddressController;
 use App\Core\User\Http\Controllers\UserController;
 use App\Core\User\Http\Controllers\UserUpdateController;
+use App\Http\Middleware\CheckIfLoginAsUserIsNotPlatformOwner;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('me')

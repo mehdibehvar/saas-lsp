@@ -26,9 +26,9 @@
                 data-after-success="closure" data-fn="afterSelectedUser" data-target=".task-form-wrapper"
                 data-ajax_request='{"route":"{{ safe_route('bpms.workflow.task.updateForm', $workflow->id) }}"}'>
                 @if(isset($task) && $task->user)
-                <option value="{{ $task->user_id }}">{{ $task->user->full_name }}</option>
+                    <option value="{{ $task->user_id }}">{{ $task->user->full_name }}</option>
                 @elseif(isset($user) && $user->id)
-                <option value="{{ $user->id }}">{{ $user->full_name }}</option>
+                    <option value="{{ $user->id }}">{{ $user->full_name }}</option>
                 @endif
             </select>
         </div>
