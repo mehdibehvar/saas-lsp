@@ -175,10 +175,9 @@ class AppServiceProvider extends ServiceProvider
     {
         $globalObserver = new GlobalObserver();
 
+        // Add event names here when you need to observe them globally
         $events = [
-            'creating', 'created', 'updating',
-            'updated', 'deleting', 'deleted',
-            'saving', 'saved',
+           'deleted',
         ];
 
         foreach ($events as $event) {

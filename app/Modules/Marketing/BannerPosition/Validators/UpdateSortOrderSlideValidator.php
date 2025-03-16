@@ -17,14 +17,17 @@ declare(strict_types = 1);
 
 namespace App\Modules\Marketing\BannerPosition\Validators;
 
+use App\Modules\Marketing\BannerPosition\Entities\BannerPositionSlides;
 use App\Validators\BaseSortOrderValidator;
 
 class UpdateSortOrderSlideValidator extends BaseSortOrderValidator
 {
     public function rules(): array
     {
+        $bannerPositionSlidesTable = (new BannerPositionSlides())->getTable();
+
         $rules       = parent::rules();
-        $rules['id'] = ['exists:marketing_banner_position_slides,id'];
+        $rules['id'] = ['exists:'.$bannerPositionSlidesTable.',id'];
 
         return $rules;
     }

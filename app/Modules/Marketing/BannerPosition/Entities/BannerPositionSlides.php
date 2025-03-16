@@ -23,7 +23,9 @@ use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Media\Utilities\MediaTransformUtility;
+use App\Models\BaseModel;
 use App\Services\SortOrder\Contracts\SortableEntity;
+use App\Traits\SortableModel;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -45,15 +47,14 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property null|Carbon $created_at
  * @property null|Carbon $updated_at
  */
-class BannerPositionSlides extends SortableEntity implements HasCoreMedia
+class BannerPositionSlides extends BaseModel implements SortableEntity,HasCoreMedia
 {
     use HasAttachment;
     use InteractsWithCoreMedia;
     use SoftDeletes;
+    use SortableModel;
 
     protected $table = 'marketing_banner_position_slides';
-    protected string $sorting_column = 'sort_order';
-
     protected $guarded = [];
 
     protected $casts = [
@@ -76,10 +77,15 @@ class BannerPositionSlides extends SortableEntity implements HasCoreMedia
         return 'marketing';
     }
 
-   protected function baseSortQuery(): Builder
+    protected function baseSortQuery(): Builder
+    {
+        return $this->newQuery()
+            ->where('banner_position_id', $this->banner_position_id)
+            ->where('is_active', true);
+    }
+
+   protected function sortingColumnName(): string
    {
-       return parent::baseSortQuery()
-           ->where('banner_position_id', $this->banner_position_id)
-           ->where('is_active', true);
+       return 'sort_order';
    }
 }

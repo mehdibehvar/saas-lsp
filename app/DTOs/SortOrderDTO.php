@@ -17,17 +17,17 @@ declare(strict_types = 1);
 
 namespace App\DTOs;
 
-use App\Services\SortOrder\Contracts\Sortable;
+use App\Services\SortOrder\Contracts\SortableEntity;
 
 class SortOrderDTO
 {
     /**
-     * @param Sortable          $item          The item whose order is being changed
+     * @param SortableEntity          $item          The item whose order is being changed
      * @param int                $newOrder      The new order position
      */
     public function __construct(
-        public readonly Sortable $item,
-        public readonly int $newOrder,
+        public readonly SortableEntity $item,
+        public readonly int            $newOrder,
     ) {
     }
 }

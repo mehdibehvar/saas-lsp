@@ -21,8 +21,10 @@ use App\Core\Media\DTOs\AssignMediaToModelDTO;
 use App\Core\Media\Services\Contracts\MediaService;
 use App\DTOs\SortOrderDTO;
 use App\Modules\Marketing\BannerPosition\Entities\BannerPositionSlides;
+use App\Modules\Marketing\BannerPosition\Exceptions\BannerSlidesException;
 use App\Modules\Marketing\BannerPosition\Repositories\BannerPositionSlidesRepository;
 use App\Modules\Marketing\BannerPosition\Validators\BannerPositionSlideValidator;
+use App\Modules\Marketing\BannerPosition\Validators\UpdateSortOrderSlideValidator;
 use App\Services\SortOrder\SortOrderService;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Request;
@@ -32,8 +34,8 @@ use Prettus\Validator\Exceptions\ValidatorException;
 class BannerPositionSlidesService
 {
     public function __construct(
-        public MediaService $mediaService,
-        public BannerPositionSlidesRepository $repository
+        private readonly MediaService         $mediaService,
+        private readonly BannerPositionSlidesRepository $repository
     ) {
     }
 
@@ -54,8 +56,9 @@ class BannerPositionSlidesService
      * @throws \Throwable
      * @throws ValidatorException
      */
-    public function updateSortOrder(array $data): array
+    public function updateSortOrder(Request $request): array
     {
+        $data = UpdateSortOrderSlideValidator::validateOrFail($request->all())->validated();
         $slide     = $this->repository->findOrFail($data['id']);
         $lastOrder = $slide->sort_order;
 
@@ -119,7 +122,7 @@ class BannerPositionSlidesService
             $bannerPositionSlid = $this->repository->findOrFail($bannerPositionSlidId);
             $bannerPositionSlid->update($data);
         } catch (ModelNotFoundException) {
-            throw new \Exception('Banner Position Slide not found.');
+            throw BannerSlidesException::notFound();
         }
 
         return $bannerPositionSlid;

@@ -18,14 +18,19 @@ declare(strict_types=1);
 namespace App\Modules\Marketing\BannerPosition\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
+use App\Modules\Marketing\BannerPosition\Entities\BannerPosition;
+use App\Modules\Marketing\BannerPosition\Entities\BannerPositionSlides;
 
 class BannerPositionSlideValidator extends EntityValidator
 {
     public function rules(): array
     {
+        $bannerPositionTable = (new BannerPosition())->getTable();
+        $bannerPositionSlidesTable = (new BannerPositionSlides())->getTable();
+
         return [
-            'banner_position_id' => ['required', 'exists:marketing_banner_positions,id'],
-            'banner_position_slide_id' => ['nullable', 'exists:marketing_banner_position_slides,id'],
+            'banner_position_id' => ['required', 'exists:'.$bannerPositionTable.',id'],
+            'banner_position_slide_id' => ['nullable', 'exists:'.$bannerPositionSlidesTable.',id'],
             'link' => ['nullable', 'url'],
             'title' => ['nullable', 'string'],
             'subtitle' => ['nullable', 'string'],

@@ -52,9 +52,7 @@ class BannerPositionSlidesController
      */
     public function updateOrder(Request $request)
     {
-        $validated = UpdateSortOrderSlideValidator::validateOrFail($request->all())->validated();
-
-        $result = $this->bannerSlidesService->updateSortOrder($validated);
+        $result = $this->bannerSlidesService->updateSortOrder($request);
 
         if (!$result['success']) {
             return JsonResponse::error($result['message']);

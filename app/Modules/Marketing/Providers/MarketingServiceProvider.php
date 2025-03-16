@@ -32,15 +32,13 @@ class MarketingServiceProvider extends ServiceProvider
         $this->registerConfig();
         $this->loadMigrationsFrom(module_path($this->moduleName, 'Database/Migrations'));
         $this->loadMigrations();
-
-        BannerPositionSlides::observe(BannerPositionSlideObserver::class);
     }
 
     public function register(): void
     {
         $this->app->register(RouteServiceProvider::class);
         $this->app->register(PoliciesServiceProvider::class);
-        $this->app->register(EventServiceProvider::class);
+        $this->app->register(MarketingEventServiceProvider::class);
     }
 
     protected function registerConfig(): void
