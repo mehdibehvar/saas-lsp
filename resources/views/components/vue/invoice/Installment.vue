@@ -80,6 +80,7 @@ watch(installmentCount, calculateInstallments);
 
 const adjustInstallments = (changedIndex) => {
   handleAmountChange(changedIndex);
+
   if (!reservedInstallment.value.includes(changedIndex)) {
     reservedInstallment.value = [...reservedInstallment.value, changedIndex];
   }
@@ -95,23 +96,28 @@ const adjustInstallments = (changedIndex) => {
     0,
   );
   const difference = totalAmount.value - totalCurrent;
-  const dividedDifference =
-    difference / (installments.value.length - reservedInstallment.value.length);
-  const adjustAmount = Math.floor(dividedDifference);
-  const floorAmount =
-    (dividedDifference - adjustAmount) *
-    (installments.value.length - reservedInstallment.value.length);
 
-  installments.value.forEach((inst, index) => {
-    if (!reservedInstallment.value.includes(index)) {
-      if (index === installments.value.length - 1) {
-        inst.amount += adjustAmount + Math.ceil(floorAmount);
-      } else {
-        inst.amount += adjustAmount;
-      }
+  const remainingInstallments =
+    installments.value.length - reservedInstallment.value.length;
+
+  const baseAmount =
+    Math.floor(difference / remainingInstallments / 1000) * 1000;
+
+  const remainingAmount = difference - baseAmount * remainingInstallments;
+
+  const nonReservedIndices = installments.value
+    .map((_, index) => index)
+    .filter((index) => !reservedInstallment.value.includes(index));
+
+  nonReservedIndices.forEach((index, i) => {
+    if (i === nonReservedIndices.length - 1) {
+      installments.value[index].amount += baseAmount + remainingAmount;
+    } else {
+      installments.value[index].amount += baseAmount;
     }
   });
 };
+
 const validateInstallmentCount = () => {
   if (installmentCount.value > 60) {
     toast('حداکثر تعداد اقساط 60 است.', 'warning');
