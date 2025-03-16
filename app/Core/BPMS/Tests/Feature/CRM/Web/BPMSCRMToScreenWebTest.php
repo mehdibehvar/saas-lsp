@@ -34,7 +34,7 @@ final class BPMSCRMToScreenWebTest extends WebTestBase
     public function testRedirectToCrmPageSuccessfully(): void
     {
         // Arrange
-        $type            = WorkflowType::Sale;
+        $type            = WorkflowType::SALES;
         $menu            = 'crm';
         $defaultWorkflow = $this->provideData($type);
 
@@ -83,7 +83,7 @@ final class BPMSCRMToScreenWebTest extends WebTestBase
             workflowData: ['type' => $type]
         );
         $this->provideWorkflow(
-            workflowData: ['type' => WorkflowType::Task, 'is_default' => true]
+            workflowData: ['type' => WorkflowType::CARE, 'is_default' => true]
         );
 
         return $defaultWorkflow;

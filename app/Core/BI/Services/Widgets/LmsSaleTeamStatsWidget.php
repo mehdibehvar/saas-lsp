@@ -127,14 +127,14 @@ class LmsSaleTeamStatsWidget extends BaseWidget implements WidgetTabable
     {
         return Task::query()
             ->selectRaw("COUNT(bpms_tasks.id) as count,
-             owner_id, 
-             current_state_position, 
-             AVG(TIMESTAMPDIFF(MINUTE, bpms_tasks.created_at, finalized_at)) AS avg_conversion_time, 
-             display_name, 
+             owner_id,
+             current_state_position,
+             AVG(TIMESTAMPDIFF(MINUTE, bpms_tasks.created_at, finalized_at)) AS avg_conversion_time,
+             display_name,
              real_name")
             ->join('users', 'users.id', '=', 'bpms_tasks.owner_id')
             ->join('bpms_workflows', 'bpms_workflows.id', '=', 'bpms_tasks.workflow_id')
-            ->where('bpms_workflows.type', WorkflowType::Sale->value)
+            ->where('bpms_workflows.type', WorkflowType::SALES->value)
             ->where('entity_type', 'lms_products')
             ->where('bpms_tasks.created_at', '>=', verta()->subMonths(3)->toCarbon())
             ->groupBy('owner_id', 'current_state_position')
@@ -149,7 +149,7 @@ class LmsSaleTeamStatsWidget extends BaseWidget implements WidgetTabable
             ->join('bpms_tasks', 'bpms_followups.task_id', '=', 'bpms_tasks.id')
             ->join('bpms_workflows', 'bpms_workflows.id', '=', 'bpms_tasks.workflow_id')
             ->join('users', 'users.id', '=', 'bpms_tasks.owner_id')
-            ->where('bpms_workflows.type', WorkflowType::Sale->value)
+            ->where('bpms_workflows.type', WorkflowType::SALES->value)
             ->where('bpms_followups.type', FollowupType::Followup->value)
             ->where('entity_type', 'lms_products')
             ->where('bpms_tasks.created_at', '>=', verta()->subMonths(3)->toCarbon())
