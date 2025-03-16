@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -24,7 +24,6 @@ use App\Core\User\Http\Controllers\ResumeController;
 use App\Core\User\Http\Controllers\UserAddressController;
 use App\Core\User\Http\Controllers\UserController;
 use App\Core\User\Http\Controllers\UserUpdateController;
-use App\Http\Middleware\CheckIfLoginAsUserIsNotPlatformOwner;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('me')
@@ -34,7 +33,8 @@ Route::prefix('me')
         Route::get('profile', [UserController::class, 'getProfile'])
             ->name('profile')
         ;
-    });
+    })
+;
 
 Route::prefix('core/user')
     ->name('core.user.')
@@ -106,7 +106,8 @@ Route::prefix('core/user')
                 ->name('update-address')
             ;
         });
-    });
+    })
+;
 
 Route::prefix('core/user/resume')
     ->name('core.user.resume.')
@@ -118,7 +119,8 @@ Route::prefix('core/user/resume')
         Route::post('{user:id}', [ResumeController::class, 'save'])
             ->name('save')
         ;
-    });
+    })
+;
 
 // From Authentication routes
 Route::name('auth.')
@@ -153,7 +155,8 @@ Route::name('auth.')
             ->middleware('auth')
             ->name('logout')
         ;
-    });
+    })
+;
 
 Route::name('verification.')
     ->middleware('throttle:15')
@@ -171,7 +174,8 @@ Route::name('verification.')
             ->name('fields.verify')
             ->middleware('auth')
         ;
-    });
+    })
+;
 
 Route::name('auth.')
     ->middleware('throttle:15')
@@ -195,16 +199,15 @@ Route::name('auth.')
             ->name('reset-password')
             ->middleware('auth')
         ;
-    });
+    })
+;
 
 Route::name('auth.')
     ->middleware(['auth', 'throttle:20'])
     ->group(static function (): void {
         Route::post('mobile/update', [UserInformationController::class, 'mobileUpdate'])
-            ->name('mobile.update')
-        ;
+            ->name('mobile.update');
 
         Route::post('email/update', [UserInformationController::class, 'emailUpdate'])
-            ->name('email.update')
-        ;
+            ->name('email.update');
     });

@@ -1,5 +1,6 @@
+/* eslint-disable max-lines-per-function */
 import { ref } from 'vue';
-import videoImgUrl from '@assets/img/media-sample/mp4.png';
+import videoImgUrl from '@assets/img/defaults/mp4.png';
 import thumbnailUrl from '@assets/img/thumbnail.png';
 import { get } from '@assets/js/app/utilities/httpClient/httpClient';
 import { useToast } from 'vue-toastification';
@@ -78,7 +79,7 @@ export default function useGeneralUploader(
 
   const checkFileSize = (maxFileSize, fileSize) => {
     if (maxFileSize && fileSize > maxFileSize) {
-      toast(`فایل باید حداکثر ${maxFileSize}MB باشد`,'danger');
+      toast(`فایل باید حداکثر ${maxFileSize}MB باشد`, 'danger');
       return false;
     }
     return true;
@@ -116,3 +117,31 @@ export default function useGeneralUploader(
     toastResponseMsg,
   };
 }
+
+export const emitStartUploadingFile = () => {
+  try {
+    window.dispatchEvent(
+      new CustomEvent('startupload', {
+        detail: {
+          isStart: true,
+        },
+      }),
+    );
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const emitEndUploadingFile = () => {
+  try {
+    window.dispatchEvent(
+      new CustomEvent('endupload', {
+        detail: {
+          isEnd: true,
+        },
+      }),
+    );
+  } catch (error) {
+    console.log(error);
+  }
+};

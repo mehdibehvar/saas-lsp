@@ -20,6 +20,7 @@ class SearchText implements SearchHandler
                     ->orWhere('email', 'LIKE', "%$param%")
                     ->orWhere('mobile', 'LIKE', "%$param%")
                     ->orWhere('full_name', 'LIKE', "%$param%")
+                    ->orWhere('description', 'LIKE', "%$param%")
                 );
             });
     }

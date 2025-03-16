@@ -15,7 +15,7 @@ class BrandFactory extends Factory
             'slug' => $this->faker->slug(),
             'name_en' => $this->faker->word(),
             'name_fa' => $this->faker->word(),
-            'unique_code' => $this->faker->word(),
+            'unique_code' => $this->faker->unique()->word(),
             'order' => rand(1, 100)
         ];
     }

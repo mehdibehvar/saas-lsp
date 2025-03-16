@@ -10,6 +10,10 @@
     @endif
     @if(isset($task))
     <input type="hidden" name="owner" value="{{ $task->owner_id }}">
+    <input type="hidden" name="state" value="{{ $task->state_id }}">
+    <input type="hidden" name="next_followup_date" value="{{ $task->next_followup_date?->format('Y-m-d H:i:s') }}">
+    <input type="hidden" name="priority" value="{{ $task->priority->value }}">
+    <input type="hidden" name="pinned" value="{{ $task->pinned ? 'on' : '' }}">
     @endif
     <div class="errors-alert-box">
         <div class="errors-alert d-none alert bg-danger  flex-column align-items-start gap-1"></div>
@@ -84,9 +88,6 @@
             </select>
         </div>
     </div>
-    @endif
-
-    @if(!isset($task))
     <div class="col-xxl-4 col-md-6">
         <div class="input-group">
             <label>سورس تسک</label>
@@ -108,45 +109,46 @@
         </div>
     </div>
 
-    <div class="col-xxl-4 col-md-6">
-        <div class="input-group">
-            <label>وضعیت</label>
-            <select name="state" class="select2">
-                @foreach($workflow->states as $state)
-                <option {{ isset($taskInfo) && $taskInfo->state_id == $state->id ? 'selected' : '' }}
-                    value="{{ $state->id }}">{{ $state->name_fa }}</option>
-                @endforeach
-            </select>
+    @if(!isset($task))
+        <div class="col-xxl-4 col-md-6">
+            <div class="input-group">
+                <label>وضعیت</label>
+                <select name="state" class="select2">
+                    @foreach($workflow->states as $state)
+                    <option {{ isset($taskInfo) && $taskInfo->state_id == $state->id ? 'selected' : '' }}
+                        value="{{ $state->id }}">{{ $state->name_fa }}</option>
+                    @endforeach
+                </select>
+            </div>
         </div>
-    </div>
-    <div class="col-xxl-4 col-md-6">
-        <div class="input-group">
-            <label>اولویت</label>
-            <select name="priority" class="select2">
-                @foreach($taskPriority as $case)
-                <option
-                    {{ (!isset($task) && $case->isMedium()) || (isset($task) && $task->priority == $case) ? 'selected' : '' }}
-                    value="{{ $case->value }}">{{ $case->toPersian() }}</option>
-                @endforeach
-            </select>
+        <div class="col-xxl-4 col-md-6">
+            <div class="input-group">
+                <label>اولویت</label>
+                <select name="priority" class="select2">
+                    @foreach($taskPriority as $case)
+                    <option
+                        {{ (!isset($task) && $case->isMedium()) || (isset($task) && $task->priority == $case) ? 'selected' : '' }}
+                        value="{{ $case->value }}">{{ $case->toPersian() }}</option>
+                    @endforeach
+                </select>
+            </div>
         </div>
-    </div>
-    <div class="col-xxl-4 col-md-6">
-        <div class="input-group">
-            <label>زمان پیگیری</label>
-            <input type="text" name="next_followup_date" autocomplete="off" required="required"
-                class="datepicker-end ltr" value="{{ $taskInfo->next_followup_date ?? '' }}">
+        <div class="col-xxl-4 col-md-6">
+            <div class="input-group">
+                <label>زمان پیگیری</label>
+                <input type="text" name="next_followup_date" autocomplete="off" required="required"
+                    class="datepicker-end ltr" value="{{ $taskInfo->next_followup_date ?? '' }}">
+            </div>
         </div>
-    </div>
-
-    <div class="col-12">
-        <label>
-            <input type="checkbox" name="pinned" {{ !isset($task) || $task->pinned ? 'checked' : '' }}>
-            <span>پین شدن تسک‌ها</span>
-            <i data-tooltip="در صورتی که تسک پین شود الگوریتم های توزیع و تداخل پیگیری، تسک را نمی توانند از فرد بگیرد"
-                class="si-info text-secondary-70"></i>
-        </label>
-    </div>
+        <div class="col-12">
+            <label>
+                <input type="checkbox" name="pinned" {{ !isset($task) || $task->pinned ? 'checked' : '' }}>
+                <span>پین شدن تسک‌ها</span>
+                <i data-tooltip="در صورتی که تسک پین شود الگوریتم های توزیع و تداخل پیگیری، تسک را نمی توانند از فرد بگیرد"
+                    class="si-info text-secondary-70"></i>
+            </label>
+        </div>
+    @endif
 
     <div class="col-12">
         <div class="line-separator empty first"></div>

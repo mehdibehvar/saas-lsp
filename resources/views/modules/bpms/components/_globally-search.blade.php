@@ -2,16 +2,17 @@
     style="z-index: 99;{{ isset($position) && 'right' == $position ? 'left: auto;right: -1rem;' : '' }}">
     <form method="post" action="{{ safe_route('bpms.workflow.globallySearch') }}"
           class="board-list-header padding-y px-0 gap-2" data-jsc="ajax-form"
-          data-after-success="replace" data-target="#globally-search-result">
+          data-after-success="closure" data-fn="afterGloballySearch"
+          data-target="#globally-search-result">
         @csrf
         <input type="hidden" name="type" value="{{ $type }}">
         <input type="hidden" name="showAny" value="1">
-        <div class="input-group sm solid">
-            <input class="bg-primary-30 sm" type="text" name="s"
+        <div class="input-group sm solid bg-primary-30">
+            <input class="bg-transparent sm" type="text" name="s"
                    placeholder="برای جستجو تایپ کن ..." value="{{ $searchKey ?? '' }}">
-            <button class="si-search-r bg-primary-30" type="submit"></button>
+            <button class="transparent icon hoverable si-search-r" type="submit"></button>
         </div>
-        <button class="sm icon square btn-light-primary si-cross-r bg-primary-30 b-0" type="button"
+        <button class="sm icon-base-size btn-square btn-white si-cross-r" type="button"
                 onclick="toggleClass(this, '.board-list.toggle', 'active');$('form input[name=s]').focus()">
         </button>
     </form>

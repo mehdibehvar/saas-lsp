@@ -26,7 +26,7 @@ class ChangeStateTaskValidation extends AbstractValidation
         $workflowStateTable = (new WorkflowState())->getTable();
 
         $rules = [
-            'new_state_id' => ['required', "exists:{$workflowStateTable},id"],
+            'new_state_id' => ['required', 'numeric', "exists:{$workflowStateTable},id"],
         ];
 
         if($this->isStore) {

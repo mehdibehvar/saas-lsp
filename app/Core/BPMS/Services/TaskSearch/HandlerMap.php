@@ -23,7 +23,7 @@ use App\Core\BPMS\Services\TaskSearch\Handlers\OnlyFailureReasonTasks;
 use App\Core\BPMS\Services\TaskSearch\Handlers\OnlyRelatedEntityTasks;
 use App\Core\BPMS\Services\TaskSearch\Handlers\OnlyWorkflowTypeTasks;
 use App\Core\BPMS\Services\TaskSearch\Handlers\OwnerTasks;
-use App\Core\BPMS\Services\TaskSearch\Handlers\ScopeFilter;
+use App\Core\BPMS\Services\TaskSearch\Handlers\DateRangeFilter;
 use App\Core\BPMS\Services\TaskSearch\Handlers\SearchText;
 
 enum HandlerMap: string
@@ -48,7 +48,7 @@ enum HandlerMap: string
             self::OnlyWorkflowTypeTasks  => OnlyWorkflowTypeTasks::class,
             self::OnlyFailureReasonTasks => OnlyFailureReasonTasks::class,
             self::Owner                  => OwnerTasks::class,
-            self::ScopeFilter            => ScopeFilter::class,
+            self::ScopeFilter            => DateRangeFilter::class,
         };
     }
 }

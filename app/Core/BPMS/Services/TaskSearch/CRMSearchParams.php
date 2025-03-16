@@ -18,7 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\Services\TaskSearch;
 
 use App\Core\BPMS\DTOs\DateRange;
-use App\Core\BPMS\Enums\TaskScopeFilter;
+use App\Core\BPMS\Enums\TaskDateRange;
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\User\Entities\User;
 use App\Exceptions\LSPInvalidData;
@@ -46,7 +46,7 @@ class CRMSearchParams
 
     public ?int $owner = null;
 
-    public ?TaskScopeFilter $scope = null;
+    public ?TaskDateRange $scope = null;
 
     public SearchType $searchType = SearchType::LOCALLY;
 

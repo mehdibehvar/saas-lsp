@@ -22,6 +22,8 @@ class MediaCustomRule
     public function __construct(
         public int $size,
         public array $mimeTypes,
+        public ?int $width = null,
+        public ?int $height = null,
         public bool $requiredAuth = true,
     ) {
     }

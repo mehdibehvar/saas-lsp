@@ -126,7 +126,6 @@ class CoreServiceProvider extends ServiceProvider
     private function registerConfigs(): void
     {
         $configs = [
-            'attachment' => 'Attachment/Config/attachment.php',
             'superType'  => 'SuperType/Config/super_type.php',
             'platform'   => 'Platform/Config/config.php',
             'autoAction' => 'AutoAction/Config/autoAction.php',

@@ -58,8 +58,12 @@ class TaskGloballySearchController
             ->orderBy('state_id')
             ->orderByDesc('priority')
             ->orderBy('next_followup_date')
-            ->get()
+            ->paginate(config('workflow.screen.pagination.per_page'))
         ;
+
+        if ($tasksSearchResult->isEmpty() && $request->has('page')) {
+            return JsonResponse::success('', ['html' => '']);
+        }
 
         $html = WebResponse::viewRender(
             'modules.bpms.components._globally-search-result',

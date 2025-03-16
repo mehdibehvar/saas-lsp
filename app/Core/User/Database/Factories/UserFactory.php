@@ -36,11 +36,11 @@ class UserFactory extends Factory
             'real_name'    => $fakerFa->name,
             'display_name' => $fakerFa->name,
             'code'         => random_int(111111, 999999),
-            'email'        => $this->faker->email,
+            'email'        => $this->faker->unique()->email,
             'mobile'       => $fakerFa->mobileNumber(),
-            'username'     => $this->faker->userName,
+            'username'     => $this->faker->unique()->userName,
             'password'     => $this->faker->password,
-            'slug'         => $this->faker->word.random_int(111111, 999999),
+            'slug'         => $this->faker->unique()->word(),
         ];
     }
 

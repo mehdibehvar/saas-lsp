@@ -2,7 +2,7 @@
     <div class="card h-100 gap-0">
         <div class="header d-block py-3">
             <div class="row">
-                <div class="col-xxl-9 col-xl-8 col-lg-7 col-md-8 d-flex align-items-center gap-2">
+                <div class="col-xxl-9 col-xl-8 col-lg-7 col-sm-8 d-flex align-items-center gap-2">
                     <img class="avatar lg ms-2" data-tooltip="{{ $task->owner->display_name ?? 'سیستم' }}"
                          src="{{ $task->owner?->avatar_image['url'] ?? \App\Core\Media\Enums\MediaDefaultsEnum::USER->getViteUrl() }}">
                     <span>{{ $task->entity_title }}</span>
@@ -10,7 +10,7 @@
                         {{ $task->created_by ? 'ثبت دستی' : 'ثبت سیستمی' }}
                     </span>
                 </div>
-                <div class="col-xxl-3 col-xl-4 col-lg-5 col-md-4 d-flex justify-content-end">
+                <div class="col-xxl-3 col-xl-4 col-lg-5 col-sm-4 d-flex justify-content-end">
                     <label class="btn sm me-auto ms-2 btn-light-secondary">
                         <input type="checkbox" class="switch show-all-task">
                         نمایش همه

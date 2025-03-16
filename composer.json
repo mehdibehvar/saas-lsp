@@ -71,6 +71,7 @@
     "require-dev": {
         "barryvdh/laravel-debugbar": "^3.6",
         "barryvdh/laravel-ide-helper": "^2.13",
+        "brianium/paratest": "^6.11",
         "fakerphp/faker": "^1.9.1",
         "imanghafoori/eloquent-mockery": "dev-main",
         "imanghafoori/laravel-microscope": "^1.0",
