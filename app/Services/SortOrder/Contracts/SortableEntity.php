@@ -10,6 +10,6 @@ interface SortableEntity
 
     public function shiftOrdersUp(int $newOrder): bool ;
 
-    public function getNextSortOrder(): int;
+    public static function findNextSortPositionFor(array $conditions = []): int;
 }
 

@@ -102,7 +102,9 @@ class BannerPositionSlidesService
      */
     protected function createBannerPositionSlid(array $data, ?string $uniqueId): BannerPositionSlides
     {
-        $data['sort_order'] = $this->repository->getNextSortOrder((int) $data['banner_position_id']);
+        $data['sort_order'] = BannerPositionSlides::findNextSortPositionFor([
+            "banner_position_id" => (int) $data['banner_position_id']
+        ]);
 
         $bannerPositionSlid = $this->repository->create($data);
 
@@ -114,7 +116,7 @@ class BannerPositionSlidesService
     }
 
     /**
-     * @throws \Exception
+     * @throws BannerSlidesException
      */
     protected function updateBannerPositionSlide(int $bannerPositionSlidId, array $data): BannerPositionSlides
     {
