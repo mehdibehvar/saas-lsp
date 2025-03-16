@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, ref } from 'vue';
+import { onMounted, ref, computed } from 'vue';
 import { salesflowApi } from '../../../../assets/js/app/utilities/apiPath';
 import {
   get,
@@ -7,7 +7,6 @@ import {
 } from '../../../../assets/js/app/utilities/httpClient/httpClient';
 import {
   formatNumberWithCommas,
-  incrementDate,
   useInvoice,
 } from './useInvoice';
 import Installment from './Installment.vue';
@@ -33,13 +32,14 @@ const props = defineProps({
 });
 const invoicesData = ref(INITIAL_STATES.INVOICE_DATA);
 const rows = ref([]);
-const discountPercent = ref('');
+const discountAmount = ref('');
 const proformaIndex = ref([]);
 const loading = ref(false);
 const proformaLoading = ref(false);
 const isSure = ref(FORM_DEFAULTS.IS_SURE_FALSE);
 const installmentData = ref([]);
-const expiresAt = ref('');
+const expiresAt = ref(null);
+const dueDate = ref(null);
 const { totalSum, totalQuantities, products, loadProducts, error } =
   useInvoice(rows);
 const isInstallment = ref(FORM_DEFAULTS.IS_INSTALLMENT_FALSE);
@@ -106,16 +106,23 @@ const loadProforma = async () => {
 };
 
 const validateDiscount = () => {
-  if (discountPercent.value < 0) {
+  if (discountAmount.value < 0) {
     toast(invoiceMessages.DISCOUNT_MIN, 'warning');
-    discountPercent.value = 0;
-  } else if (discountPercent.value > 100) {
-    toast(invoiceMessages.DISCOUNT_MAX, 'warning');
-    discountPercent.value = 100;
+    discountAmount.value = 0;
+  } else if (discountAmount.value > totalSum.value) {
+    toast(
+      invoiceMessages.DISCOUNT_MAX(formatNumberWithCommas(totalSum.value)),
+      'warning',
+    );
+    discountAmount.value = totalSum.value;
   }
 };
+
+const finalPrice = computed(() => {
+  return totalSum.value - discountAmount.value;
+});
+
 onMounted(async () => {
-  expiresAt.value = incrementDate(new Date(), 0, 2);
   loading.value = true;
 
   loadProducts();
@@ -144,6 +151,9 @@ const handleUpdateIsSure = (checked) => {
 };
 const handleUpdateExpiresAt = (date) => {
   expiresAt.value = date;
+};
+const handleUpdateDueDate = (date) => {
+  dueDate.value = date;
 };
 const validateEntities = (rows) => {
   for (const row of rows) {
@@ -178,13 +188,11 @@ async function handleSubmit() {
       isInstallment.value === FORM_DEFAULTS.IS_INSTALLMENT_TRUE
         ? installmentData.value
         : null,
-    discount_percentage: discountPercent.value
-      ? discountPercent.value
-      : FORM_DEFAULTS.DEFAULT_DISCOUNT,
+    discount_amount: discountAmount.value,
     total_price: totalSum.value,
-    final_price:
-      totalSum.value - (discountPercent.value / 100) * totalSum.value,
-    expires_at: expiresAt.value,
+    final_price: finalPrice.value,
+    expires_at: expiresAt?.value,
+    due_date: dueDate.value,
     is_installment: isInstallment.value,
     is_sure: isSure.value,
   });
@@ -346,27 +354,23 @@ async function handleSubmit() {
               <td class="px-1" style="min-width: 170px">
                 <input
                   type="number"
-                  v-model.number="discountPercent"
+                  v-model.number="discountAmount"
                   :min="FORM_DEFAULTS.MIN_DISCOUNT"
-                  :max="FORM_DEFAULTS.MAX_DISCOUNT"
+                  :max="totalSum"
                   @input="validateDiscount"
                   class="input sm"
-                  placeholder="درصد تخفیف"
+                  placeholder="مبلغ تخفیف"
                 />
               </td>
               <td class="fw-700">
-                {{ formatNumberWithCommas((discountPercent / 100) * totalSum) }}
+                {{ formatNumberWithCommas(discountAmount) }}
               </td>
             </tr>
             <tr class="bg-secondary-3">
               <td colspan="4"></td>
               <td class="fw-700">مبلغ نهایی</td>
               <td class="fw-700">
-                {{
-                  formatNumberWithCommas(
-                    totalSum - (discountPercent / 100) * totalSum,
-                  )
-                }}
+                {{ formatNumberWithCommas(finalPrice) }}
               </td>
             </tr>
           </tbody>
@@ -374,12 +378,14 @@ async function handleSubmit() {
       </div>
       <div class="table-responsive pb-3">
         <Installment
-          :finalPrice="totalSum - (discountPercent / 100) * totalSum"
+          :finalPrice="finalPrice"
           :expiresAt="expiresAt"
+          :dueDate="dueDate"
           @updateInstallment="handleUpdateInstallment"
           @updateInstallmentMode="handleUpdateInstallmentMode"
           @updateIsSure="handleUpdateIsSure"
           @updateExpiresAt="handleUpdateExpiresAt"
+          @updateDueDate="handleUpdateDueDate"
           :proformaLoading="proformaLoading"
         />
       </div>

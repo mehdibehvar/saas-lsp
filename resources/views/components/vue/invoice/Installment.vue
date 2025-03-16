@@ -1,12 +1,14 @@
 <script setup>
-import { ref, computed, watch, onMounted } from 'vue';
+import { ref, watch, onMounted } from 'vue';
+import { formatNumberWithCommas } from './useInvoice';
 import { incrementMonths, convertPersianToEnglishNumbers } from './useInvoice';
 import { toast } from '../../../../assets/js/app/toast';
 import DatePicker from 'vue3-persian-datetime-picker';
 import { DATE_FORMAT } from './constants';
 const props = defineProps({
   finalPrice: { type: Number, required: true },
-  expiresAt: { type: String, required: true },
+  expiresAt: { type: String, required: false },
+  dueDate: { type: String, required: true },
   proformaLoading: { type: Boolean, required: true },
 });
 
@@ -15,6 +17,7 @@ const emit = defineEmits([
   'updateInstallmentMode',
   'updateIsSure',
   'updateExpiresAt',
+  'updateDueDate',
 ]);
 
 const paymentMode = ref('0');
@@ -25,8 +28,12 @@ const reservedInstallment = ref([]);
 const totalAmount = ref(props.finalPrice);
 const isSure = ref(false);
 const expiresAt = ref(null);
+const dueDate = ref(null);
 const handleDateChange = () => {
-  emit('updateExpiresAt', expiresAt.value);
+  emit('updateExpiresAt', expiresAt?.value);
+};
+const handleDueDateChange = () => {
+  emit('updateDueDate', dueDate.value);
 };
 
 const calculateInstallments = () => {
@@ -63,6 +70,13 @@ const calculateInstallments = () => {
 
 onMounted(async () => {
   startDate.value = props.expiresAt;
+});
+
+onMounted(() => {
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+
+  dueDate.value = tomorrow.toISOString().split('T')[0];
 });
 
 const handleChangeMode = () => {
@@ -155,10 +169,13 @@ watch(
     calculateInstallments();
   },
 );
+watch(dueDate, (newValue) => {
+  emit('updateDueDate', newValue);
+});
 </script>
 <style>
 .performa-date-picker-absolute {
-  max-width: 200px;
+  max-width: 220px;
 }
 @media (max-width: 575.98px) {
   .performa-date-picker-absolute {
@@ -231,14 +248,18 @@ watch(
                 <td>پرداخت نقدی</td>
                 <td class="px-1">
                   <date-picker
+                    placeholder="تاریخ سررسید"
+                    name="due_date"
                     :format="DATE_FORMAT.VALUE_FORMAT"
                     :display-format="DATE_FORMAT.DISPLAY_FORMAT"
-                    v-model="startDate"
-                    disabled
+                    v-model="dueDate"
+                    @change="handleDueDateChange"
                     class="sm"
                   ></date-picker>
                 </td>
-                <td class="px-1">{{ totalAmount }} تومان</td>
+                <td class="px-1">
+                  {{ formatNumberWithCommas(totalAmount) }} تومان
+                </td>
               </tr>
             </tbody>
           </table>
