@@ -2,16 +2,17 @@
 
 namespace App\Traits;
 
-use Cassandra\Cluster\Builder;
+
+use Illuminate\Database\Eloquent\Builder;
 
 trait SortableModel
 {
-    protected function sortingColumnName(): string
+    public function sortingColumnName(): string
     {
         return 'sort';
     }
 
-    protected function baseSortQuery(): Builder
+    public function baseSortQuery(): Builder
     {
         return $this->newQuery();
     }

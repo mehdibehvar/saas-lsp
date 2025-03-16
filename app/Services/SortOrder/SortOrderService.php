@@ -48,6 +48,7 @@ class SortOrderService
      * Execute the order adjustment within a database transaction.
      *
      * @throws Throwable
+     * @throws SortOrderException
      */
     private function executeOrderAdjustmentWithTransaction(): bool
     {
@@ -57,6 +58,9 @@ class SortOrderService
 
         try {
             DB::beginTransaction();
+
+            resolve(DuplicateSortOrderFixer::class)
+                ->fix($this->sortAdjustment->item);
 
             $result = $this->processOrderAdjustment();
 

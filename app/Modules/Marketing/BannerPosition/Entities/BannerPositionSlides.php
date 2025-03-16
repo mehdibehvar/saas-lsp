@@ -77,14 +77,14 @@ class BannerPositionSlides extends BaseModel implements SortableEntity,HasCoreMe
         return 'marketing';
     }
 
-    protected function baseSortQuery(): Builder
+    public function baseSortQuery(): Builder
     {
         return $this->newQuery()
             ->where('banner_position_id', $this->banner_position_id)
             ->where('is_active', true);
     }
 
-   protected function sortingColumnName(): string
+   public function sortingColumnName(): string
    {
        return 'sort_order';
    }
