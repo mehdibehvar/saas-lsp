@@ -35,7 +35,7 @@ class TaskTimelineGenerator
 
     public static function create(Timeline $timeline, $task): Timeline
     {
-        if ($task->workflow->type !== WorkflowType::Sale) {
+        if ($task->workflow->type !== WorkflowType::SALES) {
             return $timeline;
         }
         $timeline->setChannelName(CrmTimelineWidget::ChannelName);
@@ -69,7 +69,7 @@ class TaskTimelineGenerator
 
     public static function retry(Timeline $timeline, $task, $taskData): Timeline
     {
-        if ($task->workflow->type !== WorkflowType::Sale) {
+        if ($task->workflow->type !== WorkflowType::SALES) {
             return $timeline;
         }
         $timeline->setChannelName(CrmTimelineWidget::ChannelName);

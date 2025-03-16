@@ -103,7 +103,7 @@ class LmsSaleLeadCoursesWidget extends BaseWidget implements WidgetTabable
             ->whereHas(
                 'workflow',
                 static fn ($query) => $query
-                    ->where('type', WorkflowType::Sale)
+                    ->where('type', WorkflowType::SALES)
             )
             ->where('entity_type', 'lms_products')
             ->where('created_at', '>=', now()->subMonths(3))
@@ -130,7 +130,7 @@ class LmsSaleLeadCoursesWidget extends BaseWidget implements WidgetTabable
     {
         return Workflow::query()
             ->select('id')
-            ->where('type', WorkflowType::Sale)
+            ->where('type', WorkflowType::SALES)
             ->get();
     }
 

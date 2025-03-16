@@ -106,7 +106,7 @@ class LmsSaleLeadBoxesWidget extends BaseWidget
     {
         return Task::query()
             ->whereHas('workflow', fn ($query) => $query
-                ->where('type', WorkflowType::Sale)
+                ->where('type', WorkflowType::SALES)
             )
             ->whereBetween('finalized_at', [$startDate, $endDate])
             ->count();
@@ -117,7 +117,7 @@ class LmsSaleLeadBoxesWidget extends BaseWidget
         return Followup::query()
             ->whereHas('task', fn ($query) => $query
                 ->whereHas('workflow', fn ($query) => $query
-                    ->where('type', WorkflowType::Sale)
+                    ->where('type', WorkflowType::SALES)
                 )
             )
             ->where('type', FollowupType::Followup)
@@ -129,7 +129,7 @@ class LmsSaleLeadBoxesWidget extends BaseWidget
     {
         return Task::query()
             ->whereHas('workflow', fn ($query) => $query
-                ->where('type', WorkflowType::Sale)
+                ->where('type', WorkflowType::SALES)
             )
             ->whereHas('state', function (Builder $query) {
                 $query->where('position', '=', StatePosition::FinalSuccess);

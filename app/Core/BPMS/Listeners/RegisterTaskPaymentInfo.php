@@ -100,7 +100,7 @@ class RegisterTaskPaymentInfo implements ShouldQueue
             ->where('entity_id', $item->entity_id)
             ->where('payment_id', '=', null)
             ->whereHas('workflow', static function (Builder $query): void {
-                $query->where('type', '=', WorkflowType::Sale);
+                $query->where('type', '=', WorkflowType::SALES);
             })
             ->get();
     }

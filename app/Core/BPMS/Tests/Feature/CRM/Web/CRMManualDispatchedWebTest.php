@@ -113,7 +113,7 @@ final class CRMManualDispatchedWebTest extends WebTestBase
         $workflow = $this->provideWorkflow(
             stateCount  : 1,
             taskCount   : 1,
-            workflowData: ['type' => WorkflowType::Crm],
+            workflowData: ['type' => WorkflowType::CARE],
             taskData    : [
                               'next_followup_date' => null,
                               'owner_id' => null,

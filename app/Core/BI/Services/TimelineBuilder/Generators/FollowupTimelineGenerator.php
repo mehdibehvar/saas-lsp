@@ -11,7 +11,7 @@ class FollowupTimelineGenerator
 {
     public static function create(Timeline $timeline, $followup): Timeline
     {
-        if ($followup->task->workflow->type !== WorkflowType::Sale) {
+        if ($followup->task->workflow->type !== WorkflowType::SALES) {
             return $timeline;
         }
         $timeline->setChannelName(CrmTimelineWidget::ChannelName);

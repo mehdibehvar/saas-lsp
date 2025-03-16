@@ -37,7 +37,7 @@ class OwnerTasksOnDateRange implements CriteriaInterface
         return $model
             ->where('owner_id', '=', $this->owner->id)
             ->whereHas('workflow', static function (Builder $query): void {
-                $query->whereIn('type', [WorkflowType::Sale]);
+                $query->whereIn('type', [WorkflowType::SALES]);
             })
             ->onDateRange($this->dateRange)
         ;

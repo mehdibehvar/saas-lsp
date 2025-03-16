@@ -26,7 +26,7 @@ class CRMUpdateTaskFormWebTest extends WebTestBase
         $selectedUser = User::factory()->create();
         $workflow = $this->provideWorkflow(
             stateCount  : 2,
-            workflowData: ['type' => WorkflowType::Crm],
+            workflowData: ['type' => WorkflowType::CARE],
         );
 
         // Act
