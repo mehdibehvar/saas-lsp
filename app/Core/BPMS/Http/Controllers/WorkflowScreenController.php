@@ -22,6 +22,7 @@ use App\Core\BPMS\Entities\Source;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\StatePosition;
+use App\Core\BPMS\Enums\SuccessProbability;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Enums\TaskDateRange;
 use App\Core\BPMS\Enums\WorkflowType;
@@ -131,6 +132,7 @@ class WorkflowScreenController
             relatedWorkflows:     $relatedWorkflows,
             separatedTasks:       $separatedTasks,
             taskPriority:         TaskPriority::cases(),
+            successProbabilities: SuccessProbability::cases(),
             owner:                $owner,
             tCWaitingForDispatch: $tCWaitingForDispatch,
             delayedTasksCount:    $delayedTasksCount,
