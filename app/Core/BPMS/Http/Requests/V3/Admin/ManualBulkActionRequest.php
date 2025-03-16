@@ -35,7 +35,7 @@ class ManualBulkActionRequest extends BaseRequest
         $userTable = (new User())->getTable();
 
         return [
-            'action' => ['required', 'in:'.ManualBulkAction::toString()],
+            'action' => ['required', 'string', 'in:'.ManualBulkAction::toString()],
             'workflow_id' => ['required', "exists:{$workflowTable},id"],
             'states_id' => ['required', 'array'],
             'states_id.*' => ['required', "exists:{$workflowStateTable},id"],
@@ -44,7 +44,7 @@ class ManualBulkActionRequest extends BaseRequest
             'entities_id' => ['nullable', 'array'],
             'entities_id.*' => ['required', 'string', "exists:{$lmsProductTable},id"],
             'owners_id' => ['nullable', 'array'],
-            'owners_id.*' => ['required', 'string', "exists:{$userTable},id"],
+            'owners_id.*' => ['required', "exists:{$userTable},id"],
             'followup_start_date' => ['nullable', 'date_format:Y-m-d'],
             'followup_end_date'   => ['nullable', 'date_format:Y-m-d'],
         ];
@@ -52,7 +52,11 @@ class ManualBulkActionRequest extends BaseRequest
 
     public function withValidator($validator)
     {
-        if (!$this->action || ! ManualBulkAction::fromName($this->action)) {
+        try {
+            if (!$this->action || ! ManualBulkAction::fromName($this->action)) {
+                return;
+            }
+        } catch (\Throwable $e) {
             return;
         }
 

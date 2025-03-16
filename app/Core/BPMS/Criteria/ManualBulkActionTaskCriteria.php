@@ -18,6 +18,7 @@ declare(strict_types=1);
 namespace App\Core\BPMS\Criteria;
 
 use App\Core\BPMS\DTOs\ManualBulkActionDTO;
+use Illuminate\Support\Carbon;
 use Prettus\Repository\Contracts\CriteriaInterface;
 use Prettus\Repository\Contracts\RepositoryInterface;
 
@@ -52,16 +53,18 @@ class ManualBulkActionTaskCriteria implements CriteriaInterface
 
     private function applyEntityFilters($query): void
     {
-        if (! empty($this->dto->entitiesType)) {
-            $query->where(function ($query) {
-                foreach ($this->dto->entitiesType as $index => $entityType) {
-                    $query->orWhere(fn ($query) => $query
-                        ->where('entity_type', $entityType)
-                        ->where('entity_id', $this->dto->entitiesId[$index])
-                    );
-                }
-            });
+        if (empty($this->dto->entitiesType)) {
+            return;
         }
+
+        $query->where(function ($query) {
+            foreach ($this->dto->entitiesType as $index => $entityType) {
+                $query->orWhere(fn($query) => $query
+                    ->where('entity_type', $entityType)
+                    ->where('entity_id', $this->dto->entitiesId[$index])
+                );
+            }
+        });
     }
 
     private function applyOwnerFilters($query): void
@@ -74,10 +77,18 @@ class ManualBulkActionTaskCriteria implements CriteriaInterface
     private function applyFollowupDateFilters($query): void
     {
         if (! empty($this->dto->followupStartDate)) {
-            $query->where('last_followup_date', '>=', $this->dto->followupStartDate);
+            $query->where(
+                'next_followup_date',
+                '>=',
+                Carbon::parse($this->dto->followupStartDate)->endOfDay()
+            );
         }
         if (! empty($this->dto->followupEndDate)) {
-            $query->where('last_followup_date', '<', $this->dto->followupEndDate);
+            $query->where(
+                'next_followup_date',
+                '<',
+                Carbon::parse($this->dto->followupEndDate)->endOfDay()
+            );
         }
     }
 
