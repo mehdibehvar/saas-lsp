@@ -42,9 +42,9 @@ export function initDatepicker() {
         cellWidth: 40,
         cellHeight: 40,
         fontSize: 16,
-        showGregorianDate: 1
+        showGregorianDate: 0
     });
-    jQuery('.datepicker, .datepicker-start, .datepicker-end, .datepicker-middle, .datepicker-fa')
+    jQuery('.datepicker, .datepicker-start, .datepicker-end, .datepicker-middle, .datepicker-fa, .datepicker-vue')
         .each(function () {
             jQuery(this).attr('autocomplete', 'off')
         });

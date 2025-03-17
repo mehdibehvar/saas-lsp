@@ -3,6 +3,7 @@
 namespace App\Core\BI\Services\Types;
 
 use App\Core\BI\Services\Contracts\WidgetFilterable;
+use App\Core\BI\Services\Contracts\WidgetSelectable;
 use App\Core\BI\Services\Contracts\WidgetTabable;
 use App\Core\BI\Services\Enums\ColorEnum;
 use App\Core\BI\Services\Widgets\BaseWidget;
@@ -45,7 +46,7 @@ class Structure extends BaseType
         return $this;
     }
 
-    public function getStructureByMethod(string $method = null)
+    public function getStructureByMethod(string $method = null): void
     {
         $structure = $this->options;
 
@@ -74,6 +75,20 @@ class Structure extends BaseType
     public function hasFilter(): bool
     {
         return $this->widget instanceof WidgetFilterable;
+    }
+
+    public function hasSelect(): bool
+    {
+        return $this->widget instanceof WidgetSelectable;
+    }
+
+    public function getSelectOption(): array
+    {
+        if ($this->hasSelect()) {
+            return $this->widget->selectOption()->toArray();
+        }
+
+        return [];
     }
 
     public function methodExistInStructure(string $method): mixed
