@@ -35,7 +35,7 @@ class CartStoreRequest extends BaseRequest
             'final_price'             => 'required|numeric|min:0',
             'is_installment'          => 'required|in:0,1',
             'expires_at'              => 'nullable|date|after_or_equal:today',
-            'due_date'                => 'required|date|after_or_equal:today',
+            'due_date'                => 'required_if:is_installment,0|date|after_or_equal:today',
             'discount_amount'         => 'nullable|numeric|min:0|max:' . $this->get('total_price'),
             'entities'                => 'required|array',
             'entities.*.entity_type'  => "required|string|in:{$productTable}",
@@ -51,6 +51,7 @@ class CartStoreRequest extends BaseRequest
             'expires_at.after_or_equal' => 'مهلت پرداخت باید تاریخی بعد از امروز باشد.',
             'installments.*.date.after_or_equal' => 'تاریخ سررسید باید تاریخی بعد از امروز باشد.',
             'discount_amount.max' => 'میزان تخفیف نمی تواند بیشتر از مبلغ کل باشد.',
+            'installments.*.amount' => 'مبلغ اقساط وارد شده نامعتبر می باشد.',
         ];
     }
 
