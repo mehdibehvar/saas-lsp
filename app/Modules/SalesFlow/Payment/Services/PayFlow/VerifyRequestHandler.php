@@ -142,7 +142,7 @@ class VerifyRequestHandler
         string $redirectUrl
     ): PaymentTransferObject {
         if (!$exception instanceof InvalidPaymentException) {
-            Log::error($exception->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
+            Log::error($exception->getMessage(), compact('exception'));
         }
 
         $this->payFlowUtils->storeError(
