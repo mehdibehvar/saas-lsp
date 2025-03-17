@@ -22,8 +22,10 @@ use App\Core\BPMS\Entities\Source;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\StatePosition;
+use App\Core\BPMS\Enums\SuccessProbability;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Enums\TaskDateRange;
+use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\BPMS\Http\Requests\WorkflowScreenRequest;
 use App\Core\BPMS\Http\Responses\WorkflowScreenResponse;
 use App\Core\BPMS\Mappers\SearchParamMapper;
@@ -43,6 +45,14 @@ class WorkflowScreenController
     public function toScreen(Request $request)
     {
         $type       = $request->get('type');
+        try {
+            $type = WorkflowType::from($type);
+        } catch (\Throwable $exception){
+            return WebResponse::redirectFailed(
+                'bpms.workflow.list',
+                \sprintf('فرایندی از نوع %s یافت نشد!', $type)
+            );
+        }
         $workflowId = $request->get('workflow_id');
         $menu       = $request->get('menu');
 
@@ -65,7 +75,7 @@ class WorkflowScreenController
         if (!$workflow) {
             return WebResponse::redirectFailed(
                 'bpms.workflow.list',
-                \sprintf('فرایندی از نوع %s یافت نشد!', $type)
+                \sprintf('فرایندی از نوع %s یافت نشد!', $type->toPersian())
             );
         }
 
@@ -122,6 +132,7 @@ class WorkflowScreenController
             relatedWorkflows:     $relatedWorkflows,
             separatedTasks:       $separatedTasks,
             taskPriority:         TaskPriority::cases(),
+            successProbabilities: SuccessProbability::cases(),
             owner:                $owner,
             tCWaitingForDispatch: $tCWaitingForDispatch,
             delayedTasksCount:    $delayedTasksCount,

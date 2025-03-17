@@ -83,6 +83,30 @@
                                         <input type="hidden" name="entity_type" value="{{ $relatedEntity->id ?? '' }}">
                                         <input type="hidden" name="entity_id"
                                             value="{{ $relatedEntity->tableName ?? '' }}">
+                                        <select name="successProbability" class="select2-sm"
+                                                data-placeholder="احتمال موفقیت">
+                                            <option value=""></option>
+                                            @foreach ($successProbabilities as $successProbability)
+                                                <option {{ request('successProbability') == $successProbability->value ? 'selected' : '' }}
+                                                        value="{{ $successProbability->value }}">{{ $successProbability->toPersian() }}</option>
+                                            @endforeach
+                                        </select>
+                                        <select name="priority" class="select2-sm"
+                                                data-placeholder="انتخاب اولویت">
+                                            <option value=""></option>
+                                            @foreach ($taskPriority as $priority)
+                                                <option {{ request('priority') == $priority->value ? 'selected' : '' }}
+                                                        value="{{ $priority->value }}">{{ $priority->toPersian() }}</option>
+                                            @endforeach
+                                        </select>
+                                        <select name="userRequestCount" class="select2-sm"
+                                                data-placeholder="تعداد درخواست کاربر">
+                                            <option value=""></option>
+                                            <option {{ request('userRequestCount') == 1 ? 'selected' : '' }} value="1">یک بار</option>
+                                            <option {{ request('userRequestCount') == 2 ? 'selected' : '' }} value="2">دو بار</option>
+                                            <option {{ request('userRequestCount') == 3 ? 'selected' : '' }} value="3">سه بار</option>
+                                            <option {{ request('userRequestCount') == -1 ? 'selected' : '' }} value="-1">بیش از سه بار</option>
+                                        </select>
                                         <div class="d-flex gap-1 flex-column flex-sm-row">
                                             <input type="text" name="from_date" value="{{ request('from_date') }}"
                                                 class="datepicker w-100 w-md-50 sm ltr text-center"

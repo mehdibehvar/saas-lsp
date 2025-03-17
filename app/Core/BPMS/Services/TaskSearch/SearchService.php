@@ -40,6 +40,9 @@ class SearchService
         $query = $this->handleWorkflowType($params, $query);
         $query = $this->handleFailureReason($params, $query);
         $query = $this->handleTaskScope($params, $query);
+        $query = $this->handleSuccessProbability($params, $query);
+        $query = $this->handlePriority($params, $query);
+        $query = $this->handleUserRequestCount($params, $query);
 
         return $this->handleOwner($params, $query);
     }
@@ -134,5 +137,35 @@ class SearchService
 
         return $this->factory->createHandler(HandlerMap::ScopeFilter)
             ->query($query, $params->scope);
+    }
+
+    private function handleSuccessProbability(CRMSearchParams $params, Builder $query): Builder
+    {
+        if (null === $params->successProbability) {
+            return $query;
+        }
+
+        return $this->factory->createHandler(HandlerMap::SuccessProbabilityFilter)
+            ->query($query, $params->successProbability);
+    }
+
+    private function handlePriority(CRMSearchParams $params, Builder $query): Builder
+    {
+        if (null === $params->priority) {
+            return $query;
+        }
+
+        return $this->factory->createHandler(HandlerMap::PriorityFilter)
+            ->query($query, $params->priority);
+    }
+
+    private function handleUserRequestCount(CRMSearchParams $params, Builder $query): Builder
+    {
+        if (null === $params->userRequestCount) {
+            return $query;
+        }
+
+        return $this->factory->createHandler(HandlerMap::UserRequestCountFilter)
+            ->query($query, $params->userRequestCount);
     }
 }

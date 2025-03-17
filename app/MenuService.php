@@ -18,6 +18,7 @@ declare(strict_types=1);
 namespace App;
 
 use App\Core\Access\Enums\RoleLevel;
+use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\Quiz\Enums\QuestionType;
 use App\Core\SuperType\Repositories\SuperTypeRepository;
 use App\Modules\LMS\Faculty\Enums\FacultyType;
@@ -725,17 +726,7 @@ class MenuService
                         'title' => 'فروش',
                         'icon' => 'si-phone-r',
                         'url' => safe_route('bpms.workflow.toScreen', [
-                            'type' => 'sale',
-                            'menu' => 'bpms',
-                        ]),
-                        'module' => 'bpms',
-                        'min_access' => RoleLevel::Reader,
-                    ],
-                    [
-                        'title' => 'پیگیری مشتری',
-                        'icon' => 'si-heart-r',
-                        'url' => safe_route('bpms.workflow.toScreen', [
-                            'type' => 'bpms',
+                            'type' => WorkflowType::SALES->value,
                             'menu' => 'bpms',
                         ]),
                         'module' => 'bpms',
@@ -745,7 +736,27 @@ class MenuService
                         'title' => 'درخواست‌ها',
                         'icon' => 'si-receipt-r',
                         'url' => safe_route('bpms.workflow.toScreen', [
-                            'type' => 'request',
+                            'type' => WorkflowType::REQUEST->value,
+                            'menu' => 'bpms',
+                        ]),
+                        'module' => 'bpms',
+                        'min_access' => RoleLevel::Reader,
+                    ],
+                    [
+                        'title' => 'مراقبت از مشتری',
+                        'icon' => 'si-heart-r',
+                        'url' => safe_route('bpms.workflow.toScreen', [
+                            'type' => WorkflowType::CARE->value,
+                            'menu' => 'bpms',
+                        ]),
+                        'module' => 'bpms',
+                        'min_access' => RoleLevel::Reader,
+                    ],
+                    [
+                        'title' => 'فرایندهای عمومی',
+                        'icon' => 'si-folder-compressed-r',
+                        'url' => safe_route('bpms.workflow.toScreen', [
+                            'type' => WorkflowType::GENERAL->value,
                             'menu' => 'bpms',
                         ]),
                         'module' => 'bpms',

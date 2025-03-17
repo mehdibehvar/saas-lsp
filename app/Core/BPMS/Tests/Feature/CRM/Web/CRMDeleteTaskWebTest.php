@@ -35,7 +35,7 @@ class CRMDeleteTaskWebTest extends WebTestBase
         $workflow = $this->provideWorkflow(
             stateCount  : 1,
             taskCount   : 1,
-            workflowData: ['type' => WorkflowType::Crm],
+            workflowData: ['type' => WorkflowType::CARE],
             taskData    : ['owner_id' => $owner->id],
             stateData   : fn() => [
                 'position' => Arr::random([StatePosition::Start, StatePosition::Middle]),
@@ -61,7 +61,7 @@ class CRMDeleteTaskWebTest extends WebTestBase
         $workflow = $this->provideWorkflow(
             stateCount  : 1,
             taskCount   : 1,
-            workflowData: ['type' => WorkflowType::Crm],
+            workflowData: ['type' => WorkflowType::CARE],
             taskData    : ['owner_id' => $owner->id],
             stateData   : fn() => [
                 'position' => Arr::random([StatePosition::Start, StatePosition::Middle]),

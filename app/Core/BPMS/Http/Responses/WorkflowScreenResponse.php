@@ -34,6 +34,7 @@ class WorkflowScreenResponse
         Collection      $relatedWorkflows,
         Collection      $separatedTasks,
         array           $taskPriority,
+        array           $successProbabilities,
         ?User           $owner,
         int             $tCWaitingForDispatch,
         int             $delayedTasksCount,
@@ -57,6 +58,7 @@ class WorkflowScreenResponse
                     'taskScopes',
                     'taskScopeValue',
                     'sources',
+                    'successProbabilities',
                 ),
                 [
                     'currentUser'                 => $params->currentUser,

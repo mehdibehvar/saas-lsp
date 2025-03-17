@@ -17,6 +17,8 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Mappers;
 
+use App\Core\BPMS\Enums\SuccessProbability;
+use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\BPMS\Services\TaskSearch\CRMSearchParams;
 use App\Core\BPMS\Utilities\TaskScopeFilterUtility;
@@ -40,6 +42,15 @@ class SearchParamMapper
         $type                  = $request->get('type');
         $params->type          = null !== $type ? WorkflowType::from($type) : null;
         $params->scope         = TaskScopeFilterUtility::getValue($request);
+        $successProbability    = $request->get('successProbability');
+        $params->successProbability = null !== $successProbability
+            ? SuccessProbability::from((int) $successProbability)
+            : null;
+        $priority               = $request->get('priority');
+        $params->priority = null !== $priority
+            ? TaskPriority::from($priority)
+            : null;
+        $params->userRequestCount = OrNull::intOrNull($request->get('userRequestCount'));
 
         return $params;
     }

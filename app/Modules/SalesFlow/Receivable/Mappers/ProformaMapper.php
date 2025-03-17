@@ -35,15 +35,18 @@ class ProformaMapper
         User $creator,
     ): ProformaDTO {
         return new ProformaDTO(
-            creator: $creator,
-            mobile: $request->get('mobile'),
-            items: $request->get('entities'),
-            isInstallment: (bool) $request->get('is_installment'),
-            expiresAt: Carbon::parse($request->get('expires_at')),
-            totalPrice: (int) $request->get('total_price'),
-            finalPrice: (int) $request->get('final_price'),
-            installments: $request->get('installments') ?? [],
-            discountPercentage: (int) $request->get('discount_percentage'),
+            creator       : $creator,
+            mobile        : $request->get('mobile'),
+            items         : $request->get('entities'),
+            isInstallment : (bool) $request->get('is_installment'),
+            totalPrice    : (int) $request->get('total_price'),
+            finalPrice    : (int) $request->get('final_price'),
+            installments  : $request->get('installments') ?? [],
+            discountAmount: (int) $request->get('discount_amount'),
+            dueDate       : Carbon::parse($request->get('due_date'))->endOfDay(),
+            expiresAt     : null !== $request->get('expires_at')
+                                ? Carbon::parse($request->get('expires_at'))->endOfDay()
+                                : null,
         );
     }
 

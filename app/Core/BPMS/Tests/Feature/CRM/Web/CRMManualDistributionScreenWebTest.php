@@ -46,7 +46,7 @@ final class CRMManualDistributionScreenWebTest extends WebTestBase
         $workflow = $this->provideWorkflow(
             stateCount  : 2,
             taskCount: 3,
-            workflowData: ['type' => WorkflowType::Crm],
+            workflowData: ['type' => WorkflowType::CARE],
             taskData    : $taskData,
             stateData   : $stateData,
         );

@@ -130,7 +130,7 @@ class PayRequestHandler
 
     private function handlePaymentException(\Exception $exception, string $redirectUrl): PaymentTransferObject
     {
-        Log::error($exception->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
+        Log::error($exception->getMessage(), compact('exception'));
         $this->payFlowUtils->storeError(PaymentErrorCode::PAY_FAILED, $exception->getMessage());
         $errorMessage = $this->payFlowUtils->dispatchPaymentFailed();
         if (null === $errorMessage) {

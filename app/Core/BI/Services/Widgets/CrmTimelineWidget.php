@@ -56,7 +56,7 @@ class CrmTimelineWidget extends BaseWidget implements WidgetTabable
     {
         $tasks = Task::query()
             ->where('created_at', '>', $date)
-            ->whereHas('workflow', fn ($query) => $query->where('type', WorkflowType::Sale))
+            ->whereHas('workflow', fn ($query) => $query->where('type', WorkflowType::SALES))
             ->whereHas('source', fn ($query) => $query->where('title', '!=', 'ورودی اکسل'))
             ->with([
                 'entity' => fn ($query) => $query->withTrashed(),
@@ -75,7 +75,7 @@ class CrmTimelineWidget extends BaseWidget implements WidgetTabable
         $tasks = Task::query()
             ->selectRaw('*, COUNT(id) as count')
             ->where('created_at', '>', $date)
-            ->whereHas('workflow', fn ($query) => $query->where('type', WorkflowType::Sale))
+            ->whereHas('workflow', fn ($query) => $query->where('type', WorkflowType::SALES))
             ->whereHas('source', fn ($query) => $query->where('title', 'ورودی اکسل'))
             ->with([
                 'creator' => fn ($query) => $query->withTrashed(),
@@ -94,7 +94,7 @@ class CrmTimelineWidget extends BaseWidget implements WidgetTabable
     {
         $followups = Followup::query()
             ->where('created_at', '>', $date)
-            ->whereHas('task.workflow', fn ($query) => $query->where('type', WorkflowType::Sale))
+            ->whereHas('task.workflow', fn ($query) => $query->where('type', WorkflowType::SALES))
             ->with([
                 'creator',
                 'referTo',

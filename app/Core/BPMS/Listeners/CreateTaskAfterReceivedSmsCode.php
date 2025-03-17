@@ -80,7 +80,7 @@ class CreateTaskAfterReceivedSmsCode implements SmsCodeHandler
     {
         $workflow = $this->workflowRepository
             ->newQuery()
-            ->where('type', WorkflowType::Sale)
+            ->where('type', WorkflowType::SALES)
             ->first();
 
         if (null === $workflow) {

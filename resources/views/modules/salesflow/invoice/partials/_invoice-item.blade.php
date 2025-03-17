@@ -88,10 +88,16 @@
                     <span class="fs-12 text-secondary-50">در {{ $invoice->updated_at->jalali->human }}</span>
                 @elseif($invoice->type->name === 'PROFORMA' && $paymentPaidCount === 0)
                     <span class="fs-14 d-block fw-700" style="color:#607D8B">پیش فاکتور</span>
-                    <span class="fs-12 text-secondary-50"
-                          data-tooltip="تاریخ انقضا: {{ $invoice->expires_at->jalali->human }} ساعت {{ $invoice->expires_at->jalali->hour }}">
+                    @if($invoice->is_expired)
+                        <span class="fs-12 text-danger-50">منقضی شده</span>
+                    @elseif($invoice->expires_at)
+                        <span class="fs-12 text-secondary-50"
+                              data-tooltip="تاریخ انقضا: {{ $invoice->expires_at->jalali->human }} ساعت {{ $invoice->expires_at->jalali->hour }}">
                         معتبر تا {{ $invoice->expires_at->jalali->diff_for_human }}
-                    </span>
+                        </span>
+                    @else
+                        <span class="fs-12 text-secondary-50">بدون تاریخ انقضا</span>
+                    @endif
                 @elseif((int) $paymentPercent === 100 && $invoice->type->name === 'INVOICE' && $invoice->status->name === 'PAID')
                     <span class="fs-14 d-block fw-700" style="color:#4CAF50">تکمیل شده</span>
                     <span class="fs-12 text-secondary-50">در {{ $invoice->updated_at->jalali->human }}</span>

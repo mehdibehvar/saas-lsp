@@ -39,7 +39,7 @@ class BPMSDatabaseSeeder extends Seeder
             'leave request',
             'درخواست مرخصی',
             $ownerId,
-            WorkflowType::Request,
+            WorkflowType::REQUEST,
             14400
         );
 
@@ -120,7 +120,7 @@ class BPMSDatabaseSeeder extends Seeder
             nameEn: 'sale',
             nameFa: 'فروش',
             createdBy: $ownerId,
-            type: WorkflowType::Sale,
+            type: WorkflowType::SALES,
             maxDuration: 9000
         );
 

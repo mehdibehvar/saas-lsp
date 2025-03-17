@@ -47,12 +47,12 @@ class SnapPayController
             $payment->save();
             $payment->cart->status = CartStatus::CANCELED;
             $payment->cart->save();
-        } catch (\Exception|GuzzleException $e) {
-            Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
+        } catch (\Exception|GuzzleException $exception) {
+            Log::error($exception->getMessage(), compact('exception'));
 
             return JsonResponse::serviceUnavailable(self::TRY_AGAIN);
-        } catch (SnapPayException $e) {
-            return JsonResponse::serviceUnavailable($e->getMessage());
+        } catch (SnapPayException $exception) {
+            return JsonResponse::serviceUnavailable($exception->getMessage());
         }
 
         return JsonResponse::success(self::PAYMENT_CANCELED);
@@ -71,7 +71,7 @@ class SnapPayController
             DB::commit();
         } catch (\Exception|GuzzleException $e) {
             DB::rollBack();
-            Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
+            Log::error($e->getMessage(), compact('exception'));
 
             return JsonResponse::serviceUnavailable(self::TRY_AGAIN);
         } catch (SnapPayException $e) {

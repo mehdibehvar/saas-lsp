@@ -34,8 +34,9 @@ class CartStoreRequest extends BaseRequest
             'total_price'             => 'required|numeric|min:0',
             'final_price'             => 'required|numeric|min:0',
             'is_installment'          => 'required|in:0,1',
-            'expires_at'              => 'required|date|after_or_equal:today',
-            'discount_percentage'     => 'nullable|numeric|min:0|max:100',
+            'expires_at'              => 'nullable|date|after_or_equal:today',
+            'due_date'                => 'required_if:is_installment,0|date|after_or_equal:today',
+            'discount_amount'         => 'nullable|numeric|min:0|max:' . $this->get('total_price'),
             'entities'                => 'required|array',
             'entities.*.entity_type'  => "required|string|in:{$productTable}",
             'entities.*.entity_id'    => 'required|numeric|exists:' . $productTable . ',id',
@@ -49,6 +50,8 @@ class CartStoreRequest extends BaseRequest
             'is_sure.in'       => 'پیش فاکتور را بررسی کرده و از ثبت آن مطمئن شوید.',
             'expires_at.after_or_equal' => 'مهلت پرداخت باید تاریخی بعد از امروز باشد.',
             'installments.*.date.after_or_equal' => 'تاریخ سررسید باید تاریخی بعد از امروز باشد.',
+            'discount_amount.max' => 'میزان تخفیف نمی تواند بیشتر از مبلغ کل باشد.',
+            'installments.*.amount' => 'مبلغ اقساط وارد شده نامعتبر می باشد.',
         ];
     }
 
@@ -60,9 +63,10 @@ class CartStoreRequest extends BaseRequest
             'entities'              => 'محصولات',
             'entities.*.entity_id'  => 'شناسه محصول',
             'expires_at'            => 'مهلت پرداخت',
+            'due_date'              => 'تاریخ سررسید',
             'installments'          => 'اقساط',
             'installments.*.date'   => 'تاریخ سررسید',
-            'discount_percentage'   => 'تخفیف',
+            'discount_amount'       => 'میزان تخفیف',
         ];
     }
 
