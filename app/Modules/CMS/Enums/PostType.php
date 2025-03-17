@@ -54,8 +54,8 @@ enum PostType: string
             PostType::Gallery      => 'si-image-2',
             PostType::Terminology  => 'si-elements-2-r',
             PostType::Encyclopedia => 'si-book-open',
-            PostType::Story        => 'si-play-slowmotion-r',
-            PostType::Landing      => 'si-grid-16-r'
+            PostType::Story        => 'si-instagram',
+            PostType::Landing      => 'si-file-code-r'
         };
     }
 
