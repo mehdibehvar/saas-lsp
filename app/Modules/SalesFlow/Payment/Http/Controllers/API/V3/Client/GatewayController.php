@@ -53,7 +53,7 @@ class GatewayController extends BaseClientAPIController
         } catch (SnapPayException $exception) {
             return $this->response->failed($exception->getMessage());
         } catch (\Exception|GuzzleException $exception) {
-            Log::error($exception->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
+            Log::error($exception->getMessage(), compact('exception'));
 
             return $this->response->failed(self::NOT_POSSIBLE_TO_PAY_IN_INSTALLMENTS);
         }

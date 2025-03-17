@@ -39,6 +39,10 @@ class CartTransformer extends BaseTransformer
         'checkedBy',
     ];
 
+    protected array $additionalFields = [
+        'is_expired',
+    ];
+
     protected array $fieldsTransformer = [
         'final_price' => PriceTransformer::class,
         'total_price' => PriceTransformer::class,
@@ -92,5 +96,10 @@ class CartTransformer extends BaseTransformer
         $checkedBy = $cart->checkedBy;
 
         return $this->item($checkedBy, new UserTransformer($this->request), 'checkedBy');
+    }
+
+    public function addIsExpired(Cart $cart): bool
+    {
+        return $cart->expires_at && $cart->expires_at->isPast();
     }
 }

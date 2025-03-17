@@ -1,5 +1,5 @@
-import { lmsProductApi } from "@assets/js/app/utilities/apiPath";
-import {filterBuilderService} from "../../../../assets/js/app/filterBuilderService";
+import { lmsProductApi } from '@assets/js/app/utilities/apiPath';
+import { filterBuilderService } from '../../../../assets/js/app/filterBuilderService';
 
 // API Config
 export const API_CONFIG = {
@@ -71,7 +71,9 @@ export const INITIAL_STATES = {
   },
 };
 
-export const getProductsApiUrl = new filterBuilderService(lmsProductApi.PRODUCT_INDEX)
-    .addSort(API_CONFIG.ORDER_BY, API_CONFIG.SORT_DIRECTION)
-    .setPerPage(API_CONFIG.PER_PAGE)
-    .buildURL();
+export const getProductsApiUrl = new filterBuilderService(
+  lmsProductApi.PRODUCT_INDEX,
+)
+  .addSort(API_CONFIG.ORDER_BY, API_CONFIG.SORT_DIRECTION)
+  .setPerPage(API_CONFIG.PER_PAGE)
+  .buildURL();

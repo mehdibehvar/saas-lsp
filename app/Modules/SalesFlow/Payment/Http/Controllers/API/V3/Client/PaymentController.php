@@ -128,7 +128,7 @@ class PaymentController extends BaseClientAPIController
             $data->coupon = $request->get('coupon');
             $payment = resolve(QuickPay::class)->handle($data);
         } catch (CartBuilderExceptions|CouponApplierException $exception) {
-            Log::error($exception->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
+            Log::error($exception->getMessage(), compact('exception'));
 
             return $this->response->failed($exception->getMessage(), HttpResponse::HTTP_UNPROCESSABLE_ENTITY);
         }

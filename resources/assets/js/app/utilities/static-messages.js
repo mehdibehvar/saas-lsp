@@ -9,8 +9,8 @@ export const messages = {
 };
 
 export const invoiceMessages = {
-  DISCOUNT_MIN: 'تخفیف نمی تواند کمتر از 0% باشد',
-  DISCOUNT_MAX: 'تخفیف نمی تواند بیش از 100% باشد',
+  DISCOUNT_MIN: 'تخفیف نمی تواند کمتر از 0 تومان باشد',
+  DISCOUNT_MAX: (max) => `تخفیف نمی تواند بیش از ${max}تومان باشد`,
   PRODUCT_DUPLICATE: 'محصول قبلا انتخاب شده است',
   CONFIRM_REQUIRED: 'پیش فاکتور را بررسی کرده و از ثبت آن مطمئن شوید',
   SUBMIT_SUCCESS: 'پیش فاکتور با موفقیت ایجاد شد.',
