@@ -34,6 +34,9 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Notify\Entities\PredefinedMessage;
 use App\Core\Notify\Http\Transformers\V3\Admin\PredefinedMessageTransformer;
 use App\Core\Notify\Utilities\NotificationVariables;
+use App\Core\Term\Entities\Term;
+use App\Core\Term\Enums\TermModule;
+use App\Core\Term\Enums\TermType;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 
@@ -128,6 +131,14 @@ class TaskModalController
         $canEditTask = $actor->id === $task->getOwnerId()
             || $actor->id === $workflow->workflow_manager
             || has_min_access(RoleLevel::Manager, 'bpms', $actor);
+        $termModel = new Term();
+        $userTags = $task->user?->tags()->get(
+            [
+                $termModel->qualifyColumn('id'),
+                $termModel->qualifyColumn('name_fa'),
+                $termModel->qualifyColumn('slug'),
+            ]
+        ) ?? null;
         $html                        = WebResponse::viewRender(
             'modules.bpms.followup-modal._index',
             compact(
@@ -146,6 +157,7 @@ class TaskModalController
                 'customVariableKeys',
                 'predefinedMessages',
                 'canEditTask',
+                'userTags',
             )
         );
         $mobile = $task->mobile;

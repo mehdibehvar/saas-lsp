@@ -35,6 +35,7 @@ use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\Notify\Traits\Notifiable;
+use App\Core\Term\Entities\HasTerm;
 use App\Core\User\Database\Factories\UserFactory;
 use App\Core\User\Entities\Casts\PersonaMatch;
 use App\Core\User\Entities\Casts\UserAnswers;
@@ -140,6 +141,7 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
     use Reacts;
     use SoftDeletes;
     use CustomRelations;
+    use HasTerm;
 
     public const SYSTEM_ID = 7;
 

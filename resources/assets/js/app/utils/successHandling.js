@@ -7,12 +7,14 @@ import {
 } from './helpers';
 import { Utils } from '../utils';
 
+// eslint-disable-next-line complexity
 export const handleSuccessAjaxRequest = (tag, response, isVThree) => {
-  let action = tag.data('after-success');
-  let target = findTargetTag(tag);
+  const action = tag.data('after-success');
+  const target = findTargetTag(tag);
 
   tag.removeClass('spinner-left');
-  if (typeof response.data !== "string" && response.message === undefined) {
+  // eslint-disable-next-line no-undefined
+  if (typeof response.data !== 'string' && response.message === undefined) {
     dumpSuccessMessages(response);
   }
 
@@ -57,6 +59,9 @@ export const handleSuccessAjaxForm = (ajaxForm, response, isVThree) => {
   dumpSuccessMessages(response);
 
   switch (ajaxForm.afterSuccessAction) {
+    case 'show-message':
+      dumpSuccessMessages(response);
+      break;
     case 'closure':
       handleClosure(ajaxForm.form, response);
       break;

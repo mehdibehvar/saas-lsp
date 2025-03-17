@@ -1,6 +1,6 @@
 <div data-jsc="tabs-modal" data-simplebar data-simplebar-direction="rtl">
     <div class="row justify-content-between align-items-stretch">
-        <div class="col-xxl-2-5 col-lg-4">
+        <div class="col-xxl-2-5 col-lg-4" style="z-index:9">
             <div class="position-sticky top-0">
                 @relativeInclude('_sidebar')
                 @if($nextTask)

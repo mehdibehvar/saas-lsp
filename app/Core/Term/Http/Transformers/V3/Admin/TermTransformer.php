@@ -2,14 +2,15 @@
 
 namespace App\Core\Term\Http\Transformers\V3\Admin;
 
+use App\Core\Attribute\Http\Transformers\V3\Admin\AttributeTransformer;
+use App\Core\Media\Http\Transformers\V3\Admin\MediaTransformer;
+use App\Core\Term\Entities\Term;
+use App\Modules\CMS\Http\Transformers\V3\Admin\HookTransformer;
+use App\Modules\CMS\Http\Transformers\V3\Admin\PostTransformer;
 use App\Modules\LMS\Product\Http\Transformers\V3\Admin\ProductTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
-use App\Core\Term\Entities\Term;
-use App\Modules\CMS\Http\Transformers\V3\Admin\PostTransformer;
-use App\Modules\CMS\Http\Transformers\V3\Admin\HookTransformer;
-use App\Core\Attribute\Http\Transformers\V3\Admin\AttributeTransformer;
 
 class TermTransformer extends BaseTransformer
 {
@@ -24,6 +25,7 @@ class TermTransformer extends BaseTransformer
 		'attributes',
 		'terms',
 		'term',
+		'media',
 	];
 
     /** You can un-comment fields that want never present:
@@ -67,6 +69,13 @@ class TermTransformer extends BaseTransformer
         $children = $term->children;
 
         return $this->collection($children, new TermTransformer($this->request), 'children');
+    }
+
+    public function includeMedia(Term $term): Collection
+    {
+        $media = $term->media;
+
+        return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
 
     public function includeChildrenNodes(Term $term): Collection
