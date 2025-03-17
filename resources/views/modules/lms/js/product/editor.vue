@@ -308,7 +308,7 @@
                     </draggable>
                   </table>
                   <div class="item-save-form input-group m-4 mt-0">
-                    <select v-model="newItem.type" name="type" class="max-w-fit">
+                    <select @input="addNewItem($event, 'type', chapter)" name="type" class="max-w-fit">
                       <template
                           v-for="(type, value) in product.item_types">
                         <option :value="value">افزودن {{ type }}</option>
@@ -317,12 +317,12 @@
                     <input
                         @keyup.enter="create(chapter)"
                         type="text"
-                        v-model="newItem.title"
+                        @input="addNewItem($event, 'title', chapter)"
                         placeholder="یک عنوان گویا بین ۱۰ تا ۱۰۰ حرف برای جلسه بنویسید..."
                     />
                     <date-picker
-                        v-if="newItem.type === ProductItemType.Event.value"
-                        v-model="newItem.event_at"
+                        v-if="newItems[chapter.id] && Number(newItems[chapter.id].type) === ProductItemType.Event.value"
+                        v-model="newItems[chapter.id].event_at"
                         format="YYYY-MM-DD HH:mm:00"
                         display-format="jYYYY-jMM-jDD HH:mm"
                         type="datetime"
@@ -436,14 +436,10 @@ export default {
         selected: [],
         chapters: [],
       },
-      newItem: {
-        title: '',
-        type: ProductItemType.Video.value,
-        event_at: null
-      },
       showAttachModal: false,
       modalData: null,
       oldChapters: [],
+      newItems: {}
     };
   },
   computed: {
@@ -513,12 +509,23 @@ export default {
       this.showAttachModal = true;
       this.modalData = element;
     },
+    addNewItem(event, name, chapter) {
+      if (!this.newItems[chapter.id]) {
+        this.newItems[chapter.id] = {
+          title: '',
+          type: ProductItemType.Video.value,
+          event_at: null
+        };
+      }
+      this.newItems[chapter.id][name] = event.target.value;
+    },
     create(chapter) {
-      if (!this.newItem.title || !this.newItem.type) {
+      const newItem = this.newItems[chapter.id] ?? null;
+      if (!newItem || !newItem.title || !newItem.type) {
         this.toast.error('اطلاعات وارد شده نامعتبر است.');
         return;
       }
-      if (this.newItem.type === ProductItemType.Event.value && !this.newItem.event_at) {
+      if (!newItem || newItem.type === ProductItemType.Event.value && !newItem.event_at) {
         this.toast.error('تاریخ برگزاری را وارد کنید.');
         return;
       }
@@ -526,17 +533,13 @@ export default {
       let data = {
         product_id: this.productId,
         parent_id: chapter.id,
-        title: this.newItem.title,
-        type: this.newItem.type,
+        title: newItem.title,
+        type: newItem.type,
         order: this.lastOrder,
-        payload: {event_at: this.newItem.event_at},
+        payload: {event_at: newItem.event_at},
       };
       this.store(data, () => {
-        this.newItem = {
-          title: '',
-          type: ProductItemType.Video.value,
-          event_at: null
-        };
+        this.newItems = {};
       })
     },
     remove(element) {
