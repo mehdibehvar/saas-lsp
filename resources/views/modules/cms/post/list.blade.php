@@ -5,6 +5,9 @@
         @slot('items', ['مقالات'])
     @endcomponent
 @endsection
+@php
+    use \App\Modules\CMS\Enums\PostType;
+@endphp
 @section('content')
     <div class="dash-content" id="app">
         <section>
@@ -17,11 +20,25 @@
                         <span class="title">مقالات</span>
                     </div>
                 </a>
-                <a href="{{ safe_route('cms.post.list', ['type' => 'page']) }}"
-                    class="item @if (request()->get('type') == 'page') active @endif">
+                <a href="{{ safe_route('cms.post.list', ['type' => PostType::Page->value]) }}"
+                    class="item @if (request()->get('type') == PostType::Page->value) active @endif">
                     <i class="icon si-note-text"></i>
                     <div class="text">
                         <span class="title">برگه‌ها</span>
+                    </div>
+                </a>
+                <a href="{{ safe_route('cms.post.list', ['type' => PostType::Story->value]) }}"
+                    class="item @if (request()->get('type') == PostType::Story->value) active @endif">
+                    <i class="icon {{ PostType::Story->icon() }}"></i>
+                    <div class="text">
+                        <span class="title">{{ PostType::Story->toPersian() }}</span>
+                    </div>
+                </a>
+                <a href="{{ safe_route('cms.post.list', ['type' => PostType::Landing->value]) }}"
+                    class="item @if (request()->get('type') == PostType::Landing->value) active @endif">
+                    <i class="icon {{ PostType::Landing->icon() }}"></i>
+                    <div class="text">
+                        <span class="title">{{ PostType::Landing->toPersian() }}</span>
                     </div>
                 </a>
                 <a href="{{ safe_route('cms.content.calendar.list') }}" class="item">
