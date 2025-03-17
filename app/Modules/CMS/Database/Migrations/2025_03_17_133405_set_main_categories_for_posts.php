@@ -29,23 +29,18 @@ return new class extends Migration {
     {
         // Process posts in chunks to avoid memory issues
         DB::table('cms_posts')
-            ->whereNull('deleted_at')
-            ->orderBy('id')
+            ->leftJoin('termmables', function ($join) {
+                $join->on('cms_posts.id', '=', 'termmables.entity_id')
+                    ->where('termmables.entity_type', 'cms_posts')
+                    ->where('termmables.term_type', TermType::Category->value)
+                    ->where('termmables.is_main', true);
+            })
+            ->whereNull('cms_posts.deleted_at')
+            ->whereNull('termmables.id') // Only select posts without a main category
+            ->select('cms_posts.*')
+            ->orderBy('cms_posts.id')
             ->chunkById(100, static function ($posts): void {
                 foreach ($posts as $post) {
-                    // Check if post already has a main category
-                    $hasMainCategory = DB::table('termmables')
-                        ->where('entity_id', $post->id)
-                        ->where('entity_type', 'cms_posts')
-                        ->where('term_type', TermType::Category->value)
-                        ->where('is_main', true)
-                        ->exists()
-                    ;
-
-                    if ($hasMainCategory) {
-                        continue; // Skip if post already has a main category
-                    }
-
                     // Case 1: Set the first category as main if post has categories
                     $firstCategory = DB::table('termmables')
                         ->where('entity_id', $post->id)
