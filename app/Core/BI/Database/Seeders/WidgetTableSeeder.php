@@ -252,5 +252,13 @@ class WidgetTableSeeder extends Seeder
             'is_active' => 0,
             'payload' => ['thumbnail' => Vite::asset('resources/assets/img/widget-manager/hlms-stats.webp')],
         ]);
+
+        Widget::query()->updateOrCreate(['slug' => 'education-boxes'], [
+            'title' => 'باکس‌های آموزش',
+            'required_modules' => ['lms'],
+            'order' => 11,
+            'is_active' => 0,
+            'payload' => ['thumbnail' => Vite::asset('resources/assets/img/widget-manager/hlms-stats.webp')],
+        ]);
     }
 }
