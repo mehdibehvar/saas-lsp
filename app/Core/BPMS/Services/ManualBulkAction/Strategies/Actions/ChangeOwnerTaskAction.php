@@ -18,12 +18,12 @@ declare(strict_types=1);
 namespace App\Core\BPMS\Services\ManualBulkAction\Strategies\Actions;
 
 use App\Core\BPMS\Criteria\ManualBulkActionTaskCriteria;
+use App\Core\BPMS\DTOs\BulkDispatchDTO;
 use App\Core\BPMS\DTOs\ManualBulkActionDTO;
 use App\Core\BPMS\Entities\ManualBulkAction;
 use App\Core\BPMS\Repositories\TaskRepository;
 use App\Core\BPMS\Services\DistributionTask\DatetimeSelector\DatetimeSelectorMap;
-use App\Core\BPMS\Services\DistributionTask\ManualDispatcher\BulkDispatchDTO;
-use App\Core\BPMS\Services\DistributionTask\ManualDispatcher\ManualDispatcher;
+use App\Core\BPMS\Services\DistributionTask\ManualDispatcher;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\OwnerSelectorMap;
 use Illuminate\Support\Facades\Auth;
 
@@ -37,7 +37,7 @@ class ChangeOwnerTaskAction implements ActionInterface
     {
         $taskIds = $this->getTasks($dto);
 
-        $this->dispatchTasks($manualBulkAction, $taskIds, $manualBulkAction->filters['new_owners_id']);
+        $this->dispatchTasks($manualBulkAction, $taskIds);
     }
 
     private function getTasks(ManualBulkActionDTO $dto): array
@@ -49,18 +49,20 @@ class ChangeOwnerTaskAction implements ActionInterface
         return $tasks->pluck('id')->toArray();
     }
 
-    private function dispatchTasks(ManualBulkAction $manualBulkAction, array $taskIds, array $newOwnersId): void
+    private function dispatchTasks(ManualBulkAction $manualBulkAction, array $taskIds): void
     {
+        $newOwnersId = $manualBulkAction->filters['new_owners_id'];
         resolve(ManualDispatcher::class)->bulkDispatch(
             new BulkDispatchDTO(
-                $manualBulkAction->workflow,
-                $taskIds,
-                $newOwnersId,
-                Auth::user(),
-                OwnerSelectorMap::Balance,
-                DatetimeSelectorMap::InTheMoment,
-                true,
-                true
+                workflow: $manualBulkAction->workflow,
+                taskIds: $taskIds,
+                owners: $newOwnersId,
+                dispatcher: Auth::user(),
+                ownerSelector: OwnerSelectorMap::Balance,
+                datetimeSelector: DatetimeSelectorMap::InTheMoment,
+                pinned: true,
+                dispatchAll: true,
+                ignoreFixCallConflict: true
             )
         );
     }

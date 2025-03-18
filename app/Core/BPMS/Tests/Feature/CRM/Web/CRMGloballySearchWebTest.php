@@ -36,27 +36,27 @@ final class CRMGloballySearchWebTest extends WebTestBase
     {
         return [
             'search_id' => [
-                'type'      => WorkflowType::Crm,
+                'type'      => WorkflowType::GENERAL,
                 'column'    => 'id',
                 'searchKey' => '1123123',
             ],
             'search_user_id' => [
-                'type'      => WorkflowType::Task,
+                'type'      => WorkflowType::CARE,
                 'column'    => 'user_id',
                 'searchKey' => '5123123',
             ],
             'search_email' => [
-                'type'      => WorkflowType::Crm,
+                'type'      => WorkflowType::SALES,
                 'column'    => 'email',
                 'searchKey' => 'test@gmail.com',
             ],
             'search_mobile' => [
-                'type'      => WorkflowType::Request,
+                'type'      => WorkflowType::REQUEST,
                 'column'    => 'mobile',
                 'searchKey' => '0987654321',
             ],
             'search_name' => [
-                'type'      => WorkflowType::Sale,
+                'type'      => WorkflowType::SALES,
                 'column'    => 'full_name',
                 'searchKey' => 'تستر',
             ],

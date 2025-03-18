@@ -210,7 +210,7 @@ class PayFlowUtils
             DB::commit();
         } catch (\Exception $exception) {
             DB::rollBack();
-            Log::error($exception->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
+            Log::error($exception->getMessage(), compact('exception'));
             $this->storeError(PaymentErrorCode::TECHNICAL_FAILED, $exception->getMessage(), $params);
 
             return new PaymentTransferObject(

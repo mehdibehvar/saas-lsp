@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Modules\LMS\Enrollment\Http\Controllers\API\V3\Admin;
+namespace App\Modules\LMS\Product\Http\Controllers\API\V3\Admin;
 
 use App\Http\Controllers\BaseAdminAPIController;
 use App\Modules\LMS\Enrollment\Repositories\CertificationRepository;
-use App\Modules\LMS\Enrollment\Http\Transformers\V3\Admin\CertificationTransformer;
-use App\Modules\LMS\Enrollment\Http\Requests\V3\Admin\CertificationStoreRequest;
-use App\Modules\LMS\Enrollment\Http\Requests\V3\Admin\CertificationUpdateRequest;
+use App\Modules\LMS\Product\Http\Requests\V3\Admin\CertificationStoreRequest;
+use App\Modules\LMS\Product\Http\Requests\V3\Admin\CertificationUpdateRequest;
+use App\Modules\LMS\Product\Http\Transformers\V3\Admin\CertificationTransformer;
 use Illuminate\Http\JsonResponse;
 
 class CertificationController extends BaseAdminAPIController

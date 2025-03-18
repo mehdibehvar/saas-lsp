@@ -49,7 +49,12 @@ const expirationStatuses = computed(() =>
     if (isExpired) {
       return `<p><span class="text-danger"> منقضی شده</span></p>`;
     }
-    return `<p><span class="text-success">فعال</span> تا <span>${item.expires_at.jalali.human}</span></p>`;
+
+    let desc = '';
+    if (item.expires_at) {
+      desc = ` تا <span>${item.expires_at.jalali.human}</span>`;
+    }
+    return `<p><span class="text-success">فعال</span>${desc}</p>`;
   }),
 );
 

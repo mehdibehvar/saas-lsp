@@ -68,7 +68,7 @@ class CheckSnapPayments extends Command
         try {
             $response = $this->getStatusPayment->sendRequest($payment);
         } catch (\Throwable $exception) {
-            Log::error($exception->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
+            Log::error($exception->getMessage(), compact('exception'));
 
             return;
         }
@@ -92,7 +92,7 @@ class CheckSnapPayments extends Command
             DB::commit();
         } catch (\Exception $exception) {
             DB::rollBack();
-            Log::error($exception->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
+            Log::error($exception->getMessage(), compact('exception'));
             $this->payFlowUtils->storeError(PaymentErrorCode::TECHNICAL_FAILED, $exception->getMessage());
 
             return;

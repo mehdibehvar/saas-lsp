@@ -1,8 +1,11 @@
 <template>
   <div class="subtitle">
-    <span class="fa-number" v-for="(subtitle, index) in subtitles">
-      {{ subtitle }} {{ subtitles.length - 1 !== index ? ', ' : '' }}
-    </span>
+    <template v-for="(subtitle, index) in subtitles">
+      <span class="fa-number d-inline-block">
+        {{ subtitle }}
+      </span>
+      <span>{{ subtitles.length - 1 !== index ? ', ' : '' }}</span>
+    </template>
   </div>
 </template>
 

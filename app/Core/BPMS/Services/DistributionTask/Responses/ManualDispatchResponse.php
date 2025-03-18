@@ -15,7 +15,7 @@ declare(strict_types=1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\BPMS\Services\DistributionTask\ManualDispatcher;
+namespace App\Core\BPMS\Services\DistributionTask\Responses;
 
 use Illuminate\Contracts\Support\Arrayable;
 

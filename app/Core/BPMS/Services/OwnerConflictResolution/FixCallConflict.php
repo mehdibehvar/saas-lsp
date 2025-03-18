@@ -206,21 +206,13 @@ class FixCallConflict
     }
 
     /**
-     * @throws OwnerFinderException
-     */
-    private function findPrimaryOwner(Task $task): ?User
-    {
-        return $this->ownerFinder->findOwner($task);
-    }
-
-    /**
      * @param mixed $task
      *
      * @throws OwnerFinderException
      */
     private function handleTaskOwner(Task $task): ?Task
     {
-        $owner = $this->findPrimaryOwner($task);
+        $owner = $this->ownerFinder->findOwner($task);
         if (null === $owner) {
             return null;
         }

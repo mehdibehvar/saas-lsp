@@ -120,7 +120,7 @@
                             <div class="header p-0 t-subtitle fw-400 lh-1-5">احتمال موفقیت</div>
                             <div class="p-0 d-flex align-items-center gap-1 flex-row">
                                 <span class="radio-image sm info"
-                                    style="background-image: url({{ $task->current_success_probability->toImage() }}) !important;opacity: 1 !important;"></span>
+                                    style="background-image: url({{ $task->current_success_probability->toImage()->getViteUrl() }}) !important;opacity: 1 !important;"></span>
                                 <span>{{ $task->current_success_probability->toPersian() }}</span>
                             </div>
                         </div>

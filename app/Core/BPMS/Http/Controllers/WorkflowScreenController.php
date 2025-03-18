@@ -22,9 +22,10 @@ use App\Core\BPMS\Entities\Source;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\StatePosition;
-use App\Core\BPMS\Enums\TaskDateRange;
+use App\Core\BPMS\Enums\SuccessProbability;
 use App\Core\BPMS\Enums\TaskPriority;
-use App\Core\BPMS\Enums\TaskScopeFilter;
+use App\Core\BPMS\Enums\TaskDateRange;
+use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\BPMS\Http\Requests\WorkflowScreenRequest;
 use App\Core\BPMS\Http\Responses\WorkflowScreenResponse;
 use App\Core\BPMS\Mappers\SearchParamMapper;
@@ -44,6 +45,14 @@ class WorkflowScreenController
     public function toScreen(Request $request)
     {
         $type       = $request->get('type');
+        try {
+            $type = WorkflowType::from($type);
+        } catch (\Throwable $exception){
+            return WebResponse::redirectFailed(
+                'bpms.workflow.list',
+                \sprintf('فرایندی از نوع %s یافت نشد!', $type)
+            );
+        }
         $workflowId = $request->get('workflow_id');
         $menu       = $request->get('menu');
 
@@ -66,7 +75,7 @@ class WorkflowScreenController
         if (!$workflow) {
             return WebResponse::redirectFailed(
                 'bpms.workflow.list',
-                \sprintf('فرایندی از نوع %s یافت نشد!', $type)
+                \sprintf('فرایندی از نوع %s یافت نشد!', $type->toPersian())
             );
         }
 
@@ -118,19 +127,19 @@ class WorkflowScreenController
         ;
 
         return WorkflowScreenResponse::screen(
-            workflow: $workflow,
-            params: $params,
-            relatedWorkflows: $relatedWorkflows,
-            allDateRanges: TaskDateRange::all(),
-            separatedTasks: $separatedTasks,
-            taskPriority: TaskPriority::cases(),
-            owner: $owner,
+            workflow:             $workflow,
+            params:               $params,
+            relatedWorkflows:     $relatedWorkflows,
+            separatedTasks:       $separatedTasks,
+            taskPriority:         TaskPriority::cases(),
+            successProbabilities: SuccessProbability::cases(),
+            owner:                $owner,
             tCWaitingForDispatch: $tCWaitingForDispatch,
-            delayedTasksCount: $delayedTasksCount,
-            emergencyTasksCount: $emergencyTasksCount,
-            taskScopes: TaskScopeFilter::cases(),
-            taskScopeValue: TaskScopeFilterUtility::getValue($request),
-            sources: $sources
+            delayedTasksCount:    $delayedTasksCount,
+            emergencyTasksCount:  $emergencyTasksCount,
+            taskScopes:           TaskDateRange::cases(),
+            taskScopeValue:       TaskScopeFilterUtility::getValue($request),
+            sources:              $sources
         );
     }
 }

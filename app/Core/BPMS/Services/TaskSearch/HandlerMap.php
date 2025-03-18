@@ -23,8 +23,11 @@ use App\Core\BPMS\Services\TaskSearch\Handlers\OnlyFailureReasonTasks;
 use App\Core\BPMS\Services\TaskSearch\Handlers\OnlyRelatedEntityTasks;
 use App\Core\BPMS\Services\TaskSearch\Handlers\OnlyWorkflowTypeTasks;
 use App\Core\BPMS\Services\TaskSearch\Handlers\OwnerTasks;
-use App\Core\BPMS\Services\TaskSearch\Handlers\ScopeFilter;
+use App\Core\BPMS\Services\TaskSearch\Handlers\DateRangeFilter;
+use App\Core\BPMS\Services\TaskSearch\Handlers\PriorityFilter;
 use App\Core\BPMS\Services\TaskSearch\Handlers\SearchText;
+use App\Core\BPMS\Services\TaskSearch\Handlers\SuccessProbabilityFilter;
+use App\Core\BPMS\Services\TaskSearch\Handlers\UserRequestCountFilter;
 
 enum HandlerMap: string
 {
@@ -37,18 +40,24 @@ enum HandlerMap: string
     case Owner                  = 'owner';
 
     case ScopeFilter = 'scope_filter';
+    case SuccessProbabilityFilter = 'success_probability_filter';
+    case PriorityFilter = 'priority_filter';
+    case UserRequestCountFilter = 'user_request_count_filter';
 
-    public function getClass()
+    public function getClass(): string
     {
         return match ($this) {
-            self::Search                 => SearchText::class,
-            self::OnDateRange            => OnDateRange::class,
-            self::OnlyCurrentOwnerTasks  => OnlyCurrentOwnerTasks::class,
-            self::OnlyRelatedEntityTasks => OnlyRelatedEntityTasks::class,
-            self::OnlyWorkflowTypeTasks  => OnlyWorkflowTypeTasks::class,
-            self::OnlyFailureReasonTasks => OnlyFailureReasonTasks::class,
-            self::Owner                  => OwnerTasks::class,
-            self::ScopeFilter            => ScopeFilter::class,
+            self::Search                    => SearchText::class,
+            self::OnDateRange               => OnDateRange::class,
+            self::OnlyCurrentOwnerTasks     => OnlyCurrentOwnerTasks::class,
+            self::OnlyRelatedEntityTasks    => OnlyRelatedEntityTasks::class,
+            self::OnlyWorkflowTypeTasks     => OnlyWorkflowTypeTasks::class,
+            self::OnlyFailureReasonTasks    => OnlyFailureReasonTasks::class,
+            self::Owner                     => OwnerTasks::class,
+            self::ScopeFilter               => DateRangeFilter::class,
+            self::SuccessProbabilityFilter  => SuccessProbabilityFilter::class,
+            self::PriorityFilter            => PriorityFilter::class,
+            self::UserRequestCountFilter    => UserRequestCountFilter::class,
         };
     }
 }

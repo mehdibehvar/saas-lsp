@@ -23,13 +23,6 @@ Route::prefix('lms/qc')->group(function () {
     })->name('lms-qc-list');
 });
 
-Route::prefix('lms/document')->group(function () {
-    Route::get('list', function () {
-        abort(404);
-//        return view('modules.lms.document.list');
-    })->name('lms-document-list');
-});
-
 Route::prefix('lms')->group(function () {
     Route::get('reports', function () {
         return view('modules.lms.reports');

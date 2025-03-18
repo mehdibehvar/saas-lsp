@@ -35,7 +35,7 @@ class CRMUpdateTaskWebTest extends WebTestBase
         $workflow = $this->provideWorkflow(
             stateCount  : 1,
             taskCount   : 1,
-            workflowData: ['type' => WorkflowType::Crm],
+            workflowData: ['type' => WorkflowType::CARE],
             taskData    : ['owner_id' => $owner->id],
             stateData   : fn() => [
                 'position' => Arr::random([StatePosition::Start, StatePosition::Middle]),
@@ -48,7 +48,7 @@ class CRMUpdateTaskWebTest extends WebTestBase
         $data = $task->toArray();
         $data['owner'] = $data['owner_id'];
         $data['state'] = $data['state_id'];
-        $data['next_followup_date'] = now()->addDay();
+        $data['next_followup_date'] = $data['next_followup_date'];
         $data['pinned'] = null;
         $response = $this->actingAsClient($owner)
             ->post(
@@ -80,7 +80,7 @@ class CRMUpdateTaskWebTest extends WebTestBase
         $workflow = $this->provideWorkflow(
             stateCount  : 1,
             taskCount   : 1,
-            workflowData: ['type' => WorkflowType::Crm],
+            workflowData: ['type' => WorkflowType::CARE],
             taskData    : ['owner_id' => $owner->id],
             stateData   : fn() => [
                 'position' => Arr::random([StatePosition::Start, StatePosition::Middle]),

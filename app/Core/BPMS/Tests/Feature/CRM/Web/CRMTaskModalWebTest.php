@@ -39,7 +39,7 @@ final class CRMTaskModalWebTest extends WebTestBase
             taskCount    : 1,
             followupCount: 4,
             workflowData : [
-                               'type' => WorkflowType::Crm,
+                               'type' => WorkflowType::CARE,
                            ],
         );
         $task = $workflow->tasks->first();

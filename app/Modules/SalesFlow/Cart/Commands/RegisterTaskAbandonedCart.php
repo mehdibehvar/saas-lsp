@@ -182,7 +182,7 @@ class RegisterTaskAbandonedCart extends Command
     private function findAbandonedCartWorkflow(): ?BaseModelContract
     {
         return $this->workflowRepo
-            ->where('type', WorkflowType::Sale)
+            ->where('type', WorkflowType::SALES)
             ->where('name_en', self::ABANDONED_CART)
             ->first()
         ;

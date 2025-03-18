@@ -53,7 +53,7 @@ class RegisterTaskPaymentInfoTest extends TestCase
             )
             ->create();
         $workflow = Workflow::factory()
-            ->state(['type' => WorkflowType::Sale])
+            ->state(['type' => WorkflowType::SALES])
             ->hasStates(1, ['position' => StatePosition::Start])
             ->hasStates(1, ['position' => StatePosition::FinalSuccess])
             ->forManager()
@@ -136,7 +136,7 @@ class RegisterTaskPaymentInfoTest extends TestCase
             )
             ->create();
         $workflow = Workflow::factory()
-            ->state(['type' => WorkflowType::Sale])
+            ->state(['type' => WorkflowType::SALES])
             ->hasStates(1, ['position' => StatePosition::Start])
             ->hasStates(1, ['position' => StatePosition::FinalSuccess])
             ->forManager()
@@ -210,7 +210,7 @@ class RegisterTaskPaymentInfoTest extends TestCase
             )
             ->create();
         $workflow = Workflow::factory()
-            ->state(['type' => WorkflowType::Sale])
+            ->state(['type' => WorkflowType::SALES])
             ->hasStates(1, ['position' => StatePosition::Start])
             ->hasStates(1, ['position' => StatePosition::FinalFailed])
             ->hasStates(1, ['position' => StatePosition::FinalClosed])
@@ -281,7 +281,7 @@ class RegisterTaskPaymentInfoTest extends TestCase
             )
             ->create();
         $workflow = Workflow::factory()
-            ->state(['type' => WorkflowType::Sale])
+            ->state(['type' => WorkflowType::SALES])
             ->hasStates(1, ['position' => StatePosition::Start])
             ->hasStates(1, ['position' => StatePosition::FinalSuccess])
             ->forManager()
@@ -376,7 +376,7 @@ class RegisterTaskPaymentInfoTest extends TestCase
             )
             ->create();
         $workflow = Workflow::factory()
-            ->state(['type' => WorkflowType::Sale])
+            ->state(['type' => WorkflowType::SALES])
             ->hasStates(1, ['position' => StatePosition::Start])
             ->hasStates(1, ['position' => StatePosition::FinalSuccess])
             ->hasStates(1, ['position' => StatePosition::FinalFailed])
@@ -470,7 +470,7 @@ class RegisterTaskPaymentInfoTest extends TestCase
             )
             ->create();
         $workflow = Workflow::factory()
-            ->state(['type' => WorkflowType::Sale])
+            ->state(['type' => WorkflowType::SALES])
             ->hasStates(1, ['position' => StatePosition::Start])
             ->hasStates(1, ['position' => StatePosition::FinalSuccess])
             ->hasStates(1, ['position' => StatePosition::FinalClosed])
@@ -564,7 +564,7 @@ class RegisterTaskPaymentInfoTest extends TestCase
             )
             ->create();
         $workflow = Workflow::factory()
-            ->state(['type' => WorkflowType::Sale])
+            ->state(['type' => WorkflowType::SALES])
             ->hasStates(1, ['position' => StatePosition::Start])
             ->hasStates(1, ['position' => StatePosition::FinalSuccess])
             ->hasStates(1, ['position' => StatePosition::FinalClosed])
@@ -670,7 +670,7 @@ class RegisterTaskPaymentInfoTest extends TestCase
             )
             ->create();
         $workflow = Workflow::factory()
-            ->state(['type' => WorkflowType::Sale])
+            ->state(['type' => WorkflowType::SALES])
             ->hasStates(1, ['position' => StatePosition::Start])
             ->hasStates(1, ['position' => StatePosition::FinalSuccess])
             ->forManager()
@@ -762,7 +762,7 @@ class RegisterTaskPaymentInfoTest extends TestCase
             )
             ->create();
         $workflow = Workflow::factory()
-            ->state(['type' => WorkflowType::Sale])
+            ->state(['type' => WorkflowType::SALES])
             ->hasStates(1, ['position' => StatePosition::Start])
             ->hasStates(1, ['position' => StatePosition::Middle])
             ->hasStates(1, ['position' => StatePosition::FinalSuccess])

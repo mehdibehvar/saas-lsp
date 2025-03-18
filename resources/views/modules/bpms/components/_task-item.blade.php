@@ -70,7 +70,7 @@
                     <i class="si-call-calling-r fs-14"></i>
                 </span>
                 @if (null !== $task->current_success_probability)
-                    <img src="{{ $task->current_success_probability->toImage() }}" class="me-2"
+                    <img src="{{ $task->current_success_probability->toImage()->getViteUrl() }}" class="me-2"
                         data-tooltip="احتمال تبدیل: {{ $task->current_success_probability->toPersian() }}">
                 @endif
             </div>

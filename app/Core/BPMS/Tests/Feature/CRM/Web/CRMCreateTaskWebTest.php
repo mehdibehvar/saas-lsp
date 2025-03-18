@@ -54,7 +54,7 @@ class CRMCreateTaskWebTest extends WebTestBase
         $actor = $this->createOwner('crm_manager');
         $workflow = $this->provideWorkflow(
             stateCount  : 1,
-            workflowData: ['type' => WorkflowType::Crm],
+            workflowData: ['type' => WorkflowType::CARE],
             taskData    : ['owner_id' => $actor->id],
         );
         $state = $workflow->states->first();

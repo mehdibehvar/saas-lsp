@@ -46,6 +46,7 @@ use App\Modules\SalesFlow\Receivable\Events\ProformaCreated;
 use App\Modules\SalesFlow\Receivable\Exceptions\ProformaException;
 use App\Modules\SalesFlow\Receivable\Mappers\ProformaMapper;
 use App\Services\EntitiesMapService;
+use Carbon\Carbon;
 use Illuminate\Contracts\Events\Dispatcher;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -79,7 +80,7 @@ class CreateProforma
         $proforma->save();
 
         $this->itemsAddToCart($items, $proforma);
-        $coupon = $this->createCoupon($proforma, $data->discountPercentage);
+        $coupon = $this->createCoupon($proforma, $data->discountAmount);
         $proforma->refresh();
         $payments = $this->registerPayments($data, $proforma);
         $this->dispatcher->dispatch(
@@ -99,17 +100,17 @@ class CreateProforma
      * @throws CouponApplierException
      * @throws CouponException
      */
-    private function createCoupon(Cart $proforma, int $discountPercentage): ?Coupon
+    private function createCoupon(Cart $proforma, int $discountAmount): ?Coupon
     {
-        if (0 === $discountPercentage) {
+        if (0 === $discountAmount) {
             return null;
         }
 
         $couponData = new CouponData(
             creatorId     : $proforma->creator->id,
             label         : Coupon::newLabel(),
-            type          : CouponType::PERCENT,
-            value         : $discountPercentage,
+            type          : CouponType::AMOUNT,
+            value         : $discountAmount,
             capacity      : 1,
         );
         $couponData->applicableUsers = [$proforma->user->id];
@@ -147,7 +148,7 @@ class CreateProforma
         $payment->ip     = $data->userIp;
         $payment->redirect_url   = client_url("inv/{$proforma->hash_id}");
         $payment->is_installment = $proforma->is_installment;
-        $payment->due_date       = $data->expiresAt;
+        $payment->due_date       = $data->dueDate;
         $payment->save();
 
         return $payment;
@@ -174,7 +175,7 @@ class CreateProforma
             $payment->ip     = $data->userIp;
             $payment->redirect_url   = client_url("inv/{$proforma->hash_id}");
             $payment->is_installment = $proforma->is_installment;
-            $payment->due_date       = $installmentData['date'];
+            $payment->due_date       = Carbon::parse($installmentData['date'])->endOfDay();
             $payment->save();
             $payments->push($payment);
         }

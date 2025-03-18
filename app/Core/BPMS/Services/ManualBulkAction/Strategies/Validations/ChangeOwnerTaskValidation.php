@@ -27,7 +27,7 @@ class ChangeOwnerTaskValidation extends AbstractValidation
 
         $rules = [
             'new_owners_id' => ['required', 'array'],
-            'new_owners_id.*' => ['required', 'string', "exists:{$userTable},id"],
+            'new_owners_id.*' => ['required', 'numeric', "exists:{$userTable},id"],
         ];
 
         if($this->isStore) {

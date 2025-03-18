@@ -33,28 +33,32 @@ return new class extends OneTimeOperation
         $lastId = 0;
 
         do {
-            $answersheets = Answersheet::query()
-                ->select('quiz_answersheets.*')
-                ->join('quiz_quizzes', 'quiz_quizzes.id', '=', 'quiz_answersheets.quiz_id')
-                ->join('lms_product_items', 'lms_product_items.id', '=', 'quiz_quizzes.product_item_id')
-                ->join('lms_enrollment_logs', function ($join) {
-                    $join->on('lms_enrollment_logs.product_item_id', '=', 'quiz_quizzes.product_item_id')
-                        ->on('lms_enrollment_logs.user_id', '=', 'quiz_answersheets.user_id');
-                })
-                ->where('lms_product_items.type', '=', ProductItemType::Kata)
-                ->whereNotNull('lms_product_items.parent_id')
-                ->whereNull('lms_enrollment_logs.completed_at')
-                ->whereNotNull('quiz_answersheets.ends_at')
-                ->where('quiz_answersheets.id', '>', $lastId)
-                ->orderBy('quiz_answersheets.id')
-                ->with(['quiz.productItem', 'user'])
-                ->limit(50)
-                ->get();
+            try {
+                $answersheets = Answersheet::query()
+                    ->select('quiz_answersheets.*')
+                    ->join('quiz_quizzes', 'quiz_quizzes.id', '=', 'quiz_answersheets.quiz_id')
+                    ->join('lms_product_items', 'lms_product_items.id', '=', 'quiz_quizzes.product_item_id')
+                    ->join('lms_enrollment_logs', function ($join) {
+                        $join->on('lms_enrollment_logs.product_item_id', '=', 'quiz_quizzes.product_item_id')
+                            ->on('lms_enrollment_logs.user_id', '=', 'quiz_answersheets.user_id');
+                    })
+                    ->where('lms_product_items.type', '=', ProductItemType::Kata)
+                    ->whereNotNull('lms_product_items.parent_id')
+                    ->whereNull('lms_enrollment_logs.completed_at')
+                    ->whereNotNull('quiz_answersheets.ends_at')
+                    ->where('quiz_answersheets.id', '>', $lastId)
+                    ->orderBy('quiz_answersheets.id')
+                    ->with(['quiz.productItem', 'user'])
+                    ->limit(50)
+                    ->get();
 
-            foreach ($answersheets as $answersheet) {
-                event(new QuizEnded($answersheet, $answersheet->user));
-                echo '-';
-                $lastId = $answersheet->id;
+                foreach ($answersheets as $answersheet) {
+                    $lastId = $answersheet->id;
+                    event(new QuizEnded($answersheet, $answersheet->user));
+                    echo '-';
+                }
+            }catch (Exception $e) {
+                continue;
             }
         } while ($answersheets->isNotEmpty());
     }

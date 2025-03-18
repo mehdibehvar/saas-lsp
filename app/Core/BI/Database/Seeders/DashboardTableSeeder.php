@@ -35,6 +35,7 @@ class DashboardTableSeeder extends Seeder
         $this->saleDashboard();
         $this->crmMonitoringDashboard();
         $this->MaliDashboard();
+        $this->educationDashboard();
     }
 
     private function userDashboard(): void
@@ -59,14 +60,14 @@ class DashboardTableSeeder extends Seeder
         $widgets[] = Widget::query()->where('slug', 'app-install-boxes')->first('id')->id;
 
         resolve(DashboardService::class)->updateOrCreate(new DashboardDTO(
-            'management',
-            'management dashboard',
-            'داشبورد مدیریت',
-            1,
-            true,
-            ['manager', 'marketing_manager', 'platform_owner'],
-            [],
-            $widgets
+            slug: 'management',
+            nameEn: 'management dashboard',
+            nameFa: 'داشبورد مدیریت',
+            order: 1,
+            isActive: true,
+            allowedRoles: ['manager', 'marketing_manager', 'platform_owner'],
+            allowedUsers: [],
+            widgets: $widgets
         ));
     }
 
@@ -78,14 +79,14 @@ class DashboardTableSeeder extends Seeder
         $widgets[] = Widget::query()->where('slug', 'teacher-course-sales-chart')->first('id')->id;
 
         resolve(DashboardService::class)->updateOrCreate(new DashboardDTO(
-            'teacher',
-            'teacher dashboard',
-            'داشبورد مدرس',
-            2,
-            true,
-            ['teacher', 'platform_owner'],
-            [],
-            $widgets
+            slug: 'teacher',
+            nameEn: 'teacher dashboard',
+            nameFa: 'داشبورد مدرس',
+            order: 2,
+            isActive: true,
+            allowedRoles: ['teacher', 'platform_owner'],
+            allowedUsers: [],
+            widgets: $widgets
         ));
     }
 
@@ -97,14 +98,14 @@ class DashboardTableSeeder extends Seeder
         $widgets[] = Widget::query()->where('slug', 'teacher-sales-lists')->first('id')->id;
 
         resolve(DashboardService::class)->updateOrCreate(new DashboardDTO(
-            'teacher-sale',
-            'teacher sale dashboard',
-            'داشبورد جزئیات درآمد مدرس',
-            7,
-            true,
-            ['teacher', 'platform_owner'],
-            [],
-            $widgets
+            slug: 'teacher-sale',
+            nameEn: 'teacher sale dashboard',
+            nameFa: 'داشبورد جزئیات درآمد مدرس',
+            order: 7,
+            isActive: true,
+            allowedRoles: ['teacher', 'platform_owner'],
+            allowedUsers: [],
+            widgets: $widgets
         ));
     }
 
@@ -115,14 +116,14 @@ class DashboardTableSeeder extends Seeder
         $widgets[] = Widget::query()->where('slug', 'mentor-activities-chart')->first('id')->id;
 
         resolve(DashboardService::class)->updateOrCreate(new DashboardDTO(
-            'mentor',
-            'mentor dashboard',
-            'داشبورد منتور',
-            3,
-            true,
-            ['teacher', 'senior_lms_support', 'lms_support', 'platform_owner'],
-            [],
-            $widgets
+            slug: 'mentor',
+            nameEn: 'mentor dashboard',
+            nameFa: 'داشبورد منتور',
+            order: 3,
+            isActive: true,
+            allowedRoles: ['teacher', 'senior_lms_support', 'lms_support', 'platform_owner'],
+            allowedUsers: [],
+            widgets: $widgets
         ));
     }
 
@@ -133,14 +134,14 @@ class DashboardTableSeeder extends Seeder
         $widgets[] = Widget::query()->where('slug', 'lms-sale-team-stats')->first('id')->id;
 
         resolve(DashboardService::class)->updateOrCreate(new DashboardDTO(
-            'lms-sale',
-            'lms sale dashboard',
-            'داشبورد فروش',
-            4,
-            true,
-            ['manager', 'marketing_manager', 'sales_manager', 'platform_owner'],
-            [],
-            $widgets
+            slug: 'lms-sale',
+            nameEn: 'lms sale dashboard',
+            nameFa: 'داشبورد فروش',
+            order: 4,
+            isActive: true,
+            allowedRoles: ['manager', 'marketing_manager', 'sales_manager', 'platform_owner'],
+            allowedUsers: [],
+            widgets: $widgets
         ));
     }
 
@@ -155,17 +156,16 @@ class DashboardTableSeeder extends Seeder
         $widgets[] = Widget::query()->where('slug', 'crm-timeline')->first('id')->id;
 
         resolve(DashboardService::class)->updateOrCreate(new DashboardDTO(
-            'crm-monitoring',
-            'crm monitoring',
-            'مانیتورینگ CRM',
-            5,
-            true,
-            ['manager', 'marketing_manager','sales_manager', 'platform_owner'],
-            [],
-            $widgets
+            slug: 'crm-monitoring',
+            nameEn: 'crm monitoring',
+            nameFa: 'مانیتورینگ CRM',
+            order: 5,
+            isActive: true,
+            allowedRoles: ['manager', 'marketing_manager','sales_manager', 'platform_owner'],
+            allowedUsers: [],
+            widgets: $widgets
         ));
     }
-
 
     private function MaliDashboard(): void
     {
@@ -174,14 +174,30 @@ class DashboardTableSeeder extends Seeder
         $widgets[] = Widget::query()->where('slug', 'customer-sale-times')->first('id')->id;
 
         resolve(DashboardService::class)->updateOrCreate(new DashboardDTO(
-            'mali',
-            'mali',
-            'داشبورد مالی',
-            6,
-            true,
-            ['manager', 'financial_manager', 'platform_owner'],
-            [],
-            $widgets
+            slug: 'mali',
+            nameEn: 'mali',
+            nameFa: 'داشبورد مالی',
+            order: 6,
+            isActive: true,
+            allowedRoles: ['manager', 'financial_manager', 'platform_owner'],
+            allowedUsers: [],
+            widgets: $widgets
+        ));
+    }
+
+    private function educationDashboard(): void
+    {
+        $widgets[] = Widget::query()->where('slug', 'education-boxes')->first('id')->id;
+
+        resolve(DashboardService::class)->updateOrCreate(new DashboardDTO(
+            slug: 'education',
+            nameEn: 'education dashboard',
+            nameFa: 'داشبورد آموزش',
+            order: 8,
+            isActive: true,
+            allowedRoles: ['manager', 'system_admin', 'platform_owner', 'educational_manager', 'marketing_manager', 'sales_manager'],
+            allowedUsers: [],
+            widgets: $widgets
         ));
     }
 }

@@ -15,9 +15,11 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\BPMS\Services\DistributionTask\ManualDispatcher;
+namespace App\Core\BPMS\Services\DistributionTask;
 
 use App\Core\BPMS\Criteria\WaitingForDistribution;
+use App\Core\BPMS\DTOs\BulkDispatchDTO;
+use App\Core\BPMS\DTOs\ManualDispatchDTO;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Repositories\TaskRepository;
@@ -25,11 +27,13 @@ use App\Core\BPMS\Services\DistributionTask\DatetimeSelector\DatetimeSelector;
 use App\Core\BPMS\Services\DistributionTask\Exceptions\DispatchException;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\OwnerSelector;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\OwnerSelectorMap;
+use App\Core\BPMS\Services\DistributionTask\Responses\ManualDispatchResponse;
 use App\Core\BPMS\Services\OwnerFinder\MainOwnerFinder;
 use App\Core\BPMS\Services\TaskOwnerUpdater\UpdateTaskOwner;
 use App\Core\BPMS\Services\TaskOwnerUpdater\UpdateTaskOwnerDTO;
 use App\Core\Notify\Utilities\WorkflowDistributionPlan;
 use App\Core\User\Entities\User;
+use Prettus\Repository\Exceptions\RepositoryException;
 
 class ManualDispatcher
 {
@@ -44,7 +48,7 @@ class ManualDispatcher
     }
 
     /**
-     * @throws DispatchException
+     * @throws DispatchException|RepositoryException
      */
     public function bulkDispatch(BulkDispatchDTO $bulkDispatchData): ManualDispatchResponse
     {
@@ -73,6 +77,7 @@ class ManualDispatcher
                                 ownerSelector   : $bulkDispatchData->ownerSelector,
                                 datetimeSelector: $bulkDispatchData->datetimeSelector,
                                 pinned          : $bulkDispatchData->pinned,
+                                ignoreFixCallConflict: $bulkDispatchData->ignoreFixCallConflict,
                             )
                         );
                     }
@@ -85,11 +90,7 @@ class ManualDispatcher
 
     public function dispatch(ManualDispatchDTO $dispatchData): void
     {
-        [$owner, $isMainOwner] = $this->findOwner(
-            $dispatchData->task,
-            $dispatchData->owners,
-            $dispatchData->ownerSelector
-        );
+        [$owner, $isMainOwner] = $this->findOwner($dispatchData);
         if (null === $owner) {
             return;
         }
@@ -117,12 +118,18 @@ class ManualDispatcher
         $this->updateAlgorithmState($owner);
     }
 
-    private function findOwner(
-        Task $task,
-        array $availableOwnerIds,
-        ?OwnerSelectorMap $selector = null
-    ): array {
-        $owner = $this->findMainOwner($task);
+    private function findOwner(ManualDispatchDTO $dispatchData): array {
+        $task = $dispatchData->task;
+        $availableOwnerIds = $dispatchData->owners;
+        $selector = $dispatchData->ownerSelector;
+        if (! $this->isCallConflictEnabled($dispatchData)) {
+            return [
+                $this->ownerSelector->select($task, $availableOwnerIds, $selector),
+                false,
+            ];
+        }
+
+        $owner = $this->mainOwnerFinder->findOwner($task);
         if (null !== $owner) {
             return [$owner, true];
         }
@@ -133,13 +140,13 @@ class ManualDispatcher
         ];
     }
 
-    private function findMainOwner(Task $task): ?User
+    private function isCallConflictEnabled(ManualDispatchDTO $dispatchData): bool
     {
-        if (!$task->workflow->fix_call_conflict) {
-            return null;
+        if ($dispatchData->ignoreFixCallConflict) {
+            return false;
         }
 
-        return $this->mainOwnerFinder->findOwner($task);
+        return $dispatchData->task->workflow->fix_call_conflict;
     }
 
     private function updateAlgorithmState(User $owner): void

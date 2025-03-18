@@ -45,6 +45,7 @@ class CartTransformer extends BaseTransformer
         'installment_paid_count',
         'installment_unpaid_count',
         'paid_progress_percent',
+        'is_expired',
     ];
 
     public function includeUser(Cart $cart): Item
@@ -115,5 +116,10 @@ class CartTransformer extends BaseTransformer
         $paidCount = $this->addInstallmentPaidCount($cart);
 
         return floor(($paidCount / $total) * 100);
+    }
+
+    public function addIsExpired(Cart $cart): bool
+    {
+        return $cart->expires_at && $cart->expires_at->isPast();
     }
 }

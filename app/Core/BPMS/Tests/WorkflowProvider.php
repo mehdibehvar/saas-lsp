@@ -19,8 +19,11 @@ namespace App\Core\BPMS\Tests;
 
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
+use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Services\WorkflowOrdinationService;
 use App\Core\User\Entities\User;
+use Illuminate\Database\Eloquent\Factories\Sequence;
+use Illuminate\Support\Arr;
 
 trait WorkflowProvider
 {
@@ -31,8 +34,8 @@ trait WorkflowProvider
         int   $followupCount = 0,
         array $workflowData = [],
         array $taskData = [],
-        \Closure|array $stateData = [],
-        \Closure|array $followupData = [],
+        \Closure|Sequence|array $stateData = [],
+        \Closure|Sequence|array $followupData = [],
     ): Workflow {
         $workflow = Workflow::factory()
             ->forCreator()
@@ -51,7 +54,7 @@ trait WorkflowProvider
                     'validation' => 'nullable',
                 ]
             )
-            ->hasStates($stateCount, $stateData)
+            ->hasStates($stateCount, empty($stateData) ? $this->defaultStateData() : $stateData)
             ->create();
 
         if ($taskCount > 0) {
@@ -69,6 +72,17 @@ trait WorkflowProvider
         }
 
         return $workflow;
+    }
+
+    public function defaultStateData(): Sequence
+    {
+        $cases = StatePosition::cases();
+
+        return new Sequence(
+            fn ($sequence) => [
+                'position' => $cases[$sequence->index] ?? Arr::random($cases),
+            ]
+        );
     }
 
     protected function setDistributionPlan(Workflow $workflow): void

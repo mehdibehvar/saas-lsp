@@ -79,7 +79,7 @@ final class CRMCreateCouponFollowupWebTest extends WebTestBase
             stateCount  : 1,
             taskCount   : 1,
             workflowData: [
-                'type' => WorkflowType::Crm,
+                'type' => WorkflowType::CARE,
             ],
             taskData    : [
                 'owner_id' => $owner->id,
