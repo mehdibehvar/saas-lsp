@@ -36,6 +36,16 @@
                         </div>
 
                     </div>
+                    <div class="col-4">
+                        <v-uploader :simple-uploader="true" target-element=".uploder-target5" entity-type="cms_hooks" entity-id="15"
+                            uploader-text="3آپلود لوگو" thumb-class="full-width" key-name="documents">
+                        </v-uploader>
+                        <div style="padding-bottom:55.25%; background-image: url('https://slidemodel.com/wp-content/uploads/FF0417-01-free-certificate-template-16x9-1.jpg');"
+                            class="w-100 uploder-target5 position-relative h-0 border-radius-base-sm  border-input overflow-hidden gray">
+                     
+                        </div>
+
+                    </div>
                 </div>
                 <v-uploader clear-media="1" entity-type="cms_posts" entity-id="1531">
                 </v-uploader>

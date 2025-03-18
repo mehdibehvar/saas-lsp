@@ -164,6 +164,7 @@ export const handleTargetElmLoading=(targetElement)=>{
     targetElement.src = '';
     targetElement.parentElement.classList.add('spinner-center');
   } else {
+    targetElement.style.backgroundImage = `url('')`;
     targetElement.classList.add('spinner-center');
   }
 }
