@@ -9,6 +9,34 @@
                 </div>
             </div>
             <div class="p-3">
+                <h4 class="d-flex justify-content-end ps-3 text-center text-right">vue simple uploader by target element</h4>
+                <div class="row">
+                    <div class="col-4">
+                        <v-uploader :simple-uploader="true" target-element=".uploder-target1" entity-type="cms_hooks" entity-id="13"
+                            uploader-text="1آپلود لوگو" thumb-class="full-width" key-name="documents">
+                        </v-uploader>
+                        <div style="padding-bottom:55.25%;"
+                            class="w-100 position-relative h-0 border-radius-base-sm  border-input overflow-hidden gray xl">
+                            <img style="object-fit: cover;"
+                                class="position-absolute inset-0 w-100 h-100 uploder-target1"
+                                src="{{ Vite::asset('resources/assets/img/demo/course/3.png') }}"
+                                alt="1">
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <v-uploader :simple-uploader="true" target-element=".uploder-target2" entity-type="cms_hooks" entity-id="14"
+                            uploader-text="2آپلود لوگو" thumb-class="full-width" key-name="documents">
+                        </v-uploader>
+                        <div style="padding-bottom:55.25%;"
+                            class="w-100 position-relative h-0 border-radius-base-sm  border-input overflow-hidden gray">
+                            <img style="object-fit: cover;"
+                                class="position-absolute inset-0 w-100 h-100 uploder-target2"
+                                src=""
+                                alt="2">
+                        </div>
+
+                    </div>
+                </div>
                 <v-uploader clear-media="1" entity-type="cms_posts" entity-id="1531">
                 </v-uploader>
                 <hr>
@@ -44,9 +72,9 @@
                     <div class="col-8"></div>
                     <div class="col-4 d-flex mb-3 mb-sm-0">
                         @php
-                            $unique_id = create_unique_id();
+                        $unique_id = create_unique_id();
                         @endphp
-                        <v-uploader :simple-uploader="true"  unique-id="{{ $unique_id }}" collection-name="support"
+                        <v-uploader :simple-uploader="true" unique-id="{{ $unique_id }}" collection-name="support"
                             uploader-text="آپلود فایل">
                         </v-uploader>
                         <input type="hidden" name="unique_id" value="{{ $unique_id }}">

@@ -145,3 +145,25 @@ export const emitEndUploadingFile = () => {
     console.log(error);
   }
 };
+
+export const setTargetElementImg=(targetElement, result)=>{
+  if (targetElement.hasAttribute('src')) {
+    targetElement.src = result.url;   
+    targetElement.parentElement.classList.remove('spinner-center');
+  } else {
+    targetElement.style.backgroundImage = `url(${result.url})`;
+    targetElement.style.width = '100%';
+    targetElement.style.height = result.dimension.height;
+    targetElement.classList.remove('spinner-center');
+
+  }
+};
+
+export const handleTargetElmLoading=(targetElement)=>{
+  if (targetElement.hasAttribute('src')) {
+    targetElement.src = '';
+    targetElement.parentElement.classList.add('spinner-center');
+  } else {
+    targetElement.classList.add('spinner-center');
+  }
+}
