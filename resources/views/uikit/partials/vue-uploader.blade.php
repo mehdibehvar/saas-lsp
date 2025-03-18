@@ -16,7 +16,7 @@
                             uploader-text="1آپلود لوگو" thumb-class="full-width" key-name="documents">
                         </v-uploader>
                         <div style="padding-bottom:55.25%;"
-                            class="w-100 position-relative h-0 border-radius-base-sm  border-input overflow-hidden gray xl">
+                            class="w-100 position-relative h-0 border-radius-base-sm  border-input overflow-hidden gray xl d-flex justify-content-center">
                             <img style="object-fit: cover;"
                                 class="position-absolute inset-0 w-100 h-100 uploder-target1"
                                 src="{{ Vite::asset('resources/assets/img/demo/course/3.png') }}"
@@ -28,7 +28,7 @@
                             uploader-text="2آپلود لوگو" thumb-class="full-width" key-name="documents">
                         </v-uploader>
                         <div style="padding-bottom:55.25%;"
-                            class="w-100 position-relative h-0 border-radius-base-sm  border-input overflow-hidden gray">
+                            class="w-100 position-relative h-0 border-radius-base-sm  border-input overflow-hidden gray d-flex justify-content-center">
                             <img style="object-fit: cover;"
                                 class="position-absolute inset-0 w-100 h-100 uploder-target2"
                                 src=""
@@ -41,7 +41,7 @@
                             uploader-text="3آپلود لوگو" thumb-class="full-width" key-name="documents">
                         </v-uploader>
                         <div style="padding-bottom:55.25%; background-image: url('https://slidemodel.com/wp-content/uploads/FF0417-01-free-certificate-template-16x9-1.jpg');"
-                            class="w-100 uploder-target5 position-relative h-0 border-radius-base-sm  border-input overflow-hidden gray">
+                            class="w-100 uploder-target5 position-relative h-0 border-radius-base-sm  border-input overflow-hidden gray d-flex justify-content-center">
                      
                         </div>
 

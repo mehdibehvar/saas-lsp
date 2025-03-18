@@ -6,6 +6,7 @@ import useAttachmentManagement from './useAttachmentManagement';
 import useGeneralUploader, {
   setTargetElementImg,
 handleTargetElmLoading,
+handleRemoveTargetElmLoading,
 } from './useGeneralUploader';
 import ListRow from './ListRow.vue';
 import DropZone from './DropZone.vue';
@@ -214,9 +215,11 @@ const uploadMedia = async (refreshAfterUpload, formData, uploadUrl) => {
       fileInput.value.value = '';
       fileChoosed.value = false;
     }
-  } catch (error) {
+  } catch (error) {   
     throw new Error(error);
-  }
+  }finally{
+    handleRemoveTargetElmLoading(targetElement.value);
+   }
 };
 
 const handlePreViewLoading = (status) => {

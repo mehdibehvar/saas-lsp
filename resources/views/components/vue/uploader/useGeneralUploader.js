@@ -149,13 +149,10 @@ export const emitEndUploadingFile = () => {
 export const setTargetElementImg=(targetElement, result)=>{
   if (targetElement.hasAttribute('src')) {
     targetElement.src = result.url;   
-    targetElement.parentElement.classList.remove('spinner-center');
   } else {
     targetElement.style.backgroundImage = `url(${result.url})`;
     targetElement.style.width = '100%';
     targetElement.style.height = result.dimension.height;
-    targetElement.classList.remove('spinner-center');
-
   }
 };
 
@@ -164,7 +161,13 @@ export const handleTargetElmLoading=(targetElement)=>{
     targetElement.src = '';
     targetElement.parentElement.classList.add('spinner-center');
   } else {
-    targetElement.style.backgroundImage = `url('')`;
     targetElement.classList.add('spinner-center');
   }
 }
+export const handleRemoveTargetElmLoading=(targetElement)=>{
+  if (targetElement.hasAttribute('src')) {   
+    targetElement.parentElement.classList.remove('spinner-center');
+  } else {
+    targetElement.classList.remove('spinner-center');
+  }
+};
