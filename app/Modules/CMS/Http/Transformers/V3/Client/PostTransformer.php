@@ -20,7 +20,6 @@ namespace App\Modules\CMS\Http\Transformers\V3\Client;
 use App\Core\Term\Http\Transformers\V3\Client\TermTransformer;
 use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 use App\Modules\CMS\Entities\Post;
-use App\Modules\CMS\Repositories\PostRepository;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
@@ -30,11 +29,12 @@ class PostTransformer extends BaseTransformer
     protected array $additionalFields = [
         'icon',
         'views',
-        'related_posts'
     ];
+
     protected array $defaultIncludes = [
         'author',
     ];
+
     protected array $availableIncludes = [
         'user',
         'mainCategory',
@@ -100,29 +100,12 @@ class PostTransformer extends BaseTransformer
     }
 
     /**
-     * Get related posts based on categories and tags.
-     *
-     * @return Collection
-     *
-     * @author Behnam Moradi
-     */
-    public function addRelatedPosts(Post $post)
-    {
-        $repository = app(PostRepository::class);
-
-        return $repository->getRelatedPosts($post);
-    }
-
-    /**
      *  Get the icon class name based on post type.
-     *
-     * @param Post $post
-     * @return string
      *
      * @author Mohammadrasoul Asghari
      */
     public function addIcon(Post $post): string
     {
-      return $post->type->icon();
+        return $post->type->icon();
     }
 }
