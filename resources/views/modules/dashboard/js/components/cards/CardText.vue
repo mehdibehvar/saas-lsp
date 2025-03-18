@@ -1,21 +1,25 @@
 <template>
-  <div class="subtitle">
-    <template v-for="(subtitle, index) in subtitles">
-      <span class="fa-number d-inline-block">
-        {{ subtitle }}
-      </span>
-      <span>{{ subtitles.length - 1 !== index ? ', ' : '' }}</span>
-    </template>
+  <div class="subtitle" v-if="subtitles.length">
+    <span
+        v-for="(subtitle, index) in subtitles"
+        :key="index"
+        class="d-inline-block"
+    >
+      {{ subtitle.value }}
+      <span v-if="index < subtitles.length - 1">, </span>
+    </span>
   </div>
+  <div v-else class="subtitle text-muted"></div>
 </template>
 
 <script>
 export default {
   name: 'CardText',
   props: {
-    subtitles: Array,
+    subtitles: {
+      type: Array,
+      default: () => [],
+    },
   },
 };
 </script>
-
-<style scoped></style>

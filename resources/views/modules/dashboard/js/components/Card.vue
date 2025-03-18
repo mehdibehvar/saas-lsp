@@ -2,23 +2,28 @@
   <section class="transparent">
     <div class="card-info grid row row-fix mb-2 mb-sm-0 align-items-stretch">
       <div
-        v-for="(option, index) in data"
-        :class="['col-xl-' + option.size.small, 'col-' + option.size.large]"
+          v-for="(option, index) in data"
+          :key="index"
+          :class="[
+          `col-xl-${option.size.small}`,
+          `col-${option.size.large}`,
+          'card-item'
+        ]"
       >
-        <div class="item active" :style="'--color-active: ' + option.color">
-          <i class="icon" :class="[option.icon.size, option.icon.name]"></i>
+        <div class="item active" :style="`--color-active: ${option.color}`">
+          <i
+              v-if="option.icon.name"
+              :class="[option.icon.size, option.icon.name]"
+              class="icon"
+          ></i>
           <div class="text">
-            <span class="title fa-number" v-if="option.title">{{
-              option.title
-            }}</span>
+            <span class="title" v-if="option.title">{{ option.title }}</span>
             <component
-              :is="option.type"
-              :subtitles="option.subtitles"
-              :key="index"
+                :is="resolveComponent(option.type)"
+                :subtitles="option.subtitles"
+                :key="index"
             ></component>
-            <div class="overlay fa-number" v-if="option.overlay">
-              {{ option.overlay }}
-            </div>
+            <div class="overlay" v-if="option.overlay">{{ option.overlay }}</div>
           </div>
         </div>
       </div>
@@ -27,21 +32,26 @@
 </template>
 
 <script>
-import Text from './cards/CardText.vue';
-import Rate from './cards/CardRate.vue';
-import Score from './cards/CardScore.vue';
+import {defineAsyncComponent} from 'vue';
 
 export default {
   name: 'Card',
   props: {
-    data: Array,
+    data: {
+      type: Array,
+      required: true,
+      default: () => [],
+    },
   },
-  components: {
-    Text,
-    Rate,
-    Score,
+  methods: {
+    resolveComponent(type) {
+      const components = {
+        text: defineAsyncComponent(() => import('./cards/CardText.vue')),
+        rate: defineAsyncComponent(() => import('./cards/CardRate.vue')),
+        score: defineAsyncComponent(() => import('./cards/CardScore.vue')),
+      };
+      return components[type] || Text;
+    },
   },
 };
 </script>
-
-<style scoped></style>
