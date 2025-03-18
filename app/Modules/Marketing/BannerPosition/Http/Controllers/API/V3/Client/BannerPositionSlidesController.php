@@ -3,11 +3,14 @@
 namespace App\Modules\Marketing\BannerPosition\Http\Controllers\API\V3\Client;
 
 use App\Http\Controllers\BaseClientAPIController;
+use App\Modules\Marketing\BannerPosition\Criterias\CurrentlyDisplayableBannerCriteria;
 use App\Modules\Marketing\BannerPosition\Repositories\BannerPositionSlidesRepository;
 use App\Modules\Marketing\BannerPosition\Http\Transformers\V3\Client\BannerPositionSlidesTransformer;
 use App\Modules\Marketing\BannerPosition\Http\Requests\V3\Client\BannerPositionSlidesStoreRequest;
 use App\Modules\Marketing\BannerPosition\Http\Requests\V3\Client\BannerPositionSlidesUpdateRequest;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Prettus\Repository\Exceptions\RepositoryException;
 
 class BannerPositionSlidesController extends BaseClientAPIController
 {
@@ -16,14 +19,23 @@ class BannerPositionSlidesController extends BaseClientAPIController
         parent::__construct(resolve(BannerPositionSlidesRepository::class), resolve(BannerPositionSlidesTransformer::class));
     }
 
-    /* // in base controller we have index method
-       // If you want to overwrite index method un-comment it:
+    /**
+     * @throws RepositoryException
+     */
     public function index(Request $request): JsonResponse
     {
-       // You can get response and work on it by un-comment:
-       // $response = parent::index($request);
+        $this->repository
+            ->pushCriteria(
+                criteria: resolve(CurrentlyDisplayableBannerCriteria::class)
+            );
+
+        if (!$request->has('orderBy')) {
+            $this->repository->orderBy(column: 'sort_order');
+            info('executed');
+        }
+
+        return parent::index($request);
     }
-    */
 
     /* // in base controller we have keyValList method
        // If you want to overwrite keyValList method un-comment it:

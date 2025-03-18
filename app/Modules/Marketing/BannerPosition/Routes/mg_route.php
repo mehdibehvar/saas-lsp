@@ -18,7 +18,7 @@ declare(strict_types = 1);
 use App\Collections\V3RouteControllerCollection;
 use App\DTOs\V3RouteControllerDTO;
 use App\Modules\Marketing\BannerPosition\Http\Controllers\API\V3\Admin\BannerPositionController;
-use App\Modules\Marketing\BannerPosition\Http\Controllers\API\V3\Client\BannerPositionSlidesController;
+use App\Modules\Marketing\BannerPosition\Http\Controllers\API\V3\Admin\BannerPositionSlidesController;
 use App\Utilities\V3RoutesAdaptor;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;

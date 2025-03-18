@@ -47,5 +47,6 @@ class BannerPositionSlideValidator extends EntityValidator
     public function prepareForValidation(): void
     {
         $this->requestData['is_active'] = $this->requestData['is_active'] ?? 0;
+        $this->requestData['starts_at'] = $this->requestData['starts_at'] ?? now();
     }
 }

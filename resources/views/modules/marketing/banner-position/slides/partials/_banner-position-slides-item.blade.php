@@ -24,7 +24,7 @@
                     <div class="title fw-700">
                         <span>
                             <div class="md">بازه نمایش</div>
-                            <small class="subtitle">{{$bannerPositionSlide->starts_at?->human->dayMonth}} تا {{$bannerPositionSlide->ends_at?->human->dayMonth}}</small>
+                            <small class="subtitle">{{$bannerPositionSlide->banner_show_time}}</small>
                         </span>
                     </div>
                 </div>
