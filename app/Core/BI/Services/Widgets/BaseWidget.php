@@ -61,6 +61,11 @@ abstract class BaseWidget
             $transform['has_filter'] = true;
         }
 
+        if ($structure->hasSelect()) {
+            $transform['has_select'] = true;
+            $transform['select_option'] = $structure->getSelectOption();
+        }
+
         if ($structure->getExtra()) {
             $transform = array_merge($transform, $structure->getExtra());
         }

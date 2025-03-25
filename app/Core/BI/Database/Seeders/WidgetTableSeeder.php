@@ -260,5 +260,13 @@ class WidgetTableSeeder extends Seeder
             'is_active' => 0,
             'payload' => ['thumbnail' => Vite::asset('resources/assets/img/widget-manager/hlms-stats.webp')],
         ]);
+
+        Widget::query()->updateOrCreate(['slug' => 'course-status'], [
+            'title' => 'وضعیت دوره‌ها',
+            'required_modules' => ['lms'],
+            'order' => 11,
+            'is_active' => 0,
+            'payload' => ['thumbnail' => Vite::asset('resources/assets/img/widget-manager/hlms-stats.webp')],
+        ]);
     }
 }

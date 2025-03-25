@@ -8,11 +8,11 @@
         <select class="sm" :name="item.name" onchange="this.form.submit()">
           <option value="">{{ item.placeholder }}</option>
           <option
-            v-for="(value, key) in item.options"
-            :value="key"
-            :selected="key === getDefault(item.name)"
+            v-for="option in item.options"
+            :value="option[item.valueKey]"
+            :selected="Number(option[item.valueKey]) === Number(getDefault(item.name))"
           >
-            {{ value }}
+            {{ option[item.textKey] }}
           </option>
         </select>
       </div>

@@ -3,6 +3,7 @@
 namespace App\Core\BI\Services\Widgets;
 
 use App\Core\BI\Services\Types\Filter;
+use App\Core\BI\Services\Types\SelectFilter;
 use App\Core\BI\Services\Types\Structure;
 use App\Modules\LMS\Product\Entities\Product;
 
@@ -21,13 +22,16 @@ class TeacherFilterWidget extends BaseWidget
                 fn ($query) => $query->where('user_id', $this->user->id)
             )
             ->get(['id', 'title'])
-            ->pluck('title_short', 'id')
             ->toArray();
 
         return (new Filter())
             ->makeSelect(
-                'course',
-                $options,
+                new SelectFilter(
+                    name: 'course',
+                    options: $options,
+                    valueKey: 'id',
+                    textKey: 'title'
+                )
             )
             ->makeInputSearch('search');
     }

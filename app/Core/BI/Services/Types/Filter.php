@@ -12,10 +12,10 @@ class Filter extends BaseType
         return $this;
     }
 
-    public function makeSelect(string $name, array $options, string $placeholder = 'انتخاب کنید'): self
+    public function makeSelect(SelectFilter $selectFilter): self
     {
         $type = 'select';
-        $this->options[] = compact('type', 'name', 'options', 'placeholder');
+        $this->options[] = compact('type') + $selectFilter->toArray();
 
         return $this;
     }

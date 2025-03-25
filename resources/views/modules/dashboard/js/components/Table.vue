@@ -14,11 +14,14 @@
       </thead>
       <tbody>
         <tr v-for="tr in data.body">
-          <td v-for="(td, index) in tr" :key="index">
+          <td v-for="(td, index) in tr" :key="index" :class="{ 'text-end': index === 0 }">
             <template v-if="td instanceof Object">
-              <span v-if="td.type === 'tooltip'" :data-tooltip="td.tooltip">{{
-                td.text
-              }}</span>
+              <div v-if="td.type === 'avatar'">
+                <img class="avatar lg" :src="td.url ?? ''"
+                     :data-tooltip="td.tooltip" :alt="td.tooltip">
+                <span>{{ td.title }}</span>
+              </div>
+              <span v-if="td.type === 'tooltip'" :data-tooltip="td.tooltip">{{ td.text }}</span>
               <span
                 v-if="td.type === 'ajax'"
                 @click="loadModal(td.url)"
@@ -48,6 +51,7 @@
         </tr>
       </tbody>
     </table>
+    <pagination :perv-page="data.perv_page" :next-page="data.next_page" @update-data="updateData"/>
   </div>
 
   <Modal :show-modal="showModal" :data="modalData" @close="toggleModal"></Modal>
@@ -55,11 +59,13 @@
 
 <script>
 import Modal from './Modal.vue';
+import Pagination from './partials/Pagination.vue';
 
 export default {
   name: 'Table',
   components: {
     Modal,
+    Pagination,
   },
   emits: ['update-data'],
   props: {
@@ -90,6 +96,12 @@ export default {
     },
     toggleModal(show) {
       this.showModal = show;
+    },
+    async updateData(url) {
+      if (!url) {
+        return;
+      }
+      this.$emit('update-data', url, this.index);
     },
   },
 };
