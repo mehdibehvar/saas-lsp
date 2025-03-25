@@ -9,17 +9,18 @@
 $unique_id = create_unique_id();
 ?>
 <form class="content row" enctype="multipart/form-data" method="post" data-after-success="refresh" data-jsc="ajax-form"
-    action="{{ safe_route('marketing.banner-position.slide.save') }}">
+    action="{{ isset($bannerPositionSlide) ? safe_route('marketing.bannerposition.api.admin.v3.banner-position-slides.update',$bannerPositionSlide->id) : safe_route('marketing.bannerposition.api.admin.v3.banner-position-slides.store') }}">
     @csrf
     <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
     <input type="hidden" name="backurl"
         value="{{ $backUrl }}">
     <input type="hidden" name="banner_position_id" value="{{$bannerPosition->id}}">
-    <input type="hidden" name="unique_id" value="{{ $unique_id}}">
+    @if($bannerPositionSlide)
+        @method('PUT')
+    @else
+        <input type="hidden" name="unique_id" value="{{ $unique_id}}">
+    @endif
 
-    @isset($bannerPositionSlide)
-        <input type="hidden" name="banner_position_slide_id" value="{{ $bannerPositionSlide->id }}">
-    @endisset
     @if ($bannerPosition->banner_type === \App\Modules\Marketing\BannerPosition\Enums\BannerPositionType::Image->value)
         <div class="col-lg-3 col-12">
             @if(!isset($bannerPositionSlide))

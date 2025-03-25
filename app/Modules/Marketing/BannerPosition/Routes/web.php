@@ -15,12 +15,4 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-use App\Modules\Marketing\BannerPosition\Http\Controllers\BannerPositionSlidesController;
 use Illuminate\Support\Facades\Route;
-
-Route::prefix('marketing/banner-position')->name('marketing.banner-position.')->group(static function (): void {
-    Route::prefix('slide')->name('slide.')->group(static function (): void {
-        Route::post('save', [BannerPositionSlidesController::class, 'save'])->name('save');
-        Route::post('updateOrder', [BannerPositionSlidesController::class, 'updateOrder'])->name('update-order');
-    });
-});

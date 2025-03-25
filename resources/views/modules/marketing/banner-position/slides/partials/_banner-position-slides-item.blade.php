@@ -1,7 +1,7 @@
 <div class="nestable sortable-item"
      data-id="{{ $bannerPositionSlide->id }}"
      data-order="{{ $bannerPositionSlide->sort_order }}"
-     data-route="{{ route('marketing.banner-position.slide.update-order') }}">
+     data-route="{{ route('marketing.bannerposition.api.admin.v3.banner-position-slides.update-order') }}">
     <div class="list-row sm grid">
         <div class="content">
             <div class="scrollable">
