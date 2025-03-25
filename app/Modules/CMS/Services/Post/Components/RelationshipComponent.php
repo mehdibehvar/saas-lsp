@@ -20,6 +20,7 @@ namespace App\Modules\CMS\Services\Post\Components;
 use App\Core\Term\Repositories\TermRepository;
 use App\Modules\CMS\DTOs\PostDTO;
 use App\Modules\CMS\Entities\Post;
+use App\Core\RelatedEntity\Services\RelatedEntitiesService;
 use App\Modules\CMS\Services\Post\Components\Contracts\PostOperationComponentInterface;
 
 /**
@@ -69,6 +70,8 @@ class RelationshipComponent implements PostOperationComponentInterface
         if (null !== $dto->personaIds) {
             $post->personas()->sync($dto->personaIds);
         }
+
+        RelatedEntitiesService::update($post);
 
         return $post;
     }

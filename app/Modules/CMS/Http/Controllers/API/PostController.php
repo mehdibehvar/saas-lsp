@@ -86,8 +86,6 @@ class PostController extends Controller
             });
         }
 
-        RelatedEntitiesService::update($post);
-
         $postGalleries = MediaTransformUtility::handleMany($post, MediaCollectionEnum::GALLERY);
         $postMedia = MediaTransformUtility::handleMany($post, MediaCollectionEnum::MEDIA);
         $post->media_transformed = array_merge(
