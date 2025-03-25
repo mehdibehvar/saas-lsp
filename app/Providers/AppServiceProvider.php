@@ -19,11 +19,13 @@ namespace App\Providers;
 
 use App\Core\General\Utilities\DBUtilities;
 use App\Core\Switcher\Services\Switcher;
+use App\Observers\GlobalObserver;
 use App\Services\Cache\CollectCacheModel;
 use App\Services\Cache\EloquentEventCacheManager;
 use Barryvdh\LaravelIdeHelper\IdeHelperServiceProvider;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Bus;
@@ -130,6 +132,8 @@ class AppServiceProvider extends ServiceProvider
             return CollectCacheModel::getInstance();
         });
         $this->listenEloquentEvent();
+
+        $this->registerGlobalObserver();
     }
 
     private function loadCurrentUserVariableInViews(): void
@@ -165,5 +169,26 @@ class AppServiceProvider extends ServiceProvider
     {
         Builder::mixin(new \App\Mixins\BuilderMixin());
         Blueprint::mixin(new \App\Mixins\BlueprintMixin());
+    }
+
+    private function registerGlobalObserver(): void
+    {
+        $globalObserver = new GlobalObserver();
+
+        // Add event names here when you need to observe them globally
+        $events = [
+           'deleted',
+        ];
+
+        foreach ($events as $event) {
+            if (method_exists($globalObserver, $event)) {
+                Event::listen(
+                    "eloquent.{$event}: *",
+                    static function ($eventName, array $data) use ($globalObserver, $event): void {
+                       $globalObserver->{$event}($data[0]);
+                    }
+                );
+            }
+        }
     }
 }

@@ -34,7 +34,7 @@
                 </div>
             </div>
             <div class="content tab-content active">
-                <div class="padding-x">
+                <div class="padding-x sortable-items">
                     @forelse($data['BannerPositionSlidesIndexData']->result->items() as $bannerPositionSlide)
                         @relativeInclude('partials._banner-position-slides-item', compact('bannerPositionSlide'))
                     @empty

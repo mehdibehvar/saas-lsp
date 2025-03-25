@@ -1,10 +1,24 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
 
 namespace App\Modules\Marketing\Providers;
 
-use Illuminate\Support\Facades\View;
+use App\Modules\Marketing\BannerPosition\Entities\BannerPositionSlides;
+use App\Modules\Marketing\BannerPosition\Observers\BannerPositionSlideObserver;
 use Illuminate\Support\ServiceProvider;
 
 class MarketingServiceProvider extends ServiceProvider
@@ -13,21 +27,21 @@ class MarketingServiceProvider extends ServiceProvider
 
     protected string $moduleNameLower = 'marketing';
 
-    public function boot()
+    public function boot(): void
     {
         $this->registerConfig();
         $this->loadMigrationsFrom(module_path($this->moduleName, 'Database/Migrations'));
         $this->loadMigrations();
     }
 
-    public function register()
+    public function register(): void
     {
         $this->app->register(RouteServiceProvider::class);
         $this->app->register(PoliciesServiceProvider::class);
-        $this->app->register(EventServiceProvider::class);
+        $this->app->register(MarketingEventServiceProvider::class);
     }
 
-    protected function registerConfig()
+    protected function registerConfig(): void
     {
         $configs = [
             'utmLog' => 'UtmLog/Config/utmLog.php',
@@ -41,7 +55,7 @@ class MarketingServiceProvider extends ServiceProvider
         }
     }
 
-    private function loadMigrations()
+    private function loadMigrations(): void
     {
         $migrations = [
             'PageEditor/Database/Migrations',

@@ -1,6 +1,19 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
 
 use App\Collections\V3RouteControllerCollection;
 use App\DTOs\V3RouteControllerDTO;
@@ -25,8 +38,10 @@ Route::prefix('marketing/banner-position')
             url: 'list',
             viewPath: 'modules.marketing.banner-position.list',
         )
-            ->name('list');
-    });
+            ->name('list')
+        ;
+    })
+;
 
 Route::prefix('marketing/banner-position')
     ->middleware(['auth'])
@@ -40,6 +55,8 @@ Route::prefix('marketing/banner-position')
                     controllerMethod: 'index',
                     v3Params: function (Request $request) {
                         $filters = $request->all();
+                        $filters['orderBy']  = 'sort_order';
+                        $filters['sortedBy'] = 'asc';
 
                         if ($request->filled('s')) {
                             $search = $request->get('s');

@@ -1,8 +1,16 @@
-<div class="nestable">
+<div class="nestable sortable-item"
+     data-id="{{ $bannerPositionSlide->id }}"
+     data-order="{{ $bannerPositionSlide->sort_order }}"
+     data-route="{{ route('marketing.banner-position.slide.update-order') }}">
     <div class="list-row sm grid">
         <div class="content">
             <div class="scrollable">
-
+                <div class="list-col full text-secondary-50">
+                    <i class="icon si-arrows-move-2-r fs-28 item-handle"></i>
+                </div>
+                <span class="title md">
+                     <span class="item-order p-1 fs-20 fw-700">{{ $bannerPositionSlide->sort_order }}</span>
+                 </span>
                 <img class="avatar lg border-radius-0" src="{{ $bannerPositionSlide->image->url ?? '' }}">
                 <div class="list-col md d-flex">
                     <div class="title fw-700">
