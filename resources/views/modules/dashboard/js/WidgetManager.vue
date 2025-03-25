@@ -15,6 +15,7 @@ const isLoading = ref(true);
 const isTabLoading = ref(false);
 const result = ref(null);
 const options = ref([]);
+const queryParams = ref({});
 const props = defineProps({
   url: String,
 });
@@ -80,6 +81,7 @@ const getTabData = async (index, tab) => {
   await updateData(props.url + '/' + tab.method, index);
 };
 const filters = async (filters) => {
+  queryParams.value = removeNullValues({...queryParams.value, ...filters});
 
   let methodsLoaded = options.value
     .filter((d) => d.load === true)
@@ -88,14 +90,19 @@ const filters = async (filters) => {
     })
     .join('&');
 
-  let queryParam = Object.keys(filters)
-    .map((key) => key + '=' + filters[key])
+  let queryParam = Object.keys(queryParams.value)
+    .map((key) => key + '=' + queryParams.value[key])
     .join('&');
   let newFilterUrl = props.url + '?' + queryParam + '&' + methodsLoaded;
 
   await fetchData(newFilterUrl);
   setOptions(result.value);
 };
+const removeNullValues = (params) => {
+  return Object.entries({...params, ...filters})
+      .filter(([_, v]) => v != null)
+      .reduce((acc, [k, v]) => ({...acc, [k]: v}), {});
+}
 const updateData = async (url, index) => {
   isTabLoading.value = true;
   await fetchData(url);

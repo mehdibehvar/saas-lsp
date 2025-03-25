@@ -93,17 +93,8 @@ export default {
       if (this.$refs.enddatepicker.attributes.hasOwnProperty('data-gdate') && this.$refs.enddatepicker.value) {
         endDate = this.$refs.enddatepicker.attributes.getNamedItem('data-gdate').value;
       }
-      if (startDate) {
-        filters.start_date = startDate;
-      } else if ('start_date' in filters) {
-        delete filters.start_date;
-      }
-
-      if (endDate) {
-        filters.end_date = endDate;
-      } else if ('end_date' in filters) {
-        delete filters.end_date;
-      }
+      filters.start_date = startDate;
+      filters.end_date = endDate;
 
       this.$emit('filters', filters);
     },
