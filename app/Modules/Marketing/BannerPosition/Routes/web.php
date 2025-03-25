@@ -22,6 +22,5 @@ Route::prefix('marketing/banner-position')->name('marketing.banner-position.')->
     Route::prefix('slide')->name('slide.')->group(static function (): void {
         Route::post('save', [BannerPositionSlidesController::class, 'save'])->name('save');
         Route::post('updateOrder', [BannerPositionSlidesController::class, 'updateOrder'])->name('update-order');
-        Route::post('{bannerPositionSlide}/delete', [BannerPositionSlidesController::class, 'delete'])->name('delete');
     });
 });

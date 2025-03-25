@@ -69,13 +69,4 @@ class BannerPositionSlidesController
 
         return JsonResponse::success(msg: "ترتیب بنر {$slide->sort_order} به روز رسانی شد و در جایگاه {$orderUpdateParams->newIndex} قرار گرفت.");
     }
-
-    public function delete(BannerPositionSlides $bannerPositionSlide): HttpJsonResponse|ResourceCollection
-    {
-        $isDeleted = $bannerPositionSlide->delete();
-
-        if (!$isDeleted) return JsonResponse::error('مشکلی در حذف بنر رخ داد.');
-
-        return JsonResponse::success('بنر با موفقیت حذف شد.');
-    }
 }
