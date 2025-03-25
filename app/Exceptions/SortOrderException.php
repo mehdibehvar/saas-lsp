@@ -20,7 +20,6 @@ namespace App\Exceptions;
 class SortOrderException extends TechnicalException
 {
     public const ADJUSTMENT_FAILED = 'Item reordering operation failed => :message';
-    public const DUPLICATE_DETECTION_FAILED = 'Failed to detect duplicate sort orders => :message';
     public const DUPLICATE_RESOLUTION_FAILED = 'Failed to resolve duplicate sort orders => :message';
     public const RECORD_UPDATE_FAILED = 'Failed to update sort order for record ID :id => :message';
 
@@ -30,14 +29,6 @@ class SortOrderException extends TechnicalException
     public static function sortOrderError($message): self
     {
         return new self(str_replace(':message', $message, self::ADJUSTMENT_FAILED));
-    }
-
-    /**
-     * Error during duplicate detection phase.
-     */
-    public static function duplicateDetectionFailed($message): self
-    {
-        return new self(str_replace(':message', $message, self::DUPLICATE_DETECTION_FAILED));
     }
 
     /**
