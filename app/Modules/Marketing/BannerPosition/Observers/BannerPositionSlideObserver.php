@@ -25,7 +25,7 @@ class BannerPositionSlideObserver
     {
         if (!$model->isDirty('is_active')) return;
 
-        if ($model->is_active == 1) $model->sort_order = $model::findNextSortPositionFor([
+        if ($model->is_active == 1) $model->sort_order = $model::findLastSortPosition([
             "banner_position_id" => $model->banner_position_id,
             "is_active" => true,
         ]);

@@ -7,6 +7,7 @@ use App\Helpers\MediaHelper;
 use App\Http\Controllers\BaseAdminAPIController;
 
 use App\Http\Requests\Api\Admin\BaseSortOrderRequest;
+use App\Modules\Marketing\BannerPosition\Mappers\BannerSlideMapper;
 use App\Modules\Marketing\BannerPosition\Repositories\BannerPositionSlidesRepository;
 use App\Modules\Marketing\BannerPosition\Http\Transformers\V3\Admin\BannerPositionSlidesTransformer;
 use App\Modules\Marketing\BannerPosition\Http\Requests\V3\Admin\BannerPositionSlidesStoreRequest;
@@ -14,7 +15,6 @@ use App\Modules\Marketing\BannerPosition\Http\Requests\V3\Admin\BannerPositionSl
 use App\Services\SortOrder\SortOrderService;
 use Exception;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Support\Arr;
 use Prettus\Validator\Exceptions\ValidatorException;
 
 class BannerPositionSlidesController extends BaseAdminAPIController
@@ -60,11 +60,13 @@ class BannerPositionSlidesController extends BaseAdminAPIController
      */
     public function store(BannerPositionSlidesStoreRequest $request): JsonResponse
     {
-        $uniqueId = $request->get('unique_id');
-        $data = Arr::except($request->validated(), ['unique_id']);
-        $model = $this->repository->create($data);
+        $data = BannerSlideMapper::requestMap($request);
+        $model = $this->repository->create($data->toArray());
 
-        MediaHelper::assignMedia($uniqueId, $model);
+        MediaHelper::assignMedia(
+            uniqueId: $request->get('unique_id'),
+            model: $model
+        );
 
         return $this->response->success(
             $this->transformer->transformOne($model)->toArray(),
@@ -77,7 +79,10 @@ class BannerPositionSlidesController extends BaseAdminAPIController
      */
     public function update(int $id, BannerPositionSlidesUpdateRequest $request): JsonResponse
     {
-        $model = $this->repository->update($request->validated(), $id);
+        $bannerSlide = $this->repository->find($id);
+        $data = BannerSlideMapper::requestMap($request, $bannerSlide);
+
+        $model = $this->repository->update($data->toArray(), $id);
 
         return $this->response->success(
             $this->transformer->transformOne($model)->toArray(),

@@ -54,7 +54,7 @@ trait SortableModel
             ->decrement(column: $sortingColumn);
     }
 
-    public static function findNextSortPositionFor(array $conditions = []): int
+    public static function findLastSortPosition(array $conditions = []): int
     {
         $instance = new static;
         $query = $instance->newQuery();

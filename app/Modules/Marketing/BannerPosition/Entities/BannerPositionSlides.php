@@ -55,7 +55,19 @@ class BannerPositionSlides extends BaseModel implements SortableEntity,HasCoreMe
     use SortableModel;
 
     protected $table = 'marketing_banner_position_slides';
-    protected $guarded = [];
+    protected $fillable = [
+        'banner_position_id',
+        'link',
+        'title',
+        'subtitle',
+        'color',
+        'bg_pattern',
+        'starts_at',
+        'ends_at',
+        'display_time_counter_hours',
+        'sort_order',
+        'is_active',
+    ];
 
     protected $casts = [
         'starts_at' => 'date',

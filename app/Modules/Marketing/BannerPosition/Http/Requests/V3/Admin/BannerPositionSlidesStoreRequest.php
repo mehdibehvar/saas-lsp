@@ -4,16 +4,15 @@ namespace App\Modules\Marketing\BannerPosition\Http\Requests\V3\Admin;
 
 use App\Http\Requests\BaseRequest;
 use App\Modules\Marketing\BannerPosition\Entities\BannerPosition;
-use App\Modules\Marketing\BannerPosition\Entities\BannerPositionSlides;
 
 class BannerPositionSlidesStoreRequest extends BaseRequest
 {
     public function rules()
     {
-        $bannerPositionSlidesTable = (new BannerPositionSlides())->getTable();
+        $bannerPositionTable = (new BannerPosition())->getTable();
 
         return [
-            'banner_position_slide_id' => ['nullable', 'exists:'.$bannerPositionSlidesTable.',id'],
+            'banner_position_id' => ['required', 'exists:'.$bannerPositionTable.',id'],
             'link' => ['nullable', 'url'],
             'title' => ['nullable', 'string'],
             'subtitle' => ['nullable', 'string'],
