@@ -51,12 +51,12 @@ class Listing extends BaseType
         return compact('type', 'score');
     }
 
-    public function paginate(LengthAwarePaginator|Paginator $model, string $url)
+    public function paginate(LengthAwarePaginator|Paginator $model, string $url): void
     {
         $currentPage = $model->currentPage();
 
         $this->nextPage($model->hasMorePages() ? $url.'?page='.($currentPage + 1) : null);
-        $this->prevPage($currentPage > 1 ? $url.'?page='.($currentPage - 1) : null);
+        $this->pervPage($currentPage > 1 ? $url.'?page='.($currentPage - 1) : null);
     }
 
     public function nextPage(string $url = null): self
@@ -66,9 +66,9 @@ class Listing extends BaseType
         return $this;
     }
 
-    public function prevPage(string $url = null): self
+    public function pervPage(string $url = null): self
     {
-        $this->options['prev_page'] = $url;
+        $this->options['perv_page'] = $url;
 
         return $this;
     }

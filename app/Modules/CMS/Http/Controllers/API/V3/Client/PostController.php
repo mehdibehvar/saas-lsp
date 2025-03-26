@@ -43,7 +43,21 @@ class PostController extends BaseClientAPIController
 
         $collection = $this->repository->paginate($request->get('per_page'));
 
-        return $this->response->success($this->transformer->transformMany($collection));
+        return $this->response->success($this->transformer->transformMany($collection)->toArray());
+    }
+
+    public function show(int|string $identifier, Request $request, ?string $field = 'id'): JsonResponse
+    {
+        $model = $this->repository
+            ->whereUnique($field, $identifier)
+            ->pushCriteria((new RequestCriteria($this->transformer, $request))->offCondition())
+            ->firstOrFail()
+        ;
+
+        $relatedPosts = $this->repository->getRelatedPosts($model);
+        $this->transformer->pushKeyValue('related_posts', $relatedPosts, $this->transformer);
+
+        return $this->response->success($this->transformer->transformOne($model)->toArray());
     }
 
     public function signal(BaseModel|int $model, BaseSignalRequest $request): JsonResponse
@@ -70,7 +84,7 @@ class PostController extends BaseClientAPIController
         }
         $collection = $this->repository->paginate($request->get('per_page'));
 
-        return $this->response->success($this->transformer->transformMany($collection));
+        return $this->response->success($this->transformer->transformMany($collection)->toArray());
     }
 
     /**

@@ -188,6 +188,7 @@ class DashboardTableSeeder extends Seeder
     private function educationDashboard(): void
     {
         $widgets[] = Widget::query()->where('slug', 'education-boxes')->first('id')->id;
+        $widgets[] = Widget::query()->where('slug', 'course-status')->first('id')->id;
 
         resolve(DashboardService::class)->updateOrCreate(new DashboardDTO(
             slug: 'education',

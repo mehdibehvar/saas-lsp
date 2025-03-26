@@ -1,5 +1,6 @@
 <script setup>
 import FilterBox from './components/filters/FilterBox.vue';
+import SelectBox from './components/filters/SelectBox.vue';
 import Loading from 'vue-loading-overlay';
 import { get } from '@assets/js/app/utilities/httpClient/httpClient';
 import {
@@ -14,6 +15,7 @@ const isLoading = ref(true);
 const isTabLoading = ref(false);
 const result = ref(null);
 const options = ref([]);
+const queryParams = ref({});
 const props = defineProps({
   url: String,
 });
@@ -39,21 +41,15 @@ const asyncComponents = {
 
 const currentComponent = computed(() => (type) => asyncComponents[type]);
 
-const updated = () => {
-  $('.fa-number').each(function (index, elm) {
-    $(elm).text(toFaNumber($(elm).text()));
-  });
-};
 const fetchData = async (url) => {
   const searchParams = new URLSearchParams(window.location.search).toString();
-  let newUrl = url;
   if (url.includes('?')) {
     url = url + '&' + searchParams;
   } else {
     url = url + '?' + searchParams;
   }
   try {
-    const response = await get(newUrl);
+    const response = await get(url);
 
     if (response.success === true) {
       result.value = response.data;
@@ -85,6 +81,7 @@ const getTabData = async (index, tab) => {
   await updateData(props.url + '/' + tab.method, index);
 };
 const filters = async (filters) => {
+  queryParams.value = removeNullValues({...queryParams.value, ...filters});
 
   let methodsLoaded = options.value
     .filter((d) => d.load === true)
@@ -93,14 +90,19 @@ const filters = async (filters) => {
     })
     .join('&');
 
-  let queryParam = Object.keys(filters)
-    .map((key) => key + '=' + filters[key])
+  let queryParam = Object.keys(queryParams.value)
+    .map((key) => key + '=' + queryParams.value[key])
     .join('&');
   let newFilterUrl = props.url + '?' + queryParam + '&' + methodsLoaded;
 
   await fetchData(newFilterUrl);
   setOptions(result.value);
 };
+const removeNullValues = (params) => {
+  return Object.entries({...params, ...filters})
+      .filter(([_, v]) => v != null)
+      .reduce((acc, [k, v]) => ({...acc, [k]: v}), {});
+}
 const updateData = async (url, index) => {
   isTabLoading.value = true;
   await fetchData(url);
@@ -110,7 +112,6 @@ const updateData = async (url, index) => {
 onMounted(async () => {
   await fetchData(props.url);
   if (result.value) setOptions(result.value);
-  updated();
 });
 </script>
 <template>
@@ -168,6 +169,7 @@ onMounted(async () => {
               </a>
             </div>
             <FilterBox v-if="result.has_filter" @filters="filters"></FilterBox>
+            <SelectBox v-if="result.has_select" :options="result.select_option" @filters="filters"></SelectBox>
           </div>
         </div>
         <div

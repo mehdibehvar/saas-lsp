@@ -13,24 +13,7 @@
       </div>
     </div>
 
-    <div id="container-pagination">
-      <div id="pagination">
-        <span
-          @click="getData(data.prev_page)"
-          v-if="data.prev_page"
-          class="blocks cursor-pointer"
-          data-tooltip="قبلی"
-          >&laquo;</span
-        >
-        <span
-          @click="getData(data.next_page)"
-          v-if="data.next_page"
-          class="blocks cursor-pointer"
-          data-tooltip="بعدی"
-          >&raquo;</span
-        >
-      </div>
-    </div>
+    <pagination :perv-page="data.perv_page" :next-page="data.next_page" @update-data="updateData"/>
   </div>
 </template>
 
@@ -41,6 +24,7 @@ import TitleSubtitle from './lists/ListTitleSubtitle.vue';
 import Button from './lists/ListButton.vue';
 import Score from './lists/ListScore.vue';
 import Icon from './lists/ListIcon.vue';
+import Pagination from './partials/Pagination.vue';
 
 export default {
   name: 'List',
@@ -51,18 +35,14 @@ export default {
     Button,
     Score,
     Icon,
+    Pagination,
   },
   props: {
     data: Object,
     index: Number,
   },
-  updated() {
-    $('.fa-number').each(function (index, elm) {
-      $(elm).text(toFaNumber($(elm).text()));
-    });
-  },
   methods: {
-    async getData(url) {
+    async updateData(url) {
       if (!url) {
         return;
       }
@@ -73,26 +53,5 @@ export default {
 </script>
 
 <style scoped>
-#container-pagination {
-  padding: 20px 0;
-}
 
-#pagination {
-  display: flex;
-  justify-content: center;
-}
-
-.blocks {
-  width: 40px;
-  line-height: 40px;
-  text-align: center;
-  border: 1px solid #dddddd;
-  display: inline-block;
-  text-decoration: none;
-  color: black;
-}
-
-.blocks:hover {
-  background-color: #dddddd;
-}
 </style>

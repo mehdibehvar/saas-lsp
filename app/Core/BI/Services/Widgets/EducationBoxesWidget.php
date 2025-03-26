@@ -50,7 +50,7 @@ class EducationBoxesWidget extends BaseWidget
                     number_format($lmsProductEventCount).' ایونت',
                 ],
                 ColorEnum::Primary,
-                'si-video-queue'
+                'si-video-library'
             )
             ->addCard(
                 number_format($enrollmentTotalCount).' دانشپذیر',
@@ -58,8 +58,8 @@ class EducationBoxesWidget extends BaseWidget
                     number_format($enrollmentPaidCount).' پرداختی',
                     number_format($enrollmentFreeCount).' رایگان',
                 ],
-                ColorEnum::Warning,
-                'si-user-alert',
+                ColorEnum::Success,
+                'si-users',
 
             )
             ->addCard(
@@ -68,8 +68,8 @@ class EducationBoxesWidget extends BaseWidget
                     number_format($facultyTeacherCount).' مدرس',
                     number_format($facultyMentorCount).' منتور',
                 ],
-                ColorEnum::Success,
-                'si-user-check'
+                ColorEnum::Warning,
+                'si-globe-r'
             )
             ->addCard(
                 'شاخص‌ها',
@@ -78,7 +78,7 @@ class EducationBoxesWidget extends BaseWidget
                     "$inactivePercent% غیرفعال",
                 ],
                 ColorEnum::Danger,
-                'si-checkbox-square'
+                'si-alert-triangle'
             );
     }
 

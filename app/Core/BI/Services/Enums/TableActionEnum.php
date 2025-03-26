@@ -7,6 +7,7 @@ enum TableActionEnum: string
     case Ajax = 'ajax';
     case Redirect = 'redirect';
     case Tooltip = 'tooltip';
+    case Avatar = 'avatar';
 
     public function ajaxColumn(string $icon, string $url): array
     {
@@ -24,5 +25,11 @@ enum TableActionEnum: string
     {
         $type = self::Tooltip->value;
         return compact('type', 'tooltip', 'text');
+    }
+
+    public function avatarColumn(string $url, string $tooltip, string $title): array
+    {
+        $type = self::Avatar->value;
+        return compact('type', 'url', 'tooltip', 'title');
     }
 }

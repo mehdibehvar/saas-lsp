@@ -5,6 +5,7 @@ import { incrementMonths, convertPersianToEnglishNumbers } from './useInvoice';
 import { toast } from '../../../../assets/js/app/toast';
 import DatePicker from 'vue3-persian-datetime-picker';
 import { DATE_FORMAT } from './constants';
+
 const props = defineProps({
   finalPrice: { type: Number, required: true },
   expiresAt: { type: String, required: false },
@@ -68,8 +69,15 @@ const calculateInstallments = () => {
   emit('updateInstallment', { installments: installments.value });
 };
 
-onMounted(async () => {
-  startDate.value = props.expiresAt;
+onMounted(() => {
+  if (props.expiresAt) {
+    startDate.value = props.expiresAt;
+  } else {
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    startDate.value = tomorrow.toISOString().split('T')[0];
+  }
+  calculateInstallments();
 });
 
 onMounted(() => {
@@ -177,6 +185,7 @@ watch(dueDate, (newValue) => {
 .performa-date-picker-absolute {
   max-width: 220px;
 }
+
 @media (max-width: 575.98px) {
   .performa-date-picker-absolute {
     max-width: 130px;

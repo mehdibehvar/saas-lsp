@@ -85,20 +85,16 @@ export default {
       if (this.period) {
         Object.assign(filters, { period: this.period });
       }
-      if (this.$refs.startdatepicker.attributes.hasOwnProperty('data-gdate')) {
-        Object.assign(filters, {
-          start_date:
-            this.$refs.startdatepicker.attributes.getNamedItem('data-gdate')
-              .value,
-        });
+      let startDate = null;
+      let endDate = null;
+      if (this.$refs.startdatepicker.attributes.hasOwnProperty('data-gdate') && this.$refs.startdatepicker.value) {
+        startDate = this.$refs.startdatepicker.attributes.getNamedItem('data-gdate').value;
       }
-      if (this.$refs.enddatepicker.attributes.hasOwnProperty('data-gdate')) {
-        Object.assign(filters, {
-          end_date:
-            this.$refs.enddatepicker.attributes.getNamedItem('data-gdate')
-              .value,
-        });
+      if (this.$refs.enddatepicker.attributes.hasOwnProperty('data-gdate') && this.$refs.enddatepicker.value) {
+        endDate = this.$refs.enddatepicker.attributes.getNamedItem('data-gdate').value;
       }
+      filters.start_date = startDate;
+      filters.end_date = endDate;
 
       this.$emit('filters', filters);
     },
