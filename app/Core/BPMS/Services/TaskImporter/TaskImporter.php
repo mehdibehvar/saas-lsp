@@ -17,13 +17,13 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Services\TaskImporter;
 
+use App\Core\BPMS\DTOs\ManualDispatchDTO;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Events\TasksImported;
 use App\Core\BPMS\Exceptions\DuplicateTaskException;
 use App\Core\BPMS\Repositories\TaskRepository;
 use App\Core\BPMS\Services\DistributionTask\DatetimeSelector\DatetimeSelectorMap;
-use App\Core\BPMS\Services\DistributionTask\ManualDispatcher\ManualDispatchDTO;
-use App\Core\BPMS\Services\DistributionTask\ManualDispatcher\ManualDispatcher;
+use App\Core\BPMS\Services\DistributionTask\ManualDispatcher;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\OwnerSelectorMap;
 use App\Core\BPMS\Services\TaskImporter\Exceptions\InvalidRecordException;
 use App\Core\User\Repositories\UserRepository;

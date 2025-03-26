@@ -6,8 +6,8 @@ use App\Collections\V3RouteControllerCollection;
 use App\Core\Notify\Http\Controllers\API\V3\Admin\ReceivedSmsController;
 use App\DTOs\V3RouteControllerDTO;
 use App\Utilities\V3RoutesAdaptor;
-use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
 
 Route::prefix('core/bpms/workflow/task/received-sms')
     ->middleware(['auth'])
