@@ -19,6 +19,7 @@ namespace App\Core\BPMS\Services\TaskImporter;
 
 use App\Core\General\Utilities\StringUtility;
 use Carbon\Exceptions\InvalidFormatException;
+use Hekmatinasser\Verta\Facades\Verta;
 use Illuminate\Support\Carbon;
 
 class RecordNormalizer
@@ -133,9 +134,7 @@ class RecordNormalizer
             return $record;
         }
 
-        $date = !empty($record['next_followup_date'])
-            ? Carbon::parse($record['next_followup_date'])
-            : Carbon::today();
+        $date = $this->getNextFollowupDate($record);
         $hour = !empty($record['next_followup_hour']) ? $record['next_followup_hour'] : 12;
         if (! is_numeric($hour)) {
             throw new InvalidFormatException();
@@ -144,5 +143,30 @@ class RecordNormalizer
         unset($record['next_followup_hour']);
 
         return $record;
+    }
+
+    private function getNextFollowupDate(array $record): Carbon
+    {
+        if (empty($record['next_followup_date'])) {
+            return Carbon::today();
+        }
+
+        if ($record['next_followup_date'] instanceof Carbon) {
+            return $record['next_followup_date'];
+        }
+
+        try {
+            if ($record['next_followup_date'] instanceof \DateTimeInterface) {
+                throw new InvalidFormatException();
+            }
+
+            if (is_string($record['next_followup_date'])) {
+                return Verta::parse($record['next_followup_date'])->toCarbon();
+            }
+        } catch (\Throwable $exception) {
+            throw new InvalidFormatException();
+        }
+
+        throw new InvalidFormatException();
     }
 }

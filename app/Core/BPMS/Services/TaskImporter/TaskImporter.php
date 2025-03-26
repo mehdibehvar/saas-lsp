@@ -56,10 +56,12 @@ class TaskImporter
         $this->response->createdBy = $this->importerDTO->currentUser;
 
         foreach ($this->importerDTO->records as $key => $record) {
+            $key += 2;
             $this->processRecord($record, $key, $defaultFollowupDate, $durationInMinute);
         }
 
         $this->dispatcher->dispatch(new TasksImported($this->response));
+
         return $this->response;
     }
 
@@ -76,25 +78,29 @@ class TaskImporter
             $record = $this->validateRecord($record, $defaultFollowupDate, $key);
             $defaultFollowupDate->addMinutes($durationInMinute);
         } catch (InvalidRecordException $exception) {
+            DB::rollBack();
             return $this->handleInvalidRecord($exception, $key, $record);
         } catch (InvalidFormatException) {
-            $this->response->incrementFailedCount();
-            $this->response->addFailedRecord($key);
+            DB::rollBack();
+            $this->response->invalidDateRecords[] = $key;
 
             return false;
         }
 
         try {
             $task = $this->createTask($record);
-            DB::commit();
-
-            $this->response->incrementStoredCount();
+            ++$this->response->storedCount;
             $this->dispatchTask($task, $record['next_followup_date']);
+            DB::commit();
 
             return true;
         } catch (DuplicateTaskException) {
+            DB::rollBack();
+
             return $this->handleDuplicateTask($key);
         } catch (\Throwable $exception) {
+            DB::rollBack();
+
             return $this->handleFailedTask($exception, $key, $defaultFollowupDate, $durationInMinute);
         }
     }
@@ -123,9 +129,7 @@ class TaskImporter
 
     private function handleDuplicateTask(int $key): bool
     {
-        $this->response->incrementDuplicatedCount();
-        $this->response->addDuplicatedRecord($key);
-        DB::commit();
+        $this->response->duplicatedRecords[] = $key;
 
         return false;
     }
@@ -161,17 +165,13 @@ class TaskImporter
 
     private function handleInvalidTask(int $key): void
     {
-        DB::rollBack();
-        $this->response->incrementInvalidCount();
-        $this->response->addInvalidRecord($key);
+        $this->response->invalidRecords[] = $key;
     }
 
     private function handleFailedCreateTask(\Throwable $exception, int $key): void
     {
-        DB::rollBack();
         Log::error($exception->getMessage(), ['exception' => $exception]);
-        $this->response->incrementFailedCount();
-        $this->response->addFailedRecord($key);
+        $this->response->failedRecords[] = $key;
     }
 
     private function findUserId(array $record): ?int
