@@ -21,6 +21,7 @@ use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Services\DistributionTask\DatetimeSelector\DatetimeSelectorMap;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\OwnerSelectorMap;
 use App\Core\User\Entities\User;
+use Carbon\Carbon;
 
 class ManualDispatchDTO
 {
@@ -30,6 +31,7 @@ class ManualDispatchDTO
         public User $dispatcher,
         public ?OwnerSelectorMap $ownerSelector = null,
         public ?DatetimeSelectorMap $datetimeSelector = null,
+        public ?Carbon $nextFollowupDate = null,
         public bool $pinned = false,
         public bool $ignoreFixCallConflict = false,
     ) {

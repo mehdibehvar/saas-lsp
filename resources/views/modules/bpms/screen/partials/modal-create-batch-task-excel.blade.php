@@ -13,7 +13,7 @@
 
         <div class="align-items-stretch">
             <div id="response-message"></div>
-            <a href="{{ asset('/template/import/tasks.xlsx') }}" class="btn theme outline w-100 mb-4" style="--theme: #1d6f42">
+            <a href="{{ asset('/template/import/tasks.xlsx?v=1') }}" class="btn theme outline w-100 mb-4" style="--theme: #1d6f42">
                 <img class="icon" width="30px" src="{{ Vite::asset('resources/assets/img/icons/excel.svg') }}" alt="">
                 دریافت فایل نمونه اکسل استاندارد
             </a>

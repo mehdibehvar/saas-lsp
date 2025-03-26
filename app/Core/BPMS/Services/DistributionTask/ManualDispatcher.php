@@ -76,6 +76,7 @@ class ManualDispatcher
                                 dispatcher      : $bulkDispatchData->dispatcher,
                                 ownerSelector   : $bulkDispatchData->ownerSelector,
                                 datetimeSelector: $bulkDispatchData->datetimeSelector,
+                                nextFollowupDate: $bulkDispatchData->nextFollowupDate,
                                 pinned          : $bulkDispatchData->pinned,
                                 ignoreFixCallConflict: $bulkDispatchData->ignoreFixCallConflict,
                             )
@@ -94,7 +95,7 @@ class ManualDispatcher
         if (null === $owner) {
             return;
         }
-        $nextFollowupDate = $this->datetimeSelector->select(
+        $nextFollowupDate = $dispatchData->nextFollowupDate ?? $this->datetimeSelector->select(
             $dispatchData->task,
             $owner,
             $dispatchData->datetimeSelector
