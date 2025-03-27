@@ -108,12 +108,7 @@ class BannerPositionSlides extends BaseModel implements SortableEntity,HasCoreMe
         static::updating(function ($model) {
             if (!$model->isDirty('is_active')) return;
 
-            if ($model->is_active == 1) {
-                $model->sort_order = $model::findLastSortPosition([
-                    "banner_position_id" => $model->banner_position_id,
-                    "is_active" => true,
-                ]);
-            }
+            if ($model->is_active == 1) $model->sort_order = $model::findLastSortPosition();
 
             if ($model->is_active == 0) $model->reorderItemsAfterPosition();
         });

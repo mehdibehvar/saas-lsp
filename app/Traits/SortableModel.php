@@ -54,15 +54,19 @@ trait SortableModel
             ->decrement(column: $sortingColumn);
     }
 
-    public static function findLastSortPosition(array $conditions = []): int
+    public function findLastSortPosition(array $attributes = []): int
     {
-        $instance = new static;
-        $query = $instance->newQuery();
+        $instance = $this;
 
-        foreach ($conditions as $column => $value) {
-            $query->where($column, $value);
+        if (!(isset($this) && $this->exists)) {
+            $instance = new static;
+
+            foreach ($attributes as $key => $value) {
+                $instance->{$key} = $value;
+            }
         }
 
+        $query = $instance->baseSortQuery();
         $lastSortOrder = $query->max($instance->sortingColumnName());
 
         return $lastSortOrder ? $lastSortOrder + 1 : 1;

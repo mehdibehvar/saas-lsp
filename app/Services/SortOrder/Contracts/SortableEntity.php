@@ -16,6 +16,6 @@ interface SortableEntity
 
     public function sortingColumnName(): string ;
 
-    public static function findLastSortPosition(array $conditions = []): int;
+    public function findLastSortPosition(array $attributes = []): int;
 }
 
