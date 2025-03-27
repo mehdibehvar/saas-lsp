@@ -9,7 +9,6 @@ class GlobalRecordsOrderingObserver
 {
     public function deleted(Model $model): void
     {
-        info("deleted executed");
         if ($model instanceof SortableEntity){
             $model->reorderItemsAfterPosition();
         }
