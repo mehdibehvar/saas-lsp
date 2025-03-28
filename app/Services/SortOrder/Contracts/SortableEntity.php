@@ -10,12 +10,12 @@ interface SortableEntity
 
     public function shiftOrdersDown(int $newOrder): bool;
 
-    public function shiftOrdersUp(int $newOrder): bool ;
+    public function shiftOrdersUp(int $newOrder): bool;
 
-    public function baseSortQuery(): Builder ;
+    public function baseSortQuery(): Builder;
 
-    public function sortingColumnName(): string ;
+    public function sortingColumnName(): string;
 
-    public function findLastSortPosition(array $attributes = []): int;
+    public function findLastSortPosition(): int;
 }
 

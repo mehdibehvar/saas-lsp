@@ -24,16 +24,7 @@ class BannerSlideMapper
         $bannerSlide->display_time_counter_hours = $request->display_time_counter_hours;
         $bannerSlide->is_active = $request->is_active ?? false;
 
-        if (!$bannerSlide->sort_order) {
-            $bannerSlide->sort_order = BannerPositionSlides::findLastSortPosition([
-                "banner_position_id" => $request->banner_position_id,
-                "is_active" => true,
-            ]);
-        }
-
-        if (!$bannerSlide->banner_position_id) {
-           $bannerSlide->banner_position_id = $request->banner_position_id;
-        }
+        if (!$bannerSlide->banner_position_id) $bannerSlide->banner_position_id = $request->banner_position_id;
 
         return $bannerSlide;
     }
