@@ -12,6 +12,8 @@ import { v3handleError } from '../app/utilities/v3-errorHandler.js';
 import { mountApp, unmountApp } from '../app/vuejs/themes/second-vue-app.js';
 import { unmountAppByClosingTaskDetailsModal } from '../../../views/components/vue/invoice/useInvoice.js';
 import { cleanErrorFields } from '../app/utilities/common.js';
+import stickyActionDisplay from '../app/dashboard/stickyAction-display';
+import userTagsEvent from './user-tags';
 
 const TOOLTIP_SHOW_TASKS = 'نمایش همه تسک‌ها';
 const TOOLTIP_HIDE_TASKS = 'بستن همه تسک‌ها';
@@ -286,6 +288,8 @@ const afterLoadTaskModal = (data) => {
   $('form.coupon-form.new input[name=label]').each(function (index, elm) {
     $(elm).val(generateCouponCode($(elm).data('name')));
   });
+  stickyActionDisplay();
+  userTagsEvent();
 };
 
 const afterGloballySearch = (data) => {

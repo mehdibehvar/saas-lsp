@@ -17,6 +17,8 @@ declare(strict_types=1);
 
 namespace App\Core\User\Http\Controllers\API\V3\Admin;
 
+use App\Core\BPMS\Services\UserTaskSynchronizer;
+use App\Core\Term\Repositories\TermRepository;
 use App\Core\User\Http\Requests\API\V3\Admin\UserStoreRequest;
 use App\Core\User\Http\Requests\API\V3\Admin\UserUpdateRequest;
 use App\Core\User\Http\Transformers\V3\Admin\UserTransformer;
@@ -54,24 +56,6 @@ class UserController extends BaseAdminAPIController
         return parent::index($request);
     }
 
-    /* // in base controller we have keyValList method
-       // If you want to overwrite keyValList method un-comment it:
-    public function keyValList(string $field, Request $request): JsonResponse
-    {
-       // You can get response and work on it by un-comment:
-       // $response = parent::keyValList($field, $request);
-    }
-    */
-
-    /* // in base controller we have show method
-       // If you want to overwrite show method un-comment it:
-    public function show(int $id, Request $request): JsonResponse
-    {
-       // You can get response and work on it by un-comment:
-       // $response = parent::show($id, $request);
-    }
-    */
-
     public function store(UserStoreRequest $request): JsonResponse
     {
         $model = $this->repository->create(
@@ -99,12 +83,23 @@ class UserController extends BaseAdminAPIController
         return $this->response->success();
     }
 
-    /* // in base controller we have signal method
-       // If you want to overwrite signal method un-comment it:
-    public function signal(int $id, string $type): JsonResponse
+    public function storeTags(string $mobile, Request $request): JsonResponse
     {
-       // You can get response and work on it by un-comment:
-       // $response = parent::signal($id, $type);
+        $user = resolve(UserTaskSynchronizer::class)
+            ->fetch($mobile)
+        ;
+        $termRepository = app(TermRepository::class);
+        $termRepository->syncTerms(
+            $user,
+            $request->get('user_tags') ?? [],
+            [],
+        );
+
+        return $this->response->success(
+            [
+                'tags' => $user->tags()->get()
+            ],
+            'ذخیره شد!',
+        );
     }
-    */
 }

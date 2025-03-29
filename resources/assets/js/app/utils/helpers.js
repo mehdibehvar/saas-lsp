@@ -8,7 +8,7 @@ export const handleClosure = (tag, response) => {
   if (fnName && window[fnName]) {
     window[fnName]({
       tag: tag,
-      response: response.data.data ?? response.data,
+      response: response?.data?.data ?? response?.data ?? response,
     });
   } else {
     toast(GENERIC_ERROR_MESSAGE);

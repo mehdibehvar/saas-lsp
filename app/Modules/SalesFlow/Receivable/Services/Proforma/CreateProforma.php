@@ -17,12 +17,11 @@ declare(strict_types = 1);
 
 namespace App\Modules\SalesFlow\Receivable\Services\Proforma;
 
-use App\Core\BPMS\Repositories\TaskRepository;
+use App\Core\BPMS\Services\UserTaskSynchronizer;
 use App\Core\Comment\DTOs\CommentDTO;
 use App\Core\Comment\Enums\CommentStatus;
 use App\Core\Comment\Services\CommentService;
 use App\Core\User\Entities\User;
-use App\Core\User\Repositories\UserRepository;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\SalesFlow\Cart\DTOs\CartItemDTO;
 use App\Modules\SalesFlow\Cart\DTOs\CouponData;
@@ -51,6 +50,7 @@ use Illuminate\Contracts\Events\Dispatcher;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use function resolve;
 
 class CreateProforma
 {
@@ -71,7 +71,8 @@ class CreateProforma
         if ($this->hasDuplicateEntity($data->items)) {
             throw ProformaException::existsDuplicatedEntity();
         }
-        $user  = $this->getUserByMobile($data->mobile);
+        $user  = resolve(UserTaskSynchronizer::class)
+            ->fetch($data->mobile);
         $items = $this->normalizeItems($data->items);
         $this->checkHaveAlreadyEnrolled($user, $items);
         $this->cancelCartsOfUser($user);
@@ -200,38 +201,6 @@ class CreateProforma
         }
 
         return $defaultGateway;
-    }
-
-    private function getUserByMobile(string $mobile): User
-    {
-        if (!is_valid_mobile($mobile)) {
-            throw ProformaException::invalidMobile();
-        }
-
-        $userRepository = resolve(UserRepository::class);
-
-        $user = $userRepository->findByMobile($mobile);
-        if (!$user) {
-            $task = resolve(TaskRepository::class)
-                ->where('mobile', $mobile)
-                ->first()
-            ;
-
-            $fullName = null;
-            if ($task) {
-                $fullName = $task->full_name;
-            }
-            $user = $userRepository->create([
-                'mobile'       => $mobile,
-                'display_name' => $fullName,
-                'real_name'    => $fullName,
-                'meta'         => [
-                    'mobile_verified' => true,
-                ],
-            ]);
-        }
-
-        return $user;
     }
 
     private function hasDuplicateEntity(array $entities): bool

@@ -1,4 +1,5 @@
 import { route } from 'ziggy-js';
+import { handleClosure } from '../utils/helpers';
 
 export const toastSuccessMessage = (response) => {
   if (response.message) {
@@ -6,14 +7,14 @@ export const toastSuccessMessage = (response) => {
   }
 };
 
-export const handleAfterSuccess = (
-  response,
-  afterSuccessAction,
-  redirectRoutName,
-) => {
+export const handleAfterSuccess = (response, form, redirectRoutName) => {
   toastSuccessMessage(response);
+  const afterSuccessAction = form.data('after-success');
 
   switch (afterSuccessAction) {
+    case 'closure':
+      handleClosure(form, response);
+      break;
     case 'refresh': {
       location.reload();
       break;

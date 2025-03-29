@@ -32,6 +32,7 @@ Route::prefix('user')
 //        Route::post('/', [UserController::class, 'store'])->name('store');
 //        Route::put('/{id}', [UserController::class, 'update'])->name('update');
 //        Route::delete('/{id}', [UserController::class, 'delete'])->name('delete');
+        Route::post('store-tags/{mobile}', [UserController::class, 'storeTags'])->name('storeTags');
     });
 
 //Route::prefix('user-setting')

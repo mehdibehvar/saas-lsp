@@ -11,6 +11,7 @@ enum TermModule: string
     case Support = 'support';
     case General = 'general';
     case Portfolio = 'portfolio';
+    case User = 'user';
 
     public function toPersian(): string
     {
@@ -22,6 +23,7 @@ enum TermModule: string
             TermModule::Support => 'پشتیبانی',
             TermModule::General => 'عمومی',
             TermModule::Portfolio => 'پرتفولیو',
+            TermModule::User => 'کاربران',
         };
     }
 

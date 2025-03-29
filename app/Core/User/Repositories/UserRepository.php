@@ -44,4 +44,18 @@ class UserRepository extends BaseRepository
             ->where('mobile', '=', $mobile)
             ->first();
     }
+
+    public function createFromMobile(string $mobile, ?string $fullName = null): User
+    {
+        return $this->create(
+            [
+                'mobile' => $mobile,
+                'display_name' => $fullName,
+                'real_name' => $fullName,
+                'meta' => [
+                    'mobile_verified' => true,
+                ],
+            ]
+        );
+    }
 }

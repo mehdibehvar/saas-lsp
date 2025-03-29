@@ -13,7 +13,7 @@
     </li>
 </ul>
 <ul class="board-tabs-vertical">
-    <li class="header py-lg-4">
+    <li class="header py-lg-4 flex-wrap">
         <div class="avatar-info xxl p-0">
             <img class="avatar ms-2" alt="{{ $task->username }}"
                 src="{{ $task->user?->avatar_image['url'] ?? \App\Core\Media\Enums\MediaDefaultsEnum::USER->getViteUrl() }}">
@@ -33,6 +33,7 @@
         </span>
         <button class="btn-circle si-menu-r fs-24 me-auto scale-120 d-lg-none"
             onclick="$('.crm-sidebar-item').toggleClass('d-lg-flex d-none')"></button>
+        @relativeInclude('user-tags._index')
     </li>
     <li class="item crm-sidebar-item d-lg-flex d-none {{ !isset($currentTab) || in_array($currentTab, ['waiting', 'followups']) ? 'active' : '' }}">
         <i class="si-clipboard-text-r"></i>
