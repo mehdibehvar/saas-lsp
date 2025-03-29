@@ -41,6 +41,11 @@
                             </tbody>
                         </table>
                     </div>
+                    <div class="row row-fix-m">
+                        <div class="col-12 pt-4">
+                            {{ $tWaitingForDispatch->appends(request()->all())->links('Component::pagination') }}
+                        </div>
+                    </div>
                 </div>
             </section>
             @relativeInclude('partials.sidebar')

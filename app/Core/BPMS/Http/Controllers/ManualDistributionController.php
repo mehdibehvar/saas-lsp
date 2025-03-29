@@ -37,6 +37,8 @@ use Illuminate\Support\Facades\Log;
 
 class ManualDistributionController
 {
+    private const PAGINATION_LIMIT = 500;
+
     public function manualDistributionScreen(
         Workflow $workflow,
         Request $request,
@@ -44,7 +46,7 @@ class ManualDistributionController
     ) {
         $tWaitingForDispatch = $taskRepository
             ->pushCriteria(new WaitingForDistribution($workflow->id))
-            ->get()
+            ->paginate(self::PAGINATION_LIMIT)
         ;
         $tWaitingForDispatch = WaitingForDistributionTasks::collection($request, $tWaitingForDispatch);
         $ownerSelectors      = (new EnumTransformer($request))

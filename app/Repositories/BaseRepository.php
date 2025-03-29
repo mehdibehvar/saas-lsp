@@ -28,8 +28,13 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Prettus\Repository\Contracts\CriteriaInterface;
 use Prettus\Repository\Eloquent\BaseRepository as BaseRepo;
+use Prettus\Repository\Events\RepositoryEntityCreated;
+use Prettus\Repository\Events\RepositoryEntityUpdated;
+use Prettus\Repository\Events\RepositoryEntityUpdating;
 use Prettus\Repository\Exceptions\RepositoryException;
+use Prettus\Validator\Exceptions\ValidatorException;
 use Spatie\QueryBuilder\QueryBuilder;
+use Prettus\Repository\Events\RepositoryEntityCreating;
 
 /**
  * @property Builder $model
@@ -369,5 +374,63 @@ abstract class BaseRepository extends BaseRepo
             ->where('NON_UNIQUE', 0)
             ->exists()
         ;
+    }
+
+    /**
+     * Save a new entity in repository
+     *
+     * @param array|Model $attributes
+     *
+     * @throws RepositoryException
+     * @throws ValidatorException
+     */
+    public function create(array|Model $attributes)
+    {
+        if($attributes instanceof Model) {
+            event(new RepositoryEntityCreating($this, $attributes->toArray()));
+
+            $attributes->save();
+            $this->resetModel();
+
+            event(new RepositoryEntityCreated($this, $attributes));
+
+            return $this->parserResult($attributes);
+        }
+
+        return parent::create($attributes);
+    }
+
+    /**
+     * @throws RepositoryException
+     * @throws ValidatorException
+     */
+    public function update(array|Model $attributes, $id)
+    {
+        if ($attributes instanceof Model) {
+            $this->applyScope();
+
+            $temporarySkipPresenter = $this->skipPresenter;
+            $this->skipPresenter();
+
+            if ($attributes->getKey() == $id) {
+                $model = $attributes;
+            } else {
+                $model = $this->model->findOrFail($id);
+                $model->fill($attributes->toArray());
+            }
+
+            event(new RepositoryEntityUpdating($this, $model));
+
+            $model->save();
+
+            $this->skipPresenter($temporarySkipPresenter);
+            $this->resetModel();
+
+            event(new RepositoryEntityUpdated($this, $model));
+
+            return $this->parserResult($model);
+        }
+
+        return parent::update($attributes, $id);
     }
 }
