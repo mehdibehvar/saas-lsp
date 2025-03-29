@@ -13,10 +13,14 @@
 
         <div class="align-items-stretch">
             <div id="response-message"></div>
-            <a href="{{ asset('/template/import/tasks.xlsx') }}" class="btn theme outline w-100 mb-4" style="--theme: #1d6f42">
+            <a href="{{ asset('/template/import/tasks.xlsx?v=2') }}" class="btn theme outline w-100 mb-4" style="--theme: #1d6f42">
                 <img class="icon" width="30px" src="{{ Vite::asset('resources/assets/img/icons/excel.svg') }}" alt="">
                 دریافت فایل نمونه اکسل استاندارد
             </a>
+
+            <div class="errors-alert-box">
+                <div class="errors-alert d-none alert bg-danger flex-column align-items-start gap-1"></div>
+            </div>
 
             <label class="btn theme w-100 position-relative" style="--theme: #1d6f42">
                 <i class="si-folder-upload"></i>
@@ -48,6 +52,7 @@
                 <option value="168">توزیع در ۷ روز</option>
                 <option value="720">توزیع در ۳۰ روز</option>
             </select>
+            <p class="fs-11 text-secondary-70" style="margin-top:-15px">بازه زمانی توزیع تنها بر روی ردیف‌هایی که تاریخ پیگیری و ساعت پیگیری آنها خالیست اعمال می‌شود.</p>
 
             <label>
                 <input type="checkbox" name="pinned">

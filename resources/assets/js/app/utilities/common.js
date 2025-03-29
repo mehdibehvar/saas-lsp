@@ -56,7 +56,8 @@ export const isNonEmptyString = (str) =>
   typeof str === 'string' && str.trim().length > 0;
 export const sanitizeString = (str) => {
   if (!isNonEmptyString(str)) return '';
-  return str.trim().replace(/[<>]/g, ''); // Basic XSS prevention
+  // Allow br, span, p tags but remove all other tags
+  return str.trim().replace(/<(?!\/?(br|span|p)(?=>|\s.*>))\/?[^>]*>/gi, '');
 };
 
 export const createUrl = (baseUrl, constPart, varPart) => {

@@ -105,7 +105,6 @@ class TaskController extends BaseAdminAPIController
         ;
 
         $taskImporterDto = ImporterMapper::requestMap($request, $user, $workflow, $rows);
-
         /** @var TaskImporter $taskImporter */
         $taskImporter = resolve(TaskImporter::class, [
             'importerDTO' => $taskImporterDto,
@@ -114,7 +113,7 @@ class TaskController extends BaseAdminAPIController
 
         return $this->response->success(
             [],
-            implode('<br />', $importerResponse->getMessages())
+            implode("<br />", $importerResponse->getMessages())
         );
     }
 }
