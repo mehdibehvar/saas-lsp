@@ -34,8 +34,11 @@
         </tr>
         </tbody>
       </table>
-      <Pagination :perv-page="data.perv_page" :next-page="data.next_page" @update-data="updateData"/>
-    </div>
+      <Pagination
+          v-if="data.perv_page || data.next_page"
+          :perv-page="data.perv_page"
+          :next-page="data.next_page"
+          @update-data="updateData"/>    </div>
     <Modal :show-modal="showModal" :data="modalData" @close="toggleModal"/>
   </div>
 </template>
