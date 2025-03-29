@@ -308,7 +308,7 @@
                     </draggable>
                   </table>
                   <div class="item-save-form input-group m-4 mt-0">
-                    <select @input="addNewItem($event, 'type', chapter)" name="type" class="max-w-fit">
+                    <select v-model="newItems[chapter.id].type" name="type" class="max-w-fit">
                       <template
                           v-for="(type, value) in product.item_types">
                         <option :value="value">افزودن {{ type }}</option>
@@ -317,7 +317,7 @@
                     <input
                         @keyup.enter="create(chapter)"
                         type="text"
-                        @input="addNewItem($event, 'title', chapter)"
+                        v-model="newItems[chapter.id].title"
                         placeholder="یک عنوان گویا بین ۱۰ تا ۱۰۰ حرف برای جلسه بنویسید..."
                     />
                     <date-picker
@@ -509,16 +509,6 @@ export default {
       this.showAttachModal = true;
       this.modalData = element;
     },
-    addNewItem(event, name, chapter) {
-      if (!this.newItems[chapter.id]) {
-        this.newItems[chapter.id] = {
-          title: '',
-          type: ProductItemType.Video.value,
-          event_at: null
-        };
-      }
-      this.newItems[chapter.id][name] = event.target.value;
-    },
     create(chapter) {
       const newItem = this.newItems[chapter.id] ?? null;
       if (!newItem || !newItem.title || !newItem.type) {
@@ -539,7 +529,7 @@ export default {
         payload: {event_at: newItem.event_at},
       };
       this.store(data, () => {
-        this.newItems = {};
+        this.definitionNewItem(chapter);
       })
     },
     remove(element) {
@@ -771,6 +761,7 @@ export default {
     insertChapter(element) {
       let transformedElement = this.transformElement(element);
       this.chapters.push(transformedElement);
+      this.definitionNewItem(transformedElement);
     },
     insertItem(element) {
       const chapter = this.chapters.find(chapter => chapter.id === element.parent_id);
@@ -897,6 +888,13 @@ export default {
       element.media_count = element.media_count ? element.media_count + 1 : 1;
       this.updateElement(element)
     },
+    definitionNewItem(chapter) {
+      this.newItems[chapter.id] = {
+        title: '',
+        type: ProductItemType.Video.value,
+        event_at: null
+      };
+    }
   },
 };
 </script>
