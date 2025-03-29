@@ -22,6 +22,7 @@ if (!window.Echo) {
         enabledTransports: ['ws', 'wss'],
         authEndpoint: import.meta.env.VITE_AUTH_ENDPOINT,
         namespace: null,
+        bearerToken: token,
         auth: {
             headers: {
                 Authorization: `Bearer ${token}`,
