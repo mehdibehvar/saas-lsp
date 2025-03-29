@@ -3,6 +3,7 @@
 namespace App\Traits;
 
 
+use App\Exceptions\SortOrderException;
 use Illuminate\Database\Eloquent\Builder;
 
 trait SortableModel
@@ -63,8 +64,14 @@ trait SortableModel
         return $lastRecord ? $lastRecord->{$this->sortingColumnName()} + 1 : 1;
     }
 
+    /**
+     * @throws SortOrderException
+     */
     public function getCurrentOrder(): int
     {
-        return $this->{$this->sortingColumnName()};
+        $sortingColumn = $this->sortingColumnName();
+
+        return $this->{$sortingColumn} ??
+            throw SortOrderException::currentOrderNotAvailable($this->getKey());
     }
 }
