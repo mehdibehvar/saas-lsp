@@ -1,6 +1,5 @@
 <?php
 
-use App\Core\Platform\Http\Controllers\API\V3\Admin\ClientSettingController;
 use App\Core\Platform\Http\Controllers\API\V3\Admin\SettingController;
 use App\Core\Platform\Http\Controllers\API\V3\Admin\ThemeController;
 use App\Core\Platform\Http\Controllers\API\V3\Admin\PlatformController;
@@ -14,15 +13,6 @@ Route::prefix('setting')->name('setting.')->middleware('auth:api')->group(functi
     Route::post('/', [SettingController::class, 'store'])->name('store');
     Route::put('/{id}', [SettingController::class, 'update'])->name('update');
     Route::delete('/{id}', [SettingController::class, 'delete'])->name('delete');
-});
-Route::prefix('client-setting')->name('client-setting.')->middleware('auth:api')->group(function () {
-    Route::get('/', [ClientSettingController::class, 'index'])->name('index');
-    Route::get('/key-val-list/{field}', [ClientSettingController::class, 'keyValList'])->name('keyValList');
-    Route::get('/{id}/{field?}', [ClientSettingController::class, 'show'])->name('show');
-    Route::patch('/{id}', [ClientSettingController::class, 'signal'])->name('signal');
-    Route::post('/', [ClientSettingController::class, 'store'])->name('store');
-    Route::put('/{id}', [ClientSettingController::class, 'update'])->name('update');
-    Route::delete('/{id}', [ClientSettingController::class, 'delete'])->name('delete');
 });
 Route::prefix('theme')->name('theme.')->middleware('auth:api')->group(function () {
     Route::get('/', [ThemeController::class, 'index'])->name('index');

@@ -1,5 +1,6 @@
 <?php
 
+use App\Core\Platform\Http\Controllers\API\V3\Client\ClientSettingController;
 use App\Core\Platform\Http\Controllers\API\V3\Client\SettingController;
 use App\Core\Platform\Http\Controllers\API\V3\Client\ThemeController;
 use Illuminate\Support\Facades\Route;
@@ -28,3 +29,10 @@ Route::prefix('theme')->name('theme.')->group(function () {
 //     Route::get('/{id}', [PlatformController::class, 'show'])->name('show');
 //     Route::patch('/{id}', [PlatformController::class, 'signal'])->name('signal')->middleware('auth:api');
 // });
+Route::prefix('client-setting')->name('client-setting.')->middleware('auth:api')->group(function () {
+    Route::get('/', [ClientSettingController::class, 'index'])->name('index');
+    Route::get('/{id}/{field?}', [ClientSettingController::class, 'show'])->name('show');
+    Route::post('/', [ClientSettingController::class, 'store'])->name('store');
+    Route::put('/{id}', [ClientSettingController::class, 'update'])->name('update');
+    Route::delete('/{id}', [ClientSettingController::class, 'delete'])->name('delete');
+});

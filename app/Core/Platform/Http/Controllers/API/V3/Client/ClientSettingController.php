@@ -1,9 +1,10 @@
 <?php
 
-namespace App\Core\Platform\Http\Controllers\API\V3\Admin;
+namespace App\Core\Platform\Http\Controllers\API\V3\Client;
 
-use App\Core\Platform\Http\Requests\V3\Admin\ClientSettingStoreRequest;
-use App\Core\Platform\Http\Transformers\V3\Admin\ClientSettingTransformer;
+use App\Core\Platform\Http\Requests\V3\Client\ClientSettingStoreRequest;
+use App\Core\Platform\Http\Requests\V3\Client\ClientSettingUpdateRequest;
+use App\Core\Platform\Http\Transformers\V3\Client\ClientSettingTransformer;
 use App\Core\Platform\Repositories\ClientSettingRepository;
 use App\Http\Controllers\BaseAdminAPIController;
 use Illuminate\Http\JsonResponse;
@@ -58,7 +59,11 @@ class ClientSettingController extends BaseAdminAPIController
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }
 
-    public function update(int $id, $request): JsonResponse
+    /**
+     * @throws RepositoryException
+     * @throws ValidatorException
+     */
+    public function update(int $id, ClientSettingUpdateRequest $request): JsonResponse
     {
         $model = $this->repository->update($request->validated(), $id);
 
