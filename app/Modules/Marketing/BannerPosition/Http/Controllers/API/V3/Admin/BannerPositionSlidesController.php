@@ -15,6 +15,7 @@ use App\Modules\Marketing\BannerPosition\Http\Requests\V3\Admin\BannerPositionSl
 use App\Services\SortOrder\SortOrderService;
 use Exception;
 use Illuminate\Http\JsonResponse;
+use Prettus\Repository\Exceptions\RepositoryException;
 use Prettus\Validator\Exceptions\ValidatorException;
 
 class BannerPositionSlidesController extends BaseAdminAPIController
@@ -61,7 +62,7 @@ class BannerPositionSlidesController extends BaseAdminAPIController
     public function store(BannerPositionSlidesStoreRequest $request): JsonResponse
     {
         $data = BannerSlideMapper::requestMap($request);
-        $model = $this->repository->create($data->toArray());
+        $model = $this->repository->create($data);
 
         MediaHelper::assignMedia(
             uniqueId: $request->get('unique_id'),
@@ -76,13 +77,14 @@ class BannerPositionSlidesController extends BaseAdminAPIController
 
     /**
      * @throws ValidatorException
+     * @throws RepositoryException
      */
     public function update(int $id, BannerPositionSlidesUpdateRequest $request): JsonResponse
     {
         $bannerSlide = $this->repository->find($id);
         $data = BannerSlideMapper::requestMap($request, $bannerSlide);
 
-        $model = $this->repository->update($data->toArray(), $id);
+        $model = $this->repository->update($data, $id);
 
         return $this->response->success(
             $this->transformer->transformOne($model)->toArray(),
