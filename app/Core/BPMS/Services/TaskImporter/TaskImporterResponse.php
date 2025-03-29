@@ -22,77 +22,41 @@ use App\Core\User\Entities\User;
 class TaskImporterResponse
 {
     private const STORED_TASKS_MESSAGE = '%d تسک ذخیره و توزیع گردید.';
-
     private const DUPLICATED_RECORDS_MESSAGE = '%d تسک تکراری بود. سطرهای: %s';
-
     private const INVALID_RECORDS_MESSAGE = '%d تسک حاوی اطلاعات اشتباه بود. سطرهای: %s';
-
     private const FAILED_RECORDS_MESSAGE = '%d تسک ذخیره نشد. سطرهای: %s';
+    private const INVALID_DATE_FORMAT = 'فرمت تاریخ برای سطرهای %s اشتباه می باشد لطفا فرمت را بصورت %s وارد کنید.';
 
     public int $storedCount = 0;
 
-    public int $duplicatedCount = 0;
-
-    public array $duplicatedRecordsKey = [];
-
-    public int $invalidCount = 0;
-
-    public array $invalidRecordsKey = [];
-
-    public int $failedCount = 0;
-
-    public array $failedRecordsKey = [];
-
     public ?User $createdBy = null;
 
-    public function addDuplicatedRecord(int $key): void
-    {
-        $this->duplicatedRecordsKey[] = $key;
-    }
+    public array $duplicatedRecords = [];
 
-    public function addFailedRecord(int $key): void
-    {
-        $this->failedRecordsKey[] = $key;
-    }
+    public array $invalidRecords = [];
 
-    public function addInvalidRecord(int $key): void
-    {
-        $this->invalidRecordsKey[] = $key;
-    }
+    public array $failedRecords = [];
 
-    public function incrementStoredCount(): void
-    {
-        ++$this->storedCount;
-    }
-
-    public function incrementDuplicatedCount(): void
-    {
-        ++$this->duplicatedCount;
-    }
-
-    public function incrementInvalidCount(): void
-    {
-        ++$this->invalidCount;
-    }
-
-    public function incrementFailedCount(): void
-    {
-        ++$this->failedCount;
-    }
+    public array $invalidDateRecords = [];
 
     public function implodedDuplicatedRecordsKey(): string
     {
-        return implode(',', $this->duplicatedRecordsKey);
+        return implode(',', $this->duplicatedRecords);
+    }
+
+    public function implodedInvalidDateRecords(): string
+    {
+        return implode(',', $this->invalidDateRecords);
     }
 
     public function implodedInvalidRecordsKey(): string
     {
-        return implode(',', $this->invalidRecordsKey);
+        return implode(',', $this->invalidRecords);
     }
 
     public function implodedFailedRecordsKey(): string
     {
-        return implode(',', $this->failedRecordsKey);
+        return implode(',', $this->failedRecords);
     }
 
     public function getMessages(): array
@@ -101,27 +65,35 @@ class TaskImporterResponse
             sprintf(self::STORED_TASKS_MESSAGE, $this->storedCount),
         ];
 
-        if ($this->duplicatedCount > 0) {
+        if (count($this->duplicatedRecords) > 0) {
             $messages[] = sprintf(
                 self::DUPLICATED_RECORDS_MESSAGE,
-                $this->duplicatedCount,
+                count($this->duplicatedRecords),
                 $this->implodedDuplicatedRecordsKey()
             );
         }
 
-        if ($this->invalidCount > 0) {
+        if (count($this->invalidRecords) > 0) {
             $messages[] = sprintf(
                 self::INVALID_RECORDS_MESSAGE,
-                $this->invalidCount,
+                count($this->invalidRecords),
                 $this->implodedInvalidRecordsKey()
             );
         }
 
-        if ($this->failedCount > 0) {
+        if (count($this->failedRecords) > 0) {
             $messages[] = sprintf(
                 self::FAILED_RECORDS_MESSAGE,
-                $this->failedCount,
+                count($this->failedRecords),
                 $this->implodedFailedRecordsKey()
+            );
+        }
+
+        if (count($this->invalidDateRecords) > 0) {
+            $messages[] = sprintf(
+                self::INVALID_DATE_FORMAT,
+                $this->implodedInvalidDateRecords(),
+                '1404/01/01',
             );
         }
 
