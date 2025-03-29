@@ -1,23 +1,31 @@
 import { toast } from '../app/toast';
 import { unmountApp } from '../app/vuejs/themes/second-vue-app';
 
+// eslint-disable-next-line no-unused-vars
+let updateTagsRunning = false;
 export default function userTagsEvent() {
   if ($('input.user-tags').length > 0) {
     $(document).on('change', 'input.user-tags', function () {
-      const selectedCount = $('input.user-tags:checked').length;
       const _this = $(this);
+      if (updateTagsRunning) {
+        _this[0].checked = !_this.is(':checked');
+        return;
+      }
+      updateTagsRunning = true;
+      const selectedCount = $('input.user-tags:checked').length;
       const form = _this.closest('form');
+
+      if (selectedCount > 3) {
+        _this[0].checked = false;
+        toast('شما حداکثر ۳ گزینه می‌توانید انتخاب کنید!', 'danger');
+        updateTagsRunning = false;
+        return;
+      }
 
       if (_this.is(':checked')) {
         _this.parent().addClass('checked');
       } else {
         _this.parent().removeClass('checked');
-      }
-
-      if (selectedCount > 3) {
-        _this.prop('checked', false);
-        toast('شما حداکثر ۳ گزینه می‌توانید انتخاب کنید!', 'danger');
-        return;
       }
 
       clearTimeout(form.data('submitTimeout'));
@@ -54,6 +62,7 @@ const updateTags = (data) => {
     html += `<div class="board-badge bg-secondary-7 text-secondary-85">${tags[i]['name_fa']}</div>`;
   }
   $('.user-tags-container .tags').html(html);
+  updateTagsRunning = false;
 };
 
 window.userTagsLoading = userTagsLoading;
