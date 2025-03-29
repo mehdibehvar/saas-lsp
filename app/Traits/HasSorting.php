@@ -6,7 +6,7 @@ namespace App\Traits;
 use App\Exceptions\SortOrderException;
 use Illuminate\Database\Eloquent\Builder;
 
-trait SortableModel
+trait HasSorting
 {
     public function sortingColumnName(): string
     {
@@ -18,7 +18,10 @@ trait SortableModel
         return $this->newQuery();
     }
 
-    public function reorderItemsAfterPosition(): int
+    /**
+     * @throws SortOrderException
+     */
+    public function reorderItemsAfterRemoval(): int
     {
         return $this->baseSortQuery()
             ->where(
@@ -55,7 +58,7 @@ trait SortableModel
             ->decrement(column: $sortingColumn);
     }
 
-    public function findLastSortPosition(): int
+    public function determineNextSortOrderAtEnd(): int
     {
         $lastRecord = $this->baseSortQuery()
             ->orderBy($this->sortingColumnName(), direction: 'desc')

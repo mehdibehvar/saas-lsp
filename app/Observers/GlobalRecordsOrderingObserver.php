@@ -11,14 +11,14 @@ class GlobalRecordsOrderingObserver
     public function deleted(Model $model): void
     {
         if ($model instanceof SortableEntity) {
-            $model->reorderItemsAfterPosition();
+            $model->reorderItemsAfterRemoval();
         }
     }
 
     public function created(Model $model): void
     {
         if ($model instanceof SortableEntity) {
-            $lastPosition = $model->findLastSortPosition();
+            $lastPosition = $model->determineNextSortOrderAtEnd();
 
             $model->fresh()->update([
                 $model->sortingColumnName() => $lastPosition

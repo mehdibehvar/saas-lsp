@@ -21,7 +21,7 @@ class BannerPositionSlidesStoreRequest extends BaseRequest
             'starts_at' => ['nullable', 'date'],
             'ends_at' => ['nullable', 'date'],
             'display_time_counter_hours' => ['nullable', 'integer'],
-            'is_active' => ['required', 'boolean'],
+            'is_active' => ['boolean'],
             'unique_id' => ['required', 'string', 'size:32'],
         ];
     }

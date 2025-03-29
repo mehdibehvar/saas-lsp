@@ -25,7 +25,7 @@ use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Models\BaseModel;
 use App\Services\SortOrder\Contracts\SortableEntity;
-use App\Traits\SortableModel;
+use App\Traits\HasSorting;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -52,7 +52,7 @@ class BannerPositionSlides extends BaseModel implements SortableEntity,HasCoreMe
     use HasAttachment;
     use InteractsWithCoreMedia;
     use SoftDeletes;
-    use SortableModel;
+    use HasSorting;
 
     protected $table = 'marketing_banner_position_slides';
     protected $guarded = [];
@@ -96,9 +96,9 @@ class BannerPositionSlides extends BaseModel implements SortableEntity,HasCoreMe
         static::updating(function ($model) {
             if (!$model->isDirty('is_active')) return;
 
-            if ($model->is_active == 1) $model->sort_order = $model->findLastSortPosition();
+            if ($model->is_active == 1) $model->sort_order = $model->determineNextSortOrderAtEnd();
 
-            if ($model->is_active == 0) $model->reorderItemsAfterPosition();
+            if ($model->is_active == 0) $model->reorderItemsAfterRemoval();
         });
     }
 }

@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Builder;
 
 interface SortableEntity
 {
-    public function reorderItemsAfterPosition(): int;
+    public function reorderItemsAfterRemoval(): int;
 
     public function shiftOrdersDown(int $newOrder): bool;
 
@@ -16,6 +16,6 @@ interface SortableEntity
 
     public function sortingColumnName(): string;
 
-    public function findLastSortPosition(): int;
+    public function determineNextSortOrderAtEnd(): int;
 }
 
