@@ -1,12 +1,15 @@
-.#{$subClass}body {
+@use '../../variables' as vars;
+@use '../../_partials/mixins';
+
+.#{vars.$subClass}body {
   padding-top: 80px;
 }
-.#{$subClass}section-header {
+.#{vars.$subClass}section-header {
   display: -webkit-flex;
   display: flex;
   flex-direction: column;
   align-items: center;
-  .#{$subClass}brand-icon {
+  .#{vars.$subClass}brand-icon {
     width: 130px;
     text-align: center;
     img,
@@ -15,14 +18,14 @@
       max-width: 130px;
     }
   }
-  .#{$subClass}t-h1 {
+  .#{vars.$subClass}t-h1 {
     margin-top: 28px;
   }
-  .#{$subClass}shape-side {
+  .#{vars.$subClass}shape-side {
     margin: 60px 0 80px;
   }
 }
-.#{$subClass}section-form {
+.#{vars.$subClass}section-form {
   display: -webkit-flex;
   display: flex;
   flex-direction: column;
@@ -30,29 +33,29 @@
   position: relative;
   padding-top: 10px;
   // margin-top: 150px;
-  .#{$subClass}form-title {
+  .#{vars.$subClass}form-title {
     margin: 20px 0 25px;
   }
-  .#{$subClass}card {
+  .#{vars.$subClass}card {
     margin-bottom: 100px;
   }
-  .#{$subClass}shape-svg-arrow {
+  .#{vars.$subClass}shape-svg-arrow {
     position: absolute;
     left: -80px;
     top: -120px;
   }
-  .#{$subClass}shape-footer-line {
+  .#{vars.$subClass}shape-footer-line {
     position: absolute;
     bottom: -15%;
     right: -120px;
     z-index: -1;
   }
 }
-.#{$subClass}section-footer {
+.#{vars.$subClass}section-footer {
   position: relative;
   padding: 90px 0 150px;
   // overflow: hidden;
-  .#{$subClass}shape-bg {
+  .#{vars.$subClass}shape-bg {
     display: -webkit-flex;
     display: flex;
     flex-direction: column;
@@ -75,7 +78,7 @@
       left: 0;
     }
   }
-  .#{$subClass}shape-footer-pattern {
+  .#{vars.$subClass}shape-footer-pattern {
     position: absolute;
     top: 15px;
     z-index: -3;
@@ -84,16 +87,16 @@
     height: fit-content;
   }
 }
-.#{$subClass}section-description {
+.#{vars.$subClass}section-description {
   position: relative;
   padding-bottom: 150px;
 }
-.#{$subClass}sticky-bottom {
+.#{vars.$subClass}sticky-bottom {
   position: fixed;
   bottom: 24px;
   transform: translateX(50%);
   right: 50%;
   z-index: 1000;
   min-width: 200px;
-  @include shadow;
+  @include mixins.shadow;
 }

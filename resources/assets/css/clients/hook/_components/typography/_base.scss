@@ -1,5 +1,8 @@
-.#{$subClass}t-tags {
-  @include typography-text;
+@use '../../variables' as vars;
+@use '../../_partials/typography/base';
+
+.#{vars.$subClass}t-tags {
+  @include base.typography-text;
   > * {
     overflow-wrap: break-word;
   }

@@ -1,11 +1,12 @@
-.#{$subClass}card {
+@use '../../variables' as vars;
+.#{vars.$subClass}card {
   --px: 50px;
   --py: 50px;
-  .#{$subClass}banner {
-    border-radius: var(--#{$subClass}radius-sm);
+  .#{vars.$subClass}banner {
+    border-radius: var(--#{vars.$subClass}radius-sm);
   }
 }
-.#{$subClass}card.#{$subClass}p-sm {
+.#{vars.$subClass}card.#{vars.$subClass}p-sm {
   --px: 34px;
   --py: 34px;
 }

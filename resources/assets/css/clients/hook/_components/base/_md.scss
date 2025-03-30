@@ -1,29 +1,30 @@
-.#{$subClass}body {
+@use '../../variables' as vars;
+.#{vars.$subClass}body {
   padding-top: 75px;
 }
-.#{$subClass}section-header {
-  .#{$subClass}t-h1 {
+.#{vars.$subClass}section-header {
+  .#{vars.$subClass}t-h1 {
     margin-top: 20px;
   }
-  .#{$subClass}shape-side {
+  .#{vars.$subClass}shape-side {
     margin: 60px 0 60px;
   }
 }
-.#{$subClass}section-form {
-  .#{$subClass}shape-svg-arrow {
+.#{vars.$subClass}section-form {
+  .#{vars.$subClass}shape-svg-arrow {
     left: -20px;
     top: -120px;
     width: 160px;
   }
-  .#{$subClass}card {
+  .#{vars.$subClass}card {
     margin-bottom: 90px;
   }
-  .#{$subClass}shape-footer-line {
+  .#{vars.$subClass}shape-footer-line {
     right: -70px;
   }
 }
-.#{$subClass}section-footer {
-  .#{$subClass}shape-footer-pattern {
+.#{vars.$subClass}section-footer {
+  .#{vars.$subClass}shape-footer-pattern {
     top: 55px;
     width: 70%;
     right: 0;

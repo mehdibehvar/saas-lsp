@@ -1,3 +1,4 @@
-.#{$subClass}t-hr {
+@use '../../variables' as vars;
+.#{vars.$subClass}t-hr {
   padding-bottom: 34px;
 }

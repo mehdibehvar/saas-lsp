@@ -1,1 +1,3 @@
-@include utilityClass('-lg');
+@use "../mixins";
+
+@include mixins.utilityClass('-lg');

@@ -1,4 +1,5 @@
-.#{$subClass}shape {
+@use '../../variables' as vars;
+.#{vars.$subClass}shape {
   &-svg {
     &-header-bg {
       width: 135%;

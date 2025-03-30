@@ -1,3 +1,6 @@
+@use '../../variables' as vars;
+@use '../../_partials/mixins';
+
 .modal {
   position: fixed;
   top: 0;
@@ -39,8 +42,8 @@
     align-items: center;
     justify-content: center;
     position: absolute;
-    left: var(--#{$subClass}gutter);
-    top: var(--#{$subClass}gutter);
+    left: var(--#{vars.$subClass}gutter);
+    top: var(--#{vars.$subClass}gutter);
     width: 40px;
     height: 40px;
     background: var(--danger);
@@ -48,7 +51,7 @@
     z-index: 1;
     border-radius: 3px;
     cursor: pointer;
-    @include hoverable-mixin;
+    @include mixins.hoverable-mixin;
     &:before {
       font-family: 'sl-icon' !important;
       content: '\ebf2';

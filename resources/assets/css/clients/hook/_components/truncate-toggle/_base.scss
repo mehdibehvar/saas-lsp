@@ -1,9 +1,10 @@
-.#{$subClass}truncate-toggle {
+@use '../../variables' as vars;
+.#{vars.$subClass}truncate-toggle {
   &.active {
     display: -webkit-flex;
     display: flex;
     flex-direction: column;
-    .#{$subClass}toggle-content {
+    .#{vars.$subClass}toggle-content {
       overflow: hidden;
       position: relative;
       display: -webkit-box;
@@ -21,7 +22,7 @@
         inset: 50% 0 0 0;
       }
     }
-    .#{$subClass}toggle-btn {
+    .#{vars.$subClass}toggle-btn {
       position: relative;
       z-index: 1;
       white-space: initial;
@@ -50,20 +51,20 @@
       }
     }
     &.show {
-      .#{$subClass}toggle-content {
+      .#{vars.$subClass}toggle-content {
         --line-clamp: none;
         -webkit-line-clamp: inherit;
         &:before {
           display: none;
         }
       }
-      .#{$subClass}toggle-btn {
+      .#{vars.$subClass}toggle-btn {
         display: none;
       }
     }
   }
   &:not(.active) {
-    .#{$subClass}toggle-btn {
+    .#{vars.$subClass}toggle-btn {
       display: none;
     }
   }

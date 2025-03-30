@@ -1,23 +1,26 @@
-.#{$subClass}input,
-.#{$subClass}input-group,
-.#{$subClass}input-group input {
+@use '../../variables' as vars;
+@use '../../_partials/typography/base';
+
+.#{vars.$subClass}input,
+.#{vars.$subClass}input-group,
+.#{vars.$subClass}input-group input {
   outline: none;
   border: 1px solid var(--primary-20);
-  border-radius: var(--#{$subClass}radius-sm);
+  border-radius: var(--#{vars.$subClass}radius-sm);
 }
-.#{$subClass}input,
-.#{$subClass}input-group label,
-.#{$subClass}input-group input {
-  padding: var(--#{$subClass}input-padding);
+.#{vars.$subClass}input,
+.#{vars.$subClass}input-group label,
+.#{vars.$subClass}input-group input {
+  padding: var(--#{vars.$subClass}input-padding);
 }
-.#{$subClass}input,
-.#{$subClass}input-group input {
+.#{vars.$subClass}input,
+.#{vars.$subClass}input-group input {
   color: var(--secondary);
   background: white;
   width: 100%;
-  @include typography-text;
+  @include base.typography-text;
 }
-.#{$subClass}input-group {
+.#{vars.$subClass}input-group {
   position: relative;
   display: -webkit-inline-flex;
   display: inline-flex;
@@ -25,7 +28,7 @@
   align-items: stretch;
   max-height: 100%;
   label {
-    @include typography-text-bold;
+    @include base.typography-text-bold;
     background-color: var(--primary-5);
     min-width: 160px;
   }
@@ -41,12 +44,12 @@
       border-left: solid 1px var(--primary-20) !important;
     }
     &:first-child {
-      border-top-right-radius: var(--#{$subClass}radius-sm);
-      border-bottom-right-radius: var(--#{$subClass}radius-sm);
+      border-top-right-radius: var(--#{vars.$subClass}radius-sm);
+      border-bottom-right-radius: var(--#{vars.$subClass}radius-sm);
     }
     &:last-child {
-      border-top-left-radius: var(--#{$subClass}radius-sm);
-      border-bottom-left-radius: var(--#{$subClass}radius-sm);
+      border-top-left-radius: var(--#{vars.$subClass}radius-sm);
+      border-bottom-left-radius: var(--#{vars.$subClass}radius-sm);
     }
   }
 }

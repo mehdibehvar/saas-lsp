@@ -1,10 +1,14 @@
-.#{$subClass}btn {
+@use '../../variables' as vars;
+@use '../../_partials/mixins';
+@use '../../_partials/typography/base';
+
+.#{vars.$subClass}btn {
   color: white;
   border: 1px solid var(--primary);
   background: var(--primary);
-  -moz-border-radius: var(--#{$subClass}radius-sm);
-  border-radius: var(--#{$subClass}radius-sm);
-  padding: var(--#{$subClass}input-padding);
+  -moz-border-radius: var(--#{vars.$subClass}radius-sm);
+  border-radius: var(--#{vars.$subClass}radius-sm);
+  padding: var(--#{vars.$subClass}input-padding);
   width: fit-content;
   max-width: 100%;
   display: -webkit-inline-flex;
@@ -14,9 +18,9 @@
   gap: 8px;
   vertical-align: middle;
   cursor: pointer;
-  @include typography-text-bold;
-  @include truncate;
-  @include transition-fill;
+  @include base.typography-text-bold;
+  @include mixins.truncate;
+  @include mixins.transition-fill;
   &:hover {
     color: var(--primary);
     background: white;
@@ -40,15 +44,15 @@
   svg {
     width: 20px;
     height: 20px;
-    @include transition-fill;
+    @include mixins.transition-fill;
   }
-  &.#{$subClass}icon-lg {
+  &.#{vars.$subClass}icon-lg {
     svg {
       width: 25px;
       height: 25px;
     }
   }
   &.xs {
-    border-radius: var(--#{$subClass}radius-xs);
+    border-radius: var(--#{vars.$subClass}radius-xs);
   }
 }

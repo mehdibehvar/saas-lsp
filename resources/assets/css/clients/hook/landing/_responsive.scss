@@ -1,154 +1,155 @@
+@use "sass:meta";
 @media (max-width: 1599.98px) {
   //partials
-  @import '../_partials/variables/xxxl';
-  @import '../_partials/typography/xxxl';
-  @import '../_partials/utilities/xxxl';
+  @include meta.load-css('../_partials/variables/xxxl');
+  @include meta.load-css('../_partials/typography/xxxl');
+  @include meta.load-css('../_partials/utilities/xxxl');
   //components
-  @import '../_components/base/xxxl';
-  @import '../_components/button/xxxl';
-  @import '../_components/card/xxxl';
-  @import '../_components/form/xxxl';
-  @import '../_components/fixed-bottom/xxxl';
-  @import '../_components/grid-form/xxxl';
-  @import '../_components/hr/xxxl';
-  @import '../_components/shape/xxxl';
-  @import '../_components/tabs/xxxl';
-  @import '../_components/typography/xxxl';
-  @import '../_components/truncate-toggle/xxxl';
-  @import '../../../components/toast/xxxl';
-  @import '../../../components/spinner/xxxl';
-  @import '../_components/modal/xxxl';
+  @include meta.load-css('../_components/base/xxxl');
+  @include meta.load-css('../_components/button/xxxl');
+  @include meta.load-css('../_components/card/xxxl');
+  @include meta.load-css('../_components/form/xxxl');
+  @include meta.load-css('../_components/fixed-bottom/xxxl');
+  @include meta.load-css('../_components/grid-form/xxxl');
+  @include meta.load-css('../_components/hr/xxxl');
+  @include meta.load-css('../_components/shape/xxxl');
+  @include meta.load-css('../_components/tabs/xxxl');
+  @include meta.load-css('../_components/typography/xxxl');
+  @include meta.load-css('../_components/truncate-toggle/xxxl');
+  @include meta.load-css('../../../components/toast/xxxl');
+  @include meta.load-css('../../../components/spinner/xxxl');
+  @include meta.load-css('../_components/modal/xxxl');
   ////plugins
 }
 @media (max-width: 1399.98px) {
   //partials
-  @import '../_partials/variables/xxl';
-  @import '../_partials/typography/xxl';
-  @import '../_partials/utilities/xxl';
+  @include meta.load-css('../_partials/variables/xxl');
+  @include meta.load-css('../_partials/typography/xxl');
+  @include meta.load-css('../_partials/utilities/xxl');
   //components
-  @import '../_components/base/xxl';
-  @import '../_components/button/xxl';
-  @import '../_components/card/xxl';
-  @import '../_components/fixed-bottom/xxl';
-  @import '../_components/form/xxl';
-  @import '../_components/grid-form/xxl';
-  @import '../_components/hr/xxl';
-  @import '../_components/shape/xxl';
-  @import '../_components/tabs/xxl';
-  @import '../_components/typography/xxl';
-  @import '../_components/truncate-toggle/xxl';
-  @import '../../../components/toast/xxl';
-  @import '../../../components/spinner/xxl';
-  @import '../_components/modal/xxl';
+  @include meta.load-css('../_components/base/xxl');
+  @include meta.load-css('../_components/button/xxl');
+  @include meta.load-css('../_components/card/xxl');
+  @include meta.load-css('../_components/fixed-bottom/xxl');
+  @include meta.load-css('../_components/form/xxl');
+  @include meta.load-css('../_components/grid-form/xxl');
+  @include meta.load-css('../_components/hr/xxl');
+  @include meta.load-css('../_components/shape/xxl');
+  @include meta.load-css('../_components/tabs/xxl');
+  @include meta.load-css('../_components/typography/xxl');
+  @include meta.load-css('../_components/truncate-toggle/xxl');
+  @include meta.load-css('../../../components/toast/xxl');
+  @include meta.load-css('../../../components/spinner/xxl');
+  @include meta.load-css('../_components/modal/xxl');
   ////plugins
 }
 @media (max-width: 1199.98px) {
   //partials
-  @import '../_partials/variables/xl';
-  @import '../_partials/typography/xl';
-  @import '../_partials/utilities/xl';
+  @include meta.load-css('../_partials/variables/xl');
+  @include meta.load-css('../_partials/typography/xl');
+  @include meta.load-css('../_partials/utilities/xl');
   //components
-  @import '../_components/base/xl';
-  @import '../_components/button/xl';
-  @import '../_components/card/xl';
-  @import '../_components/fixed-bottom/xl';
-  @import '../_components/form/xl';
-  @import '../_components/grid-form/xl';
-  @import '../_components/hr/xl';
-  @import '../_components/shape/xl';
-  @import '../_components/tabs/xl';
-  @import '../_components/typography/xl';
-  @import '../_components/truncate-toggle/xl';
-  @import '../../../components/toast/xl';
-  @import '../../../components/spinner/xl';
-  @import '../_components/modal/xl';
+  @include meta.load-css('../_components/base/xl');
+  @include meta.load-css('../_components/button/xl');
+  @include meta.load-css('../_components/card/xl');
+  @include meta.load-css('../_components/fixed-bottom/xl');
+  @include meta.load-css('../_components/form/xl');
+  @include meta.load-css('../_components/grid-form/xl');
+  @include meta.load-css('../_components/hr/xl');
+  @include meta.load-css('../_components/shape/xl');
+  @include meta.load-css('../_components/tabs/xl');
+  @include meta.load-css('../_components/typography/xl');
+  @include meta.load-css('../_components/truncate-toggle/xl');
+  @include meta.load-css('../../../components/toast/xl');
+  @include meta.load-css('../../../components/spinner/xl');
+  @include meta.load-css('../_components/modal/xl');
   ////plugins
 }
 @media (max-width: 991.98px) {
   //partials
-  @import '../_partials/variables/lg';
-  @import '../_partials/typography/lg';
-  @import '../_partials/utilities/lg';
+  @include meta.load-css('../_partials/variables/lg');
+  @include meta.load-css('../_partials/typography/lg');
+  @include meta.load-css('../_partials/utilities/lg');
   //components
-  @import '../_components/base/lg';
-  @import '../_components/button/lg';
-  @import '../_components/card/lg';
-  @import '../_components/fixed-bottom/lg';
-  @import '../_components/form/lg';
-  @import '../_components/grid-form/lg';
-  @import '../_components/hr/lg';
-  @import '../_components/shape/lg';
-  @import '../_components/tabs/lg';
-  @import '../_components/typography/lg';
-  @import '../_components/truncate-toggle/lg';
-  @import '../../../components/toast/lg';
-  @import '../../../components/spinner/lg';
-  @import '../_components/modal/lg';
+  @include meta.load-css('../_components/base/lg');
+  @include meta.load-css('../_components/button/lg');
+  @include meta.load-css('../_components/card/lg');
+  @include meta.load-css('../_components/fixed-bottom/lg');
+  @include meta.load-css('../_components/form/lg');
+  @include meta.load-css('../_components/grid-form/lg');
+  @include meta.load-css('../_components/hr/lg');
+  @include meta.load-css('../_components/shape/lg');
+  @include meta.load-css('../_components/tabs/lg');
+  @include meta.load-css('../_components/typography/lg');
+  @include meta.load-css('../_components/truncate-toggle/lg');
+  @include meta.load-css('../../../components/toast/lg');
+  @include meta.load-css('../../../components/spinner/lg');
+  @include meta.load-css('../_components/modal/lg');
   ////plugins
 }
 @media (max-width: 767.98px) {
   //partials
-  @import '../_partials/variables/md';
-  @import '../_partials/typography/md';
-  @import '../_partials/utilities/md';
+  @include meta.load-css('../_partials/variables/md');
+  @include meta.load-css('../_partials/typography/md');
+  @include meta.load-css('../_partials/utilities/md');
   //components
-  @import '../_components/base/md';
-  @import '../_components/button/md';
-  @import '../_components/card/md';
-  @import '../_components/fixed-bottom/md';
-  @import '../_components/form/md';
-  @import '../_components/grid-form/md';
-  @import '../_components/hr/md';
-  @import '../_components/shape/md';
-  @import '../_components/tabs/md';
-  @import '../_components/typography/md';
-  @import '../_components/truncate-toggle/md';
-  @import '../../../components/toast/md';
-  @import '../../../components/spinner/md';
-  @import '../_components/modal/md';
+  @include meta.load-css('../_components/base/md');
+  @include meta.load-css('../_components/button/md');
+  @include meta.load-css('../_components/card/md');
+  @include meta.load-css('../_components/fixed-bottom/md');
+  @include meta.load-css('../_components/form/md');
+  @include meta.load-css('../_components/grid-form/md');
+  @include meta.load-css('../_components/hr/md');
+  @include meta.load-css('../_components/shape/md');
+  @include meta.load-css('../_components/tabs/md');
+  @include meta.load-css('../_components/typography/md');
+  @include meta.load-css('../_components/truncate-toggle/md');
+  @include meta.load-css('../../../components/toast/md');
+  @include meta.load-css('../../../components/spinner/md');
+  @include meta.load-css('../_components/modal/md');
   ////plugins
 }
 @media (max-width: 575.98px) {
   //partials
-  @import '../_partials/variables/sm';
-  @import '../_partials/typography/sm';
-  @import '../_partials/utilities/sm';
+  @include meta.load-css('../_partials/variables/sm');
+  @include meta.load-css('../_partials/typography/sm');
+  @include meta.load-css('../_partials/utilities/sm');
   //components
-  @import '../_components/base/sm';
-  @import '../_components/button/sm';
-  @import '../_components/card/sm';
-  @import '../_components/fixed-bottom/sm';
-  @import '../_components/form/sm';
-  @import '../_components/grid-form/sm';
-  @import '../_components/hr/sm';
-  @import '../_components/shape/sm';
-  @import '../_components/tabs/sm';
-  @import '../_components/typography/sm';
-  @import '../_components/truncate-toggle/sm';
-  @import '../../../components/toast/sm';
-  @import '../../../components/spinner/sm';
-  @import '../_components/modal/sm';
+  @include meta.load-css('../_components/base/sm');
+  @include meta.load-css('../_components/button/sm');
+  @include meta.load-css('../_components/card/sm');
+  @include meta.load-css('../_components/fixed-bottom/sm');
+  @include meta.load-css('../_components/form/sm');
+  @include meta.load-css('../_components/grid-form/sm');
+  @include meta.load-css('../_components/hr/sm');
+  @include meta.load-css('../_components/shape/sm');
+  @include meta.load-css('../_components/tabs/sm');
+  @include meta.load-css('../_components/typography/sm');
+  @include meta.load-css('../_components/truncate-toggle/sm');
+  @include meta.load-css('../../../components/toast/sm');
+  @include meta.load-css('../../../components/spinner/sm');
+  @include meta.load-css('../_components/modal/sm');
   ////plugins
 }
 @media (max-width: 399.98px) {
   //partials
-  @import '../_partials/variables/xs';
-  @import '../_partials/typography/xs';
-  @import '../_partials/utilities/xs';
+  @include meta.load-css('../_partials/variables/xs');
+  @include meta.load-css('../_partials/typography/xs');
+  @include meta.load-css('../_partials/utilities/xs');
   //components
-  @import '../_components/base/xs';
-  @import '../_components/button/xs';
-  @import '../_components/card/xs';
-  @import '../_components/fixed-bottom/xs';
-  @import '../_components/form/xs';
-  @import '../_components/grid-form/xs';
-  @import '../_components/hr/xs';
-  @import '../_components/shape/xs';
-  @import '../_components/tabs/xs';
-  @import '../_components/typography/xs';
-  @import '../_components/truncate-toggle/xs';
-  @import '../../../components/toast/xs';
-  @import '../../../components/spinner/xs';
-  @import '../_components/modal/xs';
+  @include meta.load-css('../_components/base/xs');
+  @include meta.load-css('../_components/button/xs');
+  @include meta.load-css('../_components/card/xs');
+  @include meta.load-css('../_components/fixed-bottom/xs');
+  @include meta.load-css('../_components/form/xs');
+  @include meta.load-css('../_components/grid-form/xs');
+  @include meta.load-css('../_components/hr/xs');
+  @include meta.load-css('../_components/shape/xs');
+  @include meta.load-css('../_components/tabs/xs');
+  @include meta.load-css('../_components/typography/xs');
+  @include meta.load-css('../_components/truncate-toggle/xs');
+  @include meta.load-css('../../../components/toast/xs');
+  @include meta.load-css('../../../components/spinner/xs');
+  @include meta.load-css('../_components/modal/xs');
   ////plugins
 }

@@ -1,3 +1,4 @@
-.#{$subClass}t-tags {
+@use '../../variables' as vars;
+.#{vars.$subClass}t-tags {
   --lh: 40px;
 }
