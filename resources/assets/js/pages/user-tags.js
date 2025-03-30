@@ -1,47 +1,44 @@
 import { toast } from '../app/toast';
 import { unmountApp } from '../app/vuejs/themes/second-vue-app';
 
-// eslint-disable-next-line no-unused-vars
 let updateTagsRunning = false;
+
 export default function userTagsEvent() {
-  if ($('input.user-tags').length > 0) {
-    $(document).on('change', 'input.user-tags', function () {
-      const _this = $(this);
-      if (updateTagsRunning) {
-        _this[0].checked = !_this.is(':checked');
-        return;
-      }
-      updateTagsRunning = true;
-      const selectedCount = $('input.user-tags:checked').length;
-      const form = _this.closest('form');
+  const userTagsInputs = $('input.user-tags');
+  if (userTagsInputs.length === 0) return;
 
-      if (selectedCount > 3) {
-        _this[0].checked = false;
-        toast('شما حداکثر ۳ گزینه می‌توانید انتخاب کنید!', 'danger');
-        updateTagsRunning = false;
-        return;
-      }
+  $(document).on('change', 'input.user-tags', function () {
+    const _this = $(this);
+    const form = _this.closest('form');
 
-      if (_this.is(':checked')) {
-        _this.parent().addClass('checked');
-      } else {
-        _this.parent().removeClass('checked');
-      }
+    if (updateTagsRunning) {
+      _this[0].checked = !_this[0].checked;
+      return;
+    }
 
-      clearTimeout(form.data('submitTimeout'));
-      const timeout = setTimeout(() => {
-        form.submit();
-      }, 100);
+    const currentCheckedCount = $('input.user-tags:checked').not(_this).length;
+    if (_this.is(':checked') && currentCheckedCount >= 3) {
+      _this[0].checked = false;
+      toast('شما حداکثر ۳ گزینه می‌توانید انتخاب کنید!', 'danger');
+      return;
+    }
 
-      form.data('submitTimeout', timeout);
-    });
-  }
+    updateTagsRunning = true;
+    _this.parent().toggleClass('checked', _this.is(':checked'));
+    clearTimeout(form.data('submitTimeout'));
+    const timeout = setTimeout(() => {
+      form.submit();
+    }, 100);
+
+    form.data('submitTimeout', timeout);
+  });
 }
 
 const userTagsLoading = (data) => {
+  if (!data?.tag) return;
+
   unmountApp();
-  const tag = data.tag,
-    target = $(tag.data('target'));
+  const target = $(data.tag.data('target'));
 
   target.html(
     '<div class="d-flex h-100"><span class="spinner md m-auto text-center"></span></div>',
@@ -51,17 +48,32 @@ const userTagsLoading = (data) => {
 const afterLoadUserTags = (data) => {
   const target = data.tag.data('target');
   $(target).html(data.response);
-  // $('.user-tags-container .tags').html();
   userTagsEvent();
 };
 
 const updateTags = (data) => {
-  let html = '';
-  const tags = data.response['result']['tags'];
-  for (let i = 0; tags.length > i; ++i) {
-    html += `<div class="board-badge bg-secondary-7 text-secondary-85">${tags[i]['name_fa']}</div>`;
-  }
+  const html = data.response.result.tags
+    .map(
+      (tag) =>
+        `<div class="board-badge bg-secondary-7 text-secondary-85">${tag.name_fa}</div>`,
+    )
+    .join('');
+
   $('.user-tags-container .tags').html(html);
+
+  // Update the selectedIds parameter in the ajax button's URL
+  const actionBtn = $('.action-btn[data-jsc="ajax-request"]');
+  const ajaxData = actionBtn.data('ajax');
+  if (ajaxData && ajaxData.route) {
+    const url = new URL(ajaxData.route);
+    const selectedIds = data.response.result.tags
+      .map((tag) => tag.id)
+      .join(',');
+    url.searchParams.set('selectedIds', selectedIds);
+    ajaxData.route = url.toString();
+    actionBtn.attr('data-ajax', JSON.stringify(ajaxData));
+  }
+
   updateTagsRunning = false;
 };
 
