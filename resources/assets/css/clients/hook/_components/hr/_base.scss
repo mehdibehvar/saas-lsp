@@ -1,4 +1,5 @@
-.#{$subClass}hr-line {
+@use '../../variables' as vars;
+.#{vars.$subClass}hr-line {
   text-align: center;
   position: relative;
   display: -webkit-flex;
@@ -15,7 +16,7 @@
     min-width: 24px;
   }
 }
-.#{$subClass}t-hr {
+.#{vars.$subClass}t-hr {
   position: relative;
   padding-bottom: 44px;
   display: block;

@@ -1,5 +1,5 @@
-@import '../_components/card/base';
-@import '../_components/grid-form/base';
-@import '../_components/hr/base';
-@import '../_components/typography/base';
-@import '../_components/truncate-toggle/base';
+@use '../_components/card/base';
+@use '../_components/grid-form/base' as base2;
+@use '../_components/hr/base' as base3;
+@use '../_components/typography/base' as base4;
+@use '../_components/truncate-toggle/base' as base5;

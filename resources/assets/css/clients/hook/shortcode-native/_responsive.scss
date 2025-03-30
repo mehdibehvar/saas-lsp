@@ -1,97 +1,98 @@
+@use "sass:meta";
 @media (max-width: 1599.98px) {
   //partials
-  @import '../_partials/variables/xxxl';
-  @import '../_partials/typography/xxxl';
+  @include meta.load-css('../_partials/variables/xxxl');
+  @include meta.load-css('../_partials/typography/xxxl');
   //components
-  @import '../_components/card/xxxl';
-  @import '../_components/grid-form/xxxl';
-  @import '../_components/hr/xxxl';
-  @import '../_components/typography/xxxl';
-  @import '../_components/truncate-toggle/xxxl';
+  @include meta.load-css('../_components/card/xxxl');
+  @include meta.load-css('../_components/grid-form/xxxl');
+  @include meta.load-css('../_components/hr/xxxl');
+  @include meta.load-css('../_components/typography/xxxl');
+  @include meta.load-css('../_components/truncate-toggle/xxxl');
   //partials after all files
-  @import '../_partials/utilities/xxxl';
+  @include meta.load-css('../_partials/utilities/xxxl');
 }
 @media (max-width: 1399.98px) {
   //partials
-  @import '../_partials/variables/xxl';
-  @import '../_partials/typography/xxl';
+  @include meta.load-css('../_partials/variables/xxl');
+  @include meta.load-css('../_partials/typography/xxl');
   //components
-  @import '../_components/card/xxl';
-  @import '../_components/grid-form/xxl';
-  @import '../_components/hr/xxl';
-  @import '../_components/typography/xxl';
-  @import '../_components/truncate-toggle/xxl';
+  @include meta.load-css('../_components/card/xxl');
+  @include meta.load-css('../_components/grid-form/xxl');
+  @include meta.load-css('../_components/hr/xxl');
+  @include meta.load-css('../_components/typography/xxl');
+  @include meta.load-css('../_components/truncate-toggle/xxl');
   //partials after all files
-  @import '../_partials/utilities/xxl';
+  @include meta.load-css('../_partials/utilities/xxl');
   ////plugins
 }
 @media (max-width: 1199.98px) {
   //partials
-  @import '../_partials/variables/xl';
-  @import '../_partials/typography/xl';
+  @include meta.load-css('../_partials/variables/xl');
+  @include meta.load-css('../_partials/typography/xl');
   //components
-  @import '../_components/card/xl';
-  @import '../_components/grid-form/xl';
-  @import '../_components/hr/xl';
-  @import '../_components/typography/xl';
-  @import '../_components/truncate-toggle/xl';
+  @include meta.load-css('../_components/card/xl');
+  @include meta.load-css('../_components/grid-form/xl');
+  @include meta.load-css('../_components/hr/xl');
+  @include meta.load-css('../_components/typography/xl');
+  @include meta.load-css('../_components/truncate-toggle/xl');
   //partials after all files
-  @import '../_partials/utilities/xl';
+  @include meta.load-css('../_partials/utilities/xl');
   ////plugins
 }
 @media (max-width: 991.98px) {
   //partials
-  @import '../_partials/variables/lg';
-  @import '../_partials/typography/lg';
+  @include meta.load-css('../_partials/variables/lg');
+  @include meta.load-css('../_partials/typography/lg');
   //components
-  @import '../_components/card/lg';
-  @import '../_components/grid-form/lg';
-  @import '../_components/hr/lg';
-  @import '../_components/typography/lg';
-  @import '../_components/truncate-toggle/lg';
+  @include meta.load-css('../_components/card/lg');
+  @include meta.load-css('../_components/grid-form/lg');
+  @include meta.load-css('../_components/hr/lg');
+  @include meta.load-css('../_components/typography/lg');
+  @include meta.load-css('../_components/truncate-toggle/lg');
   //partials after all files
-  @import '../_partials/utilities/lg';
+  @include meta.load-css('../_partials/utilities/lg');
   ////plugins
 }
 @media (max-width: 767.98px) {
   //partials
-  @import '../_partials/variables/md';
-  @import '../_partials/typography/md';
+  @include meta.load-css('../_partials/variables/md');
+  @include meta.load-css('../_partials/typography/md');
   //components
-  @import '../_components/card/md';
-  @import '../_components/grid-form/md';
-  @import '../_components/hr/md';
-  @import '../_components/typography/md';
-  @import '../_components/truncate-toggle/md';
+  @include meta.load-css('../_components/card/md');
+  @include meta.load-css('../_components/grid-form/md');
+  @include meta.load-css('../_components/hr/md');
+  @include meta.load-css('../_components/typography/md');
+  @include meta.load-css('../_components/truncate-toggle/md');
   //partials after all files
-  @import '../_partials/utilities/md';
+  @include meta.load-css('../_partials/utilities/md');
   ////plugins
 }
 @media (max-width: 575.98px) {
   //partials
-  @import '../_partials/variables/sm';
-  @import '../_partials/typography/sm';
+  @include meta.load-css('../_partials/variables/sm');
+  @include meta.load-css('../_partials/typography/sm');
   //components
-  @import '../_components/card/sm';
-  @import '../_components/grid-form/sm';
-  @import '../_components/hr/sm';
-  @import '../_components/typography/sm';
-  @import '../_components/truncate-toggle/sm';
+  @include meta.load-css('../_components/card/sm');
+  @include meta.load-css('../_components/grid-form/sm');
+  @include meta.load-css('../_components/hr/sm');
+  @include meta.load-css('../_components/typography/sm');
+  @include meta.load-css('../_components/truncate-toggle/sm');
   //partials after all files
-  @import '../_partials/utilities/sm';
+  @include meta.load-css('../_partials/utilities/sm');
   ////plugins
 }
 @media (max-width: 399.98px) {
   //partials
-  @import '../_partials/variables/xs';
-  @import '../_partials/typography/xs';
+  @include meta.load-css('../_partials/variables/xs');
+  @include meta.load-css('../_partials/typography/xs');
   //components
-  @import '../_components/card/xs';
-  @import '../_components/grid-form/xs';
-  @import '../_components/hr/xs';
-  @import '../_components/typography/xs';
-  @import '../_components/truncate-toggle/xs';
+  @include meta.load-css('../_components/card/xs');
+  @include meta.load-css('../_components/grid-form/xs');
+  @include meta.load-css('../_components/hr/xs');
+  @include meta.load-css('../_components/typography/xs');
+  @include meta.load-css('../_components/truncate-toggle/xs');
   //partials after all files
-  @import '../_partials/utilities/xs';
+  @include meta.load-css('../_partials/utilities/xs');
   ////plugins
 }

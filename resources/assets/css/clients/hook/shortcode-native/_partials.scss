@@ -1,4 +1,4 @@
-@import '../_partials/mixins';
-@import '../_partials/typography/base';
-@import '../../../partials/colors';
-@import '../_partials/variables/base';
+@use '../_partials/mixins';
+@use '../_partials/typography/base';
+@use '../../../partials/colors';
+@use '../_partials/variables/base' as base2;
