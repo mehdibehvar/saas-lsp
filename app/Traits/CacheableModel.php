@@ -29,6 +29,7 @@ trait CacheableModel
     {
         if (preg_match('/^(get)(.+)Attribute$/', $name, $matches)) {
             $key = str($matches[2])->snake()->value();
+
             return $this->getAttribute($key);
         }
 
@@ -37,9 +38,11 @@ trait CacheableModel
 
     public function getAttribute($key)
     {
-        if (\in_array($key, array_keys($this::$cacheKey))) {
+        $cacheKeyConfig = $this->getCacheKeyConfig($key);
+        if (null !== $cacheKeyConfig) {
             $null = null;
-            settype($null, self::$cacheKey[$key]['cast']);
+            settype($null, $cacheKeyConfig['cast']);
+
             return $this->{$this->cacheFieldName}[$key] ?? $null;
         }
 
@@ -48,7 +51,9 @@ trait CacheableModel
 
     public function initializeCacheableModel(): void
     {
-        $this->append(array_keys($this::$cacheKey));
+        $keys = $this->getCacheKeys();
+        $this->append($keys);
+
         if (!empty($this->fillable)) {
             $this->mergeFillable([$this->cacheFieldName]);
         }
@@ -81,11 +86,12 @@ trait CacheableModel
             if (!\array_key_exists($model->cacheFieldName, $model->getAttributes()) || !$model->id) {
                 return;
             }
+            $cacheKeys = $model->getCacheKeys();
             $cache = $model->{$model->cacheFieldName} ?? [];
-            if (
-                empty(array_filter($cache)) ||
-                array_diff_key($model::$cacheKey, $cache) ||
-                array_diff_key($cache, $model::$cacheKey)
+            $keysInCache = array_keys($cache);
+            if (empty(array_filter($cache))
+                || array_diff($cacheKeys, $keysInCache)
+                || array_diff($keysInCache, $cacheKeys)
             ) {
                 HandleModelCacheKeyJob::dispatch($model);
             }
@@ -105,6 +111,13 @@ trait CacheableModel
         });
     }
 
+    public function clearCache(): void
+    {
+        self::query()->update([
+            $this->cacheFieldName => null,
+        ]);
+    }
+
     protected function validateCacheField(): void
     {
         if (!\array_key_exists($this->cacheFieldName, $this->getAttributes())) {
@@ -122,17 +135,17 @@ trait CacheableModel
 
     private function validateCacheKey(string $key): void
     {
-        if (!isset(self::$cacheKey[$key])) {
+        if (null === $this->getCacheKeyConfig($key)) {
             throw new \InvalidArgumentException("Invalid key in cache: {$key}");
         }
     }
 
     private function validateCacheValue(string $key, $val): void
     {
-        $expectedType      = self::$cacheKey[$key]['cast'];
+        $expectedType      = $this->getCacheKeyConfig($key)['cast'];
         $validatorFunction = $this->getValidatorFunction($expectedType);
 
-        if ($expectedType === 'float' && $val === 0) {
+        if ('float' === $expectedType && 0 === $val) {
             return;
         }
 
@@ -165,8 +178,19 @@ trait CacheableModel
         return $validators[$expectedType];
     }
 
-    public function clearCache(): void
+    private function getCacheKeyConfig(string $key): ?array
     {
-        self::query()->update([$this->cacheFieldName => null]);
+        foreach (static::$cacheKey as $config) {
+            if ($config['key'] === $key) {
+                return $config;
+            }
+        }
+
+        return null;
+    }
+
+    private function getCacheKeys(): array
+    {
+        return array_map(static fn ($item) => $item['key'], static::$cacheKey);
     }
 }

@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -25,20 +25,20 @@ class CacheUpdater
     {
         foreach ($updatedModels as $modelKey => $values) {
             try {
-                [$entityNamespace, $entityId] = explode(',', $modelKey);
+                list($entityNamespace, $entityId) = explode(',', $modelKey);
                 $this->update($entityNamespace, (int) $entityId, $values);
             } catch (\Exception $e) {
-                Log::error("Failed to update cache for model {$modelKey}. Error: ".$e->getMessage());
+                Log::error("Failed to update cache for model {$modelKey}. Error: " . $e->getMessage());
             }
         }
     }
 
     private function update(string $entityNamespace, int $entityId, mixed $values): void
     {
-        $model = $entityNamespace::withoutEvents(fn () => (new $entityNamespace)->find($entityId));
+        $model = $entityNamespace::withoutEvents(static fn () => (new $entityNamespace())->find($entityId));
 
         if ($model) {
-            $cacheKeys = array_keys($model::$cacheKey);
+            $cacheKeys = array_column($model::$cacheKey, 'key');
             $filedName = $model->cacheFieldName;
 
             $value = $this->sanitizeData($cacheKeys, $model->{$filedName} ?? [], $values);

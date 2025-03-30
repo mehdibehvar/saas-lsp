@@ -81,15 +81,18 @@ class Enrollment extends BaseModel
     public $table = 'lms_enrollments';
 
     public static array $cacheKey = [
-        'last_seen_item' => [
+        [
+            'key'           => 'last_seen_item',
             'relatedEntity' => EnrollmentLog::class,
             'cast'          => 'object',
         ],
-        'last_completed_item' => [
+        [
+            'key'           => 'last_completed_item',
             'relatedEntity' => EnrollmentLog::class,
             'cast'          => 'object',
         ],
-        'completed_item_count' => [
+        [
+            'key'           => 'completed_item_count',
             'relatedEntity' => EnrollmentLog::class,
             'cast'          => 'int',
         ],
@@ -391,6 +394,7 @@ class Enrollment extends BaseModel
     {
         return $this->belongsTo(Brand::class);
     }
+
     public function affiliateAgent(): BelongsTo
     {
         return $this->belongsTo(User::class, 'aff_id');

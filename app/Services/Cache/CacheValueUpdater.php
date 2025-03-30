@@ -22,18 +22,19 @@ use Illuminate\Support\Facades\Log;
 
 class CacheValueUpdater
 {
-    public function update(string $entityNamespace, string $cacheKeyName, array $cacheKeyItem, string $eventName, Model $model, array &$updatedModels): void
+    public function update(string $entityNamespace, array $cacheKey, string $eventName, Model $model, array &$updatedModels): void
     {
         try {
+            $cacheKeyName    = $cacheKey['key'];
             $handler         = CacheHandlerBuilder::makeHandler($entityNamespace, $cacheKeyName);
             $relatedEntityId = $handler->getHostModelID($model);
-            if ($eventName === 'create') {
+            if ('create' === $eventName && $entityNamespace === \get_class($model)) {
                 $relatedEntityId = $model->id;
             }
             if (!$relatedEntityId) {
                 return;
             }
-            $value                                                                 = $handler->call($relatedEntityId, $eventName)->cast($cacheKeyItem['cast'])->getValue();
+            $value                                                                 = $handler->call($relatedEntityId, $eventName)->cast($cacheKey['cast'])->getValue();
             $updatedModels["{$entityNamespace},{$relatedEntityId}"][$cacheKeyName] = $value;
         } catch (\Exception $e) {
             Log::warning("Failed to update cache value for {$entityNamespace}:{$cacheKeyName}. Error: " . $e->getMessage());
