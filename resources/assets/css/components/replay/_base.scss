@@ -1,3 +1,5 @@
+@use "../../partials/mixins";
+
 .replay {
   display: -webkit-flex;
   display: flex;
@@ -24,7 +26,7 @@
     display: block;
     font-size: 17px;
     line-height: 44px;
-    @include typography('fw', '');
+    @include mixins.typography('fw', '');
   }
   .badge-info {
     border-radius: calc(var(--base-gutter) / 4);
@@ -58,18 +60,18 @@
       flex-direction: column;
       gap: 8px;
       > * {
-        @include truncate;
+        @include mixins.truncate;
       }
     }
     .title {
-      @include typography('fs', '');
+      @include mixins.typography('fs', '');
       line-height: 1;
       font-weight: 600;
     }
     .subtitle {
       font-size: 13px;
       line-height: 1;
-      @include typography('fw', '');
+      @include mixins.typography('fw', '');
       color: var(--secondary-70);
     }
   }

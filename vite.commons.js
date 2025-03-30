@@ -60,7 +60,6 @@ export default [
         output: true,
         options: {
           outputStyle: 'expanded',
-          silenceDeprecations: ['import', 'legacy-js-api'],
         },
       }),
     ],
@@ -78,7 +77,6 @@ export default [
         output: true,
         options: {
           outputStyle: 'compressed',
-          silenceDeprecations: ['import', 'legacy-js-api'],
         },
       }),
     ],

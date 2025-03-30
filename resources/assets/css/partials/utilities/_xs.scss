@@ -1,1 +1,3 @@
-@include utility-max-mixin('--xs');
+@use "mixins";
+
+@include mixins.utility-max-mixin('--xs');

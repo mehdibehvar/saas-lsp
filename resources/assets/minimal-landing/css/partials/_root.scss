@@ -1,4 +1,7 @@
+@use "color";
+@use "design-system";
+
 :root {
-  @include colors;
-  @include design-system;
+  @include color.colors;
+  @include design-system.design-system;
 }

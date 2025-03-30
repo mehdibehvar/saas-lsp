@@ -1,5 +1,5 @@
-@import 'partials/partials';
-@import 'components/components';
-@import 'plugins/plugins';
-@import 'custom/custom';
-@import 'partials/responsive';
+@use 'partials/partials';
+@use 'components/components';
+@use 'plugins/plugins';
+@use 'custom/custom';
+@use 'partials/responsive';

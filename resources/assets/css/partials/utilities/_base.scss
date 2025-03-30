@@ -1,12 +1,14 @@
-@import 'mixins';
-@each $name, $code in $primary-colors {
+@use 'mixins';
+@use "../colors";
+
+@each $name, $code in colors.$primary-colors {
   .bg-#{$name} {
     background-color: var(--#{$name}) !important;
   }
   .text-#{$name} {
     color: var(--#{$name}) !important;
   }
-  @each $color-level, $color-value in $color-levels {
+  @each $color-level, $color-value in colors.$color-levels {
     .bg-#{$name}-#{$color-level} {
       background-color: var(--#{$name}-#{$color-level}) !important;
     }
@@ -382,7 +384,7 @@ $class_name: 0;
   transform: rotate(180deg) !important;
 }
 
-@include utility-max-mixin('');
+@include mixins.utility-max-mixin('');
 //sm
 @media (min-width: 576px) {
   .w-sm-100 {

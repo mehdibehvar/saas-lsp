@@ -1,3 +1,5 @@
+@use "../../partials/mixins";
+
 .dash {
   &-base,
   &-stickybar,
@@ -339,7 +341,7 @@
         .title {
           font-size: 16px;
           font-weight: 600;
-          @include typography('lh', '');
+          @include mixins.typography('lh', '');
         }
 
         .subtitle {
@@ -588,9 +590,9 @@
       }
 
       > .title {
-        @include typography('fs', '17px');
-        @include typography('fw', '700');
-        @include typography('lh', '');
+        @include mixins.typography('fs', '17px');
+        @include mixins.typography('fw', '700');
+        @include mixins.typography('lh', '');
 
         .subtitle {
           width: 100%;
@@ -598,8 +600,8 @@
           display: flex;
           color: var(--secondary-70);
           font-size: 14px;
-          @include typography('lh', '25px');
-          @include typography('fw', '');
+          @include mixins.typography('lh', '25px');
+          @include mixins.typography('fw', '');
         }
       }
 

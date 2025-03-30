@@ -1,8 +1,8 @@
-@import 'support/topic';
-@import 'auth/base';
-@import 'enrollment-screen/base';
-@import 'enrollment-chapters/base';
-@import 'page-crm-manual-task-distribution/base';
-@import 'survey-modal/base';
-@import 'page-survey/base';
-@import 'ckeditor/base';
+@use 'support/topic';
+@use 'auth/base';
+@use 'enrollment-screen/base' as base2;
+@use 'enrollment-chapters/base' as base3;
+@use 'page-crm-manual-task-distribution/base' as base4;
+@use 'survey-modal/base' as base5;
+@use 'page-survey/base' as base6;
+@use 'ckeditor/base' as base7;

@@ -1,3 +1,5 @@
+@use "../../partials/mixins";
+
 .p-inputtext input,
 input,
 textarea:not(.editable),
@@ -133,7 +135,7 @@ textarea:focus,
     width: fit-content;
     transform-origin: bottom right;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    @include truncate();
+    @include mixins.truncate();
 
     i,
     .icon {
@@ -251,9 +253,9 @@ textarea:focus,
   ),
 textarea:not(.select2-search__field),
 #editorjs {
-  @include typography('fs', '');
-  @include typography('lh', '46px');
-  @include typography('fw', '');
+  @include mixins.typography('fs', '');
+  @include mixins.typography('lh', '46px');
+  @include mixins.typography('fw', '');
   padding: var(--input-padding);
   position: relative;
   z-index: 2;
@@ -339,9 +341,9 @@ input {
 
 label,
 .t-label {
-  @include typography('fs', '');
-  @include typography('lh', '30px');
-  @include typography('fw', '');
+  @include mixins.typography('fs', '');
+  @include mixins.typography('lh', '30px');
+  @include mixins.typography('fw', '');
   display: -webkit-inline-flex;
   display: inline-flex;
   align-items: center;
@@ -386,9 +388,9 @@ label[for] {
 select,
 .dropdown.select,
 input:not(input[type='radio'], input[type='checkbox']) {
-  @include typography('fs', '');
-  @include typography('lh', '46px');
-  @include typography('fw', '');
+  @include mixins.typography('fs', '');
+  @include mixins.typography('lh', '46px');
+  @include mixins.typography('fw', '');
   padding: var(--input-padding);
 
   &.sm {
@@ -418,7 +420,7 @@ select,
 
 textarea:not(.select2-search__field, .editable),
 #editorjs {
-  @include typography('lh', '35px !important');
+  @include mixins.typography('lh', '35px !important');
   padding-top: calc(var(--input-padding-single) * 0.75) !important;
   padding-bottom: calc(var(--input-padding-single) * 0.75) !important;
   &.sm {
@@ -661,14 +663,14 @@ textarea:not(.select2-search__field, .editable),
 
   .title {
     font-weight: 600;
-    @include typography('fs', '');
-    @include typography('lh', '');
+    @include mixins.typography('fs', '');
+    @include mixins.typography('lh', '');
   }
 
   .text {
     font-size: 14px;
-    @include typography('fw', '');
-    @include typography('lh', '');
+    @include mixins.typography('fw', '');
+    @include mixins.typography('lh', '');
     color: var(--secondary-70);
     width: calc(100% - 80px);
   }
@@ -819,7 +821,7 @@ input[type='radio'].color-check {
     display: flex;
     align-items: center;
     justify-content: center;
-    @include text-gradient(
+    @include mixins.text-gradient(
       'linear-gradient(190deg, rgba(0,0,0,.1) 0%, rgba(0,0,0,0) 100%)'
     );
   }
@@ -1071,8 +1073,8 @@ input.convert-to-text:disabled {
   .p-autocomplete-item,
   .p-autocomplete-empty-message {
     padding: 3px var(--input-padding-single);
-    @include typography('fs', '');
-    @include typography('fw', '');
+    @include mixins.typography('fs', '');
+    @include mixins.typography('fw', '');
     line-height: 34px;
     color: var(--secondary);
     &:hover,
@@ -1105,7 +1107,7 @@ input.convert-to-text:disabled {
     color: var(--secondary);
 
     > svg:hover {
-      @include hoverable-mixin;
+      @include mixins.hoverable-mixin;
     }
   }
 }

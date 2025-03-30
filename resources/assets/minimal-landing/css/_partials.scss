@@ -1,9 +1,9 @@
-@import 'partials/reset';
-@import 'partials/color';
-@import 'partials/design-system';
-@import 'partials/root';
-@import 'partials/font';
-@import 'partials/icon';
-@import 'partials/utility';
-@import '../../css/components/toast/base';
-@import '../../css/components/spinner/base';
+@use 'partials/reset';
+@use 'partials/color';
+@use 'partials/design-system';
+@use 'partials/root';
+@use 'partials/font';
+@use 'partials/icon';
+@use 'partials/utility';
+@use '../../css/components/toast/base';
+@use '../../css/components/spinner/base' as base2;

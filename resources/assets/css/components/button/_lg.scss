@@ -1,10 +1,12 @@
+@use "../../partials/mixins";
+
 [class^='btn-'],
 [class*=' btn-'],
 button,
 .btn {
-  @include typography('lh', '30px');
-  @include typography('fs', '14px');
-  @include typography('fw', '500');
+  @include mixins.typography('lh', '30px');
+  @include mixins.typography('fs', '14px');
+  @include mixins.typography('fw', '500');
   &.icon,
   i,
   .icon {

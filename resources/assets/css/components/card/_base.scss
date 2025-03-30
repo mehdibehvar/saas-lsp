@@ -1,3 +1,6 @@
+@use "sass:color";
+@use "../../partials/mixins";
+
 .card,
 .card > * {
   display: -webkit-flex;
@@ -15,7 +18,7 @@
   > * {
     width: 100%;
     padding: 0 calc(var(--base-gutter) * 1.5);
-    @include typography('', '');
+    @include mixins.typography('', '');
     gap: calc(var(--base-gutter) * 0.75);
   }
 
@@ -44,8 +47,8 @@
 
   > .header,
   > .footer {
-    @include typography('fs', '17px');
-    @include typography('fw', '700');
+    @include mixins.typography('fs', '17px');
+    @include mixins.typography('fw', '700');
     align-items: center;
     flex-direction: row;
 
@@ -54,9 +57,9 @@
     }
 
     .subtitle {
-      @include typography('fs', '');
-      @include typography('fw', '');
-      @include typography('lh', '30px');
+      @include mixins.typography('fs', '');
+      @include mixins.typography('fw', '');
+      @include mixins.typography('lh', '30px');
     }
   }
 
@@ -143,7 +146,7 @@
       font-weight: 700;
       line-height: 40px;
       font-variation-settings: 'dots' 4;
-      @include truncate;
+      @include mixins.truncate;
     }
 
     .progress {
@@ -242,7 +245,7 @@
       }
 
       .title {
-        @include typography('fs', '');
+        @include mixins.typography('fs', '');
         line-height: 22px !important;
         font-weight: 600;
       }
@@ -250,7 +253,7 @@
       .subtitle {
         font-size: 12px;
         line-height: 18px;
-        @include typography('fw', '');
+        @include mixins.typography('fw', '');
         opacity: 0.7;
       }
 
@@ -972,7 +975,7 @@
         line-height: 32px;
         font-weight: 700;
         width: 100%;
-        @include truncate;
+        @include mixins.truncate;
       }
 
       .subtitle {
@@ -1425,13 +1428,13 @@
       }
 
       .title {
-        @include typography('fs', '');
+        @include mixins.typography('fs', '');
         font-weight: 700;
         line-height: 1;
       }
 
       .subtitle {
-        @include typography('fw', '');
+        @include mixins.typography('fw', '');
         font-size: 14px;
         line-height: 1;
         color: var(--secondary-50);
@@ -1469,7 +1472,7 @@
     }
 
     .title {
-      @include typography('fs', '');
+      @include mixins.typography('fs', '');
       font-weight: 500;
       line-height: 26px;
 
@@ -1491,7 +1494,7 @@
     .subtitle,
     .microtitle {
       opacity: 0.7;
-      @include typography('fw', '');
+      @include mixins.typography('fw', '');
     }
 
     .subtitle {
@@ -1558,9 +1561,9 @@
       }
 
       .card-title {
-        @include typography('fs', '');
-        @include typography('lh', '');
-        @include typography('fw', '700');
+        @include mixins.typography('fs', '');
+        @include mixins.typography('lh', '');
+        @include mixins.typography('fw', '700');
         gap: 8px;
 
         i {
@@ -1574,9 +1577,9 @@
       }
 
       .card-text {
-        @include typography('fs', '14px');
-        @include typography('lh', '30px');
-        @include typography('fw', '350');
+        @include mixins.typography('fs', '14px');
+        @include mixins.typography('lh', '30px');
+        @include mixins.typography('fw', '350');
         color: var(--secondary-70);
         width: 100%;
         padding: calc(var(--base-gutter) / 2) 0;
@@ -1708,23 +1711,23 @@
     }
 
     &.success {
-      --theme-border: #{mix(#78ffb3, black, 85%)};
-      --theme-color: #{mix(#78ffb3, black, 90%)};
-      --theme-bg: #{mix(#78ffb3, white, 10%)};
+      --theme-border: #{color.mix(#78ffb3, black, 85%)};
+      --theme-color: #{color.mix(#78ffb3, black, 90%)};
+      --theme-bg: #{color.mix(#78ffb3, white, 10%)};
       --icon: '\e961';
     }
 
     &.danger {
-      --theme-border: #{mix(#ff7878, black, 85%)};
-      --theme-color: #{mix(#ff7878, black, 90%)};
-      --theme-bg: #{mix(#ff7878, white, 10%)};
+      --theme-border: #{color.mix(#ff7878, black, 85%)};
+      --theme-color: #{color.mix(#ff7878, black, 90%)};
+      --theme-bg: #{color.mix(#ff7878, white, 10%)};
       --icon: '\eadc';
     }
 
     &.warning {
-      --theme-border: #{mix(#ffd978, black, 85%)};
-      --theme-color: #{mix(#ffd978, black, 90%)};
-      --theme-bg: #{mix(#ffd978, white, 10%)};
+      --theme-border: #{color.mix(#ffd978, black, 85%)};
+      --theme-color: #{color.mix(#ffd978, black, 90%)};
+      --theme-bg: #{color.mix(#ffd978, white, 10%)};
       --icon: '\e961';
     }
 
