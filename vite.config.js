@@ -65,6 +65,7 @@ export default defineConfig({
     include: ['vue', 'axios'],
   },
   build: {
+    manifest: 'manifest.json',
     rollupOptions: {
       output: {
         globals: {
