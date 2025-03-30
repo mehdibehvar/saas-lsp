@@ -18,4 +18,9 @@ class PersonaRepository extends BaseRepository
     {
         return Persona::class;
     }
+
+    public function isActive(): static
+    {
+        return $this->where('is_active', 1);
+    }
 }

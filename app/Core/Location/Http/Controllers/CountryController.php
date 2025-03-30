@@ -37,9 +37,7 @@ class CountryController extends Controller
         $value     = $request->get('value', 'name');
 
         $data = $this->countryRepository
-            ->pushCriteria(LocationSearchCriteria::class, [
-                'searchKey' => $searchKey,
-            ])
+            ->pushCriteria(new LocationSearchCriteria($searchKey))
             ->paginate(
                 $request->get('p', config('pagination.default_per_page')),
                 ["{$key} as key", "{$value} as value"]

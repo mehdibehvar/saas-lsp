@@ -82,24 +82,12 @@ Route::prefix('core/user')
                 ->name('update-mobile')
             ;
 
-            Route::put('update-mobile-directly', [UserUpdateController::class, 'updateMobileDirectly'])
-                ->name('update-mobile-directly')
+            Route::put('update-info-directly/{user}', [UserUpdateController::class, 'updateInfoDirectly'])
+                ->name('update-info-directly')
             ;
 
             Route::put('update-password-directly', [UserUpdateController::class, 'updatePasswordDirectly'])
                 ->name('update-password-directly')
-            ;
-
-            Route::put('update-email-directly', [UserUpdateController::class, 'updateEmailDirectly'])
-                ->name('update-email-directly')
-            ;
-
-            Route::put('update-name-directly', [UserUpdateController::class, 'updateNameDirectly'])
-                ->name('update-name-directly')
-            ;
-
-            Route::put('update-verification-info', [UserUpdateController::class, 'updateVerificationInfo'])
-                ->name('update-verification-info')
             ;
 
             Route::put('update-address', [UserAddressController::class, 'update'])

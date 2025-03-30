@@ -294,7 +294,9 @@ class Task extends BaseModel implements HasCoreMedia
     protected function username(): Attribute
     {
         return Attribute::make(
-            get: fn (): string => $this->full_name ?? ($this->user?->full_name ?? 'کاربر'),
+            get: fn (): string => $this->full_name ?? (
+                $this->user?->real_name ?? $this->user?->display_name ?? 'کاربر'
+            ),
         );
     }
 

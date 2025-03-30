@@ -17,15 +17,14 @@ declare(strict_types = 1);
 
 namespace App\Core\Persona\Http\Controllers;
 
-use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Media\DTOs\AssignMediaToModelDTO;
-use App\Core\Media\Enums\MediaCollectionEnum;
-use App\Core\Media\Enums\MediaConversionEnum;
 use App\Core\Media\Services\Contracts\MediaService;
+use App\Core\Persona\Criterias\PersonaSearchCriteria;
 use App\Core\Persona\Entities\Persona;
 use App\Core\Persona\Http\Filters\PersonaFilter;
+use App\Core\Persona\Repositories\PersonaRepository;
 use App\Core\Persona\Utilities\PersonaUtility;
 use App\Core\Persona\Validators\PersonaQuizValidator;
 use App\Core\Persona\Validators\PersonaValidator;
@@ -128,10 +127,17 @@ class PersonaController
 
     public function getForSelect(Request $request)
     {
-        $data = (new PersonaFilter())
-            ->search($request->get('s'))
-            ->latest()
-            ->paginate($request->get('p', config('pagination.default_per_page')))
+        $searchKey = $request->get('s');
+        $key       = $request->get('key', 'id');
+        $value     = $request->get('value', 'name');
+
+        $data = resolve(PersonaRepository::class)
+            ->pushCriteria(new PersonaSearchCriteria($searchKey))
+            ->isActive()
+            ->paginate(
+                $request->get('p', config('pagination.default_per_page')),
+                ["{$key} as key", "{$value} as value"]
+            )
         ;
 
         return JsonResponse::success('', compact('data'));

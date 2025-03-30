@@ -20,15 +20,16 @@ namespace App\Core\User\Http\Controllers;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\StringUtility;
 use App\Core\User\Entities\User;
+use App\Core\User\Http\Requests\Web\UpdateUserInfoDirectlyRequest;
 use App\Core\User\Http\Requests\Web\UpdateUserInfoRequest;
+use App\Core\User\Repositories\JobRepository;
 use App\Core\User\Validators\API\UpdateMobileNumberValidator;
-use App\Core\User\Validators\UpdateEmailDirectlyValidator;
-use App\Core\User\Validators\UpdateMobileDirectlyValidator;
 use App\Core\User\Validators\UpdatePasswordDirectlyValidator;
 use App\Core\User\Validators\UpdatePasswordValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 class UserUpdateController extends Controller
 {
@@ -85,30 +86,6 @@ class UserUpdateController extends Controller
         return JsonResponse::success('شماره موبایل بروزرسانی شد');
     }
 
-    public function updateMobileDirectly(Request $request)
-    {
-        if ($request->has('mobile')) {
-            $request->merge([
-                'mobile' => StringUtility::transformMobile($request->get('mobile')),
-            ]);
-        }
-        $validator = UpdateMobileDirectlyValidator::validateOrFail($request->all());
-
-        $user = User::query()
-            ->find($validator->get('user_id'))
-        ;
-
-        if ($user->hasPosition('platform_owner')) {
-            return JsonResponse::badRequest('امکان تغییر شماره موبایل این کاربر وجود ندارد');
-        }
-
-        $user->mobile = $validator->get('mobile');
-        $user->verifyMobile();
-        $user->save();
-
-        return JsonResponse::success('بروزرسانی شد');
-    }
-
     public function updatePasswordDirectly(Request $request)
     {
         $validator = UpdatePasswordDirectlyValidator::validateOrFail($request->all());
@@ -127,60 +104,46 @@ class UserUpdateController extends Controller
         return JsonResponse::success('بروزرسانی شد');
     }
 
-    public function updateEmailDirectly(Request $request)
+    public function updateInfoDirectly(UpdateUserInfoDirectlyRequest $request, User $user)
     {
-        $validator = UpdateEmailDirectlyValidator::validateOrFail($request->all());
-
-        $user = User::query()
-            ->find($validator->get('user_id'))
-        ;
-
         if ($user->hasPosition('platform_owner')) {
-            return JsonResponse::badRequest('امکان تغییر ایمیل این کاربر وجود ندارد');
+            return JsonResponse::badRequest('امکان تغییر اطلاعات این کاربر وجود ندارد');
         }
 
-        $user->email = $validator->get('email');
-        $user->verifyEmail();
-        $user->save();
+        try {
+            $job = $request->get('job_id');
+            $jobId = is_numeric($job) || is_null($job)
+                ? $job
+                : resolve(JobRepository::class)
+                    ->create(
+                        [
+                            'creator_id' => $request->user()->id,
+                            'title' => $job,
+                        ]
+                    )->id;
+            $meta = $request->get('meta');
+            $meta['mobile_verified'] = $request->has('mobile_verified')
+                || ($user->meta['mobile_verified'] ?? false);
+            $meta['email_verified'] = $request->has('email_verified')
+                || ($user->meta['email_verified'] ?? false);
+            $user->update([
+                'display_name' => $request->get('display_name'),
+                'real_name' => $request->get('real_name'),
+                'email' => $request->get('email'),
+                'mobile' => $request->get('mobile'),
+                'job_id' => $jobId,
+                'persona_id' => $request->get('persona_id'),
+                'city' => $request->get('city'),
+                'meta' => $meta,
+            ]);
+        } catch (\Throwable $exception) {
+            Log::error($exception->getMessage(), compact('exception'));
 
-        return JsonResponse::success('بروزرسانی شد');
-    }
-
-    public function updateVerificationInfo(Request $request)
-    {
-        $user = User::query()
-            ->find($request->get('user_id'))
-        ;
-
-        if ($request->has('mobile_verified')) {
-            $user->verifyMobile();
+            return JsonResponse::error(
+                'ذخیره سازی اطلاعات با مشکل مواجه شده است، لطفا با تیم پشتیبان تماس بگیرید.'
+            );
         }
 
-        if ($request->has('email_verified')) {
-            $user->verifyEmail();
-        }
-
-        $user->save();
-
-        return JsonResponse::success('ذخیره شد');
-    }
-
-    public function updateNameDirectly(Request $request)
-    {
-        $user = User::query()
-            ->find($request->get('user_id'))
-        ;
-
-        if ($request->has('real_name')) {
-            $user->real_name = $request->get('real_name');
-        }
-
-        if ($request->has('display_name')) {
-            $user->display_name = $request->get('display_name');
-        }
-
-        $user->save();
-
-        return JsonResponse::success('ذخیره شد');
+        return JsonResponse::success('اطلاعات کاربر با موفقیت بروزرسانی شد');
     }
 }
