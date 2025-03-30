@@ -31,8 +31,8 @@ Route::prefix('theme')->name('theme.')->group(function () {
 // });
 Route::prefix('client-setting')->name('client-setting.')->middleware('auth:api')->group(function () {
     Route::get('/', [ClientSettingController::class, 'index'])->name('index');
-    Route::get('/{id}/{field?}', [ClientSettingController::class, 'show'])->name('show');
+    Route::get('/{identifier}/{field?}', [ClientSettingController::class, 'show'])->name('show');
     Route::post('/', [ClientSettingController::class, 'store'])->name('store');
-    Route::put('/{id}', [ClientSettingController::class, 'update'])->name('update');
-    Route::delete('/{id}', [ClientSettingController::class, 'delete'])->name('delete');
+    Route::put('/{identifier}', [ClientSettingController::class, 'update'])->name('update');
+    Route::delete('/{identifier}', [ClientSettingController::class, 'delete'])->name('delete');
 });

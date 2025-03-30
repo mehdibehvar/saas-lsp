@@ -6,14 +6,18 @@ use App\Core\Platform\Http\Requests\V3\Client\ClientSettingStoreRequest;
 use App\Core\Platform\Http\Requests\V3\Client\ClientSettingUpdateRequest;
 use App\Core\Platform\Http\Transformers\V3\Client\ClientSettingTransformer;
 use App\Core\Platform\Repositories\ClientSettingRepository;
+use App\Core\Platform\Services\ClientSettingFinder;
 use App\Http\Controllers\BaseAdminAPIController;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Prettus\Repository\Exceptions\RepositoryException;
 use Prettus\Validator\Exceptions\ValidatorException;
 
 class ClientSettingController extends BaseAdminAPIController
 {
-    public function __construct()
+    public function __construct(
+        public ClientSettingFinder $clientSettingFinder
+    )
     {
         parent::__construct(
             resolve(name: ClientSettingRepository::class),
@@ -21,32 +25,14 @@ class ClientSettingController extends BaseAdminAPIController
         );
     }
 
-    /* // in base controller we have index method
-       // If you want to overwrite index method un-comment it:
-    public function index(Request $request): JsonResponse
-    {
-       // You can get response and work on it by un-comment:
-       // $response = parent::index($request);
-    }
-    */
 
-    /* // in base controller we have keyValList method
-       // If you want to overwrite keyValList method un-comment it:
-    public function keyValList(string $field, Request $request): JsonResponse
+    public function show(int|string $identifier, Request $request, ?string $field = 'key'): JsonResponse
     {
-       // You can get response and work on it by un-comment:
-       // $response = parent::keyValList($field, $request);
-    }
-    */
+        $clientSetting = $this->clientSettingFinder->find($identifier);
 
-    /* // in base controller we have show method
-       // If you want to overwrite show method un-comment it:
-    public function show(int $id, Request $request): JsonResponse
-    {
-       // You can get response and work on it by un-comment:
-       // $response = parent::show($id, $request);
+        return parent::show((string) $clientSetting->id, $request);
     }
-    */
+
 
     /**
      * @throws RepositoryException
@@ -63,26 +49,21 @@ class ClientSettingController extends BaseAdminAPIController
      * @throws RepositoryException
      * @throws ValidatorException
      */
-    public function update(int $id, ClientSettingUpdateRequest $request): JsonResponse
+    public function update(string $identifier, ClientSettingUpdateRequest $request): JsonResponse
     {
-        $model = $this->repository->update($request->validated(), $id);
+        $clientSetting = $this->clientSettingFinder->find($identifier);
+
+        $model = $this->repository->update($request->validated(), $clientSetting->id);
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }
 
-    public function delete(int $id): JsonResponse
+    public function delete(string $identifier): JsonResponse
     {
-        $this->repository->delete($id);
+        $clientSetting = $this->clientSettingFinder->find($identifier);
+
+        $this->repository->delete($clientSetting->id);
 
         return $this->response->success();
     }
-
-    /* // in base controller we have signal method
-       // If you want to overwrite signal method un-comment it:
-    public function signal(int $id, string $type): JsonResponse
-    {
-       // You can get response and work on it by un-comment:
-       // $response = parent::signal($id, $type);
-    }
-    */
 }
