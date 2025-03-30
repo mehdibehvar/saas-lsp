@@ -20,8 +20,8 @@ class ClientSettingStoreRequest extends BaseRequest
     public function attributes(): array
     {
         return [
-            'key' => 'کلید تنظیمات',
-            'value' => 'مقدار تنظیمات',
+            'key' => 'نام کلید',
+            'value' => 'مقدار',
         ];
     }
 }
