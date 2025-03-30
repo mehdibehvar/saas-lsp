@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Platform\Entities;
 
 use App\Core\User\Entities\User;
@@ -13,12 +28,14 @@ use Illuminate\Support\Facades\Auth;
  * @property int $id
  * @property string $key
  * @property string $value
- * @property string $creator_id
- * @property string $last_updated_id
- *
+ * @property int $creator_id
+ * @property int $last_updater_id
  * @property Carbon $created_at
  * @property Carbon $updated_at
- * @property Carbon $deleted_at
+ * @property Carbon|null $deleted_at
+ *
+ * @property-read User $creator
+ * @property-read User $lastUpdater
  */
 class ClientSetting extends BaseModel
 {
@@ -26,14 +43,9 @@ class ClientSetting extends BaseModel
 
     protected $table = 'core_client_settings';
 
-    protected $hidden = [
-        'id',
-        'deleted_at',
-    ];
-
     protected $guarded = [
-      'last_updated_id',
-      'creator_id',
+        'last_updater_id',
+        'creator_id',
     ];
 
     public function creator(): BelongsTo
@@ -50,13 +62,13 @@ class ClientSetting extends BaseModel
     {
         parent::boot();
 
-        static::creating(function ($model) {
-            $userId = Auth::id();
-            $model->creator_id = $userId;
+        static::creating(static function ($model): void {
+            $userId                 = Auth::id();
+            $model->creator_id      = $userId;
             $model->last_updater_id = $userId;
         });
 
-        static::updating(function ($model) {
+        static::updating(static function ($model): void {
             $model->last_updater_id = Auth::id();
         });
     }
