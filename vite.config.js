@@ -91,7 +91,7 @@ export default defineConfig({
     },
     preprocessorOptions: {
       scss: {
-        api: 'legacy',
+        api: 'modern-compiler',
         quietDeps: true,
       },
     },

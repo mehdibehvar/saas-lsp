@@ -57,6 +57,7 @@ export default [
     ],
     plugins: [
       sass({
+        api: 'modern',
         output: true,
         options: {
           outputStyle: 'expanded',
@@ -74,6 +75,7 @@ export default [
     ],
     plugins: [
       sass({
+        api: 'modern',
         output: true,
         options: {
           outputStyle: 'compressed',
