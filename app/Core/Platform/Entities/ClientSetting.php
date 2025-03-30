@@ -17,8 +17,10 @@ declare(strict_types = 1);
 
 namespace App\Core\Platform\Entities;
 
+use App\Core\Platform\Database\Factories\ClientSettingFactory;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
@@ -39,7 +41,7 @@ use Illuminate\Support\Facades\Auth;
  */
 class ClientSetting extends BaseModel
 {
-    use SoftDeletes;
+    use SoftDeletes,HasFactory;
 
     protected $table = 'core_client_settings';
 
@@ -47,6 +49,11 @@ class ClientSetting extends BaseModel
         'last_updater_id',
         'creator_id',
     ];
+
+    protected static function newFactory()
+    {
+        return ClientSettingFactory::new();
+    }
 
     public function creator(): BelongsTo
     {
