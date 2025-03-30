@@ -118,30 +118,32 @@ export default function useGeneralUploader(
   };
 }
 
-export const emitStartUploadingFile = () => {
-  try {
-    window.dispatchEvent(
-      new CustomEvent('startupload', {
-        detail: {
-          isStart: true,
-        },
-      }),
-    );
-  } catch (error) {
-    console.log(error);
+export const setTargetElementImg = (targetElement, result) => {
+  if (!targetElement) return;
+  if (targetElement.hasAttribute('src')) {
+    targetElement.src = result.url;
+  } else {
+    targetElement.style.backgroundImage = `url(${result.url})`;
+    targetElement.style.width = '100%';
+    targetElement.style.height = result.dimension.height;
   }
 };
 
-export const emitEndUploadingFile = () => {
-  try {
-    window.dispatchEvent(
-      new CustomEvent('endupload', {
-        detail: {
-          isEnd: true,
-        },
-      }),
-    );
-  } catch (error) {
-    console.log(error);
+export const handleTargetElmLoading = (targetElement) => {
+  if (!targetElement) return;
+  if (targetElement.hasAttribute('src')) {
+    targetElement.src = '';
+    targetElement.parentElement.classList.add('spinner-center');
+  } else {
+    targetElement.style.backgroundImage = "url('')";
+    targetElement.classList.add('spinner-center');
+  }
+};
+export const handleRemoveTargetElmLoading = (targetElement) => {
+  if (!targetElement) return;
+  if (targetElement.hasAttribute('src')) {
+    targetElement.parentElement.classList.remove('spinner-center');
+  } else {
+    targetElement.classList.remove('spinner-center');
   }
 };

@@ -43,29 +43,7 @@ export const initCertificationTemplate = () => {
         }
       });
     };
-    const handleStartUploadingFileAndShowSpinner = () => {
-      $(window).on('startupload', function (event) {
-        if (event.detail.isStart) {
-          certificateObjElement.css('backgroundImage', 'none');
-          certificateObjElement.addClass('spinner-center xxxl secondary');
-        }
-      });
-    };
-    const handleEndUploadingFileAndRemoveSpinner = () => {
-      $(window).on('endupload', function (event) {
-        if (event.detail.isEnd) {
-          certificateObjElement.removeClass('spinner-center xxxl secondary');
-        }
-      });
-    };
-    const handleBackgroundUpload = () => {
-      $(window).on('uploaded', function (event) {
-        certificateObjElement
-          .css('backgroundImage', `url(${event.detail.media.url})`)
-          .css('width', '100%')
-          .css('height', event.detail.media.dimension.height);
-      });
-    };
+
 
     const handleSave = () => {
       $(document).on('click', '#saveBtn', function () {
@@ -128,10 +106,8 @@ export const initCertificationTemplate = () => {
     });
 
     handleFontControls();
-    handleBackgroundUpload();
     handleSave();
     handleDocumentClick();
-    handleStartUploadingFileAndShowSpinner();
-    handleEndUploadingFileAndRemoveSpinner();
+
   });
 };

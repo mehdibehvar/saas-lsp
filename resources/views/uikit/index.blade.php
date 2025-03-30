@@ -29,6 +29,40 @@
     <v-confirmdialog></v-confirmdialog>
 </div>
 @endsection
+<!-- <script >
 
+    document.addEventListener('DOMContentLoaded', function() {
+        const handleBackgroundUpload1 = () => {
+            $(window).on('uploaded', function(event) {
+                console.log(event.detail.media.url);
+
+                const targetElement = $('.uploder-target1');
+                console.log(targetElement);
+
+                targetElement.attr('src', event.detail.media.url);
+
+            });
+            // window.addEventListener('uploaded', function(event) {
+            //     console.log(event.detail);
+            // });
+        };
+        const handleBackgroundUpload2 = () => {
+            $(window).on('uploaded', function(event) {
+                console.log(event.detail.media.url);
+
+                const targetElement = $('.uploder-target2');
+                console.log(targetElement);
+
+                targetElement.attr('src', event.detail.media.url);
+
+            });
+            // window.addEventListener('uploaded', function(event) {
+            //     console.log(event.detail);
+            // });
+        };
+        handleBackgroundUpload1();
+        handleBackgroundUpload2();
+    });
+</script> -->
 @section('footer')
 @endsection
