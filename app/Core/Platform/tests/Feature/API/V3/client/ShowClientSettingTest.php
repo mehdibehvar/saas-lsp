@@ -17,27 +17,21 @@ class ShowClientSettingTest extends APITestBase
     public function testCanShowClientSettingByKey(): void
     {
         // Arrange
-        $clientSetting = ClientSetting::factory()->create([
-            'key' => 'site_title',
-            'value' => 'My Awesome Site',
-        ]);
+        $clientSetting = ClientSetting::factory()->create();
 
         // Act
         $response = $this->actingAsClient()->getJson($this->getRoute($clientSetting->key));
 
         // Assert
         $this->assertSuccessAPIResponse($response);
-        $this->assertEquals('site_title', $response->json('result.key'));
-        $this->assertEquals('My Awesome Site', $response->json('result.value'));
+        $this->assertEquals($clientSetting->key, $response->json('result.key'));
+        $this->assertEquals($clientSetting->value, $response->json('result.value'));
     }
 
     public function testCanShowClientSettingByHashId(): void
     {
         // Arrange
-        $clientSetting = ClientSetting::factory()->create([
-            'key' => 'logo_url',
-            'value' => 'https://example.com/logo.png',
-        ]);
+        $clientSetting = ClientSetting::factory()->create();
 
         $hashId = ModelHashId::encode($clientSetting->id);
 
@@ -46,11 +40,11 @@ class ShowClientSettingTest extends APITestBase
 
         // Assert
         $this->assertSuccessAPIResponse($response);
-        $this->assertEquals('logo_url', $response->json('result.key'));
-        $this->assertEquals('https://example.com/logo.png', $response->json('result.value'));
+        $this->assertEquals($clientSetting->key, $response->json('result.key'));
+        $this->assertEquals($clientSetting->value, $response->json('result.value'));
     }
 
-    public function testCannotFindNonExistentClientSetting(): void
+    public function testGetClientSettingWithInvalidKey(): void
     {
         // Act
         $response = $this->actingAsClient()->getJson($this->getRoute('non_existent_key'));
@@ -58,6 +52,7 @@ class ShowClientSettingTest extends APITestBase
         // Assert
         $response->assertNotFound();
     }
+
     protected function getRoute(string $identifier, string $field = null): string
     {
         return route('core.platform.api.client.v3.client-setting.show',[

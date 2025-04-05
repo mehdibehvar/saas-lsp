@@ -47,7 +47,7 @@ class StoreClientSettingTest extends APITestBase
         $response = $this->actingAsClient()->postJson($this->getRoute(), $data);
 
         // Assert
-        $response->assertStatus(422);
+        $response->assertStatus(status: 422);
         $response->assertJson([
             'errors' => [
                 [
