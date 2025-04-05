@@ -20,6 +20,7 @@ namespace App\Core\Platform\Http\Requests\V3\Client;
 use App\Core\Platform\Entities\ClientSetting;
 use App\Http\Requests\BaseRequest;
 use App\Rules\XssProtection;
+use Illuminate\Validation\Rule;
 
 class ClientSettingStoreRequest extends BaseRequest
 {
@@ -28,7 +29,13 @@ class ClientSettingStoreRequest extends BaseRequest
         $clientTable = (new ClientSetting())->getTable();
 
         return [
-            'key'   => ['required', 'string', 'max:250', 'unique:' . $clientTable . ',key', new XssProtection()],
+            'key'   => [
+                'required',
+                'string',
+                'max:250',
+                Rule::unique($clientTable, 'key')->withoutTrashed(),
+                new XssProtection()
+            ],
             'value' => ['required', 'string'],
         ];
     }
