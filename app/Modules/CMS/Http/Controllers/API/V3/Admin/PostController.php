@@ -47,7 +47,7 @@ class PostController extends BaseAdminAPIController
         $dto   = PostMapper::requestMap($request, $request->user());
         $model = $this->postService->create($dto);
 
-        return $this->response->success(
+        return $this->response->successfullyCreated(
             $this->transformer->transformOne($model)->toArray(),
             trans('cms::success-messages.created')
         );
