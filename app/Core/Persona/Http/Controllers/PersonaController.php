@@ -29,6 +29,7 @@ use App\Core\Persona\Utilities\PersonaUtility;
 use App\Core\Persona\Validators\PersonaQuizValidator;
 use App\Core\Persona\Validators\PersonaValidator;
 use App\Core\Quiz\Entities\Quiz;
+use App\Criteria\RequestCriteria;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
@@ -123,23 +124,5 @@ class PersonaController
         $persona->save();
 
         return WebResponse::redirectSuccess('core.persona.list', 'اطلاعات شما با موفقیت ثبت شد.');
-    }
-
-    public function getForSelect(Request $request)
-    {
-        $searchKey = $request->get('s');
-        $key       = $request->get('key', 'id');
-        $value     = $request->get('value', 'name');
-
-        $data = resolve(PersonaRepository::class)
-            ->pushCriteria(new PersonaSearchCriteria($searchKey))
-            ->isActive()
-            ->paginate(
-                $request->get('p', config('pagination.default_per_page')),
-                ["{$key} as key", "{$value} as value"]
-            )
-        ;
-
-        return JsonResponse::success('', compact('data'));
     }
 }

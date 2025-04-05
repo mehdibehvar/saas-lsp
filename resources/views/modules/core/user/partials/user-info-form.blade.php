@@ -19,7 +19,8 @@
                 <div class="input-group">
                     <label>پرسونا</label>
                     <select name="persona_id" class="select2-standard" data-placeholder="انتخاب کنید ..."
-                            data-ajax_url="{{ safe_route('core.persona.getForSelect') }}">
+                            data-template="default-v3" data-searchable-fields="title" data-data_path="result"
+                            data-ajax_url="{{ safe_route('core.persona.api.admin.v3.persona.keyValList', ['field' => 'name']) }}">
                         @if($user->persona)
                             <option selected value="{{ $user->persona_id }}">{{ $user->persona->name }}</option>
                         @endif
