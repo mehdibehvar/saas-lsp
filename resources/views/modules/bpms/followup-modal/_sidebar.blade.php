@@ -72,7 +72,7 @@
         <i data-tooltip="صدور کدتخفیف"
             class="item si-procent-circle px-2 cursor-pointer {{ isset($currentTab) && $currentTab == 'coupons' ? 'active' : '' }}"></i>
         @if (null !== $task->user)
-            <i data-tooltip="ویرایش اطلاعات کاربر" class="item si-user-plus open-tab-user-edit px-2 cursor-pointer"></i>
+            <i data-tooltip="ویرایش اطلاعات کاربر" class="item si-user-arrow-bl open-tab-user-edit px-2 cursor-pointer"></i>
         @endif
     </li>
 </ul>

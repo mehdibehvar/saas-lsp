@@ -35,6 +35,7 @@ use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\Notify\Traits\Notifiable;
+use App\Core\Persona\Entities\Persona;
 use App\Core\Term\Entities\HasTerm;
 use App\Core\User\Database\Factories\UserFactory;
 use App\Core\User\Entities\Casts\PersonaMatch;
@@ -66,6 +67,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
@@ -74,7 +76,6 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Qirolab\Laravel\Reactions\Contracts\ReactsInterface;
@@ -97,11 +98,12 @@ use Qirolab\Laravel\Reactions\Traits\Reacts;
  * @property FunnelMeta   $funnel_meta
  * @property Badge        $badges
  * @property UserAnswers  $user_answer
- * @property PersonaMatch $persona_match
  * @property int          $wallet_balance
  * @property string       $gender
  * @property Carbon       $birth_date
  * @property int          $city
+ * @property int          $job_id
+ * @property int          $persona_id
  * @property string       $activation_key
  * @property string       $avatar_url
  * @property array        $meta
@@ -119,6 +121,8 @@ use Qirolab\Laravel\Reactions\Traits\Reacts;
  * @property Carbon       $updated_at
  *
  * accessor
+ * @property Job                      $job
+ * @property Persona                  $persona
  * @property Position                 $position
  * @property array                    $permissions
  * @property int                      $total_spent
@@ -443,9 +447,19 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
     }
 
     // Since the name of our column is "city", the suffix "Model" was added to avoid conflict.
-    public function cityModel()
+    public function cityModel(): BelongsTo
     {
         return $this->belongsTo(City::class, 'city');
+    }
+
+    public function job(): BelongsTo
+    {
+        return $this->belongsTo(Job::class, 'job_id');
+    }
+
+    public function persona(): BelongsTo
+    {
+        return $this->belongsTo(Persona::class, 'persona_id');
     }
 
     public function conversations(): BelongsToMany

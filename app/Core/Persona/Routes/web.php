@@ -60,7 +60,4 @@ Route::prefix('core/persona')
         Route::post('quiz/{persona}', [PersonaController::class, 'storeQuiz'])
             ->can('quiz', 'persona')
         ;
-
-        Route::get('/get-for-select', [PersonaController::class, 'getForSelect'])
-            ->name('getForSelect');
     });

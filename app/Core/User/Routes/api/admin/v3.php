@@ -16,6 +16,7 @@ declare(strict_types=1);
  */
 
 //use App\Core\User\Http\Controllers\API\V3\Admin\ResumeController;
+use App\Core\User\Http\Controllers\API\V3\Admin\JobController;
 use App\Core\User\Http\Controllers\API\V3\Admin\UserController;
 //use App\Core\User\Http\Controllers\API\V3\Admin\UserRequestController;
 //use App\Core\User\Http\Controllers\API\V3\Admin\UserSettingController;
@@ -33,6 +34,13 @@ Route::prefix('user')
 //        Route::put('/{id}', [UserController::class, 'update'])->name('update');
 //        Route::delete('/{id}', [UserController::class, 'delete'])->name('delete');
         Route::post('store-tags/{mobile}', [UserController::class, 'storeTags'])->name('storeTags');
+    });
+
+Route::prefix('job')
+    ->name('job.')
+    ->middleware(['auth:api'])
+    ->group(static function (): void {
+        Route::get('key-val-list/{field}', [JobController::class, 'keyValList'])->name('keyValList');
     });
 
 //Route::prefix('user-setting')
