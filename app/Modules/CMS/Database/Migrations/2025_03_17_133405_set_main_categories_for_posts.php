@@ -39,7 +39,7 @@ return new class extends Migration {
             ->whereNull('termmables.id') // Only select posts without a main category
             ->select('cms_posts.*')
             ->orderBy('cms_posts.id')
-            ->chunkById(100, static function ($posts): void {
+            ->chunk(100, static function ($posts): void {
                 foreach ($posts as $post) {
                     // Case 1: Set the first category as main if post has categories
                     $firstCategory = DB::table('termmables')

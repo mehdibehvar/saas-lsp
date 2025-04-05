@@ -5,7 +5,6 @@ namespace App\Core\BPMS\Entities;
 use App\Core\BPMS\Database\Factories\WorkflowVariableFactory;
 use App\Core\BPMS\Enums\WorkflowVariablesType;
 use App\Core\Media\Enums\MediaCollectionEnum;
-use App\Core\Media\Enums\MimeTypeEnum;
 use App\Core\Media\Services\MediaLibrary\MediaCustomRule;
 use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;

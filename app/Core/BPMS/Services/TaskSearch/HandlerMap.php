@@ -17,13 +17,13 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Services\TaskSearch;
 
+use App\Core\BPMS\Services\TaskSearch\Handlers\DateRangeFilter;
 use App\Core\BPMS\Services\TaskSearch\Handlers\OnDateRange;
 use App\Core\BPMS\Services\TaskSearch\Handlers\OnlyCurrentOwnerTasks;
 use App\Core\BPMS\Services\TaskSearch\Handlers\OnlyFailureReasonTasks;
 use App\Core\BPMS\Services\TaskSearch\Handlers\OnlyRelatedEntityTasks;
 use App\Core\BPMS\Services\TaskSearch\Handlers\OnlyWorkflowTypeTasks;
 use App\Core\BPMS\Services\TaskSearch\Handlers\OwnerTasks;
-use App\Core\BPMS\Services\TaskSearch\Handlers\DateRangeFilter;
 use App\Core\BPMS\Services\TaskSearch\Handlers\PriorityFilter;
 use App\Core\BPMS\Services\TaskSearch\Handlers\SearchText;
 use App\Core\BPMS\Services\TaskSearch\Handlers\SuccessProbabilityFilter;
