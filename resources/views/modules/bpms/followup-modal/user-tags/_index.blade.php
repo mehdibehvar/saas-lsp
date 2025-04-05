@@ -27,6 +27,10 @@
     </div>
 </div>
 <style>
+    .tag-loading-indicator {
+        left: 18px
+    }
+
     .user-tags-container .sticky-action {
         position: relative;
         left: unset;

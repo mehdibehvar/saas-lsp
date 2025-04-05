@@ -1,79 +1,177 @@
 import { toast } from '../app/toast';
 import { unmountApp } from '../app/vuejs/themes/second-vue-app';
 
-let updateTagsRunning = false;
-let pendingRequest = null;
+let tagsManagerInstance = null;
 
-export default function userTagsEvent() {
-  const userTagsInputs = $('input.user-tags');
-  if (userTagsInputs.length === 0) return;
+class UserTagsManager {
+  constructor() {
+    this.isUpdating = false;
+    this.debounceTimeout = null;
+    this.maxAllowedTags = 4;
+    this.eventListeners = [];
+    this.init();
+  }
 
-  $(document).on('change', 'input.user-tags', async function (e) {
+  init() {
+    this.cleanup();
+
+    const userTagsInputs = document.querySelectorAll('input.user-tags');
+    if (userTagsInputs.length === 0) return;
+
+    this.changeHandler = this.handleTagChange.bind(this);
+    document.addEventListener('change', this.changeHandler);
+
+    this.eventListeners.push({
+      element: document,
+      type: 'change',
+      handler: this.changeHandler,
+    });
+
+    const modals = document.querySelectorAll('.modal');
+    modals.forEach((modal) => {
+      const modalCloseHandler = () => {
+        this.cleanup();
+      };
+
+      modal.addEventListener('hidden.bs.modal', modalCloseHandler);
+      this.eventListeners.push({
+        element: modal,
+        type: 'hidden.bs.modal',
+        handler: modalCloseHandler,
+      });
+    });
+  }
+
+  cleanup() {
+    if (this.eventListeners && this.eventListeners.length > 0) {
+      this.eventListeners.forEach((listener) => {
+        listener.element.removeEventListener(listener.type, listener.handler);
+      });
+      this.eventListeners = [];
+    }
+
+    if (this.debounceTimeout) {
+      clearTimeout(this.debounceTimeout);
+      this.debounceTimeout = null;
+    }
+
+    this.isUpdating = false;
+  }
+
+  // eslint-disable-next-line max-lines-per-function
+  handleTagChange(e) {
+    if (!e.target.matches('input.user-tags')) return;
+
     e.preventDefault();
-    const _this = $(this);
-    const form = _this.closest('form');
+    const checkbox = e.target;
+    const form = checkbox.closest('form');
 
-    if (updateTagsRunning) {
-      _this[0].checked = !_this[0].checked;
+    if (this.isUpdating) {
+      checkbox.checked = !checkbox.checked;
       return;
     }
 
-    const currentCheckedCount = $('input.user-tags:checked').not(_this).length;
-    if (currentCheckedCount >= 3) {
-      _this[0].checked = false;
+    const currentCheckedCount = document.querySelectorAll(
+      `input.user-tags:checked:not([id="${checkbox.id}"])`,
+    ).length;
+    if (currentCheckedCount >= this.maxAllowedTags) {
+      checkbox.checked = false;
       toast('شما حداکثر ۳ گزینه می‌توانید انتخاب کنید!', 'danger');
       return;
     }
 
     try {
-      updateTagsRunning = true;
-      _this.parent().toggleClass('checked', _this.is(':checked'));
-
-      if (pendingRequest) {
-        clearTimeout(pendingRequest);
+      this.isUpdating = true;
+      const parent = checkbox.parentElement;
+      if (checkbox.checked) {
+        parent.classList.add('checked');
+      } else {
+        parent.classList.remove('checked');
       }
 
-      pendingRequest = setTimeout(() => {
-        submitForm(form)
-          .catch((error) => {
-            console.error('Error submitting form:', error);
-            toast('خطا در ارسال اطلاعات', 'danger');
-          })
-          .finally(() => {
-            updateTagsRunning = false;
-            pendingRequest = null;
+      this.showLoadingState(checkbox);
+      if (this.debounceTimeout) {
+        clearTimeout(this.debounceTimeout);
+      }
+
+      this.debounceTimeout = setTimeout(() => {
+        // eslint-disable-next-line no-undefined
+        if (typeof $ !== 'undefined' && form.dispatchEvent === undefined) {
+          $(form).trigger('submit');
+        } else {
+          const submitEvent = new Event('submit', {
+            bubbles: true,
+            cancelable: true,
           });
+          form.dispatchEvent(submitEvent);
+        }
+
+        setTimeout(() => {
+          this.hideLoadingState(checkbox);
+          this.isUpdating = false;
+          this.debounceTimeout = null;
+        }, 1000);
       }, 300);
     } catch (error) {
       console.error('Error:', error);
-      updateTagsRunning = false;
-      _this[0].checked = !_this[0].checked;
+      this.isUpdating = false;
+      checkbox.checked = !checkbox.checked;
+
+      const parent = checkbox.parentElement;
+      if (checkbox.checked) {
+        parent.classList.add('checked');
+      } else {
+        parent.classList.remove('checked');
+      }
+
       toast('خطا در پردازش درخواست', 'danger');
+      this.hideLoadingState(checkbox);
     }
-  });
-}
+  }
 
-async function submitForm(form) {
-  return new Promise((resolve, reject) => {
-    form.submit();
-    resolve();
-  });
-}
+  showLoadingState(checkbox) {
+    const element = checkbox.parentElement;
+    const loadingIndicator = document.createElement('span');
+    loadingIndicator.className =
+      'tag-loading-indicator spinner-border spinner-border-sm secondary';
+    element.appendChild(loadingIndicator);
+    checkbox.classList.add('d-none');
+  }
 
-const userTagsLoading = (data) => {
+  hideLoadingState(checkbox) {
+    const element = checkbox.parentElement;
+    const loadingIndicator = element.querySelector('.tag-loading-indicator');
+    if (loadingIndicator) {
+      loadingIndicator.remove();
+      checkbox.classList.remove('d-none');
+    }
+  }
+}
+function loadUserTags(data) {
   if (!data?.tag) return;
-  unmountApp();
-  const target = $(data.tag.data('target'));
-  target.html(
-    '<div class="d-flex h-100"><span class="spinner md m-auto text-center"></span></div>',
-  );
-};
 
-const afterLoadUserTags = (data) => {
-  const target = data.tag.data('target');
-  $(target).html(data.response);
-  userTagsEvent();
-};
+  unmountApp();
+
+  const targetSelector = data.tag.data('target');
+  const target = document.querySelector(targetSelector);
+
+  if (target) {
+    target.innerHTML =
+      '<div class="d-flex h-100"><span class="spinner md m-auto text-center"></span></div>';
+  }
+}
+
+function handleUserTagsLoaded(data) {
+  if (!data || !data.tag) return;
+
+  const targetSelector = data.tag.data('target');
+  const target = document.querySelector(targetSelector);
+
+  if (target && data.response) {
+    target.innerHTML = data.response;
+    initUserTags();
+  }
+}
 
 const updateTags = (data) => {
   const html = data.response.result.tags
@@ -97,10 +195,19 @@ const updateTags = (data) => {
     ajaxData.route = url.toString();
     actionBtn.attr('data-ajax', JSON.stringify(ajaxData));
   }
-
-  updateTagsRunning = false;
 };
 
-window.userTagsLoading = userTagsLoading;
-window.afterLoadUserTags = afterLoadUserTags;
+function initUserTags() {
+  if (tagsManagerInstance) {
+    tagsManagerInstance.cleanup();
+  }
+
+  tagsManagerInstance = new UserTagsManager();
+  return tagsManagerInstance;
+}
+
+export default initUserTags;
+
+window.userTagsLoading = loadUserTags;
+window.afterLoadUserTags = handleUserTagsLoaded;
 window.updateTags = updateTags;
