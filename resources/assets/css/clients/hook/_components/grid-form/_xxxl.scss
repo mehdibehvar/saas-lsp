@@ -1,9 +1,9 @@
-@use '../../variables' as vars;
-.#{vars.$subClass}form-grid-items {
+@use '../../variables' as *;
+.#{$subClass}form-grid-items {
   > * {
     width: calc(50% - 0.5rem) !important;
   }
-  &.#{vars.$subClass}1 {
+  &.#{$subClass}1 {
     button {
       width: fit-content !important;
     }

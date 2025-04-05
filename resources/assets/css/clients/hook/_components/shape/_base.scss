@@ -1,8 +1,8 @@
-@use '../../variables' as vars;
-.#{vars.$subClass}shape {
+@use '../../variables' as *;
+.#{$subClass}shape {
   &-side {
     position: relative;
-    --move: calc(var(--#{vars.$subClass}radius-lg) * 0.8 * -1);
+    --move: calc(var(--#{$subClass}radius-lg) * 0.8 * -1);
     > * {
       position: relative;
       z-index: 1;
@@ -11,7 +11,7 @@
       position: absolute;
       content: '';
       background-color: var(--primary-20);
-      border-radius: var(--#{vars.$subClass}radius-lg);
+      border-radius: var(--#{$subClass}radius-lg);
     }
     &.top-vertical {
       &:before {
@@ -30,7 +30,7 @@
       }
     }
     .banner {
-      border-radius: var(--#{vars.$subClass}radius-lg);
+      border-radius: var(--#{$subClass}radius-lg);
       width: 100%;
     }
   }

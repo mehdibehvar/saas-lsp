@@ -1,5 +1,5 @@
-@use '../../variables' as vars;
-.#{vars.$subClass}form-grid-items {
+@use '../../variables' as *;
+.#{$subClass}form-grid-items {
   > * {
     width: 100% !important;
   }

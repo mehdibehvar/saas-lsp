@@ -1,14 +1,14 @@
-@use '../../variables' as vars;
+@use '../../variables' as *;
 
-.#{vars.$subClass}form-grid-items {
+.#{$subClass}form-grid-items {
   gap: 1rem;
   display: -webkit-flex;
   display: flex;
   justify-content: center;
   align-items: stretch;
   flex-wrap: wrap;
-  &.#{vars.$subClass}1,
-  &.#{vars.$subClass}2 {
+  &.#{$subClass}1,
+  &.#{$subClass}2 {
     input {
       width: calc(33.33% - 0.5rem);
     }
@@ -16,7 +16,7 @@
       width: fit-content;
     }
   }
-  &.#{vars.$subClass}3 {
+  &.#{$subClass}3 {
     > * {
       width: calc(50% - 0.5rem);
     }

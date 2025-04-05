@@ -1,21 +1,21 @@
-@use '../../variables' as vars;
+@use '../../variables' as *;
 @use '../../_partials/mixins';
 
-.#{vars.$subClass}card,
-.#{vars.$subClass}card-body {
+.#{$subClass}card,
+.#{$subClass}card-body {
   display: -webkit-flex;
   display: flex;
   flex-direction: column;
   align-items: stretch;
   gap: 10px;
-  &.#{vars.$subClass}gap-md {
+  &.#{$subClass}gap-md {
     gap: 45px;
   }
-  &.#{vars.$subClass}gap-sm {
+  &.#{$subClass}gap-sm {
     gap: 6px;
   }
-  &.#{vars.$subClass}inline {
-    border-radius: var(--#{vars.$subClass}radius-sm);
+  &.#{$subClass}inline {
+    border-radius: var(--#{$subClass}radius-sm);
     --px: 24px;
     --py: 24px;
     flex-direction: row;
@@ -24,9 +24,9 @@
     overflow: hidden;
   }
 }
-.#{vars.$subClass}card {
+.#{$subClass}card {
   background-color: white;
-  border-radius: var(--#{vars.$subClass}radius-lg);
+  border-radius: var(--#{$subClass}radius-lg);
   --px: 60px;
   --py: 60px;
   padding: var(--py) var(--px);
@@ -38,22 +38,22 @@
   &.position-relative {
     position: relative;
   }
-  &.#{vars.$subClass}p-sm {
+  &.#{$subClass}p-sm {
     --px: 60px;
     --py: 60px;
   }
-  &.#{vars.$subClass}bordered {
+  &.#{$subClass}bordered {
     border: solid 1px var(--secondary-5);
   }
-  .#{vars.$subClass}banner {
+  .#{$subClass}banner {
     width: 100%;
-    border-radius: var(--#{vars.$subClass}radius-md);
-    &.#{vars.$subClass}sm {
+    border-radius: var(--#{$subClass}radius-md);
+    &.#{$subClass}sm {
       width: 160px;
-      border-radius: var(--#{vars.$subClass}radius-xs);
+      border-radius: var(--#{$subClass}radius-xs);
     }
   }
-  &.#{vars.$subClass}theme {
+  &.#{$subClass}theme {
     border: none;
     &:before,
     &:after {

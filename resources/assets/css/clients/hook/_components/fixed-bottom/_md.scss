@@ -1,7 +1,7 @@
-@use '../../variables' as vars;
-.#{vars.$subClass}fixed-bottom {
-  bottom: calc(var(--#{vars.$subClass}gutter) * 0.75);
-  .#{vars.$subClass}content {
-    padding: var(--#{vars.$subClass}gutter);
+@use '../../variables' as *;
+.#{$subClass}fixed-bottom {
+  bottom: calc(var(--#{$subClass}gutter) * 0.75);
+  .#{$subClass}content {
+    padding: var(--#{$subClass}gutter);
   }
 }

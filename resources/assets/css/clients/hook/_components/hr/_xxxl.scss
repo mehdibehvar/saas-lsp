@@ -1,5 +1,5 @@
-@use '../../variables' as vars;
-.#{vars.$subClass}t-hr.#{vars.$subClass}responsive-xxxl {
+@use '../../variables' as *;
+.#{$subClass}t-hr.#{$subClass}responsive-xxxl {
   text-align: center;
   &:before {
     right: calc(50% - 70px);

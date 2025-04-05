@@ -1,21 +1,21 @@
-@use '../../variables' as vars;
-.#{vars.$subClass}body {
+@use '../../variables' as *;
+.#{$subClass}body {
   padding-top: 65px;
 }
-.#{vars.$subClass}section-header {
-  .#{vars.$subClass}shape-side {
+.#{$subClass}section-header {
+  .#{$subClass}shape-side {
     margin: 60px 0 50px;
   }
 }
-.#{vars.$subClass}section-form {
-  .#{vars.$subClass}shape-svg-arrow {
+.#{$subClass}section-form {
+  .#{$subClass}shape-svg-arrow {
     display: none;
   }
-  .#{vars.$subClass}shape-footer-line {
+  .#{$subClass}shape-footer-line {
     display: none;
   }
 }
-.#{vars.$subClass}section-footer {
+.#{$subClass}section-footer {
   padding: 150px 0 70px;
   margin-top: -50px;
 }

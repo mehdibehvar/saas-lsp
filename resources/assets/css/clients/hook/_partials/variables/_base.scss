@@ -1,15 +1,15 @@
-@use '../../variables' as vars;
+@use '../../variables' as *;
 @use '../../../../partials/colors';
 @use '../typography/base';
 
 :root {
   @include colors.colors;
-  --#{vars.$subClass}gutter: 14px;
-  --#{vars.$subClass}radius-xs: 12px;
-  --#{vars.$subClass}radius-sm: 16px;
-  --#{vars.$subClass}radius-md: 30px;
-  --#{vars.$subClass}radius-lg: 40px;
-  --#{vars.$subClass}input-padding: 10px 20px;
+  --#{$subClass}gutter: 14px;
+  --#{$subClass}radius-xs: 12px;
+  --#{$subClass}radius-sm: 16px;
+  --#{$subClass}radius-md: 30px;
+  --#{$subClass}radius-lg: 40px;
+  --#{$subClass}input-padding: 10px 20px;
   --base-gutter: 0.5rem !important;
   @include base.typographyVariables('h1', 60px, 900, 79px);
   @include base.typographyVariables('h2', 44px, 900, 74px);

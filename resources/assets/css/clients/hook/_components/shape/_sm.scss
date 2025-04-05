@@ -1,5 +1,5 @@
-@use '../../variables' as vars;
-.#{vars.$subClass}shape {
+@use '../../variables' as *;
+.#{$subClass}shape {
   &-image {
     --w: 84px;
     --h: 85.23px;

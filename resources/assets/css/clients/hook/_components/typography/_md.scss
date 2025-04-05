@@ -1,5 +1,5 @@
-@use '../../variables' as vars;
-.#{vars.$subClass}t-tags {
+@use '../../variables' as *;
+.#{$subClass}t-tags {
   --lh: 37px;
   ul {
     padding-right: 0;

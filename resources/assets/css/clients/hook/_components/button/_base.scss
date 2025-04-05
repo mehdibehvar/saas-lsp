@@ -1,14 +1,14 @@
-@use '../../variables' as vars;
+@use '../../variables' as *;
 @use '../../_partials/mixins';
 @use '../../_partials/typography/base';
 
-.#{vars.$subClass}btn {
+.#{$subClass}btn {
   color: white;
   border: 1px solid var(--primary);
   background: var(--primary);
-  -moz-border-radius: var(--#{vars.$subClass}radius-sm);
-  border-radius: var(--#{vars.$subClass}radius-sm);
-  padding: var(--#{vars.$subClass}input-padding);
+  -moz-border-radius: var(--#{$subClass}radius-sm);
+  border-radius: var(--#{$subClass}radius-sm);
+  padding: var(--#{$subClass}input-padding);
   width: fit-content;
   max-width: 100%;
   display: -webkit-inline-flex;
@@ -46,13 +46,13 @@
     height: 20px;
     @include mixins.transition-fill;
   }
-  &.#{vars.$subClass}icon-lg {
+  &.#{$subClass}icon-lg {
     svg {
       width: 25px;
       height: 25px;
     }
   }
   &.xs {
-    border-radius: var(--#{vars.$subClass}radius-xs);
+    border-radius: var(--#{$subClass}radius-xs);
   }
 }

@@ -1,16 +1,16 @@
-@use '../../variables' as vars;
-.#{vars.$subClass}card,
-.#{vars.$subClass}card-body {
+@use '../../variables' as *;
+.#{$subClass}card,
+.#{$subClass}card-body {
   gap: 12px;
-  &.#{vars.$subClass}gap-md {
+  &.#{$subClass}gap-md {
     gap: 24px;
   }
 }
-.#{vars.$subClass}card {
+.#{$subClass}card {
   --px: 30px;
   --py: 30px;
 }
-.#{vars.$subClass}card.#{vars.$subClass}p-sm {
+.#{$subClass}card.#{$subClass}p-sm {
   --px: 20px;
   --py: 20px;
 }

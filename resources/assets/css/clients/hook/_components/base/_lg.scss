@@ -1,6 +1,6 @@
-@use '../../variables' as vars;
-.#{vars.$subClass}section-form {
-  .#{vars.$subClass}shape-footer-line {
+@use '../../variables' as *;
+.#{$subClass}section-form {
+  .#{$subClass}shape-footer-line {
     bottom: -10%;
     right: -100px;
     width: 140px;

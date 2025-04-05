@@ -1,7 +1,7 @@
-@use '../../variables' as vars;
+@use '../../variables' as *;
 @use '../../_partials/typography/base';
 
-.#{vars.$subClass}t-tags {
+.#{$subClass}t-tags {
   @include base.typography-text;
   > * {
     overflow-wrap: break-word;

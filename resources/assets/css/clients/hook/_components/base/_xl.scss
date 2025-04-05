@@ -1,7 +1,7 @@
-@use '../../variables' as vars;
-.#{vars.$subClass}section-footer {
+@use '../../variables' as *;
+.#{$subClass}section-footer {
   padding: 133px 0 100px;
-  .#{vars.$subClass}shape-footer-pattern {
+  .#{$subClass}shape-footer-pattern {
     top: 35px;
     width: 40%;
     right: 10%;

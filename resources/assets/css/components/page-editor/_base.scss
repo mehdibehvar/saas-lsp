@@ -1,5 +1,4 @@
-@use './config' as *;
-
+$prefix: 'page-editor-';
 :root {
   --base-gutter: 1rem !important;
   --#{$prefix}color-primary: #1273eb;

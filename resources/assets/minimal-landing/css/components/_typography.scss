@@ -1,4 +1,5 @@
-@use '../variables' as style;
+@use '../variables' as *;
+
 .strike {
   position: relative;
   width: fit-content;
@@ -43,13 +44,13 @@
     font-weight: bold;
     line-height: 40px;
   }
-  a:not(.alert, .#{style.$shortCodePrefix}rlink),
+  a:not(.alert, .#{$shortCodePrefix}rlink),
   u {
     text-decoration: none;
     color: var(--primary);
     font-weight: 600;
   }
-  a:not(.alert, .#{style.$shortCodePrefix}rlink) {
+  a:not(.alert, .#{$shortCodePrefix}rlink) {
     color: var(--primary);
     &:hover {
       color: var(--primary-70);

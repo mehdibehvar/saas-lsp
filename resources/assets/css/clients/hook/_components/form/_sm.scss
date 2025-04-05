@@ -1,16 +1,16 @@
-@use '../../variables' as vars;
-.#{vars.$subClass}input-group.sm-convert-to-input {
+@use '../../variables' as *;
+.#{$subClass}input-group.sm-convert-to-input {
   label {
     display: none;
   }
   > *:not(label) {
     &:first-child {
-      border-top-right-radius: var(--#{vars.$subClass}radius-sm);
-      border-bottom-right-radius: var(--#{vars.$subClass}radius-sm);
+      border-top-right-radius: var(--#{$subClass}radius-sm);
+      border-bottom-right-radius: var(--#{$subClass}radius-sm);
     }
     &:last-child {
-      border-top-left-radius: var(--#{vars.$subClass}radius-sm);
-      border-bottom-left-radius: var(--#{vars.$subClass}radius-sm);
+      border-top-left-radius: var(--#{$subClass}radius-sm);
+      border-bottom-left-radius: var(--#{$subClass}radius-sm);
     }
   }
 }
