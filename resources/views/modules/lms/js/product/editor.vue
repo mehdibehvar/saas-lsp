@@ -183,8 +183,9 @@
                                   @click="remove(element)"
                                   class="ha-show d-none-to-flex btn-square btn-light-secondary xs si-trash-2 d-none d-lg-flex"
                               ></a>
-                              <span class="badge-success sm ha-d-none d-none d-lg-flex" v-if="element.media_count > 0">
-                                {{ element.media_count }}
+                              <span v-if="typeof element.main_video === 'object' && element.main_video !== null && Object.keys(element.main_video).length > 0"
+                                    class="badge-success sm ha-d-none d-none d-lg-flex">
+                                1
                                 <i class="si-play-circle"></i>
                               </span>
                               <span v-if="element.type.name === ProductItemType.Kata.name && element.question_count > 0"
@@ -226,9 +227,10 @@
                                 <button class="btn-square btn-light-secondary xs si-more-vert"></button>
                                 <div class="menu">
                                   <div class="d-flex gap-2">
-                                    <span v-if="element.media_count > 0" class="badge-success sm ps-3">
+                                    <span v-if="typeof element.main_video === 'object' && element.main_video !== null && Object.keys(element.main_video).length > 0"
+                                          class="badge-success sm ps-3">
                                       <i class="si-play-circle text-white"></i>
-                                      {{ element.media_count }}
+                                      1
                                       ویدیو
                                     </span>
                                     <span
@@ -479,8 +481,7 @@ export default {
     try {
       this.isLoading = true
       const filter = (new filterBuilderService(lmsProductApi.PRODUCT_SHOW(this.productId)))
-          .includeRelation(['chaptersAndHeadings.items'])
-          .withCountRelation(['chaptersAndHeadings.items.media']);
+          .includeRelation(['chaptersAndHeadings.items']);
 
       const response = await get(filter.buildURL());
 
@@ -885,7 +886,9 @@ export default {
       return this.product ? route('course.start', {product: this.product.slug}) : '#'
     },
     uploaded(element, media) {
-      element.media_count = element.media_count ? element.media_count + 1 : 1;
+      if (media.collection_name === 'video') {
+        element.main_video = media;
+      }
       this.updateElement(element)
     },
     definitionNewItem(chapter) {
