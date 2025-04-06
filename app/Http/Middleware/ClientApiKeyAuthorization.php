@@ -46,7 +46,7 @@ class ClientApiKeyAuthorization
             throw ClientApiKeyAuthorizationException::invalidApiKey();
         }
 
-        if ($this->clientApiKeyService->isRequestFromApp(request: $request)) {
+        if (!$request->routeIs('*.api.client.v3.*') && $this->clientApiKeyService->isRequestFromApp(request: $request)) {
             return $next($request);
         }
 
