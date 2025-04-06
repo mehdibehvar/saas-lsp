@@ -1,18 +1,12 @@
 <?php
 
-namespace App\Core\Platform\tests\Feature\API\V3\client;
+namespace App\Core\Platform\tests\Feature\API\V3\Client;
 
 use App\Core\Platform\Entities\ClientSetting;
 use Tests\APITestBase;
 
 class StoreClientSettingTest extends APITestBase
 {
-    protected function setUp(): void
-    {
-        parent::setUp();
-        $this->actingAsClient();
-    }
-
     public function testCanCreateClientSetting(): void
     {
         // Arrange
@@ -34,6 +28,7 @@ class StoreClientSettingTest extends APITestBase
     public function testCannotCreateClientSettingWithDuplicateKey(): void
     {
         // Arrange
+        $this->actingAsClient();
         ClientSetting::factory()->create([
             'key' => 'existing_key',
         ]);
@@ -44,7 +39,7 @@ class StoreClientSettingTest extends APITestBase
         ];
 
         // Act
-        $response = $this->actingAsClient()->postJson($this->getRoute(), $data);
+        $response = $this->postJson($this->getRoute(), $data);
 
         // Assert
         $response->assertStatus(status: 422);
