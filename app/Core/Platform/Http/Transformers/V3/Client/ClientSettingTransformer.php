@@ -28,5 +28,6 @@ class ClientSettingTransformer extends BaseTransformer
         'deleted_at',
         'creator_id',
         'last_updater_id',
+        'deleted_at_unix'
     ];
 }
