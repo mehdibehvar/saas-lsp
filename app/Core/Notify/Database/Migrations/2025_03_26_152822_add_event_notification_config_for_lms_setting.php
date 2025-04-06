@@ -13,20 +13,22 @@ return new class extends Migration
      */
     public function up()
     {
-        $creatorId = DB::table('users')
-            ->join('hr_employees', 'users.id', '=', 'hr_employees.user_id')
-            ->join('hr_positions', 'hr_employees.position_id', '=', 'hr_positions.id')
-            ->where('hr_positions.name_en', 'platform_owner')
-            ->select('users.id')
-            ->first()
-            ?->id
-        ;
-        $dataSets = $this->getEventConfigData($creatorId);
+        DB::transaction(function () {
+            $creatorId = DB::table('users')
+                ->join('hr_employees', 'users.id', '=', 'hr_employees.user_id')
+                ->join('hr_positions', 'hr_employees.position_id', '=', 'hr_positions.id')
+                ->where('hr_positions.name_en', 'platform_owner')
+                ->select('users.id')
+                ->first()
+                ?->id
+            ;
+            $dataSets = $this->getEventConfigData($creatorId);
 
-        foreach ($dataSets as $entry) {
-            $notifyId = $this->createEventNotifyConfig($entry['event_notify_configs']);
-            $this->createNotifyConfigChannels($notifyId, $entry['event_notify_config_channels']);
-        }
+            foreach ($dataSets as $entry) {
+                $notifyId = $this->createEventNotifyConfig($entry['event_notify_configs']);
+                $this->createNotifyConfigChannels($notifyId, $entry['event_notify_config_channels']);
+            }
+        });
     }
 
     /**

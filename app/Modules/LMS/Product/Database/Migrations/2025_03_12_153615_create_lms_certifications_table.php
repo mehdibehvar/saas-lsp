@@ -23,7 +23,7 @@ return new class extends Migration
             $table->softDeletes();
 
             $table->foreign('enrollment_id')->on('lms_enrollments')->references('id')->cascadeOnDelete();
-            $table->unique(['enrollment_id', 'type', 'level']);
+            $table->uniqueSoftDeleteBy(['enrollment_id', 'type', 'level'], 'lms_certifications_deleted_at_unix_unique');
         });
     }
 

@@ -198,16 +198,7 @@ class Product extends BaseModel implements HasCoreMedia
         'attachment_duration_sum',
     ];
 
-    protected $fillable = [
-        'type', 'supertype', 'age_range', 'support_type', 'slug',
-        'title', 'description', 'stream_service', 'stream_id', 'starts_at',
-        'access_type', 'category_id', 'pre_reqs', 'cycle_days',
-        'tags', 'gift_products', 'estimated_time', 'duration_hours', 'meta',
-        'price', 'max_discount_percent', 'status', 'demo_items', 'persona_ids', 'sale_days',
-        'is_on_sale', 'dont_list', 'interviewer_ids', 'use_streaming',
-        'requires_crm', 'created_at', 'updated_at', 'free_access', 'required_interview',
-        'required_adviser', 'seo', 'community_id', 'creator_id', 'custom_landing', 'landing_type', 'external_screen_url',
-    ];
+    protected $guarded = ['id'];
 
     public static function getOnSaleProducts($type = 'all'): Collection
     {

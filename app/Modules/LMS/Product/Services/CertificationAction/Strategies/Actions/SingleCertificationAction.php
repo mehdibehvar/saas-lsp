@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -18,16 +18,37 @@ declare(strict_types = 1);
 namespace App\Modules\LMS\Product\Services\CertificationAction\Strategies\Actions;
 
 use App\Modules\LMS\Product\DTOs\CertificationActionDTO;
+use App\Modules\LMS\Product\Exceptions\Business\CertificationException;
 use App\Modules\LMS\Product\Jobs\CreateCertificationJob;
+use App\Modules\LMS\Product\Repositories\CertificationRepository;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 
 class SingleCertificationAction implements ActionInterface
 {
+    public function __construct(private CertificationRepository $repository)
+    {
+    }
+
     public function handle(Collection $records, CertificationActionDTO $dto): void
     {
+        $certifications = $this->getCertifications($records, $dto);
+
         foreach ($records as $record) {
+            $cert = $certifications->where('enrollment_id', $record->id)->first();
+            if ($cert) {
+                throw CertificationException::alreadySingleIssuanceCertification();
+            }
             CreateCertificationJob::dispatch($record, $dto, Auth::user());
         }
+    }
+
+    private function getCertifications(Collection $records, CertificationActionDTO $dto): Collection
+    {
+        return $this->repository
+            ->whereIn('enrollment_id', $records->pluck('id')->toArray())
+            ->where('type', $dto->type)
+            ->where('level', $dto->level)
+            ->get(['id', 'enrollment_id']);
     }
 }

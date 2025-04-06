@@ -18,7 +18,7 @@ declare(strict_types = 1);
 namespace App\Modules\LMS\Product\Services\CertificationAction;
 
 use App\Modules\LMS\Enrollment\Repositories\EnrollmentRepository;
-use App\Modules\LMS\Product\Criterias\CertificationActionCriteria;
+use App\Modules\LMS\Product\Criterias\EnrollmentCertificationCriteria;
 use App\Modules\LMS\Product\Enums\CertificationAction;
 use App\Modules\LMS\Product\Services\CertificationAction\Strategies\AbstractCertificationActionStrategies;
 use App\Modules\LMS\Product\Services\CertificationAction\Strategies\BulkCertification;
@@ -48,7 +48,7 @@ class CertificationActionManager
     public function count(array $filters): int
     {
         return $this->enrollmentRepository
-            ->pushCriteria(resolve(CertificationActionCriteria::class, [
+            ->pushCriteria(resolve(EnrollmentCertificationCriteria::class, [
                 'productId'        => $filters['product_id'],
                 'progressPercent' => $filters['progress_percent'],
             ]))
@@ -73,7 +73,7 @@ class CertificationActionManager
     public function getRecords(array $filters): Collection
     {
         return $this->enrollmentRepository
-            ->pushCriteria(resolve(CertificationActionCriteria::class, [
+            ->pushCriteria(resolve(EnrollmentCertificationCriteria::class, [
                 'productId'        => $filters['product_id']        ?? null,
                 'progressPercent' => $filters['progress_percent'] ?? null,
                 'enrollmentId'    => $filters['enrollment_id']    ?? null,

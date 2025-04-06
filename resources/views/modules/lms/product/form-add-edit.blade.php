@@ -305,7 +305,7 @@
                                 <div class="col-xl-6">
                                     <div class="input-group">
                                         <label>طول دوره (به ساعت)</label>
-                                        <input type="number" name="duration_hours" value="{{ $productTransformer['durationHours'] ?? 0 }}" autocomplete="off">
+                                        <input type="number" name="duration_hours" value="{{ $productTransformer['product']['duration_hours'] ?? 0 }}" autocomplete="off">
                                     </div>
                                 </div>
                             </div>

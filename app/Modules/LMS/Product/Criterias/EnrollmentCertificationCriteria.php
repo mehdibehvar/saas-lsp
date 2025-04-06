@@ -17,16 +17,21 @@ declare(strict_types = 1);
 
 namespace App\Modules\LMS\Product\Criterias;
 
+use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\LMS\Product\Exceptions\Technical\CertificationException;
 use Prettus\Repository\Contracts\CriteriaInterface;
 use Prettus\Repository\Contracts\RepositoryInterface;
 
-class CertificationActionCriteria implements CriteriaInterface
+class EnrollmentCertificationCriteria implements CriteriaInterface
 {
     public function __construct(
         private ?int $productId = null,
         private ?int $progressPercent = null,
         private ?int $enrollmentId = null,
     ) {
+        if(count(array_filter(func_get_args())) === 0) {
+            throw CertificationException::allParametersShouldNotBeNull();
+        }
     }
 
     public function apply($model, RepositoryInterface $repository)
@@ -36,7 +41,7 @@ class CertificationActionCriteria implements CriteriaInterface
         }
 
         return $model
-            ->where('entity_type', 'lms_products')
+            ->where('entity_type', (new Product())->getTable())
             ->where('entity_id', $this->productId)
             ->where('progress_percent', '>=', $this->progressPercent)
         ;
