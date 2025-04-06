@@ -117,7 +117,46 @@ export default function useGeneralUploader(
     toastResponseMsg,
   };
 }
+export const emitStartUploadingFile = (element) => {
+  try {
+    element.dispatchEvent(
+      new CustomEvent('startupload', {
+        detail: {
+          isStart: true,
+        },
+      }),
+    );
+  } catch (error) {
+    console.log(error);
+  }
+};
+export const emitUploadedFile = (element, formData, media) => {
+  try {
+    element.dispatchEvent(
+      new CustomEvent('uploaded', {
+        detail: {
+          formData: formData,
+          media: media,
+        },
+      }),
+    );
+  } catch (error) {}
+};
+export const emitEndUploadingFile = (element) => {
+  try {
+    element.dispatchEvent(
+      new CustomEvent('endupload', {
+        detail: {
+          isEnd: true,
+        },
+      }),
+    );
+  } catch (error) {
+    console.log(error);
+  }
+};
 
+// change only the image src due to high commonly usage only for image SRCs
 export const setTargetElementImg = (targetElement, result) => {
   if (!targetElement) return;
   if (targetElement.hasAttribute('src')) {
@@ -128,7 +167,6 @@ export const setTargetElementImg = (targetElement, result) => {
     targetElement.style.height = result.dimension.height;
   }
 };
-
 export const handleTargetElmLoading = (targetElement) => {
   if (!targetElement) return;
   if (targetElement.hasAttribute('src')) {

@@ -7,6 +7,9 @@ import useGeneralUploader, {
   setTargetElementImg,
   handleTargetElmLoading,
   handleRemoveTargetElmLoading,
+  emitStartUploadingFile,
+  emitUploadedFile,
+  emitEndUploadingFile,
 } from './useGeneralUploader';
 import ListRow from './ListRow.vue';
 import DropZone from './DropZone.vue';
@@ -62,7 +65,8 @@ const props = defineProps({
     type: String,
     default: 'آپلود شد',
   },
-  targetElement: String,
+  imageTargetElement: String,
+  listenerTargetElement: String,
 });
 const fileNum = import.meta.env.VITE_Gallery_UPLOAD_MAX_FILE_NUM;
 const vtoast = useToast();
@@ -75,7 +79,13 @@ const isDisplayed = ref(true);
 const fileInput = ref(null);
 const uploadPercent = ref(0);
 const maxFileSize = ref(null);
-const targetElement = ref(document.querySelector(props.targetElement) ?? null);
+const imageTargetElement = ref(
+  document.querySelector(props.imageTargetElement) ?? null,
+);
+const listenerTargetElement = ref(
+  document.querySelector(props.listenerTargetElement) ?? null,
+);
+console.log(listenerTargetElement.value);
 const {
   uploadedFile,
   fetchUploadedFile,
@@ -183,9 +193,11 @@ const handleUploadFile = async () => {
 
 const uploadMedia = async (refreshAfterUpload, formData, uploadUrl) => {
   try {
+    listenerTargetElement.value &&
+      emitStartUploadingFile(listenerTargetElement.value);
     isLoading.value = true;
     preViewLoading.value = true;
-    handleTargetElmLoading(targetElement.value);
+    handleTargetElmLoading(imageTargetElement.value);
     const res = await post(
       uploadUrl,
       formData,
@@ -204,8 +216,10 @@ const uploadMedia = async (refreshAfterUpload, formData, uploadUrl) => {
       }
       isLoading.value = false;
       preViewLoading.value = false;
-      targetElement.value &&
-        setTargetElementImg(targetElement.value, res.result);
+      listenerTargetElement.value &&
+        emitUploadedFile(listenerTargetElement.value, formData, res.result);
+      imageTargetElement.value &&
+        setTargetElementImg(imageTargetElement.value, res.result);
       handleUpdateAttachmentsList(res.result);
       fileChoosed.value = false;
     } else {
@@ -219,7 +233,9 @@ const uploadMedia = async (refreshAfterUpload, formData, uploadUrl) => {
   } catch (error) {
     throw new Error(error);
   } finally {
-    handleRemoveTargetElmLoading(targetElement.value);
+    listenerTargetElement.value &&
+      emitEndUploadingFile(listenerTargetElement.value);
+    handleRemoveTargetElmLoading(imageTargetElement.value);
   }
 };
 
