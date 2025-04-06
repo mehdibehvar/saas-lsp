@@ -61,9 +61,9 @@ class MentorBoxesWidget extends BaseWidget
             ->addCard(
                 '',
                 [
-                    ['title' => 'xp', 'value' => '-'],
-                    ['title' => 'ip', 'value' => '-'],
-                    ['title' => 'lp', 'value' => '-'],
+                    'xp' => '-',
+                    'ip' => '-',
+                    'lp' => '-',
                 ],
                 ColorEnum::Danger,
                 'si-user-arrow-bottom-r',

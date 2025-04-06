@@ -9,27 +9,60 @@ enum TableActionEnum: string
     case Tooltip = 'tooltip';
     case Avatar = 'avatar';
 
-    public function ajaxColumn(string $icon, string $url): array
+    private function buildColumn(array $data): array
     {
-        $type = self::Ajax->value;
-        return compact('type', 'icon', 'url');
+        return array_merge(['type' => $this->value], array_filter($data, fn($value) => $value !== null));
     }
 
-    public function redirectColumn(string $icon, string $url, string $text = null): array
+    private function validateNotEmpty(string $field, string $value, string $columnType): void
     {
-        $type = self::Redirect->value;
-        return compact('type', 'icon', 'url', 'text');
+        if (empty($value)) {
+            throw new \InvalidArgumentException("$field is required for $columnType column.");
+        }
+    }
+
+    public function ajaxColumn(string $icon, string $url): array
+    {
+        $this->validateNotEmpty('Icon', $icon, 'Ajax');
+        $this->validateNotEmpty('URL', $url, 'Ajax');
+        return $this->buildColumn(compact('icon', 'url'));
+    }
+
+    public function redirectColumn(string $icon, string $url, ?string $text = null): array
+    {
+        $this->validateNotEmpty('Icon', $icon, 'Redirect');
+        $this->validateNotEmpty('URL', $url, 'Redirect');
+        return $this->buildColumn(compact('icon', 'url', 'text'));
     }
 
     public function tooltipColumn(string $tooltip, string $text): array
     {
-        $type = self::Tooltip->value;
-        return compact('type', 'tooltip', 'text');
+        $this->validateNotEmpty('Tooltip', $tooltip, 'Tooltip');
+        $this->validateNotEmpty('Text', $text, 'Tooltip');
+        return $this->buildColumn(compact('tooltip', 'text'));
     }
 
     public function avatarColumn(string $url, string $tooltip, string $title): array
     {
-        $type = self::Avatar->value;
-        return compact('type', 'url', 'tooltip', 'title');
+        $this->validateNotEmpty('URL', $url, 'Avatar');
+        $this->validateNotEmpty('Tooltip', $tooltip, 'Avatar');
+        $this->validateNotEmpty('Title', $title, 'Avatar');
+        return $this->buildColumn(compact('url', 'tooltip', 'title'));
+    }
+
+    public function validateColumnData(array $data): void
+    {
+        $requiredFields = match ($this) {
+            self::Ajax => ['icon', 'url'],
+            self::Redirect => ['icon', 'url'],
+            self::Tooltip => ['tooltip', 'text'],
+            self::Avatar => ['url', 'tooltip', 'title'],
+        };
+
+        foreach ($requiredFields as $field) {
+            if (empty($data[$field])) {
+                throw new \InvalidArgumentException("Field '$field' is required for {$this->value} column.");
+            }
+        }
     }
 }
