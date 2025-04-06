@@ -19,7 +19,7 @@ namespace App\Providers;
 
 use App\Core\General\Utilities\DBUtilities;
 use App\Core\Switcher\Services\Switcher;
-use App\Observers\GlobalObserver;
+use App\Observers\GlobalRecordsOrderingObserver;
 use App\Services\Cache\CollectCacheModel;
 use App\Services\Cache\EloquentEventCacheManager;
 use Barryvdh\LaravelIdeHelper\IdeHelperServiceProvider;
@@ -173,22 +173,20 @@ class AppServiceProvider extends ServiceProvider
 
     private function registerGlobalObserver(): void
     {
-        $globalObserver = new GlobalObserver();
-
-        // Add event names here when you need to observe them globally
-        $events = [
-           'deleted',
-        ];
-
-        foreach ($events as $event) {
-            if (method_exists($globalObserver, $event)) {
-                Event::listen(
-                    "eloquent.{$event}: *",
-                    static function ($eventName, array $data) use ($globalObserver, $event): void {
-                       $globalObserver->{$event}($data[0]);
-                    }
+        Event::listen(
+            "eloquent.*: *",
+            static function ($eventName, array $data): void {
+                $globalObserver = new GlobalRecordsOrderingObserver();
+                $event = str_replace(
+                    search: 'eloquent.',
+                    replace: '',
+                    subject: explode(':', $eventName)[0]
                 );
+
+                if (method_exists($globalObserver, $event)) {
+                    $globalObserver->{$event}($data[0]);
+                }
             }
-        }
+        );
     }
 }

@@ -30,10 +30,4 @@ class MarketingEventServiceProvider extends BaseEventServiceProvider
         CreatedTask::class => [RegisterUtmLogs::class],
         CampaignUpdated::class => [UpdateCampaignShortLinks::class],
     ];
-
-    protected $observers =[
-        BannerPositionSlides::class =>[
-            BannerPositionSlideObserver::class
-        ],
-    ];
 }

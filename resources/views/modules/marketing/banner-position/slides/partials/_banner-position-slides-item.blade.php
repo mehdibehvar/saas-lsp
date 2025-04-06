@@ -1,7 +1,7 @@
 <div class="nestable sortable-item"
      data-id="{{ $bannerPositionSlide->id }}"
      data-order="{{ $bannerPositionSlide->sort_order }}"
-     data-route="{{ route('marketing.banner-position.slide.update-order') }}">
+     data-route="{{ route('marketing.bannerposition.api.admin.v3.banner-position-slides.update-order') }}">
     <div class="list-row sm grid">
         <div class="content">
             <div class="scrollable">
@@ -24,7 +24,7 @@
                     <div class="title fw-700">
                         <span>
                             <div class="md">بازه نمایش</div>
-                            <small class="subtitle">{{$bannerPositionSlide->starts_at?->human->dayMonth}} تا {{$bannerPositionSlide->ends_at?->human->dayMonth}}</small>
+                            <small class="subtitle">{{$bannerPositionSlide->banner_show_time}}</small>
                         </span>
                     </div>
                 </div>
@@ -45,7 +45,7 @@
                 <span class="row-icon btn-circle sm si-edit-3" data-jsc="footer.edit-form" data-tooltip="ویرایش"></span>
                 <a href="" class="row-icon ha-show btn-circle sm si-trash" data-tooltip="حدف"
                    data-jsc="modal#action-modal"
-                   data-modal='{"action":"{{ safe_route('marketing.banner-position.slide.delete',[ $bannerPositionSlide->id]) }}","header":"حذف وضعیت","message":"آیا قصد دارید این بنر را حذف کنید؟","btn":"حذف"}'>
+                   data-modal='{"method":"DELETE","action":"{{ safe_route('marketing.bannerposition.api.admin.v3.banner-position-slides.delete',[$bannerPositionSlide->id]) }}","header":"حذف وضعیت","message":"آیا قصد دارید این بنر را حذف کنید؟","btn":"حذف"}'>
                 </a>
             </div>
         </div>

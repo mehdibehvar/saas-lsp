@@ -15,11 +15,11 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Validators;
+namespace App\Http\Requests\Api\Admin;
 
-use App\Core\General\Contracts\EntityValidator;
+use App\Http\Requests\BaseRequest;
 
-class BaseSortOrderValidator extends EntityValidator
+class BaseSortOrderRequest extends BaseRequest
 {
     public function rules(): array
     {

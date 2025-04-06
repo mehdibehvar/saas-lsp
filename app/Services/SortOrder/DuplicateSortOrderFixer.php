@@ -17,29 +17,19 @@ class DuplicateSortOrderFixer
      * @param SortableEntity $entity
      * @return void
      * @throws SortOrderException
+     * @throws Throwable
      */
     public function fix(SortableEntity $entity): void
     {
         $sortColumn = $entity->sortingColumnName();
         $query = $entity->baseSortQuery();
 
-        try {
-            DB::transaction(function () use ($entity, $sortColumn, $query) {
-                // 1. Find duplicates
-                $duplicates = $this->findDuplicateSortOrders($query, $sortColumn);
+        DB::transaction(function () use ($entity, $sortColumn, $query) {
+            $duplicates = $this->findDuplicateSortOrders($query, $sortColumn);
+            if (empty($duplicates)) return;
 
-                if (empty($duplicates)) {
-                    return;
-                }
-
-                // 2. Resolve duplicates
-                $this->resolveDuplicates($entity, $sortColumn, $duplicates);
-            });
-        } catch (Throwable $e) {
-            if ($e instanceof SortOrderException) throw $e;
-
-            throw SortOrderException::sortOrderError($e->getMessage());
-        }
+            $this->resolveDuplicates($entity, $sortColumn, $duplicates);
+        });
     }
 
     /**
@@ -52,18 +42,13 @@ class DuplicateSortOrderFixer
      */
     private function findDuplicateSortOrders(Builder $query, string $sortColumn): array
     {
-        try {
-            $records = $query->select($sortColumn)->get();
+        $records = $query->select($sortColumn)->get();
 
-            return $records
-                ->groupBy($sortColumn)
-                ->map->count()
-                ->filter(fn ($count) => $count > 1)
-                ->toArray();
-
-        } catch (Throwable $e) {
-            throw SortOrderException::duplicateDetectionFailed($e->getMessage());
-        }
+        return $records
+            ->groupBy($sortColumn)
+            ->map->count()
+            ->filter(fn($count) => $count > 1)
+            ->toArray();
     }
 
     /**
@@ -82,9 +67,13 @@ class DuplicateSortOrderFixer
                 $this->adjustDuplicateItems($entity, $sortColumn, $sortOrder);
             }
         } catch (Throwable $e) {
-            if ($e instanceof SortOrderException) throw $e;
 
-            throw SortOrderException::duplicateResolutionFailed($e->getMessage());
+            if (!($e instanceof SortOrderException))
+                throw SortOrderException::duplicateResolutionFailed(
+                    message: $e->getMessage()
+                );
+
+            throw $e;
         }
     }
 
@@ -99,7 +88,6 @@ class DuplicateSortOrderFixer
      */
     private function adjustDuplicateItems(SortableEntity $entity, string $sortColumn, $sortOrder): void
     {
-        // Get all records with the specified sort order
         $records = $entity->baseSortQuery()
             ->where($sortColumn, $sortOrder)
             ->orderBy('id')
@@ -128,8 +116,8 @@ class DuplicateSortOrderFixer
                 $record->update([$sortColumn => $newSortOrder]);
             } catch (Throwable $e) {
                 throw SortOrderException::recordUpdateFailed(
-                    $record->id,
-                    $e->getMessage()
+                    id: $record->id,
+                    message: $e->getMessage()
                 );
             }
         }

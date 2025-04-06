@@ -23,4 +23,6 @@ Route::prefix('banner-position-slides')->name('banner-position-slides.')->middle
     Route::post('/', [BannerPositionSlidesController::class, 'store'])->name('store');
     Route::put('/{id}', [BannerPositionSlidesController::class, 'update'])->name('update');
     Route::delete('/{id}', [BannerPositionSlidesController::class, 'delete'])->name('delete');
+
+    Route::post('/update-order', [BannerPositionSlidesController::class, 'updateOrder'])->name('update-order');
 });
