@@ -55,7 +55,6 @@ class PostRepository extends BaseRepository
         'content'         => 'like',
         'meta'            => 'like',
         'slug'            => 'like',
-        'note'            => 'like',
         'author_id'       => '=',
         'type'            => 'in',
         'status'          => 'in',

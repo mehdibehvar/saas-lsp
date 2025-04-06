@@ -86,7 +86,7 @@ class PostsSeriesController extends BaseAdminAPIController
             'order'     => $orderNumber,
         ]);
 
-        return $this->response->success([], 'پست با موفقیت به سری اضافه شد.');
+        return $this->response->successfullyCreated([], 'پست با موفقیت به سری اضافه شد.');
     }
 
     /**

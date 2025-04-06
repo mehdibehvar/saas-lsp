@@ -68,7 +68,7 @@ class SeriesController extends BaseAdminAPIController
             ));
         }
 
-        return $this->response->success($this->transformer->transformOne($model)->toArray());
+        return $this->response->successfullyCreated($this->transformer->transformOne($model)->toArray());
     }
 
     /**
