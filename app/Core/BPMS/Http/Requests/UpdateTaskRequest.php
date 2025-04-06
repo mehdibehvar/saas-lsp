@@ -19,7 +19,6 @@ namespace App\Core\BPMS\Http\Requests;
 
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
-use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Utilities\VariableValidation;
 use App\Core\User\Entities\User;
 use App\Http\Requests\BaseRequest;

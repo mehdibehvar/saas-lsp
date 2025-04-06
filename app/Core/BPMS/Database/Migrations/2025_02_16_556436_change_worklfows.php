@@ -2,7 +2,6 @@
 
 namespace BPM\Database\Migrations;
 
-use App\Core\Platform\Enums\SettingType;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 

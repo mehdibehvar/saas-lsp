@@ -19,7 +19,6 @@ namespace App\Core\BPMS\Tests\Feature\CRM\Web;
 
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Tests\WorkflowProvider;
-use App\Core\User\Entities\User;
 use App\Modules\HR\Shared\Entities\Position;
 use Tests\WebTestBase;
 

@@ -8,8 +8,8 @@ use App\Core\Term\Enums\TermModule;
 use App\Core\Term\Http\Controllers\API\V3\Admin\TermController;
 use App\DTOs\V3RouteControllerDTO;
 use App\Utilities\V3RoutesAdaptor;
-use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
 
 Route::prefix('core/bpms/workflow/task/received-sms')
     ->middleware(['auth'])

@@ -24,6 +24,9 @@ use Illuminate\Support\Carbon;
 
 class RecordNormalizer
 {
+    /**
+     * @throws InvalidFormatException
+     */
     public function normalize(array $record): array
     {
         $record = $this->normalizeEmptyValues($record);
@@ -31,6 +34,7 @@ class RecordNormalizer
         $record = $this->normalizePayload($record);
         $record = $this->normalizeMobile($record, 'mobile');
         $record = $this->normalizeMobile($record, 'owner_mobile');
+        $record = $this->normalizeNextFollowupDate($record);
 
         return $this->normalizeDates($record);
     }
@@ -87,7 +91,6 @@ class RecordNormalizer
     {
         $dateFields = [
             'last_followup_date',
-            'next_followup_date',
             'finalized_at',
             'created_at',
             'updated_at',
