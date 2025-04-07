@@ -5,7 +5,7 @@
 @use 'design-system';
 @use 'colors';
 @use 'variables';
-@use 'utilities/base';
+@use 'utilities/base' as utilities-base;
 @use 'breakpoints';
 @use 'fonts';
 @use 'icons';

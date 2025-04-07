@@ -1,9 +1,9 @@
 @use '../../../partials/reboot';
 @use '../_partials/mixins';
-@use '../_partials/typography/base';
+@use '../_partials/typography/base' as partials-typography-base;
 @use '../../../partials/bootstrap-grid';
 @use '../../../partials/colors';
-@use '../_partials/variables/base' as base2;
-@use '../_partials/utilities/base' as base3;
+@use '../_partials/variables/base' as partials-variables-base;
+@use '../_partials/utilities/base' as partials-utilities-base;
 @use '../_partials/fonts';
 @use '../_partials/icon';

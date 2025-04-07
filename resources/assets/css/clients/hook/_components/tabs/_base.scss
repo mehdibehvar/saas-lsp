@@ -1,5 +1,5 @@
 @use '../../variables' as *;
-@use '../../_partials/typography/base';
+@use '../../_partials/typography/base' as typography-base;
 
 .#{$subClass}tabs {
   display: -webkit-flex;
@@ -15,7 +15,7 @@
     align-items: center;
     padding: 0 24px 41px;
     text-align: center;
-    @include base.typography-title;
+    @include typography-base.typography-title;
     transition: all ease-in-out 0.1s;
     &:before,
     &:after {

@@ -1,15 +1,11 @@
 @use 'sass:meta';
 
-.srhide {
-  display: none;
-}
-
-@include meta.load-css('components/spinner/base');
-@include meta.load-css('components/toast/base');
-@include meta.load-css('../js/plugins/highlight/highlight.css');
-@include meta.load-css('components/page-editor/base');
-@include meta.load-css('components/promotion/base');
-@include meta.load-css('components/countdown-timer/base');
+@use 'components/spinner/base' as components-spinner-base;
+@use 'components/toast/base' as components-toast-base;
+@use '../js/plugins/highlight/highlight.css' as highlight;
+@use 'components/page-editor/base' as components-page-editor-base;
+@use 'components/promotion/base' as components-promotion-base;
+@use 'components/countdown-timer/base' as components-countdown-timer-base;
 @media (max-width: 1599.98px) {
   //components
   @include meta.load-css('components/spinner/xxxl');
@@ -75,4 +71,7 @@ input {
   -moz-font-feature-settings: inherit;
   -webkit-font-feature-settings: inherit;
   font-feature-settings: inherit;
+}
+.srhide {
+  display: none;
 }

@@ -1,5 +1,5 @@
 @use 'partials';
 @use 'components';
-@use '../_partials/utilities/base';
+@use '../_partials/utilities/base' as utilities-base;
 @use 'responsive';
 @use 'set-theme';

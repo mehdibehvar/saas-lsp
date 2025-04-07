@@ -1,6 +1,6 @@
 @use '../../variables' as *;
 @use '../../../../partials/colors';
-@use '../typography/base';
+@use '../typography/base' as typography-base;
 
 :root {
   @include colors.colors;
@@ -11,12 +11,12 @@
   --#{$subClass}radius-lg: 40px;
   --#{$subClass}input-padding: 10px 20px;
   --base-gutter: 0.5rem !important;
-  @include base.typographyVariables('h1', 60px, 900, 79px);
-  @include base.typographyVariables('h2', 44px, 900, 74px);
-  @include base.typographyVariables('h3', 34px, 800, 58px);
-  @include base.typographyVariables('h4', 28px, 700, 48px);
-  @include base.typographyVariables('text', 17px, 500, 38px);
-  @include base.typographyVariables('text-bold', 17px, 800, 38px);
-  @include base.typographyVariables('title', 24px, 700, 40px);
-  @include base.typographyVariables('title-sm', 20px, 700, 40px);
+  @include typography-base.typographyVariables('h1', 60px, 900, 79px);
+  @include typography-base.typographyVariables('h2', 44px, 900, 74px);
+  @include typography-base.typographyVariables('h3', 34px, 800, 58px);
+  @include typography-base.typographyVariables('h4', 28px, 700, 48px);
+  @include typography-base.typographyVariables('text', 17px, 500, 38px);
+  @include typography-base.typographyVariables('text-bold', 17px, 800, 38px);
+  @include typography-base.typographyVariables('title', 24px, 700, 40px);
+  @include typography-base.typographyVariables('title-sm', 20px, 700, 40px);
 }

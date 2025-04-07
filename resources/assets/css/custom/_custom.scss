@@ -1,8 +1,9 @@
 @use 'support/topic';
-@use 'auth/base';
-@use 'enrollment-screen/base' as base2;
-@use 'enrollment-chapters/base' as base3;
-@use 'page-crm-manual-task-distribution/base' as base4;
-@use 'survey-modal/base' as base5;
-@use 'page-survey/base' as base6;
-@use 'ckeditor/base' as base7;
+@use 'auth/base' as auth-base;
+@use 'enrollment-screen/base' as enrollment-screen-base;
+@use 'enrollment-chapters/base' as enrollment-chapters-base;
+@use 'page-crm-manual-task-distribution/base' as
+  page-crm-manual-task-distribution-base;
+@use 'survey-modal/base' as survey-modal-base;
+@use 'page-survey/base' as page-survey-base;
+@use 'ckeditor/base' as ckeditor-base;

@@ -1,6 +1,6 @@
 @use '../../variables' as *;
 @use '../../_partials/mixins';
-@use '../../_partials/typography/base';
+@use '../../_partials/typography/base' as typography-base;
 
 .#{$subClass}btn {
   color: white;
@@ -18,7 +18,7 @@
   gap: 8px;
   vertical-align: middle;
   cursor: pointer;
-  @include base.typography-text-bold;
+  @include typography-base.typography-text-bold;
   @include mixins.truncate;
   @include mixins.transition-fill;
   &:hover {
