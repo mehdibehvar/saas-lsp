@@ -42,11 +42,11 @@ class ClientApiKeyAuthorization
             return JsonResponse::unprocessableEntity(msg: self::ERROR_EXPIRED_JWT);
         }
 
-        if ($request->routeIs('*.api.client.v3.*') && !$this->clientApiKeyService->hasValidApiKey(request: $request)) {
+        if ($request->routeIs('*.api.client.*') && !$this->clientApiKeyService->hasValidApiKey(request: $request)) {
             throw ClientApiKeyAuthorizationException::invalidApiKey();
         }
 
-        if (!$request->routeIs('*.api.client.v3.*') && $this->clientApiKeyService->isRequestFromApp(request: $request)) {
+        if (!$request->routeIs('*.api.client.*') && $this->clientApiKeyService->isRequestFromApp(request: $request)) {
             return $next($request);
         }
 
