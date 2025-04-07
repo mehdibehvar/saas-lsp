@@ -24,10 +24,12 @@ use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Models\BaseModel;
+use App\Modules\Marketing\BannerPosition\Database\factories\BannerPositionSlideFactory;
 use App\Services\SortOrder\Contracts\SortableEntity;
 use App\Traits\HasSorting;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -49,6 +51,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  */
 class BannerPositionSlides extends BaseModel implements SortableEntity,HasCoreMedia
 {
+    use HasFactory;
     use HasAttachment;
     use InteractsWithCoreMedia;
     use SoftDeletes;
@@ -100,5 +103,10 @@ class BannerPositionSlides extends BaseModel implements SortableEntity,HasCoreMe
 
             if ($model->is_active == 0) $model->reorderItemsAfterRemoval();
         });
+    }
+
+    protected static function newFactory(): BannerPositionSlideFactory
+    {
+        return BannerPositionSlideFactory::new();
     }
 }
