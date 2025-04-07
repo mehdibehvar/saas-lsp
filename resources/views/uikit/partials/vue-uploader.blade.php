@@ -10,13 +10,13 @@
             </div>
             <div class="p-3">
             <h4 class="d-flex justify-content-end ps-3 mb-2 text-right">
-                    <span class="order-2">vue simple uploader by target element</span>
+                    <span class="order-2">vue simple uploader by target element through custom event</span>
                     <span class="text-danger">(this is when we want to have all the detail of the uploaded file but we want to use these info outside of the uploader component)</span>
                 </h4>
                 <div class="row fn-listener-target-element-sample">
                     <div class="col-4">
                         <v-uploader :simple-uploader="true" listener-target-element=".fn-listener-target-element-sample" entity-type="cms_hooks" entity-id="3"
-                        uploader-text="1آپلود لوگو" thumb-class="full-width" key-name="documents">
+                        uploader-text="آپلودر برای استفاده دیتا در خارج از کامپوننت آپلودر" thumb-class="full-width" key-name="documents">
                     </v-uploader>
                     <p>this image is used(set in the DOM as src) outside of the v-uploader component</p>
                     <p> <code>path: resources/assets/js/pages/uikit.js </code> </p>
@@ -36,7 +36,7 @@
                 </div>
                 <!-- new -->
                 <h4 class="d-flex justify-content-end ps-3 mb-2 text-right">
-                    <span class="order-2">vue simple uploader by target element</span>
+                    <span class="order-2">vue simple uploader by image target element</span>
                     <span class="text-danger">(this is only for changing the image src - when we want to use the response out of the uploader component)</span>
                 </h4>
                 <div class="row">
