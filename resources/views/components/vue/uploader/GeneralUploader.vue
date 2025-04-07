@@ -4,8 +4,12 @@ import thumbnailUrl from '@assets/img/thumbnail.png';
 import { useToast } from 'vue-toastification';
 import useAttachmentManagement from './useAttachmentManagement';
 import useGeneralUploader, {
-  emitEndUploadingFile,
+  setTargetElementImg,
+  handleTargetElmLoading,
+  handleRemoveTargetElmLoading,
   emitStartUploadingFile,
+  emitUploadedFile,
+  emitEndUploadingFile,
 } from './useGeneralUploader';
 import ListRow from './ListRow.vue';
 import DropZone from './DropZone.vue';
@@ -19,7 +23,6 @@ import GalleryUploader from './GalleryUploader.vue';
 import ProgressBar from './ProgressBar.vue';
 import VLoading from '../common/VLoading.vue';
 import UploaderIcon from './UploaderIcon.vue';
-import { cleanErrorFields } from '../../../../assets/js/app/utilities/common';
 defineComponent({
   componenets: {
     UploadButton,
@@ -62,6 +65,8 @@ const props = defineProps({
     type: String,
     default: 'آپلود شد',
   },
+  imageTargetElement: String,
+  listenerTargetElement: String,
 });
 const fileNum = import.meta.env.VITE_Gallery_UPLOAD_MAX_FILE_NUM;
 const vtoast = useToast();
@@ -74,6 +79,13 @@ const isDisplayed = ref(true);
 const fileInput = ref(null);
 const uploadPercent = ref(0);
 const maxFileSize = ref(null);
+const imageTargetElement = ref(
+  document.querySelector(props.imageTargetElement) ?? null,
+);
+const listenerTargetElement = ref(
+  document.querySelector(props.listenerTargetElement) ?? null,
+);
+console.log(listenerTargetElement.value);
 const {
   uploadedFile,
   fetchUploadedFile,
@@ -181,9 +193,11 @@ const handleUploadFile = async () => {
 
 const uploadMedia = async (refreshAfterUpload, formData, uploadUrl) => {
   try {
-    emitStartUploadingFile();
+    listenerTargetElement.value &&
+      emitStartUploadingFile(listenerTargetElement.value);
     isLoading.value = true;
     preViewLoading.value = true;
+    handleTargetElmLoading(imageTargetElement.value);
     const res = await post(
       uploadUrl,
       formData,
@@ -202,7 +216,10 @@ const uploadMedia = async (refreshAfterUpload, formData, uploadUrl) => {
       }
       isLoading.value = false;
       preViewLoading.value = false;
-      emitUploadedFile(formData, res.result);
+      listenerTargetElement.value &&
+        emitUploadedFile(listenerTargetElement.value, formData, res.result);
+      imageTargetElement.value &&
+        setTargetElementImg(imageTargetElement.value, res.result);
       handleUpdateAttachmentsList(res.result);
       fileChoosed.value = false;
     } else {
@@ -216,28 +233,16 @@ const uploadMedia = async (refreshAfterUpload, formData, uploadUrl) => {
   } catch (error) {
     throw new Error(error);
   } finally {
-    console.log('finally');
-    emitEndUploadingFile();
+    listenerTargetElement.value &&
+      emitEndUploadingFile(listenerTargetElement.value);
+    handleRemoveTargetElmLoading(imageTargetElement.value);
   }
 };
 
-const emitUploadedFile = (formData, media) => {
-  try {
-    const formDataArray = Object.fromEntries(formData);
-    emit('uploaded', formDataArray, media);
-    window.dispatchEvent(
-      new CustomEvent('uploaded', {
-        detail: {
-          formData: formData,
-          media: media,
-        },
-      }),
-    );
-  } catch (error) {}
-};
 const handlePreViewLoading = (status) => {
   preViewLoading.value = status;
 };
+
 onMounted(() => {
   if (!props.uniqueId) {
     if (props.hasPreview || props.showDownloadBtn) {

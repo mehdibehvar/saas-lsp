@@ -117,10 +117,9 @@ export default function useGeneralUploader(
     toastResponseMsg,
   };
 }
-
-export const emitStartUploadingFile = () => {
+export const emitStartUploadingFile = (element) => {
   try {
-    window.dispatchEvent(
+    element.dispatchEvent(
       new CustomEvent('startupload', {
         detail: {
           isStart: true,
@@ -131,10 +130,21 @@ export const emitStartUploadingFile = () => {
     console.log(error);
   }
 };
-
-export const emitEndUploadingFile = () => {
+export const emitUploadedFile = (element, formData, media) => {
   try {
-    window.dispatchEvent(
+    element.dispatchEvent(
+      new CustomEvent('uploaded', {
+        detail: {
+          formData: formData,
+          media: media,
+        },
+      }),
+    );
+  } catch (error) {}
+};
+export const emitEndUploadingFile = (element) => {
+  try {
+    element.dispatchEvent(
       new CustomEvent('endupload', {
         detail: {
           isEnd: true,
@@ -143,5 +153,35 @@ export const emitEndUploadingFile = () => {
     );
   } catch (error) {
     console.log(error);
+  }
+};
+
+// change only the image src due to high commonly usage only for image SRCs
+export const setTargetElementImg = (targetElement, result) => {
+  if (!targetElement) return;
+  if (targetElement.hasAttribute('src')) {
+    targetElement.src = result.url;
+  } else {
+    targetElement.style.backgroundImage = `url(${result.url})`;
+    targetElement.style.width = '100%';
+    targetElement.style.height = result.dimension.height;
+  }
+};
+export const handleTargetElmLoading = (targetElement) => {
+  if (!targetElement) return;
+  if (targetElement.hasAttribute('src')) {
+    targetElement.src = '';
+    targetElement.parentElement.classList.add('spinner-center');
+  } else {
+    targetElement.style.backgroundImage = "url('')";
+    targetElement.classList.add('spinner-center');
+  }
+};
+export const handleRemoveTargetElmLoading = (targetElement) => {
+  if (!targetElement) return;
+  if (targetElement.hasAttribute('src')) {
+    targetElement.parentElement.classList.remove('spinner-center');
+  } else {
+    targetElement.classList.remove('spinner-center');
   }
 };
