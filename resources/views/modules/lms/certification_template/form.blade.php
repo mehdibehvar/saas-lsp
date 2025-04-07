@@ -651,13 +651,13 @@
                 <div class="flex-column">
                     <div class="uploader-container">
                         @if ($ct)
-                            <v-uploader target-element=".certificate-img" icon-path="{{ Vite::asset('resources/assets/img/icons/svg/upload-image.svg') }}"
+                            <v-uploader image-target-element=".certificate-img" icon-path="{{ Vite::asset('resources/assets/img/icons/svg/upload-image.svg') }}"
                                 :simple-uploader="true" entity-id="{{ $ct->id }}"
                                 entity-type="lms_certification_templates" uploader-text="آپلود تصویر پس‌زمینه"
                                 success-message="آپلود تصویر پس‌زمینه با موفقیت انجام شد" collection-name="image"
                                 media-custom-rule="{{ 'lms_certification_templates,'.$ct->id }}" clear-media="1"></v-uploader>
                         @else
-                            <v-uploader target-element=".certificate-img" icon-path="{{ Vite::asset('resources/assets/img/icons/svg/upload-image.svg') }}"
+                            <v-uploader image-target-element=".certificate-img" icon-path="{{ Vite::asset('resources/assets/img/icons/svg/upload-image.svg') }}"
                                 :simple-uploader="true" unique-id="{{ $unique_id }}"
                                 uploader-text="آپلود تصویر پس‌زمینه"
                                 media-custom-rule="lms_certification_templates"
