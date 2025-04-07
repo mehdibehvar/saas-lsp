@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Helpers;
 
 use Illuminate\Http\JsonResponse;
@@ -17,15 +32,11 @@ class ResponseBuilder
 
     /**
      * request.
-     *
-     * @var Request
      */
     protected Request $request;
 
     /**
      * response.
-     *
-     * @var JsonResponse
      */
     private JsonResponse $response;
 
@@ -45,30 +56,26 @@ class ResponseBuilder
 
     /**
      * __construct.
-     *
-     * @param Request $request
      */
     public function __construct(Request $request)
     {
         $this->response = new JsonResponse();
-        $this->request = $request;
+        $this->request  = $request;
     }
 
     /**
      * setResult.
-     *
-     * @param array|object|null $data
      */
-    public function setResult(array|object|null $result = null): self
+    public function setResult(null|array|object $result = null): self
     {
         $meta = null;
-        if (is_array($result) && isset($result['meta']['pagination'])) {
+        if (\is_array($result) && isset($result['meta']['pagination'])) {
             $meta = $result['meta'];
             unset($result['meta']);
         }
         $this->data['result'] = $result;
 
-        if ($meta !== null) {
+        if (null !== $meta) {
             $this->data['meta'] = $meta;
         }
 
@@ -76,9 +83,7 @@ class ResponseBuilder
     }
 
     /**
-     * set response message
-     *
-     * @param string $message
+     * set response message.
      */
     public function setMessage(string $message): self
     {
@@ -132,7 +137,8 @@ class ResponseBuilder
 
     /**
      * setStatusCode.
-     * See All Status Code in Response
+     * See All Status Code in Response.
+     *
      * @param mixed $statusCode
      * @param mixed $text
      */
@@ -148,9 +154,7 @@ class ResponseBuilder
     }
 
     /**
-     * build response function
-     *
-     * @return JsonResponse
+     * build response function.
      */
     final public function build(): JsonResponse
     {
@@ -163,10 +167,6 @@ class ResponseBuilder
         return $this->response;
     }
 
-    /**
-     * @param array|object $data
-     * @return JsonResponse
-     */
     public function successfullyCreated(array|object $data = []): JsonResponse
     {
         $this->setStatusCode(Response::HTTP_CREATED);
@@ -177,10 +177,6 @@ class ResponseBuilder
         return $this->build();
     }
 
-    /**
-     * @param string $message
-     * @return JsonResponse
-     */
     public function unauthorized(string $message = 'Unauthorized'): JsonResponse
     {
         $this->setStatusCode(Response::HTTP_UNAUTHORIZED);
@@ -190,10 +186,6 @@ class ResponseBuilder
         return $this->build();
     }
 
-    /**
-     * @param string $message
-     * @return JsonResponse
-     */
     public function notFound(string $message = 'Not Found'): JsonResponse
     {
         $this->setStatusCode(Response::HTTP_NOT_FOUND);
@@ -203,10 +195,6 @@ class ResponseBuilder
         return $this->build();
     }
 
-    /**
-     * @param string $message
-     * @return JsonResponse
-     */
     public function forbidden(string $message = 'Forbidden'): JsonResponse
     {
         $this->setStatusCode(Response::HTTP_FORBIDDEN);
@@ -216,27 +204,19 @@ class ResponseBuilder
         return $this->build();
     }
 
-    /**
-     * @param array|object $data
-     * @return JsonResponse
-     */
     public function success(array|object $data = [], ?string $message = null): JsonResponse
     {
         $this->setStatusCode(Response::HTTP_OK);
         $this->setStatus(true);
         $this->setResult($data);
 
-        if(!is_null($message)) {
+        if (null !== $message) {
             $this->setMessage($message);
         }
 
         return $this->build();
     }
 
-    /**
-     * @param string $message
-     * @return JsonResponse
-     */
     public function serviceUnavailable(string $message = 'Service Unavailable'): JsonResponse
     {
         $this->setStatusCode(Response::HTTP_SERVICE_UNAVAILABLE);
@@ -246,10 +226,6 @@ class ResponseBuilder
         return $this->build();
     }
 
-    /**
-     * @param string $message
-     * @return JsonResponse
-     */
     public function badRequest(string $message = 'Bad Request'): JsonResponse
     {
         $this->setStatusCode(Response::HTTP_BAD_REQUEST);
@@ -259,20 +235,11 @@ class ResponseBuilder
         return $this->build();
     }
 
-    /**
-     * @param string $message
-     * @return JsonResponse
-     */
     public function unprocessableEntity(string $message = 'Failed'): JsonResponse
     {
         return $this->failed($message, Response::HTTP_UNPROCESSABLE_ENTITY);
     }
 
-    /**
-     * @param string $message
-     * @param int $code
-     * @return JsonResponse
-     */
     public function failed(string $message = 'Failed', int $code = Response::HTTP_INTERNAL_SERVER_ERROR): JsonResponse
     {
         $this->setStatusCode($code);
@@ -285,7 +252,10 @@ class ResponseBuilder
     public function clientRedirectTo(string $link, int $code): JsonResponse
     {
         $this->setStatusCode(Response::HTTP_MULTI_STATUS);
-        $this->setResult(['redirect' => $link, 'code' => $code]);
+        $this->setResult([
+            'redirect' => $link,
+            'code'     => $code,
+        ]);
 
         return $this->build();
     }

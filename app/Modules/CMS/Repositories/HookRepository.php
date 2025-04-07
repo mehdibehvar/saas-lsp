@@ -24,15 +24,14 @@ use App\Repositories\BaseRepository;
 class HookRepository extends BaseRepository
 {
     protected $fieldSearchable = [
-        'id'          => '=',
-        'slug'        => 'like',
-        'title_fa'    => 'like',
-        'title_en'    => 'like',
-        'description' => 'like',
-        'file'        => 'like',
-        'banner'      => 'like',
-        'persona_id'  => 'like',
-        'status'      => 'in',
+        'id'              => '=',
+        'slug'            => 'like',
+        'title_fa'        => 'like',
+        'title_en'        => 'like',
+        'persona_id'      => 'like',
+        'status'          => 'in',
+        'tags.slug'       => 'like',
+        'categories.slug' => 'like',
     ];
 
     protected array $customFilters = [
