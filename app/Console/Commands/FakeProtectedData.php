@@ -69,6 +69,10 @@ class FakeProtectedData extends Command
         'picture_uri'  => 'imageUrl',
     ];
 
+    private array $excludedFakerMethods = [
+        'format'
+    ];
+
     public function handle(): int
     {
         ini_set('max_execution_time', 2400);
@@ -290,13 +294,17 @@ class FakeProtectedData extends Command
 
     private function fakerHasMethod(string $methodName): bool
     {
+        if (in_array($methodName, $this->excludedFakerMethods)) {
+            return false;
+        }
+
         if (method_exists($this->fakerFa, $methodName)) {
             return true;
         }
 
         try {
             $this->fakerFa->getFormatter($methodName);
-        } catch (\InvalidArgumentException $exception) {
+        } catch (\InvalidArgumentException) {
             return false;
         }
 

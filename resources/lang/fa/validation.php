@@ -242,6 +242,7 @@ return [
 
     'attributes' => [
         'name'                  => 'نام',
+        'real_name'             => 'نام واقعی',
         'name_en'               => 'عنوان انگلیسی',
         'name_fa'               => 'عنوان انگلیسی',
         'display_name'          => 'نام و نام خانوادگی',

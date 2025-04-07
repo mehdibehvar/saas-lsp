@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\CMS\Http\Controllers\API;
 
 use App\Core\Comment\Enums\CommentStatus;
@@ -49,52 +64,74 @@ class PostController extends Controller
         $apiDTO = APIDTO::fromRequest($request);
 
         $postsFilter = new PostFilter();
-        $post = $postsFilter
+        $post        = $postsFilter
             ->byStatus(PostStatus::Published->value)
             ->with($apiDTO->getWith() + ['user'])
             ->withCount([
-                'comments' => function ($query) {
+                'comments' => static function ($query): void {
                     $query->where('status', CommentStatus::Approved->value);
-                }
+                },
             ])
             ->cloneQuery()
-            ->where(function (Builder $query) use ($id) {
+            ->where(static function (Builder $query) use ($id): void {
                 $query
                     ->orWhere('slug', $id)
-                    ->orWhere('id', $id);
+                    ->orWhere('id', $id)
+                ;
             })
-            ->first();
+            ->first()
+        ;
 
-        if (is_null($post)) {
+        if (null === $post) {
             return JsonResponse::notFound('');
         }
 
         $postCommentService = new PostCommentService($post);
-        $post->comments = $postCommentService->comments();
+        $post->comments     = $postCommentService->comments();
         $post->mainCategory = $post->mainCategory;
 
-        $post->related_posts = RelatedEntity::query()
+        $relatedEntity = RelatedEntity::query()
             ->where('entity_type', Post::class)
             ->where('entity_id', $post->id)
-            ->first();
+            ->first()
+        ;
 
-        if (null !== $post->related_posts) {
-            $post->related_posts = $post->related_posts->related_entities_objects['post'];
-            $post->related_posts?->each(function ($post) {
-                $post->thumbnail = MediaTransformUtility::handle($post, MediaCollectionEnum::IMAGE, MediaTransformTypeEnum::IMAGE);
-                $post->mainCategory = $post->mainCategory;
-            });
+        if (null !== $relatedEntity) {
+            // Get the related post IDs from the related_entities field
+            $relatedPostIds = $relatedEntity->related_entities['post'] ?? [];
+
+            // Query the posts directly with the status filter
+            if (!empty($relatedPostIds)) {
+                $post->related_posts = Post::whereIn('id', $relatedPostIds)
+                    ->where('status', PostStatus::Published)
+                    ->whereNull('deleted_at')
+                    ->get()
+                ;
+
+                $post->related_posts->each(static function ($relatedPost): void {
+                    $relatedPost->thumbnail    = MediaTransformUtility::handle($relatedPost, MediaCollectionEnum::IMAGE, MediaTransformTypeEnum::IMAGE);
+                    $relatedPost->mainCategory = $relatedPost->mainCategory;
+                });
+            } else {
+                $post->related_posts = collect();
+            }
+        } else {
+            $post->related_posts = collect();
         }
 
         $postGalleries = MediaTransformUtility::handleMany($post, MediaCollectionEnum::GALLERY);
         $postMedia = MediaTransformUtility::handleMany($post, MediaCollectionEnum::MEDIA);
         $post->media_transformed = array_merge(
-            !is_array($postGalleries) ? $postGalleries->toArray() : $postGalleries,
-            !is_array($postMedia) ? $postMedia->toArray() : $postMedia
+            !\is_array($postGalleries) ? $postGalleries->toArray() : $postGalleries,
+            !\is_array($postMedia) ? $postMedia->toArray() : $postMedia
         );
 
         return PostResource::make($post)
-            ->additional(['success' => 'true', 'message' => '']);
+            ->additional([
+                'success' => 'true',
+                'message' => '',
+            ])
+        ;
     }
 
     public function param(Request $request)

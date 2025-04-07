@@ -15,18 +15,23 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Validators;
+namespace App\Core\Platform\Http\Requests\V3\Client;
 
-use App\Core\General\Contracts\EntityValidator;
+use App\Http\Requests\BaseRequest;
 
-class BaseSortOrderValidator extends EntityValidator
+class ClientSettingUpdateRequest extends BaseRequest
 {
     public function rules(): array
     {
         return [
-            'id'       => ['required', 'integer'],
-            'newIndex' => ['required', 'integer', 'min:1'],
-            'oldIndex' => ['required', 'integer', 'min:1'],
+            'value' => ['required', 'string'],
+        ];
+    }
+
+    public function attributes(): array
+    {
+        return [
+            'value' => 'مقدار',
         ];
     }
 }

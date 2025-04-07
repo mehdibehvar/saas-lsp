@@ -62,6 +62,10 @@ class UserController extends Controller
                 'addresses.city',
                 'addresses.province',
                 'media',
+                'cityModel',
+                'tokens',
+                'job',
+                'persona',
             ])
             ->orderByDesc('created_at')
             ->role($request->get('role'))

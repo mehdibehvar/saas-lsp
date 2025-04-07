@@ -62,7 +62,7 @@ class HookController extends BaseAdminAPIController
     {
         $model = $this->repository->create($request->validated());
 
-        return $this->response->success($this->transformer->transformOne($model)->toArray());
+        return $this->response->successfullyCreated($this->transformer->transformOne($model)->toArray());
     }
 
     public function update(int $id, HookUpdateRequest $request): JsonResponse

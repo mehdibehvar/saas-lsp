@@ -8,11 +8,16 @@ class BannerPositionSlidesUpdateRequest extends BaseRequest
 {
     public function rules()
     {
-        return [];
-        /*return [
-		'id' => 'required',
-		'promotion_position_id' => 'required',
-		'is_active' => 'required',
-	];*/
+        return [
+            'link' => ['nullable', 'url'],
+            'title' => ['nullable', 'string'],
+            'subtitle' => ['nullable', 'string'],
+            'color' => ['nullable', 'string'],
+            'bg_pattern' => ['nullable', 'string'],
+            'starts_at' => ['nullable', 'date'],
+            'ends_at' => ['nullable', 'date'],
+            'display_time_counter_hours' => ['nullable', 'integer'],
+            'is_active' => [ 'boolean'],
+        ];
     }
 }

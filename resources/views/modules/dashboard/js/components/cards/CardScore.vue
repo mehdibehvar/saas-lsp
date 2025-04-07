@@ -1,9 +1,9 @@
 <template>
   <div class="d-flex justify-content-between">
-    <div class="text" v-for="subtitle in subtitles">
-      <span class="title text-center">{{ subtitle.title }}</span>
+    <div class="text" v-for="(subtitle, index) in subtitles" :key="index">
+      <span class="title text-center">{{ subtitle.title || subtitle }}</span>
       <div class="subtitle text-center">
-        <span>{{ subtitle.value }}</span>
+        <span>{{ subtitle.value || '' }}</span>
       </div>
     </div>
   </div>
@@ -13,9 +13,10 @@
 export default {
   name: 'CardScore',
   props: {
-    subtitles: Array,
+    subtitles: {
+      type: Array,
+      default: () => [],
+    },
   },
 };
 </script>
-
-<style scoped></style>

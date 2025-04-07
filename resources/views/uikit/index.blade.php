@@ -29,6 +29,5 @@
     <v-confirmdialog></v-confirmdialog>
 </div>
 @endsection
-
 @section('footer')
 @endsection

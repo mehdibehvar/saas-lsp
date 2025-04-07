@@ -3,9 +3,10 @@
 namespace App\Traits;
 
 
+use App\Exceptions\SortOrderException;
 use Illuminate\Database\Eloquent\Builder;
 
-trait SortableModel
+trait HasSorting
 {
     public function sortingColumnName(): string
     {
@@ -17,7 +18,10 @@ trait SortableModel
         return $this->newQuery();
     }
 
-    public function reorderItemsAfterPosition(): int
+    /**
+     * @throws SortOrderException
+     */
+    public function reorderItemsAfterRemoval(): int
     {
         return $this->baseSortQuery()
             ->where(
@@ -54,22 +58,23 @@ trait SortableModel
             ->decrement(column: $sortingColumn);
     }
 
-    public static function findNextSortPositionFor(array $conditions = []): int
+    public function determineNextSortOrderAtEnd(): int
     {
-        $instance = new static;
-        $query = $instance->newQuery();
+        $lastRecord = $this->baseSortQuery()
+            ->orderBy($this->sortingColumnName(), direction: 'desc')
+            ->first();
 
-        foreach ($conditions as $column => $value) {
-            $query->where($column, $value);
-        }
-
-        $lastSortOrder = $query->max($instance->sortingColumnName());
-
-        return $lastSortOrder ? $lastSortOrder + 1 : 1;
+        return $lastRecord ? $lastRecord->{$this->sortingColumnName()} + 1 : 1;
     }
 
+    /**
+     * @throws SortOrderException
+     */
     public function getCurrentOrder(): int
     {
-        return $this->{$this->sortingColumnName()};
+        $sortingColumn = $this->sortingColumnName();
+
+        return $this->{$sortingColumn} ??
+            throw SortOrderException::currentOrderNotAvailable($this->getKey());
     }
 }

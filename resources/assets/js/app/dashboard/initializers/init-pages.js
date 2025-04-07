@@ -1,4 +1,5 @@
 import { initCmsPost } from '../../../pages/cms/post-form';
+import { uiKit } from '../../../pages/uikit';
 import { initAccountingEdit } from '../../../pages/accounting-edit';
 import { initializeFaculty } from '../../../pages/lms/lms-add-faculty';
 import { initCampaignList } from '../../../pages/campaign-list';
@@ -38,4 +39,7 @@ export const initPages = () => {
   initListRowSearch();
 
   //certificaion
+
+  // uikit
+  uiKit();
 };

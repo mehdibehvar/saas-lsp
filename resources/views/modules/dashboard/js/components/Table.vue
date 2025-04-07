@@ -1,97 +1,89 @@
 <template>
-  <div class="table-responsive pb-3">
-    <table class="text-center hover-focus header-sm">
-      <thead>
+  <div class="position-relative">
+    <div v-if="isLoading" class="loading-overlay">
+      <Loading
+          :active="true"
+          :can-cancel="false"
+          :is-full-page="false"
+          :backgroundColor="'var(--primary)'"
+          :color="'var(--primary)'"
+      />
+    </div>
+    <div class="table-responsive pb-3">
+      <table class="text-center hover-focus header-sm">
+        <thead>
         <tr>
           <th
-            v-for="(th, index) in data.head"
-            :key="index"
-            :class="{ 'text-end': index === 0 }"
+              v-for="(th, index) in data.head"
+              :key="`head-${index}`"
+              :class="{ 'text-end': index === 0 }"
           >
             {{ th }}
           </th>
         </tr>
-      </thead>
-      <tbody>
-        <tr v-for="tr in data.body">
-          <td v-for="(td, index) in tr" :key="index" :class="{ 'text-end': index === 0 }">
-            <template v-if="td instanceof Object">
-              <div v-if="td.type === 'avatar'">
-                <img class="avatar lg" :src="td.url ?? ''"
-                     :data-tooltip="td.tooltip" :alt="td.tooltip">
-                <span>{{ td.title }}</span>
-              </div>
-              <span v-if="td.type === 'tooltip'" :data-tooltip="td.tooltip">{{ td.text }}</span>
-              <span
-                v-if="td.type === 'ajax'"
-                @click="loadModal(td.url)"
-                class="cursor-pointer"
-              >
-                <i v-if="td.icon" :class="td.icon" class="icon"></i>
-                <span v-if="td.text">{{ td.text }}</span>
-              </span>
-              <a
-                v-if="td.type === 'redirect'"
-                :href="td.url"
-                target="_blank"
-                class="btn-light-primary sm"
-              >
-                <i v-if="td.icon" :class="td.icon"></i>
-                <span v-if="td.text">{{ td.text }}</span>
-              </a>
-            </template>
-            <span
-              class="fa-number d-block"
-              :class="{ 'text-end': index === 0 }"
-              v-else
-            >
-              {{ td }}
-            </span>
+        </thead>
+        <tbody>
+        <tr v-for="(row, rowIndex) in data.body" :key="`row-${rowIndex}`">
+          <td
+              v-for="(cell, colIndex) in row"
+              :key="`cell-${rowIndex}-${colIndex}`"
+              :class="{ 'text-end': colIndex === 0 }"
+          >
+            <TableCell :cell="cell" @load-modal="loadModal"/>
           </td>
         </tr>
-      </tbody>
-    </table>
-    <pagination :perv-page="data.perv_page" :next-page="data.next_page" @update-data="updateData"/>
+        </tbody>
+      </table>
+      <Pagination
+          v-if="data.perv_page || data.next_page"
+          :perv-page="data.perv_page"
+          :next-page="data.next_page"
+          @update-data="updateData"/>    </div>
+    <Modal :show-modal="showModal" :data="modalData" @close="toggleModal"/>
   </div>
-
-  <Modal :show-modal="showModal" :data="modalData" @close="toggleModal"></Modal>
 </template>
 
 <script>
+import {get} from '@assets/js/app/utilities/httpClient/httpClient';
+
 import Modal from './Modal.vue';
 import Pagination from './partials/Pagination.vue';
+import TableCell from './partials/TableCell.vue';
+import Loading from "vue-loading-overlay";
 
 export default {
   name: 'Table',
-  components: {
-    Modal,
-    Pagination,
-  },
+  components: {Modal, Pagination, TableCell, Loading},
   emits: ['update-data'],
   props: {
-    data: Object,
+    data: {type: Object, required: true},
     index: Number,
   },
-  data: function () {
+  data() {
     return {
       modalData: [],
       showModal: false,
+      modalCache: new Map(),
+      isLoading: false
     };
-  },
-  mounted() {
-    $('.fa-number').each(function (index, elm) {
-      $(elm).text(toFaNumber($(elm).text()));
-    });
   },
   methods: {
     async loadModal(url) {
-      this.modalData = await this.getData(url);
-      this.toggleModal(true);
-    },
-    async getData(url) {
-      const response = await axios.get(url);
-      if (response.status === 200) {
-        return response.data.data.data;
+      if (this.modalCache.has(url)) {
+        this.modalData = this.modalCache.get(url);
+        this.toggleModal(true);
+        return;
+      }
+      this.isLoading = true;
+      try {
+        const response = await get(url);
+        this.modalData = response.success === true ? response.data.data || [] : [];
+        this.modalCache.set(url, this.modalData);
+        this.toggleModal(true);
+      } catch (error) {
+        console.error('Error loading modal data:', error);
+      } finally {
+        this.isLoading = false;
       }
     },
     toggleModal(show) {
@@ -107,4 +99,16 @@ export default {
 };
 </script>
 
-<style scoped></style>
+<style scoped>
+.loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  padding-top: 200px;
+  background: rgba(255, 255, 255, 0.8);
+}
+</style>

@@ -51,15 +51,15 @@ class PostRepository extends BaseRepository
      * @var array<string, string>
      */
     protected $fieldSearchable = [
-        'title'     => 'like',
-        'content'   => 'like',
-        'meta'      => 'like',
-        'slug'      => 'like',
-        'note'      => 'like',
-        'author_id' => '=',
-        'type'      => 'in',
-        'status'    => 'in',
-        'tags.slug' => 'like',
+        'title'           => 'like',
+        'content'         => 'like',
+        'meta'            => 'like',
+        'slug'            => 'like',
+        'author_id'       => '=',
+        'type'            => 'in',
+        'status'          => 'in',
+        'tags.slug'       => 'like',
+        'categories.slug' => 'like',
     ];
 
     /**

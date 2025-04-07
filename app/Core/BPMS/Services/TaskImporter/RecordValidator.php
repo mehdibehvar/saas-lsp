@@ -129,6 +129,7 @@ class RecordValidator extends EntityValidator
             ],
             'last_followup_date'          => 'nullable|date',
             'next_followup_date'          => 'nullable|date',
+            'next_followup_hour'          => 'nullable|numeric',
             'must_done_at'                => 'nullable|date',
             'finalized_at'                => 'nullable|date',
             'deleted_at'                  => 'nullable|date',

@@ -26,7 +26,6 @@ use App\Core\BPMS\Repositories\TaskRepository;
 use App\Core\BPMS\Services\DistributionTask\DatetimeSelector\DatetimeSelector;
 use App\Core\BPMS\Services\DistributionTask\Exceptions\DispatchException;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\OwnerSelector;
-use App\Core\BPMS\Services\DistributionTask\OwnerSelector\OwnerSelectorMap;
 use App\Core\BPMS\Services\DistributionTask\Responses\ManualDispatchResponse;
 use App\Core\BPMS\Services\OwnerFinder\MainOwnerFinder;
 use App\Core\BPMS\Services\TaskOwnerUpdater\UpdateTaskOwner;
@@ -76,6 +75,7 @@ class ManualDispatcher
                                 dispatcher      : $bulkDispatchData->dispatcher,
                                 ownerSelector   : $bulkDispatchData->ownerSelector,
                                 datetimeSelector: $bulkDispatchData->datetimeSelector,
+                                nextFollowupDate: $bulkDispatchData->nextFollowupDate,
                                 pinned          : $bulkDispatchData->pinned,
                                 ignoreFixCallConflict: $bulkDispatchData->ignoreFixCallConflict,
                             )
@@ -94,7 +94,7 @@ class ManualDispatcher
         if (null === $owner) {
             return;
         }
-        $nextFollowupDate = $this->datetimeSelector->select(
+        $nextFollowupDate = $dispatchData->nextFollowupDate ?? $this->datetimeSelector->select(
             $dispatchData->task,
             $owner,
             $dispatchData->datetimeSelector

@@ -11,12 +11,13 @@ use App\Modules\Marketing\BannerPosition\Entities\BannerPositionSlides;
 class BannerPositionSlidesTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
-        'position',
-        'media'
+        'banner_position',
+        'media',
     ];
 
     protected array $additionalFields = [
         'image',
+        'banner_show_time'
     ];
 
     /** You can un-comment fields that want never present:
@@ -40,9 +41,9 @@ class BannerPositionSlidesTransformer extends BaseTransformer
         'is_active',
     ];*/
 
-    public function includePosition(BannerPositionSlides $bannerContent): Item
+    public function includeBanenrPosition(BannerPositionSlides $bannerContent): Item
     {
-        $position = $bannerContent->position;
+        $position = $bannerContent->bannerPosition;
 
         return $this->item($position, new BannerPositionTransformer($this->request), 'position');
     }
@@ -59,4 +60,15 @@ class BannerPositionSlidesTransformer extends BaseTransformer
         return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
 
+    public function addBannerShowTime(BannerPositionSlides $bannerPositionSlides): string
+    {
+        $startsAt = verta($bannerPositionSlides->starts_at);
+
+        if ($bannerPositionSlides->ends_at === null) {
+            return "شروع از {$startsAt->format('j %B Y')}";
+        }
+
+        $endsAt = verta($bannerPositionSlides->ends_at)->format('j %B');
+        return "{$startsAt->format('j %B')} تا {$endsAt}";
+    }
 }

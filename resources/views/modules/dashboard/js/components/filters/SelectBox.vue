@@ -81,9 +81,6 @@ export default {
   beforeDestroy() {
     document.removeEventListener('click', this.closeOnOutsideClick);
   },
-  watch: {
-    options: 'setupDropdown'
-  },
   methods: {
     mergeConfig() {
       this.config = {
