@@ -49,15 +49,16 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property null|Carbon $created_at
  * @property null|Carbon $updated_at
  */
-class BannerPositionSlides extends BaseModel implements SortableEntity,HasCoreMedia
+class BannerPositionSlides extends BaseModel implements SortableEntity, HasCoreMedia
 {
-    use HasFactory;
     use HasAttachment;
+    use HasFactory;
+    use HasSorting;
     use InteractsWithCoreMedia;
     use SoftDeletes;
-    use HasSorting;
 
     protected $table = 'marketing_banner_position_slides';
+
     protected $guarded = [];
 
     protected $casts = [
@@ -75,33 +76,49 @@ class BannerPositionSlides extends BaseModel implements SortableEntity,HasCoreMe
         return MediaTransformUtility::handle($this, MediaCollectionEnum::IMAGE, MediaTransformTypeEnum::IMAGE);
     }
 
+    /**
+     * Get the module name.
+     */
     public function getModuleName(): string
     {
         return 'marketing';
     }
 
+    /**
+     * Get the base query for sorting.
+     */
     public function baseSortQuery(): Builder
     {
         return $this->newQuery()
             ->where('banner_position_id', $this->banner_position_id)
-            ->where('is_active', true);
+            ->where('is_active', true)
+        ;
     }
 
-   public function sortingColumnName(): string
-   {
-       return 'sort_order';
-   }
+    /**
+     * Get the column name used for sorting.
+     */
+    public function sortingColumnName(): string
+    {
+        return 'sort_order';
+    }
 
     protected static function boot(): void
     {
         parent::boot();
 
-        static::updating(function ($model) {
-            if (!$model->isDirty('is_active')) return;
+        static::updating(static function ($model): void {
+            if (!$model->isDirty('is_active')) {
+                return;
+            }
 
-            if ($model->is_active == 1) $model->sort_order = $model->determineNextSortOrderAtEnd();
+            if (1 === $model->is_active) {
+                $model->sort_order = $model->determineNextSortOrderAtEnd();
+            }
 
-            if ($model->is_active == 0) $model->reorderItemsAfterRemoval();
+            if (0 === $model->is_active) {
+                $model->reorderItemsAfterRemoval();
+            }
         });
     }
 
