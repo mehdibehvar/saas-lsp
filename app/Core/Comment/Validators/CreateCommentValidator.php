@@ -69,13 +69,13 @@ class CreateCommentValidator extends EntityValidator
             'author_name.required'  => 'نام الزامی است',
             'author_name.min'       => 'نام حداقل 3 کاراکتر باید داشته باشد',
             'author_name.string'    => 'نام باید به صورت متنی باشد',
-            'content.required'      => 'محتوا الزامی است',
+            'content.required'      => 'محتوا کامنت الزامی است',
             'content.string'        => 'محتوا باید به صورت متنی باشد',
             'content.min'           => 'محتوا حداقل 3 کاراکتر باید داشته باشد',
             'status.in'             => 'وضعیت معتبر نیست',
-            'parent_id.exists'      => 'والدی معتبر نیست',
-            'rate.min'              => 'رای حداقل 0 باید داشته باشد',
-            'rate.max'              => 'رای حداکثر 5 باید داشته باشد',
+            'parent_id.exists'      => 'کامنت والد (ریپلای شونده) معتبر نیست',
+            'rate.min'              => 'امتیاز کامنت حداقل باید 0 انتخاب شود',
+            'rate.max'              => 'امتیاز کامنت حداکثر باید 5 انتخاب شود',
         ];
     }
 }
