@@ -2,7 +2,6 @@
 
 namespace App\Console\Commands;
 
-use App\Core\User\Database\Seeders\SevenGuysSeeder;
 use App\Services\FetchEntitiesMapService;
 use Database\Seeders\UsersSeeder;
 use Faker\Factory;
@@ -24,8 +23,7 @@ class FakeProtectedData extends Command
 
     protected $signature = 'fake:protected';
 
-    protected $description = 'Command description';
-
+    protected $description = 'Replaces sensitive data with fake data.';
     private Generator $fakerFa;
 
     private array $tableUniqueColumns = [];
@@ -83,7 +81,7 @@ class FakeProtectedData extends Command
             $this->processEntity($entity, $dangerousFields);
         }
 
-        $this->call('db:seed', ['--class' => UsersSeeder::class]);
+        $this->call(command: 'db:seed', arguments: ['--class' => UsersSeeder::class]);
 
         return CommandAlias::SUCCESS;
     }
@@ -113,12 +111,11 @@ class FakeProtectedData extends Command
 
     private function processModelEntities(Model $model, string $table): void {
         $tableUniques = $this->getUniqueFields($table);
-        $tableRules = $this->getRulesForTable($table);
-
+        $tableRule = $this->rulesForTableExclusions($table);
         $query = $model->select(array_merge(['id'], $this->currentTableProtectedColumns));
 
-        if (isset($tableRules['custom_filter'])) {
-            $query = $tableRules['custom_filter']($query);
+        if ($tableRule !== null){
+            $query = $tableRule($query);
         }
 
         $query->chunkById(
@@ -594,21 +591,25 @@ class FakeProtectedData extends Command
         return $value;
     }
 
-    protected function getRulesForTable($table): array
+    /**
+     * Returns exclusion rules for a given database table.
+     *
+     * This method provides custom query filters for specific tables. Developers can extend it
+     * by adding new table names and their corresponding filters to the `$rules` array.
+     *
+     * @param string $table The name of the database table.
+     * @return callable|null
+     *
+     * @author Mohammadrasoul ashgari
+     */
+    private function rulesForTableExclusions(string $table): ?callable
     {
         $rules = [
-            'users' => [
-                'custom_filter' => function($query) {
-                    return $query->whereNotIn('email', SevenGuysSeeder::$usersEmail);
-                },
-            ],
-//            'Your Table Name' => [
-//                'custom_filter' => function($query) {
-//                    return Query
-//                },
-//            ],
+            'users' => function ($query) {
+                return $query->whereNotIn('email', collect(UsersSeeder::USER_DATA)->pluck('email')->toArray());
+            },
         ];
 
-        return $rules[$table] ?? [];
+        return $rules[$table] ?? null;
     }
 }

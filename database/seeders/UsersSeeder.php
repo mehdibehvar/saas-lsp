@@ -30,7 +30,7 @@ use Illuminate\Support\Facades\Cache;
 
 class UsersSeeder extends Seeder
 {
-    private array $usersData = [
+    public const USER_DATA = [
         [
             'real_name' => 'خدای پلتفرم',
             'display_name' => 'خدای پلتفرم',
@@ -104,7 +104,7 @@ class UsersSeeder extends Seeder
             ->where('name_en', 'platform_owner')
             ->first()
         ;
-        foreach ($this->usersData as $userInfo) {
+        foreach (self::USER_DATA as $userInfo) {
             /** @var User $user */
             $user = User::query()
                 ->where(function ($q) use ($userInfo) {
@@ -142,7 +142,7 @@ class UsersSeeder extends Seeder
 
     private function getUserInfoDefaultValue(string $field, ?string $email = null, ?string $mobile = null)
     {
-        $usersData = collect($this->usersData);
+        $usersData = collect(self::USER_DATA);
         $user = $usersData->first(function ($user) use ($email, $mobile) {
             return $user['email'] === $email || $user['mobile'] === $mobile;
         });
