@@ -32,6 +32,15 @@ class VariableDTO
 
     public bool $isKey = false;
 
+    //TODO: validation is not nullable in DB and here must be a string
+    // but in the mapper, it is nullable
+    // so we need to fix the mapper
+    // and also in the entity
+    // And check how can make it stronger and more readable
+    // For example, we can use a class for validation
+    // or we can use a regex for validation
+    // or we can use a custom validation class
+    // or we can use a custom DTO or Enum or ....
     public ?string $validation = null;
 
     public function __construct(

@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\User\Providers;
 
 use App\Core\Notify\Services\SmsCode\Listeners\SmsCodeReceivedHandler;
+use App\Core\User\Console\ImportDidarUsersCommand;
 use App\Core\User\Console\ImportUsersCommand;
 use App\Core\User\Console\UpdateUserPasswords;
 use App\Core\User\Contracts\OTPGenerator;
@@ -53,6 +54,7 @@ class UserServiceProvider extends ServiceProvider
 
         $this->commands([
             ImportUsersCommand::class,
+            ImportDidarUsersCommand::class,
             UpdateUserPasswords::class
         ]);
     }

@@ -68,6 +68,11 @@ class StringUtility
         return $mobile;
     }
 
+    public static function fetchNumbers(string $string): string
+    {
+        return preg_replace('/\D/', '', $string);
+    }
+    
     public static function normalizeSearchKey(?string $searchKey): string
     {
         if (empty($searchKey)) {
