@@ -26,10 +26,12 @@ class ProformaDTO
     public function __construct(
         public readonly User      $creator,
         public readonly string $mobile,
+        //TODO: change to custom collection or stronger data type
         public readonly array     $items,
         public readonly bool      $isInstallment,
         public readonly int       $totalPrice,
         public readonly int       $finalPrice,
+        //TODO: change to custom collection or stronger data type
         public readonly array     $installments,
         public readonly int       $discountAmount,
         public readonly Carbon    $dueDate,

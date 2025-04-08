@@ -2,7 +2,7 @@
 
 namespace App\Contracts;
 
-use Illuminate\Support\Collection;
+use Illuminate\Database\Eloquent\Collection;
 
 abstract class BaseCustomCollection extends Collection
 {
@@ -117,5 +117,38 @@ abstract class BaseCustomCollection extends Collection
         $this->validateItems($items);
 
         return parent::replaceRecursive($items);
+    }
+
+    public function pluck($value, $key = null)
+    {
+        return collect($this->items)->pluck($value, $key);
+    }
+
+    public function map(callable $callback): static
+    {
+        return new static(array_map($callback, $this->items));
+    }
+
+    public function filter(?callable $callback = null): static
+    {
+        return new static(array_filter($this->items, $callback));
+    }
+
+    public function each(callable $callback): static
+    {
+        foreach ($this->items as $key => $item) {
+            $callback($item, $key);
+        }
+        return $this;
+    }
+
+    public function first(?callable $callback = null, mixed $default = null)
+    {
+        return collect($this->items)->first($callback, $default);
+    }
+
+    public function last(?callable $callback = null, mixed $default = null)
+    {
+        return collect($this->items)->last($callback, $default);
     }
 }

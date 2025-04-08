@@ -11,12 +11,12 @@ trait EnumCasesWithName
         $casesWithName = [];
         $cases = empty($cases) ? self::cases() : $cases;
 
-        foreach ($cases as $case) {
+        foreach ($cases as $index => $case) {
             $casesWithName[$case->value] = [
                 'id' => $case->value,
                 'name_en' => Str::snake($case->name),
                 'name_fa' => $case->toPersian(),
-                'order' => $case->value,
+                'order' => $index,
             ];
         }
 

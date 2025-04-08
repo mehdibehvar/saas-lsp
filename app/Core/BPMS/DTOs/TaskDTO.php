@@ -50,15 +50,19 @@ class TaskDTO implements Arrayable
 
     public ?int $secondsToDone = null;
 
+    //TODO: must change data type
+    // it can make failed for example:
+    // 100 is not a valid backing value for enum "App\Core\BPMS\Enums\SuccessProbability"
+    // Core/BPMS/Mappers/TaskMapper.php: 135
     public ?int $currentSuccessProbability = null;
-
-    public ?int $finalizedAt = null;
 
     public ?string $sourceTitle = null;
 
     public ?string $sourceType = null;
 
     public bool $pinned = false;
+
+    public ?int $sourceId = null;
 
     public TaskPriority $priority;
 
@@ -72,7 +76,7 @@ class TaskDTO implements Arrayable
 
     public ?Carbon $lastFollowupDate = null;
 
-    public ?int $sourceId = null;
+    public ?Carbon $finalizedAt = null;
 
     public ?Carbon $updatedAt = null;
 

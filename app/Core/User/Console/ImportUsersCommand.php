@@ -13,16 +13,20 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Symfony\Component\Console\Helper\ProgressBar;
+use PhpOffice\PhpSpreadsheet\IOFactory;
 
 class ImportUsersCommand extends Command
 {
-    protected $signature   = 'import:users {file : Path to JSON file}';
-    protected $description = 'Import users from JSON file';
+    protected $signature = 'import:users {file : Path to JSON or Excel file}';
+    protected $description = 'Import users from JSON or Excel file';
 
     private array $stats = [
         'total'      => 0,
         'success'    => 0,
         'failed'     => 0,
+        'sql_errors' => [
+            'other' => 0
+        ],
         'duplicates' => [
             'email'  => 0,
             'mobile' => 0,
@@ -38,11 +42,9 @@ class ImportUsersCommand extends Command
         ini_set('memory_limit', -1);
         ini_set('max_execution_time', 0);
 
-        // TODO: this module must not lock to Employee! AND HR
         $this->defaultPosition = Position::query()
             ->where('name_en', '=', 'user') // TODO: hardcode position name!
-            ->first()
-        ;
+            ->first();
 
         if (!$this->validateAndPrepare()) {
             return 1;
@@ -54,17 +56,18 @@ class ImportUsersCommand extends Command
     private function validateAndPrepare(): bool
     {
         try {
-            $content              = $this->getValidatedJsonContent();
+            $content = $this->getValidatedContent();
             $this->stats['total'] = count($content);
             $this->initializeProgressBar();
             return true;
         } catch (\Exception $e) {
+            dump($e);
             $this->error($e->getMessage());
             return false;
         }
     }
 
-    private function getValidatedJsonContent(): array
+    private function getValidatedContent(): array
     {
         $filePath = $this->argument('file');
 
@@ -72,6 +75,18 @@ class ImportUsersCommand extends Command
             throw new \RuntimeException("File not found: {$filePath}");
         }
 
+        $extension = pathinfo($filePath, PATHINFO_EXTENSION);
+        if ($extension === 'json') {
+            return $this->getValidatedJsonContent($filePath);
+        } elseif (in_array($extension, ['xls', 'xlsx', 'csv'])) {
+            return $this->getValidatedExcelContent($filePath);
+        } else {
+            throw new \RuntimeException("Unsupported file format: {$extension}");
+        }
+    }
+
+    private function getValidatedJsonContent(string $filePath): array
+    {
         $content = file_get_contents($filePath);
         if ($content === false) {
             throw new \RuntimeException("Could not read file: {$filePath}");
@@ -83,6 +98,34 @@ class ImportUsersCommand extends Command
         }
 
         return $decoded;
+    }
+
+    private function getValidatedExcelContent(string $filePath): array
+    {
+        $spreadsheet = IOFactory::load($filePath);
+        $sheet = $spreadsheet->getActiveSheet();
+        $data = [];
+
+        $allData = $sheet->toArray(null, true, true, true);
+        $headers = array_shift($allData); // حذف و گرفتن اولین ردیف به عنوان هدرها
+
+        foreach ($allData as $rowData) {
+            $mappedData = $this->mapExcelData($headers, $rowData);
+            if ($mappedData) {
+                $data[] = $mappedData;
+            }
+        }
+
+        return $data;
+    }
+
+    protected function mapExcelData(array $headers, array $rowData): array
+    {
+        $mappedData = [];
+        foreach ($headers as $index => $header) {
+            $mappedData[trim($header)] = $rowData[$index] ?? null;
+        }
+        return $mappedData;
     }
 
     private function initializeProgressBar(): ProgressBar
@@ -101,8 +144,7 @@ class ImportUsersCommand extends Command
     private function processImport(): int
     {
         try {
-
-            $users = $this->getValidatedJsonContent();
+            $users = $this->getValidatedContent();
             foreach ($users as $userData) {
                 DB::beginTransaction();
                 $this->processUserData($userData);
@@ -111,7 +153,6 @@ class ImportUsersCommand extends Command
             }
 
             $this->progressBar->finish();
-
             $this->displayReport();
             return 0;
         } catch (\Exception $e) {
@@ -161,36 +202,68 @@ class ImportUsersCommand extends Command
         )
             ||
             (
-            !empty($data['email'])
-            && is_valid_email($data['email'])
-        );
+                !empty($data['email'])
+                && is_valid_email($data['email'])
+            );
     }
 
     private function createUser(array $userData): User
     {
-        $slug      = $this->generateUniqueSlug($userData['display_name'] ?? $userData['email']);
+        $slug      = $this->generateUniqueSlug(
+            $userData['slug']
+                ?? $userData['real_name']
+                ?? $userData['display_name']
+                ?? $userData['email']
+                ?? $userData['username']
+                ?? 'user'
+        );
         $createdAt = Carbon::parse($userData['created_at'] ?? Carbon::now());
 
         $checker = [];
-        $pass = $slug;
-        if (isset($userData['mobile'])) {
-            $checker['mobile'] = $userData['mobile'];
-            $pass = trim($userData['mobile']);
-        } else {
-            $checker['email'] = $userData['email'];
-            $pass = trim($userData['email']);
+        $pass = $userData['password'] ?? $slug;
+        $uniqeFields = [
+            'mobile',
+            'email',
+            'national_code',
+            'username',
+            'slug'
+        ];
+
+        foreach ($uniqeFields as $f) {
+            if (isset($userData[$f])) {
+                $user = User::query()
+                    ->where($f, trim($userData[$f]))
+                    ->orderBy('id', 'ASC')
+                    ->first();
+
+                if (!isset($userData['password'])) {
+                    $pass = trim($userData['mobile']);
+                    $userData['password'] = $pass;
+                }
+
+                if($user) {
+                    return $user;
+                }
+            }
         }
+        unset($userData['password']);
+
+        // if(isset($userData['gender'])) {
+        //     dd($userData);
+        // }
 
         $user = User::query()
-            ->updateOrCreate(
-                $checker,
+            ->create(
                 [
+                    'slug'           => $slug,
                     'email'          => $this->sanitizeString($userData['email']),
                     'mobile'         => $this->sanitizeString($userData['mobile']),
-                    'slug'           => $slug,
-                    'real_name'      => $this->sanitizeString($userData['display_name']),
+                    'username'       => $userData['username'] ?? null,
+                    'national_code'  => $userData['national_code'] ?? null,
+                    'gender'         => $userData['gender'] ?? null,
+                    'real_name'      => $this->sanitizeString($userData['real_name'] ?? $userData['display_name']),
                     'display_name'   => $this->sanitizeString($userData['display_name']),
-                    'is_blocked'     => $userData['spam'] ?? false,
+                    'is_blocked'     => $userData['is_blocked'] ?? $userData['spam'] ?? false,
                     'funnel_status'  => 'awarded',
                     'wallet_balance' => 0,
                     'payment_count'  => 0,
@@ -198,14 +271,15 @@ class ImportUsersCommand extends Command
                     'payment_avg'    => 0,
                     'password'       => $pass,
                     'meta'           => [
-                        'original_id' => $userData['id'],
+                        'original_id' => $userData['original_id'] ?? $userData['id'],
                         'imported_at' => now()->toDateTimeString(),
-                        'spam'        => $userData['spam'] ?? false,
-                        'user_status' => $userData['user_status'] ?? false,
+                        'source_name' => $userData['source_name'] ?? 'CLI',
+                        'row_data' => $userData['meta'] ?? $userData
                     ],
+                    'birth_date'     => isset($userData['birth_date']) ? Carbon::parse($userData['birth_date']) : null,
                     'created_at'     => $createdAt,
                     'updated_at'     => Carbon::now(),
-                    'deleted_at'     => $userData['deleted'] ? $createdAt : null,
+                    'deleted_at'     => isset($userData['deleted']) ? Carbon::parse($userData['deleted']) : null,
                 ]
             );
 

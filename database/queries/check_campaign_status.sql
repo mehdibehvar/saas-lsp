@@ -6,6 +6,7 @@ SELECT
     (CASE WHEN DATE(marketing_campaigns.starts_at) <= DATE(NOW()) THEN 'started' ELSE 'not start yet' END) AS campaign_start_status,
     marketing_campaigns.ends_at,
     (CASE WHEN DATE(marketing_campaigns.ends_at) <= DATE(NOW()) THEN 'finished' ELSE 'not finish yet' END) AS campaign_end_status,
+    salesflow_coupons.label,
     salesflow_coupons.available_count,
     (salesflow_coupons.capacity - salesflow_coupons.available_count) AS used_count,
     salesflow_coupons.expires_at,
@@ -15,6 +16,6 @@ INNER JOIN salesflow_coupons ON
 	salesflow_coupons.owner_type='marketing_campaigns'
     AND salesflow_coupons.owner_id=marketing_campaigns.id
     AND salesflow_coupons.deleted_at IS NULL
-INNER JOIN salesflow_coupon_entities ON
+LEFT JOIN salesflow_coupon_entities ON
     salesflow_coupons.id=salesflow_coupon_entities.coupon_id
-WHERE slug LIKE 'dey-403';
+WHERE slug LIKE 'nowruz404';

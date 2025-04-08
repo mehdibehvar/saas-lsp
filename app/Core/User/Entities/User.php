@@ -35,6 +35,7 @@ use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\Notify\Traits\Notifiable;
+use App\Core\User\Contracts\UsersCollection;
 use App\Core\Persona\Entities\Persona;
 use App\Core\Term\Entities\HasTerm;
 use App\Core\User\Database\Factories\UserFactory;
@@ -204,6 +205,11 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
         return $user;
     }
 
+    public function newCollection(array $models = []): UsersCollection
+    {
+        return new UsersCollection($models);
+    }
+    
     public static function findByEmail(string $email): ?self
     {
         return self::where('email', $email)->first();

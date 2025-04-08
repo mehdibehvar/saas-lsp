@@ -34,6 +34,7 @@ class CartService
         };
     }
 
+    //TODO: should change $data type -> specific strong type
     public function create(User $creator, array $data): Cart
     {
         DB::beginTransaction();
