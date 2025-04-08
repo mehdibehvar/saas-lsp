@@ -67,7 +67,7 @@ final class IndexBannerPositionSlidesTest extends APITestBase
         ;
 
         $this->assertSuccessAPIResponse(response: $response);
-        $this->assertEquals(
+        $this->assertSame(
             expected: $sortOrders->toArray(),
             actual: $sortOrders->sort()->toArray()
         );
@@ -92,7 +92,7 @@ final class IndexBannerPositionSlidesTest extends APITestBase
         $sortOrders = collect($response->json(key: 'result'))->pluck(value: 'id');
 
         $this->assertSuccessAPIResponse(response: $response);
-        $this->assertEquals(
+        $this->assertSame(
             expected: $sortOrders->toArray(),
             actual: $sortOrders->sort()->toArray()
         );
@@ -125,6 +125,55 @@ final class IndexBannerPositionSlidesTest extends APITestBase
                 ],
             ],
         ]);
+    }
+
+    public function testOnlyDisplayableBannersReturned(): void
+    {
+        // Arrange
+        $now = now();
+
+        BannerPositionSlides::factory()->count(count: 5)->sequence(
+            [
+                'is_active' => true,
+                'starts_at' => $now->copy()->subDay(),
+                'ends_at'   => $now->copy()->addDay(),
+            ],
+            [
+                'is_active' => true,
+                'starts_at' => $now->copy()->addDay(),
+                'ends_at'   => $now->copy()->addDays(2),
+            ],
+            [
+                'is_active' => true,
+                'starts_at' => $now->copy()->subDays(3),
+                'ends_at'   => $now->copy()->subDay(),
+            ],
+            [
+                'is_active' => true,
+                'starts_at' => $now->copy()->subDay(),
+                'ends_at'   => null,
+            ],
+        )->create();
+
+        // Act
+        $response = $this->actingAsClient()
+            ->getJson(uri: $this->getRoute())
+        ;
+
+        // Assert
+        $this->assertSuccessAPIResponse(response: $response);
+
+        $result = collect(value: $response->json('result'));
+        $this->assertCount(expectedCount: 3, haystack: $result);
+
+        $result->each(function ($banner): void {
+            $this->assertTrue(condition: 1 === $banner['is_active']);
+            $this->assertTrue(now()->greaterThanOrEqualTo($banner['starts_at']['main']));
+
+            if (null !== $banner['ends_at']) {
+                $this->assertTrue(now()->lessThanOrEqualTo($banner['ends_at']['main']));
+            }
+        });
     }
 
     private function getRoute(array $params = []): string
