@@ -17,18 +17,16 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
+use App\Core\Media\Enums\MediaDefaultsEnum;
+use App\Core\Media\Utilities\MediaDefaultReplacement;
 use App\Core\User\Entities\User;
-use App\Modules\HR\Shared\DTOs\EmployeeDTO;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\HR\Shared\Enums\EmployeeContractType;
 use App\Modules\HR\Shared\Enums\EmployeeStatus;
 use App\Modules\HR\Shared\Services\EmployeeService;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Hash;
 
 class UsersSeeder extends Seeder
 {
@@ -38,6 +36,10 @@ class UsersSeeder extends Seeder
             'display_name' => 'خدای پلتفرم',
             'email'        => 'god@loghman.solutions',
             'mobile'       => '09129619077',
+            'national_code'=> '5847076045',
+            'gender'       => 'm',
+            'birth_date'   => '1985-07-12',
+            'city'         => '87',
             'password'     => 'U7qkmbDKKD6jFIRTrymzh6XduebqKjuB',
             'meta'         => [
                 'mobile_verified' => true,
@@ -49,6 +51,10 @@ class UsersSeeder extends Seeder
             'display_name' => 'محمد گازری',
             'email'        => 'mgazorii@gmail.com',
             'mobile'       => '09125029564',
+            'national_code'=> '7414140210',
+            'gender'       => 'm',
+            'birth_date'   => '1992-03-28',
+            'city'         => '87',
             'password'     => '11mgCX3ihhVV4flxVvRVhyeakq6TNItn',
             'meta'         => [
                 'mobile_verified' => true,
@@ -60,6 +66,10 @@ class UsersSeeder extends Seeder
             'display_name' => 'حسین دادخواه',
             'email'        => 'dadkhah.ir+planet@gmail.com',
             'mobile'       => '09338505002',
+            'national_code'=> '9301110016',
+            'gender'       => 'm',
+            'birth_date'   => '1978-11-05',
+            'city'         => '45',
             'password'     => '11mgCcsa3ihhVV4flxVvRVhyeakq6TNItn',
             'meta'         => [
                 'mobile_verified' => true,
@@ -71,6 +81,10 @@ class UsersSeeder extends Seeder
             'display_name' => 'tester',
             'email'        => 'planettesterr@gmail.com',
             'mobile'       => '09005029564',
+            'national_code'=> '4306691454',
+            'gender'       => 'm',
+            'birth_date'   => '1989-04-17',
+            'city'         => '87',
             'password'     => 'planet66967524',
             'meta'         => [
                 'mobile_verified' => true,
@@ -98,6 +112,10 @@ class UsersSeeder extends Seeder
                         ->orWhere('mobile', $userInfo['mobile']);
                 })
                 ->first();
+
+            $userInfo['avatar_url'] = MediaDefaultReplacement::handleDefaultMedia(
+                defaultFilePath: MediaDefaultsEnum::USER->value
+            )->getUrl();
 
             if (null === $user) {
                 $user = User::query()
