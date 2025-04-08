@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Core\User\Database\Seeders\SevenGuysSeeder;
 use App\Services\FetchEntitiesMapService;
 use Database\Seeders\UsersSeeder;
 use Faker\Factory;
@@ -112,16 +113,22 @@ class FakeProtectedData extends Command
 
     private function processModelEntities(Model $model, string $table): void {
         $tableUniques = $this->getUniqueFields($table);
-        $model
-            ->select(array_merge(['id'], $this->currentTableProtectedColumns))
-            ->chunkById(
-                100,
-                function ($models) use ($tableUniques, $table) {
-                    $this->generatedUniqueData = [];
-                    $this->fakeEntities($models, $table, $tableUniques);
-                    echo "-";
-                }
-            );
+        $tableRules = $this->getRulesForTable($table);
+
+        $query = $model->select(array_merge(['id'], $this->currentTableProtectedColumns));
+
+        if (isset($tableRules['custom_filter'])) {
+            $query = $tableRules['custom_filter']($query);
+        }
+
+        $query->chunkById(
+            100,
+            function ($models) use ($tableUniques, $table) {
+                $this->generatedUniqueData = [];
+                $this->fakeEntities($models, $table, $tableUniques);
+                echo "-";
+            }
+        );
         $this->info('');
         $totalCount = DB::table($table)->count();
         $this->info("{$totalCount} records in the {$table} table were updated!");
@@ -585,5 +592,23 @@ class FakeProtectedData extends Command
         }
 
         return $value;
+    }
+
+    protected function getRulesForTable($table): array
+    {
+        $rules = [
+            'users' => [
+                'custom_filter' => function($query) {
+                    return $query->whereNotIn('email', SevenGuysSeeder::$usersEmail);
+                },
+            ],
+//            'Your Table Name' => [
+//                'custom_filter' => function($query) {
+//                    return Query
+//                },
+//            ],
+        ];
+
+        return $rules[$table] ?? [];
     }
 }

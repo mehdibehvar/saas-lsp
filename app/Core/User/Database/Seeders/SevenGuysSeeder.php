@@ -27,6 +27,17 @@ class SevenGuysSeeder extends Seeder
 {
     public static Collection $users;
 
+    public static array $usersEmail = [
+        'god@loghman.solutions',
+        'isamirsalehi@gmail.com',
+        'dadkhah.ir@gmail.com',
+        'dadkhah.ir+planet@gmail.com',
+        'mgazorii@gmail.com',
+        'miladboshaghh@gmail.com',
+        'rezaghasemzadeh1@gmail.com',
+        'alikhosravi175@gmail.com',
+    ];
+
     public function run(): void
     {
         $this->call([
@@ -34,19 +45,9 @@ class SevenGuysSeeder extends Seeder
             UsersSeeder::class,
         ]);
 
-        self::$users = User::query()->whereIn(
-            'email',
-            [
-                'god@loghman.solutions',
-                'isamirsalehi@gmail.com',
-                'dadkhah.ir@gmail.com',
-                'dadkhah.ir+planet@gmail.com',
-                'mgazorii@gmail.com',
-                'miladboshaghh@gmail.com',
-                'rezaghasemzadeh1@gmail.com',
-                'alikhosravi175@gmail.com',
-            ]
-        )->get();
+        self::$users = User::query()
+            ->whereIn('email', self::$usersEmail)
+            ->get();
 
         if (self::$users->isEmpty()) {
             self::$users = User::query()->limit(2)->orderBy('id', 'ASC')->get();
