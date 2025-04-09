@@ -21,6 +21,12 @@ use App\Collections\V3RouteControllerCollection;
 use App\Services\MGControllersService\ControllersViewRenderer;
 use Illuminate\Support\Facades\Route;
 
+/**
+ *  📘 Usage documentation:
+ *  See `docs/Utilities/V3RoutesAdaptor.md`
+ *
+ * @author Mohammadrasoul Asghari
+ */
 class V3RoutesAdaptor
 {
     public static function createRoute(

@@ -4,6 +4,12 @@ namespace App\Services\SortOrder\Contracts;
 
 use Illuminate\Database\Eloquent\Builder;
 
+/**
+ *  📘 Usage documentation:
+ *  See `docs/Infrastructure/sorting.md`
+ *
+ * @author Mohammadrasoul Asghari
+ */
 interface SortableEntity
 {
     public function reorderItemsAfterRemoval(): int;
