@@ -59,9 +59,9 @@ use NunoMaduro\Collision\Adapters\Phpunit\State;
 
 class ImportDidarTasks extends Command
 {
-    protected $signature = 'didar:import-tasks 
-                        {file : Path to Excel file} 
-                        {--crm_admin_ids= : CRM operators user ids separated by comma} 
+    protected $signature = 'didar:import-tasks
+                        {file : Path to Excel file}
+                        {--crm_admin_ids= : CRM operators user ids separated by comma}
                         {--old_admin_mobiles= : CRM old operators mobiles separated by comma}
                         {--brand_name= : Name of the brand to associate with the tasks}
                         {--no-cache : Disable cache for grouping data by user code}';
@@ -208,7 +208,7 @@ class ImportDidarTasks extends Command
             if (!$this->validateAndPrepare()) {
                 return 1;
             }
-            
+
             // Display status message before starting task processing
             $this->info('Starting task processing...');
 
@@ -306,7 +306,7 @@ class ImportDidarTasks extends Command
                     $this->interrupted = true;
                     $this->warn("\nProcess interrupted by signal ({$signal}).");
                     $this->displayReport();
-                    
+
                     exit(1);
                 });
             }
@@ -544,7 +544,7 @@ class ImportDidarTasks extends Command
 
         if (
             isset($this->bulkDispatchData[$workflow->id])
-            && 
+            &&
             count($this->bulkDispatchData[$workflow->id]->taskIds) >= 3 * count($this->adminIDs)
         ) {
             resolve(ManualDispatcher::class)
@@ -1212,7 +1212,7 @@ class ImportDidarTasks extends Command
             }
             $tData->createdAt = $this->parseDate($rowData['creation_date'] ?? now());
 
-            $task = resolve(CreateTask::class)->execute($tData, '');
+            $task = resolve(CreateTask::class)->execute($tData);
             $this->entityStats['tasks']['success']++;
         }
 
