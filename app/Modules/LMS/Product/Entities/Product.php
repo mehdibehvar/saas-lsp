@@ -58,7 +58,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
 
 /**
  * @property int id
@@ -118,47 +117,58 @@ class Product extends BaseModel implements HasCoreMedia
     public $perPage = 100;
 
     public static array $cacheKey = [
-        'chapter_count' => [
+        [
+            'key'           => 'chapter_count',
             'relatedEntity' => ProductItem::class,
             'cast'          => 'int',
         ],
-        'item_count' => [
+        [
+            'key'           => 'item_count',
             'relatedEntity' => ProductItem::class,
             'cast'          => 'int',
         ],
-        'quiz_count' => [
+        [
+            'key'           => 'quiz_count',
             'relatedEntity' => ProductItem::class,
             'cast'          => 'int',
         ],
-        'practice_count' => [
+        [
+            'key'           => 'practice_count',
             'relatedEntity' => ProductItem::class,
             'cast'          => 'int',
         ],
-        'student_count' => [
+        [
+            'key'           => 'student_count',
             'relatedEntity' => Enrollment::class,
             'cast'          => 'int',
         ],
-        'duration' => [
-            'relatedEntity' => MediaLibrary::class,
+        [
+            'key'           => 'duration',
+            'relatedEntity' => ProductItem::class,
             'cast'          => 'float',
         ],
-        'icon_single_color' => [
+        [
+            'key'           => 'icon_single_color',
             'relatedEntity' => MediaLibrary::class,
             'cast'          => 'array',
         ],
-        'icon_multi_color' => [
+        [
+            'key'           => 'icon_multi_color',
             'relatedEntity' => MediaLibrary::class,
             'cast'          => 'array',
         ],
-        'banner' => [
+        [
+            'key'           => 'banner',
             'relatedEntity' => MediaLibrary::class,
             'cast'          => 'array',
         ],
-        'catalogue' => [
+        [
+            'key'           => 'catalogue',
             'relatedEntity' => MediaLibrary::class,
             'cast'          => 'array',
         ],
-        'intro_video' => [
+        [
+            'key'           => 'intro_video',
             'relatedEntity' => MediaLibrary::class,
             'cast'          => 'array',
         ],
@@ -196,7 +206,7 @@ class Product extends BaseModel implements HasCoreMedia
         'price', 'max_discount_percent', 'status', 'demo_items', 'persona_ids', 'sale_days',
         'is_on_sale', 'dont_list', 'interviewer_ids', 'use_streaming',
         'requires_crm', 'created_at', 'updated_at', 'free_access', 'required_interview',
-        'required_adviser', 'seo', 'community_id', 'creator_id', 'custom_landing', 'landing_type', 'external_screen_url'
+        'required_adviser', 'seo', 'community_id', 'creator_id', 'custom_landing', 'landing_type', 'external_screen_url',
     ];
 
     public static function getOnSaleProducts($type = 'all'): Collection

@@ -19,11 +19,8 @@ namespace App\Core\Term\Entities;
 
 use App\Core\Attribute\Entities\Attribute;
 use App\Core\Media\Entities\MediaLibrary;
-use App\Core\Media\Enums\MediaCollectionEnum;
-use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
-use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\Term\Database\Factories\TermFactory;
 use App\Core\Term\Enums\TermModule;
 use App\Models\BaseModel;
@@ -49,7 +46,8 @@ class Term extends BaseModel implements HasCoreMedia
 
     // Cache key for model
     public static array $cacheKey = [
-        'thumbnail' => [
+        [
+            'key'           => 'thumbnail',
             'relatedEntity' => MediaLibrary::class,
             'cast'          => 'array',
         ],

@@ -64,7 +64,8 @@ class Question extends BaseModel implements HasCoreMedia
     use SoftDeletes;
 
     public static array $cacheKey = [
-        'answer_count' => [
+        [
+            'key'           => 'answer_count',
             'relatedEntity' => Answer::class,
             'cast'          => 'int',
         ],

@@ -82,31 +82,43 @@ class ProductItem extends BaseModel implements HasCoreMedia
     public $table = 'lms_product_items';
 
     public static array $cacheKey = [
-        'question_count' => [
+        [
+            'key'           => 'question_count',
             'relatedEntity' => Question::class,
             'cast'          => 'int',
         ],
-        'quiz_duration' => [
+        [
+            'key'           => 'quiz_duration',
             'relatedEntity' => Quiz::class,
             'cast'          => 'int',
         ],
-        'duration' => [
+        [
+            'key'           => 'duration',
             'relatedEntity' => MediaLibrary::class,
             'cast'          => 'float',
         ],
-        'item_count' => [
+        [
+            'key'           => 'duration',
+            'relatedEntity' => self::class,
+            'cast'          => 'float',
+        ],
+        [
+            'key'           => 'item_count',
             'relatedEntity' => self::class,
             'cast'          => 'int',
         ],
-        'main_video' => [
+        [
+            'key'           => 'main_video',
             'relatedEntity' => MediaLibrary::class,
             'cast'          => 'array',
         ],
-        'reviews' => [
+        [
+            'key'           => 'reviews',
             'relatedEntity' => Review::class,
             'cast'          => 'array',
         ],
-        'topic_count' => [
+        [
+            'key'           => 'topic_count',
             'relatedEntity' => Topic::class,
             'cast'          => 'int',
         ],

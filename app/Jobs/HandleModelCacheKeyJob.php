@@ -47,10 +47,10 @@ class HandleModelCacheKeyJob implements ShouldQueue, ShouldBeUnique
     public function handle(): void
     {
         $cache    = $this->cache ?? [];
-        $cacheKey = $this->modelNamespace::$cacheKey;
-        foreach ($cacheKey as $key => $item) {
-            $cast        = $item['cast'];
-            $cache[$key] = CacheHandlerBuilder::makeHandler($this->modelNamespace, $key)
+        $cacheKeys = $this->modelNamespace::$cacheKey;
+        foreach ($cacheKeys as $cacheKey) {
+            $cast        = $cacheKey['cast'];
+            $cache[$cacheKey['key']] = CacheHandlerBuilder::makeHandler($this->modelNamespace, $cacheKey['key'])
                 ->call($this->modelId, '')
                 ->cast($cast)
                 ->getValue()

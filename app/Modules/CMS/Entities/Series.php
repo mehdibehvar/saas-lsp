@@ -28,6 +28,7 @@ use App\Modules\CMS\Enums\SeriesType;
 use App\Traits\CacheableModel;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -75,7 +76,8 @@ class Series extends BaseModel implements HasCoreMedia
 
     // Cache key for model
     public static array $cacheKey = [
-        'thumbnail' => [
+        [
+            'key'           => 'thumbnail',
             'relatedEntity' => MediaLibrary::class,
             'cast'          => 'array',
         ],
@@ -179,7 +181,7 @@ class Series extends BaseModel implements HasCoreMedia
     /**
      * Create a new factory instance for the model.
      *
-     * @return \Illuminate\Database\Eloquent\Factories\Factory<static>
+     * @return Factory<static>
      */
     protected static function newFactory()
     {
