@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Modules\Marketing\BannerPosition\Tests\Feature\Api\V3\Client;
 
 use App\Modules\Marketing\BannerPosition\Entities\BannerPositionSlides;
+use Illuminate\Support\Carbon;
 use Tests\APITestBase;
 
 /**
@@ -102,17 +103,18 @@ final class IndexBannerPositionSlidesTest extends APITestBase
     {
         // Arrange
         BannerPositionSlides::factory()->count(count: 20)->create();
+        $pageNumber = 2;
 
         // Act
         $response = $this->actingAsClient()
             ->getJson(uri: $this->getRoute([
-                'page' => 2,
+                'page' => $pageNumber,
             ]))
         ;
 
         // Assert
         $this->assertSuccessAPIResponse($response);
-        $this->assertSame(expected: 2, actual: $response->json('meta.pagination.current_page'));
+        $this->assertSame(expected: $pageNumber, actual: $response->json('meta.pagination.current_page'));
         $response->assertJsonStructure([
             'meta' => [
                 'pagination' => [
@@ -130,27 +132,28 @@ final class IndexBannerPositionSlidesTest extends APITestBase
     public function testOnlyDisplayableBannersReturned(): void
     {
         // Arrange
-        $now = now();
+        $mockTime = Carbon::create(2025, 4, 12);
+        Carbon::setTestNow($mockTime);
 
-        BannerPositionSlides::factory()->count(count: 5)->sequence(
+        $slidesWithDateRange = BannerPositionSlides::factory()->count(count: 5)->sequence(
             [
                 'is_active' => true,
-                'starts_at' => $now->copy()->subDay(),
-                'ends_at'   => $now->copy()->addDay(),
+                'starts_at' => $mockTime->copy()->subDay(),
+                'ends_at'   => $mockTime->copy()->addDay(),
             ],
             [
                 'is_active' => true,
-                'starts_at' => $now->copy()->addDay(),
-                'ends_at'   => $now->copy()->addDays(2),
+                'starts_at' => $mockTime->copy()->addDay(),
+                'ends_at'   => $mockTime->copy()->addDays(2),
             ],
             [
                 'is_active' => true,
-                'starts_at' => $now->copy()->subDays(3),
-                'ends_at'   => $now->copy()->subDay(),
+                'starts_at' => $mockTime->copy()->subDays(3),
+                'ends_at'   => $mockTime->copy()->subDay(),
             ],
             [
                 'is_active' => true,
-                'starts_at' => $now->copy()->subDay(),
+                'starts_at' => $mockTime->copy()->subDay(),
                 'ends_at'   => null,
             ],
         )->create();
@@ -174,6 +177,7 @@ final class IndexBannerPositionSlidesTest extends APITestBase
                 $this->assertTrue(now()->lessThanOrEqualTo($banner['ends_at']['main']));
             }
         });
+        Carbon::setTestNow(null);
     }
 
     private function getRoute(array $params = []): string

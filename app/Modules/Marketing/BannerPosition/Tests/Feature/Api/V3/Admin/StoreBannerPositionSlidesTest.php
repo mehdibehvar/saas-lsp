@@ -20,6 +20,7 @@ namespace App\Modules\Marketing\BannerPosition\Tests\Feature\Api\V3\Admin;
 use App\Modules\Marketing\BannerPosition\Entities\BannerPosition;
 use App\Modules\Marketing\BannerPosition\Entities\BannerPositionSlides;
 use Illuminate\Foundation\Testing\WithFaker;
+use Illuminate\Support\Carbon;
 use Tests\APITestBase;
 
 /**
@@ -76,23 +77,31 @@ final class StoreBannerPositionSlidesTest extends APITestBase
 
         // Assert
         $response->assertForbidden();
+        $response->assertJsonPath('message', __('auth.not_logged_in'));
     }
 
     private function getDefaultBannerPositionSlideData(): array
     {
-        return [
-            'title'                      => $this->faker->sentence(3),
-            'subtitle'                   => $this->faker->sentence(6),
-            'link'                       => $this->faker->url(),
-            'color'                      => $this->faker->safeHexColor(),
-            'bg_pattern'                 => (string) $this->faker->numberBetween(1, 5),
-            'starts_at'                  => now()->toISOString(),
-            'ends_at'                    => now()->addDays(5)->toISOString(),
-            'display_time_counter_hours' => $this->faker->numberBetween(1, 48),
-            'is_active'                  => $this->faker->boolean(),
-            'banner_position_id'         => BannerPosition::query()->inRandomOrder()->first()->id,
-            'unique_id'                  => create_unique_id(),
-        ];
+        $mockTime = Carbon::create(2020, 4, 12);
+        Carbon::setTestNow($mockTime);
+
+        try {
+            return [
+                'title'                      => $this->faker->sentence(3),
+                'subtitle'                   => $this->faker->sentence(6),
+                'link'                       => $this->faker->url(),
+                'color'                      => $this->faker->safeHexColor(),
+                'bg_pattern'                 => (string) $this->faker->numberBetween(1, 5),
+                'starts_at'                  => $mockTime->toISOString(),
+                'ends_at'                    => $mockTime->copy()->addDays(5)->toISOString(),
+                'display_time_counter_hours' => $this->faker->numberBetween(1, 48),
+                'is_active'                  => $this->faker->boolean(),
+                'banner_position_id'         => BannerPosition::query()->inRandomOrder()->first()->id,
+                'unique_id'                  => create_unique_id(),
+            ];
+        } finally {
+            Carbon::setTestNow(null);
+        }
     }
 
     private function getRoute(array $params = []): string
