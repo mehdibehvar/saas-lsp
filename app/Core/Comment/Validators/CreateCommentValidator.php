@@ -42,9 +42,9 @@ class CreateCommentValidator extends EntityValidator
         return [
             'author_id'    => ['nullable', Rule::exists('users', 'id')],
             'user_code'    => ['nullable', Rule::exists('users', 'code')],
-            'author_email' => ['string', 'required', 'email'],
-            'author_name'  => ['string', 'required', 'min:3'],
-            'content'      => ['string', 'required', 'min:3'],
+            'author_email' => ['required', 'string', 'email'],
+            'author_name'  => ['required', 'string', 'min:3'],
+            'content'      => ['required', 'string', 'min:3'],
             'meta'         => ['nullable'],
             'status'       => ['nullable', Rule::in($validStatus)],
             'parent_id'    => ['nullable', Rule::exists('core_comments', 'id')],
@@ -61,19 +61,21 @@ class CreateCommentValidator extends EntityValidator
     public function messages(): array
     {
         return [
-            'author_id.exists'      => 'کاربری با این شناسه وجود ندارد',
-            'user_code.exists'      => 'کاربری با این کد وجود ندارد',
-            'author_email.required' => 'ایمیل الزامی است',
-            'author_email.email'    => 'ایمیل معتبر نیست',
-            'author_name.required'  => 'نام الزامی است',
-            'author_name.min'       => 'نام حداقل 3 کاراکتر باید داشته باشد',
-            'content.required'      => 'محتوا الزامی است',
-            'content.string'        => 'محتوا باید به صورت متنی باشد',
-            'content.min'           => 'محتوا حداقل 3 کاراکتر باید داشته باشد',
-            'status.in'             => 'وضعیت معتبر نیست',
-            'parent_id.exists'      => 'والدی معتبر نیست',
-            'rate.min'              => 'رای حداقل 0 باید داشته باشد',
-            'rate.max'              => 'رای حداکثر 5 باید داشته باشد',
+            'author_id.exists'      => 'متاسفانه کاربری با این شناسه پیدا نشد. لطفاً شناسه صحیح کاربر را وارد کنید.',
+            'user_code.exists'      => 'متاسفانه کاربری با این کد وجود ندارد. لطفاً کد کاربر را بررسی کنید.' ,
+            'author_email.required' => 'لطفاً ایمیل خود را وارد کنید. این فیلد الزامی است.',
+            'author_email.email'    => 'لطفاً یک ایمیل معتبر وارد کنید.',
+            'author_email.string'   => 'ایمیل باید به صورت متن باشد. لطفاً دوباره امتحان کنید.',
+            'author_name.required'  => 'لطفاً نام خود را وارد کنید. این فیلد الزامی است.',
+            'author_name.min'       => 'نام شما باید حداقل ۳ کاراکتر داشته باشد. لطفاً یک نام کامل‌تر وارد کنید.',
+            'author_name.string'    => 'نام باید به صورت متن باشد. لطفاً دوباره امتحان کنید.',
+            'content.required'      => 'لطفاً محتوای دیدگاه خود را وارد کنید. این فیلد الزامی است.',
+            'content.string'        => 'محتوای دیدگاه باید به صورت متن باشد. لطفاً دوباره امتحان کنید.',
+            'content.min'           => 'محتوای دیدگاه باید حداقل ۳ کاراکتر داشته باشد. لطفاً محتوای بیشتری وارد کنید.',
+            'status.in'             => 'وضعیت انتخاب‌شده نامعتبر است. لطفاً یکی از گزینه  ‌های معتبر را انتخاب کنید.',
+            'parent_id.exists'      => 'دیدگاهی که برای آن پاسخ ارسال شده است. وجود ندارد یا حذف شده است.',
+            'rate.min'              => 'امتیاز باید حداقل ۰ باشد. لطفاً یک امتیاز معتبر وارد کنید.',
+            'rate.max'              => 'امتیاز باید حداکثر ۵ باشد. لطفاً امتیاز خود را در محدوده مجاز وارد کنید.',
         ];
     }
 }
