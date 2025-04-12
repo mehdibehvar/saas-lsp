@@ -55,6 +55,7 @@ use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Services\CartBuilder\CartBuilder;
 use App\Modules\SalesFlow\Cart\Services\CartBuilder\CartData;
+use NunoMaduro\Collision\Adapters\Phpunit\State;
 
 class ImportDidarTasks extends Command
 {
@@ -213,7 +214,10 @@ class ImportDidarTasks extends Command
 
             return $this->processImport();
         } catch (\Exception $e) {
-            $this->error("Fatal error: {$e->getMessage()}");
+            $this->error("Fatal error: {$e->getMessage()} \n");
+            $this->error('Please check the input file and try again.');
+            $this->error('Error details: ' . $e->getTraceAsString());
+            $this->error('Error occurred at: ' . now()->toDateTimeString());
             return 1;
         } finally {
             // Ensure the report is displayed in all cases
@@ -245,7 +249,7 @@ class ImportDidarTasks extends Command
             $this->crmOpertors->put((int) $id, $user);
         }
 
-        $oldOpertorMobiles = explode(',', (string) $this->option('old_admin_mobiles'));
+        $oldOpertorMobiles = array_filter(explode(',', (string) $this->option('old_admin_mobiles')));
         foreach ($oldOpertorMobiles as $mobile) {
             $user = User::query()
                 ->where('mobile', $mobile)
@@ -297,9 +301,12 @@ class ImportDidarTasks extends Command
 
             foreach ($signals as $signal) {
                 pcntl_signal($signal, function ($signal) {
+                    $this->dispatchTasks();
+
                     $this->interrupted = true;
                     $this->warn("\nProcess interrupted by signal ({$signal}).");
                     $this->displayReport();
+                    
                     exit(1);
                 });
             }
@@ -360,14 +367,7 @@ class ImportDidarTasks extends Command
                 }
             }
 
-            foreach ($this->bulkDispatchData as $workflowId => $dispatchData) {
-                if (count($dispatchData->taskIds) > 0) {
-                    resolve(ManualDispatcher::class)
-                        ->bulkDispatch($dispatchData);
-                    $this->entityStats['tasks']['success_dispatch'] += count($dispatchData->taskIds);
-                    unset($this->bulkDispatchData[$workflowId]);
-                }
-            }
+            $this->dispatchTasks();
 
             $this->successProgressBar->finish();
             $this->failureProgressBar->finish();
@@ -517,26 +517,36 @@ class ImportDidarTasks extends Command
             $this->createEnrollment($user, $product, $rowData);
         }
 
-        if(!isset($this->bulkDispatchData[$workflow->id])) {
-            $this->bulkDispatchData[$workflow->id] =  new BulkDispatchDTO(
-                workflow: $workflow,
-                taskIds: [
-                    $task->id
-                ],
-                owners: $this->adminIDs,
-                dispatcher: $this->owner,
-                ownerSelector: OwnerSelectorMap::Balance,
-                datetimeSelector: DatetimeSelectorMap::MostIdle,
-                nextFollowupDate: null,
-                pinned: false,
-                dispatchAll: true,
-                ignoreFixCallConflict: true
-            );
-        } else {
-            $this->bulkDispatchData[$workflow->id]->taskIds[] = $task->id;
+        if(
+            $task->state->position == StatePosition::Start
+            ||
+            $task->state->position == StatePosition::Middle
+        ) {
+            if (!isset($this->bulkDispatchData[$workflow->id])) {
+                $this->bulkDispatchData[$workflow->id] =  new BulkDispatchDTO(
+                    workflow: $workflow,
+                    taskIds: [
+                        $task->id
+                    ],
+                    owners: $this->adminIDs,
+                    dispatcher: $this->owner,
+                    ownerSelector: OwnerSelectorMap::Balance,
+                    datetimeSelector: DatetimeSelectorMap::MostIdle,
+                    nextFollowupDate: null,
+                    pinned: false,
+                    dispatchAll: true,
+                    ignoreFixCallConflict: true
+                );
+            } else {
+                $this->bulkDispatchData[$workflow->id]->taskIds[] = $task->id;
+            }
         }
 
-        if(count($this->bulkDispatchData[$workflow->id]->taskIds) >= 3*count($this->adminIDs)) {
+        if (
+            isset($this->bulkDispatchData[$workflow->id])
+            && 
+            count($this->bulkDispatchData[$workflow->id]->taskIds) >= 3 * count($this->adminIDs)
+        ) {
             resolve(ManualDispatcher::class)
                 ->bulkDispatch($this->bulkDispatchData[$workflow->id]);
             $this->entityStats['tasks']['success_dispatch'] += count($this->bulkDispatchData[$workflow->id]->taskIds);
@@ -738,6 +748,7 @@ class ImportDidarTasks extends Command
             // Create a new workflow if it doesn't exist
             $workflow = resolve(CreateWorkflow::class)->execute($data);
             $this->workflowStats['workflows']++;
+            $this->createDefaultStates($workflow);
         }
 
         $assign = resolve(WorkflowOrdinationService::class);
@@ -896,6 +907,61 @@ class ImportDidarTasks extends Command
         }
     }
 
+    private function createDefaultStates(Workflow $workflow) {
+        $states = [
+            [
+            'nameFa' => 'سرنخ',
+            'nameEn' => 'lead',
+            'position' => StatePosition::Start,
+            'maxDuration' => 100,
+            'payload' => ['color' => 'rgb(205,224,238)'],
+            'order' => 1,
+            ],
+            [
+            'nameFa' => 'در حال مذاکره',
+            'nameEn' => 'negotiation',
+            'position' => StatePosition::Middle,
+            'maxDuration' => 10000,
+            'payload' => ['color' => 'rgb(238, 232, 205)'],
+            'order' => 2,
+            ],
+            [
+            'nameFa' => 'موفق',
+            'nameEn' => 'success',
+            'position' => StatePosition::FinalSuccess,
+            'maxDuration' => 1000,
+            'payload' => ['color' => 'rgb(188, 192, 190)'],
+            'order' => 3,
+            ],
+            [
+            'nameFa' => 'ناموفق',
+            'nameEn' => 'failed',
+            'position' => StatePosition::FinalFailed,
+            'maxDuration' => 1000,
+            'payload' => ['color' => 'rgb(241, 227, 219)'],
+            'order' => 3,
+            ],
+        ];
+
+        foreach ($states as $state) {
+            $stateData = new StateDTO(
+                workflow: $workflow,
+                nameFa: $state['nameFa'],
+                nameEn: $state['nameEn'],
+                position: $state['position'],
+                maxDuration: $state['maxDuration'],
+                allowedOwners: $this->adminPositionIDs,
+                order: $state['order']
+            );
+
+            $stateData->isActive = true;
+            $stateData->payload = $state['payload'];
+
+            $this->workflowStats['states']++;
+            resolve(CreateState::class)->execute($stateData);
+        }
+    }
+
     private function findOrCreateState(Workflow $workflow, array $rowData): WorkflowState
     {
         $nameFa = trim($rowData['task_workflow_stage']);
@@ -999,15 +1065,41 @@ class ImportDidarTasks extends Command
             // Create a new task if it doesn't exist
             $tData = new TaskDTO(
                 workflow: $workflow,
-                mobile: $user->mobile,
+                mobile: $user->mobile ?? '',
                 fullName: $user->full_name
             );
 
             $tData->userId = $user->id;
             $tData->entityType = $product?->getTable() ?? null;
             $tData->entityId = $product?->id ?? null;
-            $tData->ownerId = $this->crmOldOpertors->get($rowData['task_responsible'])?->id ?? $this->crmOpertors->get($rowData['task_responsible'])?->id;
-            $tData->creator = $this->crmOldOpertors->get($rowData['task_recorder']) ?? $this->crmOpertors->get($rowData['task_recorder']);
+
+            $ownerID = $this->crmOldOpertors->get($rowData['task_responsible'])?->id ?? $this->crmOpertors->get($rowData['task_responsible'])?->id;
+            if($ownerID == null) {
+                $newOldAdmin = User::query()
+                    ->create([
+                            'slug' => $this->generateUniqueSlug($rowData['task_responsible']),
+                            'username' => 'old_opr_'.$this->generateUniqueSlug($rowData['task_responsible']),
+                            'display_name' => $rowData['task_responsible'],
+                            'real_name' => $rowData['task_responsible'],
+                            'funnel_status'  => 'awarded',
+                            'wallet_balance' => 0,
+                            'payment_count'  => 0,
+                            'payment_sum'    => 0,
+                            'payment_avg'    => 0,
+                            'meta'           => [
+                                'imported_at' => now()->toDateTimeString(),
+                                'source_name' => 'Didar_excel',
+                            ],
+                            'created_at' => now(),
+                            'updated_at' => now()
+                        ]
+                    );
+                $this->crmOldOpertors->put($rowData['task_responsible'], $newOldAdmin);
+                $ownerID = $newOldAdmin->id;
+            }
+
+            $tData->ownerId = $ownerID;
+            $tData->creator = $this->crmOldOpertors->get($rowData['task_recorder']) ?? $this->crmOpertors->get($rowData['task_recorder']) ?? $this->crmOldOpertors->get($rowData['task_responsible']);
 
             if ($failureID != null) {
                 $tData->failureReasonId = $failureID;
@@ -1380,8 +1472,8 @@ class ImportDidarTasks extends Command
                 str_contains($title, $typeInfo['name_en']) !== false
                 || str_contains($title, $typeInfo['name_fa']) !== false
             ) {
-                $typeName = Str::camel($typeInfo['name_en']);
-                return ProductType::from($typeName);
+                // $typeName = Str::camel($typeInfo['name_en']);
+                return ProductType::from($typeInfo['id']);
             }
         }
 
@@ -1600,5 +1692,17 @@ class ImportDidarTasks extends Command
         );
 
         $this->brandId = $brand->id;
+    }
+
+    private function dispatchTasks()
+    {
+        foreach ($this->bulkDispatchData as $workflowId => $dispatchData) {
+            if (count($dispatchData->taskIds) > 0) {
+                resolve(ManualDispatcher::class)
+                    ->bulkDispatch($dispatchData);
+                $this->entityStats['tasks']['success_dispatch'] += count($dispatchData->taskIds);
+                unset($this->bulkDispatchData[$workflowId]);
+            }
+        }
     }
 }

@@ -4,8 +4,10 @@ namespace App\Core\BPMS\Commands;
 
 use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
+use App\Core\BPMS\Entities\ValueObjects\FollowupPayloadObject;
 use App\Core\BPMS\Enums\FollowupChannel;
 use App\Core\BPMS\Enums\FollowupType;
+use App\Core\BPMS\Enums\SuccessProbability;
 use App\Core\General\Utilities\StringUtility;
 use App\Core\User\Contracts\UsersCollection;
 use App\Core\User\Entities\User;
@@ -65,6 +67,7 @@ class ImportDidarFollowups extends Command
             'task_not_found'   => 0,
             'duplicate'        => 0,
             'invalid_data'     => 0,
+            'Didar_task_code_is_missing' => 0,
             'other'            => 0,
         ],
     ];
@@ -84,6 +87,17 @@ class ImportDidarFollowups extends Command
         'failureReasons' => 0,
     ];
 
+    private array $counters = [
+        'rows_processed' => 0,
+        'followups_created' => 0,
+        'followups_checked' => 0,
+        'users_created' => 0,
+        'users_checked' => 0,
+        'errors' => 0,
+        'invalid_rows' => 0,
+        'successful_rows' => 0,
+    ];
+
     private ?ProgressBar $progressBar = null;
     private ?ProgressBar $successProgressBar = null;
     private ?ProgressBar $failureProgressBar = null;
@@ -95,6 +109,7 @@ class ImportDidarFollowups extends Command
     public function handle(): int
     {
         $this->crmOldOpertors = new UsersCollection([]);
+        $this->resetCounters();
 
         try {
             // Register signal handler for Ctrl+C (SIGINT)
@@ -102,11 +117,6 @@ class ImportDidarFollowups extends Command
             // Load Excel data
             $worksheet = $this->getWorksheet();
             $excelData = $this->extractExcelData($worksheet);
-
-            // Group data by Didar_user_code and find the oldest creation_date
-            $this->info('Grouping data by user code...');
-            $this->groupDataByUserCode($excelData);
-            $this->info('Grouping completed successfully.');
 
             // Initialize progress bars with total rows
             $this->initializeProgressBars($this->stats['total']);
@@ -133,7 +143,7 @@ class ImportDidarFollowups extends Command
 
     private function prepareUsersAndAdmins(): void
     {
-        $oldOpertorMobiles = explode(',', (string) $this->option('old_admin_mobiles'));
+        $oldOpertorMobiles = array_filter(explode(',', (string) $this->option('old_admin_mobiles')));
         foreach ($oldOpertorMobiles as $mobile) {
             $user = User::query()
                 ->where('mobile', $mobile)
@@ -186,6 +196,8 @@ class ImportDidarFollowups extends Command
         try {
             // Process each row
             for ($row = 2; $row <= $highestRow; $row++) {
+                $this->counters['rows_processed']++;
+
                 if (function_exists('pcntl_signal_dispatch')) {
                     pcntl_signal_dispatch(); // Handle pending signals
                 }
@@ -200,10 +212,10 @@ class ImportDidarFollowups extends Command
                     $rowData = $this->getRowData($worksheet, $row);
                     $success = $this->processFollowup($rowData);
                     if ($success) {
-                        $this->stats['success']++;
+                        $this->counters['successful_rows']++;
                         DB::commit();
                     } else {
-                        $this->stats['failed']++;
+                        $this->counters['invalid_rows']++;
                         DB::rollBack();
                     }
 
@@ -211,8 +223,7 @@ class ImportDidarFollowups extends Command
                     $this->updateProgressBars($success);
                 } catch (\Exception $e) {
                     DB::rollBack();
-                    $this->stats['failed']++;
-                    $this->stats['errors']['other']++;
+                    $this->counters['errors']++;
                     $this->handleException($e, "Row {$row} failed");
                     $this->updateProgressBars(false);
                 }
@@ -327,13 +338,18 @@ class ImportDidarFollowups extends Command
     {
         // Validate required data
         if (!$this->validateRowData($rowData)) {
-            $this->stats['errors']['invalid_data']++;
+            $this->counters['invalid_rows']++;
             return false;
         }
 
         // Find the task associated with the follow-up
+        if (!isset($rowData['Didar_task_code'])) {
+            $this->stats['errors']['Didar_task_code_is_missing']++;
+            return false;
+        }
+
         $task = Task::query()
-            // ->whereRaw("JSON_EXTRACT(payload, '$.original_id') = ?", [$rowData['Didar_task_code']])
+            ->whereRaw("JSON_EXTRACT(payload, '$.original_id') = ?", [$rowData['Didar_task_code']])
             ->first();
 
         if (!$task) {
@@ -341,10 +357,6 @@ class ImportDidarFollowups extends Command
             return false;
         }
 
-        // Determine the current and next states
-        $currentState = $task->state;
-        $nextState = $task->state;
-        
         // Determine the refer-to user if applicable
         $referToUser = null;
         if ($rowData['Activity_Type'] === 'refer') {
@@ -354,20 +366,24 @@ class ImportDidarFollowups extends Command
         }
 
         // Prepare follow-up data
+        $followupPayload = new FollowupPayloadObject();
+        $followupPayload->setOtherData([
+            'original_id' => $rowData['Activity_Didar_Code'],
+            'imported_at' => now()->toDateTimeString(),
+            'source_name' => 'Didar_excel',
+            ...$rowData
+        ]);
+
+        $nextState = $currentState = $task->state;
         $followupData = [
             'created_by' => $this->crmOldOpertors->get($rowData['Activity_Recorder'])?->id,
             'task_id' => $task->id,
             'current_state_id' => $currentState?->id,
-            'next_state_id' => $nextState?->id ?? $currentState?->id,
+            'next_state_id' => $currentState?->id,
             'refer_to_id' => $referToUser?->id,
             'type' => $this->mapFollowupType($rowData['Activity_Type']),
             'channel' => $this->mapFollowupChannel($rowData['Activity_Title']),
-            'payload' => [
-                'original_id' => $rowData['Activity_Didar_Code'],
-                'imported_at' => now()->toDateTimeString(),
-                'source_name' => 'Didar_excel',
-                ...$rowData
-            ],
+            'payload' => $followupPayload,
             'success_probability' => $this->mapSuccessProbability($rowData['Activity_Result']),
             'result' => $rowData['Activity_Text'] ?? $rowData['Activity_Title'] ?? null,
             'next_followup_date' => $this->parseDate($rowData['Activity_Scheduled_Date'] ?? null),
@@ -376,7 +392,7 @@ class ImportDidarFollowups extends Command
         ];
 
         // Insert follow-up record
-        Followup::query()->firstOrCreate(
+        $followup = Followup::query()->firstOrCreate(
             [
                 'task_id' => $followupData['task_id'],
                 'created_by' => $followupData['created_by'],
@@ -387,98 +403,96 @@ class ImportDidarFollowups extends Command
             $followupData
         );
 
-        // Update the task's next follow-up date if applicable
-        if ($followupData['next_followup_date']) {
-            $task->update(['next_followup_date' => $followupData['next_followup_date']]);
+        if ($followup->wasRecentlyCreated) {
+            $this->counters['followups_created']++;
+        } else {
+            $this->counters['followups_checked']++;
         }
 
         $this->stats['success']++;
         return true;
     }
 
-    private function mapFollowupType(string $type): string
+    private function mapFollowupType(string $type): FollowupType
     {
-        $allTypes = FollowupType::cases();
-        // $allPersian = array_map(fn($type) => $type->toPersian(), $allTypes);
-
-        foreach ($allTypes as $key => $case) {
-            if(str_contains($case->value, $type) !== false) {
-                return $case->value;
-            }
-
-            if(str_contains($case->toPersian(), $type) !== false) {
-                return $case->value;
+        foreach (FollowupType::cases() as $case) {
+            if (str_contains($case->value, $type) || str_contains($case->toPersian(), $type)) {
+                return $case;
             }
         }
 
-        return FollowupType::Followup->value;
+        return FollowupType::Followup; // Default type
     }
 
-    private function mapFollowupChannel(string $title): string
+    private function mapFollowupChannel(?string $title): FollowupChannel
     {
+        if($title == null) {
+            return FollowupChannel::Call; // Default channel
+        }
+        
         $title = strtolower(trim($title));
 
         return match (true) {
             str_contains($title, 'پیامک'),
             str_contains($title, 'پیام'),
-            str_contains($title, 'sms') => FollowupChannel::Sms->value,
+            str_contains($title, 'sms') => FollowupChannel::Sms,
 
             str_contains($title, 'حضوری'),
             str_contains($title, 'visit'),
-            str_contains($title, 'ملاقات') => FollowupChannel::Face2Face->value,
+            str_contains($title, 'ملاقات') => FollowupChannel::Face2Face,
 
             str_contains($title, 'چت'),
             str_contains($title, 'chat'),
-            str_contains($title, 'گفتگو') => FollowupChannel::Sms->value,
+            str_contains($title, 'گفتگو') => FollowupChannel::Sms,
 
             str_contains($title, 'اینستاگرام'),
             str_contains($title, 'instagram'),
-            str_contains($title, 'دایرکت') => FollowupChannel::Instagram->value,
+            str_contains($title, 'دایرکت') => FollowupChannel::Instagram,
 
             str_contains($title, 'لینکدین'),
-            str_contains($title, 'linkedin') => FollowupChannel::Telegram->value,
+            str_contains($title, 'linkedin') => FollowupChannel::Telegram,
 
             str_contains($title, 'فیسبوک'),
-            str_contains($title, 'facebook') => FollowupChannel::Telegram->value,
+            str_contains($title, 'facebook') => FollowupChannel::Telegram,
 
             str_contains($title, 'توییتر'),
-            str_contains($title, 'twitter') => FollowupChannel::Telegram->value,
+            str_contains($title, 'twitter') => FollowupChannel::Telegram,
 
             str_contains($title, 'اسکایپ'),
-            str_contains($title, 'skype') => FollowupChannel::Telegram->value,
+            str_contains($title, 'skype') => FollowupChannel::Telegram,
 
             str_contains($title, 'زوم'),
-            str_contains($title, 'zoom') => FollowupChannel::Telegram->value,
+            str_contains($title, 'zoom') => FollowupChannel::Telegram,
 
             str_contains($title, 'گوگل میت'),
             str_contains($title, 'google meet'),
-            str_contains($title, 'میت') => FollowupChannel::Face2Face->value,
+            str_contains($title, 'میت') => FollowupChannel::Face2Face,
 
             str_contains($title, 'وبینار'),
-            str_contains($title, 'webinar') => FollowupChannel::Call->value,
+            str_contains($title, 'webinar') => FollowupChannel::Call,
 
             str_contains($title, 'یوتیوب'),
-            str_contains($title, 'youtube') => FollowupChannel::Instagram->value,
+            str_contains($title, 'youtube') => FollowupChannel::Instagram,
 
             str_contains($title, 'ایمیل'),
-            str_contains($title, 'mail') => FollowupChannel::Email->value,
+            str_contains($title, 'mail') => FollowupChannel::Email,
 
             str_contains($title, 'تلفن'),
             str_contains($title, 'call'),
             str_contains($title, 'tele'),
-            str_contains($title, 'تماس') => FollowupChannel::Call->value,
+            str_contains($title, 'تماس') => FollowupChannel::Call,
 
             str_contains($title, 'واتساپ'),
-            str_contains($title, 'whatsapp') => FollowupChannel::Whatsapp->value,
+            str_contains($title, 'whatsapp') => FollowupChannel::Whatsapp,
 
             str_contains($title, 'تلگرام'),
-            str_contains($title, 'telegram') => FollowupChannel::Telegram->value,
+            str_contains($title, 'telegram') => FollowupChannel::Telegram,
 
-            default => FollowupChannel::Call->value,
+            default => FollowupChannel::Call, // Default channel
         };
     }
 
-    private function mapSuccessProbability(?string $result): ?int
+    private function mapSuccessProbability(?string $result): ?SuccessProbability
     {
         if (!$result) {
             return null;
@@ -487,45 +501,38 @@ class ImportDidarFollowups extends Command
         return match (true) {
             str_contains($result, 'نمی'),
             str_contains($result, 'لغو'),
-            str_contains($result, 'نا ') => 1,
-            
+            str_contains($result, 'نا ') => SuccessProbability::VeryLow,
+
             str_contains($result, 'پرداخت ناقص'),
             str_contains($result, 'تماس ناموفق'),
             str_contains($result, 'ناموفق'),
             str_contains($result, 'عدم'),
-            str_contains($result, 'نمی'),
-            str_contains($result, 'ج ن'),
             str_contains($result, 'جواب نداد'),
-            str_contains($result, 'مشتری ناراضی') => 2,
+            str_contains($result, 'مشتری ناراضی') => SuccessProbability::Low,
 
             str_contains($result, 'فرستاده'),
             str_contains($result, 'انتظار'),
             str_contains($result, 'در حال'),
             str_contains($result, 'نیاز به'),
             str_contains($result, 'درخواست'),
-            str_contains($result, 'قدیمی') => 3,
+            str_contains($result, 'قدیمی') => SuccessProbability::Middle,
 
             str_contains($result, 'پیگیری شد'),
             str_contains($result, 'تغییر انجام شد'),
             str_contains($result, 'پشتیبانی انجام شد'),
             str_contains($result, 'ارسال'),
-            str_contains($result, 'نیاز به تایید') => 4,
-            
+            str_contains($result, 'نیاز به تایید') => SuccessProbability::High,
+
             str_contains($result, 'واریز'),
             str_contains($result, 'تماس موفق'),
             str_contains($result, 'مشتری جدید'),
             str_contains($result, 'تایید نهایی'),
-            str_contains($result, 'تایید شد'),
             str_contains($result, 'موفقیت آمیز'),
-            str_contains($result, 'پرداخت'),
             str_contains($result, 'پرداخت کامل'),
             str_contains($result, 'توافق شد'),
-            str_contains($result, 'مشتری راضی'),
-            str_contains($result, 'فاکتور'),
-            str_contains($result, 'فرستاده'),
-            str_contains($result, 'فاکتور') => 5,
+            str_contains($result, 'مشتری راضی') => SuccessProbability::VeryHigh,
 
-            default => 1,
+            default => SuccessProbability::Low,
         };
     }
 
@@ -533,80 +540,14 @@ class ImportDidarFollowups extends Command
     {
         // Check if required fields are present
         foreach (self::REQUIRED_COLUMNS as $column) {
-            if (empty($data[$column])) {
-                $this->storeError("Missing required data in column {$column}");
+            if (!isset($data[self::COLUMN_MAPPING[$column]])) {
+                $this->storeError("Missing required data in column {$column} named {self::COLUMN_MAPPING[$column]}");
                 return false;
             }
         }
 
         return true;
     }
-
-    private function findUser(array $rowData): ?User
-    {
-        $identifier = $rowData['Didar_user_code'] ?? null;
-
-        $mobile = null;
-        if (strlen((string) $rowData['user_mobile']) > 7) {
-            $mobile = StringUtility::transformMobile((string) $rowData['user_mobile']);
-        } else {
-            $mobile = StringUtility::fetchNumbers((string) $rowData['company_phone']);
-            $mobile = StringUtility::transformMobile((string) $rowData['company_phone']);
-
-            if (!is_valid_mobile($mobile)) {
-                $mobile = StringUtility::fetchNumbers((string) $rowData['user_first_name']);
-                $mobile = StringUtility::transformMobile((string) $rowData['user_first_name']);
-            }
-
-            if (!is_valid_mobile($mobile)) {
-                $mobile = StringUtility::fetchNumbers((string) $rowData['user_last_name']);
-                $mobile = StringUtility::transformMobile((string) $rowData['user_last_name']);
-            }
-        }
-
-        $fName = $rowData['user_first_name'] . ' ' . $rowData['user_last_name'];
-        $newUser = [
-            'slug' => $this->generateUniqueSlug($fName),
-            'display_name' => $fName,
-            'real_name' => $fName,
-            'password' => $identifier,
-            'funnel_status'  => 'awarded',
-            'wallet_balance' => 0,
-            'payment_count'  => 0,
-            'payment_sum'    => 0,
-            'payment_avg'    => 0,
-            'meta'           => [
-                'original_id' => $identifier,
-                'imported_at' => now()->toDateTimeString(),
-                'source_name' => 'Didar_excel',
-            ],
-            'created_at' => $this->parseDate($this->datePerUserDate[$identifier]['creation_date']),
-            'updated_at' => now()
-        ];
-
-        $userQ   = User::query()
-            ->orWhereRaw("JSON_EXTRACT(meta, '$.original_id') = ?", [(int) $identifier]);
-
-        if (is_valid_mobile($mobile)) {
-            $userQ->orWhere('mobile', $mobile);
-            $newUser['mobile'] = $mobile;
-            $newUser['password'] = $mobile;
-        }
-
-        $user = $userQ->first();
-        if (!$user) {
-            $user = User::query()->create($newUser);
-        } else if ((is_null($user->mobile) && isset($newUser['mobile'])) || is_null($user->meta)) {
-            $user = User::query()->updateOrCreate(
-                ['id' => $user->id],
-                $newUser
-            );
-        }
-
-        return $user;
-    }
-
-    
 
     private function parseDate(string|Carbon|null $date): ?Carbon
     {
@@ -649,12 +590,21 @@ class ImportDidarFollowups extends Command
         $this->newLine();
 
         $this->info(sprintf(
-            "Total Processed: %d\n- Successful: %d (%s%%)\n- Failed: %d\n- ignored: %d",
-            $this->stats['total'],
-            $this->stats['success'],
-            $this->stats['total'] > 0 ? round(($this->stats['success'] / $this->stats['total']) * 100, 2) : 0,
-            $this->stats['failed'],
-            $this->stats['ignored']
+            "Total Rows Processed: %d\n- Successful Rows: %d\n- Invalid Rows: %d\n- Errors: %d",
+            $this->counters['rows_processed'],
+            $this->counters['successful_rows'],
+            $this->counters['invalid_rows'],
+            $this->counters['errors']
+        ));
+
+        $this->newLine();
+        $this->info('Entity Creation Summary:');
+        $this->info(sprintf(
+            "- Followups Created: %d, Checked: %d\n- Users Created: %d, Checked: %d",
+            $this->counters['followups_created'],
+            $this->counters['followups_checked'],
+            $this->counters['users_created'],
+            $this->counters['users_checked']
         ));
 
         $this->newLine();
@@ -675,6 +625,11 @@ class ImportDidarFollowups extends Command
                 $this->info(sprintf("- %s: %d", str_replace('_', ' ', ucfirst($type)), $count));
             }
         }
+
+        $this->info(sprintf(
+            "- Didar Task Code Missing: %d",
+            $this->stats['errors']['Didar_task_code_is_missing']
+        ));
 
         $this->newLine();
         $this->info('Workflow Breakdown:');
@@ -722,8 +677,22 @@ class ImportDidarFollowups extends Command
 
     private function handleException(\Exception $e, string $context): void
     {
-        $message = "{$context}: {$e->getMessage()}";
+        $message = "{$context}: {$e->getMessage()} {$e->getFile()}:{$e->getLine()}";
         $this->storeError($message);
         \Log::error($message, ['exception' => $e]);
+    }
+
+    private function resetCounters(): void
+    {
+        $this->counters = [
+            'rows_processed' => 0,
+            'followups_created' => 0,
+            'followups_checked' => 0,
+            'users_created' => 0,
+            'users_checked' => 0,
+            'errors' => 0,
+            'invalid_rows' => 0,
+            'successful_rows' => 0,
+        ];
     }
 }

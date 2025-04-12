@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Collection;
 abstract class BaseCustomCollection extends Collection
 {
     protected string $expectedClass;
+    private bool $isConvertingToArray = false;
 
     public function __construct(array $items = [])
     {
@@ -34,7 +35,11 @@ abstract class BaseCustomCollection extends Collection
 
     protected function validateItem($item)
     {
-        if (! is_a($item, $this->expectedClass)) {
+        if ($this->isConvertingToArray && is_array($item)) {
+            return $item;
+        }
+
+        if (!is_a($item, $this->expectedClass)) {
             throw new \InvalidArgumentException(
                 "Each item must be an instance of {$this->expectedClass}."
             );
@@ -150,5 +155,21 @@ abstract class BaseCustomCollection extends Collection
     public function last(?callable $callback = null, mixed $default = null)
     {
         return collect($this->items)->last($callback, $default);
+    }
+
+    public function toArray(): array
+    {
+        $this->isConvertingToArray = true;
+
+        $result = array_map(function ($item) {
+            if ($item instanceof \Illuminate\Contracts\Support\Arrayable) {
+                return $item->toArray();
+            }
+            return $item;
+        }, $this->items);
+
+        $this->isConvertingToArray = false;
+
+        return $result;
     }
 }
