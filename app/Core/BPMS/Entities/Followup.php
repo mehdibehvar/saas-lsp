@@ -34,8 +34,8 @@ use Illuminate\Support\Carbon;
  * @property int             $id
  * @property int             $created_by
  * @property int             $task_id
+ * @property int             $before_state_id
  * @property int             $current_state_id
- * @property int             $next_state_id
  * @property int             $refer_to_id
  * @property int             $success_probability
  * @property string          $result
@@ -50,7 +50,7 @@ use Illuminate\Support\Carbon;
  * @property User            $creator
  * @property ?User           $referTo
  * @property WorkflowState   $currentState
- * @property WorkflowState   $nextState
+ * @property WorkflowState   $beforeState
  * Accessors
  * @property-read string $description
  */
@@ -109,9 +109,9 @@ class Followup extends BaseModel
         return $this->belongsTo(WorkflowState::class, 'current_state_id');
     }
 
-    public function nextState(): BelongsTo
+    public function beforeState(): BelongsTo
     {
-        return $this->belongsTo(WorkflowState::class, 'next_state_id');
+        return $this->belongsTo(WorkflowState::class, 'before_state_id');
     }
 
     protected static function newFactory(): FollowupFactory

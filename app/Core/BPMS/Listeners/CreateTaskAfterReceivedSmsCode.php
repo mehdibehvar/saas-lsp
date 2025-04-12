@@ -54,19 +54,17 @@ class CreateTaskAfterReceivedSmsCode implements SmsCodeHandler
             return;
         }
 
-        $taskData = $this->getTaskData($sender, $receivedSms, $smsCodeConfig);
 
         try {
-            $task = $this->createTask->execute(
-                $taskData,
-                trans(
-                    'bpms::followup-messages.created_task_for_sms_code',
-                    [
-                        'codeId' => $smsCodeConfig->id,
-                        'receptor' => $receivedSms->receptor
-                    ]
-                )
+            $taskData = $this->getTaskData($sender, $receivedSms, $smsCodeConfig);
+            $taskData->followupDescription = trans(
+                'bpms::followup-messages.created_task_for_sms_code',
+                [
+                    'codeId' => $smsCodeConfig->id,
+                    'receptor' => $receivedSms->receptor
+                ]
             );
+            $task = $this->createTask->execute($taskData);
             event(new CreatedTask($task));
             $this->taskDispatcher->dispatch($task);
         } catch (DispatchException|DuplicateTaskException $exception) {

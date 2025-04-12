@@ -114,7 +114,7 @@ class TaskMapper
          */
         $task->variable_values = array_replace_recursive(
             $taskData->variableValues ?? [],
-            $task->variable_values    ?? []
+            $task->variable_values ?? []
         );
         $payloadData = array_replace_recursive(
             $taskData->payload->toArray(),
@@ -123,10 +123,10 @@ class TaskMapper
         $task->payload = (new TaskPayloadObject($payloadData['timeToCall']))
             ->setOtherData($payloadData)
         ;
-        $task->pinned = $taskData->pinned;
-        $task->next_followup_date = $taskData->nextFollowupDate;
-        $task->must_done_at ??= now()->addSeconds($taskData->workflow->max_duration);
-        $task->source_id    ??= $source?->id;
+        $task->must_done_at                ??= now()->addSeconds($taskData->workflow->max_duration);
+        $task->source_id                   ??= $source?->id;
+        $task->pinned                      = $taskData->pinned;
+        $task->next_followup_date          = $taskData->nextFollowupDate;
         $task->failure_reason_id           = $taskData->failureReasonId ?? $task->failure_reason_id;
         $task->payment_id                  = $taskData->paymentId ?? $task->payment_id;
         $task->paid_at                     = $taskData->paidAt ?? $task->paid_at;

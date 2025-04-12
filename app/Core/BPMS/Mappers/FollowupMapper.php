@@ -34,8 +34,8 @@ class FollowupMapper
     {
         $followup->created_by          = $followupData->creatorId;
         $followup->task_id             = $followupData->task->id;
-        $followup->current_state_id    = $followupData->task->state_id;
-        $followup->next_state_id       = $followupData->stateId ?? $followupData->task->state_id;
+        $followup->before_state_id     = $followupData->task->state_id;
+        $followup->current_state_id    = $followupData->stateId ?? $followupData->task->state_id;
         $followup->refer_to_id         = $followupData->referToId;
         $followup->type                = $followupData->type;
         $followup->next_followup_date  = $followupData->nextFollowupDate;

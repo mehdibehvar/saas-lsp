@@ -29,20 +29,9 @@ class FollowupTransformer extends BaseTransformer
         'referTo',
         'task',
         'currentState',
-        'nextState',
+        'beforeState',
     ];
 
-    /** You can un-comment fields that want never present:
-     * 'type',
-     * ];*/
-
-    /** You can un-comment fields that want never present:
-     * 'type',
-     * ];*/
-
-    /** You can un-comment fields that want never present:
-     * 'type',
-     * ];*/
     public function includeCreator(Followup $followup): Item
     {
         $creator = $followup->creator;
@@ -71,10 +60,10 @@ class FollowupTransformer extends BaseTransformer
         return $this->item($currentState, new WorkflowStateTransformer($this->request), 'currentState');
     }
 
-    public function includeNextState(Followup $followup): Item
+    public function includeBeforeState(Followup $followup): Item
     {
-        $nextState = $followup->nextState;
+        $beforeState = $followup->beforeState;
 
-        return $this->item($nextState, new WorkflowStateTransformer($this->request), 'nextState');
+        return $this->item($beforeState, new WorkflowStateTransformer($this->request), 'beforeState');
     }
 }

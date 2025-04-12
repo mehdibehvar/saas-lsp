@@ -30,7 +30,7 @@ use App\Core\BPMS\Listeners\RegisterChangesTaskFollowup;
 use App\Core\BPMS\Listeners\RegisterFollowupDuplicatedRequest;
 use App\Core\BPMS\Listeners\RegisterTaskPaymentInfo;
 use App\Core\BPMS\Listeners\UpdateNextFollowupDateAfterDuplicatedRequest;
-use App\Core\BPMS\Listeners\UpdateStateTaskDuplicateRequest;
+use App\Core\BPMS\Listeners\RetargetDuplicatedTask;
 use App\Core\BPMS\Observers\FollowupObserver;
 use App\Core\BPMS\Observers\TaskObserver;
 use App\Core\BPMS\Policies\ManualBulkActionPolicy;
@@ -46,8 +46,8 @@ class EventServiceProvider extends ServiceProvider
         TaskUpdated::class            => [RegisterChangesTaskFollowup::class],
         SalesFlowCompleted::class     => [RegisterTaskPaymentInfo::class],
         DuplicateTaskRequested::class => [
+            RetargetDuplicatedTask::class,
             RegisterFollowupDuplicatedRequest::class,
-            UpdateStateTaskDuplicateRequest::class,
             UpdateNextFollowupDateAfterDuplicatedRequest::class,
         ],
         TasksImported::class          => [FixCallConflict::class],

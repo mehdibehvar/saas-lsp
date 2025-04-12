@@ -53,16 +53,14 @@ class TaskCreator
         $taskData->priority    = $this->getPriority($record);
         $taskData->description = $this->getDescription($taskData, $record);
         $taskData->pinned      = $importerDTO->pinned;
-        $task                  = $this->createTask->execute(
-            $taskData,
-            trans(
-                'bpms::followup-messages.created_task_by_importer',
-                [
-                    'creator' => $taskData->creator->full_name,
-                    'source' => $taskData->sourceTitle
-                ]
-            )
+        $taskData->followupDescription = trans(
+            'bpms::followup-messages.created_task_by_importer',
+            [
+                'creator' => $taskData->creator->full_name,
+                'source' => $taskData->sourceTitle
+            ]
         );
+        $task = $this->createTask->execute($taskData);
         $this->dispatcher->dispatch(
             new CreatedTask($task, $taskData->creator)
         );
