@@ -104,6 +104,13 @@ class TaskController
         /** @var User $currentUser */
         $currentUser = Auth::user();
         $taskData = TaskMapper::requestMap($workflow, $request, $currentUser);
+        $taskData->followupDescription = trans(
+            'bpms::followup-messages.created_task_manually',
+            [
+                'creator' => $currentUser->full_name,
+                'source' => $taskData->sourceTitle ?? ''
+            ]
+        );
 
         try {
             $guardResponse = $taskAssignmentGuard->validate($taskData);
@@ -118,16 +125,7 @@ class TaskController
         }
 
         try {
-            $task = $createTask->execute(
-                $taskData,
-                trans(
-                    'bpms::followup-messages.created_task_manually',
-                    [
-                        'creator' => $currentUser->full_name,
-                        'source' => $taskData->sourceTitle ?? ''
-                    ]
-                )
-            );
+            $task = $createTask->execute($taskData);
         } catch (DuplicateTaskException $exception) {
             $duplicatedTask = $exception->duplicatedTask;
             $customError    = WebResponse::viewRender(
