@@ -30,69 +30,6 @@ use Illuminate\Support\Facades\Cache;
 
 class UsersSeeder extends Seeder
 {
-    public const USER_DATA = [
-        [
-            'real_name' => 'خدای پلتفرم',
-            'display_name' => 'خدای پلتفرم',
-            'email'        => 'god@loghman.solutions',
-            'mobile'       => '09129619077',
-            'national_code'=> '5847076045',
-            'gender'       => 'm',
-            'birth_date'   => '1985-07-12',
-            'city'         => '87',
-            'password'     => 'U7qkmbDKKD6jFIRTrymzh6XduebqKjuB',
-            'meta'         => [
-                'mobile_verified' => true,
-                'email_verified'  => true,
-            ],
-        ],
-        [
-            'real_name' => 'محمد گازری',
-            'display_name' => 'محمد گازری',
-            'email'        => 'mgazorii@gmail.com',
-            'mobile'       => '09125029564',
-            'national_code'=> '7414140210',
-            'gender'       => 'm',
-            'birth_date'   => '1992-03-28',
-            'city'         => '87',
-            'password'     => '11mgCX3ihhVV4flxVvRVhyeakq6TNItn',
-            'meta'         => [
-                'mobile_verified' => true,
-                'email_verified'  => true,
-            ],
-        ],
-        [
-            'real_name' => 'حسین دادخواه',
-            'display_name' => 'حسین دادخواه',
-            'email'        => 'dadkhah.ir+planet@gmail.com',
-            'mobile'       => '09338505002',
-            'national_code'=> '9301110016',
-            'gender'       => 'm',
-            'birth_date'   => '1978-11-05',
-            'city'         => '45',
-            'password'     => '11mgCcsa3ihhVV4flxVvRVhyeakq6TNItn',
-            'meta'         => [
-                'mobile_verified' => true,
-                'email_verified'  => true,
-            ],
-        ],
-        [
-            'real_name' => 'tester',
-            'display_name' => 'tester',
-            'email'        => 'planettesterr@gmail.com',
-            'mobile'       => '09005029564',
-            'national_code'=> '4306691454',
-            'gender'       => 'm',
-            'birth_date'   => '1989-04-17',
-            'city'         => '87',
-            'password'     => 'planet66967524',
-            'meta'         => [
-                'mobile_verified' => true,
-                'email_verified'  => true,
-            ],
-        ],
-    ];
-
     /**
      * Run the database seeds.
      */
@@ -104,7 +41,9 @@ class UsersSeeder extends Seeder
             ->where('name_en', 'platform_owner')
             ->first()
         ;
-        foreach (self::USER_DATA as $userInfo) {
+        $usersInfo = config('default_users');
+
+        foreach ($usersInfo as $userInfo) {
             /** @var User $user */
             $user = User::query()
                 ->where(function ($q) use ($userInfo) {
@@ -142,7 +81,7 @@ class UsersSeeder extends Seeder
 
     private function getUserInfoDefaultValue(string $field, ?string $email = null, ?string $mobile = null)
     {
-        $usersData = collect(self::USER_DATA);
+        $usersData = collect(config('default_users'));
         $user = $usersData->first(function ($user) use ($email, $mobile) {
             return $user['email'] === $email || $user['mobile'] === $mobile;
         });

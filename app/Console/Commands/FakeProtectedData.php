@@ -606,7 +606,7 @@ class FakeProtectedData extends Command
     {
         $rules = [
             'users' => function ($query) {
-                return $query->whereNotIn('email', collect(UsersSeeder::USER_DATA)->pluck('email')->toArray());
+                return $query->whereNotIn('email', collect(config('default_users'))->pluck('email')->toArray());
             },
         ];
 
