@@ -16,11 +16,11 @@
     "@rollup/plugin-terser": "^0.4.4",
     "axios": ">=1.7.4",
     "laravel-echo": "^1.15.3",
-    "laravel-vite-plugin": "^0.8.1",
+    "laravel-vite-plugin": "^1.2.0",
     "lodash": "^4.17.19",
     "postcss": "^8.5.3",
     "pusher-js": "^8.3.0",
-    "vite": "^4.5.0",
+    "vite": "^6.2.3",
     "vite-plugin-compression": "^0.5.1"
   },
   "dependencies": {
@@ -69,7 +69,7 @@
     "@fingerprintjs/fingerprintjs": "^4.5.0",
     "@typescript-eslint/eslint-plugin": "^7.16.0",
     "@typescript-eslint/parser": "^7.16.0",
-    "@vitejs/plugin-vue": "^4.5.0",
+    "@vitejs/plugin-vue": "^5.2.3",
     "@vueup/vue-quill": "^1.2.0",
     "apexcharts": "^4.0.0",
     "chokidar-cli": "^3.0.0",

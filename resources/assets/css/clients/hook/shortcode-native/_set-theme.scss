@@ -1,3 +1,4 @@
+@use '../variables' as *;
 .#{$subClass}set-theme {
   font-family: var(--ls-client-hook--t-text-ff) !important;
   color: var(--ls-client-hook--color-secondary) !important;

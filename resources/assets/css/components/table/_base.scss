@@ -1,3 +1,5 @@
+@use "../../partials/mixins";
+
 table {
   width: 100%;
   --table-tr-px:24px;
@@ -28,9 +30,9 @@ table {
   td,
   th,
   caption {
-    @include typography('fs', '');
-    @include typography('lh', '45px');
-    @include typography('fw', '');
+    @include mixins.typography('fs', '');
+    @include mixins.typography('lh', '45px');
+    @include mixins.typography('fw', '');
   }
 
   td,

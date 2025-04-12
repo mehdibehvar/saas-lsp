@@ -1,3 +1,4 @@
+@use 'sass:meta';
 html,
 body,
 div,
@@ -357,4 +358,4 @@ video {
 .mb-3 {
   padding-bottom: 1rem !important;
 }
-@import '../../components/toast/base';
+@include meta.load-css('../../components/toast/base');

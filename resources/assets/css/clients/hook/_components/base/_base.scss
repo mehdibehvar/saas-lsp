@@ -1,3 +1,6 @@
+@use '../../variables' as *;
+@use '../../_partials/mixins';
+
 .#{$subClass}body {
   padding-top: 80px;
 }
@@ -95,5 +98,5 @@
   right: 50%;
   z-index: 1000;
   min-width: 200px;
-  @include shadow;
+  @include mixins.shadow;
 }

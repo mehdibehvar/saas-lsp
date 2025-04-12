@@ -1,3 +1,5 @@
+@use "../../partials/mixins";
+
 .timeline-flow {
   &-parent {
     display: flex;
@@ -26,7 +28,7 @@
     }
 
     .title {
-      @include typography('fs', '');
+      @include mixins.typography('fs', '');
       font-weight: 500;
       line-height: 26px;
       &.lg {
@@ -46,7 +48,7 @@
     .subtitle,
     .microtitle,
     &-heading {
-      @include typography('fw', '');
+      @include mixins.typography('fw', '');
     }
     .subtitle,
     .microtitle {

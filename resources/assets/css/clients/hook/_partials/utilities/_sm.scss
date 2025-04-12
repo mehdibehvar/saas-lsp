@@ -1,1 +1,3 @@
-@include utilityClass('-sm');
+@use "../mixins";
+
+@include mixins.utilityClass('-sm');

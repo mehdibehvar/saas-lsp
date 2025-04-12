@@ -1,9 +1,9 @@
-@import '../../../partials/reboot';
-@import '../_partials/mixins';
-@import '../_partials/typography/base';
-@import '../../../partials/bootstrap-grid';
-@import '../../../partials/colors';
-@import '../_partials/variables/base';
-@import '../_partials/utilities/base';
-@import '../_partials/fonts';
-@import '../_partials/icon';
+@use '../../../partials/reboot';
+@use '../_partials/mixins';
+@use '../_partials/typography/base' as partials-typography-base;
+@use '../../../partials/bootstrap-grid';
+@use '../../../partials/colors';
+@use '../_partials/variables/base' as partials-variables-base;
+@use '../_partials/utilities/base' as partials-utilities-base;
+@use '../_partials/fonts';
+@use '../_partials/icon';

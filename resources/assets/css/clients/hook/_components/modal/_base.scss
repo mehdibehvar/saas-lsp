@@ -1,3 +1,6 @@
+@use '../../variables' as *;
+@use '../../_partials/mixins';
+
 .modal {
   position: fixed;
   top: 0;
@@ -48,7 +51,7 @@
     z-index: 1;
     border-radius: 3px;
     cursor: pointer;
-    @include hoverable-mixin;
+    @include mixins.hoverable-mixin;
     &:before {
       font-family: 'sl-icon' !important;
       content: '\ebf2';

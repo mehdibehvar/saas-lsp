@@ -1,68 +1,66 @@
-.srhide {
-  display: none;
-}
+@use 'sass:meta';
 
-@import 'components/spinner/base';
-@import 'components/toast/base';
-@import '../js/plugins/highlight/highlight.css';
-@import 'components/page-editor/base';
-@import 'components/promotion/base';
-@import 'components/countdown-timer/base';
+@use 'components/spinner/base' as component-spinner-base;
+@use 'components/toast/base' as component-toast-base;
+@use '../js/plugins/highlight/highlight.css' as highlight;
+@use 'components/page-editor/base' as component-page-editor-base;
+@use 'components/promotion/base' as component-promotion-base;
+@use 'components/countdown-timer/base' as component-countdown-timer-base;
 @media (max-width: 1599.98px) {
   //components
-  @import 'components/spinner/xxxl';
-  @import 'components/toast/xxxl';
-  @import 'components/page-editor/xxxl';
-  @import 'components/promotion/xxxl';
+  @include meta.load-css('components/spinner/xxxl');
+  @include meta.load-css('components/toast/xxxl');
+  @include meta.load-css('components/page-editor/xxxl');
+  @include meta.load-css('components/promotion/xxxl');
 }
 
 @media (max-width: 1399.98px) {
   //components
-  @import 'components/spinner/xxl';
-  @import 'components/toast/xxl';
-  @import 'components/page-editor/xxl';
-  @import 'components/promotion/xxl';
+  @include meta.load-css('components/spinner/xxl');
+  @include meta.load-css('components/toast/xxl');
+  @include meta.load-css('components/page-editor/xxl');
+  @include meta.load-css('components/promotion/xxl');
 }
 
 @media (max-width: 1199.98px) {
   //components
-  @import 'components/spinner/xl';
-  @import 'components/toast/xl';
-  @import 'components/page-editor/xl';
-  @import 'components/promotion/xl';
+  @include meta.load-css('components/spinner/xl');
+  @include meta.load-css('components/toast/xl');
+  @include meta.load-css('components/page-editor/xl');
+  @include meta.load-css('components/promotion/xl');
 }
 
 @media (max-width: 991.98px) {
   //components
-  @import 'components/spinner/lg';
-  @import 'components/toast/lg';
-  @import 'components/page-editor/lg';
-  @import 'components/promotion/lg';
+  @include meta.load-css('components/spinner/lg');
+  @include meta.load-css('components/toast/lg');
+  @include meta.load-css('components/page-editor/lg');
+  @include meta.load-css('components/promotion/lg');
 }
 
 @media (max-width: 767.98px) {
   //components
-  @import 'components/spinner/md';
-  @import 'components/toast/md';
-  @import 'components/page-editor/md';
-  @import 'components/promotion/md';
+  @include meta.load-css('components/spinner/md');
+  @include meta.load-css('components/toast/md');
+  @include meta.load-css('components/page-editor/md');
+  @include meta.load-css('components/promotion/md');
 }
 
 @media (max-width: 575.98px) {
   //components
-  @import 'components/spinner/sm';
-  @import 'components/toast/sm';
-  @import 'components/page-editor/sm';
-  @import 'components/promotion/sm';
-  @import 'components/countdown-timer/sm';
+  @include meta.load-css('components/spinner/sm');
+  @include meta.load-css('components/toast/sm');
+  @include meta.load-css('components/page-editor/sm');
+  @include meta.load-css('components/promotion/sm');
+  @include meta.load-css('components/countdown-timer/sm');
 }
 
 @media (max-width: 399.98px) {
   //components
-  @import 'components/spinner/xs';
-  @import 'components/toast/xs';
-  @import 'components/page-editor/xs';
-  @import 'components/promotion/xs';
+  @include meta.load-css('components/spinner/xs');
+  @include meta.load-css('components/toast/xs');
+  @include meta.load-css('components/page-editor/xs');
+  @include meta.load-css('components/promotion/xs');
 }
 body {
   -moz-font-feature-settings: 'ss02';
@@ -73,4 +71,7 @@ input {
   -moz-font-feature-settings: inherit;
   -webkit-font-feature-settings: inherit;
   font-feature-settings: inherit;
+}
+.srhide {
+  display: none;
 }

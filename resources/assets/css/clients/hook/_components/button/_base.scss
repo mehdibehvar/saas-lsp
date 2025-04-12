@@ -1,3 +1,7 @@
+@use '../../variables' as *;
+@use '../../_partials/mixins';
+@use '../../_partials/typography/base' as typography-base;
+
 .#{$subClass}btn {
   color: white;
   border: 1px solid var(--primary);
@@ -14,9 +18,9 @@
   gap: 8px;
   vertical-align: middle;
   cursor: pointer;
-  @include typography-text-bold;
-  @include truncate;
-  @include transition-fill;
+  @include typography-base.typography-text-bold;
+  @include mixins.truncate;
+  @include mixins.transition-fill;
   &:hover {
     color: var(--primary);
     background: white;
@@ -40,7 +44,7 @@
   svg {
     width: 20px;
     height: 20px;
-    @include transition-fill;
+    @include mixins.transition-fill;
   }
   &.#{$subClass}icon-lg {
     svg {

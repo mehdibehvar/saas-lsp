@@ -1,7 +1,6 @@
-$subClass: 'ls-client-hook-';
-@import './clients/hook/landing/partials';
-@import './clients/hook/landing/components';
-@import './clients/hook/landing/responsive';
+@use 'clients/hook/landing/partials';
+@use 'clients/hook/landing/components';
+@use 'clients/hook/landing/responsive';
 body {
   font-family: 'Modam';
   color: var(--secondary);

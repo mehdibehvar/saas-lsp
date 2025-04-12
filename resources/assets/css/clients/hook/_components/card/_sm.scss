@@ -1,3 +1,4 @@
+@use '../../variables' as *;
 .#{$subClass}card,
 .#{$subClass}card-body {
   gap: 12px;

@@ -1,3 +1,6 @@
+@use '../../variables' as *;
+@use '../../_partials/mixins';
+
 .#{$subClass}card,
 .#{$subClass}card-body {
   display: -webkit-flex;
@@ -28,7 +31,7 @@
   --py: 60px;
   padding: var(--py) var(--px);
   position: relative;
-  @include shadow;
+  @include mixins.shadow;
   .magnet-bottom {
     margin: calc((var(--py) * 0.5)) 0 calc((var(--py) + 40px) * -1);
   }

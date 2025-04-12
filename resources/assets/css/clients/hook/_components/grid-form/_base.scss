@@ -1,3 +1,5 @@
+@use '../../variables' as *;
+
 .#{$subClass}form-grid-items {
   gap: 1rem;
   display: -webkit-flex;

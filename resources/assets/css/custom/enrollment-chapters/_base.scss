@@ -1,3 +1,5 @@
+@use "../../partials/mixins";
+
 .section-enrollment-chapters {
   .course-header {
     padding: calc(var(--base-gutter) * 3) calc(var(--base-gutter) * 4);
@@ -43,9 +45,9 @@
       gap: var(--base-gutter);
       &.primary {
         flex-grow: 1;
-        @include truncate;
+        @include mixins.truncate;
         > * {
-          @include truncate;
+          @include mixins.truncate;
         }
         .title {
           font-size: 24px;

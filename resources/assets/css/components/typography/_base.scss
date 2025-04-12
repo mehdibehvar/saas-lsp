@@ -1,3 +1,5 @@
+@use "../../partials/mixins";
+
 .t {
   &-title,
   &-subtitle,
@@ -16,7 +18,7 @@
   &-title {
     font-size: 17px !important;
     font-weight: 700;
-    @include typography('lh', '');
+    @include mixins.typography('lh', '');
     gap: 8px;
     &.md {
       font-size: 19px !important;
@@ -33,7 +35,7 @@
   &-subtitle {
     gap: 8px;
     font-size: 14px !important;
-    @include typography('fw', '');
+    @include mixins.typography('fw', '');
     line-height: 25px;
     color: var(--secondary-70);
     --icon-size: 17px;
@@ -42,7 +44,7 @@
     }
   }
   &-text {
-    @include typography('', '');
+    @include mixins.typography('', '');
     &.md {
       font-size: 19px !important;
       line-height: 40px;

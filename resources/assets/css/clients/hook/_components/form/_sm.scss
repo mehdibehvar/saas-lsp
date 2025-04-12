@@ -1,3 +1,4 @@
+@use '../../variables' as *;
 .#{$subClass}input-group.sm-convert-to-input {
   label {
     display: none;

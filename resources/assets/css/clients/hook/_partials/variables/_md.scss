@@ -1,4 +1,7 @@
+@use '../../variables' as *;
+@use '../../../../partials/colors';
+
 :root {
-  @include colors;
+  @include colors.colors;
   --#{$subClass}gutter: 12px;
 }

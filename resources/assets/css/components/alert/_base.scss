@@ -1,3 +1,5 @@
+@use "../../partials/mixins";
+
 .alert {
   position: relative;
   padding: 12px 16px;
@@ -8,8 +10,8 @@
   gap: var(--base-gutter);
   background: var(--primary);
   color: white;
-  @include typography('fs', '');
-  @include typography('fw', '');
+  @include mixins.typography('fs', '');
+  @include mixins.typography('fw', '');
   line-height: 35px;
   .icon {
     font-size: 24px;
@@ -61,7 +63,7 @@ a.c-alert:hover {
   }
   .text {
     font-size: calc(var(--base-gutter) * 1.25);
-    @include typography('fw', '');
+    @include mixins.typography('fw', '');
     line-height: calc(var(--base-gutter) * 1.5);
     color: var(--secondary-70);
   }

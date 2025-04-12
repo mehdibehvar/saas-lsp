@@ -65,6 +65,7 @@ export default defineConfig({
     include: ['vue', 'axios'],
   },
   build: {
+    manifest: 'manifest.json',
     rollupOptions: {
       output: {
         globals: {
@@ -91,32 +92,8 @@ export default defineConfig({
     },
     preprocessorOptions: {
       scss: {
-        api: 'legacy',
+        api: 'modern-compiler',
         quietDeps: true,
-        silenceDeprecations: [
-          'call-string',
-          'elseif',
-          'moz-document',
-          'relative-canonical',
-          'new-global',
-          'color-module-compat',
-          'slash-div',
-          'bogus-combinators',
-          'strict-unary',
-          'function-units',
-          'duplicate-var-flags',
-          'null-alpha',
-          'abs-percent',
-          'fs-importer-cwd',
-          'css-function-mixin',
-          'mixed-decls',
-          'feature-exists',
-          'color-4-api',
-          'color-functions',
-          'legacy-js-api',
-          'import',
-          'global-builtin',
-        ],
       },
     },
   },

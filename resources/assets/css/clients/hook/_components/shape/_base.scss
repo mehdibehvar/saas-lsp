@@ -1,3 +1,4 @@
+@use '../../variables' as *;
 .#{$subClass}shape {
   &-side {
     position: relative;

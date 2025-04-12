@@ -1,6 +1,6 @@
-@import 'custom-toast-style';
-@import 'simplebar';
-@import 'balkan-org-chart-js';
-@import 'select2/base';
-@import 'swiper';
-@import 'videojs';
+@use 'custom-toast-style';
+@use 'simplebar';
+@use 'balkan-org-chart-js';
+@use 'select2/base' as select2-base;
+@use 'swiper';
+@use 'videojs';

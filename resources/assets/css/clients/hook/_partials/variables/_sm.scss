@@ -1,11 +1,14 @@
+@use '../../variables' as *;
+@use '../typography/base' as typography-base;
+
 :root {
   --#{$subClass}radius-sm: 14px;
   --#{$subClass}radius-md: 24px;
   --#{$subClass}radius-lg: 28px;
   --#{$subClass}input-padding: 8px 16px;
-  @include typographyVariables('h1', 34px, 900, 50px);
-  @include typographyVariables('h2', 26px, 900, 44px);
-  @include typographyVariables('h3', 22px, 800, 38px);
-  @include typographyVariables('title', 21px, 700, 35px);
-  @include typographyVariables('title-sm', 17px, 700, 36px);
+  @include typography-base.typographyVariables('h1', 34px, 900, 50px);
+  @include typography-base.typographyVariables('h2', 26px, 900, 44px);
+  @include typography-base.typographyVariables('h3', 22px, 800, 38px);
+  @include typography-base.typographyVariables('title', 21px, 700, 35px);
+  @include typography-base.typographyVariables('title-sm', 17px, 700, 36px);
 }

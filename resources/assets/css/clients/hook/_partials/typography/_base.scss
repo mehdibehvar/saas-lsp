@@ -1,3 +1,4 @@
+@use '../../variables' as *;
 @mixin typographyVariables($type, $fs, $fw, $lh) {
   --#{$subClass}-t-#{$type}-fs: #{$fs};
   --#{$subClass}-t-#{$type}-fw: #{$fw};

@@ -1,3 +1,4 @@
+@use '../../variables' as *;
 .#{$subClass}fixed-bottom {
   bottom: calc(var(--#{$subClass}gutter) * 0.75);
   .#{$subClass}content {

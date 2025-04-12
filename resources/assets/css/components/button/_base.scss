@@ -1,3 +1,5 @@
+@use "../../partials/mixins";
+
 @use '../../partials/colors';
 
 [class^='btn-'],
@@ -22,7 +24,7 @@ button,
   gap: 8px;
   vertical-align: middle;
   cursor: pointer;
-  @include truncate;
+  @include mixins.truncate;
   transition: var(--btn-transition);
 
   &:hover {
@@ -240,7 +242,7 @@ button,
 }
 
 .btn {
-  @each $color-name, $code in $primary-colors {
+  @each $color-name, $code in colors.$primary-colors {
     &-#{$color-name} {
       --#{$color-name}-btn-border: var(--#{$color-name});
 
@@ -305,7 +307,7 @@ button,
     }
   }
 
-  @each $color-name, $code in $light-colors {
+  @each $color-name, $code in colors.$light-colors {
     &-light-#{$color-name} {
       --#{$color-name}-btn-light-bg: var(--#{$color-name}-5);
       --#{$color-name}-btn-light-bg-hover: var(--#{$color-name}-10);

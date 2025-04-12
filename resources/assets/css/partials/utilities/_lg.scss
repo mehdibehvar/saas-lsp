@@ -1,4 +1,6 @@
-@include utility-max-mixin('--lg');
+@use "mixins";
+
+@include mixins.utility-max-mixin('--lg');
 .hover-action {
   .ha-show {
     opacity: 1 !important;

@@ -1,4 +1,6 @@
+@use '../typography/base' as typography-base;
+
 :root {
-  @include typographyVariables('h1', 36px, 900, 60px);
-  @include typographyVariables('title', 19px, 700, 30px);
+  @include typography-base.typographyVariables('h1', 36px, 900, 60px);
+  @include typography-base.typographyVariables('title', 19px, 700, 30px);
 }

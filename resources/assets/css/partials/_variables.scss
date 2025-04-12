@@ -1,9 +1,12 @@
+@use "colors";
+@use "design-system";
+
 :root {
-  @include design-system;
+  @include design-system.design-system;
   --fs: 15px;
   --fw: 420;
   --lh: 35px;
-  @include colors;
+  @include colors.colors;
 }
 
 $logo: '../img/logo.svg';

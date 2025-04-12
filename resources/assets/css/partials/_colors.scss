@@ -1,3 +1,4 @@
+@use "sass:color";
 $primary-colors: (
   'primary': #1273eb,
   'secondary': #08192b,
@@ -66,7 +67,7 @@ $color-levels: (
     --#{$name}: #{$code};
     @if $name != 'white' {
       @each $level, $value in $color-levels {
-        --#{$name}-#{$level}: #{mix($code, white, $value)};
+        --#{$name}-#{$level}: #{color.mix($code, white, $value)};
       }
     }
     @each $name, $code in $true-colors {

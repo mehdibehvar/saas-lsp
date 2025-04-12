@@ -1,3 +1,6 @@
+@use '../../variables' as *;
+@use '../../_partials/typography/base' as typography-base;
+
 .#{$subClass}input,
 .#{$subClass}input-group,
 .#{$subClass}input-group input {
@@ -15,7 +18,7 @@
   color: var(--secondary);
   background: white;
   width: 100%;
-  @include typography-text;
+  @include typography-base.typography-text;
 }
 .#{$subClass}input-group {
   position: relative;
@@ -25,7 +28,7 @@
   align-items: stretch;
   max-height: 100%;
   label {
-    @include typography-text-bold;
+    @include typography-base.typography-text-bold;
     background-color: var(--primary-5);
     min-width: 160px;
   }
