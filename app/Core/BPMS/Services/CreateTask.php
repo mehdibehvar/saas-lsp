@@ -101,10 +101,7 @@ class CreateTask
         return $task;
     }
 
-    private function storeRequestFollowup(
-        Task   $task,
-        string $requestDescription,
-    ): Followup {
+    private function storeRequestFollowup(Task $task, string $requestDescription): Followup {
         $followupDTO = new FollowupDTO($task, FollowupType::Request);
         $followupDTO->result = $requestDescription;
         $followupDTO->creatorId = $task->creator?->id;
