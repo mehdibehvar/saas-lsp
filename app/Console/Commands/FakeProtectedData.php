@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Symfony\Component\Console\Command\Command as CommandAlias;
+use UnitEnum;
 
 class FakeProtectedData extends Command
 {
@@ -22,8 +23,7 @@ class FakeProtectedData extends Command
 
     protected $signature = 'fake:protected';
 
-    protected $description = 'Command description';
-
+    protected $description = 'Replaces sensitive data with fake data.';
     private Generator $fakerFa;
 
     private array $tableUniqueColumns = [];
@@ -69,10 +69,6 @@ class FakeProtectedData extends Command
         'picture_uri'  => 'imageUrl',
     ];
 
-    private array $excludedFakerMethods = [
-        'format'
-    ];
-
     public function handle(): int
     {
         ini_set('max_execution_time', 2400);
@@ -85,7 +81,7 @@ class FakeProtectedData extends Command
             $this->processEntity($entity, $dangerousFields);
         }
 
-        $this->call('db:seed', ['--class' => UsersSeeder::class]);
+        $this->call(command: 'db:seed', arguments: ['--class' => UsersSeeder::class]);
 
         return CommandAlias::SUCCESS;
     }
@@ -115,16 +111,21 @@ class FakeProtectedData extends Command
 
     private function processModelEntities(Model $model, string $table): void {
         $tableUniques = $this->getUniqueFields($table);
-        $model
-            ->select(array_merge(['id'], $this->currentTableProtectedColumns))
-            ->chunkById(
-                100,
-                function ($models) use ($tableUniques, $table) {
-                    $this->generatedUniqueData = [];
-                    $this->fakeEntities($models, $table, $tableUniques);
-                    echo "-";
-                }
-            );
+        $tableRule = $this->rulesForTableExclusions($table);
+        $query = $model->select(array_merge(['id'], $this->currentTableProtectedColumns));
+
+        if ($tableRule !== null){
+            $query = $tableRule($query);
+        }
+
+        $query->chunkById(
+            100,
+            function ($models) use ($tableUniques, $table) {
+                $this->generatedUniqueData = [];
+                $this->fakeEntities($models, $table, $tableUniques);
+                echo "-";
+            }
+        );
         $this->info('');
         $totalCount = DB::table($table)->count();
         $this->info("{$totalCount} records in the {$table} table were updated!");
@@ -151,6 +152,10 @@ class FakeProtectedData extends Command
 
         if (empty($value)) {
             return '';
+        }
+
+        if($value instanceof UnitEnum){
+            return $value->value ?? null;
         }
 
         if (is_array($value)) {
@@ -294,10 +299,6 @@ class FakeProtectedData extends Command
 
     private function fakerHasMethod(string $methodName): bool
     {
-        if (in_array($methodName, $this->excludedFakerMethods)) {
-            return false;
-        }
-
         if (method_exists($this->fakerFa, $methodName)) {
             return true;
         }
@@ -414,7 +415,7 @@ class FakeProtectedData extends Command
         $needToUpdateData = [];
         foreach ($models as $entity) {
             $newData = $this->fakeEntity(
-                $entity->makeVisible($this->currentTableProtectedColumns)->toArray(),
+                $entity->getOriginal(),
                 $table,
                 $tableUniques,
             );
@@ -588,5 +589,27 @@ class FakeProtectedData extends Command
         }
 
         return $value;
+    }
+
+    /**
+     * Returns exclusion rules for a given database table.
+     *
+     * This method provides custom query filters for specific tables. Developers can extend it
+     * by adding new table names and their corresponding filters to the `$rules` array.
+     *
+     * @param string $table The name of the database table.
+     * @return callable|null
+     *
+     * @author Mohammadrasoul ashgari
+     */
+    private function rulesForTableExclusions(string $table): ?callable
+    {
+        $rules = [
+            'users' => function ($query) {
+                return $query->whereNotIn('email', collect(config('default_users'))->pluck('email')->toArray());
+            },
+        ];
+
+        return $rules[$table] ?? null;
     }
 }

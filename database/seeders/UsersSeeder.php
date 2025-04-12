@@ -17,68 +17,19 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
+use App\Core\Media\Enums\MediaDefaultsEnum;
+use App\Core\Media\Utilities\MediaDefaultReplacement;
 use App\Core\User\Entities\User;
-use App\Modules\HR\Shared\DTOs\EmployeeDTO;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\HR\Shared\Enums\EmployeeContractType;
 use App\Modules\HR\Shared\Enums\EmployeeStatus;
 use App\Modules\HR\Shared\Services\EmployeeService;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Hash;
 
 class UsersSeeder extends Seeder
 {
-    private array $usersData = [
-        [
-            'real_name' => 'خدای پلتفرم',
-            'display_name' => 'خدای پلتفرم',
-            'email'        => 'god@loghman.solutions',
-            'mobile'       => '09129619077',
-            'password'     => 'U7qkmbDKKD6jFIRTrymzh6XduebqKjuB',
-            'meta'         => [
-                'mobile_verified' => true,
-                'email_verified'  => true,
-            ],
-        ],
-        [
-            'real_name' => 'محمد گازری',
-            'display_name' => 'محمد گازری',
-            'email'        => 'mgazorii@gmail.com',
-            'mobile'       => '09125029564',
-            'password'     => '11mgCX3ihhVV4flxVvRVhyeakq6TNItn',
-            'meta'         => [
-                'mobile_verified' => true,
-                'email_verified'  => true,
-            ],
-        ],
-        [
-            'real_name' => 'حسین دادخواه',
-            'display_name' => 'حسین دادخواه',
-            'email'        => 'dadkhah.ir+planet@gmail.com',
-            'mobile'       => '09338505002',
-            'password'     => '11mgCcsa3ihhVV4flxVvRVhyeakq6TNItn',
-            'meta'         => [
-                'mobile_verified' => true,
-                'email_verified'  => true,
-            ],
-        ],
-        [
-            'real_name' => 'tester',
-            'display_name' => 'tester',
-            'email'        => 'planettesterr@gmail.com',
-            'mobile'       => '09005029564',
-            'password'     => 'planet66967524',
-            'meta'         => [
-                'mobile_verified' => true,
-                'email_verified'  => true,
-            ],
-        ],
-    ];
-
     /**
      * Run the database seeds.
      */
@@ -90,7 +41,9 @@ class UsersSeeder extends Seeder
             ->where('name_en', 'platform_owner')
             ->first()
         ;
-        foreach ($this->usersData as $userInfo) {
+        $usersInfo = config('default_users');
+
+        foreach ($usersInfo as $userInfo) {
             /** @var User $user */
             $user = User::query()
                 ->where(function ($q) use ($userInfo) {
@@ -98,6 +51,10 @@ class UsersSeeder extends Seeder
                         ->orWhere('mobile', $userInfo['mobile']);
                 })
                 ->first();
+
+            $userInfo['avatar_url'] = MediaDefaultReplacement::handleDefaultMedia(
+                defaultFilePath: MediaDefaultsEnum::USER->value
+            )->getUrl();
 
             if (null === $user) {
                 $user = User::query()
@@ -124,7 +81,7 @@ class UsersSeeder extends Seeder
 
     private function getUserInfoDefaultValue(string $field, ?string $email = null, ?string $mobile = null)
     {
-        $usersData = collect($this->usersData);
+        $usersData = collect(config('default_users'));
         $user = $usersData->first(function ($user) use ($email, $mobile) {
             return $user['email'] === $email || $user['mobile'] === $mobile;
         });
