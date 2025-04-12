@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Http\Controllers\API;
 
+use App\Core\BPMS\DTOs\ManualDispatchDTO;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Events\CreatedTask;
 use App\Core\BPMS\Exceptions\DuplicateTaskException;
@@ -24,8 +25,12 @@ use App\Core\BPMS\Http\Requests\WorkflowFormRequest;
 use App\Core\BPMS\Http\Resources\API\V1\WorkflowResource;
 use App\Core\BPMS\Mappers\TaskMapper;
 use App\Core\BPMS\Services\CreateTask;
+use App\Core\BPMS\Services\DistributionTask\DatetimeSelector\DatetimeSelectorMap;
 use App\Core\BPMS\Services\DistributionTask\Exceptions\DispatchException;
+use App\Core\BPMS\Services\DistributionTask\ManualDispatcher;
+use App\Core\BPMS\Services\DistributionTask\OwnerSelector\OwnerSelectorMap;
 use App\Core\BPMS\Services\DistributionTask\TaskDispatcher;
+use App\Core\BPMS\Services\OwnerFinder\Exceptions\OwnerFinderException;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use Illuminate\Support\Facades\Log;
 
@@ -46,11 +51,11 @@ class WorkflowFormController
         Workflow $workflow,
         WorkflowFormRequest $request,
         CreateTask $createTask,
-        TaskDispatcher $taskDispatcher
+        TaskDispatcher $taskDispatcher,
+        ManualDispatcher $manualDispatcher
     ) {
-        $taskData = TaskMapper::requestMap($workflow, $request);
-
         try {
+            $taskData = TaskMapper::requestMap($workflow, $request);
             $task = $createTask->execute(
                 $taskData,
                 trans('bpms::followup-messages.created_task_by_user')
@@ -62,9 +67,29 @@ class WorkflowFormController
         }
 
         try {
-            $taskDispatcher->dispatch($task);
+            $ownerId = $request->input('owner_id');
+            if (is_null($ownerId)) {
+                $taskDispatcher->dispatch($task);
+            } else {
+                $manualDispatcher->dispatch(
+                    new ManualDispatchDTO(
+                        task: $task,
+                        owners: [$ownerId],
+                        ownerSelector: OwnerSelectorMap::Random,
+                        datetimeSelector: DatetimeSelectorMap::MostIdle,
+                        pinned: true,
+                        ignoreFixCallConflict: true,
+                    )
+                );
+            }
         } catch (DispatchException $exception) {
             Log::error($exception->getMessage(), compact('exception'));
+        } catch (OwnerFinderException $exception) {
+            try {
+                $taskDispatcher->dispatch($task);
+            } catch (DispatchException $exception) {
+                Log::error($exception->getMessage(), compact('exception'));
+            }
         }
 
         $task->refresh();

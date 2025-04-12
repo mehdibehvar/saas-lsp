@@ -88,6 +88,9 @@ class ManualDispatcher
         return $this->response;
     }
 
+    /**
+     * @throws \App\Core\BPMS\Services\OwnerFinder\Exceptions\OwnerFinderException
+     */
     public function dispatch(ManualDispatchDTO $dispatchData): void
     {
         [$owner, $isMainOwner] = $this->findOwner($dispatchData);
@@ -103,7 +106,7 @@ class ManualDispatcher
             new UpdateTaskOwnerDTO(
                 task            : $dispatchData->task,
                 owner           : $owner,
-                description     : $this->getFollowupDescription($dispatchData->dispatcher, $owner),
+                description     : $this->getFollowupDescription($owner, $dispatchData->dispatcher),
                 nextFollowupDate: $nextFollowupDate,
                 followupType    : FollowupType::Dispatch,
                 updater         : $dispatchData->dispatcher,
@@ -118,6 +121,9 @@ class ManualDispatcher
         $this->updateAlgorithmState($owner);
     }
 
+    /**
+     * @throws \App\Core\BPMS\Services\OwnerFinder\Exceptions\OwnerFinderException
+     */
     private function findOwner(ManualDispatchDTO $dispatchData): array {
         $task = $dispatchData->task;
         $availableOwnerIds = $dispatchData->owners;
@@ -163,12 +169,12 @@ class ManualDispatcher
         ++$this->response->callConflictDistributedCount;
     }
 
-    private function getFollowupDescription(User $dispatcher, User $owner): string
+    private function getFollowupDescription(User $owner, ?User $dispatcher = null): string
     {
         return trans(
             'bpms::dispatcher.dispatched',
             [
-                'dispatcher' => $dispatcher->full_name,
+                'dispatcher' => $dispatcher->full_name ?? 'سیستم',
                 'owner'      => $owner->full_name,
             ]
         );

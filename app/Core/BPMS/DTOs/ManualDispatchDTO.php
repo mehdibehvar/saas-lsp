@@ -28,7 +28,7 @@ class ManualDispatchDTO
     public function __construct(
         public Task $task,
         public array $owners,
-        public User $dispatcher,
+        public ?User $dispatcher = null,
         public ?OwnerSelectorMap $ownerSelector = null,
         public ?DatetimeSelectorMap $datetimeSelector = null,
         public ?Carbon $nextFollowupDate = null,
