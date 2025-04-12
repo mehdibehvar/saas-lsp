@@ -19,6 +19,7 @@ namespace App\Core\BPMS\Http\Requests;
 
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Utilities\VariableValidation;
+use App\Core\User\Entities\User;
 use App\Http\Requests\BaseRequest;
 use App\Modules\HLMS\Entities\Course;
 use App\Modules\LMS\Product\Entities\Product;
@@ -29,18 +30,20 @@ class WorkflowFormRequest extends BaseRequest
 {
     public function rules(): array
     {
+        $userTable  = (new User())->getTable();
         $entityType = $this->get('entity_type');
         $emailRule  = setting('crm_has_email_field', false) ? 'required' : 'nullable';
 
         /** @var Workflow $workflow */
         $workflow         = request()->route('workflow');
-        $exists           = \is_string($entityType) ? "exists:{$entityType},id" : '';
+        $exists           = \in_array($entityType, $this->getValidEntityTypes()) ? "exists:{$entityType},id" : '';
         $validEntityTypes = implode(',', $this->getValidEntityTypes());
 
         return array_merge(
             [
-                'entity_type'     => "nullable|string|in:{$validEntityTypes}",
+                'entity_type'     => "nullable|bail|string|in:{$validEntityTypes}",
                 'entity_id'       => "nullable|numeric|{$exists}",
+                'owner_id'        => "nullable|numeric|exists:{$userTable},id",
                 'full_name'       => 'required|string|max:128',
                 'mobile'          => 'required|string|mobile',
                 'email'           => "{$emailRule}|string|email|max:255",
@@ -74,10 +77,10 @@ class WorkflowFormRequest extends BaseRequest
     private function getValidEntityTypes(): array
     {
         return [
-            (new Product())->getMorphClass(),
-            (new ShopProduct())->getMorphClass(),
-            (new Course())->getMorphClass(),
-            (new Survey())->getMorphClass(),
+            (new Product())->getTable(),
+            (new ShopProduct())->getTable(),
+            (new Course())->getTable(),
+            (new Survey())->getTable(),
         ];
     }
 }

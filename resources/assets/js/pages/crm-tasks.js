@@ -11,7 +11,7 @@ import InfiniteScroll from '../app/utils/infinite-scroll';
 import { v3handleError } from '../app/utilities/v3-errorHandler.js';
 import { mountApp, unmountApp } from '../app/vuejs/themes/second-vue-app.js';
 import { unmountAppByClosingTaskDetailsModal } from '../../../views/components/vue/invoice/useInvoice.js';
-import { cleanErrorFields } from '../app/utilities/common.js';
+import { cleanErrorFields, createClientUrl } from '../app/utilities/common.js';
 import stickyActionDisplay from '../app/dashboard/stickyAction-display';
 import userTagsEvent from './user-tags';
 
@@ -41,6 +41,7 @@ const TASK_ASSIGNMENT_ROUTE =
   '#create_task form input[name=validate_task_assignment_route]';
 const BOARD_LIST_CARDS = '.board-list-cards .simplebar-content-wrapper';
 const REMOVE_FILTER_BTN = 'a.remove-filters';
+const WORKFLOW_FORM_URL_GENERATOR = 'form#modal-generate-social-link';
 
 let currentTaskMobile;
 const initializeSelect2 = () => {
@@ -273,6 +274,32 @@ export const crmTasknitializeHandlers = () => {
 
     predefinedMessage.prop('disabled', !isChecked);
     noticeMessageParent.toggleClass('d-none', !isChecked);
+  });
+
+  $(document).on('change', WORKFLOW_FORM_URL_GENERATOR, function (e) {
+    e.preventDefault();
+    const _this = $(this);
+    const data = _this.serializeArray();
+    const eiItem = data.find((item) => item.name === 'ei');
+    if (!eiItem || eiItem.value === undefined || eiItem.value == '') {
+      return;
+    }
+
+    const keysToIgnore = ['slug'];
+    const filteredData = data.filter(
+      (item) => item.value !== '' && !keysToIgnore.includes(item.name),
+    );
+    const queryParam = filteredData
+      .map(
+        (item) =>
+          `${encodeURIComponent(item.name)}=${encodeURIComponent(item.value)}`,
+      )
+      .join('&');
+    const slugItem = data.find((item) => item.name === 'slug');
+    const slug = slugItem ? slugItem.value : '';
+    const url = createClientUrl(`form/${slug}`, `?${queryParam}`);
+
+    _this.find('button').attr('disabled', false).attr('data-value', url);
   });
 };
 
