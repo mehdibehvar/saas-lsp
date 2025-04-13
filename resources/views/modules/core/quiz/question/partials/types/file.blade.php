@@ -29,11 +29,6 @@
         'mp3' => 'Mp3',
         'mkv' => 'Mkv',
         'avi' => 'Avi',
-        'pptx' => 'Pptx',
-        'pptm' => 'Pptm',
-        'ppt' => 'Ppt',
-        'doc' => 'Doc',
-        'docm' => 'Docm',
         'docx' => 'Docx',
     ] as $key => $value)
                         <option value="{{ $key }}"
