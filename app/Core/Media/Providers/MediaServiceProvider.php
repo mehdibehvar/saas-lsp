@@ -70,6 +70,7 @@ class MediaServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->loadMigrationsFrom(core_path('Media/Database/Migrations'));
+        $this->mergeConfigFrom(core_path('Media/Config/media.php'), 'media');
 
         $this->commands(
             MoveCkeditorMediaCommand::class,
