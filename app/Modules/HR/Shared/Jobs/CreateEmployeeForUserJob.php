@@ -34,7 +34,7 @@ class CreateEmployeeForUserJob /*implements ShouldQueue*/
     {
         $dto = (new EmployeeDTO())
             ->setMobile($this->user->mobile)
-            ->setFullName($this->user->full_name)
+            ->setFullName($this->user->full_name ?? $this->user->username ?? $this->user->email ?? 'بی نام')
             ->setStatus(EmployeeStatus::Hired->value)
             ->setContractType(EmployeeContractType::FullTime->value)
             ->setPositionId($this->position->id);
