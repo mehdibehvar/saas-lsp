@@ -129,8 +129,8 @@
                             @if($userHaveMinAccessSupervisor)
                                 <form class="flex-grow-1" action="{{ url()->current() }}" data-jsc="submit-onChange">
                                     <input type="hidden" name="showAny" value="1">
-                                    <select data-placeholder="پیگیری کننده‌ها" name="owner" class="select2-template"
-                                        data-template="simple-users"
+                                    <select data-placeholder="پیگیری کننده‌ها" name="owner"
+                                        class="select2-template" data-template="simple-users"
                                         data-ajax_url="{{ safe_route('bpms.workflow.task.available.owners', $workflow->id) }}"
                                         data-class="sm b-0" data-dropdown-class="b-0">
                                         @if (!is_null($owner))
