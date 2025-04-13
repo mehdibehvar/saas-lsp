@@ -67,27 +67,8 @@ class TaskController
 
     public function getAvailableOwners(Workflow $workflow, Request $request)
     {
-        $searchKey         = $request->get('s');
-        $allowedInitiators = $workflow->allowedInitiators
-            ->pluck('name_en')
-            ->toArray()
-        ;
-        $allowedPositions = Position::query()
-            ->whereIn('name_en', $allowedInitiators)
-            ->pluck('id')
-            ->toArray()
-        ;
-
-        $data = User::query()
-            ->whereHas('employee', static function (Builder $query) use ($allowedPositions): void {
-                $query->whereIn('position_id', $allowedPositions)
-                    ->orWhere(static function (Builder $query) use ($allowedPositions): void {
-                        foreach ($allowedPositions as $positionId) {
-                            $query->orWhereJsonContains('other_positions', "{$positionId}");
-                        }
-                    })
-                ;
-            })
+        $searchKey = $request->get('s');
+        $data      = $workflow->ownerCandidates()
             ->search($searchKey)
             ->paginate($request->get('p', config('pagination.default_per_page')))
         ;

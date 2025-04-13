@@ -63,9 +63,11 @@
             </div>
             <div class="input-group">
                 <label>پیگیری کننده</label>
-                <select name="owner" class="select2-standard"
-                        data-ajax_url="{{ safe_route('hr.employees.getForSelect', ['key' => 'user_id']) }}">
-                    <option value="{{ auth()->id() }}" selected>{{ auth()->user()->full_name }}</option>
+                <select name="owner" class="select2-template" data-template="simple-users"
+                        data-ajax_url="{{ safe_route('bpms.workflow.task.available.owners', $workflow->id) }}">
+                    @if(in_array(auth()->id(), $workflow->ownerCandidates->pluck('id')->toArray()))
+                        <option value="{{ auth()->id() }}" selected>{{ auth()->user()->full_name }}</option>
+                    @endif
                 </select>
             </div>
             <div class="input-group">

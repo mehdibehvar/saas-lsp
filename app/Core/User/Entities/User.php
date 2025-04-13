@@ -209,7 +209,7 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
     {
         return new UsersCollection($models);
     }
-    
+
     public static function findByEmail(string $email): ?self
     {
         return self::where('email', $email)->first();
@@ -372,17 +372,17 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
         }
 
         return $query
-            ->where(static function (Builder $query) use ($searchKey, $inClient): void {
+            ->where(function (Builder $query) use ($searchKey, $inClient): void {
                 $query
-                    ->when(!$inClient, static function (Builder $query) use ($searchKey): void {
-                        $query->orWhere('id', '=', $searchKey);
+                    ->when(!$inClient, function (Builder $query) use ($searchKey): void {
+                        $query->orWhere($this->qualifyColumn('id'), '=', $searchKey);
                     })
-                    ->orWhere('mobile', 'like', "%{$searchKey}%")
-                    ->orWhere('email', 'like', "%{$searchKey}%")
-                    ->orWhere('display_name', 'like', "%{$searchKey}%")
-                    ->orWhere('real_name', 'like', "%{$searchKey}%")
-                    ->orWhere('slug', 'like', "%{$searchKey}%")
-                    ->orWhere('city', 'like', "%{$searchKey}%")
+                    ->orWhere($this->qualifyColumn('mobile'), 'like', "%{$searchKey}%")
+                    ->orWhere($this->qualifyColumn('email'), 'like', "%{$searchKey}%")
+                    ->orWhere($this->qualifyColumn('display_name'), 'like', "%{$searchKey}%")
+                    ->orWhere($this->qualifyColumn('real_name'), 'like', "%{$searchKey}%")
+                    ->orWhere($this->qualifyColumn('slug'), 'like', "%{$searchKey}%")
+                    ->orWhere($this->qualifyColumn('city'), 'like', "%{$searchKey}%")
                 ;
             })
         ;
