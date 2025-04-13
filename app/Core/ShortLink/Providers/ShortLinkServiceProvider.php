@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\ShortLink\Providers;
 
+use App\Core\ShortLink\Command\CreateShortLinkForEntitiesCommand;
 use App\Core\ShortLink\Command\UpdateHookDownloadFileShortLink;
 use App\Core\ShortLink\Command\UpdateShortLink;
 use App\Core\ShortLink\Services\LinkStatistics\Contract\LinkStatisticsService;
@@ -32,6 +33,7 @@ class ShortLinkServiceProvider extends ServiceProvider
         $this->commands([
             UpdateShortLink::class,
             UpdateHookDownloadFileShortLink::class,
+            CreateShortLinkForEntitiesCommand::class,
         ]);
     }
 
