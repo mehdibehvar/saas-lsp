@@ -1,20 +1,15 @@
 <?php
 
+use App\Contracts\BaseOneTimeOperation;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Jobs\ProcessDemoVideosToProductItemsJob;
-use TimoKoerber\LaravelOneTimeOperations\OneTimeOperation;
 
-return new class extends OneTimeOperation
+return new class extends BaseOneTimeOperation
 {
     /**
      * Determine if the operation is being processed asyncronously.
      */
-    protected bool $async = false;
-
-    /**
-     * The queue that the job will be dispatched to.
-     */
-    protected string $queue = 'product-demo-videos';
+    protected bool $async = true;
 
     /**
      * A tag name, that this operation can be filtered by.
@@ -37,6 +32,7 @@ return new class extends OneTimeOperation
             }
 
             ProcessDemoVideosToProductItemsJob::dispatch($product);
+            echo '-';
         }
     }
 };
