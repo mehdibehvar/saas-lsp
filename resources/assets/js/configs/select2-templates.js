@@ -186,4 +186,77 @@ templates['with-icon'] = {
   },
 };
 
+templates['enrollment'] = {
+  selection: function (data) {
+    let avatar =
+        data.avatarUrl != undefined
+            ? '<img class="avatar" src="' + data.avatarUrl + '" /> '
+            : '';
+    const fullName = data.fullName ? data.fullName : 'ندارد';
+    const mobile = data.mobile ? data.mobile : 'ندارد';
+    const email = data.email ? data.email : 'ندارد';
+    const entityTitle = data.entityTitle ? data.entityTitle : 'ندارد';
+    return (`<span class="select2-custom-option">${avatar} - ${fullName} - ${mobile} - ${email} - ${entityTitle}</span>`);
+  },
+  template: function (data) {
+    let avatar =
+        data.avatarUrl != undefined
+            ? '<img class="avatar" src="' + data.avatarUrl + '" /> '
+            : '';
+    const mobile = data.mobile ? data.mobile : 'ندارد';
+    const email = data.email ? data.email : 'ندارد';
+    const entityTitle = data.entityTitle ? data.entityTitle : 'ندارد';
+    return `<div class="select2-template users-template">
+           <div class="header">
+               <span class="select2-custom-option"> ${avatar} ${data.fullName} </span>
+               <span class="text"> <i class="si-smartphone-r icon"></i>${mobile}</span>
+           </div>
+            <div class="email-section">
+              <i class="si-email-r icon"></i>
+              <span class="text">${email}</span>
+            </div>
+            <div class="email-section">
+              <i class="si-video-library-r icon"></i>
+              <span class="text">${entityTitle}</span>
+            </div>
+        </div>`;
+  },
+  getResults: function (data) {
+    return {
+      results: data.map((item) => {
+        return {
+          id: item.id,
+          avatarUrl: item.user.avatar_image_url,
+          fullName: item.user.full_name,
+          mobile: item.user.mobile,
+          email: item.user.email,
+          entityTitle: item.entity.title,
+          durationHours: item.entity.duration_hours,
+        };
+      }),
+    };
+  },
+};
+
+templates['lms-products'] = {
+  selection: function (data) {
+    return `<span class="select2-custom-option"> ${data.type} > ${data.title} </span>`;
+  },
+  template: function (data) {
+    return `<span class="select2-custom-option"> ${data.type} > ${data.title} </span>`;
+  },
+  getResults: function (data) {
+    return {
+      results: data.map((item) => {
+        return {
+          id: item.id,
+          title: item.title,
+          type: 'دوره آموزشی',
+          durationHours: item.duration_hours,
+        };
+      }),
+    };
+  },
+};
+
 export default templates;

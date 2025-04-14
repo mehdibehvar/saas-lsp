@@ -13,6 +13,11 @@ class EnrollmentRepository extends BaseRepository
 		'entity_type' => 'like',
 		'entity_id' => '=',
 		'is_active' => 'like',
+        'user.mobile' => 'like',
+        'user.email' => 'like',
+        'user.national_code' => 'like',
+        'user.real_name' => 'like',
+        'user.display_name' => 'like',
 	];
 
     public function model()

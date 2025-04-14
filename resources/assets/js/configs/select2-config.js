@@ -84,6 +84,13 @@ export const select2Base = function (selector, templateName = null) {
         },
       },
       tags: $(this).data('tags') === 'true' ? true : false,
+    }).on('select2:select', function (event) {
+        this.dispatchEvent(
+            new CustomEvent('chosen-option', {
+                detail: event.params.data,
+                bubbles: true // bubbles: true باعث می‌شه رویداد به والدها (مثل document) برسه و بتونی بهش گوش بدی.
+            })
+        );
     });
   });
 };

@@ -23,33 +23,6 @@ class EnrollmentTransformer extends BaseTransformer
 		'enrollmentLogs',
 	];
 
-    /** You can un-comment fields that want never present:
-     protected array $hiddenFieldsInTransformMany = [
-		'id',
-		'user_id',
-		'entity_type',
-		'entity_id',
-		'is_active',
-	];*/
-
-    /** You can un-comment fields that want never present:
-    protected array $hiddenFieldsInTransformOne = [
-		'id',
-		'user_id',
-		'entity_type',
-		'entity_id',
-		'is_active',
-	];*/
-
-    /** You can un-comment fields that want never present:
-    protected array $blackListFields = [
-		'id',
-		'user_id',
-		'entity_type',
-		'entity_id',
-		'is_active',
-	];*/
-
     public function includeGifts(Enrollment $enrollment): Collection
     {
         $gifts = $enrollment->gifts;
