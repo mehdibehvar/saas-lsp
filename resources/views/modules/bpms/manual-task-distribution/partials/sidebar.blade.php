@@ -25,8 +25,9 @@
                 <input type="hidden" name="task_ids" value="">
 
                 <select id="owner_candidates" name="owners[]" multiple
-                        class="select2-standard" data-placeholder="دریافت کنندگان"
-                        data-ajax_url="{{ safe_route('hr.employees.getForSelect', ['key' => 'user_id']) }}">
+                        class="select2-template" data-template="simple-users"
+                        data-ajax_url="{{ safe_route('bpms.workflow.task.available.owners', $workflow->id) }}"
+                        data-placeholder="دریافت کنندگان">
                 </select>
                 <select name="owner_selector" id="owner_selector"
                         data-placeholder="الگوریتم انتخاب دریافت کننده تسک" >

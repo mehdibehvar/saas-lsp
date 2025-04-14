@@ -27,6 +27,7 @@ enum FollowupType: string
     case TaskChanges = 'task_changes';
     case Dispatch    = 'dispatch';
     case Request    = 'request';
+    case Retargeting    = 'retargeting';
 
     public function toPersian(): string
     {
@@ -39,6 +40,7 @@ enum FollowupType: string
             self::TaskChanges => 'بروزرسانی',
             self::Dispatch    => 'توزیع',
             self::Request    => 'درخواست',
+            self::Retargeting => 'هدف‌گیری مجدد',
         };
     }
 
@@ -52,7 +54,8 @@ enum FollowupType: string
             self::Notice      => 'si-comment-text-r',
             self::TaskChanges => 'si-server-r',
             self::Dispatch    => 'si-user-alert-r',
-            self::Request    => 'si-user-arrow-bl-r',
+            self::Request     => 'si-user-arrow-bl-r',
+            self::Retargeting => 'si-replay-r',
         };
     }
 

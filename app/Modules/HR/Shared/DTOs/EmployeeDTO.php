@@ -10,19 +10,19 @@ use Illuminate\Http\Request;
 class EmployeeDTO
 {
     private string $fullName;
-    private ?string $mobile;
-    private ?string $gender;
-    private ?string $address;
-    private ?int $teamId;
-    private ?int $positionId;
-    private array $otherPositions;
-    private ?string $contractType;
-    private ?int $supervisorEmployeeId;
-    private ?string $description;
+    private ?string $mobile = null;
+    private ?string $gender = null;
+    private ?string $address = null;
+    private ?int $teamId = null;
+    private ?int $positionId = null;
+    private ?array $otherPositions = null;
+    private ?string $contractType = null;
+    private ?int $supervisorEmployeeId = null;
+    private ?string $description = null;
     private int $salary = 0;
-    private ?string $status;
-    private ?Carbon $startsAt;
-    private ?Carbon $endsAt;
+    private ?string $status = null;
+    private ?Carbon $startsAt = null;
+    private ?Carbon $endsAt = null;
 
     private ?string $uniqueId = null;
 
@@ -65,7 +65,7 @@ class EmployeeDTO
         return $this->mobile;
     }
 
-    public function setMobile(string $mobile): self
+    public function setMobile(?string $mobile): self
     {
         $this->mobile = $mobile;
 
@@ -120,7 +120,7 @@ class EmployeeDTO
         return $this;
     }
 
-    public function getOtherPositions(): array
+    public function getOtherPositions(): ?array
     {
         return $this->otherPositions;
     }

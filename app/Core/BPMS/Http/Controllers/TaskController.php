@@ -67,27 +67,8 @@ class TaskController
 
     public function getAvailableOwners(Workflow $workflow, Request $request)
     {
-        $searchKey         = $request->get('s');
-        $allowedInitiators = $workflow->allowedInitiators
-            ->pluck('name_en')
-            ->toArray()
-        ;
-        $allowedPositions = Position::query()
-            ->whereIn('name_en', $allowedInitiators)
-            ->pluck('id')
-            ->toArray()
-        ;
-
-        $data = User::query()
-            ->whereHas('employee', static function (Builder $query) use ($allowedPositions): void {
-                $query->whereIn('position_id', $allowedPositions)
-                    ->orWhere(static function (Builder $query) use ($allowedPositions): void {
-                        foreach ($allowedPositions as $positionId) {
-                            $query->orWhereJsonContains('other_positions', "{$positionId}");
-                        }
-                    })
-                ;
-            })
+        $searchKey = $request->get('s');
+        $data      = $workflow->ownerCandidates()
             ->search($searchKey)
             ->paginate($request->get('p', config('pagination.default_per_page')))
         ;
@@ -104,6 +85,13 @@ class TaskController
         /** @var User $currentUser */
         $currentUser = Auth::user();
         $taskData = TaskMapper::requestMap($workflow, $request, $currentUser);
+        $taskData->followupDescription = trans(
+            'bpms::followup-messages.created_task_manually',
+            [
+                'creator' => $currentUser->full_name,
+                'source' => $taskData->sourceTitle ?? ''
+            ]
+        );
 
         try {
             $guardResponse = $taskAssignmentGuard->validate($taskData);
@@ -118,16 +106,7 @@ class TaskController
         }
 
         try {
-            $task = $createTask->execute(
-                $taskData,
-                trans(
-                    'bpms::followup-messages.created_task_manually',
-                    [
-                        'creator' => $currentUser->full_name,
-                        'source' => $taskData->sourceTitle ?? ''
-                    ]
-                )
-            );
+            $task = $createTask->execute($taskData);
         } catch (DuplicateTaskException $exception) {
             $duplicatedTask = $exception->duplicatedTask;
             $customError    = WebResponse::viewRender(

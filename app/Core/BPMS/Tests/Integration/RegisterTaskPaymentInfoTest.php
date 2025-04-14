@@ -80,7 +80,7 @@ class RegisterTaskPaymentInfoTest extends TestCase
             ->state([
                         'task_id' => $task->id,
                         'created_by' => $owner->id,
-                        'next_state_id' => $state->id,
+                        'before_state_id'  => $state->id,
                         'type' => Arr::random([FollowupType::Followup, FollowupType::Refer, FollowupType::Notice]),
                     ])
             ->count($followupCount = 2)
@@ -295,7 +295,7 @@ class RegisterTaskPaymentInfoTest extends TestCase
             ->state([
                         'workflow_id' => $workflow->id,
                         'user_id' => $user->id,
-                        'state_id' => $state->id,
+                        'before_state_id' => $state->id,
                         'current_state_position' => $state->position,
                         'entity_type' => $product->getMorphClass(),
                         'entity_id' => $product->id,
@@ -308,7 +308,7 @@ class RegisterTaskPaymentInfoTest extends TestCase
             ->state([
                         'task_id' => $task->id,
                         'created_by' => null,
-                        'next_state_id' => $state->id,
+                        'before_state_id' => $state->id,
                         'type' => FollowupType::AutoAction,
                     ])
             ->count($followupCount = 2)
@@ -404,7 +404,7 @@ class RegisterTaskPaymentInfoTest extends TestCase
             ->state([
                         'task_id' => $task->id,
                         'created_by' => $owner->id,
-                        'next_state_id' => $state->id,
+                        'before_state_id' => $state->id,
                         'type' => Arr::random([FollowupType::Followup, FollowupType::Notice]),
                     ])
             ->count($followupCount = 2)
@@ -498,7 +498,7 @@ class RegisterTaskPaymentInfoTest extends TestCase
             ->state([
                         'task_id' => $task->id,
                         'created_by' => $owner->id,
-                        'next_state_id' => $state->id,
+                        'before_state_id' => $state->id,
                         'type' => Arr::random([FollowupType::Followup, FollowupType::Notice]),
                     ])
             ->count($followupCount = 2)
@@ -592,7 +592,7 @@ class RegisterTaskPaymentInfoTest extends TestCase
         $ownerFollowups = Followup::factory()
             ->state([
                         'task_id' => $task->id,
-                        'next_state_id' => $state->id,
+                        'before_state_id' => $state->id,
                         'created_by' => $owner->id,
                         'type' => Arr::random([FollowupType::Followup, FollowupType::Notice]),
                     ])
@@ -602,7 +602,7 @@ class RegisterTaskPaymentInfoTest extends TestCase
         $otherFollowups = Followup::factory()
             ->state([
                         'task_id' => $task->id,
-                        'next_state_id' => $state->id,
+                        'before_state_id' => $state->id,
                         'type' => Arr::random([FollowupType::Followup, FollowupType::Notice]),
                     ])
             ->forCreator()
@@ -697,7 +697,7 @@ class RegisterTaskPaymentInfoTest extends TestCase
             ->state([
                         'task_id' => $task->id,
                         'created_by' => $owner->id,
-                        'next_state_id' => $state->id,
+                        'before_state_id' => $state->id,
                         'type' => Arr::random([FollowupType::Followup, FollowupType::Refer, FollowupType::Notice]),
                     ])
             ->count($followupCount = 2)
@@ -808,7 +808,7 @@ class RegisterTaskPaymentInfoTest extends TestCase
             ->state([
                         'task_id' => $task->id,
                         'created_by' => $owner->id,
-                        'next_state_id' => $state->id,
+                        'before_state_id' => $state->id,
                         'type' => Arr::random([FollowupType::Followup, FollowupType::Notice]),
                     ])
             ->count($followupCount = 2)
@@ -818,7 +818,7 @@ class RegisterTaskPaymentInfoTest extends TestCase
             ->state([
                         'task_id' => $task2->id,
                         'created_by' => $owner2->id,
-                        'next_state_id' => $state->id,
+                        'before_state_id' => $state->id,
                         'type' => Arr::random([FollowupType::Followup, FollowupType::Notice]),
                     ])
             ->count(2)

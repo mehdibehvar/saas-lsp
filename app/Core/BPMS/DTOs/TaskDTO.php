@@ -82,6 +82,8 @@ class TaskDTO implements Arrayable
 
     public ?Carbon $createdAt = null;
 
+    public string $followupDescription = '';
+
     public function __construct(
         public readonly Workflow $workflow,
         public readonly string $mobile,

@@ -10,7 +10,9 @@ class SettingResource extends JsonResource
     {
         return [
             'key' => $this->key,
-            'value' => $this->type->isJson() ? json_decode($this->value, true) : $this->value
+            'value' => ($this->type->isJson() && $this->value !== null)
+                ? json_decode($this->value, true)
+                : $this->value
         ];
     }
 }

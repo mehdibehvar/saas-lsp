@@ -43,7 +43,8 @@
                         <select name="owners_id[]"
                                 data-placeholder="مسئول تسک (می تواند چند مسئول انتخاب شود)"
                                 class="select2-template" multiple
-                                data-template="users" data-ajax_url="{{ safe_route('core.user.getForSelect') }}">
+                                data-template="users"
+                                data-ajax_url="{{ safe_route('core.user.getForSelect') }}">
                         </select>
                     </div>
                 </div>
@@ -105,7 +106,7 @@
                                                 data-placeholder="پیگیری کنندگان جدید (می تواند چند مسئول انتخاب شود)"
                                                 class="select2-template" multiple
                                                 data-template="users"
-                                                data-ajax_url="{{ safe_route('core.user.getForSelect') }}"
+                                                data-ajax_url="{{ safe_route('bpms.workflow.task.available.owners', $workflow->id) }}"
                                                 exclude="true">
                                         </select>
                                     </div>

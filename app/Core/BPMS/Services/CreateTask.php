@@ -35,62 +35,56 @@ use Illuminate\Contracts\Events\Dispatcher;
 class CreateTask
 {
     public function __construct(
-        private readonly Dispatcher $dispatcher,
-        private readonly TaskRepository $taskRepository,
-        private readonly TaskAssignmentGuard $taskAssignmentGuard,
-        private readonly SourceRepository $sourceRepository,
+        private readonly Dispatcher             $dispatcher,
+        private readonly TaskRepository         $taskRepository,
+        private readonly TaskAssignmentGuard    $taskAssignmentGuard,
+        private readonly SourceRepository       $sourceRepository,
         private readonly SourceEntityRepository $sourceEntityRepo,
-        private readonly CreateFollowup $createFollowup,
+        private readonly CreateFollowup         $createFollowup,
     ) {
     }
 
     /**
      * @throws DuplicateTaskException
      */
-    public function execute(TaskDTO $taskData, string $requestDescription): Task
+    public function execute(TaskDTO $taskData): Task
     {
         $duplicatedTask = $this->taskRepository->isThereATask($taskData);
         if (null !== $duplicatedTask) {
-            $this->duplicateHandler($taskData, $duplicatedTask, $requestDescription);
+            $this->duplicateHandler($taskData, $duplicatedTask);
         }
 
         $source = $this->sourceRepository
             ->where('title', '=', $taskData->sourceTitle)
-            ->first()
-        ;
+            ->first();
 
         $task = TaskMapper::entityMap(
-            task    : new Task(),
+            task    : new Task,
             taskData: $taskData,
             source  : $source
         );
         $task->save();
 
-        $request = $this->storeRequestFollowup($task, $requestDescription);
+        $this->storeRequestFollowup($task, $taskData->followupDescription);
 
         return $this->createTaskSourceEntities($taskData, $task);
     }
 
-    private function duplicateHandler(
-        TaskDTO $taskData,
-        Task $duplicatedTask,
-        string $requestDescription,
-    ): void {
+    private function duplicateHandler(TaskDTO $taskData, Task $duplicatedTask): void
+    {
         event(
             new DuplicateTaskRequested(
                 $duplicatedTask,
                 $taskData,
-                str_replace('ثبت شد', 'مجددا ثبت شد', $requestDescription),
+                str_replace('ثبت شد', 'مجددا ثبت شد', $taskData->followupDescription),
             )
         );
 
         throw DuplicateTaskException::duplicated($duplicatedTask);
     }
 
-    private function createTaskSourceEntities(
-        TaskDTO $taskData,
-        Task    $task
-    ): Task {
+    private function createTaskSourceEntities(TaskDTO $taskData, Task $task): Task
+    {
         if (null === $taskData->sourceType || null === $taskData->sourceId) {
             return $task;
         }
@@ -107,10 +101,7 @@ class CreateTask
         return $task;
     }
 
-    private function storeRequestFollowup(
-        Task    $task,
-        string  $requestDescription,
-    ): Followup {
+    private function storeRequestFollowup(Task $task, string $requestDescription): Followup {
         $followupDTO = new FollowupDTO($task, FollowupType::Request);
         $followupDTO->result = $requestDescription;
         $followupDTO->creatorId = $task->creator?->id;

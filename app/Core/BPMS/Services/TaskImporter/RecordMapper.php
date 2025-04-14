@@ -46,21 +46,21 @@ class RecordMapper
 
     private function setFromRecord(TaskDTO $taskData, array $record): void
     {
-        $taskData->email                     = $record['email']                                           ?? null;
-        $taskData->ownerId                   = $record['owner_id']                                      ?? null;
-        $taskData->stateId                   = $record['state_id']                                      ?? null;
-        $taskData->failureReasonId           = $record['failure_reason_id']                     ?? null;
-        $taskData->variableValues            = $record['variable_values']                        ?? null;
-        $taskData->paymentId                 = $record['cart_id']                                     ?? null;
-        $taskData->paidAt                    = $record['paid_at']                                        ?? null;
-        $taskData->income                    = $record['income']                                         ?? null;
-        $taskData->secondsToDone             = $record['seconds_to_done']                         ?? null;
+        $taskData->email                     = $record['email'] ?? null;
+        $taskData->ownerId                   = $record['owner_id'] ?? null;
+        $taskData->stateId                   = $record['state_id'] ?? null;
+        $taskData->failureReasonId           = $record['failure_reason_id'] ?? null;
+        $taskData->variableValues            = $record['variable_values'] ?? null;
+        $taskData->paymentId                 = $record['cart_id'] ?? null;
+        $taskData->paidAt                    = $record['paid_at'] ?? null;
+        $taskData->income                    = $record['income'] ?? null;
+        $taskData->secondsToDone             = $record['seconds_to_done'] ?? null;
         $taskData->currentSuccessProbability = $record['current_success_probability'] ?? null;
-        $taskData->lastFollowupDate          = $record['last_followup_date']                   ?? null;
-        $taskData->nextFollowupDate          = $record['next_followup_date']                   ?? null;
-        $taskData->finalizedAt               = $record['finalized_at']                              ?? null;
-        $taskData->createdAt                 = $record['created_at']                                  ?? null;
-        $taskData->updatedAt                 = $record['updated_at']                                  ?? null;
+        $taskData->lastFollowupDate          = $record['last_followup_date'] ?? null;
+        $taskData->nextFollowupDate          = $record['next_followup_date'] ?? null;
+        $taskData->finalizedAt               = $record['finalized_at'] ?? null;
+        $taskData->createdAt                 = $record['created_at'] ?? null;
+        $taskData->updatedAt                 = $record['updated_at'] ?? null;
     }
 
     private function setPayload(TaskDTO $taskData, array $payload): void
@@ -77,6 +77,6 @@ class RecordMapper
         array $record
     ): void {
         $taskData->entityType = $importerDTO->entityType ?? ($record['entity_type'] ?? null);
-        $taskData->entityId   = $importerDTO->entityId     ?? ($record['entity_id'] ?? null);
+        $taskData->entityId   = $importerDTO->entityId   ?? ($record['entity_id'] ?? null);
     }
 }

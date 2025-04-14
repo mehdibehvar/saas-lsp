@@ -6,7 +6,7 @@
     <div class="row">
         @if(count($workflow->states) < 7)
             <div class="workflow-states without-icon responsive">
-            @foreach($workflow->states as $state)
+            @foreach($workflow->states->sortBy('order') as $state)
                 <label style="--theme: {{ $state->payload['color'] ?? '#eaeaea' }}" class="overflow-hidden">
                     <span class="label-text">{{ $state->name_fa }}</span>
                     <input type="radio" name="state" {{ $task->state_id == $state->id ? 'checked' : '' }}

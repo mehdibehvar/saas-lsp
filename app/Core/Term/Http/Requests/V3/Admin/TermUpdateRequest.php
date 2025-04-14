@@ -70,11 +70,16 @@ class TermUpdateRequest extends BaseRequest
             'slug' => [
                 'sometimes',
                 Rule::unique($table, 'slug')->where(function ($query) use ($term) {
-                    return $query->where('type', $this->input('type', $term->type))
-                        ->where('module', $this->input('module', $term->module))
+                    $query->where('type', $this->input('type', $term->type))
                         ->where('id', '!=', $this->route('id'))
                         ->whereNull('deleted_at')
                     ;
+
+                    if ($this->input('type', $term->type) !== TermType::Tag->value) {
+                        $query->where('module', $this->input('module', $term->module));
+                    }
+
+                    return $query;
                 }),
             ],
         ];

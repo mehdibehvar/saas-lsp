@@ -3,8 +3,19 @@
       action="{{ $term ? safe_route('core.term.api.admin.v3.term.update', $term->id) : safe_route('core.term.api.admin.v3.term.store') }}">
     @csrf
     @method($term ? 'put' : 'post')
-    <input type="hidden" name="type" value="{{ request()->get('type') }}">
-    <input type="hidden" name="module" value="{{ request()->get('module') ?? 'general' }}">
+    @php
+        $type = $term->type ?? request()->get('type');
+
+        if ($type === 'tag') {
+            $module = 'general';
+        } elseif (request()->has('module')) {
+            $module = request()->get('module');
+        } else {
+            $module = 'general';
+        }
+    @endphp
+    <input type="hidden" name="type" value="{{ $type }}">
+    <input type="hidden" name="module" value="{{ $module }}">
     <input type="hidden" name="id" value="{{ $term?->id }}">
     <div class="col-lg-4 col-12">
         <div class="input-group">
@@ -29,7 +40,7 @@
         <div class="input-group">
             <label>والد</label>
             <select name="parent_id" class="related_to select2-standard"
-                    data-ajax_url="{{ safe_route('core.term.getForSelect', ['type' => $term->type ?? request()->get('type'), 'module' => request()->get('module') ?? 'cms', 'term_id' => $term->id ?? '' ]) }}"
+                    data-ajax_url="{{ safe_route('core.term.getForSelect', ['type' => $type, 'module' => $module, 'term_id' => $term->id ?? '' ]) }}"
                     data-placeholder="انتخاب والد">
                 @if(isset($parent))
                     <option value="{{ $parent['id'] }}"

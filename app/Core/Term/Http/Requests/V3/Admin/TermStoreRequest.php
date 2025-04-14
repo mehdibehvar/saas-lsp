@@ -65,12 +65,35 @@ class TermStoreRequest extends BaseRequest
                 'required',
                 Rule::unique('core_terms', 'slug')
                     ->where(function ($query) {
-                        return $query->where('type', $this->type)
-                            ->where('module', $this->module)
+                        $query->where('type', $this->type)
                             ->whereNull('deleted_at')
                         ;
+
+                        if ($this->type !== TermType::Tag->value) {
+                            $query->where('module', $this->module);
+                        }
+
+                        return $query;
                     }),
             ],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'slug.unique'      => 'نامک باید منحصر به فرد باشد',
+            'type.required'    => 'نوع ترم الزامی است',
+            'type.in'          => 'نوع ترم انتخاب شده معتبر نیست',
+            'name_en.required' => 'نام انگلیسی الزامی است',
+            'name_en.string'   => 'نام انگلیسی باید یک متن باشد',
+            'name_en.min'      => 'نام انگلیسی باید حداقل ۲ کاراکتر باشد',
+            'name_fa.required' => 'نام فارسی الزامی است',
+            'name_fa.string'   => 'نام فارسی باید یک متن باشد',
+            'name_fa.min'      => 'نام فارسی باید حداقل ۲ کاراکتر باشد',
+            'module.required'  => 'ماژول الزامی است',
+            'module.in'        => 'ماژول انتخاب شده معتبر نیست',
+            'slug.required'    => 'نامک الزامی است',
         ];
     }
 
@@ -84,23 +107,5 @@ class TermStoreRequest extends BaseRequest
         $this->merge([
             'is_featured' => filter_var($this->is_featured ?? false, FILTER_VALIDATE_BOOLEAN),
         ]);
-    }
-
-    public function messages(): array
-    {
-        return [
-            'slug.unique' => 'نامک باید منحصر به فرد باشد',
-            'type.required' => 'نوع ترم الزامی است',
-            'type.in' => 'نوع ترم انتخاب شده معتبر نیست',
-            'name_en.required' => 'نام انگلیسی الزامی است',
-            'name_en.string' => 'نام انگلیسی باید یک متن باشد',
-            'name_en.min' => 'نام انگلیسی باید حداقل ۲ کاراکتر باشد',
-            'name_fa.required' => 'نام فارسی الزامی است',
-            'name_fa.string' => 'نام فارسی باید یک متن باشد',
-            'name_fa.min' => 'نام فارسی باید حداقل ۲ کاراکتر باشد',
-            'module.required' => 'ماژول الزامی است',
-            'module.in' => 'ماژول انتخاب شده معتبر نیست',
-            'slug.required' => 'نامک الزامی است',
-        ];
     }
 }

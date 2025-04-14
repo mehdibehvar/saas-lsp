@@ -58,14 +58,10 @@ class CreateTaskAction implements Action
         $taskData->creator     = $actor;
         $taskData->email       = $actor->email;
         $taskData->sourceTitle = 'اقدامات اتوماتیک';
+        $taskData->followupDescription = trans('bpms::followup-messages.automatic_created_task');
 
         try {
-            $task = $this->createTask->execute(
-                $taskData,
-                trans(
-                    'bpms::followup-messages.automatic_created_task'
-                )
-            );
+            $task = $this->createTask->execute($taskData);
             $this->taskDispatcher->dispatch($task);
             $task->refresh();
             event(new CreatedTask($task, $actor));

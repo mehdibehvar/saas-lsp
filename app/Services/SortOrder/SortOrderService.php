@@ -22,6 +22,12 @@ use App\Exceptions\SortOrderException;
 use Illuminate\Support\Facades\DB;
 use Throwable;
 
+/**
+ *  📘 Usage documentation:
+ *  See `docs/Infrastructure/sorting.md`
+ *
+ * @author Mohammadrasoul Asghari
+ */
 class SortOrderService
 {
     /**

@@ -43,11 +43,10 @@ class RegisterFollowupDuplicatedRequest
             $event->duplicatedTask,
             FollowupType::Request
         );
+        $followupData->creatorId = $event->taskData->creator->id ?? null;
         $followupData
             ->payload
-            ->duplicatedRequestData = array_filter(
-            TaskUtility::toArray($task)
-        );
+            ->duplicatedRequestData = array_filter(TaskUtility::toArray($task));
         $followupData->result = $event->description;
         $this->createFollowup->execute($followupData);
     }
