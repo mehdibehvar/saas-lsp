@@ -28,9 +28,10 @@
                 <input type="file" name="excel" class="d-none" upload="false" required="required">
             </label>
 
-            <select multiple data-placeholder="لیدها بین چه کسانی تقسیم شود؟" required="required"
-                    name="owners[]" class="select2-standard" data-class="" data-dropdown-class="b-0"
-                    data-ajax_url="{{ safe_route('hr.employees.getForSelect', ['key' => 'user_id']) }}">
+            <select multiple data-placeholder="لیدها بین چه کسانی تقسیم شود؟"
+                    name="owners[]" class="select2-template" data-template="simple-users"
+                    data-class="" data-dropdown-class="b-0" required="required"
+                    data-ajax_url="{{ safe_route('bpms.workflow.task.available.owners', $workflow->id) }}">
             </select>
 
             <select data-placeholder="محصول مرتبط" required="required"
