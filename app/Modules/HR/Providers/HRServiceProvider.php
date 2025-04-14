@@ -4,6 +4,7 @@ namespace App\Modules\HR\Providers;
 
 use App\Modules\HR\Shared\Console\FetchJobPositionCommand;
 use Illuminate\Support\ServiceProvider;
+use TimoKoerber\LaravelOneTimeOperations\OneTimeOperationManager;
 
 class HRServiceProvider extends ServiceProvider
 {
@@ -32,6 +33,8 @@ class HRServiceProvider extends ServiceProvider
         $this->commands([
             FetchJobPositionCommand::class,
         ]);
+
+        OneTimeOperationManager::loadOperationsFrom(module_path($this->moduleName, 'Shared/OneTimeOperations'));
     }
 
     /**
