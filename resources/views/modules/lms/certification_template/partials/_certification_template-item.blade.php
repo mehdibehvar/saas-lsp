@@ -3,7 +3,7 @@
         <div class="content">
             <div class="scrollable">
                 <div class="list-col">
-                    <img style="width: 120px;" src="{{ $certificationTemplate->media->url }}" alt="$certificationTemplate->title">
+                    <img style="width: 120px;" src="{{ $certificationTemplate->media->url }}" alt="{{ $certificationTemplate->title }}">
                 </div>
                 <i class="separator"></i>
                 <div class="list-col">

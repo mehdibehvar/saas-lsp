@@ -13,6 +13,7 @@ return new class extends Migration
      */
     public function up()
     {
+        $this->makeEvent();
         DB::transaction(function () {
             $creatorId = DB::table('users')
                 ->join('hr_employees', 'users.id', '=', 'hr_employees.user_id')
@@ -38,6 +39,9 @@ return new class extends Migration
      */
     public function down()
     {
+        DB::table('core_events')
+            ->where('event', 'App\\Modules\\LMS\\Product\\Events\\IssuanceCertification')
+            ->delete();
         DB::table('event_notify_configs')
             ->whereIn('name', ['issuance_certification'])
             ->delete()
@@ -116,5 +120,36 @@ return new class extends Migration
             'email_theme'              => 'default',
             'email_subject'            => $subject,
         ];
+    }
+
+    private function makeEvent(): void
+    {
+        DB::table('core_events')->updateOrInsert(
+            [
+                'event' => 'App\\Modules\\LMS\\Product\\Events\\IssuanceCertification',
+            ],
+            [
+                'module' => 'lms',
+                'interface' => 'App\\Core\\General\\Contracts\\Events\\BusinessEvent',
+                'name_en' => 'issuance certification',
+                'name_fa' => 'صدور مدرک',
+                'payload' => json_encode([
+                    'columns' => [
+                        'users.id' => 'کاربر اقدام کننده',
+                        'users.job_id' => '',
+                        'users.persona_id' => '',
+                        'lms_certifications.enrollment_id' => '',
+                        'lms_certifications.duration_hours' => '',
+                        'lms_certifications.deleted_at_unix' => '',
+                    ],
+                    'properties' => [
+                        'users' => 'user',
+                        'lms_certifications' => 'certification',
+                    ],
+                ]),
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]
+        );
     }
 };
