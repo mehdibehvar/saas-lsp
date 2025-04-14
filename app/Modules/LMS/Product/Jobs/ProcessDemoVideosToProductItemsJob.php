@@ -62,9 +62,8 @@ class ProcessDemoVideosToProductItemsJob implements ShouldQueue
             $sortService->sort($this->product);
 
             DB::commit();
-        } catch (\Exception $e) {
+        } catch (Throwable $e) {
             DB::rollBack();
-
             throw $e;
         }
     }
