@@ -4,6 +4,7 @@ namespace App\Modules\LMS\Product\Entities;
 
 use App\Models\BaseModel;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Product\Enums\CertificationAction;
 use App\Modules\LMS\Product\Enums\CertificationLevel;
 use App\Modules\LMS\Product\Enums\CertificationType;
 use Carbon\Carbon;
@@ -40,6 +41,7 @@ class Certification extends BaseModel
     protected $casts = [
         'type' => CertificationType::class,
         'level' => CertificationLevel::class,
+        'action' => CertificationAction::class,
     ];
 
     public function enrollment(): BelongsTo

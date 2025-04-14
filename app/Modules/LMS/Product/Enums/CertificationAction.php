@@ -33,7 +33,7 @@ enum CertificationAction: int
         return null;
     }
 
-    public static function toString(): string
+    public static function concat(): string
     {
         return implode(',', data_get(self::cases(), '*.name'));
     }

@@ -2,36 +2,50 @@
 
 namespace App\Transformers;
 
+use BackedEnum;
 use League\Fractal\Resource\Collection;
 
 class EnumTransformer extends BaseTransformer
 {
-    public $name;
-    public $value;
-
-    public function transform($enum): array|Collection
+    public function transform($enum): null|array|Collection
     {
-        $data = [
-            'name' => $enum->name,
-            'value' => $enum->value,
-            'cases' => $this->casesWithName($enum),
+        return [
+            'name'   => $enum->name,
+            'value'  => $enum->value,
+            'cases'  => $this->getCasesWithValues($enum::class),
+            ...$this->transformExtraMethods($enum),
         ];
-        $methods = collect(get_class_methods($enum))->filter(fn ($method) => str($method)->startsWith('to'));
-        if ($methods->isNotEmpty()) {
-            foreach ($methods as $method) {
-                $data[str($method)->snake()->value()] = $enum->{$method}();
-            }
+    }
+
+    public function transformEnum(string $enumClass): array
+    {
+        $data = [];
+
+        foreach ($enumClass::cases() as $case) {
+            $data[$case->name] = [
+                'name'  => $case->name,
+                'value' => $case->value,
+                ...$this->transformExtraMethods($case),
+            ];
         }
+
         return $data;
     }
 
-    public function casesWithName($enum): array
+    private function getCasesWithValues(string $enumClass): array
     {
-        $casesWithName = [];
-        foreach ($enum::cases() as $case) {
-            $casesWithName[$case->name] = $case->value;
-        }
+        return collect($enumClass::cases())
+            ->mapWithKeys(fn (BackedEnum $case) => [$case->name => $case->value])
+            ->toArray();
+    }
 
-        return $casesWithName;
+    private function transformExtraMethods($enum): array
+    {
+        return collect(get_class_methods($enum))
+            ->filter(fn ($method) => str($method)->startsWith('to'))
+            ->mapWithKeys(fn ($method) => [
+                str($method)->snake()->value() => $enum->{$method}(),
+            ])
+            ->toArray();
     }
 }

@@ -96,6 +96,10 @@ Route::prefix('lms/certification')
                         }
                         return $filter->getFilters();
                     }
+                ),
+                new V3RouteControllerDTO(
+                    CertificationController::class,
+                    'prepareForm',
                 )
             ]),
             url: '/list',
@@ -121,6 +125,10 @@ Route::prefix('lms/certification')
                             'includes' => 'enrollment.entity,enrollment.user',
                         ];
                     }
+                ),
+                new V3RouteControllerDTO(
+                    CertificationController::class,
+                    'prepareForm',
                 )
             ]),
             url: '{identifier}/form',

@@ -10,15 +10,15 @@
                   action="{{ safe_route('lms.product.api.admin.v3.certification.store') }}"
                   method="post" data-jsc="ajax-form" data-after-success="refresh"
                   data-action-count="{{ safe_route('lms.product.api.admin.v3.certification.count') }}">
-                <input type="hidden" name="action" value="{{ App\Modules\LMS\Product\Enums\CertificationAction::Bulk->name }}">
+                <input type="hidden" name="action" value="{{ $data['CertificationPrepareFormData']->result->action->Bulk->name }}">
 
                 <div class="col-12">
                     <div class="input-group">
                         <label>نوع مدرک:</label>
-                        @foreach(App\Modules\LMS\Product\Enums\CertificationType::cases() as $case)
+                        @foreach($data['CertificationPrepareFormData']->result->type as $case)
                             <label class="btn">
                                 <input type="radio" name="type" value="{{ $case->value }}" class="input-alternative" exclude="true">
-                                <span>{{ $case->toPersian() }}</span>
+                                <span>{{ $case->to_persian }}</span>
                             </label>
                         @endforeach
                     </div>
@@ -27,10 +27,10 @@
                 <div class="col-12">
                     <div class="input-group">
                         <label>سطح:</label>
-                        @foreach(App\Modules\LMS\Product\Enums\CertificationLevel::cases() as $case)
+                        @foreach($data['CertificationPrepareFormData']->result->level as $case)
                             <label class="btn">
                                 <input type="radio" name="level" value="{{ $case->value }}" class="input-alternative" exclude="true">
-                                <span>{{ $case->toPersian() }}</span>
+                                <span>{{ $case->to_persian }}</span>
                             </label>
                         @endforeach
                     </div>

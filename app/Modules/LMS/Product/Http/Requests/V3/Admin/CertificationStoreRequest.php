@@ -11,7 +11,7 @@ class CertificationStoreRequest extends BaseRequest
     public function rules()
     {
         return [
-            'action' => ['required', 'in:'.CertificationAction::toString()],
+            'action' => ['required', 'in:'.CertificationAction::concat()],
         ];
     }
 

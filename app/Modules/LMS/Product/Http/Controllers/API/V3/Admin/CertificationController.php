@@ -9,7 +9,6 @@ use App\Modules\LMS\Product\Http\Transformers\V3\Admin\CertificationTransformer;
 use App\Modules\LMS\Product\Repositories\CertificationRepository;
 use App\Modules\LMS\Product\Services\CertificationAction\CertificationActionManager;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 
 class CertificationController extends BaseAdminAPIController
 {
