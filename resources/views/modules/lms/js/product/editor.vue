@@ -828,7 +828,11 @@ export default {
     transformElement(element) {
       element.description = element.description ? element.description.full : null;
       element.scheduled_for = element.scheduled_for ? element.scheduled_for.main : null;
-      element.items = element.items ? element.items : [];
+      if (element.items && element.items.length > 0) {
+        element.items.forEach((item) => this.transformElement(item));
+      } else {
+        element.items = [];
+      }
       return element;
     },
     reOrder() {
