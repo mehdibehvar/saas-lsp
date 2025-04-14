@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -18,7 +18,7 @@ declare(strict_types=1);
 namespace App\Modules\LMS\Product\Jobs;
 
 use App\Core\Media\Entities\MediaLibrary;
-use App\Core\User\Entities\User;
+use App\Core\User\Repositories\UserRepository;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
@@ -30,7 +30,8 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\DB;
-use Throwable;
+use Prettus\Repository\Exceptions\RepositoryException;
+use Prettus\Validator\Exceptions\ValidatorException;
 
 class ProcessDemoVideosToProductItemsJob implements ShouldQueue
 {
@@ -48,42 +49,45 @@ class ProcessDemoVideosToProductItemsJob implements ShouldQueue
     }
 
     /**
-     * @throws Throwable
+     * @throws \Throwable
      */
     public function handle(
         ProductItemSortService $sortService,
-        ProductItemRepository $productItemRepository,
     ): void {
         try {
             DB::beginTransaction();
 
-            $introChapter = $productItemRepository->findOrCreateChapterForProduct($this->product, $this->creatorId);
+            $introChapter = $this->findOrCreateChapterForProduct();
             $this->createDemoItems($introChapter);
             $sortService->sort($this->product);
 
             DB::commit();
-        } catch (Throwable $e) {
+        } catch (\Throwable $e) {
             DB::rollBack();
+
             throw $e;
         }
     }
 
     /**
-     *  Create demo items for chapter
+     *  Create demo items for chapter.
      *
      * @param ProductItem $chapter
+     * @throws RepositoryException
+     * @throws ValidatorException
      */
     private function createDemoItems(ProductItem $chapter): void
     {
         foreach ($this->product->demoItems as $demoItem) {
-            $item = ProductItem::create([
-                'product_id' => $this->product->id,
-                'parent_id' => $chapter->id,
-                'type' => ProductItemType::Video,
-                'title' => "نمونه تدریس دوره {$this->product->title}",
-                'description' => "برای آشنایی با دوره‌ی {$this->product->title} می‌توانید بدون ثبت نام در دوره و به صورت رایگان این جلسه را مشاهده کنید.",
-                'is_demo' => true,
-                'creator_id' => $this->creatorId,
+            $item = resolve(ProductItemRepository::class)
+            ->create([
+                'product_id'   => $this->product->id,
+                'parent_id'    => $chapter->id,
+                'type'         => ProductItemType::Video,
+                'title'        => "نمونه تدریس دوره {$this->product->title}",
+                'description'  => "برای آشنایی با دوره‌ی {$this->product->title} می‌توانید بدون ثبت نام در دوره و به صورت رایگان این جلسه را مشاهده کنید.",
+                'is_demo'      => true,
+                'creator_id'   => $this->creatorId,
                 'published_at' => now(),
             ]);
 
@@ -93,35 +97,53 @@ class ProcessDemoVideosToProductItemsJob implements ShouldQueue
     }
 
     /**
-     * Update media item association
+     * Update media item association.
      */
     private function assignMediaToProductItem(MediaLibrary $mediaItem, ProductItem $productItem): void
     {
         $mediaItem->update([
-            'model_type' => ProductItem::class,
-            'model_id' => $productItem->id,
+            'model_type' => (new ProductItem())->getTable(),
+            'model_id'   => $productItem->id,
         ]);
     }
 
     /**
-     * Get default creator ID
+     * Get default creator ID.
      */
     private function getCreatorId(): int
     {
-        $user = User::query()
+        $user = resolve(UserRepository::class)
             ->where(column: 'email', operator: 'god@loghman.solutions')
-            ->firstOrFail();
+            ->firstOrFail()
+        ;
 
         return $user->id;
     }
 
     /**
-     * apply Sort product item after creation
-     *
-     * @param ProductItem $productItem
+     * apply Sort product item after creation.
      */
     private function applyProductItemSorting(ProductItem $productItem): void
     {
         resolve(ProductItemSortService::class)->sort($productItem->product);
+    }
+
+    /**
+     * Find or create a demo chapter for a product.
+     */
+    private function findOrCreateChapterForProduct(): ProductItem
+    {
+        return resolve(ProductItemRepository::class)->createIfNotExist(
+            [
+                'product_id' => $this->product->id,
+                'type'       => ProductItemType::Chapter,
+                'title'      => 'معرفی دوره',
+            ],
+            [
+                'description'  => 'معرفی و آشنایی با محتوای دوره',
+                'creator_id'   => $this->creatorId,
+                'published_at' => now(),
+            ]
+        );
     }
 }
