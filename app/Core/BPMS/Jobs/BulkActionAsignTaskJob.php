@@ -39,6 +39,7 @@ class BulkActionAsignTaskJob implements ShouldQueue
 
     public function handle(): void
     {
-        resolve(ManualBulkActionRepository::class)->sync($this->manualBulkActionId, 'tasks', $this->tasksId);
+        resolve(ManualBulkActionRepository::class)
+            ->sync($this->manualBulkActionId, 'tasks', $this->tasksId);
     }
 }

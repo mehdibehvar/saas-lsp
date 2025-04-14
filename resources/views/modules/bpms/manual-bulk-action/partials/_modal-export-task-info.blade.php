@@ -99,7 +99,8 @@
                         <label>مسئول تسک</label>
                         <select name="owners_id[]" id="users" data-placeholder="مسئول تسک (می تواند چند مسئول انتخاب شود)"
                                 class="select2-template" multiple
-                                data-template="users" data-ajax_url="{{ safe_route('core.user.getForSelect') }}">
+                                data-template="users"
+                                data-ajax_url="{{ safe_route('core.user.getForSelect') }}">
                         </select>
                     </div>
                 </div>
