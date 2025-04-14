@@ -10,27 +10,32 @@ use Illuminate\Support\Facades\Vite;
 return new class () extends Migration{
     public function up()
     {
-        DB::table('bpms_task_sources')
-            ->insert(
-                [
-                    [
-                        'title' => 'ایمیل',
-                        'is_manually' => 1,
-                        'description' => '',
-                    ],
-                    [
-                        'title' => 'پیامک',
-                        'is_manually' => 1,
-                        'description' => '',
-                    ]
-                ]
-            );
+        $records = [
+            [
+                'title' => 'ایمیل',
+                'is_manually' => 1,
+                'description' => '',
+            ],
+            [
+                'title' => 'پیامک',
+                'is_manually' => 1,
+                'description' => '',
+            ]
+        ];
+
+        foreach ($records as $record) {
+            $exists = DB::table('bpms_task_sources')
+                ->where('title', $record['title'])
+                ->exists();
+
+            if (!$exists) {
+                DB::table('bpms_task_sources')
+                    ->insert($record);
+            }
+        }
     }
 
     public function down()
     {
-        DB::table('bpms_task_sources')
-            ->whereIn('title', ['ایمیل', 'پیامک'])
-            ->delete();
     }
 };
