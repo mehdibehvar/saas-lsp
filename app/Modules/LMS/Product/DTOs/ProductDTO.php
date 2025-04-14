@@ -21,6 +21,7 @@ class ProductDTO
     private array $tags;
     private array $giftProducts;
     private int $estimatedTime;
+    private int $durationHours;
     private ?array $teachers = [];
     private int $price;
     private ?int $status;
@@ -61,6 +62,7 @@ class ProductDTO
         $updateProduct->interviewerIds = $data['interviewer_ids'] ?? [];
         $updateProduct->giftProducts = $data['gift_products'] ?? [];
         $updateProduct->estimatedTime = $data['estimated_time'] ?? 0;
+        $updateProduct->durationHours = $data['duration_hours'] ?? 0;
         $updateProduct->price = $data['price'] ?? 0;
         $updateProduct->status = $data['status'] ?? null;
         $updateProduct->prepayment = $data['prepayment'] ?? null;
@@ -165,6 +167,11 @@ class ProductDTO
     public function getEstimatedTime(): int
     {
         return $this->estimatedTime;
+    }
+
+    public function getDurationHours(): int
+    {
+        return $this->durationHours;
     }
 
     public function getTeachers(): array

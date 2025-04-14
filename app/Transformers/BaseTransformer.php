@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Transformers;
 
+use BackedEnum;
 use Carbon\Carbon;
 use Illuminate\Contracts\Pagination\Paginator;
 use Illuminate\Database\Eloquent\Model;
@@ -268,6 +269,22 @@ class BaseTransformer extends TransformerAbstract
         }
 
         return parent::collection($data, $transformer, $resourceKey);
+    }
+
+    public function transformEmptyModel(Model $data): array
+    {
+        $transform = [];
+        foreach ($data->getCasts() as $field => $castClass) {
+            if (!class_exists($castClass)) {
+                continue;
+            }
+
+            if (is_subclass_of($castClass, BackedEnum::class)) {
+                $transform[$field] = (new EnumTransformer($this->request))->transformEnum($castClass);
+            }
+        }
+
+        return $transform;
     }
 
     protected function transformField($model, string $name)

@@ -8,7 +8,8 @@
         <div class="content">
             <form class="row export-task-form update-live-form ajax-form"
                   action="{{ safe_route('core.bpms.api.admin.v3.manual-bulk-action.store') }}"
-                  method="post" data-jsc="ajax-form" data-after-success="refresh">
+                  method="post" data-jsc="ajax-form" data-after-success="refresh"
+                  data-action-count="{{ safe_route('core.bpms.api.admin.v3.manual-bulk-action.count') }}">
                 <input type="hidden" name="workflow_id" value="{{ $workflow->id }}">
                 <input type="hidden" name="action" value="{{ \App\Core\BPMS\Enums\ManualBulkAction::ExportExcel->name }}">
 
@@ -115,7 +116,7 @@
 
                 <div class="footer col-12 me-auto d-flex align-items-center">
                     <div class="text-primary gray p-2">
-                        <span class="update-target tasks-number">0</span>
+                        <span class="update-target counts-number">0</span>
                         <span>مورد</span>
                     </div>
                     <button class="btn-primary px-5 me-auto get-output-btn">

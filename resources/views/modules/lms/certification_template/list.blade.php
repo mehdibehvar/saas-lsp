@@ -17,7 +17,7 @@
                     </a>
                 </div>
             </div>
-            <div class="content">
+            <div class="content padding-x">
                 @foreach($data['CertificationTemplateIndexData']->result as $certificationTemplate)
                     @relativeInclude('partials._certification_template-item')
                 @endforeach

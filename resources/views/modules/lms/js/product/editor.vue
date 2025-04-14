@@ -18,7 +18,7 @@
         </div>
       </div>
       <div class="col-xl-2 col-sm-4">
-        <a :href="openProductPage"
+        <a :href="openProductPage()"
            class="btn-primary sm w-100"
         >
           <i class="si-tv-r"></i>
@@ -828,7 +828,11 @@ export default {
     transformElement(element) {
       element.description = element.description ? element.description.full : null;
       element.scheduled_for = element.scheduled_for ? element.scheduled_for.main : null;
-      element.items = element.items ? element.items : [];
+      if (element.items && element.items.length > 0) {
+        element.items.forEach((item) => this.transformElement(item));
+      } else {
+        element.items = [];
+      }
       return element;
     },
     reOrder() {

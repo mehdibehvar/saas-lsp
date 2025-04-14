@@ -55,11 +55,7 @@ Route::prefix('certification-template')->name('certification-template.')->middle
 });
 
 Route::prefix('certification')->name('certification.')->middleware('auth:api')->group(function () {
-    Route::get('/', [CertificationController::class, 'index'])->name('index');
-    Route::get('/key-val-list/{field}', [CertificationController::class, 'keyValList'])->name('keyValList');
-    Route::get('/{id}/{field?}', [CertificationController::class, 'show'])->name('show');
-    Route::patch('/{id}', [CertificationController::class, 'signal'])->name('signal');
+    Route::post('/count', [CertificationController::class, 'count'])->name('count');
     Route::post('/', [CertificationController::class, 'store'])->name('store');
     Route::put('/{id}', [CertificationController::class, 'update'])->name('update');
-    Route::delete('/{id}', [CertificationController::class, 'delete'])->name('delete');
 });

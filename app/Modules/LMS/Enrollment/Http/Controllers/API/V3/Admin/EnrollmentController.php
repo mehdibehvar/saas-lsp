@@ -11,37 +11,10 @@ use Illuminate\Http\JsonResponse;
 
 class EnrollmentController extends BaseAdminAPIController
 {
-    public function __construct()
+    public function __construct(EnrollmentRepository $repository, EnrollmentTransformer $transformer)
     {
-        parent::__construct(resolve(EnrollmentRepository::class), resolve(EnrollmentTransformer::class));
+        parent::__construct($repository, $transformer);
     }
-
-    /* // in base controller we have index method
-       // If you want to overwrite index method un-comment it:
-    public function index(Request $request): JsonResponse
-    {
-       // You can get response and work on it by un-comment:
-       // $response = parent::index($request);
-    }
-    */
-
-    /* // in base controller we have keyValList method
-       // If you want to overwrite keyValList method un-comment it:
-    public function keyValList(string $field, Request $request): JsonResponse
-    {
-       // You can get response and work on it by un-comment:
-       // $response = parent::keyValList($field, $request);
-    }
-    */
-
-    /* // in base controller we have show method
-       // If you want to overwrite show method un-comment it:
-    public function show(int $id, Request $request): JsonResponse
-    {
-       // You can get response and work on it by un-comment:
-       // $response = parent::show($id, $request);
-    }
-    */
 
     public function store(EnrollmentStoreRequest $request): JsonResponse
     {

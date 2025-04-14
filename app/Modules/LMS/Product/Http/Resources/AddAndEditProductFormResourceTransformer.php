@@ -228,6 +228,7 @@ class AddAndEditProductFormResourceTransformer extends BaseResourceTransformer
             'gift_products' => $this->product->gift_products,
             'gift_products_ids' => !is_null($this->product->gift_products) ? implode(', ', $this->product->gift_products_ids) : null,
             'estimated_time' => $this->product->estimated_time,
+            'duration_hours' => $this->product->duration_hours,
             'price' => $this->product->price ?? '',
             'max_discount_percent' => $this->product->max_discount_percent,
             'status' => $this->product->status,
