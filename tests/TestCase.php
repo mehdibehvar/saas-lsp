@@ -58,9 +58,15 @@ abstract class TestCase extends BaseTestCase
         return $this->createUser('platform_owner');
     }
 
-    public function createUser(string $positionName = 'user'): User
+    public function createUser(string $positionName = 'user', array $userData = []): User
     {
-        return User::factory()
+        $factory = User::factory();
+
+        if (! empty($userData)) {
+            $factory = $factory->state($userData);
+        }
+
+        return $factory
             ->verified()
             ->withPosition($positionName)
             ->create()
