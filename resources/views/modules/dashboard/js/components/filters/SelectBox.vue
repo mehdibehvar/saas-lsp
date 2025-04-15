@@ -10,7 +10,7 @@
       />
       <button
           class="search-btn sm"
-          :class="selectedText ? 'si-cross-r' : 'si-search-r'"
+          :class="searchQuery ? 'si-cross-r' : 'si-search-r'"
           @click="clearSelection"
       ></button>
     </div>
@@ -163,6 +163,7 @@ export default {
     },
     handleInput() {
       if (this.isDynamicOptions()) {
+        this.resetPagination();
         this.debouncedFetch();
       } else if (this.isStaticOptions()) {
         this.filterStaticOptions();
@@ -187,13 +188,14 @@ export default {
       this.searchQuery = '';
     },
     clearSelection() {
-      if (this.selectedText === '') {
+      if (this.searchQuery === '') {
         return;
       }
       this.selectedValue = '';
       this.selectedText = '';
       this.searchQuery = '';
       this.isOpen = true;
+      this.handleInput();
     },
     closeOnOutsideClick(event) {
       if (this.isOpen && this.$refs.dropdown && !this.$refs.dropdown.contains(event.target)) {
