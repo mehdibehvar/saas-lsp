@@ -21,7 +21,6 @@ use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Services\WorkflowOrdinationService;
-use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Factories\Sequence;
 use Illuminate\Support\Arr;
 

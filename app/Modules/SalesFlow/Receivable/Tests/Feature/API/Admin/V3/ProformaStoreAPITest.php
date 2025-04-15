@@ -24,6 +24,7 @@ use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Enums\CartType;
 use App\Modules\SalesFlow\Receivable\Tests\Feature\ReceivableTestBase;
+use Carbon\Carbon;
 use Faker\Factory;
 
 /**
@@ -54,6 +55,7 @@ final class ProformaStoreAPITest extends ReceivableTestBase
                     'final_price'         => 5_900_000,
                     'discount_percentage' => 0,
                     'expires_at'          => (string) now()->addDays(random_int(1, 30)),
+                    'due_date'            => (string) now()->addDays(random_int(1, 30)),
                 ],
             ],
             'cash_without_discount' => [
@@ -71,6 +73,7 @@ final class ProformaStoreAPITest extends ReceivableTestBase
                     'final_price'         => 5_900_000,
                     'discount_percentage' => 0,
                     'expires_at'          => (string) now()->addDays(random_int(1, 30)),
+                    'due_date'            => (string) now()->addDays(random_int(1, 30)),
                 ],
             ],
             'cash_with_discount' => [
@@ -92,8 +95,9 @@ final class ProformaStoreAPITest extends ReceivableTestBase
                     'installments'        => [],
                     'total_price'         => 5_900_000,
                     'final_price'         => 4_720_000,
-                    'discount_percentage' => 20,
+                    'discount_amount'     => 1_180_000,
                     'expires_at'          => (string) now()->addDays(random_int(1, 30)),
+                    'due_date'            => (string) now()->addDays(random_int(1, 30)),
                 ],
             ],
             'installment_with_discount' => [
@@ -131,7 +135,7 @@ final class ProformaStoreAPITest extends ReceivableTestBase
                     ],
                     'total_price'         => 3_400_000,
                     'final_price'         => 1_700_000,
-                    'discount_percentage' => 50,
+                    'discount_amount'     => 1_700_000,
                     'expires_at'          => (string) now()->addDays(3),
                 ],
             ],
@@ -180,7 +184,7 @@ final class ProformaStoreAPITest extends ReceivableTestBase
                     ],
                     'total_price'         => 47_350_000,
                     'final_price'         => 14_205_000,
-                    'discount_percentage' => 70,
+                    'discount_amount'     => 33_145_000,
                     'expires_at'          => (string) now()->addDays(3),
                 ],
             ],
@@ -193,15 +197,9 @@ final class ProformaStoreAPITest extends ReceivableTestBase
     public function test_proforma_store(array $data): void
     {
         // Arrange
-        $forGuest = !isset($data['guest']);
-        if ($forGuest) {
-            $user = User::factory()
-                ->state([
-                    'mobile' => $data['mobile'],
-                ])
-                ->verified()
-                ->create()
-            ;
+        $forGuest = isset($data['guest']);
+        if (! $forGuest) {
+            $user = $this->createUser(userData: ['mobile' => $data['mobile']]);
         }
         $products = $this->createProductsFromData($data['products']);
         foreach ($products as $product) {
@@ -223,12 +221,15 @@ final class ProformaStoreAPITest extends ReceivableTestBase
         $this->assertSuccessAPIResponse($response);
         $result = $response->json('result');
         self::assertNotEmpty($result['user']);
-        if ($forGuest) {
+        if (! $forGuest) {
             self::assertSame($user->id, $result['user_id']);
         }
         self::assertSame($data['total_price'], $result['total_price']['main']);
         self::assertSame($data['final_price'], $result['final_price']['main']);
-        self::assertSame($data['expires_at'], $result['expires_at']['main']);
+        self::assertSame(
+            (string) Carbon::parse($data['expires_at'])->endOfDay(),
+            $result['expires_at']['main']
+        );
         if (1 === $data['is_installment']) {
             self::assertNotEmpty($result['payments']);
             self::assertSame(\count($data['installments']), $result['payments_count']);
@@ -259,8 +260,9 @@ final class ProformaStoreAPITest extends ReceivableTestBase
             'installments'        => [],
             'total_price'         => 1_000_000,
             'final_price'         => 1_000_000,
-            'discount_percentage' => 0,
+            'discount_amount'     => 0,
             'expires_at'          => (string) now()->addDays(random_int(1, 30)),
+            'due_date'            => (string) now()->addDays(random_int(1, 30)),
             'is_sure'             => true
         ];
         foreach ($products as $product) {
@@ -306,7 +308,7 @@ final class ProformaStoreAPITest extends ReceivableTestBase
             'installments'        => [],
             'total_price'         => 1_000_000,
             'final_price'         => 1_000_000,
-            'discount_percentage' => 0,
+            'discount_amount'     => 0,
             'expires_at'          => (string) now()->addDays(random_int(1, 30)),
             'is_sure'             => true
         ];
