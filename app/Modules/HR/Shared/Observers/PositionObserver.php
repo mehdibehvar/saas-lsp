@@ -10,10 +10,12 @@ class PositionObserver
 {
     public function saved(Position $position): void
     {
-        $employees = Employee::with('user')->where('position_id', $position->id)->get();
+        if ($position->isDirty(['roles'])) {
+            $employees = Employee::with('user')->where('position_id', $position->id)->get();
 
-        foreach ($employees as $employee) {
-            UpdateUserPermissionJob::dispatch($employee);
+            foreach ($employees as $employee) {
+                UpdateUserPermissionJob::dispatch($employee);
+            }
         }
     }
 }
