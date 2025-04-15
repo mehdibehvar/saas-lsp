@@ -34,7 +34,6 @@ use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
-use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
@@ -60,9 +59,7 @@ class RegisterTaskPaymentInfo implements ShouldQueue
         $user = $event->user;
 
         /** @var Payment $payment */
-        $payment = $cart->payments()
-            ->where('status', '=', PaymentStatus::PAID)
-            ->first();
+        $payment = $event->payment;
 
         if (null === $payment || CartStatus::PAID !== $cart->status) {
             return;
@@ -94,6 +91,7 @@ class RegisterTaskPaymentInfo implements ShouldQueue
     private function getRelatedTasks(User $user, CartItem $item): Collection
     {
         return $this->taskRepository
+            ->newQuery()
             ->pushCriteria(new RelatedTaskCriteria($user->id, $user->mobile, $user->email))
             ->with(['workflow', 'owner'])
             ->where('entity_type', $item->entity_type)
