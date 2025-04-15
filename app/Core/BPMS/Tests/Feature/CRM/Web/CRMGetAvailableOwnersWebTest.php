@@ -34,7 +34,6 @@ final class CRMGetAvailableOwnersWebTest extends WebTestBase
     public function test_get_available_owners_data(): void
     {
         // Arrange
-        $actor = $this->createOwner();
         $workflow = $this->provideWorkflow();
         $initiators = Position::factory()
             ->hasEmployees(config('pagination.default_per_page'))
@@ -46,7 +45,7 @@ final class CRMGetAvailableOwnersWebTest extends WebTestBase
         );
 
         // Act
-        $response = $this->actingAsClient($actor)
+        $response = $this->actingAsClient(positionName: 'crm_manager')
             ->get($this->getRoute($workflow));
 
         // Asserts

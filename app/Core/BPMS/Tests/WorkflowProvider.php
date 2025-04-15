@@ -139,12 +139,4 @@ trait WorkflowProvider
             ->assignAllowedInitiators($workflow, $allowedInitiators)
         ;
     }
-
-    private function createOwner(string $positionName = 'crm_expert'): User
-    {
-        return User::factory()
-            ->verified()
-            ->withPosition($positionName)
-            ->create();
-    }
 }

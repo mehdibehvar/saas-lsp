@@ -18,7 +18,7 @@ class CRMUpdateTaskWebTest extends WebTestBase
     public function test_update_task_by_owner(): void
     {
         // Arrange
-        $owner = $this->createOwner('crm_manager');
+        $owner = $this->createUser('crm_manager');
         $workflow = $this->provideWorkflow(
             stateCount  : 1,
             taskCount   : 1,
@@ -62,8 +62,8 @@ class CRMUpdateTaskWebTest extends WebTestBase
     public function test_task_cannot_be_updated_by_non_owner(): void
     {
         // Arrange
-        $owner = $this->createOwner('crm_manager');
-        $actor = $this->createOwner('crm_manager');
+        $owner = $this->createUser('crm_manager');
+        $actor = $this->createUser('crm_manager');
         $workflow = $this->provideWorkflow(
             stateCount  : 1,
             taskCount   : 1,

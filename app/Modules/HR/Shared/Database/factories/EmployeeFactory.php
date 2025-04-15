@@ -36,6 +36,7 @@ class EmployeeFactory extends Factory
             'contract_type' => $this->faker->randomElement(EmployeeContractType::cases()),
             'status'        => $this->faker->randomElement(EmployeeStatus::cases()),
             'user_id'       => User::factory(),
+            'position_id'   => Position::factory(),
         ];
     }
 

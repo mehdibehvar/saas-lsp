@@ -49,12 +49,12 @@ class CRMCreateNoticeFollowupWebTest extends WebTestBase
         // Arrange
         config()->set('services.sms.provider', 'fake_sms');
         Mail::fake();
-        $owner = $this->createOwner();
+        $this->actingAsAdmin();
         $workflow = $this->provideWorkflow(
             stateCount  : 1,
             taskCount   : 1,
             workflowData: ['type' => WorkflowType::CARE],
-            taskData    : ['owner_id' => $owner->id],
+            taskData    : ['owner_id' => $this->user->id],
             stateData   : fn() => [
                 'position' => Arr::random([StatePosition::Start, StatePosition::Middle]),
             ],
@@ -62,7 +62,7 @@ class CRMCreateNoticeFollowupWebTest extends WebTestBase
         $task = $workflow->tasks->first();
 
         // Act
-        $response = $this->actingAsAdmin($owner)
+        $response = $this
             ->post(
                 $this->getRoute($task),
                 [
@@ -84,7 +84,7 @@ class CRMCreateNoticeFollowupWebTest extends WebTestBase
             [
                 'task_id' => $task->id,
                 'type' => FollowupType::Notice,
-                'created_by' => $owner->id,
+                'created_by' => $this->user->id,
                 'result' => null,
             ]
         );
@@ -109,12 +109,12 @@ class CRMCreateNoticeFollowupWebTest extends WebTestBase
         // Arrange
         config()->set('services.sms.provider', 'fake_sms');
         Mail::fake();
-        $owner = $this->createOwner();
+        $this->actingAsAdmin();
         $workflow = $this->provideWorkflow(
             stateCount  : 1,
             taskCount   : 1,
             workflowData: ['type' => WorkflowType::CARE],
-            taskData    : ['owner_id' => $owner->id, 'user_id' => null],
+            taskData    : ['owner_id' => $this->user->id, 'user_id' => null],
             stateData   : fn() => [
                 'position' => Arr::random([StatePosition::Start, StatePosition::Middle]),
             ],
@@ -122,7 +122,7 @@ class CRMCreateNoticeFollowupWebTest extends WebTestBase
         $task = $workflow->tasks->first();
 
         // Act
-        $response = $this->actingAsAdmin($owner)
+        $response = $this
             ->post(
                 $this->getRoute($task),
                 [
@@ -144,7 +144,7 @@ class CRMCreateNoticeFollowupWebTest extends WebTestBase
             [
                 'task_id' => $task->id,
                 'type' => FollowupType::Notice,
-                'created_by' => $owner->id,
+                'created_by' => $this->user->id,
                 'result' => null,
             ]
         );

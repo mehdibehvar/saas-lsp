@@ -140,7 +140,8 @@ class TaskImporter
         int        $durationInMinute
     ): bool {
         $defaultFollowupDate->addMinutes($durationInMinute);
-        $this->handleFailedCreateTask($exception, $key);
+        Log::error($exception->getMessage(), ['exception' => $exception]);
+        $this->response->failedRecords[] = $key;
 
         return false;
     }
@@ -165,12 +166,6 @@ class TaskImporter
     private function handleInvalidTask(int $key): void
     {
         $this->response->invalidRecords[] = $key;
-    }
-
-    private function handleFailedCreateTask(\Throwable $exception, int $key): void
-    {
-        Log::error($exception->getMessage(), ['exception' => $exception]);
-        $this->response->failedRecords[] = $key;
     }
 
     private function findUserId(array $record): ?int
@@ -274,8 +269,6 @@ class TaskImporter
         $record['user_id'] = $this->findUserId($record);
         $record['full_name'] = $this->findFullName($record);
 
-        RecordValidator::validate($this->importerDTO->workflow, $record, $key);
-
-        return $record;
+        return RecordValidator::validate($this->importerDTO->workflow, $record, $key);
     }
 }

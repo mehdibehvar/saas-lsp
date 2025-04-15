@@ -18,11 +18,9 @@ declare(strict_types = 1);
 namespace App\Core\User\Database\Factories;
 
 use App\Core\User\Entities\User;
-use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
-use App\Modules\HR\Shared\Services\EmployeeService;
+use App\Modules\HR\Shared\Jobs\CreateEmployeeForUserJob;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use ReflectionFunction;
 
 class UserFactory extends Factory
 {
@@ -37,7 +35,7 @@ class UserFactory extends Factory
             'display_name' => $fakerFa->name,
             'code'         => random_int(111111, 999999),
             'email'        => $this->faker->unique()->email,
-            'mobile'       => $fakerFa->mobileNumber(),
+            'mobile'       => $fakerFa->unique()->mobileNumber(),
             'username'     => $this->faker->unique()->userName,
             'password'     => $this->faker->password,
             'slug'         => $this->faker->unique()->word(),
@@ -78,23 +76,16 @@ class UserFactory extends Factory
         });
     }
 
-    public function withPosition(Position|string $position,): Factory
+    public function withPosition(Position|string $position): Factory
     {
         return $this
-            ->has(
-                Employee::factory()
-                    ->active()
-                    ->withPosition($position)
-            )
-            ->afterCreating(function (User $user) : void {
-                (new EmployeeService($user))
-                    ->assignPermissions(
-                        $user->employee->position_id,
-                        $user->employee->other_positions ?? [],
-                    );
-                $this->syncUserPermissions($user);
+            ->afterCreating(function (User $user) use ($position) : void {
+                $position = is_string($position)
+                    ? Position::query()->where('name_en', $position)->first()
+                    : $position;
+                CreateEmployeeForUserJob::dispatch($user, $position);
             })
-            ;
+        ;
     }
 
     public function withPermissions(array $permissions): UserFactory
@@ -104,19 +95,5 @@ class UserFactory extends Factory
                 'permissions' => $permissions,
             ];
         });
-    }
-
-    private function syncUserPermissions(User $user = null): void
-    {
-        $permissions = collect($this->states)
-            ->map(fn($state) => (new ReflectionFunction($state))->getStaticVariables()['permissions'] ?? null)
-            ->filter()
-            ->first() ?? [];
-
-        if ($permissions) {
-            $user?->update([
-                'permissions' => array_merge($user->permissions ?? [], $permissions)
-            ]);
-        }
     }
 }

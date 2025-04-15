@@ -128,9 +128,7 @@ class CRMImportTasksAPITest extends APITestBase
             ->count(2)
             ->create();
         $relatedProduct = Product::factory()->create();
-        $workflow = $this->provideWorkflow(
-            stateCount: 2,
-        );
+        $workflow = $this->provideWorkflow(stateCount: 2);
         $this->setDistributionPlan($workflow);
         $workflow->save();
         $sheetFile = $this->generateSheetFile($excelData);

@@ -41,7 +41,7 @@ class CRMCreateTaskWebTest extends WebTestBase
     public function test_create_task_successfully(bool $pinned, bool $withoutUser = false): void
     {
         // Arrange
-        $actor = $this->createOwner('crm_manager');
+        $actor = $this->createUser('crm_manager');
         $workflow = $this->provideWorkflow(
             stateCount  : 1,
             workflowData: ['type' => WorkflowType::CARE],
@@ -79,7 +79,7 @@ class CRMCreateTaskWebTest extends WebTestBase
 
     private function getDefaultTaskData(WorkflowState $state, bool $pinned): array
     {
-        $owner = $this->createOwner();
+        $owner = $this->createUser();
         $product = Product::factory()->create();
 
         return [
