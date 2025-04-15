@@ -18,7 +18,7 @@ class CRMDeleteTaskWebTest extends WebTestBase
     public function test_delete_task_action_by_owner(): void
     {
         // Arrange
-        $owner = $this->createOwner('crm_manager');
+        $owner = $this->createUser('crm_manager');
         $workflow = $this->provideWorkflow(
             stateCount  : 1,
             taskCount   : 1,
@@ -43,8 +43,8 @@ class CRMDeleteTaskWebTest extends WebTestBase
     public function test_task_cannot_be_deleted_by_non_owner(): void
     {
         // Arrange
-        $owner = $this->createOwner('crm_manager');
-        $actor = $this->createOwner('crm_manager');
+        $owner = $this->createUser('crm_manager');
+        $actor = $this->createUser('crm_manager');
         $workflow = $this->provideWorkflow(
             stateCount  : 1,
             taskCount   : 1,

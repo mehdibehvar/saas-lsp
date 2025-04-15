@@ -33,13 +33,10 @@ abstract class TestCase extends BaseTestCase
         return $this;
     }
 
-    public function actingAsClient(?User $user = null): self
+    public function actingAsClient(?User $user = null, string $positionName = 'user'): self
     {
         if (null === $user) {
-            $user = User::factory()
-                ->verified()
-                ->create()
-            ;
+            $user = $this->createUser($positionName);
         }
         $this->user = $user;
 
@@ -58,10 +55,16 @@ abstract class TestCase extends BaseTestCase
 
     public function createPlatformOwner(): User
     {
+        return $this->createUser('platform_owner');
+    }
+
+    public function createUser(string $positionName = 'user'): User
+    {
         return User::factory()
             ->verified()
-            ->withPosition('platform_owner')
+            ->withPosition($positionName)
             ->create()
+            ->refresh()
         ;
     }
 }

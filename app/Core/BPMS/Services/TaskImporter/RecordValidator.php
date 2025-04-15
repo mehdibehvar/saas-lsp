@@ -38,12 +38,23 @@ class RecordValidator extends EntityValidator
     /**
      * @throws InvalidRecordException
      */
-    public static function validate(Workflow $workflow, array $record, int $key): void
+    public static function validate(Workflow $workflow, array $record, int $key): array
     {
         $recordValidator = self::fromRequest($record);
-        if (!self::isRecordInvalid($recordValidator, $workflow, $record)) {
-            return;
+        if (! self::isRecordInvalid($recordValidator, $workflow, $record)) {
+            return $record;
         }
+
+        if (! in_array('mobile', array_keys($recordValidator->errors()))) {
+            // Remove invalid data from record.
+            return array_diff_key(
+                $record,
+                array_flip(
+                    array_keys($recordValidator->errors())
+                )
+            );
+        }
+
         Log::error(
             trans('bpms::error-messages.invalid_record_excel', [
                 'number' => $key,

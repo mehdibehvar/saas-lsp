@@ -24,9 +24,9 @@ abstract class WebTestBase extends TestCase implements WebTestInterface
 {
     protected PersonalAccessToken $accessToken;
 
-    public function actingAsClient(?User $user = null): self
+    public function actingAsClient(?User $user = null, string $positionName = 'user'): self
     {
-        $parent            = parent::actingAsClient($user);
+        $parent            = parent::actingAsClient($user, $positionName);
         $accessToken       = $this->user->createToken('auth');
         $this->accessToken = PersonalAccessToken::findToken($accessToken->plainTextToken);
 

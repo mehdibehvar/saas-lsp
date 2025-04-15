@@ -46,7 +46,7 @@ class CRMCreateFollowupWebTest extends WebTestBase
     public function test_followup_creation_with_type_followup(string $positionName): void
     {
         // Arrange
-        $owner = $this->createOwner($positionName);
+        $owner = $this->createUser($positionName);
         $workflow = $this->createWorkflow($owner);
         $task = $workflow->tasks->first();
         $followupData = $this->getFollowupData();
@@ -97,8 +97,8 @@ class CRMCreateFollowupWebTest extends WebTestBase
     public function test_followup_creation_with_type_refer(string $positionName): void
     {
         // Arrange
-        $owner = $this->createOwner($positionName);
-        $referTo = $this->createOwner('crm_expert');
+        $owner = $this->createUser($positionName);
+        $referTo = $this->createUser('crm_expert');
         $workflow = $this->createWorkflow($owner);
         $task = $workflow->tasks->first();
         $followupData = $this->getFollowupData();
@@ -149,7 +149,7 @@ class CRMCreateFollowupWebTest extends WebTestBase
     public function test_followup_creation_with_failure_reason(string $positionName): void
     {
         // Arrange
-        $owner = $this->createOwner($positionName);
+        $owner = $this->createUser($positionName);
         $workflow = $this->createWorkflow($owner);
         $failureReason = FailureReason::factory()
             ->state(['workflow_id' => $workflow->id])
@@ -213,7 +213,7 @@ class CRMCreateFollowupWebTest extends WebTestBase
         // Arrange
         config()->set('services.sms.provider', 'fake_sms');
         Mail::fake();
-        $owner = $this->createOwner($positionName);
+        $owner = $this->createUser($positionName);
         $workflow = $this->createWorkflow($owner);
         $task = $workflow->tasks->first();
         $followupData = $this->getFollowupData();
@@ -282,9 +282,9 @@ class CRMCreateFollowupWebTest extends WebTestBase
     public function test_task_cannot_be_referred_by_non_owner(): void
     {
         // Arrange
-        $owner = $this->createOwner('crm_manager');
-        $actor = $this->createOwner('crm_manager');
-        $referTo = $this->createOwner('crm_expert');
+        $owner = $this->createUser('crm_manager');
+        $actor = $this->createUser('crm_manager');
+        $referTo = $this->createUser('crm_expert');
         $workflow = $this->createWorkflow($owner);
         $task = $workflow->tasks->first();
         $followupData = $this->getFollowupData();

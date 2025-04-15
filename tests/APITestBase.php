@@ -32,9 +32,9 @@ abstract class APITestBase extends TestCase implements APITestInterface
         return parent::actingAsGuess();
     }
 
-    public function actingAsClient(?User $user = null): self
+    public function actingAsClient(?User $user = null, string $positionName = 'user'): self
     {
-        $parent = parent::actingAsClient($user);
+        $parent = parent::actingAsClient($user, $positionName);
         $this->withHeader('Api-Key', config('clients.client_web_key'));
         $accessToken       = $this->user->createToken('auth');
         $this->accessToken = PersonalAccessToken::findToken($accessToken->plainTextToken);

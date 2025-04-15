@@ -19,7 +19,7 @@ class CRMUpdateTaskFormWebTest extends WebTestBase
     public function test_update_task_form(): void
     {
         // Arrange
-        $owner = $this->createOwner('crm_manager');
+        $owner = $this->createUser('crm_manager');
         $sources = Source::query()
             ->where('is_manually', '=', true)
             ->get();
