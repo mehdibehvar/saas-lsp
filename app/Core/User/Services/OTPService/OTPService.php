@@ -96,9 +96,12 @@ class OTPService
         $notifyData = new NotificationRecipientDto($content, $this->getRecipientData($uniqueKey, $user));
         $notifyData->addTemplate($tempCode->channel, $template);
 
-        $hasBeenSent = AnonymousNotification::sendNow($notifyData);
-        if (! $hasBeenSent) {
-            throw OTPException::sendingCodeFailed();
+        // In development mode, skip actual SMS/Email sending
+        if (! config('app.debug') || ! env('SKIP_OTP_SENDING', false)) {
+            $hasBeenSent = AnonymousNotification::sendNow($notifyData);
+            if (! $hasBeenSent) {
+                throw OTPException::sendingCodeFailed();
+            }
         }
 
         return new OTPResponse($uniqueKey->value, $channel);

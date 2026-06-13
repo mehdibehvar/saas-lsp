@@ -25,7 +25,9 @@ class UserObserver
     {
         if (! $user->employee) {
             $position = Position::query()->where('name_en', 'user')->first();
-            CreateEmployeeForUserJob::dispatch($user, $position);
+            if ($position) {
+                CreateEmployeeForUserJob::dispatch($user, $position);
+            }
         }
     }
 

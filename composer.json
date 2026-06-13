@@ -104,7 +104,8 @@
     },
     "scripts": {
         "post-autoload-dump": [
-            "mkdir -p $(pwd)/bootstrap/cache",
+            "@php -r \"if (!is_dir('bootstrap/cache')) mkdir('bootstrap/cache', 0777, true);\""
+,
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump"
         ],
         "post-update-cmd": [
@@ -133,7 +134,8 @@
             "pestphp/pest-plugin": true,
             "php-http/discovery": true,
             "dealerdirect/phpcodesniffer-composer-installer": true
-        }
+        },
+         "platform-check": false
     },
     "minimum-stability": "dev",
     "prefer-stable": true,

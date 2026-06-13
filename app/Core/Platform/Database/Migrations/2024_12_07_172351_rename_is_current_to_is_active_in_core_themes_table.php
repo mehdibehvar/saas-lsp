@@ -8,7 +8,12 @@ return new class extends Migration {
     public function up(): void
     {
         Schema::table('core_themes', function (Blueprint $table) {
-            $table->renameColumn('is_current', 'is_active');
+            if (Schema::hasColumn('core_themes', 'is_current')) {
+                $table->renameColumn('is_current', 'is_active');
+            } elseif (!Schema::hasColumn('core_themes', 'is_active')) {
+                // If neither column exists, create is_active
+                $table->boolean('is_active')->default(0)->index();
+            }
         });
     }
 
